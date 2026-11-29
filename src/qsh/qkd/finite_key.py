@@ -1,4 +1,13 @@
-"""Composable finite-key length for 1-decoy BB84 (Rusca et al. 2018).
+"""Finite-key length for 1-decoy BB84 (Rusca et al. 2018), and Lim et al. 2014's for a source with a vacuum.
+
+WHAT "COMPOSABLE" MEANS BELOW (2026-11-29). The docstrings call the key length composable because the two papers
+present their bounds that way. A review published on 2026-09-08 (Tupkary, Tan, Nahar, Kamin and Luetkenhaus,
+Rev. Mod. Phys. 98, 035003, arXiv:2502.10340v3, Sections 6.1.1 and 6.1.2) finds gaps in both analyses as published:
+Lim et al.'s phase-error estimate goes through a Taylor approximation, so it is not a true bound (the main essence of
+the result surviving suitable fixes), and Rusca et al. inherit that and need the key rounds' error count, which their
+protocol does not announce. This module reproduces the papers' formulas, checked against Rusca et al.'s Table I; it is
+not a rigorous composable proof, and the pages say "finite key" by the named formula. Wiesemann et al., Quantum 10,
+2037 (2026), arXiv:2405.16578v3, is a consolidated proof addressing most of the gaps, not implemented here.
 
 WHY THIS EXISTS
 

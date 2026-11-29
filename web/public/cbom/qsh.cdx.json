@@ -1,14 +1,14 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:6ab85d6c-17dd-5b84-8195-6fb417604537",
+ "serialNumber": "urn:uuid:6e98a929-bf76-587e-9f40-0d00582d1b0d",
  "version": 1,
  "metadata": {
   "component": {
    "type": "application",
    "bom-ref": "qsh",
    "name": "qsh",
-   "version": "0.86.0"
+   "version": "0.86.1"
   },
   "properties": [
    {

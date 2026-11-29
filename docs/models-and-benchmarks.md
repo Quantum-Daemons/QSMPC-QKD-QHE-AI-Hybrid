@@ -346,7 +346,7 @@ visible number.
   neighbours (Vergoossen et al. 2020), whose terminals load from templates. The same tab draws the
   model against all 23 Micius passes Liao et al. list: centred on them (median -0.03 dB), with the
   nights scattering 2.4 dB around it. Simulated: no satellite is involved. A pass's key is also
-  shown as a composable finite key ([the QKD key blocks](#the-qkd-key-blocks)), and so is the relay's,
+  shown as a finite key ([the QKD key blocks](#the-qkd-key-blocks)), and so is the relay's,
   each pass a block of its own, which is what its count of pass pairs for Liao et al.'s 100 kB relayed
   key uses; the constellation's keys are asymptotic bounds.
 - **3D views** (three.js, loaded only where drawn) - the per-qubit reduced Bloch vectors through the
@@ -827,7 +827,10 @@ its own, so no result changes a page.
   69 rows as the ridge), and in a worker the stretch takes 3.0 s under A2 and 4.6 s under B against the page's ridge
   path's 22.1 s, so criteria 3 and 4 hold. By the pre-registration the page keeps the ridge: the square network gains
   the teacher's last event but forecasts worse than the student it would replace, though still better than the teacher
-  (0.3045) and persistence (0.3514).
+  (0.3045) and persistence (0.3514). On the validation months it also follows the teacher less closely than the ridge
+  does: its best validation MSE against the teacher's forecasts is 0.026 to 0.053 over the seeds, against the ridge's
+  0.0097, and in four of the five seeds the MSE rose again after its lowest epoch (3 to 6) within the 10 allowed.
+  Whether a longer or slower schedule would close that is not tested here; it would need a pre-registration of its own.
 - **The 5G-NIDD federation card**
   ([`references/telecom-nidd-federated-square-preregistration.md`](../references/telecom-nidd-federated-square-preregistration.md);
   `scripts/check_telecom_nidd_federated_square.py`; `docs/measurements/telecom-nidd-federated-square-2026-11-29.json`).
@@ -1280,11 +1283,21 @@ The weights did not change. Retraining to a polynomial activation, as Flash does
 
 #### The QKD key blocks
 
-Every BB84 key a run reports, on the fibre and from the satellite, is the composable finite key of a
+Every BB84 key a run reports, on the fibre and from the satellite, is the finite key of a
 block, computed by the function the run calls; E91 keeps its asymptotic count, labelled, and so does
 the constellation on the Network tab. Every key rate on the site counts the
 pulses sent; only signal pulses carry key. These are figures of the channel model, not of a link: no
 satellite, ground station or quantum channel is involved.
+
+**What the finite key rests on (added 2026-11-29).** The fibre key is computed by Rusca et al. 2018's one-decoy
+formula, and the satellite's with a vacuum state by Lim et al. 2014's. A review published on 2026-09-08 (Tupkary,
+Tan, Nahar, Kamin and Luetkenhaus, *Rev. Mod. Phys.* **98**, 035003, arXiv:2502.10340v3, Sections 6.1.1 and 6.1.2,
+read on 2026-11-29) finds gaps in both analyses as published. Among them, Lim et al.'s phase-error estimate goes
+through a Taylor approximation and so is not a true bound; the review adds that the main essence of that result
+remains true after suitable fixes. Rusca et al. inherit those gaps and add one: the protocol needs the number of
+errors in the key rounds, which it does not announce. So the pages call these keys finite keys by the named formula,
+not composable or proven ones. A consolidated proof whose later versions address most of the gaps is Wiesemann et
+al., *Quantum* **10**, 2037 (2026), arXiv:2405.16578v3; it is not implemented here.
 
 - **Fibre block** - the use-case pages, the two-party demo and Validations page, and the Python API
   report the same key, because the model (`run_bb84` / `bb84()`) computes it. By default the block is
@@ -1301,7 +1314,7 @@ satellite, ground station or quantum channel is involved.
   default statistics). The pair reaches the block, the bound, the distance chart and OptiQKD's
   baseline in both languages, which a test checks by running both stages. The satellite keeps its own
   profile's source.
-- **Satellite block** - the satellite card's key is the composable finite key of a block of link
+- **Satellite block** - the satellite card's key is the finite key of a block of link
   time, not the asymptotic bound times a fixed pulse count. By default the block is one pass peaking
   at the page's range, the block Micius (Liao et al. 2017, 2018), Tiangong-2 and the
   Micius-Zvenigorod session (Khmelev et al. 2024) computed their keys on; pooled passes (Sidhu et al.

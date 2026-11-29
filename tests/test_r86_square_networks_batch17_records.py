@@ -204,3 +204,15 @@ def test_the_docs_copy_the_gpu_records() -> None:
             f"{s['control']['forecast_mae_unlabelled_windows']:.4f}") in findings
     assert (f"({n['federated']['mean_test_flamby_metric']:.4f} against {n['pooled']['mean_test_flamby_metric']:.4f})"
             in findings)
+
+
+def test_the_docs_give_the_satellite_networks_validation_fit_beside_the_ridges() -> None:
+    doc = " ".join((REPO / "docs" / "models-and-benchmarks.md").read_text().split())
+    s = json.loads(SAT.read_text())
+    best = [s["square"]["seeds"][k]["validation_mse"] for k in SEEDS]
+    ridge = next(t["validation_mse"] for t in s["control"]["ridge_validation_table"]
+                 if t["alpha"] == s["control"]["ridge_alpha"])
+    assert f"is {min(best):.3f} to {max(best):.3f} over the seeds, against the ridge's {ridge:.4f}" in doc
+    rose = [k for k in SEEDS if s["square"]["seeds"][k]["kept_epoch"] < len(s["square"]["seeds"][k]["validation_mse_by_epoch"])]
+    kept = [s["square"]["seeds"][k]["kept_epoch"] for k in rose]
+    assert len(rose) == 4 and f"in four of the five seeds the MSE rose again after its lowest epoch ({min(kept)} to {max(kept)})" in doc

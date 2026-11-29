@@ -64,7 +64,7 @@ export function outOfView(ch: ChannelParams): string | null {
 }
 
 /**
- * The block a run's composable key is computed on (Round 79): `copies` of a `unit` pooled into one -
+ * The block a run's finite key is computed on (Round 79): `copies` of a `unit` pooled into one -
  * one pass peaking at the run's range by default, several passes, or seconds at that range. Expected
  * counts are linear in the pulses, so the block's counts are the unit's times `copies`. Twin of
  * `satellite_comms._Block` / `_sat_block`; the choice and its sources are on

@@ -1101,7 +1101,7 @@
             "opset": null
           },
           "git_sha": "0a5ed44-dirty",
-          "hf_revision": "7daa1a0794464acece7bc8bb1d03668acda23697",
+          "hf_revision": "9660ce8c3e7818dce63e3c64b2c1997c4aa1677d",
           "minority_class_f1": 0.6160558464223386,
           "n_features": 114,
           "n_test": 1523504,
@@ -1150,7 +1150,7 @@
           "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gbm",
-        "hf_revision": "7daa1a0794464acece7bc8bb1d03668acda23697",
+        "hf_revision": "9660ce8c3e7818dce63e3c64b2c1997c4aa1677d",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.gbm",
@@ -1158,8 +1158,8 @@
         "metric": {
           "baseline": 0.6323,
           "baseline_source": "GFP+XGBoost, IBM AMLworld HI-Small, NeurIPS 2023 D&B (63.23 +/- 0.17). Same metric and corpus, different protocol: that figure uses a 60/20/20 split by transaction order and IBM's Graph Feature Preprocessor updated over the test window in batches of 128 transactions, where the GFP paper reports 64.77 +/- 0.47 at the batches of 2,048 this project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the last 30 percent of transactions (fit 56, validation 14) with its own graph features, whose structural block is fitted on the training window.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",
@@ -1237,7 +1237,7 @@
             "student_flagged": 5497,
             "teacher_flagged": 1117
           },
-          "hf_revision": "353dc08d21f1606c8757e1b077fc55bda37a93d3",
+          "hf_revision": "ab9f8de74816bff99a164f884d434ef6f9b28f38",
           "metric_delta": 0.307281,
           "metric_delta_pp": 30.7281,
           "metric_name": "minority_class_f1",
@@ -1285,7 +1285,7 @@
           "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-ckks-student",
-        "hf_revision": "353dc08d21f1606c8757e1b077fc55bda37a93d3",
+        "hf_revision": "ab9f8de74816bff99a164f884d434ef6f9b28f38",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.student",
@@ -1293,8 +1293,8 @@
         "metric": {
           "baseline": 0.6323,
           "baseline_source": "GFP+XGBoost, IBM AMLworld HI-Small, NeurIPS 2023 D&B (63.23 +/- 0.17). Same metric and corpus, different protocol: that figure uses a 60/20/20 split by transaction order and IBM's Graph Feature Preprocessor updated over the test window in batches of 128 transactions, where the GFP paper reports 64.77 +/- 0.47 at the batches of 2,048 this project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the last 30 percent of transactions (fit 56, validation 14) with its own graph features, whose structural block is fitted on the training window.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",
@@ -1390,7 +1390,7 @@
             "opset": 17
           },
           "git_sha": "2718809-dirty",
-          "hf_revision": "2bd74b9e5139a7b0cbfd119b855a57c350c7d016",
+          "hf_revision": "ec43e51cf0c4a08d9b2beaa0f30347b62152043f",
           "max_of_seeds_minority_f1": 0.636814,
           "median_of_seeds_minority_f1": 0.623607,
           "min_of_seeds_minority_f1": 0.594431,
@@ -1530,7 +1530,7 @@
           "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-mlp-large",
-        "hf_revision": "2bd74b9e5139a7b0cbfd119b855a57c350c7d016",
+        "hf_revision": "ec43e51cf0c4a08d9b2beaa0f30347b62152043f",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.mlp_large",
@@ -1538,8 +1538,8 @@
         "metric": {
           "baseline": 0.6323,
           "baseline_source": "GFP+XGBoost, IBM AMLworld HI-Small, NeurIPS 2023 D&B (63.23 +/- 0.17). Same metric and corpus, different protocol: that figure uses a 60/20/20 split by transaction order and IBM's Graph Feature Preprocessor updated over the test window in batches of 128 transactions, where the GFP paper reports 64.77 +/- 0.47 at the batches of 2,048 this project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the last 30 percent of transactions (fit 56, validation 14) with its own graph features, whose structural block is fitted on the training window.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",
@@ -1631,7 +1631,7 @@
           },
           "endpoint_scaling": "standard",
           "git_sha": "2718809-dirty",
-          "hf_revision": "0dec1a118ec25f811e588d143192a012b4e3b945",
+          "hf_revision": "49c2e98baab3abd69344dab51a48d9a1659a9aac",
           "max_of_seeds_minority_f1": 0.658602,
           "median_of_seeds_minority_f1": 0.651029,
           "min_of_seeds_minority_f1": 0.64177,
@@ -1758,7 +1758,7 @@
           "weights.json": "fc086bd5269fde1db9c677c8fe558d312e61b0907ffe9f5ac355250491f894b3"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn-compact",
-        "hf_revision": "0dec1a118ec25f811e588d143192a012b4e3b945",
+        "hf_revision": "49c2e98baab3abd69344dab51a48d9a1659a9aac",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn_compact",
@@ -1766,8 +1766,8 @@
         "metric": {
           "baseline": 0.6816,
           "baseline_source": "Multi-PNA+EU on AML Small HI: 68.16 +/- 2.65 minority-class F1, five runs (Egressy et al., 'Provably Powerful Graph Neural Networks for Directed Multigraphs', AAAI 2024, arXiv:2306.11586, Table 2), the architecture this model is distilled from, run here from IBM's code on this project's windows over five seeds (finance_aml.gnn, scripts/train/ibm_multignn/). Different setting: this model reads a capped neighbourhood of 16 edges per transaction, where Multi-PNA+EU reads a sample of the whole test-window graph. GFP+XGBoost's 63.23 is the gradient booster's baseline, not a graph model's.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",
@@ -1907,7 +1907,7 @@
             }
           },
           "git_sha": "a7ea883-dirty",
-          "hf_revision": "efbea6a73eee1543e258432a46f616b49139ed9c",
+          "hf_revision": "8f9a5f5587e9ccf695d67cde2f7ff26f87337de8",
           "kept_epoch": 33,
           "logged_test_f1": 0.6751,
           "logged_validation_f1": 0.6208,
@@ -2092,7 +2092,7 @@
           "onnx/model.onnx": "c5bc68963c6deea0ad9ddf4e08f822faaf639eb8071ed47510de0e48840a51cd"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn",
-        "hf_revision": "efbea6a73eee1543e258432a46f616b49139ed9c",
+        "hf_revision": "8f9a5f5587e9ccf695d67cde2f7ff26f87337de8",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn",
@@ -2100,8 +2100,8 @@
         "metric": {
           "baseline": 0.6816,
           "baseline_source": "Multi-PNA+EU itself on AML Small HI: 68.16 +/- 2.65 minority-class F1, five runs on the paper's own split (Egressy et al., 'Provably Powerful Graph Neural Networks for Directed Multigraphs', AAAI 2024, arXiv:2306.11586, Table 2). Run here from IBM's code on this project's windows over five seeds, each listed with the test F1 IBM's loop logs at its kept epoch, the paper's measure, beside the exported model's. GFP+XGBoost's 63.23 is the baseline of the gradient-boosting model this demo ships, not of this architecture.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",
@@ -2316,7 +2316,7 @@
             }
           },
           "git_sha": "a7ea883-dirty",
-          "hf_revision": "5d24f8f1a9f4e6c5b01fdfe4a1d8b4ae101beb8e",
+          "hf_revision": "09e7c6bed2d1a7690e505238e86d0b45f940e459",
           "kept_epoch": 16,
           "logged_test_f1": 0.5474,
           "logged_validation_f1": 0.6258,
@@ -2727,7 +2727,7 @@
           "onnx/model.onnx": "7afd7339ce9a79e6db38c11dcb46f6c83be0c0e2f9779dd265e414fdddc61afa"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn-causal",
-        "hf_revision": "5d24f8f1a9f4e6c5b01fdfe4a1d8b4ae101beb8e",
+        "hf_revision": "09e7c6bed2d1a7690e505238e86d0b45f940e459",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn_causal",
@@ -2735,8 +2735,8 @@
         "metric": {
           "baseline": 0.6816,
           "baseline_source": "Multi-PNA+EU on AML Small HI: 68.16 +/- 2.65 minority-class F1, five runs on the paper's own split (Egressy et al., AAAI 2024, arXiv:2306.11586, Table 2), under IBM's protocol. This model reads less than that protocol does, nothing past a transfer's horizon, so the figure is a reference for it rather than a like-for-like comparison.",
-          "ceiling": 0.7581,
-          "ceiling_source": "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is ahead of MEGA-PNA.",
+          "ceiling": 0.7788,
+          "ceiling_source": "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI.",
           "companion": "auprc",
           "comparison_caveat": "",
           "display": "minority-class F1 (laundering)",

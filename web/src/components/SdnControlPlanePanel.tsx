@@ -46,7 +46,7 @@ function rateCellTitle(perPulse: number, decoyStates: string | undefined, atPeak
     + "correction is applied to this rate (the satellite's key budget is a block's finite key since "
     + "Round 79; the rate is not). It is the infinite-key limit of a LOWER bound on this channel. For "
     + "scale, Li et al. (Nat. Photon. 17, 416-421, 2023) measured 22.2 Mb/s over 50 km of standard fibre, "
-    + `9.5 dB of loss, on a 2.5 GHz clock: 8.88e-3 bit/pulse, ${ratio}, with full composable finite-key `
+    + `9.5 dB of loss, on a 2.5 GHz clock: 8.88e-3 bit/pulse, ${ratio}, with full finite-key `
     + "security. That is another channel, and a channel with less loss keys more per pulse, so the ratio "
     + "does not say what hardware could reach on this one. No QKD hardware exists in this project and "
     + "nothing here measures a clock: the rate "
@@ -109,7 +109,7 @@ export default function SdnControlPlanePanel({
   const satellite = usecase === "satellite_comms";
   // On a pass block the run's range is the pass's closest approach; a seconds block holds that range.
   const atPeak = satellite && (blockKind === "pass" || blockKind === "passes");
-  // The key block's average rate (Round 84): its composable finite key over its link time, beside skr,
+  // The key block's average rate (Round 84): its finite key over its link time, beside skr,
   // which is the asymptotic rate at the run's range.
   const blockRate = topo.channel_seconds != null && topo.channel_seconds > 0 && keyBudgetBits > 0
     ? keyBudgetBits / topo.channel_seconds : null;
@@ -164,13 +164,13 @@ export default function SdnControlPlanePanel({
                 : <>an assumption; default 1 GHz, the clock Rusca et al. (<i>Appl. Phys. Lett.</i> <b>112</b>, 171104, 2018) state for this page&apos;s detector set - a simulation set, not a measured link. With their 100 ns dead time the per-pulse rate depends on it too</>}</td></tr>
               <tr><td>channel time of the key block</td><td>{topo.channel_seconds == null ? (topo.source_rate_hz == null ? "not yet run" : "n/a")
                 : topo.channel_seconds >= 1 ? `${topo.channel_seconds.toFixed(1)} s` : `${(topo.channel_seconds * 1e3).toFixed(3)} ms`}</td><td>{usecase === "satellite_comms"
-                ? <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate - one pass by default (Round 79), so the key budget below, the block&apos;s composable finite key, is spent over the pass&apos;s link time</>
-                : <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate (Round 80), so the key budget below, the block&apos;s composable finite key, is spent over the block&apos;s link time</>}.
+                ? <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate - one pass by default (Round 79), so the key budget below, the block&apos;s finite key, is spent over the pass&apos;s link time</>
+                : <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate (Round 80), so the key budget below, the block&apos;s finite key, is spent over the block&apos;s link time</>}.
                 {" "}The sampled run&apos;s own pulses take <code>run_channel_time_s</code>, a different and shorter time</td></tr>
               <tr><td>the key block&apos;s average rate</td><td>{blockRate == null ? (topo.source_rate_hz == null ? "not yet run" : "n/a")
                 : <b>{Math.round(blockRate).toLocaleString()} bit/s</b>}</td><td>{decoyStates?.startsWith("none")
                   ? <>the run&apos;s key over that time, asymptotic: an entangled source has no finite-key bound here.</>
-                  : <>the block&apos;s composable finite key over that time.</>}
+                  : <>the block&apos;s finite key over that time.</>}
                 {" "}<code>skr</code> is not this: it is the asymptotic rate at the run&apos;s range{atPeak
                   ? <>, which on a pass block is the pass&apos;s closest approach, where the rate peaks; the pass sinks to the minimum elevation on either side</>
                   : <>, held for the whole block</>}</td></tr>
@@ -182,7 +182,7 @@ export default function SdnControlPlanePanel({
               110 kbit/s at QBER 3.28% (v1 said 164.8 kbit/s) - its measurement over its own channel, not
               this one&apos;s. Li et al. (<i>Nat. Photon.</i>{" "}
               <b>17</b>, 416-421, 2023) measured <b>22.2 Mb/s over 50 km</b> of standard fibre, 9.5 dB of
-              loss, on a 2.5 GHz clock, <b>8.88 x 10<sup>-3</sup> bit/pulse</b> with full composable
+              loss, on a 2.5 GHz clock, <b>8.88 x 10<sup>-3</sup> bit/pulse</b> with full
               finite-key security
               {secretKeyRatePerPulse > 0
                 ? <> - {(8.88e-3 / secretKeyRatePerPulse).toFixed(1)}x this run&apos;s figure per pulse{channelLossDb != null

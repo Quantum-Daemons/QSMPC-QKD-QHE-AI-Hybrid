@@ -505,7 +505,7 @@ export default function ParameterPanel({ run }: { run: Run }) {
               return (<>
             <div style={{ minWidth: 200, flex: "2 1 200px" }}>
               <label className="muted" htmlFor="pp-qkdblock" style={{ fontSize: 12, opacity: e91 ? 0.45 : 1 }}
-                title={why + "The block the composable key is computed on (Rusca et al. 2018's 1-decoy bound): a privacy-amplification block of key-basis detections, as finite-key analyses state it; a time of link at the assumed clock; or this run's own pulses."}>Key block</label>
+                title={why + "The block the finite key is computed on (Rusca et al. 2018's one-decoy formula, which a 2026 review, Rev. Mod. Phys. 98, 035003, finds is not a rigorous bound as published): a privacy-amplification block of key-basis detections, as finite-key analyses state it; a time of link at the assumed clock; or this run's own pulses."}>Key block</label>
               <select id="pp-qkdblock" name="qkd_block" value={String(p.qkd_block)} style={{ width: "100%", opacity: e91 ? 0.45 : 1 }}
                 aria-disabled={e91 ? true : undefined}
                 onChange={(e) => setParams({ ...params, qkd_block: e.target.value })}>
@@ -536,7 +536,7 @@ export default function ParameterPanel({ run }: { run: Run }) {
               return (
             <div style={{ minWidth: 220, flex: "2 1 220px" }}>
               <label className="muted" htmlFor="pp-qkdmu" style={{ fontSize: 12, opacity: e91 ? 0.45 : 1 }}
-                title={noDecoy + `The mean photon numbers of the signal and the decoy the source sends. The two pairs answer different questions on this fibre, both found by the finite-key optimiser: ${blockKey.muSignal} / ${blockKey.muDecoy} carries more composable key on the default block, and ${firstKey.muSignal} / ${firstKey.muDecoy} needs the fewest pulses before any key exists. The default is the first.`}>Intensities (signal / decoy)</label>
+                title={noDecoy + `The mean photon numbers of the signal and the decoy the source sends. The two pairs answer different questions on this fibre, both found by the finite-key optimiser: ${blockKey.muSignal} / ${blockKey.muDecoy} carries more finite key on the default block, and ${firstKey.muSignal} / ${firstKey.muDecoy} needs the fewest pulses before any key exists. The default is the first.`}>Intensities (signal / decoy)</label>
               <select id="pp-qkdmu" name="qkd_intensities" value={String(p.qkd_intensities)} style={{ width: "100%", opacity: e91 ? 0.45 : 1 }}
                 aria-disabled={e91 ? true : undefined}
                 onChange={(e) => setParams({ ...params, qkd_intensities: e.target.value })}>
@@ -554,7 +554,7 @@ export default function ParameterPanel({ run }: { run: Run }) {
               return (<>
             <div style={{ minWidth: 200, flex: "2 1 200px" }}>
               <label className="muted" htmlFor="pp-satblock" style={{ fontSize: 12, opacity: e91 ? 0.45 : 1 }}
-                title={why + "The block the composable key is computed on. One pass is the published practice: Micius (Liao et al. 2017, 2018), Tiangong-2 and the Micius-Zvenigorod session each computed a finite key over one pass, and Jinan-1 over fixed blocks inside one orbit. Pooling passes lets a pass too short for a key contribute to one (Sidhu et al. 2022). Seconds at this range is a link that holds its range, which a low orbit does not."}>Key block</label>
+                title={why + "The block the finite key is computed on. One pass is the published practice: Micius (Liao et al. 2017, 2018), Tiangong-2 and the Micius-Zvenigorod session each computed a finite key over one pass, and Jinan-1 over fixed blocks inside one orbit. Pooling passes lets a pass too short for a key contribute to one (Sidhu et al. 2022). Seconds at this range is a link that holds its range, which a low orbit does not."}>Key block</label>
               <select id="pp-satblock" name="sat_block" value={String(p.sat_block)} style={{ width: "100%", opacity: e91 ? 0.45 : 1 }}
                 aria-disabled={e91 ? true : undefined}
                 onChange={(e) => setParams({ ...params, sat_block: e.target.value })}>

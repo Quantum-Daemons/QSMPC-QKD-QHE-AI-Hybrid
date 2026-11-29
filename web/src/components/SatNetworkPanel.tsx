@@ -33,7 +33,7 @@ const kbit = (bits: number) => (Number.isFinite(bits) ? `${fmt(bits / 1000, 1)} 
 const pct = (model: number, ref: number) => `${model >= ref ? "+" : ""}${fmt((100 * (model - ref)) / ref, 1)}%`;
 const ratio = (model: number, ref: number) => fmt(model / ref, 2);
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-/** A block's composable finite key on one key basis and on both (Round 84, the user's choice): the
+/** A block's finite key on one key basis and on both (Round 84, the user's choice): the
  *  bound's own protocol keys the Z basis and spends X on the phase error; both bases key each basis
  *  with its phase error from the other's counts, each at half of eps_sec (`finiteKey.ts::keyLength`). */
 function twoKeys(segments: ReturnType<typeof simulatePass>["segments"], src: FiniteKeySource) {
@@ -66,7 +66,7 @@ export default function SatNetworkPanel({ params }: { params: Record<string, any
         key further. Every figure here is the Downlink tab&apos;s own model and bound, integrated over the
         geometry, for the profile and controls of this page&apos;s run. Every rate is per pulse sent: the
         asymptotic ones count the key the signal pulses carry - {fmt(100 * Number(link.pSignal ?? 0.5))}% of
-        them on this profile - which is how a measured key is made, and the composable finite keys follow
+        them on this profile - which is how a measured key is made, and the finite keys follow
         their bound&apos;s protocol, whose key draws on the detections at every intensity. Simulated: no
         satellite is involved.
       </p>
@@ -85,7 +85,7 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
                                                                  epsSec: number; deviation: Deviation }) {
   const [top, setTop] = useState(Math.round(liao.maxElevationDeg * 10) / 10);
   const pass = useMemo(() => simulatePass(link, top, { stepS: 1 }), [link, top]);
-  // THE PASS'S COMPOSABLE FINITE KEY (Round 79): the bound the run's source supports - Lim et al.
+  // THE PASS'S FINITE KEY (Round 79): the bound the run's source supports - Lim et al.
   // 2014 for Micius's vacuum + weak decoy - on the counts summed over the pass (`finiteKey.ts`).
   const fkSrc = useMemo(() => finiteKeySourceOf(link, epsSec, undefined, deviation), [link, epsSec, deviation]);
   const fin = useMemo(() => {
@@ -149,9 +149,9 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
           ? <>Above {minEl} degrees this pass lasts <b>{fmt(pass.durationS)} s</b>, from {fmt(pass.maxRangeKm)} km
             in to {fmt(pass.minRangeKm)} km at the top, and yields <b>{kbit(pass.keyBits)}</b> of asymptotic key.{" "}
             {fin && fin.key > 0
-              ? <>As one block its composable finite key is <b>{kbit(fin.key)}</b> ({bound}, eps_sec {epsSec.toExponential(0)}),
+              ? <>As one block its finite key is <b>{kbit(fin.key)}</b> ({bound}, eps_sec {epsSec.toExponential(0)}),
                 keyed on the Z basis as the run keys it; on both bases, <b>{kbit(fin.both)}</b>.</>
-              : <>As one block it carries <b>no composable key</b> ({bound}, eps_sec {epsSec.toExponential(0)}):{" "}
+              : <>As one block it carries <b>no finite key</b> ({bound}, eps_sec {epsSec.toExponential(0)}):{" "}
                 {fin?.passes ? <>{fin.passes} such passes pooled would.</> : <>not even 10,000 such passes pooled would.</>}</>}</>
           : <>A pass that never rises above {minEl} degrees makes no key.</>}
       </p>
@@ -236,7 +236,7 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
         <p>
           The secret-key rows count the key three ways, and say which. The asymptotic row is the model&apos;s bound
           per pulse sent, which keys every sifted signal detection, in both bases, with nothing to allow for, so a
-          finite key on the same counts must be smaller. The finite rows are the composable finite key of the model&apos;s
+          finite key on the same counts must be smaller. The finite rows are the finite key of the model&apos;s
           counts over the same window, by {boundName}&apos;s bound with {statsLabel}, at Liao&apos;s failure probability
           of 1e-9. One basis keys one basis and spends the other on the phase-error estimate, as Lim et al.&apos;s protocol
           does (it keys X and estimates from Z; the two are symmetric here); both
@@ -330,7 +330,7 @@ function NightsSection({ link }: { link: ReturnType<typeof satChannel> }) {
   );
 }
 
-/** The relay at the page's own composable finite key: each pass a block of its own, as the one-pass
+/** The relay at the page's own finite key: each pass a block of its own, as the one-pass
  *  figure above is, under the run's bound and eps_sec. Exported for web/scripts/check_relay_pass_pairs.mjs. */
 export function relayFiniteKey(relay: ReturnType<typeof trustedRelay>, fkSrc: ReturnType<typeof finiteKeySourceOf>) {
   const one = (pass: typeof relay.a) => {
@@ -365,7 +365,7 @@ function RelaySection({ link, defaultElevation, minEl, epsSec, deviation }: {
   const a = LIAO_2018_STATIONS.find((s) => s.id === aId)!, b = LIAO_2018_STATIONS.find((s) => s.id === bId)!;
   const relay = useMemo(() => trustedRelay(link, a, b, elA, elB), [link, a, b, elA, elB]);
   // THE PAGE'S OWN KEY (Round 84). The pass pairs were counted at the ASYMPTOTIC key, 2 at the
-  // defaults, while the pass section above gives each pass's composable finite key, 241.4 kbit:
+  // defaults, while the pass section above gives each pass's finite key, 241.4 kbit:
   // 4 pairs at the figure the page itself stands behind.
   const fkSrc = useMemo(() => finiteKeySourceOf(link, epsSec, undefined, deviation), [link, epsSec, deviation]);
   const fin = useMemo(() => relayFiniteKey(relay, fkSrc), [relay, fkSrc]);
@@ -405,7 +405,7 @@ function RelaySection({ link, defaultElevation, minEl, epsSec, deviation }: {
               <td className="small muted">{aId === bId ? "the same station" : relay.sharedView
                 ? `within one satellite's ${fmt(sharedViewMaxKm(link))} km footprint: both can be in view at once`
                 : `wider than one satellite's ${fmt(sharedViewMaxKm(link))} km footprint: the key has to be carried`}</td></tr>
-            <tr><th scope="row">Key with A, one pass</th><td className="num">{kbit(relay.a.keyBits)}</td><td className="small muted">{fmt(relay.a.durationS)} s above the minimum elevation; asymptotic: the pass simulation above, run at {fmt(elA, 1)} deg and {a.name}&apos;s altitude{aId === "xinglong" && elA === Math.round(defaultElevation * 10) / 10 ? ", which is the pass above, so this is its one-pass figure" : ""}. As one block its composable finite key is {kbit(fin.a)}</td></tr>
+            <tr><th scope="row">Key with A, one pass</th><td className="num">{kbit(relay.a.keyBits)}</td><td className="small muted">{fmt(relay.a.durationS)} s above the minimum elevation; asymptotic: the pass simulation above, run at {fmt(elA, 1)} deg and {a.name}&apos;s altitude{aId === "xinglong" && elA === Math.round(defaultElevation * 10) / 10 ? ", which is the pass above, so this is its one-pass figure" : ""}. As one block its finite key is {kbit(fin.a)}</td></tr>
             <tr><th scope="row">Key with B, one pass</th><td className="num">{kbit(relay.b.keyBits)}</td><td className="small muted">{fmt(relay.b.durationS)} s; as one block, {kbit(fin.b)}</td></tr>
             <tr><th scope="row">Relayed key A to B</th><td className="num"><b>{kbit(relay.keyBits)}</b></td><td className="small muted">the shorter of the two: one key pads the other. At the finite keys, {kbit(fin.keyBits)}</td></tr>
             <tr><th scope="row">Second key exists after</th><td className="num">{fmt(relay.waitH, 1)} h</td><td className="small muted">at least this long: a sun-synchronous orbit passes each station at the same local time, so the longitude difference sets the wait; in Liao et al.&apos;s run the two stations&apos; passes fell on different nights and the keys were held for days</td></tr>

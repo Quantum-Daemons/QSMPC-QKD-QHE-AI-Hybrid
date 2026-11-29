@@ -1,4 +1,4 @@
-// THE COMPOSABLE FINITE KEY OF A BLOCK (Round 79, the user's choice). Twin of
+// THE FINITE KEY OF A BLOCK (Round 79, the user's choice). Twin of
 // `src/qsh/qkd/finite_key.py`, line for line, held to it by
 // `tests/test_the_satellite_block_is_a_pass.py`.
 //

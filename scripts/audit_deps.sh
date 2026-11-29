@@ -41,7 +41,8 @@ npm_audit() {
 
 audit_seal() {
   # Round 86 (review PI-2). The browser's CKKS is node-seal 7.0.0, Microsoft SEAL 4.1.2, while SEAL
-  # 4.4.0 is a "Critical security update" and SEAL is at 4.7.2. No advisory names SEAL, so npm audit
+  # 4.4.0 is a "Critical security update" and SEAL is at 4.7.3 (2026-11-28, a BGV-only fix after 4.7.2's sampler
+  # fix). No advisory names SEAL, so npm audit
   # passes; and node-seal's move to 4.7.2 (merged upstream 2026-10-31, released as 7.1.0 per its
   # CHANGES.md) is not on npm yet. This fails once npm's newest node-seal is not the locked one, so the
   # release cannot pass unseen: upgrade web/, rerun the CKKS tests, and update the residual risk in

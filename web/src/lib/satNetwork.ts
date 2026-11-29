@@ -20,7 +20,7 @@
 // What it leaves out, and says so on the page: Earth's rotation during a pass (about 0.35 km/s at
 // Xinglong against the satellite's 7.6), weather, and the Sun's beta angle beyond the one it is given.
 // The rates, and the relay's and the constellation's keys, are the asymptotic bound; a pass's
-// composable finite key (Round 79) is `finiteKey.ts` on the counts its `segments` sum.
+// finite key (Round 79) is `finiteKey.ts` on the counts its `segments` sum.
 //
 // ONE KEY CONVENTION, per pulse sent (Round 78, the user's choice). `bb84Rate` counts the key the
 // signal pulses carry - half of Micius's, which sent "probabilities of 50%, 25%, and 25%" - so a pass's

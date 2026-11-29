@@ -83,7 +83,7 @@ function defaultBlockText(): string {
 }
 
 /** Fibre-distance curves for a fibre QKD run: BB84's asymptotic rate with and without decoy states, the
- *  composable finite key a run reports, and E91's CHSH value. */
+ *  finite key a run reports, and E91's CHSH value. */
 export function FibreDistanceCharts({ misalignment, eve, intensities }: { misalignment: number; eve: number;
                                                                          intensities?: string }) {
   const fEC = qkdCfg().error_correction_eff;
@@ -99,7 +99,7 @@ export function FibreDistanceCharts({ misalignment, eve, intensities }: { misali
       const b = bb84(1_000_000, ch, 1);
       const e = e91(1_000_000, ch, 1);
       const nd = b.secretKeyRateNonDecoy ?? 0;
-      // THE KEY A RUN REPORTS (Round 84), per pulse sent: the composable finite key of the configured
+      // THE KEY A RUN REPORTS (Round 84), per pulse sent: the finite key (Rusca et al. 2018's formula) of the configured
       // default block, from the same `bb84` call. The two lines it sits under are asymptotic bounds,
       // and the chart showed only those, unlabelled, beside a run whose key is this one.
       const fin = b.secureKeyBits > 0 && (b.blockPulses ?? 0) > 0 ? b.secureKeyBits / (b.blockPulses as number) : null;
@@ -127,7 +127,7 @@ export function FibreDistanceCharts({ misalignment, eve, intensities }: { misali
           <b>BB84 secret-key rate per pulse sent against fibre length (model).</b> The upper lines
           are <b>asymptotic</b> (infinite-key) bounds: decoy states against the counterfactual without them,
           on the same channel, so the gap is what the decoy states buy. A run reports the lower line, the
-          composable finite key of the default block ({defaultBlockText()}) per pulse
+          finite key of the default block ({defaultBlockText()}) per pulse
           sent{share ? <>: {share[0].toFixed(2)} to {share[1].toFixed(2)} of the asymptotic rate here</> : null}.
           {noDecoyNowhere && <> Here the counterfactual is <b>zero at every distance shown</b> - the
             multi-photon fraction exceeds the detection probability - so no second curve appears: the decoy
@@ -140,7 +140,7 @@ export function FibreDistanceCharts({ misalignment, eve, intensities }: { misali
         </figcaption>
         <ChartReadout hint={HINT_KEYBOARD}>
           <ResponsiveContainer width="100%" height={230}>
-            <LineChart data={rows} accessibilityLayer title="BB84 secret-key rate per pulse sent against fibre length: the asymptotic bound with and without decoy states, and the composable finite key of the default block" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
+            <LineChart data={rows} accessibilityLayer title="BB84 secret-key rate per pulse sent against fibre length: the asymptotic bound with and without decoy states, and the finite key of the default block" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
               {grid}
               <XAxis dataKey="km" tick={tick} label={{ value: "fibre (km)", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
               <YAxis tick={tick} scale="log" domain={[1e-6, 1e-1]} allowDataOverflow tickFormatter={(v: number) => v.toExponential(0)} />
@@ -148,7 +148,7 @@ export function FibreDistanceCharts({ misalignment, eve, intensities }: { misali
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <Line type="monotone" dataKey="decoy" name="decoy-state bound, asymptotic" stroke="var(--accent-2)" dot={false} strokeWidth={2} isAnimationActive={false} />
               <Line type="monotone" dataKey="nodecoy" name="without decoy states, asymptotic" stroke="var(--warn)" dot={false} strokeWidth={2} strokeDasharray="5 4" isAnimationActive={false} />
-              <Line type="monotone" dataKey="finite" name="composable finite key, default block" stroke="var(--accent)" dot={false} strokeWidth={2} strokeDasharray="2 2" isAnimationActive={false} />
+              <Line type="monotone" dataKey="finite" name="finite key (Rusca et al. 2018), default block" stroke="var(--accent)" dot={false} strokeWidth={2} strokeDasharray="2 2" isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
         </ChartReadout>

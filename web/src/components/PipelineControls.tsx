@@ -225,7 +225,7 @@ export default function PipelineControls({ run }: { run: Run }) {
             : "Runs OptiQKD (WS1): a gradient-free coordinate ascent over the decoy intensities, the basis "
               + "probability and the abort threshold, scored on the same asymptotic decoy-state bound this "
               + "run reports as its per-pulse rate. It is a search: nothing it finds is applied to the run. "
-              + "The run's composable key takes the bases at even odds, so the basis bias the search favours "
+              + "The run's finite key takes the bases at even odds, so the basis bias the search favours "
               + "has no counterpart in it, and at the tuned intensities that key can be lower; the log "
               + "reports both figures."}>
           <input id="sel-optiqkd" name="sel-optiqkd" type="checkbox" checked={optiqkd && !optiqkdDisabled}

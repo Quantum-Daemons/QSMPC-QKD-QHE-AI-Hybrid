@@ -366,7 +366,7 @@ export function securityFacts(config: any, metrics: Record<string, any>): Securi
       source: isE91
         ? "E91 / CHSH run, device-dependent secure fraction on the model error rate"
         : finite
-        ? `composable finite key over ${blockWhat}: ${metrics.qkd_finite_key_bound}, eps_sec `
+        ? `finite key over ${blockWhat}: ${metrics.qkd_finite_key_bound}, eps_sec `
           + `${Number(metrics.qkd_eps_sec).toExponential(0)}`
           // Which statistics (Round 82): a key is one analysis's number, and the page says which.
           + (metrics.qkd_fk_deviation ? `, ${DEVIATION_LABELS[metrics.qkd_fk_deviation as Deviation] ?? metrics.qkd_fk_deviation}` : "")
@@ -388,7 +388,7 @@ export function securityFacts(config: any, metrics: Record<string, any>): Securi
       // correction moved the entry to that band from 93 km to 63 km: three clicks of a control
       // whose step is 5 km.
       warn: keyBits === 0 && finite && metrics.qkd_block_units_for_key != null && Number(metrics.qkd_block_units_for_key) > 1
-        ? `this block carries NO composable key: the statistics of ${blockWhat} are too few for the `
+        ? `this block carries NO finite key: the statistics of ${blockWhat} are too few for the `
           + `bound. ${!sat ? `A block ${Number(metrics.qkd_block_units_for_key)} times larger`
             : blockKind === "seconds" ? `${Number(metrics.qkd_block_units_for_key)} s at this range`
             : `${Number(metrics.qkd_block_units_for_key)} such passes pooled`} `
@@ -2700,7 +2700,7 @@ export function runClientPipeline(
         // 1e5, so the panel showed 0.00235 and the comment described the other surface. Nine since
         // Round 75: six held the satellite's 1.723e-5 to two figures, printed as 1.700e-5.
         metric(stage, "skr_per_pulse", Math.round(res.secretKeyRate * 1e9) / 1e9);
-        // The block the key is the composable finite key of (Round 80). E91 has no decoy bound and no
+        // The block the key is the finite key of (Round 80). E91 has no decoy bound and no
         // block: its count stays the asymptotic one, and the facts row says so.
         // The key block's link time, kept for `channel_time_s` below: one number at both sites.
         const fibreBlockS = eRes ? null : Number((blockPulses / Number(chan.sourceRateHz)).toPrecision(4));
@@ -2777,7 +2777,7 @@ export function runClientPipeline(
           // a full deployment (the banner that says so renders only in the public demo).
           ? `E91 (simulated, entanglement / CHSH S=${r2(eRes.chshS)}): QBER=${res.qber.toFixed(4)}, ${res.secureKeyBits} secure bits`
           : `BB84 (simulated, decoy-state): QBER=${res.qber.toFixed(4)} sampled from this run's pulses, `
-            + `${res.secureKeyBits} secure bits: the composable finite key of a ${Number(blockPulses).toExponential(2)}-pulse block `
+            + `${res.secureKeyBits} secure bits: the finite key of a ${Number(blockPulses).toExponential(2)}-pulse block `
             + `(${Number((blockPulses / Number(chan.sourceRateHz)).toPrecision(4))} s at the assumed clock), the block the Key block setting names`);
         if (config.qkd_optimize) {   // AI-QKD parameter optimization (OptiQKD, WS1): a search, not applied
           const opt = optimizeQKD(chan, protocol,
@@ -2803,7 +2803,7 @@ export function runClientPipeline(
           // finds is applied: the key above was computed at the run's intensity pair. Its basis bias
           // has no counterpart in that key, which takes the bases at even odds (`finiteKeySourceOf`,
           // pZ = 0.5); the rate is linear in the sift ratio, so the bias's share is exact. And at
-          // its tuned intensities this run's block can carry LESS composable key per pulse: on the
+          // its tuned intensities this run's block can carry LESS finite key per pulse: on the
           // default fibre 4,349,454 bits in 4.75e9 pulses against 5,214,327 in 5.33e9, 6.4% less,
           // while the asymptotic bound reads +60.8%, a factor of 1.41 of its 1.61 being the bias.
           const sift = (pz: number) => pz * pz + (1 - pz) * (1 - pz);
@@ -2840,7 +2840,7 @@ export function runClientPipeline(
                 : "")
               + (tunedKey
                 ? `At the tuned intensities, with the bases at even odds, this run's block would carry `
-                  + `${tunedKey.bits.toLocaleString("en-US")} composable bits in ${tunedKey.pulses.toExponential(2)} `
+                  + `${tunedKey.bits.toLocaleString("en-US")} finite-key bits in ${tunedKey.pulses.toExponential(2)} `
                   + `pulses against ${res.secureKeyBits.toLocaleString("en-US")} in ${blockPulses.toExponential(2)}`
                   + (tunedKey.changePct != null
                     ? `: ${r1(Math.abs(tunedKey.changePct))}% ${tunedKey.changePct < 0 ? "less" : "more"} key per pulse sent. `
@@ -2888,7 +2888,7 @@ export function runClientPipeline(
         // 1e5, so the panel showed 0.00235 and the comment described the other surface. Nine since
         // Round 75: six held the satellite's 1.723e-5 to two figures, printed as 1.700e-5.
         metric(stage, "skr_per_pulse", Math.round(res.secretKeyRate * 1e9) / 1e9);
-        // THE KEY IS THE BLOCK'S COMPOSABLE FINITE KEY (Round 79, the user's choice). The run above
+        // THE KEY IS THE BLOCK'S FINITE KEY (Round 79, the user's choice). The run above
         // samples a fifth of a second at this range, which measures the QBER and decides the abort;
         // the key is the finite-key bound on the counts of a block of link time - one pass peaking at
         // this range by default (`satBlock`). Twin of `SatelliteQKDStage._block_key`. An entangled

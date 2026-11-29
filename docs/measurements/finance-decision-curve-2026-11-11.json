@@ -11,7 +11,7 @@
  },
  "inputs": {
   "model_key": "finance_aml.gbm",
-  "hf_revision": "7daa1a0794464acece7bc8bb1d03668acda23697",
+  "hf_revision": "9660ce8c3e7818dce63e3c64b2c1997c4aa1677d",
   "graph_sha256": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5",
   "eval_sample_git_blob": "123ddba9d5fae5bcdb9992ee43caf54418abafae",
   "calibration": {
@@ -54,6 +54,12 @@
     "card_republished_on": "2026-11-28",
     "pin_moved_on": "2026-11-28",
     "why": "a README-only republish of the card after #102 merged; every file this measurement reads (onnx/model.onnx, eval_sample.json) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+   },
+   {
+    "from": "7daa1a0794464acece7bc8bb1d03668acda23697",
+    "card_republished_on": "2026-11-29",
+    "pin_moved_on": "2026-11-29",
+    "why": "a README-only republish of the card (the published-ceiling line, TCEE's HI-Small figure); every file this measurement reads (onnx/model.onnx, eval_sample.json) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
    }
   ]
  },

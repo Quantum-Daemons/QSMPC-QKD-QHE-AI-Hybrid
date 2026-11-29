@@ -80,7 +80,7 @@ export const api = {
     return Promise.resolve({ qber: Math.round(r.qber * 1e4) / 1e4,
       skr_per_pulse: Math.round(r.secretKeyRate * 1e9) / 1e9,
       secure_key_bits: r.secureKeyBits,
-      // The block that count is the composable finite key of (Round 80); the server branch sends it too.
+      // The block that count is the finite key of (Round 80); the server branch sends it too.
       block_pulses: Number((r.blockPulses ?? 0).toPrecision(6)),
       // The QKD stage's own abort threshold, as the server's twin reads it. Until Round 86 both read the retired security
       // score's `qber_secure_threshold`, equal today, so the flag and the abort could part if either were edited.

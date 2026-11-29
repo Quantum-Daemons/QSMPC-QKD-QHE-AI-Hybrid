@@ -486,7 +486,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   CC BY 3.0 IGO).
 - **`finance_aml.gnn` was a decision until Round 86, and it is now published.** On AMLworld HI-Small the published GNNs are the stronger models: the registry
   records GFP + XGBoost at minority-class F1 63.23 (Altman et al., NeurIPS 2023 D&B) against
-  Multi-PNA+EU at 68.16 (AAAI 2024) and, in MEGA's published table (TMLR 08/2026, arXiv:2412.00241v3, Table 16), MEGA-PNA at 74.01 and Multi-FraudGT at 75.81, and the
+  Multi-PNA+EU at 68.16 (AAAI 2024) and, in MEGA's published table (TMLR 08/2026, arXiv:2412.00241v3, Table 16), MEGA-PNA at 74.01 and Multi-FraudGT at 75.81, and, in TCEE's (ACM ICAIF '26, arXiv:2610.29667v1,
+  Table 2) on its own 64/19/17 split with frozen Chronos-2 embeddings, 77.88, the ceiling since 2026-11-29; and the
   gradient-boosting model shipped here, without IBM's preprocessor, scored 15.19 on the 32 aggregates (61.61 on the
   114 inputs since Round 86). The decision rested on the operating point: message passing needs each account's graph
   neighbourhood at scoring time, which the browser tier did not hold. Round 86 changed both: `finance_aml.gnn` is

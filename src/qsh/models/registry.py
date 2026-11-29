@@ -863,20 +863,22 @@ M_AML = MetricSpec(
         "project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the "
         "last 30 percent of transactions (fit 56, validation 14) with its own graph features, "
         "whose structural block is fitted on the training window."),
-    # The best row of the published version's table, which is what `ceiling` means ("best credible
-    # published number"). MEGA v3 (arXiv:2412.00241v3, 2026-08-31, "Published in Transactions on
-    # Machine Learning Research (08/2026)") replaced v2's Table 2 with Table 16: MEGA-PNA is unchanged
-    # at 74.01 +/- 1.55, MEGA-GenAgg moved to 74.48 +/- 0.84, Multi-PNA to 67.35 +/- 2.89, the
-    # MEGA(PNA)-GIN row is gone, and Multi-FraudGT leads Small HI at 75.81 +/- 0.75. The ceiling was
-    # MEGA-PNA's 0.7401 under v2, where it was not the best row either.
-    ceiling=0.7581,
+    # The best credible published number, which is what `ceiling` means. Since 2026-11-29 (the owner's
+    # choice of that day) it is TCEE's (arXiv:2610.29667v1, 2026-10-21, accepted at ACM ICAIF '26), read
+    # in its HTML that day: Table 2 gives TCEE-PNA with Pair-PNA and Nbr-Attn a minority-class F1 of
+    # 77.88 +/- 1.34 on HI-Small over five seeds, on its own 64/19/17 split (Table 1). Before it the
+    # ceiling was MEGA v3's (arXiv:2412.00241v3, TMLR 08/2026) Table 16, where Multi-FraudGT leads Small
+    # HI at 75.81 +/- 0.75 (MEGA-PNA 74.01 +/- 1.55, Multi-PNA 67.35 +/- 2.89), and before that MEGA-PNA's
+    # 0.7401 under v2. The protocols differ from each other and from this project's.
+    ceiling=0.7788,
     ceiling_source=(
-        "Multi-FraudGT, the best AML Small HI row of Table 16 ('Minority class F1 scores (%) for six "
-        "AML datasets') in Bilgi and Atasu, 'MEGA: Message Passing Neural Networks for Multigraphs "
-        "with EdGe Attributes', TMLR (08/2026), arXiv:2412.00241v3: 75.81 +/- 0.75. In the same "
-        "column the paper's own MEGA-PNA scores 74.01 +/- 1.55 and MEGA-GenAgg 74.48 +/- 0.84, and "
-        "Multi-PNA 67.35 +/- 2.89; Small HI is the one AML dataset of the six where Multi-FraudGT is "
-        "ahead of MEGA-PNA."),
+        "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van "
+        "Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF "
+        "'26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this "
+        "project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 "
+        "embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far "
+        "below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR "
+        "08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI."),
     companion="auprc",
 )
 M_BREASTMNIST_R50 = MetricSpec(
