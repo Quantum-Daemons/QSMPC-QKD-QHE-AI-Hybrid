@@ -880,10 +880,13 @@ from an unswitched one - a term that changes no output is the defect this projec
 the test is the delta and not the presence of the code.
 
 **4 and 10 and part of 9 are one item, and that is the finding.** The two 2026 QKD proofs on the
-deferred list are a matched pair - Sixto et al. (arXiv:2606.29943) transmitter side, Navarrete et al.
-(arXiv:2608.09674) receiver side, overlapping author sets, and the receiver paper published within days
-of the already-cited 2608.09793 - and both supersede the same Ma, Qi, Zhao and Lo (2005) baseline that
-`qkd/bb84.py::_decoy_secure_fraction` and `qkd/decoy_reference.py` rest on. `references/REFERENCES.md`
+deferred list are a matched pair - Sixto et al. (arXiv:2606.29943), a decoy-state proof with transmitter
+and receiver imperfections, and Navarrete et al. (arXiv:2608.09674), a receiver-leakage proof for BB84 with
+an ideal single-photon source, four authors shared, the second posted the same day as the already-cited
+2608.09793 - and the first supersedes the Ma, Qi, Zhao and Lo (2005) baseline that
+`qkd/bb84.py::_decoy_secure_fraction` and `qkd/decoy_reference.py` rest on, the second only with a
+decoy-state analysis added (corrected 2026-11-29 on both papers' text: Navarrete et al. name decoy states
+only as an extension and do not cite Ma et al.). `references/REFERENCES.md`
 ends the Sixto entry with "the honest statement is that the demo has not adopted it", which is honest
 and is not a condition. Carrying them as two items, plus "hardware QKD field test" as a third, is
 double and triple counting, because **all three are gated on the same missing thing**.
@@ -9206,7 +9209,7 @@ The owner's rule: confirm what exists, build what is recommendable as a research
 | WebM export of a run | GIF and PNG only | **Built**: `FrameRecorder.encodeWebM`, offered where `MediaRecorder` can write WebM | The same frames, a file of about 0.5 MB, one dependency fewer than any muxer |
 | 3-to-5-party PSI | Two-party OPRF only; a keyed-hash multi-party PSI was removed in Round 84 because both banks held the key | **Built**: one garbled circuit, three to five banks, in a Web Worker | No bank learns more than the accounts all of them hold, on the protocol the page already ships. Scope is eight accounts each: the original target of 10,000 accounts in 1 s is not met, and a quantum multi-party PSI is not attempted |
 | hpmpc on the GPU | Built and measured on 2026-11-06 (matrix multiplication and convolution) | **Closed by the measurement** | hpmpc's GPU code covers those two; its non-linear layers stay on the CPU, so a GPU-accelerated non-linear half is not available from it, and `docs/findings.md` says so |
-| Quantum random forest | Never built | **Declined, with a reopening condition** | The telecom corpus is separable by construction, so no classifier comparison on it can tell anything; on 5G-NIDD the gradient-boosted model is already at 0.98. The pre-registered experiment (this register, quantum kernels) found no quantum kernel beating a tuned RBF-SVM, and Gillani et al. (arXiv:2608.18155, 2026) find tuned forests matching or beating every hybrid they test. Srikumar et al. (arXiv:2210.02355) compare the forest with QSVMs, not with a tuned classical forest. Reopen on a real QKD-layer corpus, or if a pre-registered run on 5G-NIDD beats the tuned forest on fresh seeds |
+| Quantum random forest | Never built | **Declined, with a reopening condition** | The telecom corpus is separable by construction, so no classifier comparison on it can tell anything; on 5G-NIDD the gradient-boosted model is already at 0.98. The pre-registered experiment (this register, quantum kernels) found no quantum kernel beating a tuned RBF-SVM, and Gillani et al. (arXiv:2608.18155, 2026) find tuned forests matching or beating every hybrid they test on aggregate metrics, with one exception at the 1% false-positive point on NSL-KDD, where a four-qubit hybrid's gain survives false-discovery but not Holm correction (corrected 2026-11-29 on its text). Srikumar et al. (arXiv:2210.02355) compare the forest with QSVMs, not with a tuned classical forest. Reopen on a real QKD-layer corpus, or if a pre-registered run on 5G-NIDD beats the tuned forest on fresh seeds |
 | VAE filter | Never built | **Declined, with a reopening condition** | On separable synthetic telemetry a filter has nothing to remove. The nearest work, Rasyidi et al. (arXiv:2512.05069), is withdrawn pending further experiments. A reconstruction-error score for traffic outside the training corpus remains a separate lead, and it needs a real novel-attack hold-out, which this project does not have. Reopen when one exists |
 
 **The PSI's checks.** `cargo test` in the crate covers the circuit against the plain intersection, its size against the design, and the inputs it refuses. `npm run check:multi-psi` runs the module the page imports, in CI and in `scripts/ci_local.sh`: seeded with the zero-filter removed it fails four checks, and with the shuffle removed it fails one. In a browser tab three banks took 2.6 s, four 7.4 s and five 15.4 s, each matching the clear intersection.

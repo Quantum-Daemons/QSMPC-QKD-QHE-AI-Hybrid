@@ -695,7 +695,7 @@ class BenchmarkConfig:
         "finance_aml": {"label": "MLP on AMLworld's 114 per-account, per-transaction and pair features",
                         "hidden": {"lightweight": [], "medium": [128, 64], "large": [128, 64]}},
         # 41,090 parameters at [256, 128] would be more than 70 per row of the 569 in WDBC, past the top of what a November 2026
-        # clinical benchmark searched (arXiv:2611.02856, [h, h/2] for h up to 128), and accuracy does not rise with width there.
+        # clinical benchmark searched (arXiv:2611.02856, [h, h/2] for h up to 128, which reports no accuracy by width).
         "medical_fl": {"label": "MLP on WDBC",
                        "hidden": {"lightweight": [], "medium": [64, 32], "large": [128, 64]}},
         # NOT AN MLP (Round 84). This was "genomic risk MLP" with a 64-unit hidden layer at medium,

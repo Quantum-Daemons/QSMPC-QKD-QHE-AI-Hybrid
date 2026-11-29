@@ -41,11 +41,15 @@
   model of the ETSI and ITU-T QKD specifications and find **three specification-level
   vulnerabilities** - subverted entanglement injection, basis-deferred measurement, and message
   reflection - each arising from *"a classical control-plane omission in the procedure text"*, with
-  verified countermeasures (**measurement commitment**, **identity-bound MACs**). This lands on
-  `src/qsh/qkd/sdn_controller.py`, which models ETSI GS QKD 015 `PHYS`/`VIRT` links, and on
-  `qkd/kme.py` (GS QKD 014). **Mitigation: none implemented**, and the uncomfortable part is why -
-  the findings are in the specifications this project implements faithfully, so implementing them
-  faithfully reproduces them. **Resolving condition**, so this is falsifiable rather than a standing
+  verified countermeasures (**measurement commitment**, **identity-bound MACs**). The paper roots the
+  three in ETSI GS QKD 005, ITU-T FG QIT4N D2.3.1, X.1712 and Y.3803, the quantum-layer and
+  post-processing procedures, and lists GS QKD 014 and 015 only among the documents it reviewed
+  (its Appendix A); its MAC countermeasure binds role, session and direction into the post-processing
+  MACs. Reading them onto `src/qsh/qkd/sdn_controller.py`, which models ETSI GS QKD 015
+  `PHYS`/`VIRT` links, and onto `qkd/kme.py` (GS QKD 014) is this project's own step, not the
+  paper's (corrected 2026-11-29 on its full text). **Mitigation: none implemented**, and the
+  uncomfortable part is why - if the same omission sits in the interfaces this project implements
+  faithfully, implementing them faithfully reproduces it. **Resolving condition**, so this is falsifiable rather than a standing
   worry: it closes when the controller and KME either (a) bind SAE identity into the authentication of
   every control-plane message instead of accepting it as a parameter - the same missing identity
   binding the GS QKD 014 gap below already records, so one fix serves both - or (b) declare in-band

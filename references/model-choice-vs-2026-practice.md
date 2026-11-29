@@ -14,7 +14,7 @@ landing page; a figure from a paper's body is marked as such.
 | use case | verdict | the nearest work in the window |
 |---|---|---|
 | finance | equivalent. The compact GNN and the MLP run under CKKS and garbled circuits in the tab; the 115-parameter linear student, the page's default, is the weakest encrypted model (macro F1 0.3088 against its teacher's 0.6161) | Bilgi et al., arXiv:2610.18054 (2026-10-13): CKKS GNN inference on the IBM AML benchmark, server side, 5.31 s per queried transaction on one consumer GPU, 1.65 s amortised. Keller, ePrint 2026/2457: secure sorting for graph pattern matching under MPC. OblivDGL, ePrint 2026/2655: secure GNN inference that hides the graph. A stronger public teacher now has code (MEGA-GNN-TMLR, MIT, created 2026-08-12) |
-| medical | a reasonable simplification for a browser tab; the chest X-ray split is current practice | Machado and Idalino, SBSeg 2026 (doi:10.5753/sbseg.2026.29325): an end-to-end benchmark of CKKS-encrypted CNN inference for pneumonia on PneumoniaMNIST, reported against Yanez and Yadav's seven-point checklist; read on the paper on 2026-11-27 (OpenFHE 1.5.1, bootstrapping): AUC 0.9649 for the plaintext baseline and 0.9601 for its HE-friendly network, which the encrypted run reproduces on every one of the 624 test images (Table 1), at 88.0 s an image on a Ryzen 9 9900X, 34.2 percent of it bootstrapping (Table 2), a 27.3 MB input ciphertext and about 23 GB of rotation keys sent to the server, a cost per image far beyond a tab. Wei et al., Gecko, arXiv:2608.02378, and Nguyen et al., PRICE, arXiv:2610.25286: a public encoder in the clear and an encrypted head, the chest X-ray card's shape. Kim and Lee, arXiv:2609.12911: a Safhire-style ResNet-20's linear layers recovered with 5,712 queries; the weights here are public |
+| medical | a reasonable simplification for a browser tab; the chest X-ray split is current practice | Machado and Idalino, SBSeg 2026 (doi:10.5753/sbseg.2026.29325): an end-to-end benchmark of CKKS-encrypted CNN inference for pneumonia on PneumoniaMNIST, reported against Yanez and Yadav's seven-point checklist; read on the paper on 2026-11-27 (OpenFHE 1.5.1, bootstrapping): AUC 0.9649 for the plaintext baseline and 0.9601 for its HE-friendly network, which the encrypted run reproduces on every one of the 624 test images (Table 1), at 88.0 s an image on a Ryzen 9 9900X, 34.2 percent of it bootstrapping (Table 2), a 27.3 MB input ciphertext and about 23 GB of rotation keys sent to the server, a cost per image far beyond a tab. Wei et al., Gecko, arXiv:2608.02378, and Nguyen et al., PRICE, arXiv:2610.25286: an encoder in the clear and an encrypted head, the chest X-ray card's shape (Gecko's encoder is public and runs on the client; PRICE's runs on a trusted edge that holds the backbone, and is public only in its ImageNet-1K run). Kim and Lee, arXiv:2609.12911: a Safhire-style ResNet-20's linear layers recovered with 5,712 queries; the weights here are public |
 | genomics | equivalent: a clinical score is still a weighted sum, which is what the page encrypts | Galanopoulos et al., arXiv:2609.16211: homomorphic inference for a genomic foundation model, 6,683 s and 9,839 MiB for one input |
 | telecom | a reasonable simplification; the one change worth making, the argmax in a garbled circuit so that only the class leaves, is made (and the accuracy levels are re-measured under leakage-aware protocols in batch 9) | Cho et al., ePrint 2026/2349 (2026-10-05): CKKS anomaly scores on three intrusion datasets. Released scores can reveal a private threshold; quantising them kept 99.864% of decisions; a surrogate trained on 128 decision-only responses reached balanced accuracy 0.817 under random splitting and about 0.5 once time and flow identifiers were separated. The student decrypted all 8 class scores until this re-check; the page now takes the argmax in a garbled circuit on the shares of the masked scores, so only the class leaves (`models/metrics.json`, `argmax_location`), which follows that paper's output policies. On QML, Chakraborty et al., arXiv:2611.12219 (XGBoost 98.94% and 99.41% against Pegasos-QSVC's 91.80% and 82.98%) and Gillani et al., arXiv:2608.18155 (two advantages survive false-discovery correction, one of them at the 1% false-positive point) agree with the page's forest-against-QNN result |
 | satellite | a reasonable simplification; no private-inference work on spacecraft telemetry was found in the window | - |
@@ -318,10 +318,11 @@ arXiv on 2026-11-15, and the first paper's full text in its HTML version.
   - Setup: HI-Small, six backbones (GIN, PNA, TransConv, SALT-Trans, SALT-GAT and FraudGT) and up to 32 silos.
   - The observable baseline gives the largest gain, and the counts add a robust improvement.
   - Exact remote states help only in some regimes.
-  - Gaussian noise that protects the shared states removes their detection value before it gives meaningful
-    privacy. The counts, in the abstract's words, stay useful "under strong protection": they are released
-    under a two-sided geometric mechanism, tested at $`\varepsilon = 0.1`$ and $`\varepsilon = 0.01`$ per
-    snapshot (Appendix E.4).
+  - In the paper's controlled synthetic studies, not on HI-Small: Gaussian noise that protects the shared states
+    removes their detection value before it gives meaningful privacy, and a count stays useful, in the
+    abstract's words, "even under strong privacy protection". The count protected there is one total count per
+    account, released under a two-sided geometric mechanism at $`\varepsilon = 0.1`$ and $`\varepsilon = 0.01`$
+    per snapshot (Appendix E.4); the protected utility of HI-Small's two counts is not evaluated.
   - The split is AMLworld's chronological, transductive one (Altman et al., 2023). The text bounds the counts
     in time but describes no time bound on the neighbourhood at test time, and it mentions no code release.
 
@@ -337,9 +338,11 @@ arXiv on 2026-11-15, and the first paper's full text in its HTML version.
   reports the published models' F1 stratified by degree.
 - **Explainable GATv2** (Shahbazi et al., [arXiv:2609.37155](https://arxiv.org/abs/2609.37155),
   29 September 2026). It reports AUPRC $`64.85`$ percent and best F1 $`68.42`$ percent on HI-Small, against
-  XGBoost at AUPRC $`38.46`$ percent. Its split is a "temporal, leakage-safe partitioning" whose ratios the
-  abstract does not give, and it makes no comparison with Egressy et al. With an unstated split and an F1
-  labelled "best", it is no evidence against Multi-PNA+EU's $`68.16 \pm 2.65`$ (Egressy et al., Table 2).
+  XGBoost at AUPRC $`38.46`$ percent. Its split is chronological, 70/15/15 (its section 2.7.1 and Table 7), and its
+  best F1 is the maximum of a precision-recall threshold sweep recomputed on the test split (its Eq. 32). It cites
+  Egressy et al. in its introduction and its Table 13 but runs no Multi-GNN baseline. With an F1 taken at the test
+  split's best threshold and no shared baseline, it is no evidence against Multi-PNA+EU's $`68.16 \pm 2.65`$
+  (Egressy et al., Table 2). Re-read in its full text on 2026-11-29.
 
 None of the three changes a decision here:
 - Multi-PNA+EU stays the baseline the compact GNN is distilled from and compared with.
@@ -369,7 +372,7 @@ the exclusivity claim that rested on it.** Round 55 searched properly and found 
 | **PriMed** - Gopalakrishnan et al., *Expert Systems* 42(1):e13283 (online Mar 2023) | Conv(3->8,k3) -> Square -> AvgPool -> FC, **BFV** via Pyfhel/SEAL | **87.58%** | **171.4 s** | $`m = 4096`$ |
 | Al Badawi & Bin Yusof, *BioData Mining* 17:33 (Sep 2024) | RBF-kernel **SVM**, CKKS/OpenFHE | F1 0.80 | 2.09 s | **$`N = 65536`$** |
 | Selvakumar & Senthilkumar, *Sci Rep* (Jul 2025) | 2-layer quantized **FCNN**, TFHE | 81.82% -> 81.81% encrypted | **137.68 s/sample** | - |
-| **Gecko** - Wei et al., arXiv:2608.02378 (Aug 2026), preprint | frozen ResNet50v2 in **plaintext client-side**, then encrypted predictor, CKKS/Lattigo | **87.18%** vs 87.82% plaintext | **413 ms** | conjugate-invariant |
+| **Gecko** - Wei et al., arXiv:2608.02378 (Aug 2026), preprint | frozen MobileNetV3-Small (its biomedical tasks' backbone) in **plaintext client-side**, then an encrypted one-layer predictor, CKKS/Lattigo | **87.18%** vs 87.82% for a plaintext transfer-learning baseline on that backbone (its Table V) | **413 ms** | conjugate-invariant |
 
 **Two corrections, and the second is the one that stings.** PriMed is not a third entry appended to a
 list - it is chronologically **first**, three years before the two that were here. And it *does* perform

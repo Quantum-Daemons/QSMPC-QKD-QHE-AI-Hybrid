@@ -1071,7 +1071,8 @@ Added in Round 18 and previously recorded only in source docstrings.
     and discrete logarithms on P-256 in a few days with 26,000. Read 2026-11-06.
   - Babbush et al., arXiv:2603.28846 (2026-03-30, v2 2026-04-15): the 256-bit elliptic-curve discrete logarithm in minutes on
     fewer than half a million physical qubits, at $`10^{-3}`$ and planar connectivity. Read 2026-11-06.
-  - Pappalardo, Goudarzi, Hertz, Jacinto et al., "Shor's algorithm compiled on cat qubits", arXiv:2610.37839 (v1 2026-10-27,
+  - Pappalardo, Goudarzi, Hertz, Jacinto et al., "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14
+    days", arXiv:2610.37839 (v1 2026-10-27,
     v2 2026-11-19), also IACR ePrint 2026/2665 (CC BY): about 23,000 cat qubits and 3.14 days for RSA-2048 with a 1 us cycle, a
     10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 if the bit-flip time is about
     an hour; secp256k1 with at most 30,000 cat qubits in an hour. Read 2026-11-21.
@@ -1599,7 +1600,8 @@ established is worth keeping, because otherwise it gets re-litigated every round
   replacement and the honest statement is that the demo has not adopted it.
 - **Ivchenko, Khmelev, Kurochkin & Trushechkin, "Security of quantum key distribution with passive
   basis choice and detection-efficiency mismatch for a realistic satellite setup."** arXiv:2608.09793,
-  2026-08-10. Passive-basis-choice BB84 with mismatch across four threshold detectors plus a
+  2026-08-10; v2 (2026-11-05) is the published version, *Entropy* 28(11), 1194 (2026), doi:10.3390/e28111194,
+  and adds a finite-key analysis for collective attacks. Passive-basis-choice BB84 with mismatch across four threshold detectors plus a
   decoy-state adaptation, parameterised on the **Micius satellite to Zvenigorod ground station** link -
   a published real-satellite parameterisation rather than a simulation. The string
   "detection-efficiency mismatch" appears nowhere else in this repository, and the satellite page's
@@ -1886,8 +1888,8 @@ Where a source could not be loaded it is marked and no number is taken from it.
   This entry said the docstring "until now rested on a secondary systematisation (IACR 2026/935) plus
   Park et al.", which was wrong in both halves: Round 31 had already removed the 2026/935 citation
   from that file, and adding this reference in Round 32 did not put ATLAS into the docstring either -
-  so a reference was recorded as the source for a code site it never touched. Contested by
-  **arXiv:2608.00375** (Trimming) below, which carries no experiments.
+  so a reference was recorded as the source for a code site it never touched. A preprint read here as
+  contesting it, **arXiv:2608.00375** (Trimming, below), was withdrawn by its author on 2026-09-09.
 - **Lin and Wu (NTU), "Fine-Grained and Runtime-Configurable Precision for Exact FHE Inference"
   (Tailor).** IACR ePrint 2026/1551, received 2026-07-29, approved 2026-08-03 `[link]`
   URL: https://eprint.iacr.org/2026/1551
@@ -1919,8 +1921,10 @@ Where a source could not be loaded it is marked and no number is taken from it.
   Finite-key phase-error framework carrying leakage about **both basis choice and measurement outcome**,
   requiring only a bound on side-channel state distinguishability, composable with existing
   hardware-imperfection proofs, motivated by detector backflashes and back-reflected Trojan-horse light.
-  **The receiver-side counterpart to Round 31's transmitter-side arXiv:2606.29943**, published the same
-  day as the already-cited 2608.09793 by an overlapping author set. Directly relevant to the
+  It is a proof for BB84 with an ideal single-photon source, decoy states named only as a possible extension
+  (corrected 2026-11-29 on its full text). Round 31's arXiv:2606.29943 (Sixto et al.), with which it shares four
+  authors, covers transmitter and receiver imperfections, detection-efficiency mismatch among them; this paper was
+  posted the same day as the already-cited 2608.09793, with which it shares no author. Directly relevant to the
   `trojan_horse` and `wavelength_trojan` classes in `models/metrics.json`, which simulate receiver
   leakage and cite no security proof for it.
 - **Konteli, Makris, Anastasiou, Tsimvrakidis and Kanellos, "Quantum-Level Crosstalk Characterization of
@@ -1933,8 +1937,11 @@ Where a source could not be loaded it is marked and no number is taken from it.
 
 ### Browser-side inference cost
 
-- **Maczan, "Measuring and Reducing WebGPU Dispatch Overhead for LLM Inference."** arXiv:2608.08730,
-  2026-08-09; accepted to the Fourth UK AI Conference 2026, to appear in PMLR `[link]`
+- **Maczan, "Measuring and Reducing WebGPU Dispatch Overhead for LLM Inference."** arXiv:2608.08730v2,
+  2026-08-11, which carries this title and gives the Fourth UK AI Conference 2026 (PMLR) as its venue. Its v3
+  (2026-10-26) is retitled "Dispatch Overhead, Not Kernel Quality: The Performance Bottleneck in Single-Stream
+  WebGPU LLM Inference" and names two COLM 2026 workshops instead; the method claims below hold in every version
+  (re-read 2026-11-29) `[link]`
   URL: https://arxiv.org/abs/2608.08730
   Sequential-dispatch measurement method; per-dispatch cost is independent of dtype; **at batch size 1
   the limit is dispatch overhead, not kernel quality**. A citable reason why in-tab inference is
@@ -2295,17 +2302,19 @@ what a reviewer would expect a demo to say about the satellite page's timeline d
   `PHYS`/`VIRT` links and `qkd/kme.py` implements GS QKD 014, while
   [`../docs/threat-model.md`](../docs/threat-model.md) had **no classical-control-plane adversary at
   all**. Round 33 adds one there with a resolving condition, so the gap is falsifiable rather than
-  merely noted. The finding to keep in view is that these are flaws in the SPECIFICATIONS this project
-  implements faithfully.
+  merely noted. The paper roots the three flaws in ETSI GS QKD 005, ITU-T FG QIT4N D2.3.1, X.1712 and Y.3803
+  (the quantum-layer and post-processing procedures); GS QKD 014 and 015 appear only in its list of documents
+  reviewed (Appendix A). That the flaws bear on this project's GS QKD 014/015 code is this project's reading,
+  not the paper's (corrected 2026-11-29 on its full text).
 - **Chiang, "Trimming: Decoupling Multiplicative Depth from Modulus Chains in RNS-CKKS via Rational
   Levels."** arXiv:2608.00375, 2026-08-01 `[link]`
   URL: https://arxiv.org/abs/2608.00375
-  Referenced from `src/qsh/models/registry.py` in Round 33; this is the provenance entry.
-  **CRITICAL CAVEAT: it has no experiments, and no number from it may be quoted.** Its abstract ends
-  *"The proposed framework will be further validated through concrete implementation and experimental
-  evaluation"*. It contests the depth-dominance premise of **ATLAS** (arXiv:2607.23478, above) as a
-  **named direction only**, which is exactly how it should be cited: a stated alternative to a
-  measured claim is not a counter-measurement.
+  **WITHDRAWN by its author on 2026-09-09** (v2; its comment says the idea may not be feasible, because of
+  possible bugs or errors in the implementation; re-read on arXiv on 2026-11-29). Referenced from
+  `src/qsh/models/registry.py` from Round 33 as a direction against **ATLAS** (arXiv:2607.23478, above)'s
+  depth-dominance premise, a reading that was this project's own, since the paper never names ATLAS; the
+  docstring now records the withdrawal instead, as `references/research-sweep-2026-11.md` treats withdrawn
+  papers. It never had experiments, and no number from it was or may be quoted.
 - **Bian, Choe, Kim and Lee**, IACR ePrint 2026/2490 (2026-10), to appear at IEEE S&P 2027 `[link]`
   URL: https://eprint.iacr.org/2026/2490
   Theory: a malicious evaluator holding the public coefficient-to-slot keys reacts to a client's 1-bit accept or reject.
@@ -2822,7 +2831,7 @@ The page's trained QCNN ran on plaintext features and said so. These are the sou
 - **Altman, Blanusa, von Niederhausern, Egressy, Anghel and Atasu, NeurIPS 2023 Datasets and Benchmarks.** Table 2 on HI-Small: GIN 28.70, GIN+EU 47.73, PNA 56.77, GFP+LightGBM 62.86, GFP+XGBoost 63.23. Figure 1 shows transactions in tabular and graph form and Figure 2 the eight laundering patterns modelled.
 - **Egressy, von Niederhausern, Blanusa, Altman, Wattenhofer and Atasu, AAAI 2024, arXiv:2306.11586.** Table 2 on AML Small HI: Multi-PNA+EU $`68.16 \pm 2.65`$. This is the architecture of the registry's `finance_aml.gnn`, trained here and published since Round 86, card, whose official code is `IBM/Multi-GNN` (Apache-2.0).
 - **Bilgi, Mutluergil, Yildirim, Atasu and Savas, arXiv:2610.18054v2 (14 Oct 2026).** A GNN on IBM AML under CKKS, on HEonGPU with $`N = 65536`$ and bootstrapping: Table 2 plaintext minority-class F1 on Small-HI $`63.72 \pm 1.86`$, hidden dimension 16, 64 and 128 at 57.20, 63.72 and 65.09 (Table 4); 5.31 s per transaction on an RTX 5090, and the FHE and plaintext decisions agree on 99.25 percent of 2,000 seed edges. The nearest published work to private AML inference; it needs the graph and a GPU, and this page's model needs neither.
-- **Literature on the MLP's shape:** QUOTIENT (Agrawal et al., CCS 2019) 2 x 124 on tabular data; Wodzinski et al., arXiv:2611.02856, a pyramid $`[h, \lfloor h/2 \rfloor]`$ on clinical tabular data. **Search negative, 2026-11-09:** no paper found runs a trained MLP on finance tabular data under a CKKS and MPC hybrid.
+- **Literature on the MLP's shape:** QUOTIENT (Agrawal et al., CCS 2019) 2 x 124 on tabular data; Wodzinski and Szczerbiak, arXiv:2611.02856, a pyramid $`[h, \lfloor h/2 \rfloor]`$ on clinical tabular data. **Search negative, 2026-11-09:** no paper found runs a trained MLP on finance tabular data under a CKKS and MPC hybrid.
 
 ## Model-explanation figures (Round 86), read at primary source 2026-11-09
 
