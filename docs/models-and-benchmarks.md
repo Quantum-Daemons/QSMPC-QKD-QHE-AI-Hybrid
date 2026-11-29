@@ -827,7 +827,10 @@ its own, so no result changes a page.
   69 rows as the ridge), and in a worker the stretch takes 3.0 s under A2 and 4.6 s under B against the page's ridge
   path's 22.1 s, so criteria 3 and 4 hold. By the pre-registration the page keeps the ridge: the square network gains
   the teacher's last event but forecasts worse than the student it would replace, though still better than the teacher
-  (0.3045) and persistence (0.3514).
+  (0.3045) and persistence (0.3514). On the validation months it also follows the teacher less closely than the ridge
+  does: its best validation MSE against the teacher's forecasts is 0.026 to 0.053 over the seeds, against the ridge's
+  0.0097, and in four of the five seeds the MSE rose again after its lowest epoch (3 to 6) within the 10 allowed.
+  Whether a longer or slower schedule would close that is not tested here; it would need a pre-registration of its own.
 - **The 5G-NIDD federation card**
   ([`references/telecom-nidd-federated-square-preregistration.md`](../references/telecom-nidd-federated-square-preregistration.md);
   `scripts/check_telecom_nidd_federated_square.py`; `docs/measurements/telecom-nidd-federated-square-2026-11-29.json`).

@@ -104,7 +104,8 @@ station, so training on one station and testing on the other is the capture-disj
 owner's choices for the re-run (2026-11-27), to be pre-registered before any model is fitted: the cross-station split;
 the six columns removed, with `sTtl` and `dTtl` tested by putting them back (TTL is a known shortcut, Jacobs et al.,
 CCS 2022), after a single-feature check before any training; LEAF's split as a secondary protocol, for comparability
-with its Table 1; and a cross-dataset test on NetsLab-5GORAN-IDD (CC BY 4.0), its download asked for separately. No
+with its Table 1; and a cross-dataset test on NetsLab-5GORAN-IDD (CC BY 4.0), its download asked for separately (the
+CSV turned out to be fetched already, on 2026-11-25, its MD5 checked; the re-run's figures are above). No
 2025-2026 privacy-preserving intrusion-detection paper found pairs homomorphic encryption, MPC or secure aggregation
 with a leakage-aware split; the page's two cards state the limits meanwhile (the owner's choice of 2026-11-27).
 
