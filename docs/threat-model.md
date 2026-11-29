@@ -573,7 +573,8 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   security-patch path. That does not make the protocol wrong or the measurements false, and nothing
   here is being withdrawn; it means the tier carried an unmaintained-upstream risk. The CKKS tier
   carries a related one: `node-seal` 7.0.0, still its newest release, is aligned with Microsoft SEAL
-  4.1.2 (2024), and upstream SEAL is at 4.7.2 (2026-10-28), past 4.4.0's critical security update
+  4.1.2 (2024), and upstream SEAL is at 4.7.3 (2026-11-28; its one change is a BGV fix, issue #768, and this project
+  runs SEAL's CKKS and BFV only), past 4.4.0's critical security update
   (`docs/development.md`). **The residual risk, with versions (Round 86, review PI-2).** The browser
   runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL 0.3.18, the version `requirements.lock` names,
   which bundles SEAL 4.3.3, and a development environment may still hold TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL

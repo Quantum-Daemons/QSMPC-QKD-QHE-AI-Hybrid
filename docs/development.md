@@ -302,7 +302,9 @@ is self-audited and carries no side-channel protection, so this is conformance e
 production assurance. Also `node-seal` 7.0.0, which bundles **Microsoft
 SEAL 4.1.2**. Verified 2026-10-30: node-seal 7.0.0 (2025-11-08) is still the newest node-seal on npm,
 so this is not a stale pin here - but the gap to upstream SEAL is wide and widening: Microsoft SEAL
-is at **4.7.2 (2026-10-28)**. node-seal's main branch merged SEAL 4.7.2 on 2026-10-31 (PR #168; its
+is at **4.7.3 (2026-11-28)**, whose one change fixes BGV addition and subtraction of ciphertexts with different
+correction factors (issue #768, read on GitHub on 2026-11-29); this project uses SEAL's CKKS and BFV only (its BGV
+is Lattigo's), so 4.7.3 moves no exposure here. node-seal's main branch merged SEAL 4.7.2 on 2026-10-31 (PR #168; its
 `CHANGES.md` names the release 7.1.0, which also rejects NaN and infinities at CKKS encode and
 renames `jsArrayFromVecModulus` and `correctionFactor`, neither of which `clientFHE.ts` calls); npm
 still served 7.0.0 on 2026-11-24 (`npm view node-seal`). `bash scripts/audit_deps.sh seal`, which the audit workflow runs
