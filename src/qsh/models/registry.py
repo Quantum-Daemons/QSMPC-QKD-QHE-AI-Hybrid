@@ -40,14 +40,10 @@ Every use case has up to three model tiers, and the *relationship between them* 
                    Round 31 had already removed that citation from this file - a reference added for a
                    code site that was never updated to use it.
 
-                   And it is contested. Trimming (arXiv:2608.00375, 2026-08-01) argues depth is
-                   constrained by the modulus-chain structure and can be decoupled from it via an
-                   auxiliary chain and rational levels. No number from it is quoted anywhere in this
-                   project and none should be: it presents no experiments, closing with the statement
-                   that the framework "will be further validated through concrete implementation and
-                   experimental evaluation". Its v2 (2026-09-09) adds the author's own comment that
-                   the idea may not be feasible, because of possible implementation bugs or errors. It is
-                   recorded as a direction its author now doubts, not as a result.
+                   A preprint that argued depth could be decoupled from the modulus chain, Trimming
+                   (arXiv:2608.00375, 2026-08-01, no experiments), was withdrawn by its author on
+                   2026-09-09 (its v2), so it is not cited as a direction any more; it never named
+                   ATLAS, and reading it against ATLAS was this project's own.
   T2 ``industry``  the real literature model for that industry, trained locally and published to
                    the Hugging Face Hub as safetensors + ONNX (fp32 server / int8 browser).
   T3 ``large``     models too big to run under encryption at all — served remotely or in-browser

@@ -9,7 +9,7 @@
    "scorable": true,
    "labels": {
     "follow_address_pairs": true,
-    "attack_message_in_malicious": 0.9917,
+    "attack_message_in_malicious": 0.991667,
     "attack_message_in_normal": 0.0,
     "attack_message": "PFCPSessionEstablishmentRequest_counter",
     "consistent_with_the_attack": true
@@ -17,19 +17,19 @@
    "flows": 486,
    "malicious": 120,
    "teacher_auc": {
-    "mean": 0.6508,
-    "min": 0.6508,
-    "max": 0.6508
+    "mean": 0.65082,
+    "min": 0.650774,
+    "max": 0.650842
    },
    "teacher_detection_rate": 0.015,
-   "teacher_false_positive_rate": 0.3393,
-   "student_auc": 0.0111,
+   "teacher_false_positive_rate": 0.339344,
+   "student_auc": 0.011066,
    "student_auc_ci95": [
     0.0,
-    0.0307
+    0.030727
    ],
-   "student_detection_rate": 0.0083,
-   "student_false_positive_rate": 0.3333
+   "student_detection_rate": 0.008333,
+   "student_false_positive_rate": 0.333333
   },
   {
    "attack": "session deletion",
@@ -45,19 +45,19 @@
    "flows": 403,
    "malicious": 129,
    "teacher_auc": {
-    "mean": 0.6624,
-    "min": 0.6241,
-    "max": 0.6955
+    "mean": 0.662446,
+    "min": 0.624088,
+    "max": 0.695524
    },
-   "teacher_detection_rate": 0.3814,
-   "teacher_false_positive_rate": 0.0555,
-   "student_auc": 0.9705,
+   "teacher_detection_rate": 0.381395,
+   "teacher_false_positive_rate": 0.055474,
+   "student_auc": 0.970548,
    "student_auc_ci95": [
-    0.9509,
-    0.9867
+    0.950911,
+    0.986711
    ],
-   "student_detection_rate": 0.1473,
-   "student_false_positive_rate": 0.0219
+   "student_detection_rate": 0.147287,
+   "student_false_positive_rate": 0.021898
   },
   {
    "attack": "session modification, DROP flag",
@@ -65,7 +65,7 @@
    "scorable": true,
    "labels": {
     "follow_address_pairs": true,
-    "attack_message_in_malicious": 0.0154,
+    "attack_message_in_malicious": 0.015385,
     "attack_message_in_normal": 1.0,
     "attack_message": "PFCPSessionModificationRequest_counter",
     "consistent_with_the_attack": false
@@ -73,19 +73,19 @@
    "flows": 264,
    "malicious": 129,
    "teacher_auc": {
-    "mean": 0.9999,
-    "min": 0.9998,
+    "mean": 0.999943,
+    "min": 0.99977,
     "max": 1.0
    },
-   "teacher_detection_rate": 0.7473,
+   "teacher_detection_rate": 0.747287,
    "teacher_false_positive_rate": 0.0,
-   "student_auc": 0.9927,
+   "student_auc": 0.992707,
    "student_auc_ci95": [
-    0.9769,
+    0.976891,
     1.0
    ],
-   "student_detection_rate": 0.907,
-   "student_false_positive_rate": 0.0074
+   "student_detection_rate": 0.906977,
+   "student_false_positive_rate": 0.007407
   },
   {
    "attack": "session modification, DUPL flag",
@@ -93,7 +93,7 @@
    "scorable": true,
    "labels": {
     "follow_address_pairs": true,
-    "attack_message_in_malicious": 0.0082,
+    "attack_message_in_malicious": 0.008197,
     "attack_message_in_normal": 1.0,
     "attack_message": "PFCPSessionModificationRequest_counter",
     "consistent_with_the_attack": false
@@ -105,15 +105,15 @@
     "min": 1.0,
     "max": 1.0
    },
-   "teacher_detection_rate": 0.5901,
+   "teacher_detection_rate": 0.590083,
    "teacher_false_positive_rate": 0.0,
-   "student_auc": 0.9973,
+   "student_auc": 0.997306,
    "student_auc_ci95": [
-    0.9915,
+    0.991541,
     1.0
    ],
-   "student_detection_rate": 0.4215,
-   "student_false_positive_rate": 0.0027
+   "student_detection_rate": 0.421488,
+   "student_false_positive_rate": 0.00274
   }
  ],
  "audit": {

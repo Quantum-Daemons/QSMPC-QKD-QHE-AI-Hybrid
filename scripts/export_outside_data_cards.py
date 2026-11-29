@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The page files for three checks against outside data (Round 86, batch 13; the owner's choice of 2026-11-28 to show
 them): the BreastMNIST models on BUS-BRA (medical page), SatQuMA's key lengths recomputed (satellite page), and a PFCP
-attack detector on attack days it never saw (telecom page).
+attack detector on attack days it never saw (telecom page); and, from batch 16 (the owner's choice of 2026-11-29), three
+more 5G-core PFCP datasets audited (telecom page).
 
 Each file is built from its committed record only, keeps aggregate figures, and carries its dataset's credit; no image,
 flow, row or per-patient figure is shipped. `--check` compares each page file with what this would write.
@@ -27,11 +28,16 @@ SATQKD_B_PRIME = MEAS / "satellite-satqkd-key-length-b-prime-2026-11-28.json"
 SATQKD_B_DOUBLE_PRIME = MEAS / "satellite-satqkd-key-length-b-double-prime-2026-11-28.json"
 PFCP = MEAS / "telecom-pfcp-held-out-day-2026-11-29.json"
 PFCP_AUDIT = MEAS / "telecom-pfcp-audit-app-layer-normal-only-2026-11-29.json"
+ATTACKS5G = MEAS / "telecom-5g-attacks-pfcp-2026-11-29.json"
+SAGE5GC = MEAS / "telecom-sage5gc-own-code-2026-11-29.json"
+CTD5G_HEADER = MEAS / "telecom-ctd5g-pfcp-structure-header-2026-11-29.json"
+CTD5G_STRUCTURE = MEAS / "telecom-ctd5g-pfcp-structure-2026-11-29.json"
 
 OUT = {
     "busbra": REPO / "web" / "public" / "data" / "medical" / "busbra_external.json",
     "satqkd": REPO / "web" / "public" / "data" / "satellite" / "satqkd_check.json",
     "pfcp": REPO / "web" / "public" / "data" / "telecom" / "pfcp_held_out_day.json",
+    "pfcp_datasets": REPO / "web" / "public" / "data" / "telecom" / "pfcp_datasets_audit.json",
 }
 
 LABELS = {
@@ -50,8 +56,8 @@ RUNS = {
 }
 
 
-def r4(v: float | None) -> float | None:
-    return None if v is None else round(float(v), 4)
+def r6(v: float | None) -> float | None:
+    return None if v is None else round(float(v), 6)
 
 
 def busbra() -> dict:
@@ -62,12 +68,12 @@ def busbra() -> dict:
     for key, m in r["models"].items():
         b, t = m["busbra"], m["breastmnist_test_same_graph"]
         w = br["whole"][key]
-        models.append({"key": key, "label": LABELS[key], "breastmnist_auc": r4(t["auc"]), "busbra_auc": r4(b["auc"]),
-                       "breast_auc": r4(w["auc"]), "breast_auc_ci95": [r4(x) for x in w["auc_ci95"]],
-                       "busbra_auc_ci95": [r4(x) for x in b["auc_ci95"]], "busbra_auprc": r4(b["auprc"]),
-                       "busbra_accuracy": r4(b["accuracy"]),
+        models.append({"key": key, "label": LABELS[key], "breastmnist_auc": r6(t["auc"]), "busbra_auc": r6(b["auc"]),
+                       "breast_auc": r6(w["auc"]), "breast_auc_ci95": [r6(x) for x in w["auc_ci95"]],
+                       "busbra_auc_ci95": [r6(x) for x in b["auc_ci95"]], "busbra_auprc": r6(b["auprc"]),
+                       "busbra_accuracy": r6(b["accuracy"]),
                        "malignant_detected": b["confusion_rows_true_cols_predicted_malignant_benign"][0][0],
-                       "per_device_auc": {d: r4(v["auc"]) for d, v in m["per_device"].items() if not v.get("counts_only")}})
+                       "per_device_auc": {d: r6(v["auc"]) for d, v in m["per_device"].items() if not v.get("counts_only")}})
     ckks = {"student": r["models"]["medical_fl.student"]["ckks"]["page_context"],
             "square_student": r["models"]["medical_fl.square_student"]["ckks"]}
     bs = br["arm_s"]["ckks"]
@@ -82,11 +88,11 @@ def busbra() -> dict:
                               "CC BY 4.0; descriptor Scientific Data 11:148 (2024), doi:10.1038/s41597-024-02984-z")}
     bc = json.loads(BUSI_CROPS.read_text())
     crops = {"preregistration": bc["preregistration"]["file"], "record": str(BUSI_CROPS.relative_to(REPO)),
-             "students": {k: {"busbra_crops_auc_mean": r4(v["over_seeds"]["busbra"]["mean"]),
-                              "breast_crops_auc_mean": r4(v["over_seeds"]["breast"]["mean"]),
-                              "breastmnist_whole_frames_auc_mean": r4(v["over_seeds"]["breastmnist_test"]["mean"]),
-                              "published_busbra_crops_auc": r4(v["published_on_the_same_crops"]["busbra"]["auc"]),
-                              "published_breast_crops_auc": r4(v["published_on_the_same_crops"]["breast"]["auc"]),
+             "students": {k: {"busbra_crops_auc_mean": r6(v["over_seeds"]["busbra"]["mean"]),
+                              "breast_crops_auc_mean": r6(v["over_seeds"]["breast"]["mean"]),
+                              "breastmnist_whole_frames_auc_mean": r6(v["over_seeds"]["breastmnist_test"]["mean"]),
+                              "published_busbra_crops_auc": r6(v["published_on_the_same_crops"]["busbra"]["auc"]),
+                              "published_breast_crops_auc": r6(v["published_on_the_same_crops"]["breast"]["auc"]),
                               "criteria_held": all(v["criteria"].values())}
                           for k, v in bc["students"].items()}}
     return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
@@ -118,14 +124,14 @@ def satqkd() -> dict:
         s, o = x["satquma"], x["this_project"]
         v = variants[(x["file"], x["dt_s"])]
         rows.append({"file": x["file"], "half_window_s": x["dt_s"], "satquma_key": s["key"], "this_project_key": round(o["key"]),
-                     "key_ratio": r4(x["key_ratio"]), "key_basis_count_ratio": r4(x["key_basis_count_ratio"]),
-                     "satquma_phase_error": r4(s["phase_error"]), "this_project_phase_error": r4(o["phase_error"]),
+                     "key_ratio": r6(x["key_ratio"]), "key_basis_count_ratio": r6(x["key_basis_count_ratio"]),
+                     "satquma_phase_error": r6(s["phase_error"]), "this_project_phase_error": r6(o["phase_error"]),
                      # Check B'' (the second addendum): SatQuMA's differences added one at a time, each a ratio to its key.
-                     "with_cap_key_ratio": r4(v["a"]["key_ratio"]),
-                     "with_cap_and_satellite_statistics_key_ratio": r4(v["b"]["key_ratio"]),
-                     "with_cap_statistics_and_slots_key_ratio": r4(v["c"]["key_ratio"]),
-                     "with_cap_statistics_and_slots_key_basis_count_ratio": r4(v["c"]["key_basis_count_ratio"]),
-                     "with_cap_statistics_and_slots_phase_error": r4(v["c"]["phase_error"])})
+                     "with_cap_key_ratio": r6(v["a"]["key_ratio"]),
+                     "with_cap_and_satellite_statistics_key_ratio": r6(v["b"]["key_ratio"]),
+                     "with_cap_statistics_and_slots_key_ratio": r6(v["c"]["key_ratio"]),
+                     "with_cap_statistics_and_slots_key_basis_count_ratio": r6(v["c"]["key_basis_count_ratio"]),
+                     "with_cap_statistics_and_slots_phase_error": r6(v["c"]["phase_error"])})
     return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
             "preregistration": a["preregistration"]["file"], "addenda": [b["addendum"]["file"], c["addendum"]["file"]],
             "records": [str(SATQKD.relative_to(REPO)), str(SATQKD_B_PRIME.relative_to(REPO)),
@@ -157,7 +163,7 @@ def pfcp() -> dict:
         a = audit[run]
         share = a["app"]["attack_counter"]["share_non_zero_per_label"]
         labels = {"follow_address_pairs": a["cic"]["share_whose_label_is_their_address_pairs_majority"] == 1.0,
-                  "attack_message_in_malicious": r4(share.get("Malicious")), "attack_message_in_normal": r4(share.get("Normal")),
+                  "attack_message_in_malicious": r6(share.get("Malicious")), "attack_message_in_normal": r6(share.get("Normal")),
                   "attack_message": a["app"]["attack_counter"]["column"]}
         labels["consistent_with_the_attack"] = bool(labels["attack_message_in_malicious"] > labels["attack_message_in_normal"])
         if not v.get("scorable"):
@@ -166,11 +172,11 @@ def pfcp() -> dict:
         s, t = v["student"], v["teacher"]
         days.append({"attack": attack, "date": day, "scorable": True, "labels": labels, "flows": v["held_out_rows"],
                      "malicious": v["held_out_malicious"],
-                     "teacher_auc": {k: r4(t["auc"][k]) for k in ("mean", "min", "max")},
-                     "teacher_detection_rate": r4(t["detection_rate"]["mean"]),
-                     "teacher_false_positive_rate": r4(t["false_positive_rate"]["mean"]),
-                     "student_auc": r4(s["auc"]), "student_auc_ci95": [r4(x) for x in s["auc_ci95"]],
-                     "student_detection_rate": r4(s["detection_rate"]), "student_false_positive_rate": r4(s["false_positive_rate"])})
+                     "teacher_auc": {k: r6(t["auc"][k]) for k in ("mean", "min", "max")},
+                     "teacher_detection_rate": r6(t["detection_rate"]["mean"]),
+                     "teacher_false_positive_rate": r6(t["false_positive_rate"]["mean"]),
+                     "student_auc": r6(s["auc"]), "student_auc_ci95": [r6(x) for x in s["auc_ci95"]],
+                     "student_detection_rate": r6(s["detection_rate"]), "student_false_positive_rate": r6(s["false_positive_rate"])})
     return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
             "preregistration": r["preregistration"]["file"], "record": str(PFCP.relative_to(REPO)), "days": days,
             "audit": {"preregistration": json.loads(PFCP_AUDIT.read_text())["preregistration"]["file"],
@@ -182,12 +188,90 @@ def pfcp() -> dict:
             "modifications": "figures computed from the dataset's UPF flows by the pre-registered check; no flow is shipped"}
 
 
+#: The three datasets' credits, each with where it is downloaded, its citation and its licence.
+PFCP_DATASET_CREDITS = {
+    "5g_attacks": {"dataset": "5G-Attacks", "licence": "Apache-2.0", "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+                   "download": "https://github.com/clem272001/5G-Attacks",
+                   "citation": "5G-Attacks, three tshark exports of an Open5GS core with its labelling script, "
+                               "github.com/clem272001/5G-Attacks at commit 9d0dac9d012e8635c353a785ace2dc9ce40b8968"},
+    "sage5gc": {"dataset": "SAGE-5GC", "licence": "MIT", "licence_url": "https://opensource.org/license/mit",
+                "download": "https://github.com/pralab/sage-5gc",
+                "citation": "C. Manca, C. Scano, G. Piras, F. Brau, M. Pintor and B. Biggio, 'SAGE-5GC: Security-Aware "
+                            "Guidelines for Evaluating Anomaly Detection in the 5G Core Network', arXiv:2602.03596v3 "
+                            "(ITASEC 2026); code and data github.com/pralab/sage-5gc at commit "
+                            "792012807b56b1eb68df6b6e55a2aacfc51747f8"},
+    "ctd5g": {"dataset": "CTD5G", "licence": "GPL-3.0-or-later", "licence_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+              "download": "https://zenodo.org/records/15853959",
+              "citation": "T. Hoger, P. Owezarski and D. Durand Nauze, CTD5G, Zenodo 15853959, version 1.0 (2025-07-10)"},
+}
+
+
+def pfcp_datasets() -> dict:
+    """Three more 5G-core PFCP datasets and what their detectors may be reading: each figure from its committed record."""
+    a = json.loads(ATTACKS5G.read_text())
+    lengths: dict = {}
+    for cap in a["arm_a_audit"].values():
+        for cls, d in cap["ip_header_length_per_class"].items():
+            for length, n in d.items():
+                lengths.setdefault(cls, {}).setdefault(length, 0)
+                lengths[cls][length] += n
+    attack_classes = {"0": "flood", "1": "session deletion", "2": "session modification", "5": "UPF PDN-0 fault"}
+    sage_split = a["arm_p_packet_level"]["S-SAGE"]["feature_sets"]
+
+    def mean(e: dict) -> float:
+        return e["auc"]["mean"] if isinstance(e["auc"], dict) else e["auc"]
+
+    split = {fs: {m: r6(mean(sage_split[fs]["tests"]["test"][m])) for m in ("iforest", "hbos", "knn")}
+             for fs in ("F-SAGE", "F-noIP")}
+    s = json.loads(SAGE5GC.read_text())
+    arms = {k: {m: r6(v["models"][m]["roc_auc"]) for m in ("HBOS", "IForest", "KNN")} for k, v in s["arms"].items()}
+    h = json.loads(CTD5G_HEADER.read_text())
+    combos = h["header_combinations"]
+    requests_from = sum(v["packets"] for kind in combos.values() for v in kind["from_attacker"].values())
+    mp_from = sum(n for kind in combos.values() for v in kind["from_attacker"].values()
+                  for f, n in v["flags"] if f["mp"] == 1)
+    benign_requests = {}
+    for kind in combos.values():
+        for mt, v in kind["from_attacker"].items():
+            if mt in ("50", "52", "54"):
+                benign_requests[mt] = {"packets": sum(n for _, n in v["benign_flags_of_this_type"]),
+                                       "with_mp": sum(n for f, n in v["benign_flags_of_this_type"] if f["mp"] == 1)}
+    det_a = h["detection_by_direction"]["A_type_and_flags"]
+    return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
+            "five_g_attacks": {
+                "preregistration": a["preregistration"]["file"], "record": str(ATTACKS5G.relative_to(REPO)),
+                "attack_packets_28_byte_header": sum(lengths[c].get("28", 0) for c in attack_classes),
+                "attack_packets_other_header": sum(n for c in attack_classes for k, n in lengths[c].items() if k != "28"),
+                "benign_packets_20_byte_header": lengths["-1"].get("20", 0),
+                "benign_packets_other_header": sum(n for k, n in lengths["-1"].items() if k != "20"),
+                "sage_split_auc_with_ip": split["F-SAGE"], "sage_split_auc_without_ip": split["F-noIP"]},
+            "sage5gc_own_code": {
+                "preregistration": s["preregistration"]["file"], "record": str(SAGE5GC.relative_to(REPO)),
+                "reported_auc_with_robust_scaler": s["sage5gc"]["reported_auc_with_robust_scaler"],
+                "as_published": arms["P1_as_published"], "ip_dropped_after_imputation": arms["P2_ip_dropped_after_imputation"],
+                "ip_dropped_before_imputation": arms["P3_ip_dropped_before_imputation"],
+                "selection": "each detector's parameters chosen by the AUC of its binary predictions on a validation "
+                             "half of the test pool, attacks included"},
+            "ctd5g": {
+                "preregistration": h["preregistration"]["file"], "post_hoc": h["preregistration"]["post_hoc"],
+                "record": str(CTD5G_HEADER.relative_to(REPO)), "structure_record": str(CTD5G_STRUCTURE.relative_to(REPO)),
+                "attacker_requests": requests_from, "attacker_requests_with_mp": mp_from,
+                "benign_requests_by_type": benign_requests,
+                "type_and_flags_detection_from_attacker": sorted({round(v["from_attacker"]["detection_rate"], 4)
+                                                                  for cap in det_a.values() for v in cap["per_type"].values()}),
+                "type_and_flags_false_positive_rate": sorted({round(cap["false_positive_rate"], 4) for cap in det_a.values()})},
+            "attribution": PFCP_DATASET_CREDITS,
+            "modifications": "figures computed by this project's pre-registered checks, the CTD5G header counts by a post-hoc "
+                             "addendum; no packet, address, row or file "
+                             "from any of the three is shipped"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="exit 1 if a page file is not what this writes")
     args = ap.parse_args()
     bad = 0
-    for name, build in (("busbra", busbra), ("satqkd", satqkd), ("pfcp", pfcp)):
+    for name, build in (("busbra", busbra), ("satqkd", satqkd), ("pfcp", pfcp), ("pfcp_datasets", pfcp_datasets)):
         text = json.dumps(build(), indent=1) + "\n"
         path = OUT[name]
         if args.check:

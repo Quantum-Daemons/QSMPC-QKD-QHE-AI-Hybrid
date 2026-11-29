@@ -57,6 +57,9 @@ AGGREGATES = {
     # The federation of 5G-NIDD's two base stations (Round 86, batch 6; the owner's choice of 2026-11-26): figures computed
     # from 5G-NIDD beside the fitted numbers, and each shipped held-out flow's station.
     "telecom_nidd/federated.json": "5G-NIDD",
+    # Three more 5G-core PFCP datasets audited (Round 86, batches 14 and 15; shown on the owner's choice of 2026-11-29):
+    # figures only, one credit per dataset.
+    "telecom/pfcp_datasets_audit.json": "5G-Attacks, SAGE-5GC and CTD5G",
     # Round 86's batch 8, the owner's choices of 2026-11-27: four pre-registered results, figures only, each crediting its corpus.
     "satellite/jinan1_pass_v2.json": "Jinan-1 source data (Li et al.)",
     "telecom_nidd/dirichlet.json": "5G-NIDD",

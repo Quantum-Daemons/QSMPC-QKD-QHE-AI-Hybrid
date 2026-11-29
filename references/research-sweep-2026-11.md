@@ -9,7 +9,7 @@ read at its origin (the arXiv API and abstract page, the IACR ePrint record, the
 
 | Source | What it states | Use |
 |---|---|---|
-| Pappalardo, Goudarzi, Hertz, Jacinto et al., "Shor's algorithm compiled on cat qubits", arXiv:2610.37839 (v1 2026-10-27, v2 2026-11-19), IACR ePrint 2026/2665 (CC BY) | RSA-2048 with about 23,000 cat qubits in 3.14 days, at a 1 us cycle, a 10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 with a bit-flip time of about an hour; secp256k1 with at most 30,000 cat qubits in an hour; RSA-2048 in 1.25 hours on about 611,000 | Cited on `/value` |
+| Pappalardo, Goudarzi, Hertz, Jacinto et al., "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days", arXiv:2610.37839 (v1 2026-10-27, v2 2026-11-19), IACR ePrint 2026/2665 (CC BY) | RSA-2048 with about 23,000 cat qubits in 3.14 days, at a 1 us cycle, a 10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 with a bit-flip time of about an hour; secp256k1 with at most 30,000 cat qubits in an hour; RSA-2048 in 1.25 hours on about 611,000 | Cited on `/value` |
 | Webster, Berent, Chandra, Hockings et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2 2026-05-05) | RSA-2048 with fewer than 100,000 physical qubits on quantum LDPC codes, at a $`10^{-3}`$ error rate, a 1 us cycle and a 10 us reaction time | Cited on `/value`: a 2026 estimate the card had left out while it said "Two 2026 preprints" |
 | Xue and Covey, arXiv:2605.03951 (2026-05-05) | RSA-2048 on a half-million-qubit modular atomic processor, in 16 percent more time than one module | Read, not cited: a distribution result, not a lower count |
 
@@ -31,8 +31,8 @@ detection. It stays, as the result on a different problem.
 
 | Source | What it states | Use |
 |---|---|---|
-| Losavio, Fenoglio, Gjoreski and Langheinrich, "Pricing Cross-Bank Context in Federated Anti-Money Laundering", arXiv:2610.35996 (ICAIF 2026 workshop, non-archival) | On HI-Small, across six GNN backbones and up to 32 silos, the transactions both banks already record give the largest gain; two counts per remote account stay useful under strong privacy, while the noise that protects shared GNN states erases their value | Read, not cited on a page: federated detection, where the finance page's DP protects one published count |
-| Shahbazi et al., arXiv:2609.37155 (2026-09-29) | A GATv2 variant on HI-Small at AUPRC 64.85 and "best F1" 68.42 | Read, not cited: the abstract does not say how the threshold for the best F1 was chosen |
+| Losavio, Fenoglio, Gjoreski and Langheinrich, "Pricing Cross-Bank Context in Federated Anti-Money Laundering", arXiv:2610.35996 (ICAIF 2026 workshop, non-archival) | On HI-Small, across six GNN backbones and up to 32 silos, the transactions both banks already record give the largest gain. In its controlled synthetic studies, one protected count per account stays useful "even under strong privacy protection", while the noise that protects shared GNN states erases their value; HI-Small's two counts are not tested under protection (re-read 2026-11-29) | Read, not cited on a page: federated detection, where the finance page's DP protects one published count |
+| Shahbazi et al., arXiv:2609.37155 (2026-09-29) | A GATv2 variant on HI-Small at AUPRC 64.85 and "best F1" 68.42, on a chronological 70/15/15 split | Read, not cited: its best F1 is the maximum of a threshold sweep on the test split (its Eq. 32, read in the full text on 2026-11-29) |
 | IACR ePrint 2026/2879 (2026-11-12, CC BY) | MPC across institutions for systemic portfolio analysis (1 to 4 minutes) and repair (2.6 to 8.8 hours; 13 to 21 minutes federated) on public portfolios | Read, not cited: cross-institution MPC in finance, not AML |
 
 MEGA v3 (TMLR 08/2026, Multi-FraudGT at 75.81) was already in `docs/findings.md`.

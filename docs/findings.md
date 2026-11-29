@@ -35,7 +35,7 @@ they are one item each rather than independent gaps:
 | residual | condition that closes it |
 |---|---|
 | **PQ-OPRF PSI + identifiable abort** | Name the browser-loadable library that supplies each, at the point where it is claimed. The non-linear 2PC layer **already runs a protocol designed for malicious security** - Polytune implements WRK17b multi-party authenticated garbling (Wang-Ranellucci-Katz, CCS 2017), secure against malicious adversaries controlling all but one party. Whether this pre-release implementation achieves that between hosts is open: the Round 68 and Round 72 reviews in `docs/threat-model.md` record a gap in the proof of its OT extension's check (upstream #63) and a check whose challenge is fixed earlier than the protocol specifies, so nothing here claims malicious security between hosts - so what is missing is these two primitives specifically: a post-quantum, malicious-secure OPRF for the PSI, which today is a semi-honest OPRF over ristretto255 ([what each step protects](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)), and **identifiable** abort, which authenticated garbling does not provide. |
-| **Hardware QKD field test** | A boundary of the deliverable, not a gap in it: no QKD device exists here and there is no browser API for one. If a characterised link ever exists, the first thing published is the **measured QBER against `qkd/decoy_reference.py`'s prediction for the same link budget** - and that is also the round in which the 2026 finite-key proofs (arXiv:2606.29943, arXiv:2608.09674) replace Ma et al. (2005), because it is the round their device inputs exist. |
+| **Hardware QKD field test** | A boundary of the deliverable, not a gap in it: no QKD device exists here and there is no browser API for one. If a characterised link ever exists, the first thing published is the **measured QBER against `qkd/decoy_reference.py`'s prediction for the same link budget** - and that is also the round in which the 2026 finite-key proofs replace Ma et al. (2005): arXiv:2606.29943 directly, and arXiv:2608.09674, a single-photon-source proof, only once combined with a decoy-state analysis; it is the round their device inputs exist. |
 | **Larger fault-tolerant QHE** | `t_count()` is a labelled Solovay-Kitaev **estimate** of a fault-tolerant deployment's cost. Replace it with an executed count when a backend exposing logical, error-corrected qubits is addressable from PennyLane. |
 | **Production bootstrapping throughput** | OpenFHE's `EvalBootstrap` runs here (one bootstrap, 6.2 to 7.7 s at ring dimension 65536 on OpenFHE 1.6.1), but that is a single-ciphertext timing, not a throughput. Publish a throughput figure when a batched bootstrapping benchmark runs end to end, on the CPU path or on HEonGPU through this project's binding (`native/heongpu_py`). |
 
@@ -283,6 +283,21 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   CTD5G structure check's set A moved from 0.50 to 0.75, where most scores tie
   (`docs/measurements/auc-ties-correction-2026-11-29.json`). No page figure moved. Recommendation: an AUC is computed by scikit-learn or by midranks, never by ordinal ranks, which
   `tests/test_r86_auc_ties_count_half.py` now enforces in `scripts/` and `src/`; a detection rate is read beside it.
+- **Every HE parameter set the code uses is within the post-quantum bound, and the CBOM names exactly those
+  (2026-11-29).** Its 23 places and 9 distinct sets are all within the Homomorphic Encryption Standard's 128-bit
+  post-quantum column for a ternary secret, the $`N = 8192`$ square-network set at exactly 202 bits; the square networks'
+  levels cover their depth (`docs/measurements/he-parameter-sets-2026-11-29.json`). Recommendation: a new set is added
+  with its CBOM entry, which the test now requires; a set with more levels at $`N = 8192`$ needs $`N = 16384`$.
+- **Three figures on two cards were one unit off from double rounding (2026-11-29).** Page files kept four decimals and
+  the cards rounded again at three: BUS-BRA's 0.419 for 0.420, SatQKD's 0.141 for 0.142 and 0.068 for 0.067. The files
+  now keep six. Recommendation: a page file keeps more digits than its card shows.
+- **Ten citations from 2026-08 on said more or other than their papers (2026-11-29).** Of 45 arXiv papers cited from
+  August on, re-read on arXiv: one was withdrawn by its author (Trimming, arXiv:2608.00375, which the registry had cited as
+  a direction), one had a newer title and venue, and eight overstated the paper's scope or misread a detail (a backbone, an
+  encoder's trust, a split, a quotation, which specifications a flaw sits in, a proof's source model, an exception to a
+  comparison, two authors as "et al."). Each is corrected where it was written. Recommendation: a citation names the
+  version read, and the sweep is repeated when a round cites a paper again.
+
 - **On CTD5G one PFCP header bit separates every attack request (2026-11-29).** With labels re-derived from its
   markers, kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive
   rate (`docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), where the authors' companion paper treats floods as a

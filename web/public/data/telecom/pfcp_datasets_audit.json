@@ -1,0 +1,98 @@
+{
+ "_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
+ "five_g_attacks": {
+  "preregistration": "references/telecom-5g-attacks-pfcp-preregistration.md",
+  "record": "docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json",
+  "attack_packets_28_byte_header": 2135,
+  "attack_packets_other_header": 0,
+  "benign_packets_20_byte_header": 31167,
+  "benign_packets_other_header": 0,
+  "sage_split_auc_with_ip": {
+   "iforest": 0.919496,
+   "hbos": 0.832114,
+   "knn": 0.543493
+  },
+  "sage_split_auc_without_ip": {
+   "iforest": 0.900001,
+   "hbos": 0.723259,
+   "knn": 0.515058
+  }
+ },
+ "sage5gc_own_code": {
+  "preregistration": "references/telecom-sage5gc-own-code-preregistration.md",
+  "record": "docs/measurements/telecom-sage5gc-own-code-2026-11-29.json",
+  "reported_auc_with_robust_scaler": {
+   "HBOS": 0.989,
+   "IForest": 0.952,
+   "KNN": 0.717
+  },
+  "as_published": {
+   "HBOS": 0.976119,
+   "IForest": 0.960714,
+   "KNN": 0.706167
+  },
+  "ip_dropped_after_imputation": {
+   "HBOS": 0.977849,
+   "IForest": 0.922131,
+   "KNN": 0.706071
+  },
+  "ip_dropped_before_imputation": {
+   "HBOS": 0.95548,
+   "IForest": 0.80345,
+   "KNN": 0.693756
+  },
+  "selection": "each detector's parameters chosen by the AUC of its binary predictions on a validation half of the test pool, attacks included"
+ },
+ "ctd5g": {
+  "preregistration": "references/telecom-ctd5g-pfcp-structure-preregistration-addendum-header.md",
+  "post_hoc": true,
+  "record": "docs/measurements/telecom-ctd5g-pfcp-structure-header-2026-11-29.json",
+  "structure_record": "docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json",
+  "attacker_requests": 32623,
+  "attacker_requests_with_mp": 0,
+  "benign_requests_by_type": {
+   "54": {
+    "packets": 2744,
+    "with_mp": 2744
+   },
+   "50": {
+    "packets": 2752,
+    "with_mp": 2752
+   },
+   "52": {
+    "packets": 6346,
+    "with_mp": 6346
+   }
+  },
+  "type_and_flags_detection_from_attacker": [
+   1.0
+  ],
+  "type_and_flags_false_positive_rate": [
+   0.0
+  ]
+ },
+ "attribution": {
+  "5g_attacks": {
+   "dataset": "5G-Attacks",
+   "licence": "Apache-2.0",
+   "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "download": "https://github.com/clem272001/5G-Attacks",
+   "citation": "5G-Attacks, three tshark exports of an Open5GS core with its labelling script, github.com/clem272001/5G-Attacks at commit 9d0dac9d012e8635c353a785ace2dc9ce40b8968"
+  },
+  "sage5gc": {
+   "dataset": "SAGE-5GC",
+   "licence": "MIT",
+   "licence_url": "https://opensource.org/license/mit",
+   "download": "https://github.com/pralab/sage-5gc",
+   "citation": "C. Manca, C. Scano, G. Piras, F. Brau, M. Pintor and B. Biggio, 'SAGE-5GC: Security-Aware Guidelines for Evaluating Anomaly Detection in the 5G Core Network', arXiv:2602.03596v3 (ITASEC 2026); code and data github.com/pralab/sage-5gc at commit 792012807b56b1eb68df6b6e55a2aacfc51747f8"
+  },
+  "ctd5g": {
+   "dataset": "CTD5G",
+   "licence": "GPL-3.0-or-later",
+   "licence_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "download": "https://zenodo.org/records/15853959",
+   "citation": "T. Hoger, P. Owezarski and D. Durand Nauze, CTD5G, Zenodo 15853959, version 1.0 (2025-07-10)"
+  }
+ },
+ "modifications": "figures computed by this project's pre-registered checks, the CTD5G header counts by a post-hoc addendum; no packet, address, row or file from any of the three is shipped"
+}
