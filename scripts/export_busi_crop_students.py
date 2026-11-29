@@ -128,6 +128,18 @@ repository.
 """
 
 
+def annotate(key: str, w: dict) -> dict:
+    """This model's own key and note: the layout is the page's student's, so the page's CKKS modules can evaluate it,
+    but the QSH page does not run it."""
+    w["student_key"] = f"{key}.busi_crops"
+    w["teacher_key"] = "none (trained on BUSI's ground-truth labels)"
+    w["note"] = (f"The BUSI lesion-crop retraining of the QSH page's {NAME[key]}, in that student's layout, so the page's "
+                 "CKKS modules can evaluate it as they evaluate the student; the QSH page does not run this model. Inputs "
+                 "are 14x14 lesion crops (the box widened by 0.12 of its size on each side), not whole frames. Not for "
+                 "clinical use; BUSI's authors publish no licence.")
+    return w
+
+
 def metrics(key: str, rec: dict) -> dict:
     """The record's figures for this export seed and its five seeds, the numbers the card's measured table prints."""
     s = rec["students"][key]
@@ -151,7 +163,7 @@ def main() -> int:
     if args.cards:
         for k, d in OUT.items():
             (d / "README.md").write_text(card(k, rec))
-            w = json.loads((d / "weights.json").read_text())
+            w = annotate(k, json.loads((d / "weights.json").read_text()))
             w["metrics"] = metrics(k, rec)
             (d / "weights.json").write_text(json.dumps(w) + "\n")
         print("cards and metrics rewritten from the record")
@@ -187,7 +199,7 @@ def main() -> int:
                 raise SystemExit(f"{key} seed {seed} scores {auc} on {k} crops, the record says {want}: write nothing")
         out.mkdir(parents=True, exist_ok=True)
         report = export.verify_and_quantize(model, ext["busbra"]["x"][:256], out, kind="torch", int8_required=False)
-        w = C.weights_json(key, model, published[key], args.work)
+        w = annotate(key, C.weights_json(key, model, published[key], args.work))
         w["metrics"] = metrics(key, rec)
         (out / "weights.json").write_text(json.dumps(w) + "\n")
         manifest = json.loads((ckpt.parent / "manifest.json").read_text())

@@ -29,6 +29,13 @@ def test_each_card_and_its_metrics_are_the_records() -> None:
         assert json.loads((out / "weights.json").read_text())["metrics"] == E.metrics(key, rec), out.name
 
 
+def test_each_weights_file_names_this_model_not_the_published_one() -> None:
+    for key, out in E.OUT.items():
+        w = json.loads((out / "weights.json").read_text())
+        assert w["student_key"] == f"{key}.busi_crops"
+        assert "does not run this model" in w["note"] and "The browser runs this student" not in w["note"]
+
+
 def test_each_card_states_its_limits() -> None:
     for out in E.OUT.values():
         text = (out / "README.md").read_text()
