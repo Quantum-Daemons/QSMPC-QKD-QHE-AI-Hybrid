@@ -1,0 +1,1044 @@
+{
+ "preregistration": {
+  "file": "references/telecom-ctd5g-pfcp-structure-preregistration-addendum-header.md",
+  "sha256": "62904b4f8eaea381425d3d9b90e17f1f31931509f4820740d4ab46e0c877d175",
+  "post_hoc": true
+ },
+ "structure_record": "docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json",
+ "labelling_equals_the_check": true,
+ "cuts_equal_the_structure_record": true,
+ "benign_reference_packets": 317486,
+ "fitting_sample_packets": 20000,
+ "header_combinations": {
+  "flood_deletion": {
+   "from_attacker": {
+    "54": {
+     "packets": 9761,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       9761
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 1,
+        "fo": 0
+       },
+       2744
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 149
+    }
+   },
+   "to_attacker": {
+    "55": {
+     "packets": 9761,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       9761
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       2744
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 172
+    }
+   }
+  },
+  "flood_etablishment": {
+   "from_attacker": {
+    "5": {
+     "packets": 113,
+     "flags": [
+      [
+       {
+        "s": 0,
+        "mp": 0,
+        "fo": 0
+       },
+       113
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [],
+     "fitting_sample_packets_of_this_type": 0
+    },
+    "50": {
+     "packets": 11149,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       11149
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 1,
+        "fo": 0
+       },
+       2752
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 171
+    }
+   },
+   "to_attacker": {
+    "6": {
+     "packets": 113,
+     "flags": [
+      [
+       {
+        "s": 0,
+        "mp": 0,
+        "fo": 0
+       },
+       113
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [],
+     "fitting_sample_packets_of_this_type": 0
+    },
+    "51": {
+     "packets": 11149,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       11149
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       2752
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 175
+    }
+   }
+  },
+  "modify_drop": {
+   "from_attacker": {
+    "52": {
+     "packets": 99,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       99
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 1,
+        "fo": 0
+       },
+       6346
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 421
+    }
+   },
+   "to_attacker": {
+    "53": {
+     "packets": 99,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       99
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       6345
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 379
+    }
+   }
+  },
+  "modify_dupl": {
+   "from_attacker": {
+    "52": {
+     "packets": 117,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       117
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 1,
+        "fo": 0
+       },
+       6346
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 421
+    }
+   },
+   "to_attacker": {
+    "53": {
+     "packets": 117,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       117
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       6345
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 379
+    }
+   }
+  },
+  "seid_fuzzing": {
+   "from_attacker": {
+    "52": {
+     "packets": 11384,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       11384
+      ]
+     ],
+     "share_header_never_benign": 1.0,
+     "share_header_under_five_in_fitting_sample": 1.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 1,
+        "fo": 0
+       },
+       6346
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 421
+    }
+   },
+   "to_attacker": {
+    "51": {
+     "packets": 1,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       1
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       2752
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 175
+    },
+    "53": {
+     "packets": 11383,
+     "flags": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       11383
+      ]
+     ],
+     "share_header_never_benign": 0.0,
+     "share_header_under_five_in_fitting_sample": 0.0,
+     "benign_flags_of_this_type": [
+      [
+       {
+        "s": 1,
+        "mp": 0,
+        "fo": 0
+       },
+       6345
+      ]
+     ],
+     "fitting_sample_packets_of_this_type": 379
+    }
+   }
+  }
+ },
+ "detection_by_direction": {
+  "A_type_and_flags": {
+   "both_original (1).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.0,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2424,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2424,
+       "detection_rate": 0.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3557,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3557,
+       "detection_rate": 0.010120888389091932
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 24,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 24,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 36,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 36,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3025,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3025,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (2).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.0,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 1421,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1421,
+       "detection_rate": 0.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 1675,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1675,
+       "detection_rate": 0.00955223880597015
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 15,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 15,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 22,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 22,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 1767,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1767,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (3).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.0,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2572,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2572,
+       "detection_rate": 0.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 2650,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2650,
+       "detection_rate": 0.010188679245283019
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 28,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 28,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3379,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3379,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (4).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.0,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 3344,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3344,
+       "detection_rate": 0.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3380,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3380,
+       "detection_rate": 0.010059171597633136
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 29,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 29,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3213,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3213,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   }
+  },
+  "B_and_length": {
+   "both_original (1).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 3.518772652098948e-05,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2424,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2424,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3557,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3557,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 24,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 24,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 36,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 36,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3025,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3025,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (2).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 3.7936986665149184e-05,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 1421,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1421,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 1675,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1675,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 15,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 15,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 22,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 22,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 1767,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1767,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (3).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.0001121746933891714,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2572,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2572,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 2650,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2650,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 28,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 28,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3379,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3379,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (4).pcap": {
+    "threshold_from_validation": 0.0,
+    "false_positive_rate": 0.00011100832562442183,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 3344,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3344,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3380,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3380,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 29,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 29,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3213,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3213,
+       "detection_rate": 0.0003112356053532524
+      }
+     }
+    }
+   }
+  },
+  "C_f_msg": {
+   "both_original (1).pcap": {
+    "threshold_from_validation": 1.6858739404357614e-07,
+    "false_positive_rate": 0.0064041662268200855,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2424,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2424,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3557,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3557,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 24,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 24,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 36,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 36,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3025,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3025,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (2).pcap": {
+    "threshold_from_validation": 1.6858739404357614e-07,
+    "false_positive_rate": 0.0031867068798725317,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 1421,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1421,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 1675,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1675,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 15,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 15,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 22,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 22,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 1767,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 1767,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (3).pcap": {
+    "threshold_from_validation": 1.6858739404357614e-07,
+    "false_positive_rate": 0.008936583906670655,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 2572,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2572,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 2650,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 2650,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 28,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 28,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3379,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3379,
+       "detection_rate": 0.0
+      }
+     }
+    }
+   },
+   "both_original (4).pcap": {
+    "threshold_from_validation": 1.6858739404357614e-07,
+    "false_positive_rate": 0.005957446808510639,
+    "per_type": {
+     "flood_deletion": {
+      "from_attacker": {
+       "packets": 3344,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3344,
+       "detection_rate": 1.0
+      }
+     },
+     "flood_etablishment": {
+      "from_attacker": {
+       "packets": 3380,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3380,
+       "detection_rate": 1.0
+      }
+     },
+     "modify_drop": {
+      "from_attacker": {
+       "packets": 29,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 29,
+       "detection_rate": 0.0
+      }
+     },
+     "modify_dupl": {
+      "from_attacker": {
+       "packets": 31,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 31,
+       "detection_rate": 0.0
+      }
+     },
+     "seid_fuzzing": {
+      "from_attacker": {
+       "packets": 3213,
+       "detection_rate": 1.0
+      },
+      "to_attacker": {
+       "packets": 3213,
+       "detection_rate": 0.0003112356053532524
+      }
+     }
+    }
+   }
+  }
+ }
+}

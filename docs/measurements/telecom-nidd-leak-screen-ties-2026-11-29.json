@@ -1,0 +1,520 @@
+{
+ "correction": "references/auc-ties-correction-2026-11-29.md",
+ "record_checked": "models/metrics.json telecom_ids.nidd",
+ "rows": 100000,
+ "threshold": 0.9,
+ "ordinal_reproduces_the_record": true,
+ "flagged_ordinal": 22,
+ "flagged_midrank": 22,
+ "flagged_only_ordinal": [],
+ "flagged_only_midrank": [],
+ "largest_change": 0.026995000000000102,
+ "features": [
+  {
+   "feature": "Flgs",
+   "ordinal": {
+    "auc": 0.766261,
+    "class": "Benign"
+   },
+   "midrank": {
+    "auc": 0.765597,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "Dur",
+   "ordinal": {
+    "auc": 0.790058,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.790211,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "Proto",
+   "ordinal": {
+    "auc": 0.985585,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.984886,
+    "class": "ICMPFlood"
+   }
+  },
+  {
+   "feature": "sTos",
+   "ordinal": {
+    "auc": 0.534305,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.516137,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "dTos",
+   "ordinal": {
+    "auc": 0.91292,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.912734,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "sDSb",
+   "ordinal": {
+    "auc": 0.532533,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.507736,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "dDSb",
+   "ordinal": {
+    "auc": 0.915285,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.9151,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "sTtl",
+   "ordinal": {
+    "auc": 0.989243,
+    "class": "SYNScan"
+   },
+   "midrank": {
+    "auc": 0.989447,
+    "class": "SYNScan"
+   }
+  },
+  {
+   "feature": "dTtl",
+   "ordinal": {
+    "auc": 0.895213,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.895088,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "sHops",
+   "ordinal": {
+    "auc": 0.977948,
+    "class": "SYNScan"
+   },
+   "midrank": {
+    "auc": 0.977922,
+    "class": "SYNScan"
+   }
+  },
+  {
+   "feature": "dHops",
+   "ordinal": {
+    "auc": 0.919585,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.91946,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "Cause",
+   "ordinal": {
+    "auc": 0.788905,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.780777,
+    "class": "TCPConnectScan"
+   }
+  },
+  {
+   "feature": "TotPkts",
+   "ordinal": {
+    "auc": 0.870311,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.870324,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "SrcPkts",
+   "ordinal": {
+    "auc": 0.811579,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.811219,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "DstPkts",
+   "ordinal": {
+    "auc": 0.912488,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.912212,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "TotBytes",
+   "ordinal": {
+    "auc": 0.875939,
+    "class": "UDPScan"
+   },
+   "midrank": {
+    "auc": 0.878462,
+    "class": "UDPScan"
+   }
+  },
+  {
+   "feature": "SrcBytes",
+   "ordinal": {
+    "auc": 0.846885,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.839353,
+    "class": "ICMPFlood"
+   }
+  },
+  {
+   "feature": "DstBytes",
+   "ordinal": {
+    "auc": 0.90328,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.903031,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "sMeanPktSz",
+   "ordinal": {
+    "auc": 0.90866,
+    "class": "Benign"
+   },
+   "midrank": {
+    "auc": 0.908626,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "dMeanPktSz",
+   "ordinal": {
+    "auc": 0.872668,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.872541,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "Load",
+   "ordinal": {
+    "auc": 0.834481,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.834211,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "SrcLoad",
+   "ordinal": {
+    "auc": 0.850158,
+    "class": "SYNFlood"
+   },
+   "midrank": {
+    "auc": 0.84768,
+    "class": "SYNFlood"
+   }
+  },
+  {
+   "feature": "DstLoad",
+   "ordinal": {
+    "auc": 0.861042,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.86049,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "Loss",
+   "ordinal": {
+    "auc": 0.538865,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.524108,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "SrcLoss",
+   "ordinal": {
+    "auc": 0.535646,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.516048,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "DstLoss",
+   "ordinal": {
+    "auc": 0.53433,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.522021,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "pLoss",
+   "ordinal": {
+    "auc": 0.538865,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.523844,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "SrcGap",
+   "ordinal": {
+    "auc": 0.912668,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.912605,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "DstGap",
+   "ordinal": {
+    "auc": 0.912734,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.912663,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "Rate",
+   "ordinal": {
+    "auc": 0.992311,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.992311,
+    "class": "ICMPFlood"
+   }
+  },
+  {
+   "feature": "SrcRate",
+   "ordinal": {
+    "auc": 0.86886,
+    "class": "SYNFlood"
+   },
+   "midrank": {
+    "auc": 0.866382,
+    "class": "SYNFlood"
+   }
+  },
+  {
+   "feature": "DstRate",
+   "ordinal": {
+    "auc": 0.870746,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.870193,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "Dir",
+   "ordinal": {
+    "auc": 0.974176,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.975423,
+    "class": "ICMPFlood"
+   }
+  },
+  {
+   "feature": "State",
+   "ordinal": {
+    "auc": 0.925966,
+    "class": "SYNFlood"
+   },
+   "midrank": {
+    "auc": 0.924204,
+    "class": "SYNFlood"
+   }
+  },
+  {
+   "feature": "SrcWin",
+   "ordinal": {
+    "auc": 0.938205,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.938701,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "DstWin",
+   "ordinal": {
+    "auc": 0.950077,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.95041,
+    "class": "SlowrateDoS"
+   }
+  },
+  {
+   "feature": "sVlan",
+   "ordinal": {
+    "auc": 0.791112,
+    "class": "Benign"
+   },
+   "midrank": {
+    "auc": 0.791898,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "dVlan",
+   "ordinal": {
+    "auc": 0.532074,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.505079,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "sVid",
+   "ordinal": {
+    "auc": 0.791112,
+    "class": "Benign"
+   },
+   "midrank": {
+    "auc": 0.791898,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "dVid",
+   "ordinal": {
+    "auc": 0.532074,
+    "class": "ICMPFlood"
+   },
+   "midrank": {
+    "auc": 0.505079,
+    "class": "Benign"
+   }
+  },
+  {
+   "feature": "SrcTCPBase",
+   "ordinal": {
+    "auc": 0.92182,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.92182,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "DstTCPBase",
+   "ordinal": {
+    "auc": 0.943361,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.943361,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "TcpRtt",
+   "ordinal": {
+    "auc": 0.98766,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.98766,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "SynAck",
+   "ordinal": {
+    "auc": 0.943738,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.943738,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "AckDat",
+   "ordinal": {
+    "auc": 0.990375,
+    "class": "HTTPFlood"
+   },
+   "midrank": {
+    "auc": 0.990375,
+    "class": "HTTPFlood"
+   }
+  },
+  {
+   "feature": "TcpOpt",
+   "ordinal": {
+    "auc": 0.924562,
+    "class": "SlowrateDoS"
+   },
+   "midrank": {
+    "auc": 0.924561,
+    "class": "SlowrateDoS"
+   }
+  }
+ ]
+}

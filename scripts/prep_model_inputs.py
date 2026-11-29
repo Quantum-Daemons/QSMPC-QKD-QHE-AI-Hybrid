@@ -220,10 +220,14 @@ def _warn_single_feature_leak(usecase: str, payload: dict) -> list[tuple[float, 
     if x.ndim != 2 or x.shape[1] != len(names):
         return []                                 # image/sequence payloads: not a flat feature space
 
+    from scipy.stats import rankdata
+
     flagged: list[tuple[float, str, int]] = []
     for j, nm in enumerate(names):
         col = x[:, j]
-        r = np.argsort(np.argsort(col, kind="mergesort"), kind="mergesort").astype(float) + 1.0
+        # Midranks, a tie counting one half (corrected 2026-11-29: ordinal ranks broke ties by row order;
+        # references/auc-ties-correction-2026-11-29.md, docs/measurements/telecom-nidd-leak-screen-ties-*.json).
+        r = rankdata(col.astype(np.float64), method="average")
         best_auc, best_cls = 0.0, int(classes[0])
         for c in classes:
             m = y == c

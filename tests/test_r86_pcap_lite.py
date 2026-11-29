@@ -71,3 +71,14 @@ def test_nanosecond_and_truncated_streams() -> None:
     assert len(got) == 1 and abs(got[0][0] - 3.000000001) < 1e-9
     whole = _pcap([(1.0, frame), (2.0, frame)])
     assert len(list(P.packets(io.BytesIO(whole[:-3])))) == 1                    # a cut last record is not yielded
+
+
+def test_the_header_flags_sit_where_ts_29_244_puts_them() -> None:
+    """Octet 1 of the PFCP header (TS 29.244 7.2.2.1): version in bits 8-6, FO in bit 3 (0x04), MP in bit 2 (0x02) and
+    S in bit 1 (0x01). The CTD5G structure addendum names the MP flag as the one the attacker's requests lack, so the
+    reader must not swap MP and FO."""
+    body = _pfcp_with_seid(54, [])
+    for octet, (fo, mp, s) in ((0x21, (0, 0, 1)), (0x23, (0, 1, 1)), (0x25, (1, 0, 1)), (0x27, (1, 1, 1))):
+        u = P.Udp("10.0.0.1", "10.0.0.2", 8805, 8805, bytes([octet]) + body[1:])
+        pf = P.pfcp(u)
+        assert (pf.version, pf.fo, pf.mp, pf.s) == (1, fo, mp, s), hex(octet)

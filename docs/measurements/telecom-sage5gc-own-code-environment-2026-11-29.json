@@ -1,0 +1,253 @@
+{
+ "for": "docs/measurements/telecom-sage5gc-own-code-2026-11-29.json",
+ "preregistration": "references/telecom-sage5gc-own-code-preregistration.md",
+ "fetched": {
+  "repository": "github.com/pralab/sage-5gc",
+  "commit": "792012807b56b1eb68df6b6e55a2aacfc51747f8",
+  "licence": "MIT",
+  "all_blobs_equal_github_tree": true,
+  "total_bytes": 33686685,
+  "files": {
+   "LICENSE": {
+    "bytes": 1063,
+    "sha256": "3caf01d4573253ca6561061fb1df3ea9e397aa0daf443cdc8c0850f07268ccdd"
+   },
+   "README.md": {
+    "bytes": 3240,
+    "sha256": "c11a311f8c44dfa294930e4412268e0714855d7fa297cf85ee3859693da80237"
+   },
+   "data/datasets/attacks_dataset.csv": {
+    "bytes": 560356,
+    "sha256": "b2eb823ef1c9ff6861c17b195b810705ebfceea588e4d5e2c13facdfe19a6585"
+   },
+   "data/datasets/test_dataset.csv": {
+    "bytes": 3003988,
+    "sha256": "4b88b29dd81755338db23ed45e2b08b5e19af9c84823a98cbe2ea0f28b7a51bd"
+   },
+   "data/datasets/train_dataset.csv": {
+    "bytes": 5530999,
+    "sha256": "8235060285cb038fdd1924f34dbad1ef687f7a56f3ffdcca884bfa620dea0e52"
+   },
+   "data/raw_datasets/dataset_1_cleaned.csv": {
+    "bytes": 11056835,
+    "sha256": "c8e0ab4ec6b033a6355943aaddd015dd8739ad8d14e989d723a58009fe5bb89c"
+   },
+   "data/raw_datasets/dataset_2_cleaned.csv": {
+    "bytes": 5450152,
+    "sha256": "8fa1e00e016dc6d2653a16f0293e092a2f9fd828d138f78ebc31e78025b46d67"
+   },
+   "data/raw_datasets/dataset_3_cleaned.csv": {
+    "bytes": 8030319,
+    "sha256": "b29ad0919dfe5bcf27cd3b8adbe597f49407ca135d6c4bc3fd9a4c12aebb2028"
+   },
+   "ml_models/__init__.py": {
+    "bytes": 189,
+    "sha256": "e52e4cf2057cdcba9f991739e43176ead1ed6daeb3b6b39332c3afdbda5c9c00"
+   },
+   "ml_models/base_detector.py": {
+    "bytes": 1615,
+    "sha256": "4bbcf2be4d6b930f4575c735085870f3b7b0dd901843fc325b190b940b35553b"
+   },
+   "ml_models/detector.py": {
+    "bytes": 5068,
+    "sha256": "90fa5bec92453556b9979a24e59dd59a5548ff6cc8ee87118ebf9be52f7b3d91"
+   },
+   "ml_models/ensemble_detector.py": {
+    "bytes": 1747,
+    "sha256": "9dd954da7f1debd5ac67fd9b84957841bf4b120bf74054f252c656e21e17c5c8"
+   },
+   "preprocessing/__init__.py": {
+    "bytes": 369,
+    "sha256": "09676205246d322eaeeafbbe927ce851aa1b56344de035137eee2a19bb6fa747"
+   },
+   "preprocessing/preprocessor.py": {
+    "bytes": 3506,
+    "sha256": "dea67d4225433e0f66e31c4c8bba4dae84ace88db4d4856e379ec19c7c90bd52"
+   },
+   "preprocessing/utils.py": {
+    "bytes": 6878,
+    "sha256": "b6c13af6a82cb8ed11d3e7e9b5ba9115d83a37d42ce1dcbf69b08a7cc110c069"
+   },
+   "reproducibility/create_datasets.py": {
+    "bytes": 6795,
+    "sha256": "96c74a04ebdc634b4fab99ccc976a70c35957a54c133fb0b3201d29cc031db59"
+   },
+   "reproducibility/evaluate_models.py": {
+    "bytes": 11838,
+    "sha256": "eddee15a1140c6240e55d525f320b5c70f0eec274bb42232d72ccc13510939bf"
+   },
+   "reproducibility/train_models.py": {
+    "bytes": 11559,
+    "sha256": "01928ff46b5538c0e411d549b9e136b071b68d422849531b503ef2890ce65249"
+   },
+   "requirements.txt": {
+    "bytes": 169,
+    "sha256": "cae924e493da09c1a8f7c9dd46a874b04f7ecd37444e2eff665fb47bc50814bc"
+   }
+  }
+ },
+ "environment": {
+  "python": "3.12.15",
+  "installed_bytes": 661294157,
+  "freeze": [
+   "cloudpickle==3.1.3",
+   "combo==0.1.3",
+   "contourpy==1.4.0",
+   "cycler==0.12.1",
+   "fonttools==4.69.1",
+   "joblib==1.6.0",
+   "kiwisolver==1.5.1",
+   "llvmlite==0.50.0",
+   "matplotlib==3.11.2",
+   "numba==0.68.1",
+   "numpy==2.5.5",
+   "packaging==26.4",
+   "pandas==2.3.3",
+   "pillow==13.0.0",
+   "pyod==2.0.7",
+   "pyparsing==3.3.3",
+   "python-dateutil==4.0.0",
+   "pytz==2026.6",
+   "scikit-learn==1.7.2",
+   "scipy==1.18.1",
+   "seaborn==0.13.2",
+   "threadpoolctl==3.8.0",
+   "tzdata==2026.6"
+  ],
+  "pip_installs": {
+   "pip_report.json": [
+    {
+     "name": "scikit-learn",
+     "version": "1.7.2",
+     "sha256": "e5bf3d930aee75a65478df91ac1225ff89cd28e9ac7bd1196853a9229b6adb0b"
+    },
+    {
+     "name": "pyod",
+     "version": "2.0.7",
+     "sha256": "3d189c326b3a5a386b06390a42984a9638170fa6e0eb8819aa77c3ba6a83a973"
+    },
+    {
+     "name": "pandas",
+     "version": "3.1.1",
+     "sha256": "028490c8ac2e03e18c9b08b7f3612e149b03570209bcf741d23833a7a5377ab2"
+    },
+    {
+     "name": "numpy",
+     "version": "2.5.5",
+     "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+    },
+    {
+     "name": "joblib",
+     "version": "1.6.0",
+     "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+    },
+    {
+     "name": "matplotlib",
+     "version": "3.11.2",
+     "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27"
+    },
+    {
+     "name": "seaborn",
+     "version": "0.13.2",
+     "sha256": "636f8336facf092165e27924f223d3c62ca560b1f2bb5dff7ab7fad265361987"
+    },
+    {
+     "name": "cloudpickle",
+     "version": "3.1.3",
+     "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+    },
+    {
+     "name": "contourpy",
+     "version": "1.4.0",
+     "sha256": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591"
+    },
+    {
+     "name": "cycler",
+     "version": "0.12.1",
+     "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+    },
+    {
+     "name": "fonttools",
+     "version": "4.69.1",
+     "sha256": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118"
+    },
+    {
+     "name": "kiwisolver",
+     "version": "1.5.1",
+     "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38"
+    },
+    {
+     "name": "numba",
+     "version": "0.68.1",
+     "sha256": "8b33fee239194b9b6cb9b176f3c2563b94e5882fd846748ad0cf960daeee5406"
+    },
+    {
+     "name": "llvmlite",
+     "version": "0.50.0",
+     "sha256": "d501e5103076b9a14be885d2574dc2f6793171aa54a853d1244e011d476f1399"
+    },
+    {
+     "name": "packaging",
+     "version": "26.4",
+     "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+     "name": "pillow",
+     "version": "13.0.0",
+     "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca"
+    },
+    {
+     "name": "pyparsing",
+     "version": "3.3.3",
+     "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+    },
+    {
+     "name": "python-dateutil",
+     "version": "4.0.0",
+     "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+    },
+    {
+     "name": "scipy",
+     "version": "1.18.1",
+     "sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218"
+    },
+    {
+     "name": "threadpoolctl",
+     "version": "3.8.0",
+     "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+    },
+    {
+     "name": "tzdata",
+     "version": "2026.6",
+     "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+    }
+   ],
+   "pip_report_pandas.json": [
+    {
+     "name": "pandas",
+     "version": "2.3.3",
+     "sha256": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89"
+    },
+    {
+     "name": "pytz",
+     "version": "2026.6",
+     "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+    }
+   ],
+   "pip_report_combo.json": [
+    {
+     "name": "combo",
+     "version": "0.1.3",
+     "sha256": "6536d6d2f0a7a3a136c2127ba82c4bd640fc245c282c2d0060ad49070e57f42a"
+    }
+   ]
+  }
+ },
+ "differences_from_its_requirements": [
+  "Python 3.12 where its README asks for 3.11",
+  "pandas pinned to 2.3.3, its requirement's lower bound, after the resolver chose 3.1.1",
+  "combo 0.1.3 installed: PyOD's FeatureBagging, which train_models.py imports, needs it; its requirements omit it",
+  "seaborn installed: train_models.py imports it; its requirements omit it",
+  "torch, torchvision, nevergrad, imbalanced-learn and graphviz not installed: the steps run do not import them"
+ ]
+}

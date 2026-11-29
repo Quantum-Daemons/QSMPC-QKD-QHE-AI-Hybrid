@@ -851,7 +851,9 @@ As run on 2026-11-28:
   (`references/defi-red-liq-liquidation-arithmetic-preregistration-addendum-fee-history.md`, written after the result;
   `docs/measurements/defi-red-liq-fee-history-2026-11-28.json`). Since Round 86's batch 13 the page's rule takes the fee
   (its illustrative pool 10 percent, the `aave_v3_core` preset the 20 percent read at its block) and names e-mode.
-- **PFCP** (`docs/measurements/telecom-pfcp-held-out-day-2026-11-28.json`): a detector trained on three attack days
+- **PFCP** (`docs/measurements/telecom-pfcp-held-out-day-2026-11-28.json`, re-run as
+  `docs/measurements/telecom-pfcp-held-out-day-2026-11-29.json` after the AUC tie correction below, every figure quoted
+  here unchanged): a detector trained on three attack days
   recognises the two session-modification days (the teacher's AUC 1.000 on both, the student's 0.993 and 0.997),
   ranks the deletion day (the student 0.971, the teacher 0.66) but at the threshold fixed on validation the student
   flags only 15 percent of its malicious flows, and does not recognise the establishment day (the student's AUC 0.011,
@@ -876,7 +878,9 @@ Three follow-ups ran the same day, each pre-registered and frozen before any of 
   other half.
 - **The PFCP labels audited, the application-layer messages, and normal-only detectors**
   ([`references/telecom-pfcp-audit-app-layer-normal-only-preregistration.md`](../references/telecom-pfcp-audit-app-layer-normal-only-preregistration.md);
-  `docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json`). The audit, run first: in every run each
+  `docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json`, re-run as
+  `docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-29.json` after the AUC tie correction below). The
+  audit, run first: in every run each
   address pair carries one label, on the CICFlowMeter and the application-layer files alike, so the labels follow the
   endpoints. On the application-layer file the establishment run's Malicious flows carry its attack's message (99
   percent carry a session-establishment request, no Normal flow does), but in both modification runs 1.5 and 0.8 percent
@@ -884,7 +888,8 @@ Three follow-ups ran the same day, each pre-registered and frozen before any of 
   flow of either label carries a deletion request. On the message counters, the student recognises the establishment
   day (AUC 0.99) where the teacher ranks it inverted (0.00), both recognise the modification days (0.99 to 1.00), and
   both rank the deletion day's flows inverted (0.04 and 0.30); IForest, kNN and HBOS fitted on Normal
-  flows only find the establishment day (AUC 0.96 to 0.99 on the messages, 0.58 to 1.00 on CICFlowMeter's features)
+  flows only find the establishment day (AUC 0.96 to 1.00 on the messages, 0.96 to 0.99 before the AUC tie
+  correction below, and 0.58 to 1.00 on CICFlowMeter's features)
   and score the other three days' Malicious flows as more normal than their Normal flows (0.01 to 0.38 on the
   messages). The three runs whose labels disagree with their attack's message type are the ones the supervised and
   normal-only arms rank as they do; whether their labels are swapped or the attack's messages lie elsewhere is not
@@ -910,8 +915,9 @@ fitted on its data:
   `docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json`). The audit finds the dataset's labelling artifact: every
   flood, deletion, modification and PDN-fault packet carries a 28-byte IP header (the attack tool's options) and every
   benign packet a 20-byte one. On SAGE-5GC's packet-level split (arXiv:2602.03596, ITASEC 2026) with its feature
-  policy, normal-only IForest scores AUC 0.919 and HBOS 0.832, below the 0.966 and 0.996 SAGE-5GC reports; without the
-  four IP fields 0.899 and 0.721, and on captures never seen the figures are similar. Per class the flood ranks above
+  policy, normal-only IForest scores AUC 0.919 and HBOS 0.832, below the 0.966 and 0.996 SAGE-5GC's Table 3 reports
+  without its RobustScaler (0.952 and 0.989 with it); without the four IP fields 0.900 and 0.723 (0.899 and 0.721 before
+  the AUC tie correction below), and on captures never seen the figures are similar. Per class the flood ranks above
   benign but at most half of it is flagged, the session deletion ranks below benign under every detector, and the PDN
   fault and Restoration-TEID are found best. At flow level, most malicious windows hold one PDN or TEID packet; the
   K3Y-trained detectors' ranks are in the record.
@@ -920,13 +926,83 @@ fitted on its data:
   `docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), its labels re-derived from its own marker packets by the
   authors' published algorithm, re-implemented and read by the repository's pcap reader (`scripts/pcap_lite.py`): no
   attack packet in the nine benign-only captures, and 9,800 to 19,994 attack PFCP packets in each mixed one. Fitted on
-  eight benign captures with no address or port among the inputs, kNN on message structure alone scores AUC 0.995 to
-  0.998 on the four unseen mixed captures at a false-positive rate of 0.3 to 0.9 percent, finding every flood packet and
+  eight benign captures with no address or port among the inputs, kNN on message structure alone scores AUC 0.996 to
+  0.999 (0.995 to 0.998 before the AUC tie correction below) on the four unseen mixed captures at a false-positive rate of 0.3 to 0.9 percent, finding every flood packet and
   half of the modification and SEID-fuzzing packets; adding recent message rates finds more of those (0.73 to 0.99) at a
   false-positive rate of 23 to 30 percent. That message structure alone separates the floods may reflect the
-  generator's own message templates rather than floods in general (an inference, not tested here).
+  generator's own message templates rather than floods in general (an inference here, tested in batch 15 below).
 
 None of these changes the page; whether a card shows any of them is the owner's choice.
+
+Two follow-ups ran in batch 15, on the owner's choices of 2026-11-29, each pre-registered and frozen before anything it
+measures was run:
+
+- **SAGE-5GC's own code on 5G-Attacks**
+  ([`references/telecom-sage5gc-own-code-preregistration.md`](../references/telecom-sage5gc-own-code-preregistration.md);
+  `docs/measurements/telecom-sage5gc-own-code-2026-11-29.json`, its environment in
+  `docs/measurements/telecom-sage5gc-own-code-environment-2026-11-29.json`). Its released data and code at commit
+  `7920128` (MIT; 19 files, each held to its git blob hash) ran in an isolated environment with its pinned scikit-learn
+  1.7.2 and PyOD 2.0.7 (Python 3.12 where its README asks for 3.11; pandas 2.3.3; `combo` and `seaborn` installed though
+  its requirements omit them; 661 MB installed), through its own steps, imported rather than copied. As published, HBOS
+  scores AUC 0.976, IForest 0.961 and kNN 0.706 on its test half, against the 0.989, 0.952 and 0.717 its Table 3 reports
+  with its RobustScaler (0.996, 0.966 and 0.631 without it), and kNN's precision, recall and F1 (0.998, 0.533 and 0.695)
+  are the table's. With the four IP fields dropped after its imputation the three score 0.978, 0.922 and 0.706; dropped
+  before it, so that its random-forest imputer cannot read them, 0.955, 0.803 and 0.694 on the same 29 inputs: the
+  imputer carried IP information into the other columns, IForest's most (an inference from the two arms' difference).
+  Two features of the pipeline bear on its figures: each detector's parameters are chosen by the AUC of its binary
+  predictions on a validation half drawn from the test pool, attacks included, so the detectors are tuned with attack
+  labels; and the flood is 1,026 of the test half's 1,085 attack packets, so the overall AUC is the flood's. The session
+  deletion (13 packets) stays near or below chance in every arm (0.24 to 0.61). This project's own replication of its
+  split in batch 14 scored lower (above) with its own simpler preprocessing and selection in their place.
+- **Why CTD5G's floods separate**
+  ([`references/telecom-ctd5g-pfcp-structure-preregistration.md`](../references/telecom-ctd5g-pfcp-structure-preregistration.md);
+  `docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json`; and a post-hoc addendum,
+  [`references/telecom-ctd5g-pfcp-structure-preregistration-addendum-header.md`](../references/telecom-ctd5g-pfcp-structure-preregistration-addendum-header.md),
+  `docs/measurements/telecom-ctd5g-pfcp-structure-header-2026-11-29.json`). The thirteen captures are relabelled as the
+  CTD5G check labels them, with each attack packet's direction kept and the labels held to that check's counts. In
+  every attack type, every request the attacker sends carries a top-level IE sequence, IE multiset and message length
+  that no benign packet of its type carries. The IE types are as TS 29.244 numbers them:
+  - The deletion requests carry a Node ID, where all 2,744 benign ones carry no IE.
+  - The session-establishment requests carry a Node ID, an F-SEID, one Create PDR and one Create FAR. All 2,752 benign
+    ones carry four Create PDRs, four Create FARs, four Create URRs, three Create QERs and a PDN Type.
+  - The modification and SEID-fuzzing requests carry one Update FAR alone. The commonest benign ones carry an F-SEID
+    with two Update PDRs and two Update FARs.
+  - The association setups do not occur in the benign captures at all.
+
+  Of the core's answers:
+  - The answers to the establishment flood never occur in benign traffic: they lack the Created PDRs.
+  - The answers to the deletion flood carry a Cause and one other IE, as 22 of the 2,744 benign deletion responses do.
+  - The answers to the modification and SEID-fuzzing requests are the commonest benign modification response, a Cause
+    alone.
+
+  kNN is refitted as the CTD5G check fits it, on three cuts of the features:
+  - On the message-type indicators and the S, MP and FO flags alone (set A), it scores AUC 0.75 for every attack type,
+    flagging half of each type's packets at a false-positive rate of 0.
+  - Adding the length (set B) finds every flood packet.
+  - Adding the IE counts (set C, the check's F-msg) ranks the modification and SEID-fuzzing packets above benign (AUC
+    0.99), but still flags only half of them.
+
+  The pre-registered rule expected set A to find nothing. By its letter, then, the separation is not the IE templates
+  alone. The addendum, written after these results, names the field. Every benign request carries the PFCP header's MP
+  (message priority) flag: 2,744 deletion, 2,752 establishment and 6,346 modification requests. None of the 32,623
+  requests the attacker sends does. Set A flags every packet from the attacker. Of the core's answers it flags only the
+  113 association-setup responses, a type the benign captures lack. The core's answers to the floods are found by their
+  length. Its answers to the modification and SEID-fuzzing requests are found by no cut. On CTD5G, then, one header bit
+  separates every attack request, and a detector's figure there may measure the generator's header rather than the
+  attack.
+
+**The AUC tie correction (2026-11-29, post hoc).** The five PFCP checks above (the held-out day, the audit, 5G-Attacks,
+CTD5G and CTD5G's structure) share one AUC helper, which ranked scores with ordinal ranks and so counted every tie
+between a positive and a negative against the positive, by half the share of tied pairs
+([`references/auc-ties-correction-2026-11-29.md`](../references/auc-ties-correction-2026-11-29.md)). Fixed to
+midranks (its scores widened to float64 first) and held to scikit-learn by `tests/test_r86_auc_ties_count_half.py`,
+the five were re-run unchanged otherwise. Every figure other than an AUC is identical, and every AUC that moved is
+listed with both values in `docs/measurements/auc-ties-correction-2026-11-29.json`. Nothing moved for the held-out
+day, whose re-run is byte for byte its first record; up to 0.022 for the audit, 0.0085 for 5G-Attacks and 0.0045 for
+CTD5G; and 0.25 for the structure check's set A, whose scores tie most. The figures above are the corrected ones, and
+no page figure moves. The single-feature leak screen, which ranked the same way, now takes midranks too, and its
+recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
+(`docs/measurements/telecom-nidd-leak-screen-ties-2026-11-29.json`).
 
 #### The finance QCNN on AMLworld, pre-registered, and on the page since Round 86's batch 6
 

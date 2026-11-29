@@ -747,13 +747,13 @@
        "iforest": {
         "per_seed": [
          {
-          "auc": 0.888418682318864,
+          "auc": 0.8893593578872065,
           "threshold_from_validation": 0.6588105785778047,
           "detection_rate": 0.0,
           "false_positive_rate": 0.0008453978653703899,
           "auc_ci95": [
-           0.881744,
-           0.894664
+           0.882719,
+           0.895622
           ],
           "detection_rate_ci95": [
            0.0,
@@ -766,12 +766,12 @@
           "per_class": {
            "0": {
             "packets": 2065,
-            "auc_against_benign": 0.9075234013242349,
+            "auc_against_benign": 0.908508939749794,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 20,
-            "auc_against_benign": 0.14483250554792348,
+            "auc_against_benign": 0.14513896227412026,
             "detection_rate": 0.0
            },
            "2": {
@@ -792,13 +792,13 @@
           }
          },
          {
-          "auc": 0.926310817148136,
+          "auc": 0.9272495691441467,
           "threshold_from_validation": 0.6586030353749074,
           "detection_rate": 0.0,
           "false_positive_rate": 0.0013737715312268836,
           "auc_ci95": [
-           0.920647,
-           0.93184
+           0.921575,
+           0.932779
           ],
           "detection_rate_ci95": [
            0.0,
@@ -811,12 +811,12 @@
           "per_class": {
            "0": {
             "packets": 2065,
-            "auc_against_benign": 0.943570715970625,
+            "auc_against_benign": 0.9445562543961841,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 20,
-            "auc_against_benign": 0.23783155447532495,
+            "auc_against_benign": 0.2379293036035084,
             "detection_rate": 0.0
            },
            "2": {
@@ -837,13 +837,13 @@
           }
          },
          {
-          "auc": 0.8678574472198536,
+          "auc": 0.8688010446702193,
           "threshold_from_validation": 0.6773457315736674,
           "detection_rate": 0.0,
           "false_positive_rate": 0.0,
           "auc_ci95": [
-           0.861008,
-           0.8747
+           0.861877,
+           0.875534
           ],
           "detection_rate_ci95": [
            0.0,
@@ -856,12 +856,12 @@
           "per_class": {
            "0": {
             "packets": 2065,
-            "auc_against_benign": 0.8863124609956606,
+            "auc_against_benign": 0.8872979994212198,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 20,
-            "auc_against_benign": 0.1696660678431787,
+            "auc_against_benign": 0.17028954876888935,
             "detection_rate": 0.0
            },
            "2": {
@@ -882,13 +882,13 @@
           }
          },
          {
-          "auc": 0.9278141741470904,
+          "auc": 0.9286006230426435,
           "threshold_from_validation": 0.6576230562086156,
           "detection_rate": 0.0,
           "false_positive_rate": 0.002853217795625066,
           "auc_ci95": [
-           0.922526,
-           0.933226
+           0.92332,
+           0.933982
           ],
           "detection_rate_ci95": [
            0.0,
@@ -901,12 +901,12 @@
           "per_class": {
            "0": {
             "packets": 2065,
-            "auc_against_benign": 0.9466414753113886,
+            "auc_against_benign": 0.9474671966949652,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 20,
-            "auc_against_benign": 0.22540420585438023,
+            "auc_against_benign": 0.22547817816760013,
             "detection_rate": 0.0
            },
            "2": {
@@ -927,13 +927,13 @@
           }
          },
          {
-          "auc": 0.8850580310118819,
+          "auc": 0.8859967586588756,
           "threshold_from_validation": 0.6574321822591187,
           "detection_rate": 0.0,
           "false_positive_rate": 0.001162422064884286,
           "auc_ci95": [
-           0.878644,
-           0.891314
+           0.879474,
+           0.892246
           ],
           "detection_rate_ci95": [
            0.0,
@@ -946,12 +946,12 @@
           "per_class": {
            "0": {
             "packets": 2065,
-            "auc_against_benign": 0.901463351976949,
+            "auc_against_benign": 0.9024488904025082,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 20,
-            "auc_against_benign": 0.1723660572757054,
+            "auc_against_benign": 0.17246116453555954,
             "detection_rate": 0.0
            },
            "2": {
@@ -973,9 +973,9 @@
          }
         ],
         "auc": {
-         "mean": 0.8990918303691652,
-         "min": 0.8678574472198536,
-         "max": 0.9278141741470904
+         "mean": 0.9000014706806183,
+         "min": 0.8688010446702193,
+         "max": 0.9286006230426435
         },
         "detection_rate": {
          "mean": 0.0,
@@ -1034,13 +1034,13 @@
         }
        },
        "hbos": {
-        "auc": 0.7212629250668746,
+        "auc": 0.7232586191867331,
         "threshold_from_validation": 74.58447988416498,
         "detection_rate": 0.4880184331797235,
         "false_positive_rate": 0.028215153756736763,
         "auc_ci95": [
-         0.70925,
-         0.734138
+         0.711332,
+         0.735901
         ],
         "detection_rate_ci95": [
          0.467772,
@@ -1053,12 +1053,12 @@
         "per_class": {
          "0": {
           "packets": 2065,
-          "auc_against_benign": 0.72090617235114,
+          "auc_against_benign": 0.7229837938969131,
           "detection_rate": 0.49588377723970944
          },
          "1": {
           "packets": 20,
-          "auc_against_benign": 0.15362464334777554,
+          "auc_against_benign": 0.15564303075134736,
           "detection_rate": 0.0
          },
          "2": {
@@ -1384,13 +1384,13 @@
         }
        },
        "hbos": {
-        "auc": 0.804768561809359,
+        "auc": 0.8048099940209033,
         "threshold_from_validation": 81.36706283658673,
         "detection_rate": 0.508296943231441,
         "false_positive_rate": 0.2772779322754785,
         "auc_ci95": [
-         0.791593,
-         0.817152
+         0.791596,
+         0.817172
         ],
         "detection_rate_ci95": [
          0.478705,
@@ -1403,12 +1403,12 @@
         "per_class": {
          "0": {
           "packets": 1089,
-          "auc_against_benign": 0.8039554115279469,
+          "auc_against_benign": 0.8039969463983859,
           "detection_rate": 0.4921946740128558
          },
          "1": {
           "packets": 10,
-          "auc_against_benign": 0.361181089481433,
+          "auc_against_benign": 0.3614019303124489,
           "detection_rate": 0.0
          },
          "2": {
@@ -1722,13 +1722,13 @@
         }
        },
        "hbos": {
-        "auc": 0.8454114742140764,
+        "auc": 0.8456582891518443,
         "threshold_from_validation": 81.36706283658673,
         "detection_rate": 0.5141463414634146,
         "false_positive_rate": 0.19803444996301384,
         "auc_ci95": [
-         0.83485,
-         0.856453
+         0.835155,
+         0.856714
         ],
         "detection_rate_ci95": [
          0.483316,
@@ -1741,12 +1741,12 @@
         "per_class": {
          "0": {
           "packets": 976,
-          "auc_against_benign": 0.8452921906372186,
+          "auc_against_benign": 0.8455299587868541,
           "detection_rate": 0.5
          },
          "1": {
           "packets": 10,
-          "auc_against_benign": 0.4866638486737821,
+          "auc_against_benign": 0.4887562083905738,
           "detection_rate": 0.0
          },
          "2": {
@@ -1779,13 +1779,13 @@
        "iforest": {
         "per_seed": [
          {
-          "auc": 0.87377791048785,
+          "auc": 0.8756379310467991,
           "threshold_from_validation": 0.6365623272539861,
           "detection_rate": 0.0,
           "false_positive_rate": 0.0153770652707345,
           "auc_ci95": [
-           0.864739,
-           0.882829
+           0.866469,
+           0.884716
           ],
           "detection_rate_ci95": [
            0.0,
@@ -1798,12 +1798,12 @@
           "per_class": {
            "0": {
             "packets": 1089,
-            "auc_against_benign": 0.8933769081442445,
+            "auc_against_benign": 0.8953290470548773,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.1908064779977098,
+            "auc_against_benign": 0.19119090462947816,
             "detection_rate": 0.0
            },
            "2": {
@@ -1824,13 +1824,13 @@
           }
          },
          {
-          "auc": 0.8613289596157376,
+          "auc": 0.8630306805526485,
           "threshold_from_validation": 0.6353214482170272,
           "detection_rate": 0.0,
           "false_positive_rate": 0.10845738589890397,
           "auc_ci95": [
-           0.852069,
-           0.870288
+           0.85383,
+           0.871958
           ],
           "detection_rate_ci95": [
            0.0,
@@ -1843,12 +1843,12 @@
           "per_class": {
            "0": {
             "packets": 1089,
-            "auc_against_benign": 0.8770178774194062,
+            "auc_against_benign": 0.878803876848283,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.19663013250449862,
+            "auc_against_benign": 0.19698184197611648,
             "detection_rate": 0.0
            },
            "2": {
@@ -1869,13 +1869,13 @@
           }
          },
          {
-          "auc": 0.8556053138954351,
+          "auc": 0.857307320571736,
           "threshold_from_validation": 0.6279180703315551,
           "detection_rate": 0.0,
           "false_positive_rate": 0.1138557173237363,
           "auc_ci95": [
-           0.84588,
-           0.864914
+           0.847684,
+           0.866637
           ],
           "detection_rate_ci95": [
            0.0,
@@ -1888,12 +1888,12 @@
           "per_class": {
            "0": {
             "packets": 1089,
-            "auc_against_benign": 0.8752863314825154,
+            "auc_against_benign": 0.8770723309113923,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.15391787992802225,
+            "auc_against_benign": 0.1543023065597906,
             "detection_rate": 0.0
            },
            "2": {
@@ -1914,13 +1914,13 @@
           }
          },
          {
-          "auc": 0.852975225680542,
+          "auc": 0.8548461043363096,
           "threshold_from_validation": 0.6405735294254922,
           "detection_rate": 0.0,
           "false_positive_rate": 0.1014231964665467,
           "auc_ci95": [
-           0.843384,
-           0.862102
+           0.845348,
+           0.863918
           ],
           "detection_rate_ci95": [
            0.0,
@@ -1933,12 +1933,12 @@
           "per_class": {
            "0": {
             "packets": 1089,
-            "auc_against_benign": 0.871434178797027,
+            "auc_against_benign": 0.8733863177076597,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.15938164567315558,
+            "auc_against_benign": 0.15970063798462295,
             "detection_rate": 0.0
            },
            "2": {
@@ -1953,19 +1953,19 @@
            },
            "6": {
             "packets": 20,
-            "auc_against_benign": 0.6643219368558809,
+            "auc_against_benign": 0.6649762800588909,
             "detection_rate": 0.0
            }
           }
          },
          {
-          "auc": 0.8777914059592379,
+          "auc": 0.8796126373959998,
           "threshold_from_validation": 0.634077477957664,
           "detection_rate": 0.46812227074235807,
           "false_positive_rate": 0.09946016685751677,
           "auc_ci95": [
-           0.868917,
-           0.886575
+           0.87062,
+           0.888515
           ],
           "detection_rate_ci95": [
            0.43826,
@@ -1978,12 +1978,12 @@
           "per_class": {
            "0": {
             "packets": 1089,
-            "auc_against_benign": 0.8973627535410919,
+            "auc_against_benign": 0.8992733575812856,
             "detection_rate": 0.4921946740128558
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.15023719941109112,
+            "auc_against_benign": 0.15070341894323572,
             "detection_rate": 0.0
            },
            "2": {
@@ -2005,9 +2005,9 @@
          }
         ],
         "auc": {
-         "mean": 0.8642957631277606,
-         "min": 0.852975225680542,
-         "max": 0.8777914059592379
+         "mean": 0.8660869347806986,
+         "min": 0.8548461043363096,
+         "max": 0.8796126373959998
         },
         "detection_rate": {
          "mean": 0.09362445414847162,
@@ -2066,13 +2066,13 @@
         }
        },
        "hbos": {
-        "auc": 0.7069831135164018,
+        "auc": 0.7095338376157334,
         "threshold_from_validation": 60.73970107632705,
         "detection_rate": 0.5004366812227075,
         "false_positive_rate": 0.2959267135612629,
         "auc_ci95": [
-         0.689178,
-         0.725131
+         0.691773,
+         0.727412
         ],
         "detection_rate_ci95": [
          0.471469,
@@ -2085,12 +2085,12 @@
         "per_class": {
          "0": {
           "packets": 1089,
-          "auc_against_benign": 0.7055177685875305,
+          "auc_against_benign": 0.7081760002956261,
           "detection_rate": 0.4921946740128558
          },
          "1": {
           "packets": 10,
-          "auc_against_benign": 0.14483886798625878,
+          "auc_against_benign": 0.14741534434811057,
           "detection_rate": 0.0
          },
          "2": {
@@ -2117,13 +2117,13 @@
        "iforest": {
         "per_seed": [
          {
-          "auc": 0.9020312745661536,
+          "auc": 0.9031143117095337,
           "threshold_from_validation": 0.6365623272539861,
           "detection_rate": 0.0,
           "false_positive_rate": 0.03466131248018599,
           "auc_ci95": [
-           0.894779,
-           0.909089
+           0.895927,
+           0.910139
           ],
           "detection_rate_ci95": [
            0.0,
@@ -2136,12 +2136,12 @@
           "per_class": {
            "0": {
             "packets": 976,
-            "auc_against_benign": 0.9186304554581,
+            "auc_against_benign": 0.9197400401563987,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.25505653598224665,
+            "auc_against_benign": 0.257772376624749,
             "detection_rate": 0.0
            },
            "2": {
@@ -2162,13 +2162,13 @@
           }
          },
          {
-          "auc": 0.9061861988798479,
+          "auc": 0.9072504723145086,
           "threshold_from_validation": 0.6353214482170272,
           "detection_rate": 0.0,
           "false_positive_rate": 0.06752615449645989,
           "auc_ci95": [
-           0.899363,
-           0.912757
+           0.900456,
+           0.913805
           ],
           "detection_rate_ci95": [
            0.0,
@@ -2181,12 +2181,12 @@
           "per_class": {
            "0": {
             "packets": 976,
-            "auc_against_benign": 0.9190531543907852,
+            "auc_against_benign": 0.9201627390890837,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.28660044383387934,
+            "auc_against_benign": 0.28739300433266407,
             "detection_rate": 0.0
            },
            "2": {
@@ -2207,13 +2207,13 @@
           }
          },
          {
-          "auc": 0.8962560730753667,
+          "auc": 0.8973210681911321,
           "threshold_from_validation": 0.6279180703315551,
           "detection_rate": 0.0,
           "false_positive_rate": 0.07619148261650639,
           "auc_ci95": [
-           0.888502,
-           0.903739
+           0.889604,
+           0.904861
           ],
           "detection_rate_ci95": [
            0.0,
@@ -2226,12 +2226,12 @@
           "per_class": {
            "0": {
             "packets": 976,
-            "auc_against_benign": 0.9143506287646623,
+            "auc_against_benign": 0.915460213462961,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.22413610905632464,
+            "auc_against_benign": 0.22500264186832927,
             "detection_rate": 0.0
            },
            "2": {
@@ -2252,13 +2252,13 @@
           }
          },
          {
-          "auc": 0.8889109058902065,
+          "auc": 0.890001262941933,
           "threshold_from_validation": 0.6405735294254922,
           "detection_rate": 0.0,
           "false_positive_rate": 0.06805452816231639,
           "auc_ci95": [
-           0.881604,
-           0.896168
+           0.882751,
+           0.897159
           ],
           "detection_rate_ci95": [
            0.0,
@@ -2271,12 +2271,12 @@
           "per_class": {
            "0": {
             "packets": 976,
-            "auc_against_benign": 0.9038888301807038,
+            "auc_against_benign": 0.9050248335622952,
             "detection_rate": 0.0
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.26025573285427456,
+            "auc_against_benign": 0.26114340061291347,
             "detection_rate": 0.0
            },
            "2": {
@@ -2297,13 +2297,13 @@
           }
          },
          {
-          "auc": 0.9198839124394625,
+          "auc": 0.9211252039393478,
           "threshold_from_validation": 0.634077477957664,
           "detection_rate": 0.47609756097560973,
           "false_positive_rate": 0.06160836943886717,
           "auc_ci95": [
-           0.912659,
-           0.92671
+           0.914022,
+           0.928002
           ],
           "detection_rate_ci95": [
            0.44509,
@@ -2316,12 +2316,12 @@
           "per_class": {
            "0": {
             "packets": 976,
-            "auc_against_benign": 0.936859346930149,
+            "auc_against_benign": 0.9381538624114975,
             "detection_rate": 0.5
            },
            "1": {
             "packets": 10,
-            "auc_against_benign": 0.23927929831977174,
+            "auc_against_benign": 0.24016696607841065,
             "detection_rate": 0.0
            },
            "2": {
@@ -2343,9 +2343,9 @@
          }
         ],
         "auc": {
-         "mean": 0.9026536729702075,
-         "min": 0.8889109058902065,
-         "max": 0.9198839124394625
+         "mean": 0.9037624638192912,
+         "min": 0.890001262941933,
+         "max": 0.9211252039393478
         },
         "detection_rate": {
          "mean": 0.09521951219512195,
@@ -2404,13 +2404,13 @@
         }
        },
        "hbos": {
-        "auc": 0.7500279135941523,
+        "auc": 0.7523245606121918,
         "threshold_from_validation": 60.73970107632705,
         "detection_rate": 0.5034146341463415,
         "false_positive_rate": 0.19592095529958786,
         "auc_ci95": [
-         0.733608,
-         0.767136
+         0.736018,
+         0.769149
         ],
         "detection_rate_ci95": [
          0.472859,
@@ -2423,12 +2423,12 @@
         "per_class": {
          "0": {
           "packets": 976,
-          "auc_against_benign": 0.7489168339849942,
+          "auc_against_benign": 0.7512416781147627,
           "detection_rate": 0.5
          },
          "1": {
           "packets": 10,
-          "auc_against_benign": 0.2499735813167072,
+          "auc_against_benign": 0.25847511360033815,
           "detection_rate": 0.0
          },
          "2": {

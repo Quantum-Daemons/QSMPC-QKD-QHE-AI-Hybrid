@@ -1,0 +1,1427 @@
+{
+ "preregistration": {
+  "file": "references/telecom-ctd5g-pfcp-structure-preregistration.md",
+  "sha256": "377460bc449e9e95ff6a7c3de2234c7a51bb7a8bb833cf8030e2556fef16b3b9"
+ },
+ "check_record": "docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json",
+ "labelling_equals_the_check": true,
+ "full_cut_equals_the_check": true,
+ "benign_reference_packets": 317486,
+ "comparisons": {
+  "flood_deletion": {
+   "all": {
+    "54": {
+     "packets": 9761,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2744,
+     "top_attack_sequences": [
+      [
+       [
+        60
+       ],
+       9761
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [],
+       2744
+      ]
+     ]
+    },
+    "55": {
+     "packets": 9761,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 2744,
+     "top_attack_sequences": [
+      [
+       [
+        19,
+        39
+       ],
+       9761
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19,
+        79,
+        79,
+        79,
+        79
+       ],
+       2722
+      ],
+      [
+       [
+        19,
+        39
+       ],
+       22
+      ]
+     ]
+    }
+   },
+   "from_attacker": {
+    "54": {
+     "packets": 9761,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2744,
+     "top_attack_sequences": [
+      [
+       [
+        60
+       ],
+       9761
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [],
+       2744
+      ]
+     ]
+    }
+   },
+   "to_attacker": {
+    "55": {
+     "packets": 9761,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 2744,
+     "top_attack_sequences": [
+      [
+       [
+        19,
+        39
+       ],
+       9761
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19,
+        79,
+        79,
+        79,
+        79
+       ],
+       2722
+      ],
+      [
+       [
+        19,
+        39
+       ],
+       22
+      ]
+     ]
+    }
+   }
+  },
+  "flood_etablishment": {
+   "all": {
+    "5": {
+     "packets": 113,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 0,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        96
+       ],
+       113
+      ]
+     ],
+     "top_benign_sequences": []
+    },
+    "6": {
+     "packets": 113,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 0,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        96
+       ],
+       113
+      ]
+     ],
+     "top_benign_sequences": []
+    },
+    "50": {
+     "packets": 11149,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        57,
+        1,
+        3
+       ],
+       11149
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        57,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        113
+       ],
+       2752
+      ]
+     ]
+    },
+    "51": {
+     "packets": 11149,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        57
+       ],
+       11149
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        19,
+        57,
+        8,
+        8,
+        8,
+        8
+       ],
+       2752
+      ]
+     ]
+    }
+   },
+   "from_attacker": {
+    "5": {
+     "packets": 113,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 0,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        96
+       ],
+       113
+      ]
+     ],
+     "top_benign_sequences": []
+    },
+    "50": {
+     "packets": 11149,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        57,
+        1,
+        3
+       ],
+       11149
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        57,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        113
+       ],
+       2752
+      ]
+     ]
+    }
+   },
+   "to_attacker": {
+    "6": {
+     "packets": 113,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 0,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        96
+       ],
+       113
+      ]
+     ],
+     "top_benign_sequences": []
+    },
+    "51": {
+     "packets": 11149,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        57
+       ],
+       11149
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        19,
+        57,
+        8,
+        8,
+        8,
+        8
+       ],
+       2752
+      ]
+     ]
+    }
+   }
+  },
+  "modify_drop": {
+   "all": {
+    "52": {
+     "packets": 99,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       99
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    },
+    "53": {
+     "packets": 99,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       99
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   },
+   "from_attacker": {
+    "52": {
+     "packets": 99,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       99
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    }
+   },
+   "to_attacker": {
+    "53": {
+     "packets": 99,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       99
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   }
+  },
+  "modify_dupl": {
+   "all": {
+    "52": {
+     "packets": 117,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       117
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    },
+    "53": {
+     "packets": 117,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       117
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   },
+   "from_attacker": {
+    "52": {
+     "packets": 117,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       117
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    }
+   },
+   "to_attacker": {
+    "53": {
+     "packets": 117,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       117
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   }
+  },
+  "seid_fuzzing": {
+   "all": {
+    "51": {
+     "packets": 1,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        57
+       ],
+       1
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        19,
+        57,
+        8,
+        8,
+        8,
+        8
+       ],
+       2752
+      ]
+     ]
+    },
+    "52": {
+     "packets": 11384,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       11384
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    },
+    "53": {
+     "packets": 11383,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       11383
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   },
+   "from_attacker": {
+    "52": {
+     "packets": 11384,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 6346,
+     "top_attack_sequences": [
+      [
+       [
+        10
+       ],
+       11384
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        57,
+        9,
+        9,
+        10,
+        10
+       ],
+       3496
+      ],
+      [
+       [
+        57,
+        6,
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+       ],
+       736
+      ],
+      [
+       [
+        57,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10
+       ],
+       736
+      ]
+     ]
+    }
+   },
+   "to_attacker": {
+    "51": {
+     "packets": 1,
+     "share_ie_sequence_never_benign": 1.0,
+     "share_ie_multiset_never_benign": 1.0,
+     "share_length_never_benign": 1.0,
+     "benign_packets_of_this_type": 2752,
+     "top_attack_sequences": [
+      [
+       [
+        60,
+        19,
+        57
+       ],
+       1
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        60,
+        19,
+        57,
+        8,
+        8,
+        8,
+        8
+       ],
+       2752
+      ]
+     ]
+    },
+    "53": {
+     "packets": 11383,
+     "share_ie_sequence_never_benign": 0.0,
+     "share_ie_multiset_never_benign": 0.0,
+     "share_length_never_benign": 0.0,
+     "benign_packets_of_this_type": 6345,
+     "top_attack_sequences": [
+      [
+       [
+        19
+       ],
+       11383
+      ]
+     ],
+     "top_benign_sequences": [
+      [
+       [
+        19
+       ],
+       4873
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+       ],
+       736
+      ],
+      [
+       [
+        19,
+        78,
+        78,
+        78
+       ],
+       597
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "ablation": {
+  "A_type_and_flags": {
+   "inputs": 12,
+   "captures": {
+    "both_original (1).pcap": {
+     "auc": 0.750992720052945,
+     "false_positive_rate": 0.0,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 4848,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "flood_etablishment": {
+       "packets": 7114,
+       "auc_against_benign": 0.7525302220972729,
+       "detection_rate": 0.505060444194546
+      },
+      "modify_drop": {
+       "packets": 48,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 72,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6050,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (2).pcap": {
+     "auc": 0.7508163265306123,
+     "false_positive_rate": 0.0,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 2842,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "flood_etablishment": {
+       "packets": 3350,
+       "auc_against_benign": 0.7523880597014926,
+       "detection_rate": 0.5047761194029851
+      },
+      "modify_drop": {
+       "packets": 30,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 44,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 3534,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (3).pcap": {
+     "auc": 0.7507794457274827,
+     "false_positive_rate": 0.0,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 5144,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "flood_etablishment": {
+       "packets": 5300,
+       "auc_against_benign": 0.7525471698113207,
+       "detection_rate": 0.5050943396226415
+      },
+      "modify_drop": {
+       "packets": 62,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 56,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6758,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (4).pcap": {
+     "auc": 0.7508502550765229,
+     "false_positive_rate": 0.0,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 6688,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "flood_etablishment": {
+       "packets": 6760,
+       "auc_against_benign": 0.7525147928994083,
+       "detection_rate": 0.5050295857988165
+      },
+      "modify_drop": {
+       "packets": 58,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 62,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6426,
+       "auc_against_benign": 0.75,
+       "detection_rate": 0.5
+      }
+     }
+    }
+   }
+  },
+  "B_and_length": {
+   "inputs": 13,
+   "captures": {
+    "both_original (1).pcap": {
+     "auc": 0.9149172280731424,
+     "false_positive_rate": 3.518772652098948e-05,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 4848,
+       "auc_against_benign": 0.9999912030683697,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 7114,
+       "auc_against_benign": 0.9999825842022659,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 48,
+       "auc_against_benign": 0.7499912030683697,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 72,
+       "auc_against_benign": 0.7499912030683697,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6050,
+       "auc_against_benign": 0.7499912030683697,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (2).pcap": {
+     "auc": 0.907946519300829,
+     "false_positive_rate": 3.7936986665149184e-05,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 2842,
+       "auc_against_benign": 0.9999905157533338,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 3350,
+       "auc_against_benign": 0.9999812126982456,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 30,
+       "auc_against_benign": 0.7499905157533338,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 44,
+       "auc_against_benign": 0.7499905157533338,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 3534,
+       "auc_against_benign": 0.7499905157533338,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (3).pcap": {
+     "auc": 0.900714127068453,
+     "false_positive_rate": 0.0001121746933891714,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 5144,
+       "auc_against_benign": 0.9999719563266527,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 5300,
+       "auc_against_benign": 0.9999444841092906,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 62,
+       "auc_against_benign": 0.7499719563266527,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 56,
+       "auc_against_benign": 0.7499719563266527,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6758,
+       "auc_against_benign": 0.7499719563266527,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (4).pcap": {
+     "auc": 0.9181385035307077,
+     "false_positive_rate": 0.00011100832562442183,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 6688,
+       "auc_against_benign": 0.9999722479185938,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 6760,
+       "auc_against_benign": 0.9999450541630859,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 58,
+       "auc_against_benign": 0.7499722479185938,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 62,
+       "auc_against_benign": 0.7499722479185938,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6426,
+       "auc_against_benign": 0.7500500481824963,
+       "detection_rate": 0.5001556178026766
+      }
+     }
+    }
+   }
+  },
+  "C_f_msg": {
+   "inputs": 32,
+   "captures": {
+    "both_original (1).pcap": {
+     "auc": 0.9976897051028654,
+     "false_positive_rate": 0.0064041662268200855,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 4848,
+       "auc_against_benign": 0.9999912030683697,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 7114,
+       "auc_against_benign": 1.0,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 48,
+       "auc_against_benign": 0.9932175657130793,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 72,
+       "auc_against_benign": 0.9932175657130793,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6050,
+       "auc_against_benign": 0.9932175657130793,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (2).pcap": {
+     "auc": 0.9988030706506696,
+     "false_positive_rate": 0.0031867068798725317,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 2842,
+       "auc_against_benign": 0.9999905157533338,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 3350,
+       "auc_against_benign": 1.0,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 30,
+       "auc_against_benign": 0.9967563876401297,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 44,
+       "auc_against_benign": 0.9967563876401297,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 3534,
+       "auc_against_benign": 0.9967563876401297,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (3).pcap": {
+     "auc": 0.9964327346480426,
+     "false_positive_rate": 0.008936583906670655,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 5144,
+       "auc_against_benign": 0.9999719563266527,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 5300,
+       "auc_against_benign": 1.0,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 62,
+       "auc_against_benign": 0.9910353724199821,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 56,
+       "auc_against_benign": 0.9910353724199821,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6758,
+       "auc_against_benign": 0.9910353724199821,
+       "detection_rate": 0.5
+      }
+     }
+    },
+    "both_original (4).pcap": {
+     "auc": 0.9979984670701858,
+     "false_positive_rate": 0.005957446808510639,
+     "per_type": {
+      "flood_deletion": {
+       "packets": 6688,
+       "auc_against_benign": 0.9999722479185938,
+       "detection_rate": 1.0
+      },
+      "flood_etablishment": {
+       "packets": 6760,
+       "auc_against_benign": 1.0,
+       "detection_rate": 1.0
+      },
+      "modify_drop": {
+       "packets": 58,
+       "auc_against_benign": 0.9939130434782608,
+       "detection_rate": 0.5
+      },
+      "modify_dupl": {
+       "packets": 62,
+       "auc_against_benign": 0.9939130434782608,
+       "detection_rate": 0.5
+      },
+      "seid_fuzzing": {
+       "packets": 6426,
+       "auc_against_benign": 0.9939149379558587,
+       "detection_rate": 0.5001556178026766
+      }
+     }
+    }
+   }
+  }
+ }
+}

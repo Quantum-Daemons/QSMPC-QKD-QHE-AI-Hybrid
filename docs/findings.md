@@ -258,7 +258,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   address pair carries one label in every run, and on the application-layer flows the Malicious flows of both
   session-modification runs almost never carry a modification request (1.5 and 0.8 percent) while every Normal flow
   does; the deletion run's flows carry no deletion request under either label
-  (`docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json`). The held-out-day figures for those
+  (`docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json`, re-run on 2026-11-29 after the AUC tie
+  correction with these figures unchanged). The held-out-day figures for those
   three days may measure the labelled endpoint rather than the attack. Recommendation: no card states a PFCP detection
   figure for those days until the labels are settled (the creators are the ones who can say), and a second 5G-core
   dataset is tested only once its labels are reconstructed and audited the same way.
@@ -268,11 +269,32 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   score below its reported figures, and lose up to 0.11 of AUC without the IP fields
   (`docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json`). Recommendation: a PFCP detector on this dataset is
   reported without any IP field.
-- **On CTD5G the floods separate by message structure alone (2026-11-29).** With labels re-derived from its markers,
-  kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive rate
-  (`docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), where the authors' companion paper treats floods as a timing
-  signal. Whether the generator's message templates make them separable is not tested here. Recommendation: before any
-  card states it, check the attack and benign messages' information elements side by side.
+- **SAGE-5GC's figures come back from its own code, and its imputer carries the IP fields (2026-11-29).** Its released
+  code and data give HBOS, IForest and kNN AUCs within 0.013 of its Table 3, and kNN's precision, recall and F1 to the
+  digit; dropping the four IP fields before its random-forest imputation lowers IForest from 0.961 to 0.803, against
+  0.922 when they are dropped after it (`docs/measurements/telecom-sage5gc-own-code-2026-11-29.json`). Its detectors'
+  parameters are chosen with attack labels, on a validation half of its test pool, and its overall AUC is the flood's.
+  Recommendation: a normal-only PFCP detector on this dataset drops the IP fields before any step that reads across
+  columns, and a reported figure says whether attack labels chose its parameters.
+- **Five PFCP checks counted an AUC tie against the positive (2026-11-29).** Their shared helper ranked scores with
+  ordinal ranks, so each tie between a positive and a negative counted 0 instead of one half, lowering an AUC by half
+  the share of tied pairs (`references/auc-ties-correction-2026-11-29.md`). Fixed and re-run, every other figure is
+  identical. The PFCP card's held-out-day record came back byte for byte, the other AUCs moved by 0.022 at most, and the
+  CTD5G structure check's set A moved from 0.50 to 0.75, where most scores tie
+  (`docs/measurements/auc-ties-correction-2026-11-29.json`). No page figure moved. Recommendation: an AUC is computed by scikit-learn or by midranks, never by ordinal ranks, which
+  `tests/test_r86_auc_ties_count_half.py` now enforces in `scripts/` and `src/`; a detection rate is read beside it.
+- **On CTD5G one PFCP header bit separates every attack request (2026-11-29).** With labels re-derived from its
+  markers, kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive
+  rate (`docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), where the authors' companion paper treats floods as a
+  timing signal. Side by side with benign messages of the same type, every request the attacker sends carries an IE
+  sequence and a length that no benign one carries, and it also lacks the MP (message priority) flag that every benign
+  deletion, establishment and modification request carries. kNN on message type and flags alone flags every packet
+  from the attacker and none of the benign packets; the length adds the core's answers to the floods
+  (`docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json`; the MP flag from a post-hoc addendum,
+  `docs/measurements/telecom-ctd5g-pfcp-structure-header-2026-11-29.json`). The pre-registered rule expected the type
+  and flags to find nothing, and they find every request. Recommendation: a card stating a CTD5G detection figure says
+  that the attack generator's requests differ from the core's in one header bit and in their IE templates. A detector
+  meant for real attacks is tested on attack messages built as the core builds its own.
 - **The BUSI-crop students beat the published ones on other sites' crops, not on whole frames (2026-11-29).** All
   three pre-registered criteria hold, and both are staged privately on the Hub; BUSI's authors publish no licence, so
   making them public is a licence decision as much as a results one.
