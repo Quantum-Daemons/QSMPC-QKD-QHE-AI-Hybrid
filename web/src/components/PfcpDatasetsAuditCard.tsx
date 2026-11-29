@@ -29,7 +29,7 @@ interface Audit {
 }
 
 const f3 = (v: number) => v.toFixed(3);
-const n0 = (v: number) => v.toLocaleString("en-GB");
+const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
 const pct = (v: number) => `${(100 * v).toFixed(1)}%`;
 const range = (xs: number[]) => (xs.length === 1 ? pct(xs[0]) : `${pct(Math.min(...xs))} to ${pct(Math.max(...xs))}`);
 
