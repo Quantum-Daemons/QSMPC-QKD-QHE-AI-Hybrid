@@ -16,6 +16,9 @@ interface Busbra {
   devices: Record<string, number>; models: Model[];
   second_site: { name: string; images: number; patients: number; malignant: number; preregistration: string; record: string;
     ckks_largest_logit_error: number; ckks_decisions_changed: number; attribution: string };
+  crop_retraining: { preregistration: string; record: string; students: Record<string, {
+    busbra_crops_auc_mean: number; breast_crops_auc_mean: number; breastmnist_whole_frames_auc_mean: number;
+    published_busbra_crops_auc: number; published_breast_crops_auc: number; criteria_held: boolean }> };
   ckks: { student_largest_logit_error: number; student_decisions_changed: number;
     square_student: Record<string, { largest_logit_error: number; decisions_changed: number }> };
   attribution: string;
@@ -37,6 +40,7 @@ export default function BusbraExternalCard() {
   if (!d) return null;
   const aucs = d.models.map((m) => m.busbra_auc), inside = d.models.map((m) => m.breastmnist_auc);
   const second = d.models.map((m) => m.breast_auc), s2 = d.second_site;
+  const cr = d.crop_retraining, st = cr.students["medical_fl.student"], sq2 = cr.students["medical_fl.square_student"];
   const devices = Object.keys(d.devices).length;
   const sq = d.ckks.square_student;
   return (
@@ -78,6 +82,16 @@ export default function BusbraExternalCard() {
         with no decision changed; on {s2.name} the largest is {s2.ckks_largest_logit_error.toExponential(1)}, with{" "}
         {s2.ckks_decisions_changed} decisions changed. Pre-registered (<code>{d.preregistration}</code>,{" "}
         <code>{s2.preregistration}</code>); records <code>{d.record}</code>, <code>{s2.record}</code>.
+      </p>
+      <p className="small" style={{ marginTop: 6 }}>
+        Retrained on BUSI&apos;s lesion crops instead of BreastMNIST&apos;s whole frames (pre-registered,{" "}
+        <code>{cr.preregistration}</code>; five seeds each), the CKKS student and the square student score{" "}
+        {f2(st.busbra_crops_auc_mean)} and {f2(sq2.busbra_crops_auc_mean)} on BUS-BRA&apos;s lesion crops and{" "}
+        {f2(st.breast_crops_auc_mean)} and {f2(sq2.breast_crops_auc_mean)} on {s2.name}&apos;s, where the published students
+        score {f2(st.published_busbra_crops_auc)} and {f2(sq2.published_busbra_crops_auc)}, and{" "}
+        {f2(st.published_breast_crops_auc)} and {f2(sq2.published_breast_crops_auc)}. On whole frames they fall to{" "}
+        {f2(st.breastmnist_whole_frames_auc_mean)} and {f2(sq2.breastmnist_whole_frames_auc_mean)}, so this page keeps its
+        whole-frame students. BUSI&apos;s authors publish no licence. Record <code>{cr.record}</code>.
       </p>
       <p className="muted small" style={{ marginTop: 6 }}>Data: {d.attribution}. {s2.attribution}.</p>
       <CardExport name="medical_fl-busbra-external" label="the BUS-BRA figures" rows={d.models.map((m) => ({

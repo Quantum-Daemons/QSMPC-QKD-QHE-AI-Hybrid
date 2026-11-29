@@ -139,6 +139,28 @@
   "ckks_decisions_changed": 0,
   "attribution": "A. Pawlowska et al., 'A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis (Breast-Lesions-USG)' (Version 1) [dataset], The Cancer Imaging Archive (2024), doi:10.7937/9WKK-Q141, CC BY 4.0; descriptor Scientific Data 11:148 (2024), doi:10.1038/s41597-024-02984-z"
  },
+ "crop_retraining": {
+  "preregistration": "references/medical-busi-crop-students-preregistration.md",
+  "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
+  "students": {
+   "medical_fl.student": {
+    "busbra_crops_auc_mean": 0.7387,
+    "breast_crops_auc_mean": 0.6485,
+    "breastmnist_whole_frames_auc_mean": 0.5988,
+    "published_busbra_crops_auc": 0.5446,
+    "published_breast_crops_auc": 0.5696,
+    "criteria_held": true
+   },
+   "medical_fl.square_student": {
+    "busbra_crops_auc_mean": 0.7536,
+    "breast_crops_auc_mean": 0.6898,
+    "breastmnist_whole_frames_auc_mean": 0.5626,
+    "published_busbra_crops_auc": 0.556,
+    "published_breast_crops_auc": 0.6272,
+    "criteria_held": true
+   }
+  }
+ },
  "ckks": {
   "student_largest_logit_error": 1.1574853076012914e-08,
   "student_decisions_changed": 0,

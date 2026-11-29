@@ -21,6 +21,7 @@ CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 
 BUSBRA = MEAS / "medical-busbra-external-2026-11-28.json"
 BREAST = MEAS / "medical-breast-framing-normalisation-second-site-2026-11-28.json"
+BUSI_CROPS = MEAS / "medical-busi-crop-students-2026-11-29.json"
 SATQKD = MEAS / "satellite-satqkd-key-length-2026-11-28.json"
 SATQKD_B_PRIME = MEAS / "satellite-satqkd-key-length-b-prime-2026-11-28.json"
 SATQKD_B_DOUBLE_PRIME = MEAS / "satellite-satqkd-key-length-b-double-prime-2026-11-28.json"
@@ -79,10 +80,19 @@ def busbra() -> dict:
               "attribution": ("A. Pawlowska et al., 'A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis "
                               "(Breast-Lesions-USG)' (Version 1) [dataset], The Cancer Imaging Archive (2024), doi:10.7937/9WKK-Q141, "
                               "CC BY 4.0; descriptor Scientific Data 11:148 (2024), doi:10.1038/s41597-024-02984-z")}
+    bc = json.loads(BUSI_CROPS.read_text())
+    crops = {"preregistration": bc["preregistration"]["file"], "record": str(BUSI_CROPS.relative_to(REPO)),
+             "students": {k: {"busbra_crops_auc_mean": r4(v["over_seeds"]["busbra"]["mean"]),
+                              "breast_crops_auc_mean": r4(v["over_seeds"]["breast"]["mean"]),
+                              "breastmnist_whole_frames_auc_mean": r4(v["over_seeds"]["breastmnist_test"]["mean"]),
+                              "published_busbra_crops_auc": r4(v["published_on_the_same_crops"]["busbra"]["auc"]),
+                              "published_breast_crops_auc": r4(v["published_on_the_same_crops"]["breast"]["auc"]),
+                              "criteria_held": all(v["criteria"].values())}
+                          for k, v in bc["students"].items()}}
     return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
             "preregistration": r["preregistration"]["file"], "record": str(BUSBRA.relative_to(REPO)),
             "images": r["images"], "patients": r["patients"], "malignant": r["malignant"], "devices": r["devices"],
-            "models": models, "second_site": second,
+            "models": models, "second_site": second, "crop_retraining": crops,
             "ckks": {"student_largest_logit_error": ckks["student"]["largest_abs_logit_difference"],
                      "student_decisions_changed": ckks["student"]["decisions_changed"],
                      "square_student": {s: {"largest_logit_error": v["largest_abs_logit_difference"],

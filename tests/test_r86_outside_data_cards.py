@@ -82,6 +82,21 @@ def test_the_busbra_card_carries_the_second_site() -> None:
     assert "m.breast_auc" in card and "s2.attribution" in card
 
 
+def test_the_busbra_card_carries_the_crop_retraining() -> None:
+    """The owner's choice of 2026-11-29: a line on the BUSI-crop students, every figure their record's."""
+    page = _page("data/medical/busbra_external.json")["crop_retraining"]
+    rec = _record("medical-busi-crop-students-2026-11-29.json")["students"]
+    for k, v in page["students"].items():
+        r = rec[k]
+        assert v["busbra_crops_auc_mean"] == round(r["over_seeds"]["busbra"]["mean"], 4)
+        assert v["breast_crops_auc_mean"] == round(r["over_seeds"]["breast"]["mean"], 4)
+        assert v["breastmnist_whole_frames_auc_mean"] == round(r["over_seeds"]["breastmnist_test"]["mean"], 4)
+        assert v["published_busbra_crops_auc"] == round(r["published_on_the_same_crops"]["busbra"]["auc"], 4)
+        assert v["criteria_held"] is all(r["criteria"].values())
+    card = (REPO / "web" / "src" / "components" / "BusbraExternalCard.tsx").read_text(encoding="utf-8")
+    assert "publish no licence" in card and "keeps its" in card
+
+
 def test_the_pfcp_card_carries_the_audit_and_its_caveat() -> None:
     """The audit run after the held-out-day check: each day's label figures are the audit record's, and the card warns
     where the malicious flows carry the attack message no more often than the normal ones."""
