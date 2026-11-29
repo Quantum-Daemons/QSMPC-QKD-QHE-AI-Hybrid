@@ -101,7 +101,7 @@ def test_the_pfcp_card_carries_the_audit_and_its_caveat() -> None:
     """The audit run after the held-out-day check: each day's label figures are the audit record's, and the card warns
     where the malicious flows carry the attack message no more often than the normal ones."""
     page = _page("data/telecom/pfcp_held_out_day.json")
-    audit = _record("telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json")["arm_a_audit"]
+    audit = _record("telecom-pfcp-audit-app-layer-normal-only-2026-11-29.json")["arm_a_audit"]
     by_attack = {}
     for run, v in audit.items():
         share = v["app"]["attack_counter"]["share_non_zero_per_label"]
@@ -123,7 +123,7 @@ def test_the_satellite_card_says_satquma_caps_and_the_page_does_not() -> None:
     assert "not resolved here" not in card
     for key in ("with_cap_key_ratio", "with_cap_and_satellite_statistics_key_ratio", "with_cap_statistics_and_slots_key_ratio"):
         assert f"r.{key}" in card, key
-    p, pr = _page("data/telecom/pfcp_held_out_day.json"), _record("telecom-pfcp-held-out-day-2026-11-28.json")
+    p, pr = _page("data/telecom/pfcp_held_out_day.json"), _record("telecom-pfcp-held-out-day-2026-11-29.json")
     assert len(p["days"]) == 4 == len(pr["held_out_days"])
     assert sum(d["flows"] for d in p["days"]) == sum(v["held_out_rows"] for v in pr["held_out_days"].values())
 

@@ -56,13 +56,17 @@ def test_the_order_of_the_rows_does_not_move_it():
 
 
 def test_no_auc_is_ranked_by_ordinal_ranks():
+    """No function named for an AUC, and no function that builds the Mann-Whitney statistic from rank sums (the
+    single-feature leak screen did, under another name), ranks by ordinal ranks."""
     offenders = []
     for root in ("scripts", "src"):
         for path in sorted((REPO / root).rglob("*.py")):
             text = path.read_text(encoding="utf-8")
             for node in ast.walk(ast.parse(text)):
-                if isinstance(node, ast.FunctionDef) and "auc" in node.name.lower():
-                    body = ast.get_source_segment(text, node) or ""
-                    if "argsort(np.argsort" in body.replace(" ", ""):
-                        offenders.append(f"{path.relative_to(REPO)}:{node.lineno} {node.name}")
+                if not isinstance(node, ast.FunctionDef):
+                    continue
+                body = (ast.get_source_segment(text, node) or "").replace(" ", "")
+                rank_sum = "(n_pos+1)/2" in body or "(len(pos)+1)/2" in body
+                if "argsort(np.argsort" in body and ("auc" in node.name.lower() or rank_sum):
+                    offenders.append(f"{path.relative_to(REPO)}:{node.lineno} {node.name}")
     assert not offenders, offenders

@@ -1,7 +1,7 @@
 {
  "_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
  "preregistration": "references/telecom-pfcp-held-out-day-preregistration.md",
- "record": "docs/measurements/telecom-pfcp-held-out-day-2026-11-28.json",
+ "record": "docs/measurements/telecom-pfcp-held-out-day-2026-11-29.json",
  "days": [
   {
    "attack": "session establishment",
@@ -118,7 +118,7 @@
  ],
  "audit": {
   "preregistration": "references/telecom-pfcp-audit-app-layer-normal-only-preregistration.md",
-  "record": "docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json"
+  "record": "docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-29.json"
  },
  "licence": "CC-BY-4.0",
  "licence_url": "https://creativecommons.org/licenses/by/4.0/",

@@ -1,0 +1,3146 @@
+{
+ "correction": "references/auc-ties-correction-2026-11-29.md",
+ "originals_at_commit": "86c86f01471e84378fe360c254713591fe551674",
+ "rule": "a tie between a positive and a negative counts one half (midranks), as scikit-learn's roc_auc_score",
+ "records": {
+  "docs/measurements/telecom-pfcp-held-out-day-2026-11-29.json": {
+   "preregistration": "references/telecom-pfcp-held-out-day-preregistration.md",
+   "original": "docs/measurements/telecom-pfcp-held-out-day-2026-11-28.json",
+   "figures": 360,
+   "auc_figures": 84,
+   "figures_other_than_an_auc_identical": true,
+   "auc_figures_moved": 0,
+   "largest_move": 0.0,
+   "moves": []
+  },
+  "docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-29.json": {
+   "preregistration": "references/telecom-pfcp-audit-app-layer-normal-only-preregistration.md",
+   "original": "docs/measurements/telecom-pfcp-audit-app-layer-normal-only-2026-11-28.json",
+   "figures": 1264,
+   "auc_figures": 276,
+   "figures_other_than_an_auc_identical": true,
+   "auc_figures_moved": 74,
+   "largest_move": 0.022074000000000003,
+   "moves": [
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc_ci95[1]",
+     "original": 0.033356,
+     "corrected": 0.05543
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc",
+     "original": 0.012107023411371237,
+     "corrected": 0.029364548494983277
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/hbos/auc_ci95[0]",
+     "original": 0.973913,
+     "corrected": 0.985467
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc_ci95[0]",
+     "original": 0.427117,
+     "corrected": 0.437588
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc",
+     "original": 0.4893623040796696,
+     "corrected": 0.49834493294856563
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc_ci95[1]",
+     "original": 0.547242,
+     "corrected": 0.555976
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/hbos/auc_ci95[0]",
+     "original": 0.0012,
+     "corrected": 0.008377
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/hbos/auc_ci95[0]",
+     "original": 0.990691,
+     "corrected": 0.995054
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/hbos/auc",
+     "original": 0.9916666666666667,
+     "corrected": 0.9953947368421052
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/hbos/auc",
+     "original": 0.9971311475409836,
+     "corrected": 0.9984517304189435
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[4]/auc_ci95[1]",
+     "original": 0.375597,
+     "corrected": 0.376547
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[0]/auc",
+     "original": 0.2919732441471572,
+     "corrected": 0.292876254180602
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[3]/auc",
+     "original": 0.29003344481605353,
+     "corrected": 0.2909364548494983
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/auc/min",
+     "original": 0.29003344481605353,
+     "corrected": 0.2909364548494983
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[0]/auc_ci95[0]",
+     "original": 0.212349,
+     "corrected": 0.213225
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[1]/auc",
+     "original": 0.30187290969899666,
+     "corrected": 0.30274247491638795
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/auc/max",
+     "original": 0.30187290969899666,
+     "corrected": 0.30274247491638795
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/auc/mean",
+     "original": 0.29510367892976597,
+     "corrected": 0.2959732441471572
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[2]/auc",
+     "original": 0.2959866220735786,
+     "corrected": 0.2968227424749164
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[4]/auc",
+     "original": 0.2956521739130435,
+     "corrected": 0.2964882943143813
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[3]/auc_ci95[1]",
+     "original": 0.366955,
+     "corrected": 0.367738
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[0]/auc_ci95[1]",
+     "original": 0.373313,
+     "corrected": 0.374001
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[0]/auc",
+     "original": 0.015117056856187291,
+     "corrected": 0.015618729096989966
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[1]/auc_ci95[1]",
+     "original": 0.380857,
+     "corrected": 0.381357
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[3]/auc",
+     "original": 0.015183946488294315,
+     "corrected": 0.01565217391304348
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[4]/auc",
+     "original": 0.015117056856187291,
+     "corrected": 0.015585284280936454
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[2]/auc_ci95[0]",
+     "original": 0.218302,
+     "corrected": 0.218753
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.037153,
+     "corrected": 0.037567
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.037151,
+     "corrected": 0.037565
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.037151,
+     "corrected": 0.037561
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/auc/mean",
+     "original": 0.015183946488294315,
+     "corrected": 0.015585284280936456
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.037165,
+     "corrected": 0.037565
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.705157,
+     "corrected": 0.705556
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.037158,
+     "corrected": 0.037554
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[1]/auc_ci95[0]",
+     "original": 0.223779,
+     "corrected": 0.224154
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[2]/auc_ci95[1]",
+     "original": 0.375687,
+     "corrected": 0.376054
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[2]/auc",
+     "original": 0.015117056856187291,
+     "corrected": 0.015418060200668895
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/auc/min",
+     "original": 0.015117056856187291,
+     "corrected": 0.015418060200668895
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[4]/auc_ci95[0]",
+     "original": 0.217267,
+     "corrected": 0.217551
+    },
+    {
+     "path": "/arm_p_app_layer/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/teacher/per_seed[3]/auc_ci95[0]",
+     "original": 0.21353,
+     "corrected": 0.213813
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[1]/auc",
+     "original": 0.015384615384615385,
+     "corrected": 0.01565217391304348
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/auc/max",
+     "original": 0.015384615384615385,
+     "corrected": 0.01565217391304348
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.002081,
+     "corrected": 0.002299
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.002084,
+     "corrected": 0.0023
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.002084,
+     "corrected": 0.002299
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[3]/auc",
+     "original": 0.6575364298724955,
+     "corrected": 0.6577413479052824
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/auc/max",
+     "original": 0.6575364298724955,
+     "corrected": 0.6577413479052824
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.702204,
+     "corrected": 0.702398
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[0]/auc_ci95[1]",
+     "original": 0.001174,
+     "corrected": 0.001327
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[1]/auc_ci95[1]",
+     "original": 0.001174,
+     "corrected": 0.001327
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[2]/auc_ci95[1]",
+     "original": 0.001174,
+     "corrected": 0.001327
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[3]/auc_ci95[1]",
+     "original": 0.001174,
+     "corrected": 0.001327
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[4]/auc_ci95[1]",
+     "original": 0.001174,
+     "corrected": 0.001327
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.00214,
+     "corrected": 0.002273
+    },
+    {
+     "path": "/arm_o_normal_only/app/20221310_PFCP_PFCP_Sess_Deletion_DoS_Test_07_4h/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.002158,
+     "corrected": 0.002276
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.604415,
+     "corrected": 0.604511
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[2]/auc",
+     "original": 0.6540755919854281,
+     "corrected": 0.6541666666666667
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/auc/mean",
+     "original": 0.5805601092896175,
+     "corrected": 0.5806397996357013
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[0]/auc",
+     "original": 0.3656648451730419,
+     "corrected": 0.3657331511839709
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/auc/min",
+     "original": 0.3656648451730419,
+     "corrected": 0.3657331511839709
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.607806,
+     "corrected": 0.607843
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[0]/auc",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[1]/auc",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[2]/auc",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[3]/auc",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/per_seed[4]/auc",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/auc/mean",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/auc/min",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_p_app_layer/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/teacher/auc/max",
+     "original": 0.00029239766081871346,
+     "corrected": 0.0003289473684210526
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.415055,
+     "corrected": 0.41509
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.314916,
+     "corrected": 0.314944
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.620544,
+     "corrected": 0.620567
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[1]/auc",
+     "original": 0.5715619307832422,
+     "corrected": 0.571584699453552
+    },
+    {
+     "path": "/arm_o_normal_only/cic/20221005_PFCP_Sess_Establishment_DoS_Test_05_4h/iforest/per_seed[4]/auc",
+     "original": 0.6539617486338798,
+     "corrected": 0.6539731329690346
+    }
+   ]
+  },
+  "docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json": {
+   "preregistration": "references/telecom-5g-attacks-pfcp-preregistration.md",
+   "original": "docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json",
+   "figures": 2170,
+   "auc_figures": 354,
+   "figures_other_than_an_auc_identical": true,
+   "auc_figures_moved": 110,
+   "largest_move": 0.008501532283630958,
+   "moves": [
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/hbos/per_class/1/auc_against_benign",
+     "original": 0.2499735813167072,
+     "corrected": 0.25847511360033815
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[0]/per_class/1/auc_against_benign",
+     "original": 0.25505653598224665,
+     "corrected": 0.257772376624749
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/hbos/per_class/0/auc_against_benign",
+     "original": 0.7055177685875305,
+     "corrected": 0.7081760002956261
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/hbos/auc_ci95[0]",
+     "original": 0.689178,
+     "corrected": 0.691773
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/hbos/per_class/1/auc_against_benign",
+     "original": 0.14483886798625878,
+     "corrected": 0.14741534434811057
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/hbos/auc",
+     "original": 0.7069831135164018,
+     "corrected": 0.7095338376157334
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/hbos/auc_ci95[0]",
+     "original": 0.733608,
+     "corrected": 0.736018
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/hbos/per_class/0/auc_against_benign",
+     "original": 0.7489168339849942,
+     "corrected": 0.7512416781147627
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/hbos/auc",
+     "original": 0.7500279135941523,
+     "corrected": 0.7523245606121918
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/hbos/auc_ci95[1]",
+     "original": 0.725131,
+     "corrected": 0.727412
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_3/hbos/per_class/1/auc_against_benign",
+     "original": 0.4866638486737821,
+     "corrected": 0.4887562083905738
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/hbos/auc_ci95[0]",
+     "original": 0.70925,
+     "corrected": 0.711332
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/hbos/per_class/0/auc_against_benign",
+     "original": 0.72090617235114,
+     "corrected": 0.7229837938969131
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/hbos/per_class/1/auc_against_benign",
+     "original": 0.15362464334777554,
+     "corrected": 0.15564303075134736
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/hbos/auc_ci95[1]",
+     "original": 0.767136,
+     "corrected": 0.769149
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/hbos/auc",
+     "original": 0.7212629250668746,
+     "corrected": 0.7232586191867331
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.843384,
+     "corrected": 0.845348
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[0]/per_class/0/auc_against_benign",
+     "original": 0.8933769081442445,
+     "corrected": 0.8953290470548773
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/per_class/0/auc_against_benign",
+     "original": 0.871434178797027,
+     "corrected": 0.8733863177076597
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.886575,
+     "corrected": 0.888515
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[4]/per_class/0/auc_against_benign",
+     "original": 0.8973627535410919,
+     "corrected": 0.8992733575812856
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.882829,
+     "corrected": 0.884716
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/auc",
+     "original": 0.852975225680542,
+     "corrected": 0.8548461043363096
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/auc/min",
+     "original": 0.852975225680542,
+     "corrected": 0.8548461043363096
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[0]/auc",
+     "original": 0.87377791048785,
+     "corrected": 0.8756379310467991
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[4]/auc",
+     "original": 0.8777914059592379,
+     "corrected": 0.8796126373959998
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/auc/max",
+     "original": 0.8777914059592379,
+     "corrected": 0.8796126373959998
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.862102,
+     "corrected": 0.863918
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.84588,
+     "corrected": 0.847684
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/auc/mean",
+     "original": 0.8642957631277606,
+     "corrected": 0.8660869347806986
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[1]/per_class/0/auc_against_benign",
+     "original": 0.8770178774194062,
+     "corrected": 0.878803876848283
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[2]/per_class/0/auc_against_benign",
+     "original": 0.8752863314825154,
+     "corrected": 0.8770723309113923
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/hbos/auc_ci95[1]",
+     "original": 0.734138,
+     "corrected": 0.735901
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.852069,
+     "corrected": 0.85383
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.864739,
+     "corrected": 0.866469
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.864914,
+     "corrected": 0.866637
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.868917,
+     "corrected": 0.87062
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[2]/auc",
+     "original": 0.8556053138954351,
+     "corrected": 0.857307320571736
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[1]/auc",
+     "original": 0.8613289596157376,
+     "corrected": 0.8630306805526485
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.870288,
+     "corrected": 0.871958
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.912659,
+     "corrected": 0.914022
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[4]/per_class/0/auc_against_benign",
+     "original": 0.936859346930149,
+     "corrected": 0.9381538624114975
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.92671,
+     "corrected": 0.928002
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[4]/auc",
+     "original": 0.9198839124394625,
+     "corrected": 0.9211252039393478
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/auc/max",
+     "original": 0.9198839124394625,
+     "corrected": 0.9211252039393478
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.894779,
+     "corrected": 0.895927
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.881604,
+     "corrected": 0.882751
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[3]/per_class/0/auc_against_benign",
+     "original": 0.9038888301807038,
+     "corrected": 0.9050248335622952
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.903739,
+     "corrected": 0.904861
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[0]/per_class/0/auc_against_benign",
+     "original": 0.9186304554581,
+     "corrected": 0.9197400401563987
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[2]/per_class/0/auc_against_benign",
+     "original": 0.9143506287646623,
+     "corrected": 0.915460213462961
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[1]/per_class/0/auc_against_benign",
+     "original": 0.9190531543907852,
+     "corrected": 0.9201627390890837
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/auc/mean",
+     "original": 0.9026536729702075,
+     "corrected": 0.9037624638192912
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.888502,
+     "corrected": 0.889604
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.899363,
+     "corrected": 0.900456
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[3]/auc",
+     "original": 0.8889109058902065,
+     "corrected": 0.890001262941933
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/auc/min",
+     "original": 0.8889109058902065,
+     "corrected": 0.890001262941933
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[0]/auc",
+     "original": 0.9020312745661536,
+     "corrected": 0.9031143117095337
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[2]/auc",
+     "original": 0.8962560730753667,
+     "corrected": 0.8973210681911321
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[1]/auc",
+     "original": 0.9061861988798479,
+     "corrected": 0.9072504723145086
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.909089,
+     "corrected": 0.910139
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.912757,
+     "corrected": 0.913805
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.896168,
+     "corrected": 0.897159
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[2]/per_class/0/auc_against_benign",
+     "original": 0.8863124609956606,
+     "corrected": 0.8872979994212198
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[4]/per_class/0/auc_against_benign",
+     "original": 0.901463351976949,
+     "corrected": 0.9024488904025082
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[0]/per_class/0/auc_against_benign",
+     "original": 0.9075234013242349,
+     "corrected": 0.908508939749794
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[1]/per_class/0/auc_against_benign",
+     "original": 0.943570715970625,
+     "corrected": 0.9445562543961841
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.881744,
+     "corrected": 0.882719
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.894664,
+     "corrected": 0.895622
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[2]/auc",
+     "original": 0.8678574472198536,
+     "corrected": 0.8688010446702193
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/auc/min",
+     "original": 0.8678574472198536,
+     "corrected": 0.8688010446702193
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[0]/auc",
+     "original": 0.888418682318864,
+     "corrected": 0.8893593578872065
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.93184,
+     "corrected": 0.932779
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[1]/auc",
+     "original": 0.926310817148136,
+     "corrected": 0.9272495691441467
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[4]/auc",
+     "original": 0.8850580310118819,
+     "corrected": 0.8859967586588756
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.891314,
+     "corrected": 0.892246
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.920647,
+     "corrected": 0.921575
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/auc/mean",
+     "original": 0.8990918303691652,
+     "corrected": 0.9000014706806183
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[3]/per_class/1/auc_against_benign",
+     "original": 0.26025573285427456,
+     "corrected": 0.26114340061291347
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[4]/per_class/1/auc_against_benign",
+     "original": 0.23927929831977174,
+     "corrected": 0.24016696607841065
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.861008,
+     "corrected": 0.861877
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[2]/per_class/1/auc_against_benign",
+     "original": 0.22413610905632464,
+     "corrected": 0.22500264186832927
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.8747,
+     "corrected": 0.875534
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.878644,
+     "corrected": 0.879474
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[3]/per_class/0/auc_against_benign",
+     "original": 0.9466414753113886,
+     "corrected": 0.9474671966949652
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.922526,
+     "corrected": 0.92332
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_3/iforest/per_seed[1]/per_class/1/auc_against_benign",
+     "original": 0.28660044383387934,
+     "corrected": 0.28739300433266407
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[3]/auc",
+     "original": 0.9278141741470904,
+     "corrected": 0.9286006230426435
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/auc/max",
+     "original": 0.9278141741470904,
+     "corrected": 0.9286006230426435
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.933226,
+     "corrected": 0.933982
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/per_class/6/auc_against_benign",
+     "original": 0.6643219368558809,
+     "corrected": 0.6649762800588909
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[2]/per_class/1/auc_against_benign",
+     "original": 0.1696660678431787,
+     "corrected": 0.17028954876888935
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[4]/per_class/1/auc_against_benign",
+     "original": 0.15023719941109112,
+     "corrected": 0.15070341894323572
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[0]/per_class/1/auc_against_benign",
+     "original": 0.1908064779977098,
+     "corrected": 0.19119090462947816
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[2]/per_class/1/auc_against_benign",
+     "original": 0.15391787992802225,
+     "corrected": 0.1543023065597906
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[1]/per_class/1/auc_against_benign",
+     "original": 0.19663013250449862,
+     "corrected": 0.19698184197611648
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-noIP/tests/test_capture_2/iforest/per_seed[3]/per_class/1/auc_against_benign",
+     "original": 0.15938164567315558,
+     "corrected": 0.15970063798462295
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[0]/per_class/1/auc_against_benign",
+     "original": 0.14483250554792348,
+     "corrected": 0.14513896227412026
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_3/hbos/auc_ci95[0]",
+     "original": 0.83485,
+     "corrected": 0.835155
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_3/hbos/auc_ci95[1]",
+     "original": 0.856453,
+     "corrected": 0.856714
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_3/hbos/auc",
+     "original": 0.8454114742140764,
+     "corrected": 0.8456582891518443
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_3/hbos/per_class/0/auc_against_benign",
+     "original": 0.8452921906372186,
+     "corrected": 0.8455299587868541
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_2/hbos/per_class/1/auc_against_benign",
+     "original": 0.361181089481433,
+     "corrected": 0.3614019303124489
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[1]/per_class/1/auc_against_benign",
+     "original": 0.23783155447532495,
+     "corrected": 0.2379293036035084
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[4]/per_class/1/auc_against_benign",
+     "original": 0.1723660572757054,
+     "corrected": 0.17246116453555954
+    },
+    {
+     "path": "/arm_p_packet_level/S-SAGE/feature_sets/F-noIP/tests/test/iforest/per_seed[3]/per_class/1/auc_against_benign",
+     "original": 0.22540420585438023,
+     "corrected": 0.22547817816760013
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_2/hbos/per_class/0/auc_against_benign",
+     "original": 0.8039554115279469,
+     "corrected": 0.8039969463983859
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_2/hbos/auc",
+     "original": 0.804768561809359,
+     "corrected": 0.8048099940209033
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_2/hbos/auc_ci95[1]",
+     "original": 0.817152,
+     "corrected": 0.817172
+    },
+    {
+     "path": "/arm_p_packet_level/S-capture/feature_sets/F-SAGE/tests/test_capture_2/hbos/auc_ci95[0]",
+     "original": 0.791593,
+     "corrected": 0.791596
+    }
+   ]
+  },
+  "docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json": {
+   "preregistration": "references/telecom-ctd5g-pfcp-preregistration.md",
+   "original": "docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json",
+   "figures": 1575,
+   "auc_figures": 472,
+   "figures_other_than_an_auc_identical": true,
+   "auc_figures_moved": 369,
+   "largest_move": 0.004496335626682613,
+   "moves": [
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9065210888423572,
+     "corrected": 0.9110174244690398
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9109613371223452
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9285821118755608,
+     "corrected": 0.9330784475022434
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9285821118755608,
+     "corrected": 0.9330784475022434
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9285821118755608,
+     "corrected": 0.9330784475022434
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9252260811428974,
+     "corrected": 0.928806432316408
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9287888384531475
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.943207009395123,
+     "corrected": 0.9467873605686337
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.943207009395123,
+     "corrected": 0.9467873605686337
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.943207009395123,
+     "corrected": 0.9467873605686337
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9374838112858465
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9374838112858465
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9374838112858465
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9374838112858465
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375393154486586
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.990804810360777,
+     "corrected": 0.9939130434782608
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.990804810360777,
+     "corrected": 0.9939130434782608
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9496207215541166,
+     "corrected": 0.9527289546716003
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9496207215541166,
+     "corrected": 0.9527289546716003
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9908076722311907,
+     "corrected": 0.9939149379558587
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9344330171168066,
+     "corrected": 0.9375402828414745
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9344310823311749,
+     "corrected": 0.9375383480558428
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9343775129539944,
+     "corrected": 0.9374847786786623
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9344330171168066,
+     "corrected": 0.9375402828414745
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9343775129539944,
+     "corrected": 0.9374847786786623
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9496243895852102,
+     "corrected": 0.9527316553098781
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/auc_ci95[0]",
+     "original": 0.994219,
+     "corrected": 0.996139
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.911374,
+     "corrected": 0.913238
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.908677,
+     "corrected": 0.91054
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.905874,
+     "corrected": 0.907729
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.908353,
+     "corrected": 0.910204
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.908656,
+     "corrected": 0.910497
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.917912,
+     "corrected": 0.919719
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/auc/mean",
+     "original": 0.9118644202597685,
+     "corrected": 0.9136577840256329
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9092244622523089,
+     "corrected": 0.9110178260181732
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/auc",
+     "original": 0.914600140827167,
+     "corrected": 0.9163935045930313
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/auc/min",
+     "original": 0.9092244622523089,
+     "corrected": 0.9110178260181732
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/auc/max",
+     "original": 0.914600140827167,
+     "corrected": 0.9163935045930313
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/auc",
+     "original": 0.9946393708821784,
+     "corrected": 0.9964327346480426
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/auc",
+     "original": 0.9405603268419965,
+     "corrected": 0.9423536906078608
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9116229670387747,
+     "corrected": 0.9134163308046388
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9119519545166592,
+     "corrected": 0.9137453182825234
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9119225766639333,
+     "corrected": 0.9137159404297974
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/auc_ci95[0]",
+     "original": 0.938169,
+     "corrected": 0.939958
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.915293,
+     "corrected": 0.917072
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.914965,
+     "corrected": 0.916741
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.91527,
+     "corrected": 0.917042
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/auc_ci95[1]",
+     "original": 0.942953,
+     "corrected": 0.944725
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.91271,
+     "corrected": 0.914416
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/auc_ci95[1]",
+     "original": 0.995066,
+     "corrected": 0.996717
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9679242777746163,
+     "corrected": 0.9695745366945504
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9695555682012178
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9747339668810107,
+     "corrected": 0.9763842258009446
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9747339668810107,
+     "corrected": 0.9763842258009446
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9747339668810107,
+     "corrected": 0.9763842258009446
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/auc_ci95[0]",
+     "original": 0.996164,
+     "corrected": 0.99748
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.927659,
+     "corrected": 0.928928
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.927882,
+     "corrected": 0.929147
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.927902,
+     "corrected": 0.92916
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.929837,
+     "corrected": 0.931087
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/auc_ci95[1]",
+     "original": 0.957029,
+     "corrected": 0.958252
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.925071,
+     "corrected": 0.926292
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9304975837178929,
+     "corrected": 0.9317182661723991
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9279981470281388,
+     "corrected": 0.9292188294826449
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9307834403314238,
+     "corrected": 0.9320041227859299
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/auc/mean",
+     "original": 0.9305480260574235,
+     "corrected": 0.9317687085119296
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/auc/min",
+     "original": 0.9279981470281388,
+     "corrected": 0.9292188294826449
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/auc",
+     "original": 0.9549333017924618,
+     "corrected": 0.956153984246968
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9326918893346079,
+     "corrected": 0.9339125717891139
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9307690698750546,
+     "corrected": 0.9319897523295606
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/auc/max",
+     "original": 0.9326918893346079,
+     "corrected": 0.9339125717891139
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/auc",
+     "original": 0.9964690226483593,
+     "corrected": 0.9976897051028654
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.935449,
+     "corrected": 0.936663
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/auc_ci95[0]",
+     "original": 0.952826,
+     "corrected": 0.954029
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.933302,
+     "corrected": 0.934501
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.933588,
+     "corrected": 0.934786
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.933578,
+     "corrected": 0.934773
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.930901,
+     "corrected": 0.932083
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/auc_ci95[1]",
+     "original": 0.996768,
+     "corrected": 0.997892
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/auc_ci95[0]",
+     "original": 0.996693,
+     "corrected": 0.997801
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.937851,
+     "corrected": 0.93892
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.933597,
+     "corrected": 0.934663
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.93574,
+     "corrected": 0.936801
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.935722,
+     "corrected": 0.936782
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.935382,
+     "corrected": 0.936428
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/auc_ci95[0]",
+     "original": 0.956046,
+     "corrected": 0.957073
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/auc_ci95[1]",
+     "original": 0.960133,
+     "corrected": 0.96116
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9364890799339709,
+     "corrected": 0.9375156820866797
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9406353062255401,
+     "corrected": 0.9416619083782489
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9385484711093254,
+     "corrected": 0.9395750732620342
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/auc/min",
+     "original": 0.9364890799339709,
+     "corrected": 0.9375156820866797
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/auc/max",
+     "original": 0.9406353062255401,
+     "corrected": 0.9416619083782489
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9382016973269595,
+     "corrected": 0.9392282994796681
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9385744455991747,
+     "corrected": 0.9396010477518834
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/auc",
+     "original": 0.9969718649174771,
+     "corrected": 0.9979984670701858
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/auc",
+     "original": 0.9581209163859241,
+     "corrected": 0.9591475185386328
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/auc/mean",
+     "original": 0.9384898000389942,
+     "corrected": 0.9395164021917027
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.943257,
+     "corrected": 0.944263
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.939223,
+     "corrected": 0.940227
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.940853,
+     "corrected": 0.941847
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.941226,
+     "corrected": 0.94219
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.941253,
+     "corrected": 0.942215
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/auc_ci95[1]",
+     "original": 0.997242,
+     "corrected": 0.998188
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/auc_ci95[0]",
+     "original": 0.998014,
+     "corrected": 0.998677
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/auc_ci95[0]",
+     "original": 0.967532,
+     "corrected": 0.968173
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.969684,
+     "corrected": 0.970315
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/auc_ci95[0]",
+     "original": 0.978052,
+     "corrected": 0.978683
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/auc_ci95[0]",
+     "original": 0.968705,
+     "corrected": 0.969332
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.968534,
+     "corrected": 0.969158
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.968699,
+     "corrected": 0.969317
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/auc/mean",
+     "original": 0.9700833123325013,
+     "corrected": 0.9706936274765982
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9699820825160429,
+     "corrected": 0.9705923976601396
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9690342249686535,
+     "corrected": 0.9696445401127503
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9711037417869327,
+     "corrected": 0.9717140569310294
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9701428133991888,
+     "corrected": 0.9707531285432855
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/auc/min",
+     "original": 0.9690342249686535,
+     "corrected": 0.9696445401127503
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/auc/max",
+     "original": 0.9711037417869327,
+     "corrected": 0.9717140569310294
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/auc",
+     "original": 0.9981927555065729,
+     "corrected": 0.9988030706506696
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/auc",
+     "original": 0.9791395562379052,
+     "corrected": 0.9797498713820019
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9701536989916891,
+     "corrected": 0.9707640141357857
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/auc_ci95[1]",
+     "original": 0.972495,
+     "corrected": 0.973087
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/auc_ci95[1]",
+     "original": 0.97049,
+     "corrected": 0.971079
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/auc_ci95[1]",
+     "original": 0.980167,
+     "corrected": 0.980756
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.971387,
+     "corrected": 0.971974
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/auc_ci95[1]",
+     "original": 0.971567,
+     "corrected": 0.972143
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8739897600529892,
+     "corrected": 0.8745649892098628
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.971554,
+     "corrected": 0.972128
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9010291432570542,
+     "corrected": 0.9015945904735095
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/auc_ci95[1]",
+     "original": 0.998371,
+     "corrected": 0.998925
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9062576973151765,
+     "corrected": 0.9066506269279941
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9210085108025436,
+     "corrected": 0.9212452235291847
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8891587836829697,
+     "corrected": 0.8893682671361642
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/per_type/modify_dupl/auc_against_benign",
+     "original": 0.744951794160808,
+     "corrected": 0.7451324259495886
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.9073476027943475,
+     "corrected": 0.9074981658107116
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/per_type/modify_drop/auc_against_benign",
+     "original": 0.809496892328509,
+     "corrected": 0.8095813021238389
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9292869633375433,
+     "corrected": 0.9293202439324302
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9053806461262339,
+     "corrected": 0.9054086897995812
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9064930451690099
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9154576727490278,
+     "corrected": 0.9154857164223751
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9064930451690099
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9064650014956626,
+     "corrected": 0.9064930451690099
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999439126533054,
+     "corrected": 0.9999719563266527
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (3).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9310873466945857,
+     "corrected": 0.931115390367933
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9332839962997225,
+     "corrected": 0.9333117483811286
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9344033302497687
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9405920444033302,
+     "corrected": 0.9406197964847364
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9344033302497687
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9343755781683626,
+     "corrected": 0.9344033302497687
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9501387604070305,
+     "corrected": 0.9501665124884366
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (4).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999444958371878,
+     "corrected": 0.9999722479185938
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9428385211965339,
+     "corrected": 0.9428587294206326
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/auc",
+     "original": 0.9352903377261369,
+     "corrected": 0.9353061104033867
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/auc_ci95[0]",
+     "original": 0.933076,
+     "corrected": 0.933091
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/auc_ci95[1]",
+     "original": 0.937424,
+     "corrected": 0.937439
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.8799731334425562,
+     "corrected": 0.8799851162273228
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.943709870832905,
+     "corrected": 0.9437211023786635
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/auc",
+     "original": 0.954646872689447,
+     "corrected": 0.9546569058102342
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9227196487329601,
+     "corrected": 0.9227296643305841
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/auc_ci95[0]",
+     "original": 0.952696,
+     "corrected": 0.952706
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999810315066674,
+     "corrected": 0.9999905157533338
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9754547696276484,
+     "corrected": 0.9754642538743148
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9673267702346403,
+     "corrected": 0.9673362544813066
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9679147935279501
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9712058271211518,
+     "corrected": 0.971215311367818
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9679147935279501
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9679053092812838,
+     "corrected": 0.9679147935279501
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/auc_ci95[1]",
+     "original": 0.956447,
+     "corrected": 0.956456
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9241704493472677,
+     "corrected": 0.9241792462788979
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9252172842112671
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9323691896266583,
+     "corrected": 0.9323779865582885
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9252172842112671
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9252084872796369,
+     "corrected": 0.9252172842112671
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999824061367395,
+     "corrected": 0.9999912030683697
+    },
+    {
+     "path": "/feature_sets/F-msg/captures/both_original (1).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9446321123192231,
+     "corrected": 0.9446409092508533
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.945064276372452,
+     "corrected": 0.9450716131296054
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9239175142087945,
+     "corrected": 0.9239231897141148
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.934759755797178,
+     "corrected": 0.9347652538794469
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9389419637097247,
+     "corrected": 0.9389474617919936
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/auc",
+     "original": 0.8992021387169788,
+     "corrected": 0.8992075466731392
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8545948891073031,
+     "corrected": 0.8546002307593693
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9165553822486219,
+     "corrected": 0.916560723900688
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8136280864756367,
+     "corrected": 0.813633259701091
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9448575712143928,
+     "corrected": 0.944862675045456
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/auc_ci95[1]",
+     "original": 0.902256,
+     "corrected": 0.902261
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/auc_ci95[0]",
+     "original": 0.896306,
+     "corrected": 0.896311
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9308032914226163,
+     "corrected": 0.9308081161406115
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9459772241538805,
+     "corrected": 0.9459820089955022
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/auc",
+     "original": 0.9488673614110135,
+     "corrected": 0.9488721065903489
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9439254840664774,
+     "corrected": 0.9439296309292162
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9372800767092438,
+     "corrected": 0.937284108636241
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9235729776505277,
+     "corrected": 0.9235769838895773
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/auc_ci95[0]",
+     "original": 0.947027,
+     "corrected": 0.947031
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/auc_ci95[1]",
+     "original": 0.950723,
+     "corrected": 0.950727
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.934167184708196,
+     "corrected": 0.9341710944555872
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9425787106446777,
+     "corrected": 0.942582538517975
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8460344640279768,
+     "corrected": 0.846038128396007
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.920566295243793,
+     "corrected": 0.9205696337763344
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8276397676187126,
+     "corrected": 0.8276430008846215
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9381062552048512,
+     "corrected": 0.9381094318746066
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8359496921068651,
+     "corrected": 0.8359527098217134
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9420118766972039,
+     "corrected": 0.9420148607919787
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9385483010192711,
+     "corrected": 0.9385512333298146
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/modify_drop/auc_against_benign",
+     "original": 0.858233274531004,
+     "corrected": 0.8582361198050039
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9366723553491209,
+     "corrected": 0.9366749211208464
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9367207384730872,
+     "corrected": 0.9367231820652068
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.938052007459798,
+     "corrected": 0.9380544510519175
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.943202530512369,
+     "corrected": 0.9432049177881889
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9277142657261683,
+     "corrected": 0.9277160749954165
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.944996568291009,
+     "corrected": 0.9449983587478739
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9477440831405026,
+     "corrected": 0.9477456033292133
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9426307779535078,
+     "corrected": 0.9426322700008952
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.873181711843295,
+     "corrected": 0.8731829764095171
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9364377705056476,
+     "corrected": 0.9364389923017074
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9257162293863924,
+     "corrected": 0.9257174355658911
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.8833006380707743,
+     "corrected": 0.8833017376872281
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9493126990749018,
+     "corrected": 0.9493137211714782
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/auc_ci95[1]",
+     "original": 0.939183,
+     "corrected": 0.939184
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/auc_ci95[0]",
+     "original": 0.881448,
+     "corrected": 0.881449
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/knn/auc_ci95[0]",
+     "original": 0.984154,
+     "corrected": 0.984155
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/auc_ci95[0]",
+     "original": 0.952141,
+     "corrected": 0.952142
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.956596,
+     "corrected": 0.956597
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/auc_ci95[1]",
+     "original": 0.939996,
+     "corrected": 0.939997
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/auc_ci95[0]",
+     "original": 0.953123,
+     "corrected": 0.953124
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/modify_drop/auc_against_benign",
+     "original": 0.8811105420563111,
+     "corrected": 0.8811114904809778
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.8550756526742415,
+     "corrected": 0.855076601098908
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9482775196624029,
+     "corrected": 0.9482784467471849
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9219059083496569,
+     "corrected": 0.9219068129842811
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/modify_drop/auc_against_benign",
+     "original": 0.9244274265919157,
+     "corrected": 0.9244283312265398
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9408176419683089,
+     "corrected": 0.9408185371967414
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8524121888089338,
+     "corrected": 0.8524130510131762
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9472322171750805,
+     "corrected": 0.9472330233357604
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.944147299376118,
+     "corrected": 0.9441480709870544
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/modify_drop/auc_against_benign",
+     "original": 0.8862206541601068,
+     "corrected": 0.8862212864432178
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.946168833038309,
+     "corrected": 0.9461694350101594
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8918247739548208,
+     "corrected": 0.8918253707737758
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9279104303497956,
+     "corrected": 0.9279109781102102
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9526012938016465,
+     "corrected": 0.9526018027424878
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8902309096809256,
+     "corrected": 0.8902313983993494
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9312138295539562,
+     "corrected": 0.9312142887874351
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9428707717657172,
+     "corrected": 0.9428712050691265
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/knn/per_type/modify_dupl/auc_against_benign",
+     "original": 0.8990233812546451,
+     "corrected": 0.8990238123567663
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9544297109669441,
+     "corrected": 0.954430070926921
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9419315444591109,
+     "corrected": 0.9419318992444526
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9092652265876702,
+     "corrected": 0.90926558083797
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/auc/mean",
+     "original": 0.9523595783637958,
+     "corrected": 0.952359924443568
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9279657873492707,
+     "corrected": 0.9279661303911465
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[1]/auc",
+     "original": 0.953185483859774,
+     "corrected": 0.9531858049551776
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9427949523933324,
+     "corrected": 0.9427952722817554
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.9117853839037928,
+     "corrected": 0.9117857028932342
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.8626536859910098,
+     "corrected": 0.8626539973018794
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/knn/per_type/modify_drop/auc_against_benign",
+     "original": 0.9258398627850202,
+     "corrected": 0.9258401643298949
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.922805120698952,
+     "corrected": 0.92280541947736
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/auc",
+     "original": 0.955375680234135,
+     "corrected": 0.9553759550621893
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/auc/max",
+     "original": 0.955375680234135,
+     "corrected": 0.9553759550621893
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9116094163822271,
+     "corrected": 0.9116096853339933
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9462057229564799,
+     "corrected": 0.9462059885310644
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/auc/min",
+     "original": 0.9462057229564799,
+     "corrected": 0.9462059885310644
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9344470845460405,
+     "corrected": 0.9344473349745323
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.893455395319557,
+     "corrected": 0.8934556395375668
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.8745965424548106,
+     "corrected": 0.8745967839891059
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9263997901203409,
+     "corrected": 0.9264000252700137
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9515911469977794,
+     "corrected": 0.951591375993573
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9372721100724757,
+     "corrected": 0.9372723281179729
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/auc/max",
+     "original": 0.9372721100724757,
+     "corrected": 0.9372723281179729
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9390686361324443,
+     "corrected": 0.9390688135251152
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/auc/mean",
+     "original": 0.9335761650624276,
+     "corrected": 0.9335763384193921
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[1]/auc",
+     "original": 0.948614502480595,
+     "corrected": 0.9486146684055132
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9341115319557118,
+     "corrected": 0.9341116852352197
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9519677732744785,
+     "corrected": 0.951967922703937
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/auc/max",
+     "original": 0.9519677732744785,
+     "corrected": 0.951967922703937
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/auc/mean",
+     "original": 0.9485177987213449,
+     "corrected": 0.9485179469864182
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.8719750848679054,
+     "corrected": 0.871975232472197
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9312402292313072,
+     "corrected": 0.9312403758481647
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/auc",
+     "original": 0.937361707102462,
+     "corrected": 0.9373618416239198
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/auc/max",
+     "original": 0.937361707102462,
+     "corrected": 0.9373618416239198
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/auc",
+     "original": 0.8839597639545205,
+     "corrected": 0.8839598946048572
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/auc/min",
+     "original": 0.8839597639545205,
+     "corrected": 0.8839598946048572
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9255037736119526,
+     "corrected": 0.9255039042233643
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/auc/min",
+     "original": 0.9255037736119526,
+     "corrected": 0.9255039042233643
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[3]/auc",
+     "original": 0.948737011348884,
+     "corrected": 0.9487371365203136
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[0]/auc",
+     "original": 0.9365463251259569,
+     "corrected": 0.9365464395458712
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/auc/mean",
+     "original": 0.9135608000213686,
+     "corrected": 0.9135609136387725
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[1]/auc",
+     "original": 0.9298537277541188,
+     "corrected": 0.9298538371132895
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[3]/auc",
+     "original": 0.9111611872883223,
+     "corrected": 0.9111612947119324
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[4]/auc",
+     "original": 0.9054676140074194,
+     "corrected": 0.9054677001398636
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[2]/auc",
+     "original": 0.9416785595049878,
+     "corrected": 0.9416786313087536
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/auc/min",
+     "original": 0.9416785595049878,
+     "corrected": 0.9416786313087536
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.8519689836701295,
+     "corrected": 0.8519690437392499
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9660330992300302,
+     "corrected": 0.9660331510546453
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/knn/auc",
+     "original": 0.9850513253193913,
+     "corrected": 0.9850513469080544
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/knn/auc",
+     "original": 0.9884903509905886,
+     "corrected": 0.9884903713482223
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/hbos/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9414435439638126,
+     "corrected": 0.9414435621092987
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9670106165151413,
+     "corrected": 0.9670106339636008
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9328382583270918,
+     "corrected": 0.9328382716757853
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/knn/auc",
+     "original": 0.9882477340458689,
+     "corrected": 0.9882477456897228
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9361141642386379,
+     "corrected": 0.936114175142088
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9635852915417736,
+     "corrected": 0.9635852998411738
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (3).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9310329530171213,
+     "corrected": 0.931032960286088
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.951156021360693,
+     "corrected": 0.9511560268934046
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/knn/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9710785439149014,
+     "corrected": 0.9710785492823302
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/knn/auc",
+     "original": 0.9888350906287514,
+     "corrected": 0.9888350944998724
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9464615765123435,
+     "corrected": 0.9464615801414408
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9475249310268301,
+     "corrected": 0.9475249346559274
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9385096583922089,
+     "corrected": 0.9385096620213061
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9435119261424717,
+     "corrected": 0.943511929771569
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9510573636008169,
+     "corrected": 0.9510573672299142
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (1).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999999709672224,
+     "corrected": 0.9999999745963195
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[0]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9212944017088249,
+     "corrected": 0.9212944050459984
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.8585638255561242,
+     "corrected": 0.8585638288932976
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.8883367246356371,
+     "corrected": 0.8883367279728104
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (2).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.8922459829409839,
+     "corrected": 0.8922459862781572
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[1]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9530346646512843,
+     "corrected": 0.9530346674176401
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[2]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9436584004266827,
+     "corrected": 0.9436584031930385
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[3]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9491299091750063,
+     "corrected": 0.9491299119413621
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/iforest/per_seed[4]/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9540131855582948,
+     "corrected": 0.9540131883246507
+    },
+    {
+     "path": "/feature_sets/F-rate/captures/both_original (4).pcap/knn/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999992420185102,
+     "corrected": 0.999999244784866
+    }
+   ]
+  },
+  "docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json": {
+   "preregistration": "references/telecom-ctd5g-pfcp-structure-preregistration.md",
+   "original": "docs/measurements/telecom-ctd5g-pfcp-structure-2026-11-29.json",
+   "figures": 753,
+   "auc_figures": 72,
+   "figures_other_than_an_auc_identical": true,
+   "auc_figures_moved": 64,
+   "largest_move": 0.25,
+   "moves": [
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.75
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (1).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499912030683697
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (1).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499912030683697
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (1).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499912030683697
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (2).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499905157533338
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (2).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499905157533338
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (2).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499905157533338
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (4).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499722479185938
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (4).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499722479185938
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (3).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499719563266527
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (3).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499719563266527
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (3).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5,
+     "corrected": 0.7499719563266527
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (4).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.5001556005278049,
+     "corrected": 0.7500500481824963
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/auc",
+     "original": 0.5015588914549653,
+     "corrected": 0.7507794457274827
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/auc",
+     "original": 0.5016326530612245,
+     "corrected": 0.7508163265306123
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/auc",
+     "original": 0.501700510153046,
+     "corrected": 0.7508502550765229
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/auc",
+     "original": 0.5019854401058902,
+     "corrected": 0.750992720052945
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (2).pcap/per_type/flood_etablishment/auc_against_benign",
+     "original": 0.5047761194029851,
+     "corrected": 0.7523880597014926
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (4).pcap/per_type/flood_etablishment/auc_against_benign",
+     "original": 0.5050295857988165,
+     "corrected": 0.7525147928994083
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (1).pcap/per_type/flood_etablishment/auc_against_benign",
+     "original": 0.505060444194546,
+     "corrected": 0.7525302220972729
+    },
+    {
+     "path": "/ablation/A_type_and_flags/captures/both_original (3).pcap/per_type/flood_etablishment/auc_against_benign",
+     "original": 0.5050943396226415,
+     "corrected": 0.7525471698113207
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (3).pcap/auc",
+     "original": 0.8014675088029932,
+     "corrected": 0.900714127068453
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (2).pcap/auc",
+     "original": 0.8159064442939868,
+     "corrected": 0.907946519300829
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (1).pcap/auc",
+     "original": 0.8298472760294414,
+     "corrected": 0.9149172280731424
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (4).pcap/auc",
+     "original": 0.8363137562915498,
+     "corrected": 0.9181385035307077
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (3).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (3).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (3).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9865390367932995,
+     "corrected": 0.9910353724199821
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (1).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (1).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (1).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9896372145395685,
+     "corrected": 0.9932175657130793
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (4).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.990804810360777,
+     "corrected": 0.9939130434782608
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (4).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.990804810360777,
+     "corrected": 0.9939130434782608
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (4).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9908076722311907,
+     "corrected": 0.9939149379558587
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (3).pcap/auc",
+     "original": 0.9946393708821784,
+     "corrected": 0.9964327346480426
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (2).pcap/per_type/modify_drop/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (2).pcap/per_type/modify_dupl/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (2).pcap/per_type/seid_fuzzing/auc_against_benign",
+     "original": 0.9951061287201958,
+     "corrected": 0.9967563876401297
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (1).pcap/auc",
+     "original": 0.9964690226483593,
+     "corrected": 0.9976897051028654
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (4).pcap/auc",
+     "original": 0.9969718649174771,
+     "corrected": 0.9979984670701858
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (2).pcap/auc",
+     "original": 0.9981927555065729,
+     "corrected": 0.9988030706506696
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (3).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999439126533054,
+     "corrected": 0.9999719563266527
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (3).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999439126533054,
+     "corrected": 0.9999719563266527
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (4).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999444958371878,
+     "corrected": 0.9999722479185938
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (4).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999444958371878,
+     "corrected": 0.9999722479185938
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (2).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999810315066674,
+     "corrected": 0.9999905157533338
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (2).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999810315066674,
+     "corrected": 0.9999905157533338
+    },
+    {
+     "path": "/ablation/B_and_length/captures/both_original (1).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999824061367395,
+     "corrected": 0.9999912030683697
+    },
+    {
+     "path": "/ablation/C_f_msg/captures/both_original (1).pcap/per_type/flood_deletion/auc_against_benign",
+     "original": 0.9999824061367395,
+     "corrected": 0.9999912030683697
+    }
+   ]
+  }
+ }
+}

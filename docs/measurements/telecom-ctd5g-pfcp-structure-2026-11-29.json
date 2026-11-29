@@ -1040,125 +1040,125 @@
    "inputs": 12,
    "captures": {
     "both_original (1).pcap": {
-     "auc": 0.5019854401058902,
+     "auc": 0.750992720052945,
      "false_positive_rate": 0.0,
      "per_type": {
       "flood_deletion": {
        "packets": 4848,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "flood_etablishment": {
        "packets": 7114,
-       "auc_against_benign": 0.505060444194546,
+       "auc_against_benign": 0.7525302220972729,
        "detection_rate": 0.505060444194546
       },
       "modify_drop": {
        "packets": 48,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 72,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6050,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (2).pcap": {
-     "auc": 0.5016326530612245,
+     "auc": 0.7508163265306123,
      "false_positive_rate": 0.0,
      "per_type": {
       "flood_deletion": {
        "packets": 2842,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "flood_etablishment": {
        "packets": 3350,
-       "auc_against_benign": 0.5047761194029851,
+       "auc_against_benign": 0.7523880597014926,
        "detection_rate": 0.5047761194029851
       },
       "modify_drop": {
        "packets": 30,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 44,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 3534,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (3).pcap": {
-     "auc": 0.5015588914549653,
+     "auc": 0.7507794457274827,
      "false_positive_rate": 0.0,
      "per_type": {
       "flood_deletion": {
        "packets": 5144,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "flood_etablishment": {
        "packets": 5300,
-       "auc_against_benign": 0.5050943396226415,
+       "auc_against_benign": 0.7525471698113207,
        "detection_rate": 0.5050943396226415
       },
       "modify_drop": {
        "packets": 62,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 56,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6758,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (4).pcap": {
-     "auc": 0.501700510153046,
+     "auc": 0.7508502550765229,
      "false_positive_rate": 0.0,
      "per_type": {
       "flood_deletion": {
        "packets": 6688,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "flood_etablishment": {
        "packets": 6760,
-       "auc_against_benign": 0.5050295857988165,
+       "auc_against_benign": 0.7525147928994083,
        "detection_rate": 0.5050295857988165
       },
       "modify_drop": {
        "packets": 58,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 62,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6426,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.75,
        "detection_rate": 0.5
       }
      }
@@ -1169,12 +1169,12 @@
    "inputs": 13,
    "captures": {
     "both_original (1).pcap": {
-     "auc": 0.8298472760294414,
+     "auc": 0.9149172280731424,
      "false_positive_rate": 3.518772652098948e-05,
      "per_type": {
       "flood_deletion": {
        "packets": 4848,
-       "auc_against_benign": 0.9999824061367395,
+       "auc_against_benign": 0.9999912030683697,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1184,28 +1184,28 @@
       },
       "modify_drop": {
        "packets": 48,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499912030683697,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 72,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499912030683697,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6050,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499912030683697,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (2).pcap": {
-     "auc": 0.8159064442939868,
+     "auc": 0.907946519300829,
      "false_positive_rate": 3.7936986665149184e-05,
      "per_type": {
       "flood_deletion": {
        "packets": 2842,
-       "auc_against_benign": 0.9999810315066674,
+       "auc_against_benign": 0.9999905157533338,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1215,28 +1215,28 @@
       },
       "modify_drop": {
        "packets": 30,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499905157533338,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 44,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499905157533338,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 3534,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499905157533338,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (3).pcap": {
-     "auc": 0.8014675088029932,
+     "auc": 0.900714127068453,
      "false_positive_rate": 0.0001121746933891714,
      "per_type": {
       "flood_deletion": {
        "packets": 5144,
-       "auc_against_benign": 0.9999439126533054,
+       "auc_against_benign": 0.9999719563266527,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1246,28 +1246,28 @@
       },
       "modify_drop": {
        "packets": 62,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499719563266527,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 56,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499719563266527,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6758,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499719563266527,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (4).pcap": {
-     "auc": 0.8363137562915498,
+     "auc": 0.9181385035307077,
      "false_positive_rate": 0.00011100832562442183,
      "per_type": {
       "flood_deletion": {
        "packets": 6688,
-       "auc_against_benign": 0.9999444958371878,
+       "auc_against_benign": 0.9999722479185938,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1277,17 +1277,17 @@
       },
       "modify_drop": {
        "packets": 58,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499722479185938,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 62,
-       "auc_against_benign": 0.5,
+       "auc_against_benign": 0.7499722479185938,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6426,
-       "auc_against_benign": 0.5001556005278049,
+       "auc_against_benign": 0.7500500481824963,
        "detection_rate": 0.5001556178026766
       }
      }
@@ -1298,12 +1298,12 @@
    "inputs": 32,
    "captures": {
     "both_original (1).pcap": {
-     "auc": 0.9964690226483593,
+     "auc": 0.9976897051028654,
      "false_positive_rate": 0.0064041662268200855,
      "per_type": {
       "flood_deletion": {
        "packets": 4848,
-       "auc_against_benign": 0.9999824061367395,
+       "auc_against_benign": 0.9999912030683697,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1313,28 +1313,28 @@
       },
       "modify_drop": {
        "packets": 48,
-       "auc_against_benign": 0.9896372145395685,
+       "auc_against_benign": 0.9932175657130793,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 72,
-       "auc_against_benign": 0.9896372145395685,
+       "auc_against_benign": 0.9932175657130793,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6050,
-       "auc_against_benign": 0.9896372145395685,
+       "auc_against_benign": 0.9932175657130793,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (2).pcap": {
-     "auc": 0.9981927555065729,
+     "auc": 0.9988030706506696,
      "false_positive_rate": 0.0031867068798725317,
      "per_type": {
       "flood_deletion": {
        "packets": 2842,
-       "auc_against_benign": 0.9999810315066674,
+       "auc_against_benign": 0.9999905157533338,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1344,28 +1344,28 @@
       },
       "modify_drop": {
        "packets": 30,
-       "auc_against_benign": 0.9951061287201958,
+       "auc_against_benign": 0.9967563876401297,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 44,
-       "auc_against_benign": 0.9951061287201958,
+       "auc_against_benign": 0.9967563876401297,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 3534,
-       "auc_against_benign": 0.9951061287201958,
+       "auc_against_benign": 0.9967563876401297,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (3).pcap": {
-     "auc": 0.9946393708821784,
+     "auc": 0.9964327346480426,
      "false_positive_rate": 0.008936583906670655,
      "per_type": {
       "flood_deletion": {
        "packets": 5144,
-       "auc_against_benign": 0.9999439126533054,
+       "auc_against_benign": 0.9999719563266527,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1375,28 +1375,28 @@
       },
       "modify_drop": {
        "packets": 62,
-       "auc_against_benign": 0.9865390367932995,
+       "auc_against_benign": 0.9910353724199821,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 56,
-       "auc_against_benign": 0.9865390367932995,
+       "auc_against_benign": 0.9910353724199821,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6758,
-       "auc_against_benign": 0.9865390367932995,
+       "auc_against_benign": 0.9910353724199821,
        "detection_rate": 0.5
       }
      }
     },
     "both_original (4).pcap": {
-     "auc": 0.9969718649174771,
+     "auc": 0.9979984670701858,
      "false_positive_rate": 0.005957446808510639,
      "per_type": {
       "flood_deletion": {
        "packets": 6688,
-       "auc_against_benign": 0.9999444958371878,
+       "auc_against_benign": 0.9999722479185938,
        "detection_rate": 1.0
       },
       "flood_etablishment": {
@@ -1406,17 +1406,17 @@
       },
       "modify_drop": {
        "packets": 58,
-       "auc_against_benign": 0.990804810360777,
+       "auc_against_benign": 0.9939130434782608,
        "detection_rate": 0.5
       },
       "modify_dupl": {
        "packets": 62,
-       "auc_against_benign": 0.990804810360777,
+       "auc_against_benign": 0.9939130434782608,
        "detection_rate": 0.5
       },
       "seid_fuzzing": {
        "packets": 6426,
-       "auc_against_benign": 0.9908076722311907,
+       "auc_against_benign": 0.9939149379558587,
        "detection_rate": 0.5001556178026766
       }
      }
