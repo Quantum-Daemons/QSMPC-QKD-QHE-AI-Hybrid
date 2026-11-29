@@ -780,6 +780,41 @@ re-run's figures, as the pre-registration says. One thing found on the way: the 
 thread count (L-BFGS-B stops by its relative-reduction test on a nearly flat objective; under four OpenBLAS threads it
 scored 0.9665), so the linear student's figures carry that much of the machine.
 
+#### Two more square networks against their pages' models, pre-registered (Round 86, batch 17)
+
+On the owner's choice of 2026-11-29 ("Freeze the four square-net drafts"), four drafts of 2026-11-28 were frozen
+unchanged but for their first paragraph, each against its page's current model with its own criteria and the same
+fidelity rule under CKKS (30 runs a parameter set with fresh keys, the largest logit error at most $`10^{-3}`$, no
+decision changed where the plaintext margin exceeds twice the error). Two run on the CPU and are measured below; the
+satellite forecaster student and the 5G-NIDD federation need the GPU, which is asked for separately. Each script holds
+its pre-registration's SHA-256 and was committed before either arm was fitted. Neither result changes a page.
+
+- **The medical page's WDBC model**
+  ([`references/medical-wdbc-square-network-preregistration.md`](../references/medical-wdbc-square-network-preregistration.md);
+  `scripts/check_medical_wdbc_square_network.py`; `docs/measurements/medical-wdbc-square-network-2026-11-29.json`). The
+  page's eight columns, rows 318 to 397 to choose and rows 398 to 568 (39 malignant) scored once. The control, its
+  penalty chosen on the validation rows ($`C = 100`$), makes 11 held-out errors at an AUC of 0.9988; the page's own
+  regression refitted ($`C = 1`$) makes 8 at 0.9983. The square network (width 4, chosen once for every seed) makes 10,
+  9, 5, 5 and 7 errors over seeds 1 to 5, a median of 7, so criterion 1 holds; its mean AUC is 0.9961, below the
+  control's, so criterion 2 fails. Under CKKS it holds (largest logit error $`1.1 \times 10^{-5}`$ under A2,
+  $`2.9 \times 10^{-7}`$ under B, no decision changed). By the pre-registration the page keeps its regression.
+- **The telecom page's QKD-layer student**
+  ([`references/telecom-qkd-square-student-preregistration.md`](../references/telecom-qkd-square-student-preregistration.md);
+  `scripts/check_telecom_qkd_square_student.py`; `docs/measurements/telecom-qkd-square-student-2026-11-29.json`). The
+  synthetic QKD telemetry (2,400 rows, 8 classes), a stratified 15 percent of the 1,800 training rows to choose, both
+  arms distilled from the forest's probabilities. The shipped recipe refitted at $`C = 10`$ is the shipped student
+  exactly (7 test errors, macro-F1 0.9883, against the forest's 8 and 0.9866); the control's validated $`C = 100`$
+  makes the same 7. The square network ($`7 \to 16 \to x^2 \to 8`$) makes 7, 8, 10, 10 and 8 errors over seeds 1 to
+  5, a mean macro-F1 of 0.9856, so criterion 1 fails, though every seed predicts all eight classes; three of the five
+  seeds kept the last of the 500 epochs allowed. Under CKKS it holds (largest logit error $`7.2 \times 10^{-6}`$ under
+  A2, $`2.2 \times 10^{-7}`$ under B, no decision changed, the smallest top-two plaintext margin 0.030). By the
+  pre-registration the page keeps the linear student and its one-row path is not extended for a square network.
+
+What the two say is narrow. Both datasets leave few errors to gain (WDBC's held-out part has 39 malignant rows; the
+synthetic QKD rows leave at most 7), so a square network's advantage here is within a few rows either way. Its CKKS
+fidelity is not the obstacle: under A2 both networks' largest logit errors are at least 90 times below the rule's
+$`10^{-3}`$.
+
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
 On the owner's choices of 2026-11-28 (each dataset downloaded on approval, its check pre-registered after an EDA of its

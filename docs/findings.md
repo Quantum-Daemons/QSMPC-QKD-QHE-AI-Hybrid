@@ -297,6 +297,19 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   encoder's trust, a split, a quotation, which specifications a flaw sits in, a proof's source model, an exception to a
   comparison, two authors as "et al."). Each is corrected where it was written. Recommendation: a citation names the
   version read, and the sweep is repeated when a round cites a paper again.
+- **Two square networks, pre-registered, do not displace their pages' models (2026-11-29).** On WDBC the square
+  network makes fewer held-out errors than the validated regression (a median of 7 over five seeds against 11) but has
+  a lower mean AUC (0.9961 against 0.9988), so its second criterion fails
+  (`docs/measurements/medical-wdbc-square-network-2026-11-29.json`). On the telecom page's synthetic QKD telemetry its
+  mean macro-F1 is 0.9856 against the linear student's 0.9883, so its first criterion fails and the one-row path is not
+  extended (`docs/measurements/telecom-qkd-square-student-2026-11-29.json`). Both hold under CKKS in 30 runs a set
+  with fresh keys. Recommendation: neither page says a square network is better; on these two datasets a few rows
+  separate the arms either way, so another square network is pre-registered on data with more errors to gain.
+- **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
+  malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
+  record now gives each pair's range beside it, every other figure unchanged
+  (`docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json`). No page shows a window rank. Recommendation: a rank
+  among tied scores is quoted as its range.
 
 - **On CTD5G one PFCP header bit separates every attack request (2026-11-29).** With labels re-derived from its
   markers, kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive
