@@ -1,0 +1,28 @@
+{
+ "medical_fl.student": {
+  "repo": "Daemons-Q/qsh-medical-busi-crop-ckks-student",
+  "revision": "d3bc066fb9bb0ff8ec629d941ec1c955ca5f1eee",
+  "private": true,
+  "files": {
+   "README.md": "efd9304a330029ff78a200d3ce611c57b0890487cf93aa6d022d62510fa50827",
+   "weights.json": "8b11a19123ea21f97d61399aaea3be7f9967227955d00d65846ff748218ec1d6",
+   "manifest.json": "a305d6870a416aad8c4e41f5ab6116b3c1d3801dd78408c1d4bc8d1b47fdb5c6",
+   "export_report.json": "53f33b309968fd57e1fb932b8d0b1b3f7b00edfe4776d21c344da6a5c54a5c78",
+   "onnx/model.onnx": "b2688241fadf17de1e0854a26ab5757c578357b3a340a43001381084327622b9",
+   "onnx/model_int8.onnx": "034e051929bdd16f90e0499beef5423cd2e9150d50aba457b68d9bd702464280"
+  }
+ },
+ "medical_fl.square_student": {
+  "repo": "Daemons-Q/qsh-medical-busi-crop-ckks-square-student",
+  "revision": "87010be6df4bbf5609ca49205157a086c0f2ab86",
+  "private": true,
+  "files": {
+   "README.md": "72e8b22a5d0524ad2a77e6dadf0ca8c45fe4c0bdebddce898f1bbbc2f95e2c8d",
+   "weights.json": "a4415eb9f34103d61a4868505d77088c1d244b7c5a149913a30ddbc12f13b0bc",
+   "manifest.json": "b485b5a36cf7c54702b739ff52b573c61fbce008c7f30ba264b4d9d8431c4cab",
+   "export_report.json": "9e0cba1d887af5cce89022f687b19930010464b939ccf515efd2c94229a64652",
+   "onnx/model.onnx": "844786291135878655c5023aeb8eda0eee69f85d3f00f299fa2df12dddfaed7c",
+   "onnx/model_int8.onnx": "029e8ddaaaa0495ad506d806762e695a0522bbae9bd7c54b9b02136bc3144d2a"
+  }
+ }
+}

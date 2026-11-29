@@ -1,0 +1,19 @@
+{
+  "fp32_path": "onnx/model.onnx",
+  "int8_path": "onnx/model_int8.onnx",
+  "fp32_bytes": 3086,
+  "int8_bytes": 3217,
+  "opset": 17,
+  "fp32_max_abs_error": 1.9073486328125e-06,
+  "int8_agreement": 0.9921875,
+  "int8_max_abs_error": 0.09579265117645264,
+  "n_fixtures": 256,
+  "passed": true,
+  "int8_skipped_reason": "",
+  "int8_confident_agreement": 1.0,
+  "int8_margin_quantile": 0.05,
+  "onnx_domains": [
+    "ai.onnx"
+  ],
+  "browser_runnable": true
+}

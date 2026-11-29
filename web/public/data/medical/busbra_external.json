@@ -17,6 +17,11 @@
    "label": "ResNet-18, its int8 graph (the page's build)",
    "breastmnist_auc": 0.9162,
    "busbra_auc": 0.6607,
+   "breast_auc": 0.4954,
+   "breast_auc_ci95": [
+    0.4195,
+    0.5734
+   ],
    "busbra_auc_ci95": [
     0.6258,
     0.6945
@@ -35,6 +40,11 @@
    "label": "ResNet-18, its fp32 graph",
    "breastmnist_auc": 0.9146,
    "busbra_auc": 0.6616,
+   "breast_auc": 0.4968,
+   "breast_auc_ci95": [
+    0.42,
+    0.5733
+   ],
    "busbra_auc_ci95": [
     0.6266,
     0.6954
@@ -53,6 +63,11 @@
    "label": "ResNet-50",
    "breastmnist_auc": 0.7993,
    "busbra_auc": 0.6121,
+   "breast_auc": 0.5648,
+   "breast_auc_ci95": [
+    0.4955,
+    0.6402
+   ],
    "busbra_auc_ci95": [
     0.5782,
     0.6456
@@ -71,6 +86,11 @@
    "label": "CKKS student (14 x 14)",
    "breastmnist_auc": 0.7882,
    "busbra_auc": 0.6107,
+   "breast_auc": 0.4873,
+   "breast_auc_ci95": [
+    0.4134,
+    0.5602
+   ],
    "busbra_auc_ci95": [
     0.5744,
     0.645
@@ -89,6 +109,11 @@
    "label": "Square student, fully encrypted (14 x 14)",
    "breastmnist_auc": 0.8198,
    "busbra_auc": 0.5858,
+   "breast_auc": 0.629,
+   "breast_auc_ci95": [
+    0.5588,
+    0.696
+   ],
    "busbra_auc_ci95": [
     0.5493,
     0.6224
@@ -103,6 +128,39 @@
    }
   }
  ],
+ "second_site": {
+  "name": "BrEaST-Lesions-USG",
+  "images": 256,
+  "patients": 256,
+  "malignant": 98,
+  "preregistration": "references/medical-breast-framing-normalisation-second-site-preregistration.md",
+  "record": "docs/measurements/medical-breast-framing-normalisation-second-site-2026-11-28.json",
+  "ckks_largest_logit_error": 1.2042708317450135e-05,
+  "ckks_decisions_changed": 0,
+  "attribution": "A. Pawlowska et al., 'A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis (Breast-Lesions-USG)' (Version 1) [dataset], The Cancer Imaging Archive (2024), doi:10.7937/9WKK-Q141, CC BY 4.0; descriptor Scientific Data 11:148 (2024), doi:10.1038/s41597-024-02984-z"
+ },
+ "crop_retraining": {
+  "preregistration": "references/medical-busi-crop-students-preregistration.md",
+  "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
+  "students": {
+   "medical_fl.student": {
+    "busbra_crops_auc_mean": 0.7387,
+    "breast_crops_auc_mean": 0.6485,
+    "breastmnist_whole_frames_auc_mean": 0.5988,
+    "published_busbra_crops_auc": 0.5446,
+    "published_breast_crops_auc": 0.5696,
+    "criteria_held": true
+   },
+   "medical_fl.square_student": {
+    "busbra_crops_auc_mean": 0.7536,
+    "breast_crops_auc_mean": 0.6898,
+    "breastmnist_whole_frames_auc_mean": 0.5626,
+    "published_busbra_crops_auc": 0.556,
+    "published_breast_crops_auc": 0.6272,
+    "criteria_held": true
+   }
+  }
+ },
  "ckks": {
   "student_largest_logit_error": 1.1574853076012914e-08,
   "student_decisions_changed": 0,
@@ -120,5 +178,5 @@
  "licence": "CC-BY-4.0",
  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "W. Gomez-Flores, M. J. Gregorio-Calas and W. C. de Albuquerque Pereira, 'BUS-BRA: A breast ultrasound dataset for assessing computer-aided diagnosis systems', Medical Physics 51(4):3110-3123 (2024), doi:10.1002/mp.16812; dataset Zenodo 8231412, CC BY 4.0 on the record, whose LICENSE.txt asks that work using it cite that article",
- "modifications": "figures computed from BUS-BRA by the pre-registered check; no image or per-patient figure is shipped"
+ "modifications": "figures computed from BUS-BRA and BrEaST-Lesions-USG by the pre-registered checks; no image or per-patient figure is shipped"
 }

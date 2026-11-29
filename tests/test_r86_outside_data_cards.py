@@ -63,6 +63,40 @@ def test_the_figures_are_the_records() -> None:
         assert v["c"]["window"] == "satquma_slots" and v["c"]["deviation"] == "chernoff"
 
 
+def test_the_busbra_card_carries_the_second_site() -> None:
+    """The owner's choice of 2026-11-29: BrEaST-Lesions-USG beside BUS-BRA, each AUC and interval its record's, the
+    students' CKKS agreement on it the record's, and its credit on the card."""
+    page = _page("data/medical/busbra_external.json")
+    rec = _record("medical-breast-framing-normalisation-second-site-2026-11-28.json")["datasets"]["breast"]
+    for m in page["models"]:
+        w = rec["whole"][m["key"]]
+        assert m["breast_auc"] == round(w["auc"], 4) and m["breast_auc_ci95"] == [round(x, 4) for x in w["auc_ci95"]]
+    s2 = page["second_site"]
+    assert s2["images"] == rec["images"] == 256 and s2["malignant"] == rec["malignant"]
+    ck = rec["arm_s"]["ckks"]
+    errors = [ck["medical_fl.student"]["page_context"]["largest_abs_logit_difference"]] + [
+        v["largest_abs_logit_difference"] for v in ck["medical_fl.square_student"].values()]
+    assert s2["ckks_largest_logit_error"] == max(errors) and s2["ckks_decisions_changed"] == 0
+    assert "doi:10.7937/9WKK-Q141" in s2["attribution"]
+    card = (REPO / "web" / "src" / "components" / "BusbraExternalCard.tsx").read_text(encoding="utf-8")
+    assert "m.breast_auc" in card and "s2.attribution" in card
+
+
+def test_the_busbra_card_carries_the_crop_retraining() -> None:
+    """The owner's choice of 2026-11-29: a line on the BUSI-crop students, every figure their record's."""
+    page = _page("data/medical/busbra_external.json")["crop_retraining"]
+    rec = _record("medical-busi-crop-students-2026-11-29.json")["students"]
+    for k, v in page["students"].items():
+        r = rec[k]
+        assert v["busbra_crops_auc_mean"] == round(r["over_seeds"]["busbra"]["mean"], 4)
+        assert v["breast_crops_auc_mean"] == round(r["over_seeds"]["breast"]["mean"], 4)
+        assert v["breastmnist_whole_frames_auc_mean"] == round(r["over_seeds"]["breastmnist_test"]["mean"], 4)
+        assert v["published_busbra_crops_auc"] == round(r["published_on_the_same_crops"]["busbra"]["auc"], 4)
+        assert v["criteria_held"] is all(r["criteria"].values())
+    card = (REPO / "web" / "src" / "components" / "BusbraExternalCard.tsx").read_text(encoding="utf-8")
+    assert "publish no licence" in card and "keeps its" in card
+
+
 def test_the_pfcp_card_carries_the_audit_and_its_caveat() -> None:
     """The audit run after the held-out-day check: each day's label figures are the audit record's, and the card warns
     where the malicious flows carry the attack message no more often than the normal ones."""

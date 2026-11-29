@@ -1,0 +1,2841 @@
+{
+ "preregistration": {
+  "file": "references/telecom-ctd5g-pfcp-preregistration.md",
+  "sha256": "cd016cfa7116a9fd1f8bac8fac768be21d453d339b80a530501695af1946156e"
+ },
+ "dataset": {
+  "zenodo": "15853959",
+  "doi": "10.5281/zenodo.15853959",
+  "licence": "GPL-3.0-or-later",
+  "archive_sha256": "78bc3385ee9311e8f70e846478d62b3a2a1e7ee592107c4a550c378eb5be92f2"
+ },
+ "labelling": {
+  "benign_original (1).pcap": {
+   "markers": 1673,
+   "pfcp": 30047,
+   "label_0": 29530,
+   "label_-1": 517
+  },
+  "benign_original (2).pcap": {
+   "pfcp": 23226,
+   "label_-1": 97,
+   "markers": 1714,
+   "label_0": 23129
+  },
+  "benign_original (3).pcap": {
+   "pfcp": 40406,
+   "label_-1": 486,
+   "markers": 1830,
+   "label_0": 39920
+  },
+  "benign_original (4).pcap": {
+   "pfcp": 24323,
+   "label_-1": 505,
+   "markers": 1676,
+   "label_0": 23818
+  },
+  "benign_original (5).pcap": {
+   "pfcp": 52234,
+   "label_-1": 1291,
+   "markers": 1432,
+   "label_0": 50943
+  },
+  "benign_original (6).pcap": {
+   "markers": 1572,
+   "pfcp": 57495,
+   "label_0": 56232,
+   "label_-1": 1263
+  },
+  "benign_original (7).pcap": {
+   "markers": 1500,
+   "pfcp": 32850,
+   "label_0": 32531,
+   "label_-1": 319
+  },
+  "benign_original (8).pcap": {
+   "pfcp": 34969,
+   "label_-1": 334,
+   "markers": 1428,
+   "label_0": 34635
+  },
+  "benign_original (9).pcap": {
+   "pfcp": 27257,
+   "label_-1": 509,
+   "markers": 1318,
+   "label_0": 26748
+  },
+  "both_original (1).pcap": {
+   "pfcp": 46874,
+   "label_-1": 323,
+   "markers": 1758,
+   "label_0": 28419,
+   "label_1": 18132
+  },
+  "both_original (2).pcap": {
+   "pfcp": 63364,
+   "label_-1": 845,
+   "markers": 1348,
+   "label_0": 52719,
+   "label_1": 9800
+  },
+  "both_original (3).pcap": {
+   "markers": 1870,
+   "pfcp": 44282,
+   "label_0": 26744,
+   "label_1": 17320,
+   "label_-1": 218
+  },
+  "both_original (4).pcap": {
+   "markers": 1664,
+   "pfcp": 47233,
+   "label_0": 27025,
+   "label_1": 19994,
+   "label_-1": 214
+  }
+ },
+ "benign_captures_attack_packets_left_out": {
+  "benign_original (1).pcap": 0,
+  "benign_original (2).pcap": 0,
+  "benign_original (3).pcap": 0,
+  "benign_original (4).pcap": 0,
+  "benign_original (5).pcap": 0,
+  "benign_original (6).pcap": 0,
+  "benign_original (7).pcap": 0,
+  "benign_original (8).pcap": 0,
+  "benign_original (9).pcap": 0
+ },
+ "fit_packets": 290738,
+ "calibration_packets": 26748,
+ "message_types_in_fitting": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57
+ ],
+ "ie_types_kept": 17,
+ "feature_sets": {
+  "F-msg": {
+   "inputs": 32,
+   "captures": {
+    "both_original (1).pcap": {
+     "packets": 46551,
+     "attack_packets": 18132,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9304975837178929,
+        "threshold_from_validation": 0.7767532832178923,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002568704036032232,
+        "auc_ci95": [
+         0.927659,
+         0.933302
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002031,
+         0.003175
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9241704493472677,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.939381350700816,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9279981470281388,
+        "threshold_from_validation": 0.753305393092185,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002568704036032232,
+        "auc_ci95": [
+         0.925071,
+         0.930901
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002031,
+         0.003175
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9323034488235671,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9326918893346079,
+        "threshold_from_validation": 0.7787138753553786,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002568704036032232,
+        "auc_ci95": [
+         0.929837,
+         0.935449
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002031,
+         0.003175
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9323691896266583,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9394021843674039,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9307834403314238,
+        "threshold_from_validation": 0.7592665772816063,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002568704036032232,
+        "auc_ci95": [
+         0.927902,
+         0.933588
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002031,
+         0.003175
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9394025404984566,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9252260811428974,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9307690698750546,
+        "threshold_from_validation": 0.7680666357121155,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002568704036032232,
+        "auc_ci95": [
+         0.927882,
+         0.933578
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002031,
+         0.003175
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9393811726352895,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9252084872796369,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9305480260574235,
+       "min": 0.9279981470281388,
+       "max": 0.9326918893346079
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.002568704036032232,
+       "min": 0.002568704036032232,
+       "max": 0.002568704036032232
+      }
+     },
+     "knn": {
+      "auc": 0.9964690226483593,
+      "threshold_from_validation": 1.6858739404357614e-07,
+      "detection_rate": 0.8298588131480256,
+      "false_positive_rate": 0.0064041662268200855,
+      "auc_ci95": [
+       0.996164,
+       0.996768
+      ],
+      "detection_rate_ci95": [
+       0.824258,
+       0.835216
+      ],
+      "false_positive_rate_ci95": [
+       0.005505,
+       0.007344
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 4848,
+        "auc_against_benign": 0.9999824061367395,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 7114,
+        "auc_against_benign": 1.0,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 48,
+        "auc_against_benign": 0.9896372145395685,
+        "detection_rate": 0.5
+       },
+       "modify_dupl": {
+        "packets": 72,
+        "auc_against_benign": 0.9896372145395685,
+        "detection_rate": 0.5
+       },
+       "seid_fuzzing": {
+        "packets": 6050,
+        "auc_against_benign": 0.9896372145395685,
+        "detection_rate": 0.5
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9549333017924618,
+      "threshold_from_validation": 52.102397578694074,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "auc_ci95": [
+       0.952826,
+       0.957029
+      ],
+      "detection_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "false_positive_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 4848,
+        "auc_against_benign": 0.9446321123192231,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 7114,
+        "auc_against_benign": 0.9721235450673905,
+        "detection_rate": 0.0
+       },
+       "modify_drop": {
+        "packets": 48,
+        "auc_against_benign": 0.943207009395123,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 72,
+        "auc_against_benign": 0.943207009395123,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6050,
+        "auc_against_benign": 0.943207009395123,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (2).pcap": {
+     "packets": 62519,
+     "attack_packets": 9800,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9699820825160429,
+        "threshold_from_validation": 0.7767532832178923,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0013467630266127961,
+        "auc_ci95": [
+         0.968534,
+         0.971387
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.001042,
+         0.001672
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9673267702346403,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9744510249073304,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9690342249686535,
+        "threshold_from_validation": 0.753305393092185,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0013467630266127961,
+        "auc_ci95": [
+         0.967532,
+         0.97049
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.001042,
+         0.001672
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9711873795536062,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9711037417869327,
+        "threshold_from_validation": 0.7787138753553786,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0013467630266127961,
+        "auc_ci95": [
+         0.969684,
+         0.972495
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.001042,
+         0.001672
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9712058271211518,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9744618964020165,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9701536989916891,
+        "threshold_from_validation": 0.7592665772816063,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0013467630266127961,
+        "auc_ci95": [
+         0.968705,
+         0.971567
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.001042,
+         0.001672
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9744622587851728,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9679242777746163,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9701428133991888,
+        "threshold_from_validation": 0.7680666357121155,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0013467630266127961,
+        "auc_ci95": [
+         0.968699,
+         0.971554
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.001042,
+         0.001672
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9744508437157523,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9679053092812838,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9700833123325013,
+       "min": 0.9690342249686535,
+       "max": 0.9711037417869327
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.0013467630266127961,
+       "min": 0.0013467630266127961,
+       "max": 0.0013467630266127961
+      }
+     },
+     "knn": {
+      "auc": 0.9981927555065729,
+      "threshold_from_validation": 1.6858739404357614e-07,
+      "detection_rate": 0.8159183673469388,
+      "false_positive_rate": 0.0031867068798725317,
+      "auc_ci95": [
+       0.998014,
+       0.998371
+      ],
+      "detection_rate_ci95": [
+       0.808001,
+       0.823554
+      ],
+      "false_positive_rate_ci95": [
+       0.002715,
+       0.003694
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 2842,
+        "auc_against_benign": 0.9999810315066674,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 3350,
+        "auc_against_benign": 1.0,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 30,
+        "auc_against_benign": 0.9951061287201958,
+        "detection_rate": 0.5
+       },
+       "modify_dupl": {
+        "packets": 44,
+        "auc_against_benign": 0.9951061287201958,
+        "detection_rate": 0.5
+       },
+       "seid_fuzzing": {
+        "packets": 3534,
+        "auc_against_benign": 0.9951061287201958,
+        "detection_rate": 0.5
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9791395562379052,
+      "threshold_from_validation": 52.102397578694074,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "auc_ci95": [
+       0.978052,
+       0.980167
+      ],
+      "detection_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "false_positive_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 2842,
+        "auc_against_benign": 0.9754547696276484,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 3350,
+        "auc_against_benign": 0.9870104606994051,
+        "detection_rate": 0.0
+       },
+       "modify_drop": {
+        "packets": 30,
+        "auc_against_benign": 0.9747339668810107,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 44,
+        "auc_against_benign": 0.9747339668810107,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 3534,
+        "auc_against_benign": 0.9747339668810107,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (3).pcap": {
+     "packets": 44064,
+     "attack_packets": 17320,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9116229670387747,
+        "threshold_from_validation": 0.7767532832178923,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003626981752916542,
+        "auc_ci95": [
+         0.908353,
+         0.914965
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002945,
+         0.004341
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9053806461262339,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9243005167090909,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9092244622523089,
+        "threshold_from_validation": 0.753305393092185,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003626981752916542,
+        "auc_ci95": [
+         0.905874,
+         0.91271
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002945,
+         0.004341
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9154099455917462,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.914600140827167,
+        "threshold_from_validation": 0.7787138753553786,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003626981752916542,
+        "auc_ci95": [
+         0.911374,
+         0.917912
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002945,
+         0.004341
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9154576727490278,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9243220415511997,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9119519545166592,
+        "threshold_from_validation": 0.7592665772816063,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003626981752916542,
+        "auc_ci95": [
+         0.908677,
+         0.915293
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002945,
+         0.004341
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.92432318446317,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9065210888423572,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9119225766639333,
+        "threshold_from_validation": 0.7680666357121155,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003626981752916542,
+        "auc_ci95": [
+         0.908656,
+         0.91527
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002945,
+         0.004341
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9242999452531057,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9064650014956626,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9118644202597685,
+       "min": 0.9092244622523089,
+       "max": 0.914600140827167
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.003626981752916542,
+       "min": 0.003626981752916542,
+       "max": 0.003626981752916542
+      }
+     },
+     "knn": {
+      "auc": 0.9946393708821784,
+      "threshold_from_validation": 1.6858739404357614e-07,
+      "detection_rate": 0.8015011547344111,
+      "false_positive_rate": 0.008936583906670655,
+      "auc_ci95": [
+       0.994219,
+       0.995066
+      ],
+      "detection_rate_ci95": [
+       0.795842,
+       0.807497
+      ],
+      "false_positive_rate_ci95": [
+       0.007855,
+       0.010149
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 5144,
+        "auc_against_benign": 0.9999439126533054,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 5300,
+        "auc_against_benign": 1.0,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 62,
+        "auc_against_benign": 0.9865390367932995,
+        "detection_rate": 0.5
+       },
+       "modify_dupl": {
+        "packets": 56,
+        "auc_against_benign": 0.9865390367932995,
+        "detection_rate": 0.5
+       },
+       "seid_fuzzing": {
+        "packets": 6758,
+        "auc_against_benign": 0.9865390367932995,
+        "detection_rate": 0.5
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9405603268419965,
+      "threshold_from_validation": 52.102397578694074,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "auc_ci95": [
+       0.938169,
+       0.942953
+      ],
+      "detection_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "false_positive_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 5144,
+        "auc_against_benign": 0.9310873466945857,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 5300,
+        "auc_against_benign": 0.96529451853775,
+        "detection_rate": 0.0
+       },
+       "modify_drop": {
+        "packets": 62,
+        "auc_against_benign": 0.9285821118755608,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 56,
+        "auc_against_benign": 0.9285821118755608,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6758,
+        "auc_against_benign": 0.9285821118755608,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (4).pcap": {
+     "packets": 47019,
+     "attack_packets": 19994,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9382016973269595,
+        "threshold_from_validation": 0.7767532832178923,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002738205365402405,
+        "auc_ci95": [
+         0.935382,
+         0.940853
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002144,
+         0.003343
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9332839962997225,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.946716430655376,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9344330171168066,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9364890799339709,
+        "threshold_from_validation": 0.753305393092185,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002738205365402405,
+        "auc_ci95": [
+         0.933597,
+         0.939223
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002144,
+         0.003343
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.9405729190044283,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9406353062255401,
+        "threshold_from_validation": 0.7787138753553786,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002738205365402405,
+        "auc_ci95": [
+         0.937851,
+         0.943257
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002144,
+         0.003343
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9405920444033302,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.946737833148137,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9343775129539944,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9385744455991747,
+        "threshold_from_validation": 0.7592665772816063,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002738205365402405,
+        "auc_ci95": [
+         0.93574,
+         0.941253
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002144,
+         0.003343
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.9467389497999332,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9344310823311749,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9344330171168066,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9385484711093254,
+        "threshold_from_validation": 0.7680666357121155,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.002738205365402405,
+        "auc_ci95": [
+         0.935722,
+         0.941226
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002144,
+         0.003343
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.946715872329478,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9343755781683626,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9343775129539944,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9384898000389942,
+       "min": 0.9364890799339709,
+       "max": 0.9406353062255401
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.002738205365402405,
+       "min": 0.002738205365402405,
+       "max": 0.002738205365402405
+      }
+     },
+     "knn": {
+      "auc": 0.9969718649174771,
+      "threshold_from_validation": 1.6858739404357614e-07,
+      "detection_rate": 0.8363509052715815,
+      "false_positive_rate": 0.005957446808510639,
+      "auc_ci95": [
+       0.996693,
+       0.997242
+      ],
+      "detection_rate_ci95": [
+       0.831325,
+       0.841393
+      ],
+      "false_positive_rate_ci95": [
+       0.005039,
+       0.006881
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 6688,
+        "auc_against_benign": 0.9999444958371878,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 6760,
+        "auc_against_benign": 1.0,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 58,
+        "auc_against_benign": 0.990804810360777,
+        "detection_rate": 0.5
+       },
+       "modify_dupl": {
+        "packets": 62,
+        "auc_against_benign": 0.990804810360777,
+        "detection_rate": 0.5
+       },
+       "seid_fuzzing": {
+        "packets": 6426,
+        "auc_against_benign": 0.9908076722311907,
+        "detection_rate": 0.5001556178026766
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9581209163859241,
+      "threshold_from_validation": 52.102397578694074,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "auc_ci95": [
+       0.956046,
+       0.960133
+      ],
+      "detection_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "false_positive_rate_ci95": [
+       0.0,
+       0.0
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 6688,
+        "auc_against_benign": 0.9501387604070305,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 6760,
+        "auc_against_benign": 0.9742456743427355,
+        "detection_rate": 0.0
+       },
+       "modify_drop": {
+        "packets": 58,
+        "auc_against_benign": 0.9496207215541166,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 62,
+        "auc_against_benign": 0.9496207215541166,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6426,
+        "auc_against_benign": 0.9496243895852102,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    }
+   }
+  },
+  "F-rate": {
+   "inputs": 36,
+   "captures": {
+    "both_original (1).pcap": {
+     "packets": 46551,
+     "attack_packets": 18132,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9519677732744785,
+        "threshold_from_validation": 0.7329696950583074,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007248671663323832,
+        "auc_ci95": [
+         0.949574,
+         0.954329
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006299,
+         0.008241
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9464615765123435,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9645515311394612,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.934759755797178,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.934167184708196,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9419315444591109,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.948614502480595,
+        "threshold_from_validation": 0.7414269054095388,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007635736655054717,
+        "auc_ci95": [
+         0.946079,
+         0.951034
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006654,
+         0.008683
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9475249310268301,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9544385419349706,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9372800767092438,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9367207384730872,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9428707717657172,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9416785595049878,
+        "threshold_from_validation": 0.7495453944540781,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.00745979802244977,
+        "auc_ci95": [
+         0.938998,
+         0.944244
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.00649,
+         0.008508
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9385096583922089,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9461444722975201,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9366723553491209,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9364377705056476,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9390686361324443,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.948737011348884,
+        "threshold_from_validation": 0.7228213681067062,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007143108483760864,
+        "auc_ci95": [
+         0.946227,
+         0.951136
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006187,
+         0.008129
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9435119261424717,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9575279936566728,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9385483010192711,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.938052007459798,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.9427949523933324,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9515911469977794,
+        "threshold_from_validation": 0.7289275273214401,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007706112108096696,
+        "auc_ci95": [
+         0.949303,
+         0.95388
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006698,
+         0.008735
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 4848,
+          "auc_against_benign": 0.9510573636008169,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 7114,
+          "auc_against_benign": 0.9567880621468077,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 48,
+          "auc_against_benign": 0.9389419637097247,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 72,
+          "auc_against_benign": 0.9381062552048512,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6050,
+          "auc_against_benign": 0.946168833038309,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9485177987213449,
+       "min": 0.9416785595049878,
+       "max": 0.9519677732744785
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.007438685386537175,
+       "min": 0.007143108483760864,
+       "max": 0.007706112108096696
+      }
+     },
+     "knn": {
+      "auc": 0.9882477340458689,
+      "threshold_from_validation": 0.3227667470224088,
+      "detection_rate": 0.9932164129715421,
+      "false_positive_rate": 0.227383088778634,
+      "auc_ci95": [
+       0.987537,
+       0.988899
+      ],
+      "detection_rate_ci95": [
+       0.991998,
+       0.994371
+      ],
+      "false_positive_rate_ci95": [
+       0.222479,
+       0.232465
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 4848,
+        "auc_against_benign": 0.9999999709672224,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 7114,
+        "auc_against_benign": 0.9999998268807382,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 48,
+        "auc_against_benign": 0.8833006380707743,
+        "detection_rate": 0.7916666666666666
+       },
+       "modify_dupl": {
+        "packets": 72,
+        "auc_against_benign": 0.8902309096809256,
+        "detection_rate": 0.75
+       },
+       "seid_fuzzing": {
+        "packets": 6050,
+        "auc_against_benign": 0.9670106165151413,
+        "detection_rate": 0.984297520661157
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.954646872689447,
+      "threshold_from_validation": 57.32691201529195,
+      "detection_rate": 0.045665122435473195,
+      "false_positive_rate": 0.005031844892501495,
+      "auc_ci95": [
+       0.952696,
+       0.956447
+      ],
+      "detection_rate_ci95": [
+       0.0424,
+       0.04863
+      ],
+      "false_positive_rate_ci95": [
+       0.004235,
+       0.005862
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 4848,
+        "auc_against_benign": 0.9414435439638126,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 7114,
+        "auc_against_benign": 0.974555984459351,
+        "detection_rate": 0.11639021647455722
+       },
+       "modify_drop": {
+        "packets": 48,
+        "auc_against_benign": 0.9062576973151765,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 72,
+        "auc_against_benign": 0.9010291432570542,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6050,
+        "auc_against_benign": 0.9428385211965339,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (2).pcap": {
+     "packets": 62519,
+     "attack_packets": 9800,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.937361707102462,
+        "threshold_from_validation": 0.7329696950583074,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003736793186517195,
+        "auc_ci95": [
+         0.935508,
+         0.939183
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.003226,
+         0.004278
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9212944017088249,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9822059621654998,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.8862206541601068,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.8524121888089338,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.9092652265876702,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9298537277541188,
+        "threshold_from_validation": 0.7414269054095388,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003736793186517195,
+        "auc_ci95": [
+         0.927899,
+         0.931856
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.003226,
+         0.004278
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.9328382583270918,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9674601781962548,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.873181711843295,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.8359496921068651,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.893455395319557,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.8839597639545205,
+        "threshold_from_validation": 0.7495453944540781,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003736793186517195,
+        "auc_ci95": [
+         0.881448,
+         0.886556
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.003226,
+         0.004278
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.8585638255561242,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9289793280227214,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.8550756526742415,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.8276397676187126,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.8626536859910098,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9111611872883223,
+        "threshold_from_validation": 0.7228213681067062,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003679887706519471,
+        "auc_ci95": [
+         0.908873,
+         0.913479
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.003169,
+         0.004213
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.8883367246356371,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9702219851632409,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.8811105420563111,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.8460344640279768,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.8745965424548106,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9054676140074194,
+        "threshold_from_validation": 0.7289275273214401,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.003319486333200554,
+        "auc_ci95": [
+         0.903087,
+         0.907929
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.002844,
+         0.003812
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 2842,
+          "auc_against_benign": 0.8922459829409839,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 3350,
+          "auc_against_benign": 0.9536456566538501,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 30,
+          "auc_against_benign": 0.858233274531004,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 44,
+          "auc_against_benign": 0.8136280864756367,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 3534,
+          "auc_against_benign": 0.8719750848679054,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9135608000213686,
+       "min": 0.8839597639545205,
+       "max": 0.937361707102462
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.003641950719854322,
+       "min": 0.003319486333200554,
+       "max": 0.003736793186517195
+      }
+     },
+     "knn": {
+      "auc": 0.9888350906287514,
+      "threshold_from_validation": 0.3227667470224088,
+      "detection_rate": 0.9977551020408163,
+      "false_positive_rate": 0.3044822549744874,
+      "auc_ci95": [
+       0.987982,
+       0.989705
+      ],
+      "detection_rate_ci95": [
+       0.996779,
+       0.998674
+      ],
+      "false_positive_rate_ci95": [
+       0.300555,
+       0.3082
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 2842,
+        "auc_against_benign": 0.9999881997550274,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 3350,
+        "auc_against_benign": 0.9999994960609234,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 30,
+        "auc_against_benign": 0.9090169894471949,
+        "detection_rate": 0.9333333333333333
+       },
+       "modify_dupl": {
+        "packets": 44,
+        "auc_against_benign": 0.8990233812546451,
+        "detection_rate": 0.8409090909090909
+       },
+       "seid_fuzzing": {
+        "packets": 3534,
+        "auc_against_benign": 0.9710785439149014,
+        "detection_rate": 0.9963214487832485
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.8992021387169788,
+      "threshold_from_validation": 57.32691201529195,
+      "detection_rate": 0.11816326530612245,
+      "false_positive_rate": 0.003774730173182344,
+      "auc_ci95": [
+       0.896306,
+       0.902256
+      ],
+      "detection_rate_ci95": [
+       0.111632,
+       0.124406
+      ],
+      "false_positive_rate_ci95": [
+       0.003264,
+       0.004309
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 2842,
+        "auc_against_benign": 0.8519689836701295,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 3350,
+        "auc_against_benign": 0.962387244339391,
+        "detection_rate": 0.34567164179104476
+       },
+       "modify_drop": {
+        "packets": 30,
+        "auc_against_benign": 0.809496892328509,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 44,
+        "auc_against_benign": 0.744951794160808,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 3534,
+        "auc_against_benign": 0.8799731334425562,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (3).pcap": {
+     "packets": 44064,
+     "attack_packets": 17320,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.9365463251259569,
+        "threshold_from_validation": 0.7329696950583074,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.008973975471133712,
+        "auc_ci95": [
+         0.93391,
+         0.939242
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.00784,
+         0.010111
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9310329530171213,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9552176965103087,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9219059083496569,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9165553822486219,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9263997901203409,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9344470845460405,
+        "threshold_from_validation": 0.7414269054095388,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.009347891115764284,
+        "auc_ci95": [
+         0.931682,
+         0.937248
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.008201,
+         0.010472
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9338472570292652,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9435901545894265,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9257162293863924,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9227196487329601,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9279104303497956,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9255037736119526,
+        "threshold_from_validation": 0.7495453944540781,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.009347891115764284,
+        "auc_ci95": [
+         0.922517,
+         0.928523
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.008198,
+         0.010472
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9217472115662402,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9326555630181906,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9244274265919157,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.920566295243793,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.922805120698952,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9341115319557118,
+        "threshold_from_validation": 0.7228213681067062,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.00901136703559677,
+        "auc_ci95": [
+         0.931391,
+         0.936952
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.007923,
+         0.010142
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9290467878378209,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9470497914538405,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9277142657261683,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9235729776505277,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9279657873492707,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9372721100724757,
+        "threshold_from_validation": 0.7289275273214401,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.009310499551301227,
+        "auc_ci95": [
+         0.934757,
+         0.939996
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.008149,
+         0.010421
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 5144,
+          "auc_against_benign": 0.9361141642386379,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 5300,
+          "auc_against_benign": 0.9463376303060747,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 62,
+          "auc_against_benign": 0.9308032914226163,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 56,
+          "auc_against_benign": 0.9239175142087945,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6758,
+          "auc_against_benign": 0.9312138295539562,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9335761650624276,
+       "min": 0.9255037736119526,
+       "max": 0.9372721100724757
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.009198324857912055,
+       "min": 0.008973975471133712,
+       "max": 0.009347891115764284
+      }
+     },
+     "knn": {
+      "auc": 0.9850513253193913,
+      "threshold_from_validation": 0.3227667470224088,
+      "detection_rate": 0.9922632794457275,
+      "false_positive_rate": 0.2575157044570745,
+      "auc_ci95": [
+       0.984154,
+       0.985943
+      ],
+      "detection_rate_ci95": [
+       0.99093,
+       0.993498
+      ],
+      "false_positive_rate_ci95": [
+       0.252385,
+       0.26265
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 5144,
+        "auc_against_benign": 0.9999865160668586,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 5300,
+        "auc_against_benign": 0.9999980245965944,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 62,
+        "auc_against_benign": 0.9258398627850202,
+        "detection_rate": 0.8709677419354839
+       },
+       "modify_dupl": {
+        "packets": 56,
+        "auc_against_benign": 0.8545948891073031,
+        "detection_rate": 0.7321428571428571
+       },
+       "seid_fuzzing": {
+        "packets": 6758,
+        "auc_against_benign": 0.9635852915417736,
+        "detection_rate": 0.983575022195916
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9352903377261369,
+      "threshold_from_validation": 57.32691201529195,
+      "detection_rate": 0.040993071593533485,
+      "false_positive_rate": 0.007740053843852827,
+      "auc_ci95": [
+       0.933076,
+       0.937424
+      ],
+      "detection_rate_ci95": [
+       0.03802,
+       0.043864
+      ],
+      "false_positive_rate_ci95": [
+       0.006674,
+       0.008833
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 5144,
+        "auc_against_benign": 0.9116094163822271,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 5300,
+        "auc_against_benign": 0.9667438790714475,
+        "detection_rate": 0.1339622641509434
+       },
+       "modify_drop": {
+        "packets": 62,
+        "auc_against_benign": 0.9210085108025436,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 56,
+        "auc_against_benign": 0.8739897600529892,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6758,
+        "auc_against_benign": 0.9292869633375433,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    },
+    "both_original (4).pcap": {
+     "packets": 47019,
+     "attack_packets": 19994,
+     "iforest": {
+      "per_seed": [
+       {
+        "auc": 0.955375680234135,
+        "threshold_from_validation": 0.7329696950583074,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007437557816836263,
+        "auc_ci95": [
+         0.953123,
+         0.957532
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006432,
+         0.008464
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.951156021360693,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.9675348214725572,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9425787106446777,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9408176419683089,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9472322171750805,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.953185483859774,
+        "threshold_from_validation": 0.7414269054095388,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0075855689176688255,
+        "auc_ci95": [
+         0.950745,
+         0.955556
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006582,
+         0.008638
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9530346646512843,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.958163178954398,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9448575712143928,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.943202530512369,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9482775196624029,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9462057229564799,
+        "threshold_from_validation": 0.7495453944540781,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007437557816836263,
+        "auc_ci95": [
+         0.9436,
+         0.948709
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006424,
+         0.008459
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9436584004266827,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.9507349867808133,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9439254840664774,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9426307779535078,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.944147299376118,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9526012938016465,
+        "threshold_from_validation": 0.7228213681067062,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0064754856614246065,
+        "auc_ci95": [
+         0.95017,
+         0.954957
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.005555,
+         0.007441
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9491299091750063,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.960779510534296,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.9459772241538805,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.944996568291009,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9477440831405026,
+          "detection_rate": 0.0
+         }
+        }
+       },
+       {
+        "auc": 0.9544297109669441,
+        "threshold_from_validation": 0.7289275273214401,
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.007326549491211841,
+        "auc_ci95": [
+         0.952141,
+         0.956596
+        ],
+        "detection_rate_ci95": [
+         0.0,
+         0.0
+        ],
+        "false_positive_rate_ci95": [
+         0.006343,
+         0.00837
+        ],
+        "per_type": {
+         "flood_deletion": {
+          "packets": 6688,
+          "auc_against_benign": 0.9540131855582948,
+          "detection_rate": 0.0
+         },
+         "flood_etablishment": {
+          "packets": 6760,
+          "auc_against_benign": 0.9599002348253042,
+          "detection_rate": 0.0
+         },
+         "modify_drop": {
+          "packets": 58,
+          "auc_against_benign": 0.945064276372452,
+          "detection_rate": 0.0
+         },
+         "modify_dupl": {
+          "packets": 62,
+          "auc_against_benign": 0.9420118766972039,
+          "detection_rate": 0.0
+         },
+         "seid_fuzzing": {
+          "packets": 6426,
+          "auc_against_benign": 0.9493126990749018,
+          "detection_rate": 0.0
+         }
+        }
+       }
+      ],
+      "auc": {
+       "mean": 0.9523595783637958,
+       "min": 0.9462057229564799,
+       "max": 0.955375680234135
+      },
+      "detection_rate": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.00725254394079556,
+       "min": 0.0064754856614246065,
+       "max": 0.0075855689176688255
+      }
+     },
+     "knn": {
+      "auc": 0.9884903509905886,
+      "threshold_from_validation": 0.3227667470224088,
+      "detection_rate": 0.9955986796038812,
+      "false_positive_rate": 0.2529139685476411,
+      "auc_ci95": [
+       0.987817,
+       0.989127
+      ],
+      "detection_rate_ci95": [
+       0.994663,
+       0.996492
+      ],
+      "false_positive_rate_ci95": [
+       0.247716,
+       0.258009
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 6688,
+        "auc_against_benign": 0.9999992420185102,
+        "detection_rate": 1.0
+       },
+       "flood_etablishment": {
+        "packets": 6760,
+        "auc_against_benign": 0.9999964146719288,
+        "detection_rate": 1.0
+       },
+       "modify_drop": {
+        "packets": 58,
+        "auc_against_benign": 0.9117853839037928,
+        "detection_rate": 0.8620689655172413
+       },
+       "modify_dupl": {
+        "packets": 62,
+        "auc_against_benign": 0.8918247739548208,
+        "detection_rate": 0.7741935483870968
+       },
+       "seid_fuzzing": {
+        "packets": 6426,
+        "auc_against_benign": 0.9660330992300302,
+        "detection_rate": 0.9897292250233427
+       }
+      }
+     },
+     "hbos": {
+      "auc": 0.9488673614110135,
+      "threshold_from_validation": 57.32691201529195,
+      "detection_rate": 0.0433630089026708,
+      "false_positive_rate": 0.006216466234967623,
+      "auc_ci95": [
+       0.947027,
+       0.950723
+      ],
+      "detection_rate_ci95": [
+       0.040483,
+       0.046136
+      ],
+      "false_positive_rate_ci95": [
+       0.005347,
+       0.007155
+      ],
+      "per_type": {
+       "flood_deletion": {
+        "packets": 6688,
+        "auc_against_benign": 0.9312402292313072,
+        "detection_rate": 0.0
+       },
+       "flood_etablishment": {
+        "packets": 6760,
+        "auc_against_benign": 0.9721132744719168,
+        "detection_rate": 0.1282544378698225
+       },
+       "modify_drop": {
+        "packets": 58,
+        "auc_against_benign": 0.9073476027943475,
+        "detection_rate": 0.0
+       },
+       "modify_dupl": {
+        "packets": 62,
+        "auc_against_benign": 0.8891587836829697,
+        "detection_rate": 0.0
+       },
+       "seid_fuzzing": {
+        "packets": 6426,
+        "auc_against_benign": 0.943709870832905,
+        "detection_rate": 0.0
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "tools": {
+  "scikit-learn": "1.9.0",
+  "numpy": "2.5.1",
+  "reader": "scripts/pcap_lite.py"
+ }
+}

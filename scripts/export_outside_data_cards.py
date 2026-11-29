@@ -20,6 +20,8 @@ MEAS = REPO / "docs" / "measurements"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 
 BUSBRA = MEAS / "medical-busbra-external-2026-11-28.json"
+BREAST = MEAS / "medical-breast-framing-normalisation-second-site-2026-11-28.json"
+BUSI_CROPS = MEAS / "medical-busi-crop-students-2026-11-29.json"
 SATQKD = MEAS / "satellite-satqkd-key-length-2026-11-28.json"
 SATQKD_B_PRIME = MEAS / "satellite-satqkd-key-length-b-prime-2026-11-28.json"
 SATQKD_B_DOUBLE_PRIME = MEAS / "satellite-satqkd-key-length-b-double-prime-2026-11-28.json"
@@ -54,20 +56,43 @@ def r4(v: float | None) -> float | None:
 
 def busbra() -> dict:
     r = json.loads(BUSBRA.read_text())
+    # The second site (Round 86, batch 14; the owner's choice of 2026-11-29 to show it): BrEaST-Lesions-USG, whole images.
+    br = json.loads(BREAST.read_text())["datasets"]["breast"]
     models = []
     for key, m in r["models"].items():
         b, t = m["busbra"], m["breastmnist_test_same_graph"]
+        w = br["whole"][key]
         models.append({"key": key, "label": LABELS[key], "breastmnist_auc": r4(t["auc"]), "busbra_auc": r4(b["auc"]),
+                       "breast_auc": r4(w["auc"]), "breast_auc_ci95": [r4(x) for x in w["auc_ci95"]],
                        "busbra_auc_ci95": [r4(x) for x in b["auc_ci95"]], "busbra_auprc": r4(b["auprc"]),
                        "busbra_accuracy": r4(b["accuracy"]),
                        "malignant_detected": b["confusion_rows_true_cols_predicted_malignant_benign"][0][0],
                        "per_device_auc": {d: r4(v["auc"]) for d, v in m["per_device"].items() if not v.get("counts_only")}})
     ckks = {"student": r["models"]["medical_fl.student"]["ckks"]["page_context"],
             "square_student": r["models"]["medical_fl.square_student"]["ckks"]}
+    bs = br["arm_s"]["ckks"]
+    second = {"name": "BrEaST-Lesions-USG", "images": br["images"], "patients": br["patients"], "malignant": br["malignant"],
+              "preregistration": json.loads(BREAST.read_text())["preregistration"]["file"], "record": str(BREAST.relative_to(REPO)),
+              "ckks_largest_logit_error": max([bs["medical_fl.student"]["page_context"]["largest_abs_logit_difference"]]
+                                              + [v["largest_abs_logit_difference"] for v in bs["medical_fl.square_student"].values()]),
+              "ckks_decisions_changed": bs["medical_fl.student"]["page_context"]["decisions_changed"]
+                                        + sum(v["decisions_changed"] for v in bs["medical_fl.square_student"].values()),
+              "attribution": ("A. Pawlowska et al., 'A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis "
+                              "(Breast-Lesions-USG)' (Version 1) [dataset], The Cancer Imaging Archive (2024), doi:10.7937/9WKK-Q141, "
+                              "CC BY 4.0; descriptor Scientific Data 11:148 (2024), doi:10.1038/s41597-024-02984-z")}
+    bc = json.loads(BUSI_CROPS.read_text())
+    crops = {"preregistration": bc["preregistration"]["file"], "record": str(BUSI_CROPS.relative_to(REPO)),
+             "students": {k: {"busbra_crops_auc_mean": r4(v["over_seeds"]["busbra"]["mean"]),
+                              "breast_crops_auc_mean": r4(v["over_seeds"]["breast"]["mean"]),
+                              "breastmnist_whole_frames_auc_mean": r4(v["over_seeds"]["breastmnist_test"]["mean"]),
+                              "published_busbra_crops_auc": r4(v["published_on_the_same_crops"]["busbra"]["auc"]),
+                              "published_breast_crops_auc": r4(v["published_on_the_same_crops"]["breast"]["auc"]),
+                              "criteria_held": all(v["criteria"].values())}
+                          for k, v in bc["students"].items()}}
     return {"_generated_by": "scripts/export_outside_data_cards.py; do not edit by hand",
             "preregistration": r["preregistration"]["file"], "record": str(BUSBRA.relative_to(REPO)),
             "images": r["images"], "patients": r["patients"], "malignant": r["malignant"], "devices": r["devices"],
-            "models": models,
+            "models": models, "second_site": second, "crop_retraining": crops,
             "ckks": {"student_largest_logit_error": ckks["student"]["largest_abs_logit_difference"],
                      "student_decisions_changed": ckks["student"]["decisions_changed"],
                      "square_student": {s: {"largest_logit_error": v["largest_abs_logit_difference"],
@@ -77,7 +102,8 @@ def busbra() -> dict:
                             "ultrasound dataset for assessing computer-aided diagnosis systems', Medical Physics 51(4):3110-3123 "
                             "(2024), doi:10.1002/mp.16812; dataset Zenodo 8231412, CC BY 4.0 on the record, whose LICENSE.txt "
                             "asks that work using it cite that article"),
-            "modifications": "figures computed from BUS-BRA by the pre-registered check; no image or per-patient figure is shipped"}
+            "modifications": "figures computed from BUS-BRA and BrEaST-Lesions-USG by the pre-registered checks; no image or "
+                             "per-patient figure is shipped"}
 
 
 def satqkd() -> dict:

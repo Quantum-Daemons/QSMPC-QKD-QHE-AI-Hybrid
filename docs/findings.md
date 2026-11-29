@@ -262,6 +262,20 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   three days may measure the labelled endpoint rather than the attack. Recommendation: no card states a PFCP detection
   figure for those days until the labels are settled (the creators are the ones who can say), and a second 5G-core
   dataset is tested only once its labels are reconstructed and audited the same way.
+- **5G-Attacks' labels are its attack tool's IP options (2026-11-29).** Every flood, deletion, modification and PDN-fault
+  packet carries a 28-byte IP header and every benign one a 20-byte header, and the dataset's own `Label.py` labels by
+  that length; SAGE-5GC's feature policy keeps the IP header's remaining fields. On its split our normal-only detectors
+  score below its reported figures, and lose up to 0.11 of AUC without the IP fields
+  (`docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json`). Recommendation: a PFCP detector on this dataset is
+  reported without any IP field.
+- **On CTD5G the floods separate by message structure alone (2026-11-29).** With labels re-derived from its markers,
+  kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive rate
+  (`docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), where the authors' companion paper treats floods as a timing
+  signal. Whether the generator's message templates make them separable is not tested here. Recommendation: before any
+  card states it, check the attack and benign messages' information elements side by side.
+- **The BUSI-crop students beat the published ones on other sites' crops, not on whole frames (2026-11-29).** All
+  three pre-registered criteria hold, and both are staged privately on the Hub; BUSI's authors publish no licence, so
+  making them public is a licence decision as much as a results one.
 - **The BreastMNIST models fall on a second site too, and framing or label-free adaptation does not lift them
   (2026-11-28).** On BrEaST-Lesions-USG they score an AUC of 0.49 to 0.63
   (`docs/measurements/medical-breast-framing-normalisation-second-site-2026-11-28.json`). Recommendation: the medical
