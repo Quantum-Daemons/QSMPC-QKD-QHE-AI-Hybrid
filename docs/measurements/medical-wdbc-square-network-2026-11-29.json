@@ -1,0 +1,112 @@
+{
+ "preregistration": {
+  "file": "references/medical-wdbc-square-network-preregistration.md",
+  "sha256": "5bd209d89c4ca41f545f871f2c6b75d6499e4c86938b34915d843364f985e65e"
+ },
+ "data": {
+  "dataset": "WDBC (UCI 17, CC BY 4.0), scikit-learn's load_breast_cancer",
+  "columns": [
+   "mean_radius",
+   "mean_texture",
+   "mean_perimeter",
+   "mean_area",
+   "mean_smoothness",
+   "worst_radius",
+   "worst_concavity",
+   "worst_symmetry"
+  ],
+  "rows": 569,
+  "fit_rows": "0-317",
+  "validation_rows": "318-397",
+  "refit_rows": "0-397",
+  "held_out_rows": "398-568",
+  "held_out_malignant": 39
+ },
+ "interpretation": "the width h is chosen once for every seed, by the mean over seeds 1 to 5 of each seed's best validation log loss; validation log loss is unweighted",
+ "control": {
+  "validation_log_loss": {
+   "0.01": 0.25812200161460835,
+   "0.1": 0.1215853673702137,
+   "1": 0.0838169022137201,
+   "10": 0.06986140635295371,
+   "100": 0.06838486093597931
+  },
+  "chosen_C": 100,
+  "held_out_errors": 11,
+  "held_out_auc": 0.9988344988344988,
+  "shipped_refit": {
+   "C": 1.0,
+   "held_out_errors": 8,
+   "held_out_accuracy": 0.9532163742690059,
+   "held_out_auc": 0.9982517482517483
+  }
+ },
+ "square": {
+  "width": 4,
+  "mean_validation_log_loss_by_width": {
+   "4": 0.05874267082852177,
+   "8": 0.06042108236575698
+  },
+  "seeds": {
+   "1": {
+    "validation_log_loss": 0.062289868751368035,
+    "kept_epoch": 275,
+    "held_out_errors": 10,
+    "held_out_auc": 0.9984459984459985
+   },
+   "2": {
+    "validation_log_loss": 0.06644410900805112,
+    "kept_epoch": 76,
+    "held_out_errors": 9,
+    "held_out_auc": 0.9978632478632479
+   },
+   "3": {
+    "validation_log_loss": 0.06725033594393386,
+    "kept_epoch": 113,
+    "held_out_errors": 5,
+    "held_out_auc": 0.9986402486402487
+   },
+   "4": {
+    "validation_log_loss": 0.05203362668047766,
+    "kept_epoch": 260,
+    "held_out_errors": 5,
+    "held_out_auc": 0.9978632478632479
+   },
+   "5": {
+    "validation_log_loss": 0.04569541375877817,
+    "kept_epoch": 394,
+    "held_out_errors": 7,
+    "held_out_auc": 0.9877622377622377
+   }
+  },
+  "median_held_out_errors": 7.0,
+  "mean_held_out_auc": 0.9961149961149962,
+  "exported_seed": 5
+ },
+ "ckks": {
+  "A2": {
+   "runs": 30,
+   "largest_logit_error": 1.1000784155612564e-05,
+   "median_logit_error": 4.224602649482989e-06,
+   "runs_over_limit": 0,
+   "decisions_changed_beyond_twice_the_error": 0,
+   "decisions_differ_any_margin": 0
+  },
+  "B": {
+   "runs": 30,
+   "largest_logit_error": 2.90956499782169e-07,
+   "median_logit_error": 1.458465037629253e-07,
+   "runs_over_limit": 0,
+   "decisions_changed_beyond_twice_the_error": 0,
+   "decisions_differ_any_margin": 0
+  }
+ },
+ "criteria": {
+  "1_fewer_errors": true,
+  "2_auc_at_least": false,
+  "3_fidelity_from_run_to_run": true
+ },
+ "environment": {
+  "python": "3.12.15"
+ }
+}

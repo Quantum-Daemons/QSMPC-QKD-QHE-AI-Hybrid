@@ -58,6 +58,9 @@ def main() -> int:
         shown = subprocess.run(["git", "show", f"{ORIGINALS_AT}:{orig}"], cwd=REPO, capture_output=True, check=True)
         a = dict(leaves(json.loads(shown.stdout)))
         b = dict(leaves(json.loads((REPO / rerun).read_text())))
+        # The 5G-Attacks record later gained `rank_range_of_windows` (a field added beside the ranks it records, every
+        # existing figure unchanged); a field added after the correction is not one it compares.
+        b = {k: v for k, v in b.items() if "rank_range_of_windows" not in k}
         if set(a) != set(b):
             raise SystemExit(f"{rerun}: the re-run's figures are not the original's: write nothing")
         other = [p for p in a if not is_auc(p) and a[p] != b[p]]

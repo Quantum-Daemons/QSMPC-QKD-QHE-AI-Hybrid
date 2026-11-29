@@ -328,9 +328,17 @@ def arm_f(caps: dict) -> dict:
         scores["hbos"] = PA.hbos(zn(normal), zn(X))
         mal = [i for i, c in enumerate(classes) if c]
         ranks = {name: (np.argsort(np.argsort(-s, kind="stable"), kind="stable") + 1) for name, s in scores.items()}
+        # Added 2026-11-29 after the AUC tie correction (references/auc-ties-correction-2026-11-29.md): the ordinal rank
+        # above breaks a tie by the windows' order, so each window also carries the best and worst rank its score can
+        # take among the windows that tie with it (1 + those scored strictly higher; those scored at least as high).
+        def rank_range(s: np.ndarray, i: int) -> list[int]:
+            return [int(np.sum(s > s[i])) + 1, int(np.sum(s >= s[i]))]
+
         out["captures"][str(k)] = {"windows": int(len(X)), "malicious_windows": len(mal),
                                    "malicious": [{"classes": sorted(classes[i]), "packets": int(X[i, 1] + X[i, 2]),
-                                                  "rank_of_windows": {n: int(r[i]) for n, r in ranks.items()}} for i in mal]}
+                                                  "rank_of_windows": {n: int(r[i]) for n, r in ranks.items()},
+                                                  "rank_range_of_windows": {n: rank_range(s, i) for n, s in scores.items()}}
+                                                 for i in mal]}
         print(f"F capture {k}: {len(X)} windows, {len(mal)} malicious", flush=True)
     return out
 

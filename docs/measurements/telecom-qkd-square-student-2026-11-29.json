@@ -1,0 +1,141 @@
+{
+ "preregistration": {
+  "file": "references/telecom-qkd-square-student-preregistration.md",
+  "sha256": "c3767540a5befb4ca24ac09008ceebb3e55b1dc53c2e6a6f4f2ace2c40e0f2fe"
+ },
+ "data": {
+  "generator": "src/qsh/qml_ids/attacks.py generate(n_per_class=300, seed=42), Apache-2.0",
+  "features": [
+   "qber_mean",
+   "qber_std",
+   "sift_ratio",
+   "multiphoton_rate",
+   "timing_jitter",
+   "dark_count_rate",
+   "click_asymmetry"
+  ],
+  "classes": [
+   "normal",
+   "intercept_resend",
+   "photon_number_splitting",
+   "trojan_horse",
+   "detector_blinding",
+   "wavelength_trojan",
+   "rng_manipulation",
+   "combined"
+  ],
+  "rows": 2400,
+  "train_rows": 1800,
+  "test_rows": 600,
+  "fit_rows": 1530,
+  "validation_rows": 270
+ },
+ "interpretation": [
+  "validation log loss is, for both arms, the cross-entropy against the forest's probabilities on the validation rows (the pre-registration names the forest's probabilities for the control and soft targets for the square arm)",
+  "the square arm's epoch is the one of its lowest validation loss, the earliest on a tie; it is refitted on all 1,800 training rows from the same seed for that many epochs",
+  "the exported seed is the one of the lowest validation loss, the smaller seed on a tie",
+  "the control is standardised in float32 as the shipped recipe is, so that its C = 10 fit is the shipped student; the square arm in float64, as the page's scaleRow standardises a row",
+  "criterion 2's decision rule takes the gap between the two largest plaintext logits of each row"
+ ],
+ "teacher_test_macro_f1": 0.9866292443166579,
+ "teacher_test_errors": 8,
+ "shipped_recipe_refitted": {
+  "C": 10.0,
+  "test_macro_f1": 0.988329405968172,
+  "test_errors": 7,
+  "max_abs_difference_from_the_shipped_weights": 0.0
+ },
+ "control": {
+  "validation_soft_log_loss": {
+   "0.1": 0.2481623819983754,
+   "1": 0.15690420967441066,
+   "10": 0.1461289006861988,
+   "100": 0.14583932887987114
+  },
+  "chosen_C": 100,
+  "test_macro_f1": 0.988329405968172,
+  "test_errors": 7,
+  "classes_predicted": 8
+ },
+ "square": {
+  "width": 16,
+  "seeds": {
+   "1": {
+    "validation_soft_log_loss": 0.13607568902488662,
+    "kept_epoch": 500,
+    "test_macro_f1": 0.9882834910647993,
+    "test_errors": 7,
+    "classes_predicted": 8,
+    "agreement_with_the_teacher": 0.9983333333333333
+   },
+   "2": {
+    "validation_soft_log_loss": 0.1421121055841125,
+    "kept_epoch": 260,
+    "test_macro_f1": 0.9866054134805702,
+    "test_errors": 8,
+    "classes_predicted": 8,
+    "agreement_with_the_teacher": 0.9966666666666667
+   },
+   "3": {
+    "validation_soft_log_loss": 0.1381571651767111,
+    "kept_epoch": 500,
+    "test_macro_f1": 0.9832440009819081,
+    "test_errors": 10,
+    "classes_predicted": 8,
+    "agreement_with_the_teacher": 0.9933333333333333
+   },
+   "4": {
+    "validation_soft_log_loss": 0.13886485384029454,
+    "kept_epoch": 500,
+    "test_macro_f1": 0.9832708856193282,
+    "test_errors": 10,
+    "classes_predicted": 8,
+    "agreement_with_the_teacher": 0.9933333333333333
+   },
+   "5": {
+    "validation_soft_log_loss": 0.13771654032241262,
+    "kept_epoch": 416,
+    "test_macro_f1": 0.9866163057775379,
+    "test_errors": 8,
+    "classes_predicted": 8,
+    "agreement_with_the_teacher": 0.9966666666666667
+   }
+  },
+  "mean_test_macro_f1": 0.9856040193848287,
+  "exported_seed": 1
+ },
+ "ckks": {
+  "A2": {
+   "runs": 30,
+   "rows": 600,
+   "largest_logit_error": 7.188274940617134e-06,
+   "median_logit_error": 4.247161927928289e-06,
+   "runs_over_limit": 0,
+   "decisions_changed_beyond_twice_the_error": 0,
+   "decisions_differ_any_margin": 0,
+   "smallest_top_two_plaintext_margin": 0.03021515033183908
+  },
+  "B": {
+   "runs": 30,
+   "rows": 600,
+   "largest_logit_error": 2.2000767430085943e-07,
+   "median_logit_error": 1.4165904271834506e-07,
+   "runs_over_limit": 0,
+   "decisions_changed_beyond_twice_the_error": 0,
+   "decisions_differ_any_margin": 0,
+   "smallest_top_two_plaintext_margin": 0.03021515033183908
+  }
+ },
+ "criteria": {
+  "1_decisions": false,
+  "2_fidelity_from_run_to_run": true,
+  "3_one_row_path": "not run: criterion 1 failed, so the page keeps the linear student and the one-row path is not extended"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "torch": "2.13.0+cu130",
+  "torch_threads": 1,
+  "scikit_learn": "1.9.0",
+  "numpy": "2.5.1"
+ }
+}

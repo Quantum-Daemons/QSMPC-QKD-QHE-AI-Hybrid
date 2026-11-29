@@ -283,6 +283,7 @@
       "44": 561
      }
     },
+    "nan": {},
     "5.0": {
      "benign": {
       "58": 4,
@@ -295,7 +296,6 @@
       "94": 15
      }
     },
-    "nan": {},
     "50.0": {
      "benign": {
       "653": 1462,
@@ -2488,6 +2488,60 @@
        "iforest_seed_4": 50,
        "knn": 1,
        "hbos": 1
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        37,
+        37
+       ],
+       "teacher_seed_1": [
+        37,
+        37
+       ],
+       "teacher_seed_2": [
+        37,
+        37
+       ],
+       "teacher_seed_3": [
+        37,
+        37
+       ],
+       "teacher_seed_4": [
+        36,
+        36
+       ],
+       "student": [
+        35,
+        35
+       ],
+       "iforest_seed_0": [
+        25,
+        25
+       ],
+       "iforest_seed_1": [
+        26,
+        26
+       ],
+       "iforest_seed_2": [
+        48,
+        48
+       ],
+       "iforest_seed_3": [
+        25,
+        25
+       ],
+       "iforest_seed_4": [
+        50,
+        50
+       ],
+       "knn": [
+        1,
+        1
+       ],
+       "hbos": [
+        1,
+        1
+       ]
       }
      },
      {
@@ -2509,6 +2563,60 @@
        "iforest_seed_4": 6,
        "knn": 22,
        "hbos": 38
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        43,
+        50
+       ],
+       "teacher_seed_1": [
+        43,
+        50
+       ],
+       "teacher_seed_2": [
+        43,
+        50
+       ],
+       "teacher_seed_3": [
+        43,
+        50
+       ],
+       "teacher_seed_4": [
+        43,
+        50
+       ],
+       "student": [
+        47,
+        47
+       ],
+       "iforest_seed_0": [
+        1,
+        1
+       ],
+       "iforest_seed_1": [
+        14,
+        14
+       ],
+       "iforest_seed_2": [
+        8,
+        8
+       ],
+       "iforest_seed_3": [
+        4,
+        4
+       ],
+       "iforest_seed_4": [
+        6,
+        8
+       ],
+       "knn": [
+        22,
+        22
+       ],
+       "hbos": [
+        38,
+        46
+       ]
       }
      },
      {
@@ -2530,6 +2638,60 @@
        "iforest_seed_4": 9,
        "knn": 9,
        "hbos": 9
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        31,
+        34
+       ],
+       "teacher_seed_1": [
+        32,
+        35
+       ],
+       "teacher_seed_2": [
+        31,
+        34
+       ],
+       "teacher_seed_3": [
+        32,
+        35
+       ],
+       "teacher_seed_4": [
+        30,
+        33
+       ],
+       "student": [
+        36,
+        36
+       ],
+       "iforest_seed_0": [
+        16,
+        18
+       ],
+       "iforest_seed_1": [
+        6,
+        9
+       ],
+       "iforest_seed_2": [
+        3,
+        4
+       ],
+       "iforest_seed_3": [
+        7,
+        8
+       ],
+       "iforest_seed_4": [
+        9,
+        9
+       ],
+       "knn": [
+        9,
+        9
+       ],
+       "hbos": [
+        9,
+        14
+       ]
       }
      },
      {
@@ -2551,6 +2713,60 @@
        "iforest_seed_4": 7,
        "knn": 21,
        "hbos": 39
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        43,
+        50
+       ],
+       "teacher_seed_1": [
+        43,
+        50
+       ],
+       "teacher_seed_2": [
+        43,
+        50
+       ],
+       "teacher_seed_3": [
+        43,
+        50
+       ],
+       "teacher_seed_4": [
+        43,
+        50
+       ],
+       "student": [
+        46,
+        46
+       ],
+       "iforest_seed_0": [
+        2,
+        3
+       ],
+       "iforest_seed_1": [
+        11,
+        13
+       ],
+       "iforest_seed_2": [
+        9,
+        12
+       ],
+       "iforest_seed_3": [
+        12,
+        15
+       ],
+       "iforest_seed_4": [
+        6,
+        8
+       ],
+       "knn": [
+        21,
+        21
+       ],
+       "hbos": [
+        38,
+        46
+       ]
       }
      },
      {
@@ -2572,6 +2788,60 @@
        "iforest_seed_4": 8,
        "knn": 20,
        "hbos": 40
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        43,
+        50
+       ],
+       "teacher_seed_1": [
+        43,
+        50
+       ],
+       "teacher_seed_2": [
+        43,
+        50
+       ],
+       "teacher_seed_3": [
+        43,
+        50
+       ],
+       "teacher_seed_4": [
+        43,
+        50
+       ],
+       "student": [
+        45,
+        45
+       ],
+       "iforest_seed_0": [
+        2,
+        3
+       ],
+       "iforest_seed_1": [
+        11,
+        13
+       ],
+       "iforest_seed_2": [
+        9,
+        12
+       ],
+       "iforest_seed_3": [
+        12,
+        15
+       ],
+       "iforest_seed_4": [
+        6,
+        8
+       ],
+       "knn": [
+        20,
+        20
+       ],
+       "hbos": [
+        38,
+        46
+       ]
       }
      },
      {
@@ -2593,6 +2863,60 @@
        "iforest_seed_4": 13,
        "knn": 10,
        "hbos": 10
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        38,
+        39
+       ],
+       "teacher_seed_1": [
+        38,
+        42
+       ],
+       "teacher_seed_2": [
+        38,
+        39
+       ],
+       "teacher_seed_3": [
+        38,
+        40
+       ],
+       "teacher_seed_4": [
+        38,
+        42
+       ],
+       "student": [
+        37,
+        37
+       ],
+       "iforest_seed_0": [
+        13,
+        15
+       ],
+       "iforest_seed_1": [
+        10,
+        10
+       ],
+       "iforest_seed_2": [
+        13,
+        17
+       ],
+       "iforest_seed_3": [
+        9,
+        11
+       ],
+       "iforest_seed_4": [
+        13,
+        13
+       ],
+       "knn": [
+        10,
+        10
+       ],
+       "hbos": [
+        9,
+        14
+       ]
       }
      },
      {
@@ -2614,6 +2938,60 @@
        "iforest_seed_4": 3,
        "knn": 7,
        "hbos": 2
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        25,
+        29
+       ],
+       "teacher_seed_1": [
+        22,
+        26
+       ],
+       "teacher_seed_2": [
+        22,
+        26
+       ],
+       "teacher_seed_3": [
+        21,
+        25
+       ],
+       "teacher_seed_4": [
+        21,
+        25
+       ],
+       "student": [
+        32,
+        32
+       ],
+       "iforest_seed_0": [
+        22,
+        24
+       ],
+       "iforest_seed_1": [
+        18,
+        21
+       ],
+       "iforest_seed_2": [
+        5,
+        7
+       ],
+       "iforest_seed_3": [
+        19,
+        23
+       ],
+       "iforest_seed_4": [
+        3,
+        5
+       ],
+       "knn": [
+        7,
+        7
+       ],
+       "hbos": [
+        2,
+        8
+       ]
       }
      },
      {
@@ -2635,6 +3013,60 @@
        "iforest_seed_4": 10,
        "knn": 15,
        "hbos": 11
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        41,
+        42
+       ],
+       "teacher_seed_1": [
+        38,
+        42
+       ],
+       "teacher_seed_2": [
+        41,
+        42
+       ],
+       "teacher_seed_3": [
+        41,
+        42
+       ],
+       "teacher_seed_4": [
+        38,
+        42
+       ],
+       "student": [
+        41,
+        41
+       ],
+       "iforest_seed_0": [
+        7,
+        9
+       ],
+       "iforest_seed_1": [
+        2,
+        5
+       ],
+       "iforest_seed_2": [
+        13,
+        17
+       ],
+       "iforest_seed_3": [
+        5,
+        6
+       ],
+       "iforest_seed_4": [
+        10,
+        10
+       ],
+       "knn": [
+        15,
+        15
+       ],
+       "hbos": [
+        9,
+        14
+       ]
       }
      },
      {
@@ -2656,6 +3088,60 @@
        "iforest_seed_4": 22,
        "knn": 17,
        "hbos": 41
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        43,
+        50
+       ],
+       "teacher_seed_1": [
+        43,
+        50
+       ],
+       "teacher_seed_2": [
+        43,
+        50
+       ],
+       "teacher_seed_3": [
+        43,
+        50
+       ],
+       "teacher_seed_4": [
+        43,
+        50
+       ],
+       "student": [
+        43,
+        43
+       ],
+       "iforest_seed_0": [
+        7,
+        9
+       ],
+       "iforest_seed_1": [
+        15,
+        17
+       ],
+       "iforest_seed_2": [
+        18,
+        19
+       ],
+       "iforest_seed_3": [
+        18,
+        18
+       ],
+       "iforest_seed_4": [
+        22,
+        22
+       ],
+       "knn": [
+        17,
+        17
+       ],
+       "hbos": [
+        38,
+        46
+       ]
       }
      },
      {
@@ -2677,6 +3163,60 @@
        "iforest_seed_4": 23,
        "knn": 26,
        "hbos": 42
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        43,
+        50
+       ],
+       "teacher_seed_1": [
+        43,
+        50
+       ],
+       "teacher_seed_2": [
+        43,
+        50
+       ],
+       "teacher_seed_3": [
+        43,
+        50
+       ],
+       "teacher_seed_4": [
+        43,
+        50
+       ],
+       "student": [
+        50,
+        50
+       ],
+       "iforest_seed_0": [
+        7,
+        9
+       ],
+       "iforest_seed_1": [
+        24,
+        24
+       ],
+       "iforest_seed_2": [
+        23,
+        23
+       ],
+       "iforest_seed_3": [
+        17,
+        17
+       ],
+       "iforest_seed_4": [
+        23,
+        23
+       ],
+       "knn": [
+        26,
+        26
+       ],
+       "hbos": [
+        38,
+        46
+       ]
       }
      },
      {
@@ -2698,6 +3238,60 @@
        "iforest_seed_4": 1,
        "knn": 8,
        "hbos": 3
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        31,
+        34
+       ],
+       "teacher_seed_1": [
+        32,
+        35
+       ],
+       "teacher_seed_2": [
+        31,
+        34
+       ],
+       "teacher_seed_3": [
+        32,
+        35
+       ],
+       "teacher_seed_4": [
+        30,
+        33
+       ],
+       "student": [
+        34,
+        34
+       ],
+       "iforest_seed_0": [
+        13,
+        15
+       ],
+       "iforest_seed_1": [
+        6,
+        9
+       ],
+       "iforest_seed_2": [
+        1,
+        2
+       ],
+       "iforest_seed_3": [
+        2,
+        3
+       ],
+       "iforest_seed_4": [
+        1,
+        2
+       ],
+       "knn": [
+        8,
+        8
+       ],
+       "hbos": [
+        2,
+        8
+       ]
       }
      },
      {
@@ -2719,6 +3313,60 @@
        "iforest_seed_4": 26,
        "knn": 29,
        "hbos": 17
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        12,
+        12
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2740,6 +3388,60 @@
        "iforest_seed_4": 27,
        "knn": 30,
        "hbos": 18
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        17,
+        17
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2761,6 +3463,60 @@
        "iforest_seed_4": 28,
        "knn": 31,
        "hbos": 19
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        1,
+        1
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2782,6 +3538,60 @@
        "iforest_seed_4": 29,
        "knn": 32,
        "hbos": 21
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        11,
+        11
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2803,6 +3613,60 @@
        "iforest_seed_4": 30,
        "knn": 33,
        "hbos": 22
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        15,
+        15
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2824,6 +3688,60 @@
        "iforest_seed_4": 32,
        "knn": 34,
        "hbos": 23
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        2,
+        2
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2845,6 +3763,60 @@
        "iforest_seed_4": 33,
        "knn": 35,
        "hbos": 24
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        13,
+        13
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2866,6 +3838,60 @@
        "iforest_seed_4": 34,
        "knn": 36,
        "hbos": 25
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        9,
+        9
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2887,6 +3913,60 @@
        "iforest_seed_4": 35,
        "knn": 37,
        "hbos": 26
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        18,
+        18
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2908,6 +3988,60 @@
        "iforest_seed_4": 36,
        "knn": 38,
        "hbos": 27
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        14,
+        14
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2929,6 +4063,60 @@
        "iforest_seed_4": 37,
        "knn": 39,
        "hbos": 28
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        5,
+        5
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2950,6 +4138,60 @@
        "iforest_seed_4": 38,
        "knn": 40,
        "hbos": 29
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        8,
+        8
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2971,6 +4213,60 @@
        "iforest_seed_4": 39,
        "knn": 41,
        "hbos": 30
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        10,
+        10
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -2992,6 +4288,60 @@
        "iforest_seed_4": 40,
        "knn": 42,
        "hbos": 31
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        3,
+        3
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3013,6 +4363,60 @@
        "iforest_seed_4": 41,
        "knn": 43,
        "hbos": 32
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        4,
+        4
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3034,6 +4438,60 @@
        "iforest_seed_4": 42,
        "knn": 44,
        "hbos": 33
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        6,
+        6
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3055,6 +4513,60 @@
        "iforest_seed_4": 43,
        "knn": 45,
        "hbos": 34
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        16,
+        16
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3076,6 +4588,60 @@
        "iforest_seed_4": 44,
        "knn": 46,
        "hbos": 35
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        19,
+        19
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3097,6 +4663,60 @@
        "iforest_seed_4": 45,
        "knn": 47,
        "hbos": 36
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        20,
+        20
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      },
      {
@@ -3118,6 +4738,60 @@
        "iforest_seed_4": 46,
        "knn": 48,
        "hbos": 37
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        20
+       ],
+       "teacher_seed_1": [
+        1,
+        20
+       ],
+       "teacher_seed_2": [
+        1,
+        20
+       ],
+       "teacher_seed_3": [
+        1,
+        20
+       ],
+       "teacher_seed_4": [
+        1,
+        20
+       ],
+       "student": [
+        7,
+        7
+       ],
+       "iforest_seed_0": [
+        28,
+        47
+       ],
+       "iforest_seed_1": [
+        28,
+        48
+       ],
+       "iforest_seed_2": [
+        25,
+        45
+       ],
+       "iforest_seed_3": [
+        27,
+        47
+       ],
+       "iforest_seed_4": [
+        26,
+        46
+       ],
+       "knn": [
+        29,
+        48
+       ],
+       "hbos": [
+        17,
+        37
+       ]
       }
      }
     ]
@@ -3145,6 +4819,60 @@
        "iforest_seed_4": 3,
        "knn": 44,
        "hbos": 4
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        35,
+        36
+       ],
+       "teacher_seed_1": [
+        35,
+        47
+       ],
+       "teacher_seed_2": [
+        35,
+        36
+       ],
+       "teacher_seed_3": [
+        35,
+        47
+       ],
+       "teacher_seed_4": [
+        35,
+        36
+       ],
+       "student": [
+        46,
+        46
+       ],
+       "iforest_seed_0": [
+        3,
+        3
+       ],
+       "iforest_seed_1": [
+        3,
+        3
+       ],
+       "iforest_seed_2": [
+        3,
+        6
+       ],
+       "iforest_seed_3": [
+        3,
+        3
+       ],
+       "iforest_seed_4": [
+        3,
+        3
+       ],
+       "knn": [
+        44,
+        44
+       ],
+       "hbos": [
+        4,
+        4
+       ]
       }
      },
      {
@@ -3166,6 +4894,60 @@
        "iforest_seed_4": 47,
        "knn": 1,
        "hbos": 43
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        24,
+        24
+       ],
+       "teacher_seed_1": [
+        24,
+        24
+       ],
+       "teacher_seed_2": [
+        24,
+        24
+       ],
+       "teacher_seed_3": [
+        24,
+        24
+       ],
+       "teacher_seed_4": [
+        24,
+        24
+       ],
+       "student": [
+        1,
+        1
+       ],
+       "iforest_seed_0": [
+        47,
+        47
+       ],
+       "iforest_seed_1": [
+        47,
+        47
+       ],
+       "iforest_seed_2": [
+        47,
+        47
+       ],
+       "iforest_seed_3": [
+        47,
+        47
+       ],
+       "iforest_seed_4": [
+        47,
+        47
+       ],
+       "knn": [
+        1,
+        1
+       ],
+       "hbos": [
+        43,
+        43
+       ]
       }
      },
      {
@@ -3187,6 +4969,60 @@
        "iforest_seed_4": 2,
        "knn": 26,
        "hbos": 2
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        37,
+        47
+       ],
+       "teacher_seed_1": [
+        35,
+        47
+       ],
+       "teacher_seed_2": [
+        37,
+        47
+       ],
+       "teacher_seed_3": [
+        35,
+        47
+       ],
+       "teacher_seed_4": [
+        37,
+        47
+       ],
+       "student": [
+        44,
+        44
+       ],
+       "iforest_seed_0": [
+        1,
+        2
+       ],
+       "iforest_seed_1": [
+        2,
+        2
+       ],
+       "iforest_seed_2": [
+        2,
+        2
+       ],
+       "iforest_seed_3": [
+        2,
+        2
+       ],
+       "iforest_seed_4": [
+        2,
+        2
+       ],
+       "knn": [
+        26,
+        26
+       ],
+       "hbos": [
+        2,
+        2
+       ]
       }
      },
      {
@@ -3208,6 +5044,60 @@
        "iforest_seed_4": 7,
        "knn": 20,
        "hbos": 34
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        37,
+        47
+       ],
+       "teacher_seed_1": [
+        35,
+        47
+       ],
+       "teacher_seed_2": [
+        37,
+        47
+       ],
+       "teacher_seed_3": [
+        35,
+        47
+       ],
+       "teacher_seed_4": [
+        37,
+        47
+       ],
+       "student": [
+        40,
+        40
+       ],
+       "iforest_seed_0": [
+        6,
+        6
+       ],
+       "iforest_seed_1": [
+        12,
+        12
+       ],
+       "iforest_seed_2": [
+        8,
+        13
+       ],
+       "iforest_seed_3": [
+        13,
+        13
+       ],
+       "iforest_seed_4": [
+        7,
+        7
+       ],
+       "knn": [
+        20,
+        20
+       ],
+       "hbos": [
+        34,
+        42
+       ]
       }
      },
      {
@@ -3229,6 +5119,60 @@
        "iforest_seed_4": 26,
        "knn": 6,
        "hbos": 10
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        28,
+        29
+       ],
+       "teacher_seed_1": [
+        25,
+        26
+       ],
+       "teacher_seed_2": [
+        27,
+        28
+       ],
+       "teacher_seed_3": [
+        25,
+        26
+       ],
+       "teacher_seed_4": [
+        27,
+        28
+       ],
+       "student": [
+        30,
+        30
+       ],
+       "iforest_seed_0": [
+        24,
+        25
+       ],
+       "iforest_seed_1": [
+        25,
+        25
+       ],
+       "iforest_seed_2": [
+        26,
+        26
+       ],
+       "iforest_seed_3": [
+        25,
+        26
+       ],
+       "iforest_seed_4": [
+        26,
+        26
+       ],
+       "knn": [
+        6,
+        6
+       ],
+       "hbos": [
+        10,
+        15
+       ]
       }
      },
      {
@@ -3250,6 +5194,60 @@
        "iforest_seed_4": 18,
        "knn": 7,
        "hbos": 11
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        28,
+        29
+       ],
+       "teacher_seed_1": [
+        25,
+        26
+       ],
+       "teacher_seed_2": [
+        27,
+        28
+       ],
+       "teacher_seed_3": [
+        25,
+        26
+       ],
+       "teacher_seed_4": [
+        27,
+        28
+       ],
+       "student": [
+        29,
+        29
+       ],
+       "iforest_seed_0": [
+        21,
+        23
+       ],
+       "iforest_seed_1": [
+        20,
+        20
+       ],
+       "iforest_seed_2": [
+        21,
+        21
+       ],
+       "iforest_seed_3": [
+        25,
+        26
+       ],
+       "iforest_seed_4": [
+        18,
+        21
+       ],
+       "knn": [
+        7,
+        7
+       ],
+       "hbos": [
+        10,
+        15
+       ]
       }
      },
      {
@@ -3271,6 +5269,60 @@
        "iforest_seed_4": 23,
        "knn": 19,
        "hbos": 35
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        37,
+        47
+       ],
+       "teacher_seed_1": [
+        35,
+        47
+       ],
+       "teacher_seed_2": [
+        37,
+        47
+       ],
+       "teacher_seed_3": [
+        35,
+        47
+       ],
+       "teacher_seed_4": [
+        37,
+        47
+       ],
+       "student": [
+        41,
+        41
+       ],
+       "iforest_seed_0": [
+        5,
+        5
+       ],
+       "iforest_seed_1": [
+        16,
+        16
+       ],
+       "iforest_seed_2": [
+        18,
+        18
+       ],
+       "iforest_seed_3": [
+        12,
+        12
+       ],
+       "iforest_seed_4": [
+        23,
+        24
+       ],
+       "knn": [
+        19,
+        19
+       ],
+       "hbos": [
+        34,
+        42
+       ]
       }
      },
      {
@@ -3292,6 +5344,60 @@
        "iforest_seed_4": 9,
        "knn": 10,
        "hbos": 12
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        30,
+        34
+       ],
+       "teacher_seed_1": [
+        30,
+        34
+       ],
+       "teacher_seed_2": [
+        30,
+        34
+       ],
+       "teacher_seed_3": [
+        30,
+        34
+       ],
+       "teacher_seed_4": [
+        30,
+        34
+       ],
+       "student": [
+        32,
+        32
+       ],
+       "iforest_seed_0": [
+        14,
+        18
+       ],
+       "iforest_seed_1": [
+        5,
+        8
+       ],
+       "iforest_seed_2": [
+        14,
+        17
+       ],
+       "iforest_seed_3": [
+        8,
+        11
+       ],
+       "iforest_seed_4": [
+        9,
+        9
+       ],
+       "knn": [
+        10,
+        10
+       ],
+       "hbos": [
+        10,
+        15
+       ]
       }
      },
      {
@@ -3313,6 +5419,60 @@
        "iforest_seed_4": 19,
        "knn": 9,
        "hbos": 13
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        30,
+        34
+       ],
+       "teacher_seed_1": [
+        30,
+        34
+       ],
+       "teacher_seed_2": [
+        30,
+        34
+       ],
+       "teacher_seed_3": [
+        30,
+        34
+       ],
+       "teacher_seed_4": [
+        30,
+        34
+       ],
+       "student": [
+        23,
+        23
+       ],
+       "iforest_seed_0": [
+        14,
+        18
+       ],
+       "iforest_seed_1": [
+        5,
+        8
+       ],
+       "iforest_seed_2": [
+        14,
+        17
+       ],
+       "iforest_seed_3": [
+        8,
+        11
+       ],
+       "iforest_seed_4": [
+        18,
+        21
+       ],
+       "knn": [
+        9,
+        9
+       ],
+       "hbos": [
+        10,
+        15
+       ]
       }
      },
      {
@@ -3334,6 +5494,60 @@
        "iforest_seed_4": 25,
        "knn": 21,
        "hbos": 17
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        20,
+        23
+       ],
+       "teacher_seed_1": [
+        17,
+        20
+       ],
+       "teacher_seed_2": [
+        17,
+        20
+       ],
+       "teacher_seed_3": [
+        16,
+        19
+       ],
+       "teacher_seed_4": [
+        16,
+        19
+       ],
+       "student": [
+        22,
+        22
+       ],
+       "iforest_seed_0": [
+        26,
+        26
+       ],
+       "iforest_seed_1": [
+        26,
+        26
+       ],
+       "iforest_seed_2": [
+        25,
+        25
+       ],
+       "iforest_seed_3": [
+        24,
+        24
+       ],
+       "iforest_seed_4": [
+        25,
+        25
+       ],
+       "knn": [
+        21,
+        21
+       ],
+       "hbos": [
+        17,
+        17
+       ]
       }
      },
      {
@@ -3355,6 +5569,60 @@
        "iforest_seed_4": 20,
        "knn": 11,
        "hbos": 14
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        30,
+        34
+       ],
+       "teacher_seed_1": [
+        30,
+        34
+       ],
+       "teacher_seed_2": [
+        30,
+        34
+       ],
+       "teacher_seed_3": [
+        30,
+        34
+       ],
+       "teacher_seed_4": [
+        30,
+        34
+       ],
+       "student": [
+        28,
+        28
+       ],
+       "iforest_seed_0": [
+        14,
+        18
+       ],
+       "iforest_seed_1": [
+        5,
+        8
+       ],
+       "iforest_seed_2": [
+        14,
+        17
+       ],
+       "iforest_seed_3": [
+        8,
+        11
+       ],
+       "iforest_seed_4": [
+        18,
+        21
+       ],
+       "knn": [
+        11,
+        11
+       ],
+       "hbos": [
+        10,
+        15
+       ]
       }
      },
      {
@@ -3376,6 +5644,60 @@
        "iforest_seed_4": 5,
        "knn": 5,
        "hbos": 5
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        25,
+        26
+       ],
+       "teacher_seed_1": [
+        27,
+        28
+       ],
+       "teacher_seed_2": [
+        25,
+        26
+       ],
+       "teacher_seed_3": [
+        27,
+        28
+       ],
+       "teacher_seed_4": [
+        25,
+        26
+       ],
+       "student": [
+        24,
+        24
+       ],
+       "iforest_seed_0": [
+        20,
+        20
+       ],
+       "iforest_seed_1": [
+        9,
+        10
+       ],
+       "iforest_seed_2": [
+        3,
+        6
+       ],
+       "iforest_seed_3": [
+        6,
+        7
+       ],
+       "iforest_seed_4": [
+        5,
+        6
+       ],
+       "knn": [
+        5,
+        5
+       ],
+       "hbos": [
+        5,
+        8
+       ]
       }
      },
      {
@@ -3397,6 +5719,60 @@
        "iforest_seed_4": 15,
        "knn": 4,
        "hbos": 6
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        20,
+        23
+       ],
+       "teacher_seed_1": [
+        17,
+        20
+       ],
+       "teacher_seed_2": [
+        17,
+        20
+       ],
+       "teacher_seed_3": [
+        16,
+        19
+       ],
+       "teacher_seed_4": [
+        16,
+        19
+       ],
+       "student": [
+        20,
+        20
+       ],
+       "iforest_seed_0": [
+        21,
+        23
+       ],
+       "iforest_seed_1": [
+        22,
+        24
+       ],
+       "iforest_seed_2": [
+        22,
+        24
+       ],
+       "iforest_seed_3": [
+        21,
+        23
+       ],
+       "iforest_seed_4": [
+        15,
+        17
+       ],
+       "knn": [
+        4,
+        4
+       ],
+       "hbos": [
+        5,
+        8
+       ]
       }
      },
      {
@@ -3418,6 +5794,60 @@
        "iforest_seed_4": 4,
        "knn": 27,
        "hbos": 3
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        35,
+        36
+       ],
+       "teacher_seed_1": [
+        35,
+        47
+       ],
+       "teacher_seed_2": [
+        35,
+        36
+       ],
+       "teacher_seed_3": [
+        35,
+        47
+       ],
+       "teacher_seed_4": [
+        35,
+        36
+       ],
+       "student": [
+        47,
+        47
+       ],
+       "iforest_seed_0": [
+        4,
+        4
+       ],
+       "iforest_seed_1": [
+        4,
+        4
+       ],
+       "iforest_seed_2": [
+        3,
+        6
+       ],
+       "iforest_seed_3": [
+        4,
+        4
+       ],
+       "iforest_seed_4": [
+        4,
+        4
+       ],
+       "knn": [
+        27,
+        27
+       ],
+       "hbos": [
+        3,
+        3
+       ]
       }
      },
      {
@@ -3439,6 +5869,60 @@
        "iforest_seed_4": 29,
        "knn": 29,
        "hbos": 19
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        6,
+        6
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3460,6 +5944,60 @@
        "iforest_seed_4": 30,
        "knn": 30,
        "hbos": 20
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        2,
+        2
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3481,6 +6019,60 @@
        "iforest_seed_4": 31,
        "knn": 31,
        "hbos": 21
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        10,
+        10
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3502,6 +6094,60 @@
        "iforest_seed_4": 32,
        "knn": 32,
        "hbos": 22
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        9,
+        9
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3523,6 +6169,60 @@
        "iforest_seed_4": 33,
        "knn": 33,
        "hbos": 23
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        7,
+        7
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3544,6 +6244,60 @@
        "iforest_seed_4": 34,
        "knn": 34,
        "hbos": 24
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        15,
+        15
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3565,6 +6319,60 @@
        "iforest_seed_4": 35,
        "knn": 35,
        "hbos": 25
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        12,
+        12
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3586,6 +6394,60 @@
        "iforest_seed_4": 36,
        "knn": 36,
        "hbos": 26
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        11,
+        11
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3607,6 +6469,60 @@
        "iforest_seed_4": 37,
        "knn": 37,
        "hbos": 27
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        16,
+        16
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3628,6 +6544,60 @@
        "iforest_seed_4": 38,
        "knn": 38,
        "hbos": 28
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        5,
+        5
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3649,6 +6619,60 @@
        "iforest_seed_4": 39,
        "knn": 39,
        "hbos": 29
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        8,
+        8
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3670,6 +6694,60 @@
        "iforest_seed_4": 40,
        "knn": 40,
        "hbos": 30
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        4,
+        4
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3691,6 +6769,60 @@
        "iforest_seed_4": 41,
        "knn": 41,
        "hbos": 31
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        14,
+        14
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3712,6 +6844,60 @@
        "iforest_seed_4": 42,
        "knn": 42,
        "hbos": 32
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        3,
+        3
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      },
      {
@@ -3733,6 +6919,60 @@
        "iforest_seed_4": 43,
        "knn": 43,
        "hbos": 33
+      },
+      "rank_range_of_windows": {
+       "teacher_seed_0": [
+        1,
+        15
+       ],
+       "teacher_seed_1": [
+        1,
+        15
+       ],
+       "teacher_seed_2": [
+        1,
+        15
+       ],
+       "teacher_seed_3": [
+        1,
+        15
+       ],
+       "teacher_seed_4": [
+        1,
+        15
+       ],
+       "student": [
+        13,
+        13
+       ],
+       "iforest_seed_0": [
+        28,
+        42
+       ],
+       "iforest_seed_1": [
+        28,
+        43
+       ],
+       "iforest_seed_2": [
+        27,
+        42
+       ],
+       "iforest_seed_3": [
+        28,
+        43
+       ],
+       "iforest_seed_4": [
+        28,
+        43
+       ],
+       "knn": [
+        29,
+        43
+       ],
+       "hbos": [
+        19,
+        33
+       ]
       }
      }
     ]
