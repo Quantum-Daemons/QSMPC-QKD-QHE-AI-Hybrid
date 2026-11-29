@@ -1004,6 +1004,24 @@ no page figure moves. The single-feature leak screen, which ranked the same way,
 recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
 (`docs/measurements/telecom-nidd-leak-screen-ties-2026-11-29.json`).
 
+**Batch 16 (2026-11-29, the owner's choices of that day).** Three of its items bear on this section:
+
+- **On the page:** a telecom card for the three audited datasets above (`PfcpDatasetsAuditCard`, reading
+  `web/public/data/telecom/pfcp_datasets_audit.json`), each figure from its record and each dataset credited with its
+  download, citation and licence (Apache-2.0, MIT and GPL-3.0-or-later). It shows the 5G-Attacks labelling artifact and
+  its split's figures with and without the IP fields, SAGE-5GC's own figures with the IP fields dropped before and after
+  its imputation, and CTD5G's MP flag.
+- **The HE parameter sets against the Homomorphic Encryption Standard**
+  (`scripts/check_he_parameter_sets.py`; `docs/measurements/he-parameter-sets-2026-11-29.json`). The check reads every
+  place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets. Every set is within the Standard's
+  128-bit post-quantum column for a ternary secret (its Table 2) as well as the classical one SEAL's `tc128` enforces;
+  the $`N = 8192`$ square-network set sits at exactly its 202 bits. Each square network's three rescalings are covered by
+  its set's three levels. The pairs of ring dimension and modulus size the code uses are exactly those the published
+  CBOM names (`tests/test_r86_he_parameter_sets.py` holds the two together).
+- **The outside-data cards' files keep six decimals.** They kept four, and the cards round again at three, which put three
+  shown figures one unit off in the last digit: the BUS-BRA card's interval bound 0.419 for 0.420, and the SatQKD card's
+  phase errors 0.141 for 0.142 and 0.068 for 0.067.
+
 #### The finance QCNN on AMLworld, pre-registered, and on the page since Round 86's batch 6
 
 On the owner's choice of 2026-11-25, pre-registered before any input was scored

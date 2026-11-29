@@ -283,6 +283,21 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   CTD5G structure check's set A moved from 0.50 to 0.75, where most scores tie
   (`docs/measurements/auc-ties-correction-2026-11-29.json`). No page figure moved. Recommendation: an AUC is computed by scikit-learn or by midranks, never by ordinal ranks, which
   `tests/test_r86_auc_ties_count_half.py` now enforces in `scripts/` and `src/`; a detection rate is read beside it.
+- **Every HE parameter set the code uses is within the post-quantum bound, and the CBOM names exactly those
+  (2026-11-29).** Its 23 places and 9 distinct sets are all within the Homomorphic Encryption Standard's 128-bit
+  post-quantum column for a ternary secret, the $`N = 8192`$ square-network set at exactly 202 bits; the square networks'
+  levels cover their depth (`docs/measurements/he-parameter-sets-2026-11-29.json`). Recommendation: a new set is added
+  with its CBOM entry, which the test now requires; a set with more levels at $`N = 8192`$ needs $`N = 16384`$.
+- **Three figures on two cards were one unit off from double rounding (2026-11-29).** Page files kept four decimals and
+  the cards rounded again at three: BUS-BRA's 0.419 for 0.420, SatQKD's 0.141 for 0.142 and 0.068 for 0.067. The files
+  now keep six. Recommendation: a page file keeps more digits than its card shows.
+- **Ten citations from 2026-08 on said more or other than their papers (2026-11-29).** Of 45 arXiv papers cited from
+  August on, re-read on arXiv: one was withdrawn by its author (Trimming, arXiv:2608.00375, which the registry had cited as
+  a direction), one had a newer title and venue, and eight overstated the paper's scope or misread a detail (a backbone, an
+  encoder's trust, a split, a quotation, which specifications a flaw sits in, a proof's source model, an exception to a
+  comparison, two authors as "et al."). Each is corrected where it was written. Recommendation: a citation names the
+  version read, and the sweep is repeated when a round cites a paper again.
+
 - **On CTD5G one PFCP header bit separates every attack request (2026-11-29).** With labels re-derived from its
   markers, kNN on PFCP structure finds every flood packet in unseen captures at a 0.3 to 0.9 percent false-positive
   rate (`docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), where the authors' companion paper treats floods as a
