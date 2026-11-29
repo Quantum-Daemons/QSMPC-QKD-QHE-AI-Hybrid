@@ -234,7 +234,8 @@
  },
  "criteria": {
   "1_events": true,
-  "2_forecast": false
+  "2_forecast": false,
+  "3_fidelity_from_run_to_run": true
  },
  "environment": {
   "python": "3.12.15",
@@ -242,5 +243,464 @@
   "device": "cuda",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
   "train_stage_seconds": 563.4
+ },
+ "ckks": {
+  "stretch": {
+   "file": "models/satellite_telemanom_student/eval_sample.json",
+   "sha256": "2b086cfc2387a2ba5877d8988a604b126b901000018fa84672ddbf64305e46e9",
+   "rows": 8640,
+   "plaintext_flagged_rows": 69,
+   "plaintext_flags_sha256": "fc3e02eed22ddacb437d62a354928601fe7cb0ed65e27915404fbffbbdcbd9f4",
+   "first_ms": 1190808240000,
+   "last_ms": 1191067410000
+  },
+  "sets": {
+   "A2": {
+    "runs": 30,
+    "rows": 8640,
+    "blocks": 3,
+    "js_plain_matches_numpy_max_abs": 1.4921397450962104e-13,
+    "largest_forecast_error": 7.66088009029886e-06,
+    "median_forecast_error": 4.111582721399998e-06,
+    "runs_over_limit": 0,
+    "flags_changed": 0,
+    "flags_changed_beyond_twice_the_error": 0,
+    "per_run": [
+     {
+      "run": 0,
+      "largest_forecast_error": 3.41681735704924e-06,
+      "module_max_abs_error": 3.41681735704924e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 1,
+      "largest_forecast_error": 2.8353238565870242e-06,
+      "module_max_abs_error": 2.8353238565870242e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 2,
+      "largest_forecast_error": 7.66088009029886e-06,
+      "module_max_abs_error": 7.66088009029886e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 3,
+      "largest_forecast_error": 3.819593953124922e-06,
+      "module_max_abs_error": 3.819593953124922e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 4,
+      "largest_forecast_error": 2.6845880691794832e-06,
+      "module_max_abs_error": 2.6845880691794832e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 5,
+      "largest_forecast_error": 4.27599946384305e-06,
+      "module_max_abs_error": 4.27599946384305e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 6,
+      "largest_forecast_error": 3.639043647751805e-06,
+      "module_max_abs_error": 3.639043647751805e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 7,
+      "largest_forecast_error": 6.320251029201529e-06,
+      "module_max_abs_error": 6.320251029201529e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 8,
+      "largest_forecast_error": 5.328807453963691e-06,
+      "module_max_abs_error": 5.328807453963691e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 9,
+      "largest_forecast_error": 6.0478609285041784e-06,
+      "module_max_abs_error": 6.0478609285041784e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 10,
+      "largest_forecast_error": 6.203931988579825e-06,
+      "module_max_abs_error": 6.203931988579825e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 11,
+      "largest_forecast_error": 6.734770117589051e-06,
+      "module_max_abs_error": 6.734770117589051e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 12,
+      "largest_forecast_error": 6.110645344392651e-06,
+      "module_max_abs_error": 6.110645344392651e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 13,
+      "largest_forecast_error": 5.414361673672374e-06,
+      "module_max_abs_error": 5.414361673672374e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 14,
+      "largest_forecast_error": 3.947165978956946e-06,
+      "module_max_abs_error": 3.947165978956946e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 15,
+      "largest_forecast_error": 3.2596606160950614e-06,
+      "module_max_abs_error": 3.2596606160950614e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 16,
+      "largest_forecast_error": 6.8032503470483174e-06,
+      "module_max_abs_error": 6.8032503470483174e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 17,
+      "largest_forecast_error": 3.5010299477278295e-06,
+      "module_max_abs_error": 3.5010299477278295e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 18,
+      "largest_forecast_error": 3.1305919936386317e-06,
+      "module_max_abs_error": 3.1305919936386317e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 19,
+      "largest_forecast_error": 4.597174758647071e-06,
+      "module_max_abs_error": 4.597174758647071e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 20,
+      "largest_forecast_error": 2.849755709632973e-06,
+      "module_max_abs_error": 2.849755709632973e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 21,
+      "largest_forecast_error": 3.554939347338859e-06,
+      "module_max_abs_error": 3.554939347338859e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 22,
+      "largest_forecast_error": 3.2245665195773654e-06,
+      "module_max_abs_error": 3.2245665195773654e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 23,
+      "largest_forecast_error": 3.903394915738545e-06,
+      "module_max_abs_error": 3.903394915738545e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 24,
+      "largest_forecast_error": 4.665282469673571e-06,
+      "module_max_abs_error": 4.665282469673571e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 25,
+      "largest_forecast_error": 5.50988444381062e-06,
+      "module_max_abs_error": 5.50988444381062e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 26,
+      "largest_forecast_error": 3.936897886802626e-06,
+      "module_max_abs_error": 3.936897886802626e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 27,
+      "largest_forecast_error": 3.2816709492067275e-06,
+      "module_max_abs_error": 3.2816709492067275e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 28,
+      "largest_forecast_error": 5.780204972438696e-06,
+      "module_max_abs_error": 5.780204972438696e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 29,
+      "largest_forecast_error": 7.594431195911966e-06,
+      "module_max_abs_error": 7.594431195911966e-06,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     }
+    ]
+   },
+   "B": {
+    "runs": 30,
+    "rows": 8640,
+    "blocks": 2,
+    "js_plain_matches_numpy_max_abs": 1.4921397450962104e-13,
+    "largest_forecast_error": 2.718940947943338e-07,
+    "median_forecast_error": 1.3787958559607905e-07,
+    "runs_over_limit": 0,
+    "flags_changed": 0,
+    "flags_changed_beyond_twice_the_error": 0,
+    "per_run": [
+     {
+      "run": 0,
+      "largest_forecast_error": 1.1085736417726366e-07,
+      "module_max_abs_error": 1.1085736417726366e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 1,
+      "largest_forecast_error": 1.0177570830549598e-07,
+      "module_max_abs_error": 1.0177570830549598e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 2,
+      "largest_forecast_error": 1.5694318378223215e-07,
+      "module_max_abs_error": 1.5694318378223215e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 3,
+      "largest_forecast_error": 1.3637759468942967e-07,
+      "module_max_abs_error": 1.3637759468942967e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 4,
+      "largest_forecast_error": 1.4291011751765836e-07,
+      "module_max_abs_error": 1.4291011751765836e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 5,
+      "largest_forecast_error": 1.277333652183188e-07,
+      "module_max_abs_error": 1.277333652183188e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 6,
+      "largest_forecast_error": 1.8154363878863933e-07,
+      "module_max_abs_error": 1.8154363878863933e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 7,
+      "largest_forecast_error": 1.4767861600262222e-07,
+      "module_max_abs_error": 1.4767861600262222e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 8,
+      "largest_forecast_error": 9.961673441694074e-08,
+      "module_max_abs_error": 9.961673441694074e-08,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 9,
+      "largest_forecast_error": 1.0589200449828695e-07,
+      "module_max_abs_error": 1.0589200449828695e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 10,
+      "largest_forecast_error": 9.831498992696197e-08,
+      "module_max_abs_error": 9.831498992696197e-08,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 11,
+      "largest_forecast_error": 2.2700942636788568e-07,
+      "module_max_abs_error": 2.2700942636788568e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 12,
+      "largest_forecast_error": 1.360944565931277e-07,
+      "module_max_abs_error": 1.360944565931277e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 13,
+      "largest_forecast_error": 1.3042665969464906e-07,
+      "module_max_abs_error": 1.3042665969464906e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 14,
+      "largest_forecast_error": 1.6525780210940866e-07,
+      "module_max_abs_error": 1.6525780210940866e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 15,
+      "largest_forecast_error": 1.490761842859456e-07,
+      "module_max_abs_error": 1.490761842859456e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 16,
+      "largest_forecast_error": 1.782366236824373e-07,
+      "module_max_abs_error": 1.782366236824373e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 17,
+      "largest_forecast_error": 1.8804855761445083e-07,
+      "module_max_abs_error": 1.8804855761445083e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 18,
+      "largest_forecast_error": 1.0755347901181267e-07,
+      "module_max_abs_error": 1.0755347901181267e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 19,
+      "largest_forecast_error": 9.589720662006584e-08,
+      "module_max_abs_error": 9.589720662006584e-08,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 20,
+      "largest_forecast_error": 1.1148983425357528e-07,
+      "module_max_abs_error": 1.1148983425357528e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 21,
+      "largest_forecast_error": 1.12023320397725e-07,
+      "module_max_abs_error": 1.12023320397725e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 22,
+      "largest_forecast_error": 1.0965185470723782e-07,
+      "module_max_abs_error": 1.0965185470723782e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 23,
+      "largest_forecast_error": 1.4554875170380566e-07,
+      "module_max_abs_error": 1.4554875170380566e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 24,
+      "largest_forecast_error": 2.3804326332310666e-07,
+      "module_max_abs_error": 2.3804326332310666e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 25,
+      "largest_forecast_error": 1.5772305417272037e-07,
+      "module_max_abs_error": 1.5772305417272037e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 26,
+      "largest_forecast_error": 1.880056039738065e-07,
+      "module_max_abs_error": 1.880056039738065e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 27,
+      "largest_forecast_error": 2.718940947943338e-07,
+      "module_max_abs_error": 2.718940947943338e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 28,
+      "largest_forecast_error": 6.79522100810459e-08,
+      "module_max_abs_error": 6.79522100810459e-08,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     },
+     {
+      "run": 29,
+      "largest_forecast_error": 1.3938157650272842e-07,
+      "module_max_abs_error": 1.3938157650272842e-07,
+      "flags_changed": 0,
+      "flags_changed_beyond_twice_the_error": 0
+     }
+    ]
+   }
+  }
  }
 }
