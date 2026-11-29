@@ -33,3 +33,22 @@ def test_the_record_is_the_sets_the_page_ships():
     rec = json.loads(RECORD.read_text())
     assert rec["sets"] == _check().collect(), "a parameter set changed: rerun scripts/check_he_parameter_sets.py"
     assert rec["all_within_post_quantum"] and rec["all_levels_cover_depth"]
+
+
+def _cbom_test():
+    spec = importlib.util.spec_from_file_location("test_r86_cbom_he_parameters", REPO / "tests" / "test_r86_cbom_he_parameters.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_cbom_names_exactly_the_sets_the_code_uses():
+    """The CBOM's HE entries (tests/test_r86_cbom_he_parameters.py reads them) and the code's sets are the same pairs of
+    ring dimension and modulus size, and both read the Standard's tables alike."""
+    check, cbom_test = _check(), _cbom_test()
+    assert check.LOGQ_128_CLASSICAL == cbom_test.CLASSICAL_128
+    assert check.LOGQ_128_POST_QUANTUM == cbom_test.POST_QUANTUM_128
+    cbom = json.loads(cbom_test.CBOM.read_text(encoding="utf-8"))
+    named = {(n, q) for ident in cbom_test._he_entries(cbom).values() for n, q, _ in cbom_test.parameter_sets(ident)}
+    used = {(s["N"], s["total_bits"]) for s in check.collect()}
+    assert used == named, {"used, not in the CBOM": sorted(used - named), "in the CBOM, not used": sorted(named - used)}

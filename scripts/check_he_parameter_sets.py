@@ -3,8 +3,9 @@
 (Round 86, batch 16: the owner's check of the models against MPC and FHE practice).
 
 The sets are read where the page reads them: the CKKS block of web/src/lib/config.defaults.json, every `ckks` block in
-the page's data files and the models' weights files, and the three constants the TypeScript modules declare (the QCNN
-tree's CKKS set, the federated aggregation's set, the BFV meter's). For each: the coefficient modulus's total bits
+the page's data files and the models' weights files, the three constants the TypeScript modules declare (the QCNN
+tree's CKKS set, the federated aggregation's set, the BFV meter's), and the threshold tier's Lattigo sets in its Go
+source (wasm/qsh-fedthresh: the aggregation settings and the lending committee's). For each: the modulus's total bits
 against the Standard's 128-bit bounds for a ternary secret, classical and post-quantum; the rescaling levels against
 the multiplicative depth of the networks that use it; and the first prime's bits above the scale, the headroom for a
 decrypted value. Writes docs/measurements/he-parameter-sets-<date>.json, or with --check only checks.
@@ -33,15 +34,20 @@ LOGQ_128_POST_QUANTUM = {1024: 25, 2048: 51, 4096: 101, 8192: 202, 16384: 411, 3
 DEPTH_BY_KIND = {"dense-bn-square-dense": 3, "cnn-1conv-square-1dense": 3, "cnn3d-1conv-square-1dense": 3}
 
 
-def _set(where: str, scheme: str, n: int, bits: list[int], scale: int | None, needs: int | None, used_by: str) -> dict:
+def _set(where: str, scheme: str, n: int, bits: list[int], scale: int | None, needs: int | None, used_by: str,
+         rescaling: bool = True) -> dict:
+    """`rescaling`: a SEAL CKKS chain (one data prime, the levels, one special prime). The Lattigo sets carry no special
+    prime and are used without rescaling, so for them no level count is claimed and the headroom is Q's bits less the
+    scale's."""
     total = int(sum(bits))
-    levels = len(bits) - 2 if scheme == "CKKS" else None      # one data prime and one special prime besides the levels
+    levels = len(bits) - 2 if scheme == "CKKS" and rescaling else None
     return {"where": where, "scheme": scheme, "N": n, "coeff_mod_bits": bits, "total_bits": total,
             "bound_classical": LOGQ_128_CLASSICAL[n], "bound_post_quantum": LOGQ_128_POST_QUANTUM[n],
             "within_classical": total <= LOGQ_128_CLASSICAL[n], "within_post_quantum": total <= LOGQ_128_POST_QUANTUM[n],
             "margin_post_quantum_bits": LOGQ_128_POST_QUANTUM[n] - total, "scale_bits": scale, "levels": levels,
             "depth_needed": needs, "levels_cover_depth": None if needs is None else levels is not None and levels >= needs,
-            "first_prime_headroom_bits": None if scale is None else bits[0] - scale, "used_by": used_by}
+            "first_prime_headroom_bits": None if scale is None or not rescaling else bits[0] - scale,
+            "q_minus_scale_bits": None if scale is None or rescaling else total - scale, "used_by": used_by}
 
 
 def _ckks_blocks(x, path: str):
@@ -107,6 +113,19 @@ def collect() -> list[dict]:
     n = int(_ts_constant(lib / "bfvMeter.ts", r"BFV_DEMO = \{ N: (\d+),").group(1))
     bits = [int(b) for b in _ts_constant(lib / "bfvMeter.ts", r"BFV_DEMO_COEFF_BITS = \[([\d, ]+)\]").group(1).split(",")]
     sets.append(_set("web/src/lib/bfvMeter.ts BFV_DEMO", "BFV", n, bits, None, None, "the BFV noise-budget meter"))
+    go = REPO / "wasm" / "qsh-fedthresh" / "agg"
+    found = re.findall(r'"([a-z0-9-]+)": \{Kind: "[a-z0-9-]+", Scheme: "(CKKS|BGV)", LogN: (\d+), LogQ: \[\]int\{([\d, ]+)\}'
+                       r'(?:, LogScale: (\d+))?', (go / "agg.go").read_text(encoding="utf-8"))
+    if not found:
+        raise SystemExit("wasm/qsh-fedthresh/agg/agg.go no longer declares the settings this check reads: update the check")
+    for name, scheme, log_n, qs, scale in found:
+        sets.append(_set(f"wasm/qsh-fedthresh/agg/agg.go {name}", scheme, 2 ** int(log_n), [int(b) for b in qs.split(",")],
+                         int(scale) if scale else None, None, "the threshold tier's aggregation (Lattigo v6.2.0)",
+                         rescaling=False))
+    log_n = int(_ts_constant(go / "committee.go", r"CommitteeLogN\s+= (\d+)").group(1))
+    qs = _ts_constant(go / "committee.go", r"CommitteeLogQ = \[\]int\{([\d, ]+)\}").group(1)
+    sets.append(_set("wasm/qsh-fedthresh/agg/committee.go CommitteeLogQ", "BGV", 2 ** log_n, [int(b) for b in qs.split(",")],
+                     None, None, "the lending committee's threshold BGV (Lattigo v6.2.0)", rescaling=False))
     return sets
 
 

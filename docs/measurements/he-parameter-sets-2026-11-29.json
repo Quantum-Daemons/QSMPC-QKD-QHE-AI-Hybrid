@@ -27,6 +27,7 @@
    "depth_needed": 1,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "the linear CKKS path (clientFHE.ts) and the hybrid CNN's head (clientHybridCnn.ts)"
   },
   {
@@ -51,6 +52,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "a square network's CKKS path"
   },
   {
@@ -75,6 +77,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "a square network's CKKS path"
   },
   {
@@ -99,6 +102,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "dense-bn-square-dense"
   },
   {
@@ -123,6 +127,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -147,6 +152,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -171,6 +177,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -195,6 +202,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -219,6 +227,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "dense-bn-square-dense"
   },
   {
@@ -243,6 +252,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "dense-bn-square-dense"
   },
   {
@@ -267,6 +277,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "cnn-1conv-square-1dense"
   },
   {
@@ -291,6 +302,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "cnn-1conv-square-1dense"
   },
   {
@@ -315,6 +327,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "cnn-1conv-square-1dense"
   },
   {
@@ -339,6 +352,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "cnn-1conv-square-1dense"
   },
   {
@@ -363,6 +377,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 14,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -387,6 +402,7 @@
    "depth_needed": 3,
    "levels_cover_depth": true,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "cnn3d-1conv-square-1dense"
   },
   {
@@ -414,6 +430,7 @@
    "depth_needed": null,
    "levels_cover_depth": null,
    "first_prime_headroom_bits": 20,
+   "q_minus_scale_bits": null,
    "used_by": "the QCNN tree under CKKS; the module refuses a circuit needing more than its levels (two per stage)"
   },
   {
@@ -436,6 +453,7 @@
    "depth_needed": null,
    "levels_cover_depth": null,
    "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": null,
    "used_by": "the federated aggregation's CKKS sums"
   },
   {
@@ -460,10 +478,104 @@
    "depth_needed": null,
    "levels_cover_depth": null,
    "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": null,
    "used_by": "the BFV noise-budget meter"
+  },
+  {
+   "where": "wasm/qsh-fedthresh/agg/agg.go ckks-demo",
+   "scheme": "CKKS",
+   "N": 8192,
+   "coeff_mod_bits": [
+    60,
+    60
+   ],
+   "total_bits": 120,
+   "bound_classical": 218,
+   "bound_post_quantum": 202,
+   "within_classical": true,
+   "within_post_quantum": true,
+   "margin_post_quantum_bits": 82,
+   "scale_bits": 80,
+   "levels": null,
+   "depth_needed": null,
+   "levels_cover_depth": null,
+   "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": 40,
+   "used_by": "the threshold tier's aggregation (Lattigo v6.2.0)"
+  },
+  {
+   "where": "wasm/qsh-fedthresh/agg/agg.go ckks-l40",
+   "scheme": "CKKS",
+   "N": 8192,
+   "coeff_mod_bits": [
+    60,
+    60
+   ],
+   "total_bits": 120,
+   "bound_classical": 218,
+   "bound_post_quantum": 202,
+   "within_classical": true,
+   "within_post_quantum": true,
+   "margin_post_quantum_bits": 82,
+   "scale_bits": 100,
+   "levels": null,
+   "depth_needed": null,
+   "levels_cover_depth": null,
+   "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": 20,
+   "used_by": "the threshold tier's aggregation (Lattigo v6.2.0)"
+  },
+  {
+   "where": "wasm/qsh-fedthresh/agg/agg.go bgv-128",
+   "scheme": "BGV",
+   "N": 8192,
+   "coeff_mod_bits": [
+    60,
+    60,
+    60,
+    20
+   ],
+   "total_bits": 200,
+   "bound_classical": 218,
+   "bound_post_quantum": 202,
+   "within_classical": true,
+   "within_post_quantum": true,
+   "margin_post_quantum_bits": 2,
+   "scale_bits": null,
+   "levels": null,
+   "depth_needed": null,
+   "levels_cover_depth": null,
+   "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": null,
+   "used_by": "the threshold tier's aggregation (Lattigo v6.2.0)"
+  },
+  {
+   "where": "wasm/qsh-fedthresh/agg/committee.go CommitteeLogQ",
+   "scheme": "BGV",
+   "N": 16384,
+   "coeff_mod_bits": [
+    60,
+    60,
+    60,
+    60,
+    20
+   ],
+   "total_bits": 260,
+   "bound_classical": 438,
+   "bound_post_quantum": 411,
+   "within_classical": true,
+   "within_post_quantum": true,
+   "margin_post_quantum_bits": 151,
+   "scale_bits": null,
+   "levels": null,
+   "depth_needed": null,
+   "levels_cover_depth": null,
+   "first_prime_headroom_bits": null,
+   "q_minus_scale_bits": null,
+   "used_by": "the lending committee's threshold BGV (Lattigo v6.2.0)"
   }
  ],
- "distinct_sets": 6,
+ "distinct_sets": 9,
  "all_within_classical": true,
  "all_within_post_quantum": true,
  "all_levels_cover_depth": true
