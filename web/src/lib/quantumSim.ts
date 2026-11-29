@@ -4,7 +4,7 @@
 import { qkdCfg } from "./config";
 // A cycle, and a safe one: finiteKey.ts reads this module's channel functions only when called,
 // and nothing here runs at import time. Round 80 put the finite key in `bb84()` so that every
-// caller - the pipelines, the two-party demo, the charts - reports the same composable key.
+// caller - the pipelines, the two-party demo, the charts - reports the same finite key.
 import { expectedCounts, fibreBlockPulses, finiteKeySourceOf, keyLength, type Deviation } from "./finiteKey";
 
 // Deterministic seeded RNG (mulberry32) so demo runs are reproducible per seed.
@@ -525,7 +525,7 @@ export interface BB84Result {
   qber: number;
   siftedBits: number;
   secretKeyRate: number;
-  /** The composable finite key of the run's block (decoy runs, Round 80). */
+  /** The finite key of the run's block (decoy runs, Round 80). */
   secureKeyBits: number;
   /** The block `secureKeyBits` is the finite key of, in channel uses. */
   blockPulses?: number;
@@ -645,7 +645,7 @@ export function decoySecureFraction(
 // >0.001 bit/pulse. ROUND 46 CORRECTED WHAT THAT COMPARISON MEANT. Round 45 concluded the new
 // bound was "~2.4x a real deployed link", i.e. still optimistic but close. It is wrong in both
 // directions: Li et al., Nat. Photon. 17, 416-421 (2023), arXiv:2307.02364, measured 22.2 +/- 0.8
-// Mb/s at 50 km on a 2.5 GHz clock = 8.88e-3 bit/pulse WITH composable finite-key security - 3.8x
+// Mb/s at 50 km on a 2.5 GHz clock = 8.88e-3 bit/pulse WITH finite-key security - 3.8x
 // HIGHER per pulse than the bound below. This is not an upper bound on real hardware; it is the
 // N->infinity limit of a lower bound, and real hardware beats it.
 //
@@ -690,7 +690,7 @@ export function bb84Rate(p: ChannelParams, fEC = qkdCfg().error_correction_eff):
            cDt, mu, nu, src };
 }
 
-/** The composable finite key, in whole bits, of a block on `p`, and the block's pulses. Twin of
+/** The finite key, in whole bits, of a block on `p`, and the block's pulses. Twin of
  *  `bb84.py::_block_key_bits`: the block is `blockPulses` when named; otherwise a fibre channel takes
  *  the configured fibre block (`QKDConfig.finite_key_block*`) and a downlink the run's own pulses. */
 export function blockKey(p: ChannelParams, fEC: number, nPulses: number, blockPulses?: number,
@@ -762,7 +762,7 @@ export function bb84(nPulses: number, p: ChannelParams, seed = 0,
     qber,
     siftedBits: nSift,
     secretKeyRate: decoy.perPulse,
-    // THE COMPOSABLE FINITE KEY OF THE BLOCK (Round 80, the user's choice, every fibre site), as the
+    // THE FINITE KEY OF THE BLOCK (Round 80, the user's choice, every fibre site), as the
     // Python path computes it: the bound the source supports - Rusca et al. 2018 for one decoy, Lim et
     // al. 2014 for a source that sends the vacuum - on the expected counts of `blockPulses` channel
     // uses (default: this run's). It was the rate times the pulses, which no finite block distils.

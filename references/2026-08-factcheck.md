@@ -230,8 +230,13 @@ expect entropic-uncertainty proofs, the family Rusca et al. belong to, to give t
 detection assumption holds. Mizutani et al. (Quantum Sci. Technol. **11**, 015010, 2025, arXiv:2511.21253)
 is a passive-receiver proof using Kato's inequality, which it compares with Azuma's, not Hoeffding's. Only
 the first is a candidate for lowering the threshold discussed in finding 2. Recorded as an opportunity, not
-a defect: the implemented bound is valid, merely
-conservative. Note that the two identifiers `README.md:550` names as the future replacement concern
+a defect, as far as the statistics go: tighter intervals would give more key. Corrected on 2026-11-29: this
+note said the implemented bound is valid, merely conservative, and the formula is not a rigorous bound as
+published. A review published on 2026-09-08 (Tupkary et al., *Rev. Mod. Phys.* **98**, 035003,
+arXiv:2502.10340v3, Sections 6.1.1 and 6.1.2) finds gaps in Lim et al. 2014, among them a phase-error estimate
+that is an approximation rather than a true bound, which Rusca et al. 2018 inherit, adding a need for the key
+rounds' error count that their protocol does not announce; `docs/models-and-benchmarks.md` (The QKD key blocks)
+states what the pages now say. Note that the two identifiers `README.md:550` names as the future replacement concern
 device IMPERFECTIONS and leaky receivers, not tighter statistics, so they will not do this job.
 
 ## Not accessible

@@ -172,7 +172,7 @@ class QKDResult:
     sifted_bits: int
     qber: float
     secret_key_rate: float        # bits of secure key per channel use
-    secure_key_bits: int          # composable finite key of the run's block (decoy path, Round 80)
+    secure_key_bits: int          # finite key of the run's block (decoy path, Round 80; Rusca et al. 2018's formula)
     sifted_key: np.ndarray        # Bob's sifted key (pre error-correction), for demos
     params: ChannelParams
     block_pulses: float | None = None   # the block `secure_key_bits` is the finite key of (Round 80)

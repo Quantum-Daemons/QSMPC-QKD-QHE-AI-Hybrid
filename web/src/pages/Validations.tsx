@@ -198,9 +198,10 @@ export default function Validations() {
                     one the public site executes and this cell rendered blank there. The sentence
                     remained true only of the branch nobody had looked at. */}
                 <tr><th scope="row">secret key rate (per pulse, asymptotic)</th><td>{typeof qkd.skr_per_pulse === "number" ? Number(qkd.skr_per_pulse.toPrecision(4)) : qkd.skr_per_pulse}</td></tr>
-                {/* A composable finite key since Round 80, of the block named beside it - not the rate
-                    times the pulses, which no finite block distils. */}
-                <tr><th scope="row">secure key bits (composable finite key)</th><td>{typeof qkd.secure_key_bits === "number" ? qkd.secure_key_bits.toLocaleString("en-US") : qkd.secure_key_bits}{typeof qkd.block_pulses === "number" && qkd.block_pulses > 0
+                {/* A finite key since Round 80, of the block named beside it - not the rate times the pulses, which
+                    no finite block distils. "Composable" was dropped on 2026-11-29: the formula (Rusca et al. 2018)
+                    is not a rigorous bound as published (Rev. Mod. Phys. 98, 035003; docs/models-and-benchmarks.md). */}
+                <tr><th scope="row">secure key bits (finite key)</th><td>{typeof qkd.secure_key_bits === "number" ? qkd.secure_key_bits.toLocaleString("en-US") : qkd.secure_key_bits}{typeof qkd.block_pulses === "number" && qkd.block_pulses > 0
                   ? <span className="muted small"> over a block of {qkd.block_pulses.toExponential(2)} pulses</span> : null}</td></tr>
                 <tr><th scope="row">eavesdropper?</th><td style={{ color: qkd.eavesdropper_likely ? "var(--danger)" : "var(--accent-2)" }}>{String(qkd.eavesdropper_likely)}</td></tr>
               </tbody>

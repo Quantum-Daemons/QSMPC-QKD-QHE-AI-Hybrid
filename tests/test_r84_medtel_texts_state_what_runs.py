@@ -186,7 +186,8 @@ def test_the_fibre_chart_labels_its_asymptotic_lines_and_draws_the_runs_key() ->
     fig = src[src.index("export function FibreDistanceCharts"):src.index("export function QsdcRangeChart")]
     assert re.search(r"<b>asymptotic</b> \(infinite-key\) bounds", fig), "the chart does not say its rates are asymptotic"
     assert 'name="decoy-state bound, asymptotic"' in fig
-    assert 'dataKey="finite"' in fig and "composable finite key" in fig
+    assert 'dataKey="finite"' in fig and 'name="finite key (Rusca et al. 2018), default block"' in fig
+    assert "composable" not in fig, "the formula is not a rigorous composable bound as published (Rev. Mod. Phys. 98, 035003)"
     assert "pZ = 0.5" in fig and "RUSCA_TABLE_I_RECEIVER_DB" in fig
     assert "const RUSCA_TABLE_I_RECEIVER_DB = 6;" in src
 

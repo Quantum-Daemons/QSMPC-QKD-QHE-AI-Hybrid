@@ -29,7 +29,7 @@ and is not new, the positioning (quantum-safe, not quantum-advantage) and the fo
 | Area | What runs | Real or simulated | What it is checked against |
 |---|---|---|---|
 | Post-quantum cryptography | ML-KEM-768 + X25519 hybrid key agreement, ML-DSA-65 signatures | real, in the browser and in Python | FIPS 203 and FIPS 204; NIST's ACVP cases for ML-KEM-768 |
-| QKD on fibre | BB84 decoy-state and E91; the BB84 key is a composable finite key over a privacy-amplification block of $`10^{7}`$ key-basis bits, E91's stays asymptotic | simulated channel, real bounds | Ma et al. 2005; Rusca et al. 2018 Table I (26 dB row within 2 percent); Yin et al. 2020's Chernoff-type statistics |
+| QKD on fibre | BB84 decoy-state and E91; the BB84 key is a finite key (Rusca et al. 2018's formula) over a privacy-amplification block of $`10^{7}`$ key-basis bits, E91's stays asymptotic | simulated channel, real bounds | Ma et al. 2005; Rusca et al. 2018 Table I (26 dB row within 2 percent); Yin et al. 2020's Chernoff-type statistics |
 | QKD from a satellite | Micius downlink; the key is the finite key of one pass; a trusted relay and a constellation | simulated | Liao et al. 2017's pass (detections within 1 percent; the key 0.75 of theirs on one basis, 1.50 on both, as they keyed it), 23 measured Micius nights, Lim et al. 2014 |
 | QRNG | quantum-measurement simulation with SP 800-90B health tests and seeded or seedless extraction | simulated source, real tests | NIST SP 800-90B |
 | Private inference | CKKS linear layers (node-seal) and a garbled-circuit 2PC for the argmax (Polytune); on the medical CNN's layer-by-layer path ReLU and pooling run in plaintext between its encrypted layers, and a separate run puts one held-out image through the same CNN with its ReLUs and argmax in garbled circuits; the published chest X-ray model runs split, its network up to the 512 pooled features in the clear and its own last layer under CKKS; and a square-activation student runs end to end under CKKS with no layer decrypted, in its own context ($`N = 8{,}192`$ or $`16{,}384`$) | real protocols, notional parties | plaintext against CKKS on the same inputs |
@@ -302,7 +302,7 @@ flowchart TD
   CH["Channel: fibre loss, or a satellite pass"] --> G["Gains and errors per intensity"]
   G --> A["Asymptotic decoy bound: the rate per pulse sent"]
   G --> BL["Counts of a block: 1e7 key-basis bits on fibre, one pass from a satellite"]
-  BL --> F["Composable finite key: Rusca et al. 2018, or Lim et al. 2014 with a vacuum state"]
+  BL --> F["Finite key: Rusca et al. 2018, or Lim et al. 2014 with a vacuum state"]
   F --> W{"Where does the run execute?"}
   W -->|"in the browser, the public demo"| BR["A key length only: the session rests on PQC"]
   W -->|"full deployment"| T{"256 bits or more?"}
