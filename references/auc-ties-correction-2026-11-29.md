@@ -82,6 +82,16 @@ midranks the same 22 features are flagged (`docs/measurements/telecom-nidd-leak-
 largest move is 0.027, on features near 0.5, which the screen's $`\max(\mathrm{AUC}, 1 - \mathrm{AUC})`$ had lifted
 above 0.5. Near the threshold, nothing moved by more than 0.0003. The recorded list and its count stand.
 
+## The 5G-Attacks check's window ranks
+
+Its flow-level arm records each malicious window's rank among its capture's windows under each detector. The rank is
+ordinal and breaks a tie by the windows' order. Many windows tie: windows with the same few packets get the same score.
+A re-run on 2026-11-29 adds `rank_range_of_windows` beside `rank_of_windows`. For each window it records the best and
+the worst rank its score can take among the windows that tie with it: one plus the number scored strictly higher, and
+the number scored at least as high. Nothing else in the record moved. 623 of the 780 pairs of detector and malicious
+window tie with at least one other window; the teacher's rank of 43 for one window in capture 2, for example, is any rank
+from 43 to 50. No document quotes these ranks, and the record no longer implies a precision they do not have.
+
 ## What does not change
 
 No pre-registration is edited. No pre-registered criterion depended on an AUC: each of the five states that none
