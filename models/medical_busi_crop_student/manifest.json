@@ -1,0 +1,33 @@
+{
+  "key": "medical_fl.student.busi_crops",
+  "metric_name": "auc",
+  "best_metric": 0.9222222222222223,
+  "best_epoch": 7,
+  "epochs_run": 33,
+  "wall_clock_s": 0.5,
+  "git_sha": "4fabddc",
+  "seed": 4,
+  "hyperparameters": {
+    "epochs": 120,
+    "batch_size": 32,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "warmup_frac": 0.05,
+    "grad_clip": 1.0,
+    "patience": 25,
+    "seed": 4,
+    "amp": true,
+    "num_workers": 4,
+    "min_delta": 0.0001
+  },
+  "n_parameters": 3226,
+  "device": "cpu",
+  "torch": "2.13.0+cu130",
+  "python": "3.12.15",
+  "checkpoint": "model.safetensors",
+  "dataset": "BUSI lesion crops (no licence from its authors)",
+  "checkpoint_sha256": "3ef5776b4b9c5f8a4010d532f04ff2863ef6f2b3d56fed7b27aad0660a286028",
+  "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
+  "preregistration": "references/medical-busi-crop-students-preregistration.md",
+  "hub_repo": "qsh-medical-busi-crop-ckks-student"
+}
