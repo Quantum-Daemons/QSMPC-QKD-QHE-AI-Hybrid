@@ -1,0 +1,246 @@
+{
+ "preregistration": {
+  "file": "references/satellite-forecaster-square-student-preregistration.md",
+  "sha256": "e3772d84f816f66843e2f6ca139b72fcbe70404272fa0093cb28f664ec689f2b"
+ },
+ "data": {
+  "corpus": "ESA-ADB Mission1, channels 41 to 46 (CC BY 3.0 IGO)",
+  "resample": "30s",
+  "test_from": "2007-01-01",
+  "validation_from": "2006-10-01",
+  "training_windows": 6984219,
+  "validation_rows": 264710,
+  "test_rows": 7363910,
+  "test_unlabelled_windows": 7208289,
+  "floor": 0.0105
+ },
+ "interpretation": [
+  "the square arm is trained and evaluated in float64 on the GPU, a fresh permutation of the training windows an epoch from a generator seeded by the seed; the epoch kept is the one of the lowest validation MSE against the teacher's forecasts, the earliest on a tie; nothing is refitted, as the ridge is not",
+  "the exported seed is the one of the lowest validation MSE, the smaller seed on a tie",
+  "the forecast MAE is the ridge record's: on the test half's windows that touch no label, standardised units",
+  "criterion 3 compares the flags of each run's decrypted forecasts with the plaintext forecasts' flags on the page's stretch; a changed flag is excused only where, for a channel whose flag changed, the plaintext smoothed error (or its reflection) lies within twice the run's largest error, in raw units, of a threshold of a window that decides that row (its epsilon, or the window's floor of 0.05 times the spread); a row flipped by Telemanom's widening of a neighbour's crossing is not excused",
+  "criterion 4's ridge time is the median of three runs of the page's ridge path (encryptedLinearBatch on the same 8,640 rows, keys to the last decryption, in a fresh worker); each square run is timed the same way"
+ ],
+ "teacher": {
+  "corrected_event_wise_f0_5": 0.9499411855419452,
+  "tp": 23,
+  "fp": 0,
+  "fn": 6,
+  "all_events_corrected_event_wise_f0_5": 0.7450512735270833,
+  "flagged_rows": 8069,
+  "forecast_mae_unlabelled_windows": 0.3044875200093793
+ },
+ "control": {
+  "ridge_alpha": 1000000.0,
+  "ridge_validation_table": [
+   {
+    "alpha": 0.0,
+    "validation_mse": 0.009947428
+   },
+   {
+    "alpha": 0.0001,
+    "validation_mse": 0.009947428
+   },
+   {
+    "alpha": 0.001,
+    "validation_mse": 0.009947428
+   },
+   {
+    "alpha": 0.01,
+    "validation_mse": 0.009947428
+   },
+   {
+    "alpha": 0.1,
+    "validation_mse": 0.009947427
+   },
+   {
+    "alpha": 1.0,
+    "validation_mse": 0.009947424
+   },
+   {
+    "alpha": 10.0,
+    "validation_mse": 0.009947394
+   },
+   {
+    "alpha": 100.0,
+    "validation_mse": 0.009947092
+   },
+   {
+    "alpha": 1000.0,
+    "validation_mse": 0.009944082
+   },
+   {
+    "alpha": 10000.0,
+    "validation_mse": 0.009915177
+   },
+   {
+    "alpha": 100000.0,
+    "validation_mse": 0.00971535
+   },
+   {
+    "alpha": 1000000.0,
+    "validation_mse": 0.009670992
+   },
+   {
+    "alpha": 10000000.0,
+    "validation_mse": 0.017086905
+   }
+  ],
+  "largest_difference_from_the_published_weights": 0.0,
+  "corrected_event_wise_f0_5": 0.9397699043402902,
+  "tp": 22,
+  "fp": 0,
+  "fn": 7,
+  "all_events_corrected_event_wise_f0_5": 0.7187197090636377,
+  "flagged_rows": 6375,
+  "forecast_mae_unlabelled_windows": 0.2761424376516837,
+  "the_published_records_figures": {
+   "corrected_event_wise_f0_5": 0.93977,
+   "forecast_mae_unlabelled_windows": 0.276142
+  },
+  "reproduces_the_published_record": true
+ },
+ "square": {
+  "width": 16,
+  "epochs_at_most": 10,
+  "batch": 4096,
+  "lr": 0.001,
+  "seeds": {
+   "1": {
+    "validation_mse_by_epoch": [
+     0.1562488536847591,
+     0.088018707284927,
+     0.06203605769288157,
+     0.049696452940394965,
+     0.04428196550533758,
+     0.03992445922303428,
+     0.03679517201322664,
+     0.03725834035058716,
+     0.035359208113252674,
+     0.03506731259976239
+    ],
+    "kept_epoch": 10,
+    "validation_mse": 0.03506731259976239,
+    "corrected_event_wise_f0_5": 0.9499580798891799,
+    "tp": 23,
+    "fp": 0,
+    "fn": 6,
+    "all_events_corrected_event_wise_f0_5": 0.7322137009954244,
+    "flagged_rows": 7378,
+    "forecast_mae_unlabelled_windows": 0.29638793924587115,
+    "train_seconds": 55.6
+   },
+   "2": {
+    "validation_mse_by_epoch": [
+     0.05980246985268143,
+     0.04791592269721451,
+     0.04159590834130045,
+     0.036269116363853736,
+     0.037805810658737296,
+     0.036874455867773444,
+     0.038260478085511085,
+     0.038081721275989626,
+     0.03954950270096048,
+     0.04768833445736029
+    ],
+    "kept_epoch": 4,
+    "validation_mse": 0.036269116363853736,
+    "corrected_event_wise_f0_5": 0.9499434847837621,
+    "tp": 23,
+    "fp": 0,
+    "fn": 6,
+    "all_events_corrected_event_wise_f0_5": 0.7322050298676541,
+    "flagged_rows": 7486,
+    "forecast_mae_unlabelled_windows": 0.2877176097016282,
+    "train_seconds": 53.4
+   },
+   "3": {
+    "validation_mse_by_epoch": [
+     0.06817635411148402,
+     0.060869363380665675,
+     0.05736849792250204,
+     0.055281888808397704,
+     0.056135434722913324,
+     0.053407121825981986,
+     0.05442197709337583,
+     0.0568074715809828,
+     0.062206444654542406,
+     0.07539912061929227
+    ],
+    "kept_epoch": 6,
+    "validation_mse": 0.053407121825981986,
+    "corrected_event_wise_f0_5": 0.949958779650959,
+    "tp": 23,
+    "fp": 0,
+    "fn": 6,
+    "all_events_corrected_event_wise_f0_5": 0.7322141167307843,
+    "flagged_rows": 7647,
+    "forecast_mae_unlabelled_windows": 0.29006168033878277,
+    "train_seconds": 55.4
+   },
+   "4": {
+    "validation_mse_by_epoch": [
+     0.08965177929942703,
+     0.06014028917064501,
+     0.05189839085347738,
+     0.048716851977464073,
+     0.05058049755565366,
+     0.05696237795852969,
+     0.06523918430470366,
+     0.06590046994263195,
+     0.06701908375207768,
+     0.06642774849006719
+    ],
+    "kept_epoch": 4,
+    "validation_mse": 0.048716851977464073,
+    "corrected_event_wise_f0_5": 0.9499567803307285,
+    "tp": 23,
+    "fp": 0,
+    "fn": 6,
+    "all_events_corrected_event_wise_f0_5": 0.7322129289145861,
+    "flagged_rows": 7562,
+    "forecast_mae_unlabelled_windows": 0.2921225716756232,
+    "train_seconds": 52.2
+   },
+   "5": {
+    "validation_mse_by_epoch": [
+     0.05221001262510844,
+     0.03186823842018343,
+     0.025774624749471668,
+     0.026419726446743858,
+     0.033726826276247575,
+     0.03510269449822524,
+     0.0324276524773986,
+     0.03252354078533975,
+     0.030264918373001874,
+     0.03015584074253013
+    ],
+    "kept_epoch": 3,
+    "validation_mse": 0.025774624749471668,
+    "corrected_event_wise_f0_5": 0.9499432848498301,
+    "tp": 23,
+    "fp": 0,
+    "fn": 6,
+    "all_events_corrected_event_wise_f0_5": 0.7322049110840751,
+    "flagged_rows": 7524,
+    "forecast_mae_unlabelled_windows": 0.29276459808854083,
+    "train_seconds": 49.6
+   }
+  },
+  "mean_corrected_event_wise_f0_5": 0.949952081900892,
+  "mean_forecast_mae_unlabelled_windows": 0.29181087981008924,
+  "exported_seed": 5,
+  "exported_weights_sha256": "a100c301798f330c966b451dd95b476e688a33d955e02ef328518f0221e72baf"
+ },
+ "criteria": {
+  "1_events": true,
+  "2_forecast": false
+ },
+ "environment": {
+  "python": "3.12.15",
+  "torch": "2.13.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "train_stage_seconds": 563.4
+ }
+}
