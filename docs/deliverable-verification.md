@@ -7466,7 +7466,11 @@ GitHub Support can drop; the owner holds a drafted request. Commit ids cited in 
   (NTRU `encaps_derand`) and GHSA-5c97-hp95-vg56 (FrodoKEM's value barrier), both up to 0.15.0; GHSA-wh5q-mpc8-67wf
   and GHSA-xv6c-h66p-6mfq (LMS verification and signing, up to 0.16.0, fixed in 0.17.0, not yet released) do not
   reach it, since `docker/Dockerfile.api` builds with liboqs's defaults and 0.16.0's `.CMake/alg_support.cmake`
-  declares `OQS_ENABLE_SIG_STFL_LMS` OFF.
+  declares `OQS_ENABLE_SIG_STFL_LMS` OFF. **Read again on 2026-11-29:** GHSA-4v62-6gqr-8xw7 (published 2026-11-25,
+  medium; an out-of-bounds read in SLH-DSA signature verification, fixed only in the unreleased 0.17.0) is compiled
+  into that liboqs, whose defaults build SLH-DSA, but no path reaches it: the crypto-agility registry offers ML-DSA-65
+  and ML-DSA-87 alone for signatures (`src/qsh/orchestration/crypto_agility.py`), and every `verify` takes its
+  algorithm from that registry.
 - LICENSE is the official Apache License 2.0 text again (SHA-256 cfc7749b...); the file was a
   shortened copy that GitHub could not identify. A test pins it.
 - `make check-secrets` fails when reachable history holds a PDF the tree has dropped.
