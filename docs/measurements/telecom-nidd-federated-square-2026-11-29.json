@@ -1028,7 +1028,11 @@
  "criteria": {
   "1_close_to_pooling": true,
   "2_better_than_either_station_alone": false,
-  "3_masks_hold": true
+  "3_masks_hold": true,
+  "4_fidelity_from_run_to_run": {
+   "A2": true,
+   "B": true
+  }
  },
  "environment": {
   "python": "3.12.15",
@@ -1036,5 +1040,32 @@
   "device": "cuda",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
   "train_stage_seconds": 156.6
+ },
+ "ckks": {
+  "flows": {
+   "file": "web/public/data/telecom_nidd/square_network.json",
+   "rows": 2048,
+   "sha256": "344f99dcb0e5c327e839901a9a633b13a07fd8caf6de6c7c8f9f4a1cc25776e2"
+  },
+  "sets": {
+   "A2": {
+    "runs": 30,
+    "rows": 2048,
+    "largest_logit_error": 0.0005559629789786413,
+    "median_logit_error": 0.00024825139826134546,
+    "runs_over_limit": 0,
+    "decisions_changed_beyond_twice_the_error": 0,
+    "decisions_differ_any_margin": 0
+   },
+   "B": {
+    "runs": 30,
+    "rows": 2048,
+    "largest_logit_error": 1.1986696335952729e-05,
+    "median_logit_error": 8.13531050880556e-06,
+    "runs_over_limit": 0,
+    "decisions_changed_beyond_twice_the_error": 0,
+    "decisions_differ_any_margin": 0
+   }
+  }
  }
 }
