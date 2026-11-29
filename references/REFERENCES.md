@@ -1820,6 +1820,47 @@ project is a browser tab.
 - **A CKKS student for the 5G-NIDD detector, pre-registered 2026-11-25**: a distilled and a temperature-scaled direct linear student on the 36 numeric features, the criteria for the telecom page's first encrypted path on real traffic, in [`telecom-nidd-ckks-student-preregistration.md`](telecom-nidd-ckks-student-preregistration.md).
 - **The research sweep of 2026-11-21**: the August to November 2026 work searched for each use case, what it changed on the pages and what was read and left uncited, with reasons, is in [`research-sweep-2026-11.md`](research-sweep-2026-11.md).
   Its last section (2026-11-21) carries Zama's FHEVM documentation, licence and releases, read for the lending page's modelled FHEVM view and comparison card.
+
+### Pre-registrations and their addenda (Round 86), indexed 2026-11-29
+
+Each says in its first lines when it was written and frozen, and an addendum written after a result says so. Listed
+by the date each gives for its writing; the analyses are in `docs/models-and-benchmarks.md` and the records in
+`docs/measurements/`.
+
+- 2026-11-19: [Addendum to the square-student pre-registration: parameter set A2](medical-square-student-preregistration-addendum-a2.md)
+- 2026-11-19: [Pre-registration: a square-activation medical student for a fully encrypted pass](medical-square-student-preregistration.md)
+- 2026-11-24: [Addendum to the 3D nodule student's pre-registration: how the scans were fetched](medical-nodule3d-square-student-preregistration-addendum.md)
+- 2026-11-24: [Pre-registration: a square-activation 3D nodule student for a fully encrypted pass](medical-nodule3d-square-student-preregistration.md)
+- 2026-11-24: [Pre-registration: a satellite QCNN on real telemetry, its tree-network surrogate in ONNX, and the tree network under CKKS (2026-11-24)](satellite-qcnn-tn-preregistration.md)
+- 2026-11-25: [Pre-registration: the square network on the finance page's fully encrypted path (F7b)](finance-square-student-page-preregistration.md)
+- 2026-11-25: [Pre-registration: a fully encrypted finance student with a square activation (F7)](finance-square-student-preregistration.md)
+- 2026-11-25: [Pre-registration: the satellite downlink against Jinan-1's measured pass (2026-11-26)](satellite-jinan1-pass-preregistration.md)
+- 2026-11-26: [Pre-registration: a QCNN for the DeFi page, on Aave v3 liquidations (2026-11-27)](defi-qcnn-aave-v3-preregistration.md)
+- 2026-11-26: [Pre-registration: the finance QCNN on AMLworld, a fair comparison (2026-11-26)](finance-qcnn-amlworld-comparison-preregistration.md)
+- 2026-11-26: [Pre-registration: an encrypted predictor of 3D genome folding divergence (D1, 2026-11-26)](genomics-3d-divergence-preregistration.md)
+- 2026-11-26: [Pre-registration: tensor-network checks of the medical, telecom and satellite QCNNs (2026-11-26)](qcnn-tensor-network-checks-preregistration.md)
+- 2026-11-26: [Pre-registration: the Jinan-1 pass, second analysis (2026-11-26)](satellite-jinan1-pass-v2-preregistration.md)
+- 2026-11-26: [Pre-registration: federated learning across 5G-NIDD's two base stations (2026-11-26)](telecom-nidd-federated-preregistration.md)
+- 2026-11-27: [Pre-registration: the 3D nodule student reported at each of its steps (2026-11-27)](medical-nodule3d-reporting-preregistration.md)
+- 2026-11-27: [Pre-registration: the 5G-NIDD models under leakage-aware protocols (2026-11-27)](telecom-nidd-clean-protocols-preregistration.md)
+- 2026-11-27: [Pre-registration: 5G-NIDD federated over eight Dirichlet-split clients, with a 1D-CNN baseline (2026-11-27)](telecom-nidd-dirichlet-preregistration.md)
+- 2026-11-27: [Pre-registration: a square network for the telecom page's encrypted 5G-NIDD path](telecom-nidd-square-student-preregistration.md)
+- 2026-11-28: [Addendum to the RED-LIQ pre-registration: the fee at each event's time, after the result](defi-red-liq-liquidation-arithmetic-preregistration-addendum-fee-history.md)
+- 2026-11-28: [Pre-registration: the lending page's liquidation arithmetic against Aave V3 liquidations that need no price](defi-red-liq-liquidation-arithmetic-preregistration.md)
+- 2026-11-28: [Pre-registration: the BreastMNIST models on lesion-framed images, after label-free normalisation, and on a second site](medical-breast-framing-normalisation-second-site-preregistration.md)
+- 2026-11-28: [Pre-registration: the published BreastMNIST models on BUS-BRA, an external test](medical-busbra-external-test-preregistration.md)
+- 2026-11-28: [Second addendum to the SatQKD pre-registration: SatQuMA's cap, the satellite's statistics and its time slots, after the results](satellite-satqkd-key-length-preregistration-addendum-cap.md)
+- 2026-11-28: [Addendum to the SatQKD pre-registration: Check B on the deposit's own loss, after the result](satellite-satqkd-key-length-preregistration-addendum-loss.md)
+- 2026-11-28: [Pre-registration: SatQuMA's published key lengths, recomputed, and this project's bound on the same pass](satellite-satqkd-key-length-preregistration.md)
+- 2026-11-28: [Addendum to the telecom square-network pre-registration: criterion 3 from run to run, and the page's set](telecom-nidd-square-student-preregistration-addendum-spread.md)
+- 2026-11-28: [Pre-registration: the PFCP held-out-day check's labels audited, its application-layer flows, and normal-only detectors](telecom-pfcp-audit-app-layer-normal-only-preregistration.md)
+- 2026-11-28: [Pre-registration: a detector of PFCP attacks, tested on an attack day it never saw](telecom-pfcp-held-out-day-preregistration.md)
+- 2026-11-29: [Pre-registration: the two BreastMNIST students retrained on BUSI's lesion crops, tested on two other sites](medical-busi-crop-students-preregistration.md)
+- 2026-11-29: [Pre-registration: PFCP detection on 5G-Attacks, at packet level with and without the labelling artifact, and at flow level](telecom-5g-attacks-pfcp-preregistration.md)
+- 2026-11-29: [Pre-registration: PFCP detection on CTD5G, its labels re-derived from its own markers, normal-only on unseen captures](telecom-ctd5g-pfcp-preregistration.md)
+- 2026-11-29: [Addendum to the CTD5G structure pre-registration: the PFCP header of the packets set A finds](telecom-ctd5g-pfcp-structure-preregistration-addendum-header.md)
+- 2026-11-29: [Pre-registration: why CTD5G's PFCP floods separate by message structure](telecom-ctd5g-pfcp-structure-preregistration.md)
+- 2026-11-29: [Pre-registration: SAGE-5GC's own code on 5G-Attacks, as published and without the IP fields](telecom-sage5gc-own-code-preregistration.md)
 - **Flood, Engelen, Aspinall and Desmet, "Bad Design Smells in Benchmark NIDS Datasets"**, IEEE EuroS&P 2024, pp. 658-675 `[link]`
   URL: https://detlearsom.github.io/pubs/BadSmells-EuroSP24-finaldraft.pdf
   Added: 2026-11-09
