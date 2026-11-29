@@ -15,116 +15,116 @@
   {
    "key": "medical_fl.resnet18 (int8)",
    "label": "ResNet-18, its int8 graph (the page's build)",
-   "breastmnist_auc": 0.9162,
-   "busbra_auc": 0.6607,
-   "breast_auc": 0.4954,
+   "breastmnist_auc": 0.916249,
+   "busbra_auc": 0.660653,
+   "breast_auc": 0.495415,
    "breast_auc_ci95": [
-    0.4195,
-    0.5734
+    0.419548,
+    0.573363
    ],
    "busbra_auc_ci95": [
-    0.6258,
-    0.6945
+    0.625831,
+    0.694503
    ],
-   "busbra_auprc": 0.4664,
-   "busbra_accuracy": 0.6859,
+   "busbra_auprc": 0.466357,
+   "busbra_accuracy": 0.685867,
    "malignant_detected": 177,
    "per_device_auc": {
-    "GE Logiq 5 @10-12MHz": 0.6498,
-    "GE Logiq 7 @10-14MHz": 0.6744,
-    "Toshiba Aplio 300 @12-14 MHz": 0.6013
+    "GE Logiq 5 @10-12MHz": 0.649791,
+    "GE Logiq 7 @10-14MHz": 0.674361,
+    "Toshiba Aplio 300 @12-14 MHz": 0.601284
    }
   },
   {
    "key": "medical_fl.resnet18 (fp32)",
    "label": "ResNet-18, its fp32 graph",
-   "breastmnist_auc": 0.9146,
-   "busbra_auc": 0.6616,
-   "breast_auc": 0.4968,
+   "breastmnist_auc": 0.914578,
+   "busbra_auc": 0.661591,
+   "breast_auc": 0.496771,
    "breast_auc_ci95": [
-    0.42,
-    0.5733
+    0.420045,
+    0.57332
    ],
    "busbra_auc_ci95": [
-    0.6266,
-    0.6954
+    0.626588,
+    0.695374
    ],
-   "busbra_auprc": 0.4672,
-   "busbra_accuracy": 0.6843,
+   "busbra_auprc": 0.467247,
+   "busbra_accuracy": 0.684267,
    "malignant_detected": 174,
    "per_device_auc": {
-    "GE Logiq 5 @10-12MHz": 0.6518,
-    "GE Logiq 7 @10-14MHz": 0.6751,
-    "Toshiba Aplio 300 @12-14 MHz": 0.604
+    "GE Logiq 5 @10-12MHz": 0.651827,
+    "GE Logiq 7 @10-14MHz": 0.67506,
+    "Toshiba Aplio 300 @12-14 MHz": 0.603977
    }
   },
   {
    "key": "medical_fl.resnet50",
    "label": "ResNet-50",
-   "breastmnist_auc": 0.7993,
-   "busbra_auc": 0.6121,
-   "breast_auc": 0.5648,
+   "breastmnist_auc": 0.79929,
+   "busbra_auc": 0.612146,
+   "breast_auc": 0.564841,
    "breast_auc_ci95": [
-    0.4955,
-    0.6402
+    0.495462,
+    0.640167
    ],
    "busbra_auc_ci95": [
-    0.5782,
-    0.6456
+    0.578212,
+    0.645567
    ],
-   "busbra_auprc": 0.424,
-   "busbra_accuracy": 0.6789,
+   "busbra_auprc": 0.423964,
+   "busbra_accuracy": 0.678933,
    "malignant_detected": 33,
    "per_device_auc": {
-    "GE Logiq 5 @10-12MHz": 0.5824,
-    "GE Logiq 7 @10-14MHz": 0.6254,
-    "Toshiba Aplio 300 @12-14 MHz": 0.6218
+    "GE Logiq 5 @10-12MHz": 0.582392,
+    "GE Logiq 7 @10-14MHz": 0.625443,
+    "Toshiba Aplio 300 @12-14 MHz": 0.62179
    }
   },
   {
    "key": "medical_fl.student",
    "label": "CKKS student (14 x 14)",
-   "breastmnist_auc": 0.7882,
-   "busbra_auc": 0.6107,
-   "breast_auc": 0.4873,
+   "breastmnist_auc": 0.788221,
+   "busbra_auc": 0.610745,
+   "breast_auc": 0.487342,
    "breast_auc_ci95": [
-    0.4134,
-    0.5602
+    0.413396,
+    0.560227
    ],
    "busbra_auc_ci95": [
-    0.5744,
-    0.645
+    0.574376,
+    0.645034
    ],
-   "busbra_auprc": 0.4496,
+   "busbra_auprc": 0.449582,
    "busbra_accuracy": 0.6528,
    "malignant_detected": 207,
    "per_device_auc": {
-    "GE Logiq 5 @10-12MHz": 0.5882,
-    "GE Logiq 7 @10-14MHz": 0.6144,
-    "Toshiba Aplio 300 @12-14 MHz": 0.6183
+    "GE Logiq 5 @10-12MHz": 0.588194,
+    "GE Logiq 7 @10-14MHz": 0.614399,
+    "Toshiba Aplio 300 @12-14 MHz": 0.618268
    }
   },
   {
    "key": "medical_fl.square_student",
    "label": "Square student, fully encrypted (14 x 14)",
-   "breastmnist_auc": 0.8198,
-   "busbra_auc": 0.5858,
-   "breast_auc": 0.629,
+   "breastmnist_auc": 0.819758,
+   "busbra_auc": 0.585772,
+   "breast_auc": 0.628972,
    "breast_auc_ci95": [
-    0.5588,
-    0.696
+    0.558829,
+    0.695989
    ],
    "busbra_auc_ci95": [
-    0.5493,
-    0.6224
+    0.549326,
+    0.622385
    ],
-   "busbra_auprc": 0.4225,
-   "busbra_accuracy": 0.5893,
+   "busbra_auprc": 0.42252,
+   "busbra_accuracy": 0.589333,
    "malignant_detected": 297,
    "per_device_auc": {
-    "GE Logiq 5 @10-12MHz": 0.5774,
-    "GE Logiq 7 @10-14MHz": 0.594,
-    "Toshiba Aplio 300 @12-14 MHz": 0.5356
+    "GE Logiq 5 @10-12MHz": 0.577411,
+    "GE Logiq 7 @10-14MHz": 0.59404,
+    "Toshiba Aplio 300 @12-14 MHz": 0.535626
    }
   }
  ],
@@ -144,19 +144,19 @@
   "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
   "students": {
    "medical_fl.student": {
-    "busbra_crops_auc_mean": 0.7387,
-    "breast_crops_auc_mean": 0.6485,
-    "breastmnist_whole_frames_auc_mean": 0.5988,
-    "published_busbra_crops_auc": 0.5446,
-    "published_breast_crops_auc": 0.5696,
+    "busbra_crops_auc_mean": 0.738713,
+    "breast_crops_auc_mean": 0.648489,
+    "breastmnist_whole_frames_auc_mean": 0.598789,
+    "published_busbra_crops_auc": 0.544646,
+    "published_breast_crops_auc": 0.56962,
     "criteria_held": true
    },
    "medical_fl.square_student": {
-    "busbra_crops_auc_mean": 0.7536,
-    "breast_crops_auc_mean": 0.6898,
-    "breastmnist_whole_frames_auc_mean": 0.5626,
-    "published_busbra_crops_auc": 0.556,
-    "published_breast_crops_auc": 0.6272,
+    "busbra_crops_auc_mean": 0.753557,
+    "breast_crops_auc_mean": 0.689783,
+    "breastmnist_whole_frames_auc_mean": 0.562615,
+    "published_busbra_crops_auc": 0.556012,
+    "published_breast_crops_auc": 0.627164,
     "criteria_held": true
    }
   }

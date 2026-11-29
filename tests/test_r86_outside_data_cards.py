@@ -22,6 +22,7 @@ CARDS = {
     "BusbraExternalCard": ("medical_fl", "data/medical/busbra_external.json"),
     "SatqkdCheckCard": ("satellite_comms", "data/satellite/satqkd_check.json"),
     "PfcpHeldOutDayCard": ("telecom_ids", "data/telecom/pfcp_held_out_day.json"),
+    "PfcpDatasetsAuditCard": ("telecom_ids", "data/telecom/pfcp_datasets_audit.json"),
 }
 
 
@@ -44,7 +45,7 @@ def test_the_figures_are_the_records() -> None:
     assert b["images"] == rec["images"] == 1875 and b["patients"] == rec["patients"]
     for m in b["models"]:
         r = rec["models"][m["key"]]
-        assert m["busbra_auc"] == round(r["busbra"]["auc"], 4) and m["breastmnist_auc"] == round(r["breastmnist_test_same_graph"]["auc"], 4)
+        assert m["busbra_auc"] == round(r["busbra"]["auc"], 6) and m["breastmnist_auc"] == round(r["breastmnist_test_same_graph"]["auc"], 6)
     s, a = _page("data/satellite/satqkd_check.json"), _record("satellite-satqkd-key-length-2026-11-28.json")
     assert s["check_a"]["meets"] is a["check_a"]["meets"] is True
     assert s["check_a"]["keyed_equal"] == s["check_a"]["rows_with_a_key"]
@@ -55,10 +56,10 @@ def test_the_figures_are_the_records() -> None:
     by = {(x["file"], x["dt_s"]): x["variants"] for x in c["check_b_double_prime"]["rows"]}
     for r in s["check_b_prime"]:
         v = by[(r["file"], r["half_window_s"])]
-        assert r["key_ratio"] == round(v["b_prime"]["key_ratio"], 4)
-        assert r["with_cap_key_ratio"] == round(v["a"]["key_ratio"], 4)
-        assert r["with_cap_and_satellite_statistics_key_ratio"] == round(v["b"]["key_ratio"], 4)
-        assert r["with_cap_statistics_and_slots_key_ratio"] == round(v["c"]["key_ratio"], 4)
+        assert r["key_ratio"] == round(v["b_prime"]["key_ratio"], 6)
+        assert r["with_cap_key_ratio"] == round(v["a"]["key_ratio"], 6)
+        assert r["with_cap_and_satellite_statistics_key_ratio"] == round(v["b"]["key_ratio"], 6)
+        assert r["with_cap_statistics_and_slots_key_ratio"] == round(v["c"]["key_ratio"], 6)
         assert v["a"]["cap_single_photon_errors"] and not v["b_prime"]["cap_single_photon_errors"]
         assert v["c"]["window"] == "satquma_slots" and v["c"]["deviation"] == "chernoff"
 
@@ -70,7 +71,7 @@ def test_the_busbra_card_carries_the_second_site() -> None:
     rec = _record("medical-breast-framing-normalisation-second-site-2026-11-28.json")["datasets"]["breast"]
     for m in page["models"]:
         w = rec["whole"][m["key"]]
-        assert m["breast_auc"] == round(w["auc"], 4) and m["breast_auc_ci95"] == [round(x, 4) for x in w["auc_ci95"]]
+        assert m["breast_auc"] == round(w["auc"], 6) and m["breast_auc_ci95"] == [round(x, 6) for x in w["auc_ci95"]]
     s2 = page["second_site"]
     assert s2["images"] == rec["images"] == 256 and s2["malignant"] == rec["malignant"]
     ck = rec["arm_s"]["ckks"]
@@ -88,10 +89,10 @@ def test_the_busbra_card_carries_the_crop_retraining() -> None:
     rec = _record("medical-busi-crop-students-2026-11-29.json")["students"]
     for k, v in page["students"].items():
         r = rec[k]
-        assert v["busbra_crops_auc_mean"] == round(r["over_seeds"]["busbra"]["mean"], 4)
-        assert v["breast_crops_auc_mean"] == round(r["over_seeds"]["breast"]["mean"], 4)
-        assert v["breastmnist_whole_frames_auc_mean"] == round(r["over_seeds"]["breastmnist_test"]["mean"], 4)
-        assert v["published_busbra_crops_auc"] == round(r["published_on_the_same_crops"]["busbra"]["auc"], 4)
+        assert v["busbra_crops_auc_mean"] == round(r["over_seeds"]["busbra"]["mean"], 6)
+        assert v["breast_crops_auc_mean"] == round(r["over_seeds"]["breast"]["mean"], 6)
+        assert v["breastmnist_whole_frames_auc_mean"] == round(r["over_seeds"]["breastmnist_test"]["mean"], 6)
+        assert v["published_busbra_crops_auc"] == round(r["published_on_the_same_crops"]["busbra"]["auc"], 6)
         assert v["criteria_held"] is all(r["criteria"].values())
     card = (REPO / "web" / "src" / "components" / "BusbraExternalCard.tsx").read_text(encoding="utf-8")
     assert "publish no licence" in card and "keeps its" in card
@@ -105,7 +106,7 @@ def test_the_pfcp_card_carries_the_audit_and_its_caveat() -> None:
     by_attack = {}
     for run, v in audit.items():
         share = v["app"]["attack_counter"]["share_non_zero_per_label"]
-        by_attack[run] = (round(share["Malicious"], 4), round(share["Normal"], 4))
+        by_attack[run] = (round(share["Malicious"], 6), round(share["Normal"], 6))
     seen = sorted((x["labels"]["attack_message_in_malicious"], x["labels"]["attack_message_in_normal"]) for x in page["days"])
     assert seen == sorted(by_attack.values())
     for x in page["days"]:
@@ -147,3 +148,19 @@ def test_each_card_reads_its_file_types_no_figure_and_sits_on_its_page() -> None
         assert not re.search(r"\b0\.\d{3,}\b", body), f"{card} types a figure"
         uses = re.findall(rf'usecase === "([a-z_]+)" && <{card} />', PAGE)
         assert uses == [page], (card, uses)
+
+
+def test_the_pfcp_datasets_file_credits_each_dataset_and_ships_no_packet() -> None:
+    """Batch 16, the owner's choice of 2026-11-29: three audited datasets, each credited with its own licence."""
+    f = _page("data/telecom/pfcp_datasets_audit.json")
+    assert set(f["attribution"]) == {"5g_attacks", "sage5gc", "ctd5g"}
+    assert {c["licence"] for c in f["attribution"].values()} == {"Apache-2.0", "MIT", "GPL-3.0-or-later"}
+    text = json.dumps(f)
+    assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", text), "an address in the page file"
+    assert (WEB / "public" / "data" / "telecom" / "pfcp_datasets_audit.json").stat().st_size < 8000
+    a, c = _record("telecom-5g-attacks-pfcp-2026-11-29.json"), _record("telecom-ctd5g-pfcp-structure-header-2026-11-29.json")
+    assert f["five_g_attacks"]["attack_packets_other_header"] == 0 == f["five_g_attacks"]["benign_packets_other_header"]
+    assert f["five_g_attacks"]["sage_split_auc_with_ip"]["iforest"] == round(
+        a["arm_p_packet_level"]["S-SAGE"]["feature_sets"]["F-SAGE"]["tests"]["test"]["iforest"]["auc"]["mean"], 6)
+    assert f["ctd5g"]["attacker_requests_with_mp"] == 0 and f["ctd5g"]["post_hoc"] is True
+    assert c["preregistration"]["post_hoc"] is True

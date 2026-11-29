@@ -31,6 +31,7 @@ import NiddCleanProtocolsCard from "../components/NiddCleanProtocolsCard";
 import BusbraExternalCard from "../components/BusbraExternalCard";
 import SatqkdCheckCard from "../components/SatqkdCheckCard";
 import PfcpHeldOutDayCard from "../components/PfcpHeldOutDayCard";
+import PfcpDatasetsAuditCard from "../components/PfcpDatasetsAuditCard";
 import type { FedHeartDpResult, FedHeartResult } from "../lib/clientFedHeart";
 import GenomicsDpCard, { type GenomicsDpArtifact } from "../components/GenomicsDpCard";
 import FinanceAccuracyCost from "../components/FinanceAccuracyCost";
@@ -366,6 +367,7 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "telecom_ids" && <NiddCleanProtocolsCard />}
       {/* Three checks against outside data (Round 86, batch 13): offline records, read from their page files. */}
       {usecase === "telecom_ids" && <PfcpHeldOutDayCard />}
+      {usecase === "telecom_ids" && <PfcpDatasetsAuditCard />}
 
       {artifacts?.verification?.plot ? (
         <div className="card">
