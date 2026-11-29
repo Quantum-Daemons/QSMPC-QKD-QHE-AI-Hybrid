@@ -76,13 +76,14 @@ def auc(score: np.ndarray, y: np.ndarray) -> float | None:
     """The AUC as the Mann-Whitney statistic: a positive above a negative counts one, a tie between them one half
     (midranks). Corrected on 2026-11-29: until then the ranks were ordinal with the positives first, so every tie
     counted against the positive and a score with many ties (a kNN distance of zero, a histogram's levels, a tree's
-    leaf) read low; references/auc-ties-correction-2026-11-29.md."""
+    leaf) read low; references/auc-ties-correction-2026-11-29.md. The scores are widened to float64 first: SciPy's
+    rankdata returns float32 ranks for float32 scores (a booster's probabilities), and their sum then rounds."""
     from scipy.stats import rankdata
 
     pos, neg = score[y == 1], score[y == 0]
     if not len(pos) or not len(neg):
         return None
-    ranks = rankdata(np.concatenate([pos, neg]), method="average")
+    ranks = rankdata(np.concatenate([pos, neg]).astype(np.float64), method="average")
     return float((ranks[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 

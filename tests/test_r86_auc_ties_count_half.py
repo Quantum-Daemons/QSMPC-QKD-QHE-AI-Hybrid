@@ -34,6 +34,18 @@ def test_a_tie_counts_one_half_as_in_scikit_learn():
     assert abs(H.auc(s, y) - roc_auc_score(y, s)) < 1e-12
 
 
+def test_float32_scores_count_exact_pairs():
+    """A booster's probabilities are float32; the AUC times the pairs is still a whole or half count of pairs."""
+    H = _helper()
+    rng = np.random.default_rng(2)
+    y = (rng.random(600) < 0.3).astype(int)
+    s = np.round(rng.random(600), 2).astype(np.float32)
+    pairs = int(y.sum()) * int((1 - y).sum())
+    got = H.auc(s, y) * pairs
+    assert abs(got * 2 - round(got * 2)) < 1e-9
+    assert abs(H.auc(s, y) - roc_auc_score(y, s.astype(np.float64))) < 1e-12
+
+
 def test_the_order_of_the_rows_does_not_move_it():
     H = _helper()
     rng = np.random.default_rng(1)
