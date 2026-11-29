@@ -780,14 +780,16 @@ re-run's figures, as the pre-registration says. One thing found on the way: the 
 thread count (L-BFGS-B stops by its relative-reduction test on a nearly flat objective; under four OpenBLAS threads it
 scored 0.9665), so the linear student's figures carry that much of the machine.
 
-#### Two more square networks against their pages' models, pre-registered (Round 86, batch 17)
+#### Four square networks against their pages' models, pre-registered (Round 86, batch 17)
 
 On the owner's choice of 2026-11-29 ("Freeze the four square-net drafts"), four drafts of 2026-11-28 were frozen
 unchanged but for their first paragraph, each against its page's current model with its own criteria and the same
 fidelity rule under CKKS (30 runs a parameter set with fresh keys, the largest logit error at most $`10^{-3}`$, no
-decision changed where the plaintext margin exceeds twice the error). Two run on the CPU and are measured below; the
-satellite forecaster student and the 5G-NIDD federation need the GPU, which is asked for separately. Each script holds
-its pre-registration's SHA-256 and was committed before either arm was fitted. Neither result changes a page.
+decision changed where the plaintext margin exceeds twice the error). Two ran on the CPU; the satellite forecaster
+student and the 5G-NIDD federation ran on the GPU on the owner's approval of the same day, one after the other, and
+their timed stages ran in fresh workers in headless Chrome on a quiet machine. Each script holds its pre-registration's
+SHA-256 and was committed before either arm was fitted. Every network holds under CKKS, and each fails one criterion of
+its own, so no result changes a page.
 
 - **The medical page's WDBC model**
   ([`references/medical-wdbc-square-network-preregistration.md`](../references/medical-wdbc-square-network-preregistration.md);
@@ -809,11 +811,42 @@ its pre-registration's SHA-256 and was committed before either arm was fitted. N
   seeds kept the last of the 500 epochs allowed. Under CKKS it holds (largest logit error $`7.2 \times 10^{-6}`$ under
   A2, $`2.2 \times 10^{-7}`$ under B, no decision changed, the smallest top-two plaintext margin 0.030). By the
   pre-registration the page keeps the linear student and its one-row path is not extended for a square network.
+- **The satellite page's encrypted forecaster**
+  ([`references/satellite-forecaster-square-student-preregistration.md`](../references/satellite-forecaster-square-student-preregistration.md);
+  `scripts/check_satellite_forecaster_square_student.py`, its timed stage `web/scripts/measure_satellite_square_browser.mjs`;
+  `docs/measurements/satellite-forecaster-square-student-2026-11-29.json`). ESA-ADB Mission1 channels 41 to 46, the
+  ridge's windows and selection: 6,984,219 unlabelled training windows with the Telemanom teacher's step-1 forecasts as
+  targets, the validation months to choose, the test half (7,363,910 rows) for every figure. The ridge refitted by its
+  own recipe is the published student exactly ($`\alpha = 10^{6}`$) and gives its record's figures: 22 of the 29
+  anomalies with no false alarm, event F0.5 0.9398, forecast MAE 0.2761 on the unlabelled windows. The square network
+  ($`48 \to 16 \to x^2 \to 6`$, Adam at $`10^{-3}`$, batch 4,096, at most 10 epochs, the epoch by validation MSE
+  against the teacher) finds 23 of the 29 with no false alarm in every one of seeds 1 to 5, as the teacher does, so
+  criterion 1 holds (mean event F0.5 0.9500); its mean forecast MAE is 0.2918 (0.2877 to 0.2964), above the ridge's
+  0.2761 plus 0.01, so criterion 2 fails. On the page's stretch (8,640 rows) under CKKS it holds (largest forecast
+  error $`7.7 \times 10^{-6}`$ under A2, $`2.7 \times 10^{-7}`$ under B, no flag changed in any run; it flags the same
+  69 rows as the ridge), and in a worker the stretch takes 3.0 s under A2 and 4.6 s under B against the page's ridge
+  path's 22.1 s, so criteria 3 and 4 hold. By the pre-registration the page keeps the ridge: the square network gains
+  the teacher's last event but forecasts worse than the student it would replace, though still better than the teacher
+  (0.3045) and persistence (0.3514).
+- **The 5G-NIDD federation card**
+  ([`references/telecom-nidd-federated-square-preregistration.md`](../references/telecom-nidd-federated-square-preregistration.md);
+  `scripts/check_telecom_nidd_federated_square.py`; `docs/measurements/telecom-nidd-federated-square-2026-11-29.json`).
+  P2 on F30, each station its capture file (312,741 and 341,295 fit rows), the square network federated for 30 rounds
+  of one Adam epoch at each station under the page's pairwise masks (fresh X25519 keys a seed; each of the 60 messages
+  of a seed equal to its plain sum, the weights to within $`2^{-20}`$ and the validation counts exactly; the largest
+  contribution 2.0 of the ring's 1,024). Its mean test FLamby metric over seeds 5 to 9 is 0.9893, within 0.005 of the
+  pooled square network's 0.9911, so criterion 1 holds; it is below the first station's own network (0.9899; the
+  second's 0.9883), so criterion 2 fails, as the linear federation's first station was its best arm too. Under CKKS on
+  the 2,048 flows the page ships it holds (largest logit error $`5.6 \times 10^{-4}`$ under A2, $`1.2 \times 10^{-5}`$
+  under B, no decision changed), the page's own code replays its last round bit for bit (2,569 of 2,569 coordinates)
+  and a worker takes 3.3 s under A2 and 6.8 s under B, so criteria 3 to 5 hold. By the pre-registration the card keeps
+  the linear federation.
 
-What the two say is narrow. Both datasets leave few errors to gain (WDBC's held-out part has 39 malignant rows; the
-synthetic QKD rows leave at most 7), so a square network's advantage here is within a few rows either way. Its CKKS
-fidelity is not the obstacle: under A2 both networks' largest logit errors are at least 90 times below the rule's
-$`10^{-3}`$.
+What the four say is narrow. WDBC and the synthetic QKD rows leave few errors to gain (WDBC's held-out part has 39
+malignant rows; the QKD rows leave at most 7), so there a square network's advantage is within a few rows either way;
+on the satellite and 5G-NIDD pages the margins are larger and each runs against a different criterion (the forecast
+error, the first station alone). CKKS fidelity is not the obstacle in any of the four: under A2 the largest errors are
+1.8 to 139 times below the rule's $`10^{-3}`$, under B more than 80 times.
 
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
