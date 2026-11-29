@@ -97,3 +97,39 @@ Table 2's means over 13 UCI datasets at 16-bit inputs, and the iDASH 2026 page n
 Withdrawn, so not cited: CipherGenome (arXiv:2609.35883), withdrawn by its authors on 2026-10-01 pending an
 institutional intellectual-property review.
 
+
+## Additions of 2026-11-29 (each read at its source that day)
+
+A third pass over the window, for works not yet cited, found three statements to change and the works below. The
+three are changed where they stand:
+
+- Microsoft SEAL is at 4.7.3 (2026-11-28; a BGV-only fix, issue #768), in `docs/development.md` and
+  `docs/threat-model.md`.
+- The QKD finite key is called a finite key by its named formula, not a composable one. Tupkary, Tan, Nahar, Kamin
+  and Luetkenhaus, *Rev. Mod. Phys.* **98**, 035003 (2026-09-08), find gaps in Lim et al. 2014 and Rusca et al. 2018 as
+  published (`docs/models-and-benchmarks.md`, The QKD key blocks).
+- The finance ceiling's best published figure (TCEE, below) waits for the owner's choice, since its split and model
+  class differ from those of the table the ceiling now cites.
+
+| Work | What it reports | Where it bears |
+|---|---|---|
+| Savvidi, Bilgi, Atasu and van Deursen, TCEE, arXiv:2610.29667v1 (2026-10-21), ACM ICAIF '26 | frozen Chronos-2 embeddings of each account's history on the edges; on HI-Small minority-class F1 $`77.88 \pm 1.34`$ and PR-AUC $`79.94 \pm 0.79`$ over five seeds (Table 2), on a 64/19/17 split (Table 1), where its Multi-GNN row scores 49.28 | the finance ceiling (0.7581, MEGA's Table 16) is no longer the best published HI-Small figure; a different split and setup |
+| Heijmans, Bilgi, Wang and Atasu, arXiv:2610.31718v1 (2026-10-22), LoG 2026 | learned edge-rewiring attacks cut Multi-GNN's PR-AUC on Small HI and LI by up to about a fifth; adversarial training helps | an evasion threat this project's compact GNN (distilled from Multi-PNA+EU) is not evaluated against |
+| Google, HEIR demos (blog of 2026-08-14; code exported 2026-08-11, Apache-2.0) | a three-layer MLP fraud detector and a KitNET network-anomaly detector compiled to CKKS, on Lattigo and OpenFHE, server-side | an industry toolchain now ships an encrypted MLP fraud detector and an encrypted Kitsune, still not a production service |
+| Das, Azad and Saxena, IACR ePrint 2026/2464 | of 1,891 candidate pairs among 62 private-transformer systems, one is directly comparable under shared assumptions | supports the pages' "not on one scale, not ranked" |
+| Perez et al., SecAgg++, IACR ePrint 2026/2497, AISec 2026; Azimi, Pilaram and Mohajeri, PQ-DVSA, IACR ePrint 2026/2394 | post-quantum masked aggregation with dropout recovery; PQ-DVSA also verifies the server's result | the two residuals `docs/threat-model.md` names for the masks (X25519 seeds alone; no dropout recovery) now have citable routes |
+| Dona, Brunner, Troyano Olivas, Fung, Peev and Iacca, arXiv:2610.06420v1 (2026-10-05) | pairwise masks keyed by a continuous-variable QKD testbed (about 5 kbit/s) for federated learning on NIH ChestX-ray14 | the nearest real-QKD demonstration of this project's QKD-keyed aggregation, whose QKD leg is simulated |
+| Morona-Minguez, Perez-Gonzalez and Pedrouzo-Ulloa, arXiv:2609.01945v1; Kook, Kang and Lee, ePrint 2026/2897; Li, Hong and Wei, ePrint 2026/2675 | multi-secret-key averaging that cancels the noise at decryption; dealer-free threshold-CKKS aggregation for fixed cohorts; noise cleaning for asynchronous threshold CKKS in OpenFHE | alternatives to the exponential flooding of `threshold-noise-flooding.md` |
+| Liu, Rosulek and Trieu, ePrint 2026/1985, ACM CCS 2026; Li, Wang and Zhang, Beasley, ePrint 2026/2010; Shin et al., Shifting Dark Matter, ePrint 2026/2928 | small-set PSI from ML-KEM and Keccak; a lattice-based verifiable OPRF prototype; a two-query key recovery on a post-quantum OPRF of IEEE S&P 2026, at about $`2^{67}`$ work against a claimed 128 bits | the post-quantum OPRF residual of the PSI now names two candidates and rules out a third |
+| Fu and Wang, arXiv:2608.27766v1 (2026-08-27) | sampling noise and then scaling it confines it to a sparse set; attacks on two multi-party DP systems succeed almost always | a reason for the page's exact discrete-Gaussian sampler, which scales the counts, not the noise |
+| Haener et al., arXiv:2609.05625v1 (2026-09-04) | a 256-bit elliptic-curve discrete logarithm in about 26 days on about 19,400 physical trapped-ion qubits | missing from the value page's 2026 resource estimates |
+| Saad, Toufah and El Hafidi, arXiv:2611.32942v1 (2026-11-24) | on WDBC with selection inside the training data an 8-qubit fidelity kernel trails the selected classical model; best-of-30 seeds adds 0.021 on BreastMNIST | supports `qcnn-vs-published-wdbc.md` and the pages' disclosures of seed selection |
+| CISA, ASD's ACSC and NSA, "Post-Quantum Questions to Ask Your Vendors" (2026-11-05; ACSC's first edition 2026-07-16) | asks a vendor for a CBOM or equivalent inventory and for evidence of validation or independent scrutiny of its cryptographic libraries | an outside reference for the CBOM page; the ACVP and Wycheproof checks are evidence of the second kind for ML-DSA and ML-KEM, and nothing comparable exists for node-seal's CKKS |
+| Deng et al., FVQKD, arXiv:2610.30645v2 (2026-10-27) | a machine-checked proof of composable finite-key BB84 in the Tomamichel et al. 2012 setting | the finite-key residual of `docs/findings.md` |
+| Zhong et al., arXiv:2610.16128v1 (2026-10-12) | a breast-ultrasound model trained on 9,941 patients from 20 datasets, generalising across 14 test sets | a contrast for the BUS-BRA and BrEaST cards, at a scale this project does not train |
+
+Checked and unchanged on 2026-11-29: node-seal 7.0.0, OpenFHE 1.6.1, Lattigo v6.2.0, @noble/post-quantum 0.7.1,
+@noble/curves 2.4.0, Pyodide 314.0.8, marimo 0.26.0, liboqs 0.16.0, CycloneDX 1.7.2 and scikit-learn 1.9.1 are the
+latest; no FIPS 206 draft is listed. Outside the window but relevant: Bossuat et al., "Security Guidelines for
+Implementing Homomorphic Encryption", IACR CiC 1(4), 2024, carries more recent security tables than the Standard
+v1.1 the parameter check holds the sets to; checking the sets against it is a follow-up.
