@@ -890,6 +890,42 @@ Three follow-ups ran the same day, each pre-registered and frozen before any of 
   normal-only arms rank as they do; whether their labels are swapped or the attack's messages lie elsewhere is not
   resolved here, and the held-out-day figures for those days are read with that caveat.
 
+Three more ran in batch 14, on the owner's choices of 2026-11-29, each pre-registered and frozen before any model was
+fitted on its data:
+
+- **The two BreastMNIST students retrained on BUSI's lesion crops**
+  ([`references/medical-busi-crop-students-preregistration.md`](../references/medical-busi-crop-students-preregistration.md);
+  `docs/measurements/medical-busi-crop-students-2026-11-29.json`; data card
+  [`references/medical-busi-data-card.md`](../references/medical-busi-data-card.md)). BUSI's 647 benign and malignant
+  images were de-duplicated by a difference hash before an 80/20 split by image (558 kept), and each student's
+  architecture was trained by its published recipe on ground-truth labels, five seeds on the CPU. Over the seeds, the
+  CKKS student scores 0.739 on BUS-BRA's lesion crops and 0.648 on BrEaST's, against 0.545 and 0.570 for the published
+  student on the same crops, and the square student 0.754 and 0.690 against 0.556 and 0.627; each export seed's CKKS
+  path meets the page's rule on every BrEaST crop, so all three pre-registered criteria hold. On BreastMNIST's whole
+  frames they fall to 0.599 and 0.563, so the page keeps its whole-frame students. BUSI's authors publish no licence;
+  the two retrained students are staged privately on the Hub (`models/busi_crop_students_hub.json`), and making them
+  public is the owner's decision.
+- **PFCP detection on 5G-Attacks**
+  ([`references/telecom-5g-attacks-pfcp-preregistration.md`](../references/telecom-5g-attacks-pfcp-preregistration.md);
+  `docs/measurements/telecom-5g-attacks-pfcp-2026-11-29.json`). The audit finds the dataset's labelling artifact: every
+  flood, deletion, modification and PDN-fault packet carries a 28-byte IP header (the attack tool's options) and every
+  benign packet a 20-byte one. On SAGE-5GC's packet-level split (arXiv:2602.03596, ITASEC 2026) with its feature
+  policy, normal-only IForest scores AUC 0.919 and HBOS 0.832, below the 0.966 and 0.996 SAGE-5GC reports; without the
+  four IP fields 0.899 and 0.721, and on captures never seen the figures are similar. Per class the flood ranks above
+  benign but at most half of it is flagged, the session deletion ranks below benign under every detector, and the PDN
+  fault and Restoration-TEID are found best. At flow level, most malicious windows hold one PDN or TEID packet; the
+  K3Y-trained detectors' ranks are in the record.
+- **PFCP detection on CTD5G**
+  ([`references/telecom-ctd5g-pfcp-preregistration.md`](../references/telecom-ctd5g-pfcp-preregistration.md);
+  `docs/measurements/telecom-ctd5g-pfcp-2026-11-29.json`), its labels re-derived from its own marker packets by the
+  authors' published algorithm, re-implemented and read by the repository's pcap reader (`scripts/pcap_lite.py`): no
+  attack packet in the nine benign-only captures, and 9,800 to 19,994 attack PFCP packets in each mixed one. Fitted on
+  eight benign captures with no address or port among the inputs, kNN on message structure alone scores AUC 0.995 to
+  0.998 on the four unseen mixed captures at a false-positive rate of 0.3 to 0.9 percent, finding every flood packet and
+  half of the modification and SEID-fuzzing packets; adding recent message rates finds more of those (0.73 to 0.99) at a
+  false-positive rate of 23 to 30 percent. That message structure alone separates the floods may reflect the
+  generator's own message templates rather than floods in general (an inference, not tested here).
+
 None of these changes the page; whether a card shows any of them is the owner's choice.
 
 #### The finance QCNN on AMLworld, pre-registered, and on the page since Round 86's batch 6
