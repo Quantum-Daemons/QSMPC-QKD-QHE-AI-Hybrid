@@ -1032,6 +1032,10 @@
   "4_fidelity_from_run_to_run": {
    "A2": true,
    "B": true
+  },
+  "5_fit_for_the_page": {
+   "A2": true,
+   "B": true
   }
  },
  "environment": {
@@ -1065,6 +1069,302 @@
     "runs_over_limit": 0,
     "decisions_changed_beyond_twice_the_error": 0,
     "decisions_differ_any_margin": 0
+   }
+  }
+ },
+ "page": {
+  "replay": {
+   "coordinates": 2569,
+   "bitExact": 2569,
+   "publicKeys": [
+    "1138b91535bbca1b",
+    "a0fe9c46a72dc13e"
+   ]
+  },
+  "browser": {
+   "browser": "Chrome/157.0.8103.78",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "runs_per_set": 3,
+   "budget_ms": 30000,
+   "sets": {
+    "A2": {
+     "runs": [
+      {
+       "ok": true,
+       "set": "A2",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 3303.6949999928474,
+       "scale_ms": 3.090000033378601,
+       "key_ms": 274.43000000715256,
+       "key_bytes": 3277429,
+       "per_block": {
+        "rows": 4096,
+        "encrypt_ms": 148.3049999475479,
+        "evaluate_ms": 2856.0050000548363,
+        "decrypt_ms": 3.9700000286102295,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 15732030,
+         "output": 1180665
+        }
+       },
+       "max_abs_error": 0.00030645629158243537,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 50331648,
+       "load_average_before": [
+        1.02,
+        1.91,
+        2.04
+       ]
+      },
+      {
+       "ok": true,
+       "set": "A2",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 3324.1299999952316,
+       "scale_ms": 2.25,
+       "key_ms": 275.7800000309944,
+       "key_bytes": 3277429,
+       "per_block": {
+        "rows": 4096,
+        "encrypt_ms": 148.8299999833107,
+        "evaluate_ms": 2869.0550000071526,
+        "decrypt_ms": 3.974999964237213,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 15732030,
+         "output": 1180665
+        }
+       },
+       "max_abs_error": 0.00025251356237276923,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 50331648,
+       "load_average_before": [
+        1.1,
+        1.91,
+        2.04
+       ]
+      },
+      {
+       "ok": true,
+       "set": "A2",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 3285.735000014305,
+       "scale_ms": 1.8549999594688416,
+       "key_ms": 272.16000002622604,
+       "key_bytes": 3277429,
+       "per_block": {
+        "rows": 4096,
+        "encrypt_ms": 147.44999998807907,
+        "evaluate_ms": 2841.3450000286102,
+        "decrypt_ms": 4.0450000166893005,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 15732030,
+         "output": 1180665
+        }
+       },
+       "max_abs_error": 0.00022631396632277756,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 50331648,
+       "load_average_before": [
+        1.09,
+        1.89,
+        2.03
+       ]
+      }
+     ],
+     "slowest_total_ms": 3324.1299999952316,
+     "largest_wasm_memory_bytes": 50331648,
+     "within_budget": true
+    },
+    "B": {
+     "runs": [
+      {
+       "ok": true,
+       "set": "B",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 6800.935000002384,
+       "scale_ms": 1.8550000190734863,
+       "key_ms": 532.4800000190735,
+       "key_bytes": 6554229,
+       "per_block": {
+        "rows": 8192,
+        "encrypt_ms": 306.5149999856949,
+        "evaluate_ms": 5929.005000054836,
+        "decrypt_ms": 8.98499995470047,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 31460670,
+         "output": 2360313
+        }
+       },
+       "max_abs_error": 7.424329851346556e-06,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 87097344,
+       "load_average_before": [
+        1.09,
+        1.89,
+        2.03
+       ]
+      },
+      {
+       "ok": true,
+       "set": "B",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 6833.040000021458,
+       "scale_ms": 1.6949999928474426,
+       "key_ms": 536.3199999928474,
+       "key_bytes": 6554229,
+       "per_block": {
+        "rows": 8192,
+        "encrypt_ms": 310.16000002622604,
+        "evaluate_ms": 5956.004999995232,
+        "decrypt_ms": 9.150000035762787,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 31460670,
+         "output": 2360313
+        }
+       },
+       "max_abs_error": 5.744877853430808e-06,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 87097344,
+       "load_average_before": [
+        1.08,
+        1.86,
+        2.02
+       ]
+      },
+      {
+       "ok": true,
+       "set": "B",
+       "rows": 2048,
+       "blocks": 1,
+       "total_ms": 6795.760000050068,
+       "scale_ms": 2.2649999856948853,
+       "key_ms": 534.5149999856949,
+       "key_bytes": 6554229,
+       "per_block": {
+        "rows": 8192,
+        "encrypt_ms": 305.1899999976158,
+        "evaluate_ms": 5925.175000011921,
+        "decrypt_ms": 8.974999964237213,
+        "ciphertexts": {
+         "input": 30,
+         "output": 9
+        },
+        "bytes": {
+         "input": 31460670,
+         "output": 2360313
+        }
+       },
+       "max_abs_error": 6.09926792094484e-06,
+       "decisions_differ": 0,
+       "flagged_decrypted": null,
+       "decided_counts": [
+        431,
+        312,
+        3,
+        21,
+        44,
+        154,
+        44,
+        1002,
+        37
+       ],
+       "wasm_memory_bytes": 87097344,
+       "load_average_before": [
+        1.07,
+        1.85,
+        2.01
+       ]
+      }
+     ],
+     "slowest_total_ms": 6833.040000021458,
+     "largest_wasm_memory_bytes": 87097344,
+     "within_budget": true
+    }
    }
   }
  }

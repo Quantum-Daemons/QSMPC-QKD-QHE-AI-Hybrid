@@ -235,7 +235,11 @@
  "criteria": {
   "1_events": true,
   "2_forecast": false,
-  "3_fidelity_from_run_to_run": true
+  "3_fidelity_from_run_to_run": true,
+  "4_page": {
+   "A2": true,
+   "B": true
+  }
  },
  "environment": {
   "python": "3.12.15",
@@ -702,5 +706,185 @@
     ]
    }
   }
+ },
+ "browser": {
+  "browser": "Chrome/157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "runs": 3,
+  "budget": {
+   "times_the_ridge": 3.0,
+   "wasm_memory_bytes": 1500000000.0
+  },
+  "ridge": {
+   "runs": [
+    {
+     "ok": true,
+     "kind": "ridge",
+     "rows": 8640,
+     "ciphertexts": 135,
+     "total_ms": 22194.75499999523,
+     "fhe_ms": 21392.75500023365,
+     "max_abs_error": 1.3788982178297715e-09,
+     "wasm_memory_bytes": 60424192,
+     "load_average_before": [
+      1.08,
+      2.02,
+      2.07
+     ]
+    },
+    {
+     "ok": true,
+     "kind": "ridge",
+     "rows": 8640,
+     "ciphertexts": 135,
+     "total_ms": 21878.474999964237,
+     "fhe_ms": 21078.77499985695,
+     "max_abs_error": 1.4407832704677048e-09,
+     "wasm_memory_bytes": 60424192,
+     "load_average_before": [
+      1.48,
+      2.03,
+      2.07
+     ]
+    },
+    {
+     "ok": true,
+     "kind": "ridge",
+     "rows": 8640,
+     "ciphertexts": 135,
+     "total_ms": 22087.350000023842,
+     "fhe_ms": 21288.594999730587,
+     "max_abs_error": 1.507688973667598e-09,
+     "wasm_memory_bytes": 60424192,
+     "load_average_before": [
+      3.22,
+      2.39,
+      2.19
+     ]
+    }
+   ],
+   "median_total_ms": 22087.350000023842
+  },
+  "square": {
+   "A2": {
+    "runs": [
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "A2",
+      "rows": 8640,
+      "blocks": 3,
+      "total_ms": 3007.689999997616,
+      "key_ms": 274.59500002861023,
+      "key_bytes": 3277429,
+      "max_abs_error": 2.666414017582497e-06,
+      "wasm_memory_bytes": 125435904,
+      "load_average_before": [
+       2.72,
+       2.33,
+       2.17
+      ]
+     },
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "A2",
+      "rows": 8640,
+      "blocks": 3,
+      "total_ms": 2995.699999988079,
+      "key_ms": 275.1850000023842,
+      "key_bytes": 3277429,
+      "max_abs_error": 7.444393190780829e-06,
+      "wasm_memory_bytes": 125435904,
+      "load_average_before": [
+       2.58,
+       2.31,
+       2.17
+      ]
+     },
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "A2",
+      "rows": 8640,
+      "blocks": 3,
+      "total_ms": 2986.6949999928474,
+      "key_ms": 273.96499997377396,
+      "key_bytes": 3277429,
+      "max_abs_error": 4.822825950157039e-06,
+      "wasm_memory_bytes": 125435904,
+      "load_average_before": [
+       2.46,
+       2.28,
+       2.16
+      ]
+     }
+    ],
+    "slowest_total_ms": 3007.689999997616,
+    "largest_wasm_memory_bytes": 125435904,
+    "slowest_over_ridge": 0.1361725150366327,
+    "criterion_4": true
+   },
+   "B": {
+    "runs": [
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "B",
+      "rows": 8640,
+      "blocks": 2,
+      "total_ms": 4632.069999992847,
+      "key_ms": 533.9950000047684,
+      "key_bytes": 6554229,
+      "max_abs_error": 1.0273874195831922e-07,
+      "wasm_memory_bytes": 180682752,
+      "load_average_before": [
+       2.46,
+       2.28,
+       2.16
+      ]
+     },
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "B",
+      "rows": 8640,
+      "blocks": 2,
+      "total_ms": 4637.25,
+      "key_ms": 556.089999973774,
+      "key_bytes": 6554229,
+      "max_abs_error": 1.9768220482774268e-07,
+      "wasm_memory_bytes": 180682752,
+      "load_average_before": [
+       2.34,
+       2.26,
+       2.15
+      ]
+     },
+     {
+      "ok": true,
+      "kind": "square",
+      "set": "B",
+      "rows": 8640,
+      "blocks": 2,
+      "total_ms": 4628.639999985695,
+      "key_ms": 533.3600000143051,
+      "key_bytes": 6554229,
+      "max_abs_error": 9.74233693717963e-08,
+      "wasm_memory_bytes": 180682752,
+      "load_average_before": [
+       2.23,
+       2.24,
+       2.15
+      ]
+     }
+    ],
+    "slowest_total_ms": 4637.25,
+    "largest_wasm_memory_bytes": 180682752,
+    "slowest_over_ridge": 0.2099504920234883,
+    "criterion_4": true
+   }
+  },
+  "machine": "x86_64, 20 logical cores, headless, no other job"
  }
 }
