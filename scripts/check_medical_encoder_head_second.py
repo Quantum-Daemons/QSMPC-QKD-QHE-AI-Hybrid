@@ -425,7 +425,7 @@ def stage_control(work: Path) -> int:
             cfg=train.TrainConfig(epochs=120, batch_size=32, lr=2e-3, patience=25, seed=seed),
             out_dir=work / f"control_seed{seed}", extra_manifest={"role": f"control refit, seed {seed}"})
         model.load_state_dict(load_file(res.checkpoint))
-        model.eval()
+        model.cpu().eval()                  # the trainer leaves it on the GPU; the scores are taken on the CPU
         with torch.no_grad():
             lv = model(torch.tensor(x14["val"])).numpy()
             lt = model(torch.tensor(x14["test"])).numpy()
