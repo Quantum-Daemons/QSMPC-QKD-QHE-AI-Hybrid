@@ -332,6 +332,14 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   them out moves the teacher's AUC from 0.9146 to 0.9134 and the page's square student's from 0.8198 to 0.8219, so the
   published figures stand. Recommendation: a new BreastMNIST comparison is judged on the 104 images without one, which
   the owner chose for the next pre-registration, and the figure on all 156 is reported beside it.
+- **A small client encoder fitted to the teacher's features nearly closes the medical page's gap (2026-11-30).** Under
+  the second pre-registration, judged on the 104 BreastMNIST test images without a near-duplicate, a 1.2 M-parameter
+  CNN fitted to the teacher's pooled features by function matching scores 0.9091 over five seeds with a square head
+  under CKKS (R1b), against 0.8393 for the refitted fully encrypted square student and 0.9134 for the teacher; the
+  paired DeLong test survives Holm's correction (`docs/measurements/medical-encoder-head-second-2026-11-30.json`). The
+  label-free routes stay near the control (SimCLR 0.8425, its distillation 0.8373). Recommendation: the page says the
+  encoder is teacher-guided and runs in the clear on the client, only the head under CKKS, and that public weights let
+  a client reach the same decision unencrypted.
 - **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
   malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
   record now gives each pair's range beside it, every other figure unchanged

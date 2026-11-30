@@ -875,9 +875,43 @@ epoch kept, 199).
 - **The representation limits it, not the head.** The same head on the teacher's 512 pooled features (the reference,
   never for the page, since a client running the teacher's layers already holds its decision) scores a mean test AUC
   of 0.9005, from 0.8802 to 0.9105.
-- **No page changes.** By the owner's instruction of 2026-11-30, written into the pre-registration, the page does not
-  simply keep its students on this failure: methods that address it are looked for in the 2026 literature and practice,
-  read at their sources, and proposed to the owner, and a method the owner chooses is pre-registered anew.
+- **No page changes on this result.** By the owner's instruction of 2026-11-30, written into the pre-registration, the
+  page did not simply keep its students: two searches read at source
+  ([`references/medical-encoder-head-improvements-2026-11.md`](../references/medical-encoder-head-improvements-2026-11.md))
+  led to the second pre-registration below, which the owner chose.
+
+#### Four client encoders against the square student, judged without near-duplicates (Round 86, batch 19)
+
+On the owner's choices of 2026-11-30, frozen after the owner read it
+([`references/medical-encoder-head-second-preregistration.md`](../references/medical-encoder-head-second-preregistration.md);
+`scripts/check_medical_encoder_head_second.py`; `docs/measurements/medical-encoder-head-second-2026-11-30.json`). The
+arms are judged on the 104 test images without a near-duplicate (36 malignant; the next section). Criterion 1 needs
+two things against the refitted square student: a mean over five seeds of at least its mean plus one Hanley and McNeil
+standard error ($`0.8393 + 0.0448 = 0.8841`$), and a one-sided paired DeLong test of the exported seeds rejected by
+Holm's procedure at 0.05 over the four arms. Two fixes to the script came before any arm was fitted: the control scored
+on the CPU after its trainer, and TF32 off in the arms' stages, which brought the teacher's PyTorch features within
+$`10^{-4}`$ of its graph's ($`8.3 \times 10^{-5}`$; $`1.2 \times 10^{-2}`$ with TF32).
+
+| Arm | Encoder and head | Mean test AUC, judging set | All 156 | Paired DeLong p (Holm) | Criterion 1 |
+|---|---|---|---|---|---|
+| R1a | a 1.2 M-parameter CNN fitted to the teacher's pooled features by function matching; the teacher's own classifier as one affine head (depth 1) | 0.9043 | 0.9072 | 0.0033 (0.0133) | holds |
+| R1b | the same encoders; a square head on the teacher's soft labels | 0.9091 | 0.9106 | 0.0035 (0.0133) | holds |
+| R2 | a label-free SimCLR ResNet-18 at 64 px on the unlabelled breast pool; square head | 0.8425 | 0.8434 | 0.592 | fails |
+| R3 | R2 distilled without labels into the small CNN; square head | 0.8373 | 0.8415 | 0.089 | fails |
+| R2g, reported | R2 on the breast and general pools | 0.8582 | 0.8513 | 0.126 | not judged |
+
+- **Against the teacher.** The teacher scores 0.9134 on the judging set; R1b's exported seed agrees with its decisions
+  on 93% of the 104 images, and its lead over the control's exported seed is 0.0952 (standard error 0.0353).
+- **The label-free routes stay at the control's level**, as the searches expected for a network this small on this
+  little data; R3's student aligned poorly with R2's standardised features (cosine loss 0.88 to 0.92).
+- **Criteria 2 to 5 hold for all four.**
+  - Over 30 runs a set with fresh keys, R1b's largest logit error is $`3.3 \times 10^{-6}`$ under A2 and
+    $`1.2 \times 10^{-7}`$ under B, and R1a's $`2.1 \times 10^{-8}`$ on the page's linear path; no decision changed.
+  - In a fresh worker, onnxruntime-web on one thread, over the 156 test images, R1b takes 4.2 s and 0.105 GB under A2
+    and 7.5 s and 0.217 GB under B, from a 4.7 MB encoder; R1a takes 1.6 s; R2's 44.7 MB encoder 13.1 s and 25.2 s.
+- **The page's choice by the pre-registered rule is R1b**, the passing arm of the higher mean validation AUC (0.9612
+  against R1a's 0.9584). On the owner's choice of 2026-11-30 it goes to the Hub, privately first, and to the medical
+  page, labelled a teacher-guided encoder; R1a is reported only.
 
 #### BreastMNIST's test images with a near-duplicate among the seen images (Round 86, batch 19)
 

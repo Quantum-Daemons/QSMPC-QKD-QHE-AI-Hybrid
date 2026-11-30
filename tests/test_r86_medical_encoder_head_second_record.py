@@ -111,3 +111,21 @@ def test_criteria_4_and_5_follow_from_the_runs_and_the_page_choice_from_the_rule
             passing.append((arm, r["arms"][arm]["mean_val_auc"], 0 if arm != "R2" else 1))
     passing.sort(key=lambda t: (-t[1], t[2]))
     assert r["page_choice"]["chosen"] == (passing[0][0] if passing else None)
+
+
+def test_the_docs_figures_are_the_records() -> None:
+    r = _record()
+    doc = (REPO / "docs" / "models-and-benchmarks.md").read_text()
+    c = r["control"]
+    figures = [f"{c['mean_test_auc_judging']:.4f}", f"{c['margin_hanley_mcneil']:.4f}", f"{c['threshold']:.4f}",
+               f"{r['teacher']['test_auc_judging']:.4f}"]
+    for arm in (*JUDGED, "R2g"):
+        a = r["arms"][arm]
+        figures += [f"{a['mean_test_auc_judging']:.4f}", f"{a['mean_test_auc_all_156']:.4f}"]
+    for arm in ("R1a", "R1b"):
+        figures.append(f"{r['arms'][arm]['paired_delong_vs_control']['p_one_sided']:.4f}")
+    figures.append(f"{r['arms']['R1b']['mean_val_auc']:.4f}")
+    figures.append(f"{r['arms']['R1a']['mean_val_auc']:.4f}")
+    for f in figures:
+        assert f in doc, f
+    assert r["page_choice"]["chosen"] == "R1b"
