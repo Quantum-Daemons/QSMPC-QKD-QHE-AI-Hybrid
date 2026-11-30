@@ -144,7 +144,7 @@ On the owner's choices of 2026-11-22 (the CPU phase first; GPU jobs asked one by
   accounting and proves nothing more; the gap at the sampled DP-SGD is the paper's own finding for one-run audits.
 - **Reconstruction by an informed adversary, the OPS-SAT student** (`reconstruction-opssat-student-2026-11-23.json`):
   from the published preprocessing mean, every one of the 1,594 training records within 0.1 percent (median
-  relative error 7.1e-05); from the weights solved to the optimum, 98.93 percent within 10 percent and
+  relative error $`7.1 \times 10^{-5}`$); from the weights solved to the optimum, 98.93 percent within 10 percent and
   89.40 percent within 1; from the weights as the trainer's solver left them, 2.26 percent within 10. The
   preprocessing a CKKS client needs is a release of training statistics, and a model on private data would need them
   and its weights computed under differential privacy; this telemetry is public, so it shows the mechanism.

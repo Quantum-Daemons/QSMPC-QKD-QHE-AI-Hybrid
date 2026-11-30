@@ -6,7 +6,7 @@
 >
 > The measurement found a third thing that neither side of the argument had considered:
 > **`fit_platt` is being handed a probability, not a log-odds.** Platt's sigmoid is linear in its
-> argument, 90% of this teacher's scores lie below 1e-4, and the fitted map therefore returns the
+> argument, 90% of this teacher's scores lie below $`10^{-4}`$, and the fitted map therefore returns the
 > single constant **0.00090148** for nine of ten deciles. The shipped arm is not Platt scaling
 > losing to isotonic; it is Platt scaling applied to the wrong argument.
 >
