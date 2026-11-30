@@ -176,4 +176,11 @@ On 2026-11-30 (panel), the owner is considering the recommended pre-registration
 heads' recipe) and asked first for a wider search: related fields and the latest unsupervised methods, each
 fact-checked at its source, with large-scale checks on the development machine where a method needs them. The owner
 approved downloading BUS-UCLM for unlabelled pretraining, and chose to hold batch 19's pull request until the new
-pre-registration's results, so that one pull request carries both. PENDING: the wider search and a new proposal.
+pre-registration's results, so that one pull request carries both.
+
+After the second search (the section above), on the same day (panel): R1a, R1b, R2 and R3 are judged and R2g reported;
+MedMNIST+ BreastMNIST at 64 px, BUSI_WHU v3, Rodrigues 2017 and the six general-ultrasound sets are downloaded; R1a may
+go on the page if it passes, saying what it is; and the arms are judged on the 104 test images without a near-duplicate
+(the owner chose this over the 156 recommended). Having read the draft, the owner had it frozen with criterion 1(b), the
+paired DeLong test under Holm, judged, and approved the GPU job:
+[`medical-encoder-head-second-preregistration.md`](medical-encoder-head-second-preregistration.md).
