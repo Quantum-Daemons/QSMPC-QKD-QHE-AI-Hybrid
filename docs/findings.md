@@ -318,6 +318,14 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   Recommendation: no page says a square network is better than its model; the satellite network's extra event is
   reported beside its larger forecast error, and the federation card keeps saying that the first station's own model
   is the best arm.
+- **An unlabelled autoencoder's latent does not bring the medical page closer to its teacher (2026-11-30).**
+  Pre-registered and run on the GPU: a 64-value latent learnt by reconstruction from the 546 training images, with a
+  square head under CKKS, scores a mean test AUC of 0.8326 over five seeds against the page's fully encrypted square
+  student's 0.8435, where the threshold was 0.8875, so criterion 1 fails; it holds under CKKS, A2 and B, and runs in
+  1.93 s and 3.79 s in a fresh worker (`docs/measurements/medical-encoder-head-2026-11-30.json`). The same head on the
+  teacher's own 512 pooled features scores 0.9005, so the representation, not the head, is what falls short.
+  Recommendation: per the owner's instruction, the page does not fall back without a search for a fix: a method that
+  addresses the representation is proposed to the owner and pre-registered anew before any fit.
 - **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
   malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
   record now gives each pair's range beside it, every other figure unchanged

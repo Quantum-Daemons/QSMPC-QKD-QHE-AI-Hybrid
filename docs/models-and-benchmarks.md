@@ -851,6 +851,34 @@ on the satellite and 5G-NIDD pages the margins are larger and each runs against 
 error, the first station alone). CKKS fidelity is not the obstacle in any of the four: under A2 the largest errors are
 1.8 to 139 times below the rule's $`10^{-3}`$, under B more than 80 times.
 
+#### A client-side encoder with an encrypted square head for the medical page, pre-registered (Round 86, batch 19)
+
+On the owner's choice of 2026-11-30 (the square head as written, the GPU approved), the draft of 2026-11-29 was frozen
+([`references/medical-encoder-head-preregistration.md`](../references/medical-encoder-head-preregistration.md);
+`scripts/check_medical_encoder_head.py`; `docs/measurements/medical-encoder-head-2026-11-30.json`), its script holding
+the SHA-256 and committed before any arm was fitted. The candidate is a small convolutional autoencoder trained on the
+546 training images without labels, a latent of 64 values the client computes under onnxruntime-web, and a square head
+(64 to 16, $`x^2`$, 16 to 2) under CKKS, trained on the teacher's labels by the page's square-student recipe. The
+encoder's validation reconstruction error was nearly flat at its 200-epoch cap (0.0106 at epoch 150, 0.0103 at the
+epoch kept, 199).
+
+- **The control reproduces its record.** The page's square student refitted by its own trainer gives every seed's
+  recorded test AUC, the exported seed 2 at 0.819758; its mean over seeds 1 to 5 is 0.8435.
+- **Criterion 1 fails.** The candidate's test AUCs over seeds 1 to 5 are 0.8360, 0.8454, 0.8377, 0.8137 and 0.8303, a
+  mean of 0.8326: below the control's mean, let alone the threshold of 0.8875 (the control's mean plus 0.044, one
+  standard error of this test split).
+- **Criteria 2 to 5 hold.** Every seed scores above 0.60 and predicts both classes; the latent fits 4,096 slots; over
+  30 runs a set with fresh keys the largest logit error is $`4.7 \times 10^{-6}`$ under A2 and $`1.3 \times 10^{-7}`$
+  under B, no decision changed; in a fresh worker, onnxruntime-web on one thread, the slowest of three runs over the
+  156 test images takes 1.93 s and 0.060 GB under A2 and 3.79 s and 0.125 GB under B, the latents within
+  $`10^{-6}`$ of Python's.
+- **The representation limits it, not the head.** The same head on the teacher's 512 pooled features (the reference,
+  never for the page, since a client running the teacher's layers already holds its decision) scores a mean test AUC
+  of 0.9005, from 0.8802 to 0.9105.
+- **No page changes.** By the owner's instruction of 2026-11-30, written into the pre-registration, the page does not
+  simply keep its students on this failure: methods that address it are looked for in the 2026 literature and practice,
+  read at their sources, and proposed to the owner, and a method the owner chooses is pre-registered anew.
+
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
 On the owner's choices of 2026-11-28 (each dataset downloaded on approval, its check pre-registered after an EDA of its
