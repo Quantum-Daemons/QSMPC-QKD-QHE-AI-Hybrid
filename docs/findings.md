@@ -291,7 +291,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
 - **The same 9 sets are inside the 2025 security guidelines' table (2026-11-30).** Bossuat et al., IACR Communications
   in Cryptology 1(4), Table 5.2 (classical, RC.MATZOV, $`q = PQ`$, ternary secret): 214 bits at $`N = 8192`$ and 430 at
   $`N = 16384`$, read on the CiC PDF. The tightest sets are 12 bits under it
-  (`docs/measurements/he-parameter-sets-2026-11-30.json`). The paper gives no quantum table, so the Standard's
+  (`docs/measurements/he-parameter-sets-2026-11-30.json`, 25 places with the medical client encoder's head). The paper
+  gives no quantum table, so the Standard's
   post-quantum column stays the stricter test; the check and the CBOM test now apply both.
 - **Three figures on two cards were one unit off from double rounding (2026-11-29).** Page files kept four decimals and
   the cards rounded again at three: BUS-BRA's 0.419 for 0.420, SatQKD's 0.141 for 0.142 and 0.068 for 0.067. The files

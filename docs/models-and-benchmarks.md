@@ -1162,7 +1162,8 @@ recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
   its imputation, and CTD5G's MP flag.
 - **The HE parameter sets against the Homomorphic Encryption Standard**
   (`scripts/check_he_parameter_sets.py`; `docs/measurements/he-parameter-sets-2026-11-29.json`). The check reads every
-  place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets. Every set is within the Standard's
+  place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets (25 places from 2026-11-30, the medical
+  client encoder's head adding A2 and B again). Every set is within the Standard's
   128-bit post-quantum column for a ternary secret (its Table 2) as well as the classical one SEAL's `tc128` enforces;
   the $`N = 8192`$ square-network set sits at exactly its 202 bits. Each square network's three rescalings are covered by
   its set's three levels. The pairs of ring dimension and modulus size the code uses are exactly those the published
