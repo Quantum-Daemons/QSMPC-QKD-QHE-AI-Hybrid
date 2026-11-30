@@ -1884,6 +1884,7 @@ by the date each gives for its writing; the analyses are in `docs/models-and-ben
 - 2026-11-28: [Pre-registration: a square network federated over 5G-NIDD's two base stations](telecom-nidd-federated-square-preregistration.md) (frozen 2026-11-29)
 - 2026-11-28: [Pre-registration: a square network for the telecom page's QKD-layer student](telecom-qkd-square-student-preregistration.md) (frozen 2026-11-29)
 - 2026-11-29: [Pre-registration: a client-side encoder and an encrypted square head for the medical page's BreastMNIST students](medical-encoder-head-preregistration.md) (frozen 2026-11-30)
+- 2026-11-30: [Pre-registration: four client encoders for the medical page's encrypted BreastMNIST head, judged on the test images without a near-duplicate](medical-encoder-head-second-preregistration.md) (frozen 2026-11-30); the search behind it: [What could close the medical encoder head's gap](medical-encoder-head-improvements-2026-11.md)
 - 2026-11-28: [Addendum to the RED-LIQ pre-registration: the fee at each event's time, after the result](defi-red-liq-liquidation-arithmetic-preregistration-addendum-fee-history.md)
 - 2026-11-28: [Pre-registration: the lending page's liquidation arithmetic against Aave V3 liquidations that need no price](defi-red-liq-liquidation-arithmetic-preregistration.md)
 - 2026-11-28: [Pre-registration: the BreastMNIST models on lesion-framed images, after label-free normalisation, and on a second site](medical-breast-framing-normalisation-second-site-preregistration.md)
