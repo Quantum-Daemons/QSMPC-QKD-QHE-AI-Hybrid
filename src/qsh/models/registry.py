@@ -1577,7 +1577,13 @@ _SPECS: tuple[ModelSpec, ...] = (
                "student and 0.9134 for the teacher, a one-sided paired DeLong test surviving Holm's correction over four "
                "arms; the exported seed, chosen by validation AUC, scores 0.9171 there and 0.9229 on all 156. Under CKKS "
                "over 30 runs a set the decrypted logits are within 3.3e-6 (A2) and 1.2e-7 (B) of the plaintext ones, "
-               "with no decision changed. Its weights are public, so a client can also reach the same decision in the "
+               "with no decision changed. On two other sites, pre-registered "
+               "(references/medical-r1b-external-sites-preregistration.md) and judged on whole images: on 935 images of "
+               "BUS-BRA's patients outside the unlabelled pool, a site whose other patients' images the encoder had seen "
+               "without labels, AUC 0.633 against 0.578 for the fully encrypted square student (one-sided paired DeLong "
+               "p = 0.0024, Holm's correction over the two sites); on BrEaST-Lesions-USG's 256 images, a site it never "
+               "saw, 0.514 against 0.629, not better. Its BreastMNIST accuracy does not carry to a site it never saw. "
+               "Its weights are public, so a client can also reach the same decision in the "
                "clear. MedMNIST states that its dataset is NOT intended for clinical use, and neither is this model."),
     ),
     # The chest X-ray federation's FedAvg ResNet-18 (Round 86). Exported by `scripts/train/export_cxr_fedavg.py` and checked

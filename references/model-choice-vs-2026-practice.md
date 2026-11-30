@@ -123,8 +123,12 @@ compared with this project's, whose data, resolution and metric differ.
 **What follows for the page.** Under CKKS the evaluator never sees the client's latents. Both the encoder and the head
 are published, so a client could reach the same decision in the clear, which the page's card says. One square needs no
 bootstrapping, unlike an end-to-end encrypted CNN (Machado and Idalino's, above: 88.0 s an image, a third of it
-bootstrapping). Its accuracy at other sites is not measured: a pre-registration that would measure it on BUS-BRA's
-patients the encoder never saw and on BrEaST is drafted for the owner, not run.
+bootstrapping). Its accuracy at other sites was measured on 2026-11-30, pre-registered
+(`references/medical-r1b-external-sites-preregistration.md`; `docs/measurements/medical-r1b-external-sites-2026-11-30.json`).
+On whole images it scored AUC 0.633 against the square student's 0.578 on BUS-BRA's unseen patients, a site whose
+other patients' images the encoder had seen without labels, and 0.514 against 0.629 on BrEaST-Lesions-USG, a site it
+never saw. Its accuracy on BreastMNIST does not carry to a site it never saw, as with the page's other BreastMNIST
+models, and both cards say so.
 
 ## Finance: the choices are validated, and more strongly than expected
 

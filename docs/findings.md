@@ -341,6 +341,13 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   label-free routes stay near the control (SimCLR 0.8425, its distillation 0.8373). Recommendation: the page says the
   encoder is teacher-guided and runs in the clear on the client, only the head under CKKS, and that public weights let
   a client reach the same decision unencrypted.
+- **The client encoder's BreastMNIST accuracy does not carry to a site it never saw (2026-11-30).** Pre-registered on
+  whole images (`docs/measurements/medical-r1b-external-sites-2026-11-30.json`), R1b scores AUC 0.633 against the square
+  student's 0.578 on BUS-BRA's unseen patients, the paired DeLong test surviving Holm's correction over the two sites
+  ($`p = 0.0024`$). Its encoder had seen that site's other patients' images without labels. On BrEaST-Lesions-USG, a
+  site it never saw, it scores 0.514 against 0.629, near chance, as the teacher does (0.497). CKKS holds the page's
+  rule at both sites. Recommendation: the encoder's card on the page and on the Hub state both sites, which the owner
+  chose; the result is no reason to retrain, which the pre-registration ruled out.
 - **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
   malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
   record now gives each pair's range beside it, every other figure unchanged

@@ -913,6 +913,48 @@ $`10^{-4}`$ of its graph's ($`8.3 \times 10^{-5}`$; $`1.2 \times 10^{-2}`$ with 
   against R1a's 0.9584). On the owner's choice of 2026-11-30 it goes to the Hub, privately first, and to the medical
   page, labelled a teacher-guided encoder; R1a is reported only.
 
+#### R1b on two sites it was not trained on, pre-registered (Round 86, batch 21)
+
+On the owner's choices of 2026-11-30, frozen before any image was scored
+([`references/medical-r1b-external-sites-preregistration.md`](../references/medical-r1b-external-sites-preregistration.md);
+`scripts/check_medical_r1b_external_sites.py`; `docs/measurements/medical-r1b-external-sites-2026-11-30.json`). Two
+sites, whole images judged and lesion crops (the box widened by 0.12 a side) described only:
+
+- **BUS-BRA's unseen patients**: the 532 patients at odd positions of the sorted case numbers (935 images, 313
+  malignant), the complement of the unlabelled pool's half. So these are new patients, but the encoder had seen other
+  patients' images from this site without labels.
+- **BrEaST-Lesions-USG**: all 256 images (98 malignant). The encoder never saw this site. Its four normal images have no
+  lesion and are scored whole.
+
+No image is within Pearson $`r = 0.98`$ of a pool image (the largest are 0.921 and 0.929). The criteria:
+
+- **E1**, at each site: a one-sided paired DeLong test of R1b's exported seed against the control, rejected by Holm's
+  procedure at 0.05 over the two sites.
+- **E2**: the page's CKKS rule under both sets.
+
+A guard first gave back the second record's BreastMNIST test AUCs (R1b's seed 2 0.9229, the control 0.8198). The first
+scoring run stopped on a pin lookup before scoring any image; the fix read the pins from `models/hub_file_hashes.json`,
+the file the pre-registration names.
+
+| Site, whole images | R1b, exported seed (five seeds) | Control (the page's square student) | Teacher (fp32) | Paired DeLong p | E1 |
+|---|---|---|---|---|---|
+| BUS-BRA, unseen patients | 0.633 (0.632 to 0.656) | 0.578 | 0.646 | 0.0024 | holds |
+| BrEaST-Lesions-USG | 0.514 (0.502 to 0.530) | 0.629 | 0.497 | 0.99 | does not hold |
+
+- **E1 holds at BUS-BRA and not at BrEaST.** The direction is the one the pre-registration expected, and the reason is
+  likely the one it gave [inference]: the encoder had seen BUS-BRA's other patients without labels. At the site it never
+  saw, R1b scores below the control and near chance, as the teacher does. Its BreastMNIST accuracy (0.9091 on the judging
+  set) does not carry to a site it never saw. The page's other BreastMNIST models had already scored 0.59 to 0.66 at
+  BUS-BRA and 0.49 to 0.63 at BrEaST.
+- **The crops, described only**: R1b scores 0.506 at BUS-BRA (control 0.555) and 0.559 at BrEaST (control 0.627), below
+  the control at both sites.
+- **E2 holds.** Over 30 runs a set and site, the largest logit error is $`3.0 \times 10^{-6}`$ under A2 and
+  $`8.2 \times 10^{-8}`$ under B, and no decision changed at either site.
+- **The control and the page's square student give the same figures.** The control is that student's recipe refitted,
+  and its logits are within $`3.8 \times 10^{-6}`$ of the published graph's on every image here (a descriptive
+  comparison added after the record).
+- On the owner's choice of 2026-11-30, the encoder's card on the medical page and its Hub card state both sites' results.
+
 #### BreastMNIST's test images with a near-duplicate among the seen images (Round 86, batch 19)
 
 BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list forms 145 groups (Al Shafi et
