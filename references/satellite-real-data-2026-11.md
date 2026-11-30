@@ -28,8 +28,8 @@ downloaded. Where a figure was read by the survey and not re-read, it says so.
 | ESA-ADB version 2 | Zenodo | CC BY 3.0 IGO | | the survey compared the two versions' zip directories and found only each mission's `channels.csv` changed; the labels and telemetry files are identical. What changed in `channels.csv` is undocumented |
 
 No public in-orbit QKD data newer than Jinan-1 was found: QEYSSat is in development, EAGLE-1 is due in late 2027, and
-the SPOQC payload paper (arXiv:2611.07861) reports ground tests only (survey). Simulated key-rate sets on Zenodo are
-not calibration data.
+the SPOQC payload paper (arXiv:2611.07861) reports laboratory and hardware-in-the-loop tests, with in-orbit validation
+left as future work (read again at arXiv on 2026-11-30). Simulated key-rate sets on Zenodo are not calibration data.
 
 ## Teacher models, licence read at the Hugging Face API
 

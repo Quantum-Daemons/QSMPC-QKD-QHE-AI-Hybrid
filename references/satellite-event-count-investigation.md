@@ -101,7 +101,7 @@
 > - the forecast is summed as the generator summed it;
 > - the thresholding is a TypeScript port that flags the same rows as the Python on random series and
 >   on the stretch;
-> - every forecast runs again under CKKS (8,640 rows in 135 ciphertexts, max error 1.5e-9), and the
+> - every forecast runs again under CKKS (8,640 rows in 135 ciphertexts, max error $`1.5 \times 10^{-9}`$), and the
 >   decrypted forecast changes no flag.
 
 

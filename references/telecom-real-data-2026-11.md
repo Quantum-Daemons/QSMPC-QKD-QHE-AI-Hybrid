@@ -27,7 +27,7 @@ attack labels was found for 2024-2026; real attack captures in the literature st
 | Record | Read at | Licence | Size | What it is |
 |---|---|---|---|---|
 | *QKD Network Characterisation and Coexistence Datasets* (TCD/CONNECT, IrelandQCI) | Zenodo 21792844 (2026-08-04) | CC BY 4.0 | 39 files, 2.2 MB | QBER and key rate against attenuation on five commercial systems, coexistence with injected classical light, and labelled perturbation runs (survey) |
-| *Deploying QKD on the fiber links of the National Quantum Communication Infrastructure in Sweden* (KTH) | Zenodo 24080253 (2026-11-09), arXiv:2611.12279 | CC BY 4.0 | 896.7 MB | deployed-fibre characterisation and a one-month QKD session |
+| *Deploying QKD on the fiber links of the National Quantum Communication Infrastructure in Sweden* (KTH) | Zenodo 24080253 (2026-11-09), arXiv:2611.12279 | CC BY 4.0 (the record also lists MIT) | 896.7 MB | deployed-fibre characterisation and a one-month QKD session |
 | *Performance Assessment of Fiber-Optic Railway Infrastructure QKD Testbed* (CTU Prague) | Zenodo 15873852 (2025-07-13) | CC BY 4.0 | 0.9 MB | an inter-city field link along railway tracks |
 
 Such data can support a claim about **false alarms on real devices**, never about detecting real attacks.
@@ -48,16 +48,21 @@ and the UQ NetFlow sets ask for the authors' agreement before commercial use (su
 ## Teachers, calibration and practice
 
 - Traffic foundation models (ET-BERT, YaTC, NetMamba, netFound) read raw packets; several have no code licence, and
-  2025-2026 audits tie their scores to shortcuts such as address overlap (survey). A pre-registered 2026 study found a
-  distilled student no better calibrated than a temperature-scaled student trained directly (arXiv:2609.31141,
-  2026-09-25). So no foundation-model teacher is proposed; the project's own trees stay the teachers, with a directly
-  trained, temperature-scaled control beside every distilled student.
+  2025-2026 audits tie their scores to shortcuts such as address overlap (survey). A pre-registered 2026 study found
+  that distillation beat neither a temperature-scaled student trained directly nor plain label smoothing at detecting
+  unknown traffic (arXiv:2609.31141, 2026-09-25; this line said "no better calibrated" until it was read again at
+  arXiv on 2026-11-30, and the paper's finding is about detection). So no foundation-model teacher is proposed; the
+  project's own trees stay the teachers, with a directly trained, temperature-scaled control beside every distilled
+  student.
 - Practice: identifiers masked, duplicates removed, splits by time or session, whole attack families held out at a
   fixed false-positive rate, probability calibration (temperature or isotonic) and per-family reporting. For QKD
-  monitors, the reference must be taken under matching operating conditions (Q-TRACE, arXiv:2611.28945, 2026-11-21).
-- A deployment caution for every CKKS path: a reaction attack recovers a CKKS secret key from a client's one-bit
-  reactions to crafted ciphertexts (arXiv:2610.21127, 2026-10-15, IEEE S&P 2027). The evaluator must never learn
-  whether a decryption succeeded, nor any decrypted value it was not meant to receive.
+  monitors, a commissioning reference taken under different operating conditions raised alarms in every monitor one
+  2026 study tested, and a condition-matched one detected the probe (Q-TRACE, arXiv:2611.28945, 2026-11-21, on one
+  hardware platform).
+- A deployment caution for every CKKS path: a reaction attack recovers a ternary CKKS secret key where public
+  coefficient-to-slot evaluation keys are combined with a client's one-bit validity reactions to crafted ciphertexts
+  (arXiv:2610.21127, 2026-10-15, accepted to IEEE S&P 2027). The evaluator must never learn whether a decryption
+  succeeded, nor any decrypted value it was not meant to receive.
 
 ## Options for the owner
 

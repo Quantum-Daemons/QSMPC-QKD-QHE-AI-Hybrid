@@ -168,9 +168,10 @@
 > across three successive circuits - the claim is the same each time and the values are not.
 >
 > **The dead-parameter fix also removed the one place the two widths did differ.** Before it, 4 of
-> 77 trained angles differed between 8 and 9 wires by more than 1e-4, and they were exactly the four
+> 77 trained angles differed between 8 and 9 wires by more than $`10^{-4}`$, and they were exactly the four
 > the `<Z0>` readout could not see: unable to carry gradient, they drifted on numerical noise. Now
-> zero of 77 differ by more than 1e-4 - largest disagreement 1.1e-05 on finance and 4.2e-06 on
+> zero of 77 differ by more than $`10^{-4}`$ - largest disagreement $`1.1 \times 10^{-5}`$ on finance and
+> $`4.2 \times 10^{-6}`$ on
 > medical.
 >
 > **The effect of making the dead parameters live was MIXED, not a clean win**: telecom 8 wires
