@@ -1,0 +1,185 @@
+{
+ "threshold": 0.98,
+ "recipe": "PIL convert('L'), skimage resize order 3 with anti-aliasing, rint to uint8",
+ "breast_pool": {
+  "sources": {
+   "breastmnist-train": {
+    "images": 546,
+    "note": "the official training split, its labels not read",
+    "kept": 546
+   },
+   "bus-uclm": {
+    "images": 646,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 856,
+     "median_height": 606,
+     "min_side": 468,
+     "max_side": 856
+    },
+    "excluded_doppler": 37,
+    "patients": 38,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.860752,
+    "kept": 646
+   },
+   "busi-whu": {
+    "images": 927,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 433,
+     "median_height": 401,
+     "min_side": 233,
+     "max_side": 2400
+    },
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.917603,
+    "kept": 927
+   },
+   "rodrigues2017": {
+    "images": 250,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 139,
+     "median_height": 93,
+     "min_side": 57,
+     "max_side": 199
+    },
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.750983,
+    "kept": 250
+   },
+   "bus-bra-even": {
+    "images": 940,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 287,
+     "median_height": 383,
+     "min_side": 248,
+     "max_side": 572
+    },
+    "patients": 532,
+    "patients_held_out": 532,
+    "images_held_out": 935,
+    "rule": "patients at even 0-based positions of the sorted case numbers",
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.943283,
+    "kept": 940
+   }
+  },
+  "total": 3309,
+  "cache": {
+   "28": {
+    "file": "artifacts/breast_us_pool/pool_breast_28.npz",
+    "images": 3309,
+    "sha256_of_arrays": "7620013b5cdff2373cb2a0d93a037bd2171e665cf2b068f820a996e7c4f1aebd"
+   },
+   "64": {
+    "file": "artifacts/breast_us_pool/pool_breast_64.npz",
+    "images": 3309,
+    "sha256_of_arrays": "2330218c73fb98034aced6530fbaf2bbad7d3e5f561276fe0c0cd1f0f3a371d6"
+   }
+  }
+ },
+ "general_pool": {
+  "sources": {
+   "fetal-planes-db": {
+    "images": 12400,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 959,
+     "median_height": 661,
+     "min_side": 196,
+     "max_side": 1605
+    },
+    "masks_or_annotations_left_out": 0,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.868874,
+    "kept": 12400
+   },
+   "hc18": {
+    "images": 1334,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 800,
+     "median_height": 540,
+     "min_side": 539,
+     "max_side": 800
+    },
+    "masks_or_annotations_left_out": 999,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.777045,
+    "kept": 1334
+   },
+   "psfhs": {
+    "images": 1358,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 256,
+     "median_height": 256,
+     "min_side": 256,
+     "max_side": 256
+    },
+    "masks_or_annotations_left_out": 1358,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.540041,
+    "kept": 1358
+   },
+   "african-fetal-planes": {
+    "images": 450,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 500,
+     "median_height": 450,
+     "min_side": 400,
+     "max_side": 600
+    },
+    "masks_or_annotations_left_out": 0,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.787093,
+    "kept": 450
+   },
+   "tn5000": {
+    "images": 5000,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 718,
+     "median_height": 500,
+     "min_side": 349,
+     "max_side": 919
+    },
+    "masks_or_annotations_left_out": 0,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.934081,
+    "kept": 5000
+   },
+   "fass": {
+    "images": 1588,
+    "undecodable": [],
+    "source_sizes": {
+     "median_width": 1024,
+     "median_height": 768,
+     "min_side": 768,
+     "max_side": 1024
+    },
+    "masks_or_annotations_left_out": 0,
+    "removed_near_duplicates_of_breastmnist_val_or_test": 0,
+    "largest_r_to_breastmnist_val_or_test": 0.616395,
+    "kept": 1588
+   }
+  },
+  "total": 22130,
+  "cache": {
+   "28": {
+    "file": "artifacts/breast_us_pool/pool_general_28.npz",
+    "images": 22130,
+    "sha256_of_arrays": "f41c5889ffb54e8e529b3833599367d1848f71879b858f8385302781ed80e15e"
+   },
+   "64": {
+    "file": "artifacts/breast_us_pool/pool_general_64.npz",
+    "images": 22130,
+    "sha256_of_arrays": "5ef3d8b279aa561c779c4fc51639b981d65fdf9bc7bf37a1727ffe731c29e869"
+   }
+  }
+ }
+}
