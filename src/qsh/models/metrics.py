@@ -110,6 +110,54 @@ def delong_auc_ci(y_true, y_score, *, level: float = 0.95) -> dict:
             "n_pos": m, "n_neg": n, "level": level}
 
 
+def delong_paired(y_true, score_a, score_b) -> dict:
+    """DeLong et al. (1988) for two AUROCs on the same rows, by Sun and Xu's (2014) midrank components.
+
+    The difference ``auc_a - auc_b`` has variance ``(S10_aa + S10_bb - 2 S10_ab) / m + (S01_aa + S01_bb - 2 S01_ab) / n``,
+    from the covariances of each model's structural components over the m positive and n negative rows. Returns the
+    difference, its standard error, the z statistic and the one-sided p-value for ``auc_a > auc_b``.
+    """
+    from statistics import NormalDist
+
+    y = np.asarray(y_true).ravel()
+    a, b = _positive_score(score_a), _positive_score(score_b)
+    if len(a) != len(y) or len(b) != len(y):
+        raise ValueError("the two score vectors and the labels must have the same rows")
+    m, n = int((y == 1).sum()), int((y == 0).sum())
+    if m < 2 or n < 2:
+        raise ValueError(f"DeLong needs at least two rows of each class; got {m} and {n}")
+    comps = []
+    for s in (a, b):
+        pos, neg = s[y == 1], s[y == 0]
+        tx, ty, tz = _midranks(pos), _midranks(neg), _midranks(np.concatenate([pos, neg]))
+        auc = float(tz[:m].sum() / (m * n) - (m + 1) / (2 * n))
+        comps.append((auc, (tz[:m] - tx) / n, 1.0 - (tz[m:] - ty) / m))
+    (auc_a, v01a, v10a), (auc_b, v01b, v10b) = comps
+    s10 = np.cov(np.vstack([v01a, v01b]), ddof=1)
+    s01 = np.cov(np.vstack([v10a, v10b]), ddof=1)
+    var = float((s10[0, 0] + s10[1, 1] - 2 * s10[0, 1]) / m + (s01[0, 0] + s01[1, 1] - 2 * s01[0, 1]) / n)
+    se = var ** 0.5 if var > 0 else 0.0
+    diff = auc_a - auc_b
+    z = diff / se if se > 0 else (float("inf") if diff > 0 else float("-inf") if diff < 0 else 0.0)
+    p = 1.0 - NormalDist().cdf(z) if np.isfinite(z) else (0.0 if z > 0 else 1.0)
+    corr = float(s10[0, 1] / np.sqrt(s10[0, 0] * s10[1, 1])) if s10[0, 0] > 0 and s10[1, 1] > 0 else float("nan")
+    return {"auc_a": auc_a, "auc_b": auc_b, "difference": diff, "se": se, "z": z, "p_one_sided": p,
+            "n_pos": m, "n_neg": n, "component_correlation_pos": corr}
+
+
+def holm(p_values: dict, alpha: float = 0.05) -> dict:
+    """Holm's (1979) step-down procedure: which hypotheses are rejected at family-wise ``alpha``, and the adjusted p."""
+    order = sorted(p_values, key=lambda k: (p_values[k], k))
+    k = len(order)
+    rejected, adjusted, still, running = {}, {}, True, 0.0
+    for i, name in enumerate(order):
+        running = max(running, min(1.0, (k - i) * p_values[name]))
+        adjusted[name] = running
+        still = still and p_values[name] <= alpha / (k - i)
+        rejected[name] = still
+    return {"alpha": alpha, "rejected": rejected, "adjusted_p": adjusted}
+
+
 def bootstrap_auc_ci(y_true, y_score, *, level: float = 0.95, n_boot: int = 10_000, seed: int = 0) -> dict:
     """Percentile bootstrap of AUROC, resampling within each class, so every resample keeps the split's class counts."""
     y = np.asarray(y_true).ravel()
