@@ -367,6 +367,10 @@
   "4_fidelity_from_run_to_run": {
    "A2": true,
    "B": true
+  },
+  "5_fit_for_the_page": {
+   "A2": true,
+   "B": true
   }
  },
  "environment": {
@@ -397,5 +401,124 @@
     "decisions_differ_any_margin": 0
    }
   }
+ },
+ "browser": {
+  "browser": "Chrome/157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "runs_per_set": 3,
+  "budget": {
+   "total_ms": 30000,
+   "memory_bytes": 1500000000.0
+  },
+  "threads": 1,
+  "sets": {
+   "A2": {
+    "runs": [
+     {
+      "ok": true,
+      "set": "A2",
+      "rows": 156,
+      "total_ms": 1926.4350000023842,
+      "max_abs_error": 2.619591197294824e-06,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 60424192,
+      "load_average_before": [
+       0.55,
+       1.86,
+       1.64
+      ]
+     },
+     {
+      "ok": true,
+      "set": "A2",
+      "rows": 156,
+      "total_ms": 1933.9750000238419,
+      "max_abs_error": 2.536499433825057e-06,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 60424192,
+      "load_average_before": [
+       0.55,
+       1.86,
+       1.64
+      ]
+     },
+     {
+      "ok": true,
+      "set": "A2",
+      "rows": 156,
+      "total_ms": 1895.0199999809265,
+      "max_abs_error": 2.1222569897005883e-06,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 60424192,
+      "load_average_before": [
+       0.58,
+       1.84,
+       1.64
+      ]
+     }
+    ],
+    "slowest_total_ms": 1933.9750000238419,
+    "largest_memory_bytes": 60424192,
+    "latents_match_python_max_abs": 9.5367431640625e-07,
+    "criterion_5": true
+   },
+   "B": {
+    "runs": [
+     {
+      "ok": true,
+      "set": "B",
+      "rows": 156,
+      "total_ms": 3790.7849999666214,
+      "max_abs_error": 9.97851561379548e-08,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 125435904,
+      "load_average_before": [
+       0.58,
+       1.84,
+       1.64
+      ]
+     },
+     {
+      "ok": true,
+      "set": "B",
+      "rows": 156,
+      "total_ms": 3764.425000011921,
+      "max_abs_error": 7.732406537286352e-08,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 125435904,
+      "load_average_before": [
+       0.62,
+       1.83,
+       1.63
+      ]
+     },
+     {
+      "ok": true,
+      "set": "B",
+      "rows": 156,
+      "total_ms": 3785.9650000333786,
+      "max_abs_error": 1.0156918595072284e-07,
+      "decisions_differ": 0,
+      "latent_max_abs_vs_python": 9.5367431640625e-07,
+      "memory_bytes": 125435904,
+      "load_average_before": [
+       0.65,
+       1.81,
+       1.63
+      ]
+     }
+    ],
+    "slowest_total_ms": 3790.7849999666214,
+    "largest_memory_bytes": 125435904,
+    "latents_match_python_max_abs": 9.5367431640625e-07,
+    "criterion_5": true
+   }
+  },
+  "machine": "x86_64, 20 logical cores, headless"
  }
 }
