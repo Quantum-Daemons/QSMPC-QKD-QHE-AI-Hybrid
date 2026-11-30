@@ -462,6 +462,16 @@ def stage_control(work: Path) -> int:
     return 0
 
 
+def full_fp32() -> None:
+    """TF32 off for convolutions and matrix products: with it on, the teacher's pooled features on this GPU are 1.2e-2
+    from its ONNX graph's (the 1e-4 check stops the run); off, 8.3e-5. The arms' stages run in full float32; the
+    control's refit keeps its trainer's own settings, under which it reproduced its record."""
+    import torch
+
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+
+
 def _teacher_on(dev):
     import torch
 
@@ -483,6 +493,7 @@ def stage_r1(work: Path) -> int:
     from qsh.models import train
 
     check_preregistration()
+    full_fp32()
     record = load_record(work)
     data = breastmnist()
     dev = train._device()
@@ -574,6 +585,7 @@ def stage_r1(work: Path) -> int:
               f"{auc(data['test']['y'][data['judging']], scores_a[seed][1][data['judging']]):.4f}, R1b "
               f"{auc(data['test']['y'][data['judging']], scores_b[seed][1][data['judging']]):.4f}", flush=True)
     record["teacher"]["torch_vs_onnx_features_max_abs"] = torch_vs_onnx
+    record["environment"]["arms_tf32"] = False
     record["teacher"]["confidence"] = teacher_confidence
     record["arms"]["R1a"] = {"encoder": "E1", "head": "the teacher's classifier composed with P (linear)",
                              "seeds": summarise(scores_a, data, teacher_test), "encoders": seeds_info}
@@ -639,6 +651,7 @@ def simclr_encoder(seed, images64, cfg, data, dev, tag):
 def _label_free_arm(work: Path, name: str, images64: np.ndarray, cfg: dict) -> int:
     from qsh.models import train
 
+    full_fp32()
     record = load_record(work)
     data = breastmnist()
     dev = train._device()
@@ -698,6 +711,7 @@ def stage_r3(work: Path) -> int:
     from qsh.models import train
 
     check_preregistration()
+    full_fp32()
     record = load_record(work)
     if "R2" not in record["arms"]:
         raise SystemExit("R3 needs R2's exported seed: run r2 first")
