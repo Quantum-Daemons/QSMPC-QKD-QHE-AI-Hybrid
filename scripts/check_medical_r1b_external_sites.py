@@ -126,7 +126,8 @@ def square_logits(w: dict, z: np.ndarray) -> np.ndarray:
 
 def r1b_files(second: Path) -> dict[int, tuple[Path, dict]]:
     """Each seed's encoder graph and head, every one at the SHA-256 the pre-registration names; seed 2 is the published pair."""
-    pinned = B.pins()["medical_fl.encoder_square_head"]
+    # B.pins() reads only its own models from the shipped config; this model's pins are in models/hub_file_hashes.json.
+    pinned = json.loads((REPO / "models" / "hub_file_hashes.json").read_text())["medical_fl.encoder_square_head"]["files"]
     folder = REPO / "models" / "medical_breastmnist_encoder_square_head"
     pub_enc, pub_w = folder / "onnx" / "encoder.onnx", folder / "weights.json"
     if B.sha256(pub_enc) != pinned["onnx/encoder.onnx"] or B.sha256(pub_w) != pinned["weights.json"]:
