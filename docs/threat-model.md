@@ -531,7 +531,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   ([the table above](#what-each-step-protects-in-the-browser-and-in-the-full-deployment)): a bank
   that deviates from it is not detected, and a quantum computer would break the discrete-log
   assumption its OPRF rests on. What would close each is a verifiable OPRF with checks on what each
-  bank sends, and a post-quantum OPRF.
+  bank sends, and a post-quantum OPRF. Two 2026 routes, read at their ePrint records on 2026-11-30 and not
+  implemented here: PSI on small sets from ML-KEM and the Keccak permutation (Liu, Rosulek and Trieu, ePrint
+  2026/1985, ACM CCS 2026), and a round-optimal, maliciously secure lattice VOPRF with a prototype (Beasley; Li, Wang
+  and Zhang, ePrint 2026/2010, a preprint). A third is ruled out: against the Crypto Dark Matter OPRF of Aranha et al.
+  (IEEE S&P 2026), a client that follows the protocol recovers the key from two chosen queries, at an estimated
+  $`2^{67.3}`$ time against a claimed 128 bits (Shin, Kim, Hong and Lee, ePrint 2026/2928, a preprint).
 - **Federated averaging is not a privacy guarantee, and the secure aggregation hides an individual
   update only from an honest-but-curious aggregator with every client online**
   ([the table above](#what-each-step-protects-in-the-browser-and-in-the-full-deployment)).
@@ -539,7 +544,11 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   aggregator cannot derive a mask from what it receives. The rest of their protocol is not
   implemented: the double masking and secret-shared keys that let a round survive a dropout, the
   security against a malicious server, and authenticated public keys, without which an aggregator
-  that substitutes keys can unmask. Every client runs in one tab, or in one process in Python. Even
+  that substitutes keys can unmask. Two 2026 designs cover what is missing and the seeds' X25519, read at their
+  ePrint records on 2026-11-30 and not implemented here: SecAgg++ (Perez et al., ePrint 2026/2497, AISec 2026), masking
+  with post-quantum primitives and dropout recovery for one server, and PQ-DVSA (Azimi, Pilaram and Mohajeri, ePrint
+  2026/2394, a preprint), post-quantum, dropout-resilient and letting clients verify the server's sum under bounded
+  collusion. Every client runs in one tab, or in one process in Python. Even
   a complete protocol would not bound what the trained model itself leaks: gradient inversion
   against a shared model is an established
   attack. A formal claim would require a stated DP-SGD budget, which this path does not provide, so

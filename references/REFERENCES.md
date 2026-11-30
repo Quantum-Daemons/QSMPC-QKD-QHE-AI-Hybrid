@@ -1076,6 +1076,11 @@ Added in Round 18 and previously recorded only in source docstrings.
     v2 2026-11-19), also IACR ePrint 2026/2665 (CC BY): about 23,000 cat qubits and 3.14 days for RSA-2048 with a 1 us cycle, a
     10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 if the bit-flip time is about
     an hour; secp256k1 with at most 30,000 cat qubits in an hour. Read 2026-11-21.
+  - Haener, Tripier, Young, Naehrig et al., "Computing 256-bit elliptic curve discrete logarithms in 26 days on a
+    fault-tolerant trapped-ion quantum computer with 20,000 qubits", arXiv:2609.05625 (v1 2026-09-04): the ECDLP on
+    secp256k1 by Shor's algorithm in about 25.7 days on 19,397 physical qubits of their Walking Cat architecture, with an
+    estimated success probability of 63%; the logical circuit uses about 1,450 qubits and $`40 \times 10^{6}`$ Toffoli
+    gates. Read 2026-11-30 (the arXiv record).
 - **The Business of Quantum Technologies** - copyrighted book, `[R-local]`, deliberately not
   redistributed (`.gitignore` rule `references/The Business of Quantum Technologies.pdf`). Background
   reading only; no technical claim in this repository rests on it.
@@ -1431,6 +1436,24 @@ boundary**, not displaying a value.
   q-IND-CPA-D-Secure Approximate Homomorphic Encryption", now "Accurate and Composable Noise
   Estimates for CKKS with Application to Exact HE Computation". Citing the old title points at a
   paper that no longer exists under that name.
+- **Post-quantum masked aggregation and PSI, 2026**, each read at its IACR ePrint record on 2026-11-30 (title,
+  authors, publication note, abstract) and cited in `docs/threat-model.md`'s residuals; none is implemented here:
+  - Perez, Cavicchioni, Cretti, Longo, Tomasi and Ranise, "SecAgg++: A Post-Quantum Privacy Preserving Federated
+    Learning Protocol", ePrint 2026/2497 (received 2026-10-15), AISec 2026 (19th ACM Workshop on Artificial
+    Intelligence and Security): masking-based single-server secure aggregation with post-quantum primitives and dropout
+    recovery. URL: https://eprint.iacr.org/2026/2497
+  - Azimi, Pilaram and Mohajeri, "Post-Quantum Dropout-Resilient Verifiable Secure Aggregation for Federated Learning"
+    (PQ-DVSA), ePrint 2026/2394 (received 2026-10-07), a preprint: weighted aggregation that survives dropouts and lets
+    clients verify the server's result under bounded collusion. URL: https://eprint.iacr.org/2026/2394
+  - Liu, Rosulek and Trieu, "Post-Quantum Private Set Intersection for Small Sets", ePrint 2026/1985 (received
+    2026-09-11), ACM CCS 2026: RT21 adapted to post-quantum KEMs such as ML-KEM, with an ideal permutation extended
+    from Keccak. URL: https://eprint.iacr.org/2026/1985
+  - Li, Wang and Zhang, "Beasley: Efficient Zero-Knowledge Proofs for Lattice-based Round-Optimal Oblivious
+    Pseudorandom Functions", ePrint 2026/2010 (received 2026-09-13), a preprint: a prototype of a round-optimal,
+    maliciously secure lattice VOPRF. URL: https://eprint.iacr.org/2026/2010
+  - Shin, Kim, Hong and Lee, "Shifting Dark Matter: Two-Query Key Recovery on a Post-Quantum OPRF", ePrint 2026/2928
+    (received 2026-11-18), a preprint: key recovery on Aranha et al.'s OPRF (IEEE S&P 2026) from two chosen queries,
+    estimated at $`2^{67.3}`$ time and $`2^{51.8}`$ memory against a claimed 128 bits. URL: https://eprint.iacr.org/2026/2928
 - **Bossuat, Cammarota, Chillotti, Curtis, Dai, Gong, Hales, Kim, Kumara, Lee, Lu, Maple, Pedrouzo-Ulloa,
   Player, Polyakov, Ruiz Lopez, Song and Yhee, "Security Guidelines for Implementing Homomorphic
   Encryption"**, IACR Communications in Cryptology 1(4), published 2025-01-13 (received 2024-10-08,
