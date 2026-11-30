@@ -56,6 +56,15 @@
   },
   "revision": "dff90e809f691ed2978953f5c16b279186ca02c7"
  },
+ "medical_fl.encoder_square_head": {
+  "files": {
+   "eval_sample.json": "5b64963deb04d9a261caa14edf352700582a6e9b157ae3d0716e1e0e5e17d0e8",
+   "onnx/encoder.onnx": "31964cf7c8e96f1d293ea143a1d2154374e2bd8d4462a22a9ed4d94f8fb5103b",
+   "onnx/model.onnx": "493df74a44f7c3beecaab59b681eddc686b4889adc76923034523d1bdad80846",
+   "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
+  },
+  "revision": "70fde7ca8e1fab9a58803a0261ffe90bce15c765"
+ },
  "medical_fl.nodule3d_square_student": {
   "files": {
    "eval_sample.json": "47b94d562cba35a7f28bf7cb32988d57fa694947d2a34d7a796791efc61a854a",
