@@ -6,9 +6,10 @@ The sets are read where the page reads them: the CKKS block of web/src/lib/confi
 the page's data files and the models' weights files, the three constants the TypeScript modules declare (the QCNN
 tree's CKKS set, the federated aggregation's set, the BFV meter's), and the threshold tier's Lattigo sets in its Go
 source (wasm/qsh-fedthresh: the aggregation settings and the lending committee's). For each: the modulus's total bits
-against the Standard's 128-bit bounds for a ternary secret, classical and post-quantum; the rescaling levels against
-the multiplicative depth of the networks that use it; and the first prime's bits above the scale, the headroom for a
-decrypted value. Writes docs/measurements/he-parameter-sets-<date>.json, or with --check only checks.
+against the Standard's 128-bit bounds for a ternary secret, classical and post-quantum, and against the 2025 security
+guidelines' classical table (Bossuat et al.; added 2026-11-30); the rescaling levels against the multiplicative depth of
+the networks that use it; and the first prime's bits above the scale, the headroom for a decrypted value. Writes
+docs/measurements/he-parameter-sets-<date>.json, or with --check only checks.
 
     python scripts/check_he_parameter_sets.py [--check]
 """
@@ -29,6 +30,13 @@ REPO = Path(__file__).resolve().parents[1]
 # above the classical column, so the page cannot ship one; the post-quantum column is the stricter test.
 LOGQ_128_CLASSICAL = {1024: 27, 2048: 54, 4096: 109, 8192: 218, 16384: 438, 32768: 881}
 LOGQ_128_POST_QUANTUM = {1024: 25, 2048: 51, 4096: 101, 8192: 202, 16384: 411, 32768: 827}
+# Bossuat et al., "Security Guidelines for Implementing Homomorphic Encryption", IACR Communications in Cryptology 1(4),
+# published 2025-01-13, doi:10.62056/anxra69p1: Table 5.2 (p. 13 of the CiC PDF), the largest log2 q for q = PQ, a
+# uniform ternary secret, Gaussian error sigma = 3.19, category 128. The estimates are classical only: the Lattice
+# Estimator at commit 8f1ff7e (2024-08-27), cost model RC.MATZOV, primal_usvp, primal_bdd, hybrid_bdd (N up to 2^14)
+# and hybrid_dual (Sections 4.3 and 5.1). The paper removed its quantum-sieving tables (Section 4.3.1), so for these
+# sets the post-quantum column above stays the stricter test. Read on 2026-11-30.
+LOGQ_128_GUIDELINES_2025 = {1024: 26, 2048: 53, 4096: 106, 8192: 214, 16384: 430, 32768: 868}
 # Rescalings a square network needs: its first layer (a linear map or a convolution, batch normalisation folded in),
 # the square, and its last layer, each followed by one rescale.
 DEPTH_BY_KIND = {"dense-bn-square-dense": 3, "cnn-1conv-square-1dense": 3, "cnn3d-1conv-square-1dense": 3}
@@ -44,7 +52,9 @@ def _set(where: str, scheme: str, n: int, bits: list[int], scale: int | None, ne
     return {"where": where, "scheme": scheme, "N": n, "coeff_mod_bits": bits, "total_bits": total,
             "bound_classical": LOGQ_128_CLASSICAL[n], "bound_post_quantum": LOGQ_128_POST_QUANTUM[n],
             "within_classical": total <= LOGQ_128_CLASSICAL[n], "within_post_quantum": total <= LOGQ_128_POST_QUANTUM[n],
-            "margin_post_quantum_bits": LOGQ_128_POST_QUANTUM[n] - total, "scale_bits": scale, "levels": levels,
+            "margin_post_quantum_bits": LOGQ_128_POST_QUANTUM[n] - total,
+            "bound_guidelines_2025": LOGQ_128_GUIDELINES_2025[n], "within_guidelines_2025": total <= LOGQ_128_GUIDELINES_2025[n],
+            "margin_guidelines_2025_bits": LOGQ_128_GUIDELINES_2025[n] - total, "scale_bits": scale, "levels": levels,
             "depth_needed": needs, "levels_cover_depth": None if needs is None else levels is not None and levels >= needs,
             "first_prime_headroom_bits": None if scale is None or not rescaling else bits[0] - scale,
             "q_minus_scale_bits": None if scale is None or rescaling else total - scale, "used_by": used_by}
@@ -134,7 +144,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="check only; exit 1 if a set breaks a bound or its depth")
     args = ap.parse_args()
     sets = collect()
-    bad = [s for s in sets if not s["within_post_quantum"] or s["levels_cover_depth"] is False]
+    bad = [s for s in sets if not s["within_post_quantum"] or not s["within_guidelines_2025"]
+           or s["levels_cover_depth"] is False]
     for s in sets:
         print(f"{s['where']}: {s['scheme']} N={s['N']} {s['total_bits']} bits (post-quantum bound {s['bound_post_quantum']}), "
               f"levels {s['levels']}, depth needed {s['depth_needed']}", flush=True)
@@ -147,9 +158,17 @@ def main() -> int:
     record = {"standard": {"title": "Homomorphic Encryption Standard", "version": "v1.1, dated 2019-01-07",
                            "tables": "Table 1 (BKZ.sieve) p. 30 and Table 2 (BKZ.qsieve) p. 32, secret (-1, 1), level 128",
                            "read": "2026-11-29"},
+              "guidelines": {"title": "Security Guidelines for Implementing Homomorphic Encryption",
+                             "authors": "Bossuat et al.", "venue": "IACR Communications in Cryptology 1(4)",
+                             "published": "2025-01-13", "doi": "10.62056/anxra69p1",
+                             "table": "Table 5.2, p. 13, log2 q for q = PQ, uniform ternary secret, sigma 3.19, category 128",
+                             "cost_model": "classical only: Lattice Estimator commit 8f1ff7e (2024-08-27), RC.MATZOV",
+                             "read": "2026-11-30"},
               "sets": sets, "distinct_sets": len(distinct),
               "all_within_classical": all(s["within_classical"] for s in sets),
               "all_within_post_quantum": all(s["within_post_quantum"] for s in sets),
+              "all_within_guidelines_2025": all(s["within_guidelines_2025"] for s in sets),
+              "smallest_margin_guidelines_2025_bits": min(s["margin_guidelines_2025_bits"] for s in sets),
               "all_levels_cover_depth": all(s["levels_cover_depth"] is not False for s in sets)}
     out = REPO / "docs" / "measurements" / f"he-parameter-sets-{date.today().isoformat()}.json"
     out.write_text(json.dumps(record, indent=1) + "\n")

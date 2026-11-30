@@ -1089,6 +1089,17 @@ recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
   the $`N = 8192`$ square-network set sits at exactly its 202 bits. Each square network's three rescalings are covered by
   its set's three levels. The pairs of ring dimension and modulus size the code uses are exactly those the published
   CBOM names (`tests/test_r86_he_parameter_sets.py` holds the two together).
+- **The same sets against the 2025 security guidelines** (added 2026-11-30;
+  `docs/measurements/he-parameter-sets-2026-11-30.json`). Bossuat et al., *Security Guidelines for Implementing
+  Homomorphic Encryption*, IACR Communications in Cryptology 1(4), published 2025-01-13 (doi:10.62056/anxra69p1), read
+  on the CiC PDF: Table 5.2 gives the largest $`\log_2 q`$, for $`q = PQ`$, a uniform ternary secret and
+  $`\sigma = 3.19`$, at category 128, from the Lattice Estimator at commit 8f1ff7e (2024-08-27) under the RC.MATZOV cost
+  model, classical only (Section 4.3.1 explains why the paper dropped its quantum-sieving tables). At $`N = 8192`$ it is
+  214 bits, between the Standard's classical 218 and post-quantum 202; at $`N = 16384`$, 430. All 9 sets are inside it;
+  the tightest are the two 202-bit sets at $`N = 8192`$ (the A2 square-network set and the BFV meter's), 12 bits under.
+  Lattigo's default secret, which the threshold tier's sets take, is the same uniform ternary (`DefaultXs` is
+  `Ternary{P: 2/3}` in v6.2.0) with $`\sigma = 3.2`$. The CBOM's sets are held to this table too
+  (`tests/test_r86_cbom_he_parameters.py`).
 - **The outside-data cards' files keep six decimals.** They kept four, and the cards round again at three, which put three
   shown figures one unit off in the last digit: the BUS-BRA card's interval bound 0.419 for 0.420, and the SatQKD card's
   phase errors 0.141 for 0.142 and 0.068 for 0.067.

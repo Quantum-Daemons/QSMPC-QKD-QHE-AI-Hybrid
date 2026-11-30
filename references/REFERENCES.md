@@ -1431,6 +1431,17 @@ boundary**, not displaying a value.
   q-IND-CPA-D-Secure Approximate Homomorphic Encryption", now "Accurate and Composable Noise
   Estimates for CKKS with Application to Exact HE Computation". Citing the old title points at a
   paper that no longer exists under that name.
+- **Bossuat, Cammarota, Chillotti, Curtis, Dai, Gong, Hales, Kim, Kumara, Lee, Lu, Maple, Pedrouzo-Ulloa,
+  Player, Polyakov, Ruiz Lopez, Song and Yhee, "Security Guidelines for Implementing Homomorphic
+  Encryption"**, IACR Communications in Cryptology 1(4), published 2025-01-13 (received 2024-10-08,
+  accepted 2024-12-03), DOI 10.62056/anxra69p1; ePrint 2024/463 `[link]`
+  URL: https://cic.iacr.org/p/1/4/26
+  **VERIFIED on the CiC PDF, 2026-11-30** (40 pages; the ePrint PDF was behind a browser check). Table 5.2
+  (p. 13): the largest log2 q, for q = PQ, a uniform ternary secret and Gaussian error sigma 3.19, at
+  category 128: 26, 53, 106, 214, 430 and 868 bits for N = 1024 to 32768. Classical only: Lattice
+  Estimator commit 8f1ff7e (2024-08-27), cost model RC.MATZOV; Section 4.3.1 explains the removal of the
+  quantum-sieving tables. Used by `scripts/check_he_parameter_sets.py` and
+  `tests/test_r86_cbom_he_parameters.py` beside the 2018 Standard's tables.
 - **Chan, Mazzanti, Swaminathan, Vega, Mocskos and Venkatagiri, "When and Where Faults Matter: A Study
   of Transient Errors in CKKS Multiplication"**, arXiv:2608.11147 v1, 2026, preprint `[link]`
   URL: https://arxiv.org/abs/2608.11147
