@@ -133,3 +133,43 @@ Checked and unchanged on 2026-11-29: node-seal 7.0.0, OpenFHE 1.6.1, Lattigo v6.
 latest; no FIPS 206 draft is listed. Outside the window but relevant: Bossuat et al., "Security Guidelines for
 Implementing Homomorphic Encryption", IACR CiC 1(4), 2024, carries more recent security tables than the Standard
 v1.1 the parameter check holds the sets to; checking the sets against it is a follow-up.
+
+## Re-read on 2026-11-30 (a fourth pass over 24 works of the window)
+
+Of the 54 arXiv works dated 2026-08 to 2026-11 that the repository cites, 24 are not named in the tracked check
+records (the verification log, the deliverable register and these sweep records), although the second pass of
+2026-11-29 read all 24 among its 45 (commit f150b12). Each was read again at arXiv on 2026-11-30 (the abstract, and the
+HTML or PDF where a figure needed it). All 24 exist, none is withdrawn, and none is attributed to the wrong authors.
+Nine sentences that the earlier pass had left still said more than, or other than, the paper does, and are corrected
+where they stand:
+
+| Work | What the repository said | What the paper says | Where corrected |
+|---|---|---|---|
+| FlowShield, arXiv:2608.17355 | BybitML "CC BY-NC 4.0 on a private OSF project" (from the survey) | "publicly available" at an OSF link, open-sourced; no licence named | `references/aml-real-data-2026-11.md` |
+| Bian et al., arXiv:2610.21127, accepted to IEEE S&P 2027 | a reaction attack "recovers a CKKS secret key" | a ternary secret key, where public coefficient-to-slot evaluation keys meet a client's 1-bit validity response | `references/telecom-real-data-2026-11.md` |
+| Abbasi, arXiv:2609.31141 | a distilled student "no better calibrated" than a temperature-scaled direct one | distillation gave no gain in detecting unknown traffic over that student or over label smoothing | `references/telecom-real-data-2026-11.md`; the frozen pre-registration by `references/telecom-nidd-ckks-student-preregistration-addendum-citation.md` |
+| Mazzanti et al., arXiv:2608.11155 | "neither tested SEAL or node-seal" | the authors' C-CKKS is "implemented based on OpenFHE, HEaaN, SEAL and PyFHE"; node-seal is not tested | `docs/threat-model.md` |
+| Malik, Anwar and Raza, arXiv:2608.07626 | three vulnerabilities with verified countermeasures | the same, in symbolic Tamarin models under the adversary Eve+, not as a claim about deployed systems | `docs/threat-model.md` |
+| Chongder, Q-TRACE, arXiv:2611.28945 | the reference "must be taken under matching operating conditions" | a reference from other conditions raised alarms in every monitor tested; a matched one detected the probe (one hardware platform) | `references/telecom-real-data-2026-11.md` |
+| Zhu, Jin, Aung and Xiao, FESC, arXiv:2608.17442v2 | "the same CKKS-to-MPC boundary as EncFormer and BLB, a mask uniform over the plaintext ring" | it instantiates EncFormer's complex-lane conversion and follows BLB and SiRNN for masking; the mask's distribution is in an appendix not read | `references/REFERENCES.md` |
+| Maczan, arXiv:2608.08730v2 | the Fourth UK AI Conference 2026 (PMLR) as its venue | accepted to that conference, to be published in PMLR | `references/REFERENCES.md` |
+| Rao et al., SPOQC, arXiv:2611.07861 | "ground tests only" | laboratory and hardware-in-the-loop tests; in-orbit validation is future work | `references/satellite-real-data-2026-11.md` |
+
+Two descriptions are sharpened without a change of meaning: Guerrero et al., arXiv:2608.04112 (a poled-fibre phase
+modulator; a finite secret-key rate per pulse in a four-dimensional QKD session) and Gandara Gandara et al.,
+arXiv:2610.27856, whose three reasons for not adopting it are now marked as this project's own reading (the paper's
+text neither states nor answers them).
+
+Confirmed as cited: Loizou and Ghadafi, arXiv:2608.02147; Chan et al., arXiv:2608.11147; Poudel et al.,
+arXiv:2609.02101 (mean AUC 0.802 federated, 0.812 pooled, 0.097 lost to naive averaging); Tory et al., arXiv:2609.03420
+(read in the PDF: F1 from 0.9537 at $`\epsilon = \infty`$ to 0.7379 at $`\epsilon = 1`$, Worms 20 percent, Shellcode
+52.5 percent, so the figures are no longer marked agent-read); Alcarria et al., arXiv:2609.10017 (monthly windows);
+Kim and Lee, arXiv:2609.12911 (5,712 queries); Jang et al., arXiv:2610.14501; Elkhatib et al., arXiv:2610.19325;
+Nguyen et al., PRICE, arXiv:2610.25286; Wodzinski and Szczerbiak, arXiv:2611.02856; Hoger and Owezarski,
+arXiv:2611.06225; Chakraborty et al., arXiv:2611.12219; Foletto et al., arXiv:2611.12279, with its Zenodo record 24080253
+(public, 2026-11-09, CC BY 4.0 and MIT, 896.7 MB).
+
+The 2026 DOIs: of 74 distinct DOIs in the documents, 20 are dated 2026; all carry a note of where they were read except
+three, checked that day and as cited: Bermejo et al., PRX Quantum 7, 020304 (published 2026-04-06); Chiu and Danisman,
+Bank of Canada Staff Analytical Paper 2026-13 (April 2026); Ivchenko et al., Entropy 28(11), 1194, through arXiv:2608.09793's
+journal reference, the publisher's page refusing automated access.

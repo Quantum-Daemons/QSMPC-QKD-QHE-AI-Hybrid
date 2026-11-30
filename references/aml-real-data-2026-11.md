@@ -88,8 +88,9 @@ in the owner's chosen words.
 
 ## Read by the survey and not verified here
 
-These were reported by the survey and are not relied on: BybitML (FlowShield, arXiv:2608.17355) as CC BY-NC 4.0 on a
-private OSF project; the EVM dataset of arXiv:2607.18869, whose Figshare link returned no page; DIAM, T-Finance,
+These were reported by the survey and are not relied on: BybitML (FlowShield, arXiv:2608.17355), which the survey
+reported as CC BY-NC 4.0 on a private OSF project, though the paper itself (v1, read at arXiv on 2026-11-30) calls it
+"publicly available" at an OSF link, open-sourced, and names no licence; the EVM dataset of arXiv:2607.18869, whose Figshare link returned no page; DIAM, T-Finance,
 EthereumHeist and ICIJ's FinCEN Files transaction data, each reported without a licence. BitcoinTemporalGraph's
 published baselines and how its labels were made, listed here on 2026-11-22, were read in its paper on 2026-11-23 (the
 GNN check above). The systematic review arXiv:2405.19383 (v4) classes datasets as proprietary, open-source or synthetic

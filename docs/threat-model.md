@@ -38,7 +38,8 @@
   quantum channel or the network crypto; none attacks the **classical procedure text** that drives the
   quantum layer. Malik, Anwar and Raza, "Beyond the Quantum Promise: A Security Analysis of Classical
   Control in Quantum Key Distribution" (arXiv:2608.07626, 2026-08-07), build the first hybrid Tamarin
-  model of the ETSI and ITU-T QKD specifications and find **three specification-level
+  model of the ETSI and ITU-T QKD specifications and find, in symbolic Tamarin models under their
+  adversary Eve+ (not as a claim about deployed systems), **three specification-level
   vulnerabilities** - subverted entanglement injection, basis-deferred measurement, and message
   reflection - each arising from *"a classical control-plane omission in the procedure text"*, with
   verified countermeasures (**measurement commitment**, **identity-bound MACs**). The paper roots the
@@ -517,8 +518,10 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
 - **Accidental hardware faults.** Nothing here detects a transient bit flip. In fault injection on the
   authors' own CKKS, one flip during ciphertext multiplication could reach the decrypted output as
   silent data corruption (arXiv:2608.11147), and with NTT or RNS+NTT arithmetic, which SEAL uses, any
-  single flip ended in catastrophic failure (arXiv:2608.11155); both are 2026 preprints and neither
-  tested SEAL or node-seal. `encrypted_agreement` compares a CKKS decision with the same model's
+  single flip ended in catastrophic failure (arXiv:2608.11155); both are 2026 preprints on the
+  authors' C-CKKS, which they describe as implemented based on OpenFHE, HEaaN, SEAL and PyFHE, and
+  neither tested node-seal or this page's parameters (read again at arXiv on 2026-11-30; this said
+  "neither tested SEAL" before). `encrypted_agreement` compares a CKKS decision with the same model's
   plaintext decision, so it would show a flip that changes a decision and cannot show one that does not.
 - Quantum-channel results (QKD distance/QBER gains) and the QSMPC-FHE comparison row are
   **simulated**, not hardware-validated; photonic inference and qOLE are not implemented at all.

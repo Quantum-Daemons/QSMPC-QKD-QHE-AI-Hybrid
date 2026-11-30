@@ -740,7 +740,9 @@ directly, not against another file in this repository. The architecture discussi
   ReLU replaced by $`x^2 + x`$ with a retrained, batch-normalised network, the activation protocol squaring a masked integer in BFV. Considered and not adopted for the medical CNN (`docs/models-and-benchmarks.md`). Added: 2026-11-08.
 - **Zhu, Jin, Aung and Xiao, "FESC: Remodeling Long-Context Private Inference with Encrypted State-Space Models."** arXiv:2608.17442v2 (2026-08-19), preprint `[link]`
   URL: https://arxiv.org/abs/2608.17442
-  The same CKKS-to-MPC boundary as EncFormer and BLB, a mask uniform over the plaintext ring. Added: 2026-11-08.
+  A CKKS-to-MPC boundary like EncFormer's and BLB's: it instantiates EncFormer's complex-lane CKKS-MPC conversion and
+  follows BLB and SiRNN for the masking (re-read at arXiv on 2026-11-30, which corrected "the same boundary ... a mask
+  uniform over the plaintext ring": the mask's distribution is in its Appendix D-A, not read). Added: 2026-11-08.
 - **Wang, Ranellucci and Katz, "Global-Scale Secure Multiparty Computation."** ACM CCS 2017 `[link]`
   URL: https://acmccs.github.io/papers/p39-wangA.pdf
   The authenticated garbling Polytune implements. Added: 2026-11-08.
@@ -1766,8 +1768,9 @@ nobody ran, and this project has twice re-derived a negative it had already esta
   Need") are June 2026 and out of window. Note the asymmetry: **the 3.10-4.39 ms per rotation figure
   is a measurement of this stack, and no paper can invalidate a measurement** - only a comparative
   claim, and the one comparison made is already hedged as "the same order, this host faster".
-- **QKD: one in-window record, not applicable.** arXiv:2608.04112 reports a secure-key-rate-per-pulse
-  result in a four-dimensional fibre lab demonstration. This repository scopes hardware QKD out
+- **QKD: one in-window record, not applicable.** arXiv:2608.04112 (Guerrero et al., a poled-fibre phase
+  modulator for high-dimensional measurements) reports a finite secret-key rate per pulse in a four-dimensional
+  QKD session on a fibre-integrated platform. This repository scopes hardware QKD out
   explicitly and validates its simulation against Ma et al. (2005). No new ETSI or ITU-T QKD standard
   in the window.
 - **QCNN: null.** In-window hits are applications (fault classification, a CNN-QNN hybrid image
@@ -2019,7 +2022,8 @@ Where a source could not be loaded it is marked and no number is taken from it.
 ### Browser-side inference cost
 
 - **Maczan, "Measuring and Reducing WebGPU Dispatch Overhead for LLM Inference."** arXiv:2608.08730v2,
-  2026-08-11, which carries this title and gives the Fourth UK AI Conference 2026 (PMLR) as its venue. Its v3
+  2026-08-11, which carries this title and is accepted to the Fourth UK AI Conference 2026, to be published in
+  PMLR. Its v3
   (2026-10-26) is retitled "Dispatch Overhead, Not Kernel Quality: The Performance Bottleneck in Single-Stream
   WebGPU LLM Inference" and names two COLM 2026 workshops instead; the method claims below hold in every version
   (re-read 2026-11-29) `[link]`
@@ -2667,9 +2671,10 @@ neither a quote nor a stated assumption.
   check. Its divergence is a "full angle at 1/e2 of maximum" (9 to 10 urad), a Gaussian convention 3
   dB away from this model's top-hat law.
 - **Gandara Gandara et al., "Atmospheric channel model for QKD over satellite megaconstellations"**,
-  arXiv:2610.27856 (2026-10-20). READ 2026-10-28. Not adopted: its elevation axis behaves as a zenith
-  angle, its validation compares against a review's summary numbers, and it drops Liao's "at 1200 km"
-  qualifier on the 3-8 dB.
+  arXiv:2610.27856 (2026-10-20). READ 2026-10-28. Not adopted, on this project's own reading of it (the
+  paper's text, read again on 2026-11-30, neither states nor answers these): its elevation axis behaves as a
+  zenith angle, its validation compares against a review's summary numbers, and its 3-8 dB absorption
+  sentence carries no "at 1200 km" qualifier where Liao's has one.
 
 ## Round 78 additions: the low-elevation question, verified at primary source
 
