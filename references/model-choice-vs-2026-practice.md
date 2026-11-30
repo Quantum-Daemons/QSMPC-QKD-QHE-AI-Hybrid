@@ -109,6 +109,23 @@ CSV turned out to be fetched already, on 2026-11-25, its MD5 checked; the re-run
 2025-2026 privacy-preserving intrusion-detection paper found pairs homomorphic encryption, MPC or secure aggregation
 with a leakage-aware split; the page's two cards state the limits meanwhile (the owner's choice of 2026-11-27).
 
+## Re-checked on 2026-11-30: the teacher-guided client encoder published that day
+
+One model reached the Hub after the re-check above: the medical page's client encoder with an encrypted square head,
+R1b of `references/medical-encoder-head-second-preregistration.md`. Its nearest works were read at source on
+2026-11-30 for the search of `references/medical-encoder-head-improvements-2026-11.md`; none of their figures is
+compared with this project's, whose data, resolution and metric differ.
+
+| model | verdict | the nearest work |
+|---|---|---|
+| medical: the teacher-guided client encoder (six 3 x 3 convolutions, a global average pool and a dense layer to 128 values, 4.7 MB, run in the clear on the client and distilled from the teacher's 512 features on unlabelled CC BY 4.0 ultrasound) with a square head under CKKS (standardise, dense 128 to 16, a square, dense 16 to 2) | equivalent in method to the published split design, with one difference the window did not show: the client's encoder is distilled from the task's own teacher | Gecko (Wei et al., arXiv:2608.02378v1, 2026-08-03): a frozen ImageNet encoder in the clear on the client and one linear layer under CKKS (Lattigo, $`N = 8192`$), 87.18% accuracy on breast ultrasound at 128 x 128 against 87.82% in the clear, in 413 ms. PRICE (Nguyen et al., arXiv:2610.25286): the encoder on a trusted edge. Kim et al. (MICCAI 2025, arXiv:2506.15258): a whole CNN under HE on a VQGAN latent. No design was found that distils a task teacher into the client's encoder |
+
+**What follows for the page.** Under CKKS the evaluator never sees the client's latents. Both the encoder and the head
+are published, so a client could reach the same decision in the clear, which the page's card says. One square needs no
+bootstrapping, unlike an end-to-end encrypted CNN (Machado and Idalino's, above: 88.0 s an image, a third of it
+bootstrapping). Its accuracy at other sites is not measured: a pre-registration that would measure it on BUS-BRA's
+patients the encoder never saw and on BrEaST is drafted for the owner, not run.
+
 ## Finance: the choices are validated, and more strongly than expected
 
 Across verified 2025-2026 papers on encrypted inference labelled to finance, the architecture
