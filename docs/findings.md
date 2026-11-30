@@ -326,6 +326,12 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   teacher's own 512 pooled features scores 0.9005, so the representation, not the head, is what falls short.
   Recommendation: per the owner's instruction, the page does not fall back without a search for a fix: a method that
   addresses the representation is proposed to the owner and pre-registered anew before any fit.
+- **A third of BreastMNIST's test images have a near-duplicate in its training or validation split (2026-11-30).**
+  BreastMNIST is BUSI split image by image; 52 of its 156 test images have a seen image at Pearson $`r \ge 0.98`$ at
+  28 x 28, 16 of them almost pixel for pixel (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`). Leaving
+  them out moves the teacher's AUC from 0.9146 to 0.9134 and the page's square student's from 0.8198 to 0.8219, so the
+  published figures stand. Recommendation: a new BreastMNIST comparison is judged on the 104 images without one, which
+  the owner chose for the next pre-registration, and the figure on all 156 is reported beside it.
 - **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
   malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
   record now gives each pair's range beside it, every other figure unchanged

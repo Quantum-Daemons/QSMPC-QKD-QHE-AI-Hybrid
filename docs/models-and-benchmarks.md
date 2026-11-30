@@ -879,6 +879,22 @@ epoch kept, 199).
   simply keep its students on this failure: methods that address it are looked for in the 2026 literature and practice,
   read at their sources, and proposed to the owner, and a method the owner chooses is pre-registered anew.
 
+#### BreastMNIST's test images with a near-duplicate among the seen images (Round 86, batch 19)
+
+BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list forms 145 groups (Al Shafi et
+al., arXiv:2603.01295v3, 2026-10-30, read at source; under image-level splits 32.5% of BUSI's test images have a
+duplicate or a same-patient image in training). Measured at 28 x 28 (`scripts/check_breastmnist_near_duplicates.py`;
+`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`), with the training and validation images as the seen
+ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use:
+
+- 52 of the 156 test images have a near-duplicate (48 against the training images alone), 6 of them malignant; 16 differ
+  from their closest seen image by under 2 grey levels on average, and 92% share its label. 145 training images have
+  another training image above the threshold.
+- Without the 52, the teacher scores 0.9134 (0.9146 on all 156) and the page's square student 0.8219 (0.8198): the
+  duplicates do not inflate these figures materially.
+- The 104 test images left (36 malignant) are the judging set of the next pre-registration, on the owner's choice of
+  2026-11-30.
+
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
 On the owner's choices of 2026-11-28 (each dataset downloaded on approval, its check pre-registered after an EDA of its

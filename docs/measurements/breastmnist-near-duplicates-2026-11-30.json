@@ -1,0 +1,625 @@
+{
+ "data": {
+  "file": "raw/medmnist/breastmnist.npz",
+  "md5": "750601b1f35ba3300ea97c75c52ff8f6",
+  "source": "MedMNIST v2 BreastMNIST (from BUSI), the official image-level splits: 546 train, 78 validation, 156 test",
+  "labels": "0 = malignant, 1 = normal or benign",
+  "test_malignant": 42
+ },
+ "method": {
+  "space": "28 x 28 grey levels, each image centred and scaled to unit norm",
+  "seen": "the 546 training and 78 validation images",
+  "statistic": "largest Pearson r over the seen images",
+  "threshold": 0.98,
+  "threshold_source": "Al Shafi et al., arXiv:2603.01295v3 (2026-10-30), thumbnails"
+ },
+ "test_images_at_or_above": {
+  "0.999": 11,
+  "0.995": 28,
+  "0.99": 42,
+  "0.98": 52,
+  "0.97": 59,
+  "0.95": 63
+ },
+ "flagged": {
+  "count": 52,
+  "malignant": 6,
+  "label_agrees_with_closest_seen": 0.9231,
+  "mean_abs_difference_under_2": 16,
+  "items": [
+   {
+    "test_index": 2,
+    "r": 0.991562,
+    "closest_seen": {
+     "split": "train",
+     "index": 146
+    },
+    "mean_abs_difference": 4.477
+   },
+   {
+    "test_index": 7,
+    "r": 0.999463,
+    "closest_seen": {
+     "split": "train",
+     "index": 481
+    },
+    "mean_abs_difference": 1.227
+   },
+   {
+    "test_index": 8,
+    "r": 0.998884,
+    "closest_seen": {
+     "split": "train",
+     "index": 42
+    },
+    "mean_abs_difference": 1.801
+   },
+   {
+    "test_index": 10,
+    "r": 0.996529,
+    "closest_seen": {
+     "split": "val",
+     "index": 74
+    },
+    "mean_abs_difference": 3.6952
+   },
+   {
+    "test_index": 20,
+    "r": 0.997043,
+    "closest_seen": {
+     "split": "train",
+     "index": 132
+    },
+    "mean_abs_difference": 2.8673
+   },
+   {
+    "test_index": 21,
+    "r": 0.999507,
+    "closest_seen": {
+     "split": "train",
+     "index": 89
+    },
+    "mean_abs_difference": 1.8304
+   },
+   {
+    "test_index": 25,
+    "r": 0.994498,
+    "closest_seen": {
+     "split": "train",
+     "index": 172
+    },
+    "mean_abs_difference": 3.3495
+   },
+   {
+    "test_index": 28,
+    "r": 0.988686,
+    "closest_seen": {
+     "split": "train",
+     "index": 197
+    },
+    "mean_abs_difference": 3.2921
+   },
+   {
+    "test_index": 32,
+    "r": 0.987006,
+    "closest_seen": {
+     "split": "train",
+     "index": 119
+    },
+    "mean_abs_difference": 4.6135
+   },
+   {
+    "test_index": 36,
+    "r": 0.993013,
+    "closest_seen": {
+     "split": "train",
+     "index": 318
+    },
+    "mean_abs_difference": 3.0676
+   },
+   {
+    "test_index": 37,
+    "r": 0.999554,
+    "closest_seen": {
+     "split": "train",
+     "index": 319
+    },
+    "mean_abs_difference": 1.1531
+   },
+   {
+    "test_index": 41,
+    "r": 0.987229,
+    "closest_seen": {
+     "split": "train",
+     "index": 484
+    },
+    "mean_abs_difference": 5.9809
+   },
+   {
+    "test_index": 43,
+    "r": 0.998631,
+    "closest_seen": {
+     "split": "train",
+     "index": 499
+    },
+    "mean_abs_difference": 2.5625
+   },
+   {
+    "test_index": 47,
+    "r": 0.999548,
+    "closest_seen": {
+     "split": "train",
+     "index": 482
+    },
+    "mean_abs_difference": 1.2117
+   },
+   {
+    "test_index": 48,
+    "r": 0.980978,
+    "closest_seen": {
+     "split": "train",
+     "index": 536
+    },
+    "mean_abs_difference": 5.5676
+   },
+   {
+    "test_index": 49,
+    "r": 0.981061,
+    "closest_seen": {
+     "split": "train",
+     "index": 97
+    },
+    "mean_abs_difference": 6.7806
+   },
+   {
+    "test_index": 50,
+    "r": 0.990104,
+    "closest_seen": {
+     "split": "train",
+     "index": 20
+    },
+    "mean_abs_difference": 3.148
+   },
+   {
+    "test_index": 51,
+    "r": 0.990099,
+    "closest_seen": {
+     "split": "train",
+     "index": 452
+    },
+    "mean_abs_difference": 5.1952
+   },
+   {
+    "test_index": 53,
+    "r": 0.993725,
+    "closest_seen": {
+     "split": "train",
+     "index": 78
+    },
+    "mean_abs_difference": 3.9719
+   },
+   {
+    "test_index": 59,
+    "r": 0.997613,
+    "closest_seen": {
+     "split": "train",
+     "index": 350
+    },
+    "mean_abs_difference": 1.9452
+   },
+   {
+    "test_index": 61,
+    "r": 0.997982,
+    "closest_seen": {
+     "split": "train",
+     "index": 193
+    },
+    "mean_abs_difference": 2.2615
+   },
+   {
+    "test_index": 64,
+    "r": 0.984703,
+    "closest_seen": {
+     "split": "train",
+     "index": 433
+    },
+    "mean_abs_difference": 6.7895
+   },
+   {
+    "test_index": 65,
+    "r": 0.999551,
+    "closest_seen": {
+     "split": "train",
+     "index": 427
+    },
+    "mean_abs_difference": 1.1977
+   },
+   {
+    "test_index": 71,
+    "r": 0.999347,
+    "closest_seen": {
+     "split": "train",
+     "index": 363
+    },
+    "mean_abs_difference": 1.0179
+   },
+   {
+    "test_index": 72,
+    "r": 0.996767,
+    "closest_seen": {
+     "split": "train",
+     "index": 277
+    },
+    "mean_abs_difference": 2.7066
+   },
+   {
+    "test_index": 76,
+    "r": 1.0,
+    "closest_seen": {
+     "split": "train",
+     "index": 115
+    },
+    "mean_abs_difference": 0.0
+   },
+   {
+    "test_index": 78,
+    "r": 0.998057,
+    "closest_seen": {
+     "split": "train",
+     "index": 517
+    },
+    "mean_abs_difference": 1.8418
+   },
+   {
+    "test_index": 79,
+    "r": 0.997739,
+    "closest_seen": {
+     "split": "train",
+     "index": 106
+    },
+    "mean_abs_difference": 2.3112
+   },
+   {
+    "test_index": 80,
+    "r": 0.990695,
+    "closest_seen": {
+     "split": "train",
+     "index": 421
+    },
+    "mean_abs_difference": 4.0395
+   },
+   {
+    "test_index": 81,
+    "r": 0.999605,
+    "closest_seen": {
+     "split": "train",
+     "index": 413
+    },
+    "mean_abs_difference": 0.7436
+   },
+   {
+    "test_index": 84,
+    "r": 0.998409,
+    "closest_seen": {
+     "split": "val",
+     "index": 24
+    },
+    "mean_abs_difference": 1.7462
+   },
+   {
+    "test_index": 89,
+    "r": 0.991574,
+    "closest_seen": {
+     "split": "train",
+     "index": 104
+    },
+    "mean_abs_difference": 3.5829
+   },
+   {
+    "test_index": 90,
+    "r": 0.989869,
+    "closest_seen": {
+     "split": "val",
+     "index": 25
+    },
+    "mean_abs_difference": 4.8712
+   },
+   {
+    "test_index": 93,
+    "r": 0.989321,
+    "closest_seen": {
+     "split": "train",
+     "index": 81
+    },
+    "mean_abs_difference": 4.1314
+   },
+   {
+    "test_index": 97,
+    "r": 0.997392,
+    "closest_seen": {
+     "split": "train",
+     "index": 329
+    },
+    "mean_abs_difference": 2.4872
+   },
+   {
+    "test_index": 98,
+    "r": 0.99897,
+    "closest_seen": {
+     "split": "train",
+     "index": 88
+    },
+    "mean_abs_difference": 1.6429
+   },
+   {
+    "test_index": 100,
+    "r": 0.989708,
+    "closest_seen": {
+     "split": "train",
+     "index": 154
+    },
+    "mean_abs_difference": 2.8138
+   },
+   {
+    "test_index": 104,
+    "r": 0.994103,
+    "closest_seen": {
+     "split": "val",
+     "index": 49
+    },
+    "mean_abs_difference": 3.7908
+   },
+   {
+    "test_index": 111,
+    "r": 0.997559,
+    "closest_seen": {
+     "split": "train",
+     "index": 504
+    },
+    "mean_abs_difference": 3.2844
+   },
+   {
+    "test_index": 115,
+    "r": 0.999171,
+    "closest_seen": {
+     "split": "train",
+     "index": 266
+    },
+    "mean_abs_difference": 1.1301
+   },
+   {
+    "test_index": 121,
+    "r": 0.998707,
+    "closest_seen": {
+     "split": "train",
+     "index": 299
+    },
+    "mean_abs_difference": 2.0064
+   },
+   {
+    "test_index": 122,
+    "r": 0.995186,
+    "closest_seen": {
+     "split": "val",
+     "index": 42
+    },
+    "mean_abs_difference": 3.8661
+   },
+   {
+    "test_index": 123,
+    "r": 0.990883,
+    "closest_seen": {
+     "split": "train",
+     "index": 297
+    },
+    "mean_abs_difference": 4.0638
+   },
+   {
+    "test_index": 124,
+    "r": 0.99752,
+    "closest_seen": {
+     "split": "val",
+     "index": 17
+    },
+    "mean_abs_difference": 2.8584
+   },
+   {
+    "test_index": 129,
+    "r": 0.999112,
+    "closest_seen": {
+     "split": "train",
+     "index": 348
+    },
+    "mean_abs_difference": 1.6059
+   },
+   {
+    "test_index": 133,
+    "r": 0.995635,
+    "closest_seen": {
+     "split": "train",
+     "index": 3
+    },
+    "mean_abs_difference": 3.1709
+   },
+   {
+    "test_index": 134,
+    "r": 0.999181,
+    "closest_seen": {
+     "split": "train",
+     "index": 143
+    },
+    "mean_abs_difference": 1.4949
+   },
+   {
+    "test_index": 136,
+    "r": 0.991165,
+    "closest_seen": {
+     "split": "train",
+     "index": 458
+    },
+    "mean_abs_difference": 3.7755
+   },
+   {
+    "test_index": 142,
+    "r": 0.9922,
+    "closest_seen": {
+     "split": "train",
+     "index": 209
+    },
+    "mean_abs_difference": 3.6161
+   },
+   {
+    "test_index": 149,
+    "r": 0.986544,
+    "closest_seen": {
+     "split": "train",
+     "index": 163
+    },
+    "mean_abs_difference": 5.7832
+   },
+   {
+    "test_index": 152,
+    "r": 0.994485,
+    "closest_seen": {
+     "split": "train",
+     "index": 214
+    },
+    "mean_abs_difference": 2.4579
+   },
+   {
+    "test_index": 155,
+    "r": 0.992894,
+    "closest_seen": {
+     "split": "train",
+     "index": 351
+    },
+    "mean_abs_difference": 3.7921
+   }
+  ]
+ },
+ "judging_set": {
+  "count": 104,
+  "malignant": 36,
+  "test_indices": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   6,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   22,
+   23,
+   24,
+   26,
+   27,
+   29,
+   30,
+   31,
+   33,
+   34,
+   35,
+   38,
+   39,
+   40,
+   42,
+   44,
+   45,
+   46,
+   52,
+   54,
+   55,
+   56,
+   57,
+   58,
+   60,
+   62,
+   63,
+   66,
+   67,
+   68,
+   69,
+   70,
+   73,
+   74,
+   75,
+   77,
+   82,
+   83,
+   85,
+   86,
+   87,
+   88,
+   91,
+   92,
+   94,
+   95,
+   96,
+   99,
+   101,
+   102,
+   103,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   112,
+   113,
+   114,
+   116,
+   117,
+   118,
+   119,
+   120,
+   125,
+   126,
+   127,
+   128,
+   130,
+   131,
+   132,
+   135,
+   137,
+   138,
+   139,
+   140,
+   141,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   150,
+   151,
+   153,
+   154
+  ]
+ },
+ "training_images_with_another_at_or_above_threshold": 145,
+ "published_models_auc": {
+  "teacher_resnet18": {
+   "all_156": 0.914578,
+   "judging_set": 0.913399,
+   "near_duplicates_only": 0.847826
+  },
+  "square_student": {
+   "all_156": 0.819758,
+   "judging_set": 0.821895,
+   "near_duplicates_only": 0.800725
+  }
+ },
+ "flagged_against_training_images_alone": 48,
+ "reading": "52 of the 156 test images have a near-duplicate among the seen images (48 among the training images alone), 6 of them malignant; without them the two published models' AUCs move by at most 0.0021, so the duplicates do not inflate these figures materially. The 104 left are the new pre-registration's judging set."
+}
