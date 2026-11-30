@@ -1,0 +1,1089 @@
+{
+ "preregistration": {
+  "file": "references/medical-r1b-external-sites-preregistration.md",
+  "sha256": "081d41734fb9c38debccfb83bea1783c3cae8ce6826426db14f4ece8fe0b1567",
+  "committed_in": "a9a1131"
+ },
+ "data": {
+  "busbra_odd": {
+   "name": "BUS-BRA, patients at odd positions",
+   "images": 935,
+   "malignant": 313,
+   "patients": 532,
+   "images_without_a_box_scored_whole": 0,
+   "leakage_largest_r": 0.9208538146450268,
+   "leakage_flagged_indices": [],
+   "leakage_flagged": 0,
+   "pool_patients_not_scored": 532
+  },
+  "breast": {
+   "name": "BrEaST-Lesions-USG",
+   "images": 256,
+   "malignant": 98,
+   "patients": 256,
+   "images_without_a_box_scored_whole": 4,
+   "leakage_largest_r": 0.9285077363478749,
+   "leakage_flagged_indices": [],
+   "leakage_flagged": 0
+  }
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.1",
+  "onnxruntime": "1.31.1",
+  "torch": "2.13.0+cu130",
+  "scikit-learn": "1.9.0",
+  "machine": "x86_64"
+ },
+ "score": {
+  "guard_on_breastmnist": {
+   "r1b_seed2_test_auc_all_156": 0.9229323308270677,
+   "recorded": 0.922932,
+   "control_test_auc_all_156": 0.8197577276524645,
+   "recorded_control": 0.819758
+  },
+  "sites": {
+   "busbra_odd": {
+    "whole": {
+     "images": 935,
+     "malignant": 313,
+     "figures": {
+      "R1b seed 1": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6393269161624359,
+       "auprc": 0.4548283138793068,
+       "accuracy": 0.651336898395722,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         80,
+         233
+        ],
+        [
+         93,
+         529
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5887632034424098,
+        0.6881382174505226
+       ],
+       "auprc_ci95": [
+        0.38819188908537783,
+        0.5275095879560326
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 2": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6326957254245298,
+       "auprc": 0.4502811938193513,
+       "accuracy": 0.651336898395722,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         76,
+         237
+        ],
+        [
+         89,
+         533
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5820138488977975,
+        0.6813336778139033
+       ],
+       "auprc_ci95": [
+        0.38426326854515364,
+        0.5242169577617247
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 3": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6556403644843491,
+       "auprc": 0.4649589625889929,
+       "accuracy": 0.6588235294117647,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         82,
+         231
+        ],
+        [
+         88,
+         534
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.6064001763712642,
+        0.7013260374523413
+       ],
+       "auprc_ci95": [
+        0.3981754453320844,
+        0.5410368037989153
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 4": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6402514818733754,
+       "auprc": 0.4530036793498883,
+       "accuracy": 0.6470588235294118,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         77,
+         236
+        ],
+        [
+         94,
+         528
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5900220067429562,
+        0.6884674759371597
+       ],
+       "auprc_ci95": [
+        0.3860123186458478,
+        0.5277761098852524
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 5": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6318533433323402,
+       "auprc": 0.4512599760124126,
+       "accuracy": 0.6545454545454545,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         82,
+         231
+        ],
+        [
+         92,
+         530
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5833701028079467,
+        0.6797293495602599
+       ],
+       "auprc_ci95": [
+        0.3853030785834443,
+        0.5240243239158059
+       ],
+       "resamples_used": 2000
+      },
+      "control (seed 2)": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5776583832427602,
+       "auprc": 0.42283023878731635,
+       "accuracy": 0.5914438502673797,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         150,
+         163
+        ],
+        [
+         219,
+         403
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5285194202071863,
+        0.625811209544425
+       ],
+       "auprc_ci95": [
+        0.3538834103996725,
+        0.4942271410283957
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.square_student": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5776583832427602,
+       "auprc": 0.42283023878731635,
+       "accuracy": 0.5914438502673797,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         150,
+         163
+        ],
+        [
+         219,
+         403
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5285194202071863,
+        0.625811209544425
+       ],
+       "auprc_ci95": [
+        0.3538834103996725,
+        0.4942271410283957
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.resnet18 (fp32)": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.6463844344226086,
+       "auprc": 0.44487575661833356,
+       "accuracy": 0.6524064171122995,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         77,
+         236
+        ],
+        [
+         89,
+         533
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.5981244701273022,
+        0.6931160181952027
+       ],
+       "auprc_ci95": [
+        0.3820210679600762,
+        0.5197028593832362
+       ],
+       "resamples_used": 2000
+      }
+     },
+     "r1b_five_seeds_auc": {
+      "mean": 0.6399535662554061,
+      "min": 0.6318533433323402,
+      "max": 0.6556403644843491
+     },
+     "paired_delong_r1b_vs_control": {
+      "auc_a": 0.6326957254245298,
+      "auc_b": 0.5776583832427602,
+      "difference": 0.05503734218176959,
+      "se": 0.019487435984649148,
+      "z": 2.8242474907999284,
+      "p_one_sided": 0.002369588728733385,
+      "n_pos": 313,
+      "n_neg": 622,
+      "component_correlation_pos": 0.520039469262163
+     }
+    },
+    "crop": {
+     "images": 935,
+     "malignant": 313,
+     "figures": {
+      "R1b seed 1": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5065335976906403,
+       "auprc": 0.36265904994512976,
+       "accuracy": 0.49518716577540106,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         166,
+         147
+        ],
+        [
+         325,
+         297
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.45574125135827065,
+        0.5581330118231628
+       ],
+       "auprc_ci95": [
+        0.308043959345259,
+        0.42656077977425744
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 2": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5059069475976701,
+       "auprc": 0.3624591469681541,
+       "accuracy": 0.48877005347593583,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         159,
+         154
+        ],
+        [
+         324,
+         298
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.4554150329572279,
+        0.5562676440969154
+       ],
+       "auprc_ci95": [
+        0.3067522202214099,
+        0.42480379487470493
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 3": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.4980789579117143,
+       "auprc": 0.3516556028638525,
+       "accuracy": 0.48128342245989303,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         173,
+         140
+        ],
+        [
+         345,
+         277
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.4476842885656674,
+        0.5495939490877637
+       ],
+       "auprc_ci95": [
+        0.29796263471866297,
+        0.412350652351727
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 4": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5139198504258139,
+       "auprc": 0.36531200824174903,
+       "accuracy": 0.493048128342246,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         163,
+         150
+        ],
+        [
+         324,
+         298
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.46358911340189735,
+        0.5652355850222573
+       ],
+       "auprc_ci95": [
+        0.3089770473026503,
+        0.42883639307079785
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 5": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5002619602847662,
+       "auprc": 0.3487209233110585,
+       "accuracy": 0.4855614973262032,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         168,
+         145
+        ],
+        [
+         336,
+         286
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.45083040851972844,
+        0.552418167446145
+       ],
+       "auprc_ci95": [
+        0.2961463880588427,
+        0.4094348232730639
+       ],
+       "resamples_used": 2000
+      },
+      "control (seed 2)": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5552530741809889,
+       "auprc": 0.39942750360603463,
+       "accuracy": 0.5636363636363636,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         156,
+         157
+        ],
+        [
+         251,
+         371
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.506424474684065,
+        0.6039097440241626
+       ],
+       "auprc_ci95": [
+        0.33647718282338684,
+        0.46726901462160586
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.square_student": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5552530741809889,
+       "auprc": 0.39942750360603463,
+       "accuracy": 0.5636363636363636,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         156,
+         157
+        ],
+        [
+         251,
+         371
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.506424474684065,
+        0.6039097440241626
+       ],
+       "auprc_ci95": [
+        0.33647718282338684,
+        0.46726901462160586
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.resnet18 (fp32)": {
+       "images": 935,
+       "malignant": 313,
+       "auc": 0.5274852839957676,
+       "auprc": 0.36341609475023035,
+       "accuracy": 0.5122994652406417,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         174,
+         139
+        ],
+        [
+         317,
+         305
+        ]
+       ],
+       "patients": 532,
+       "auc_ci95": [
+        0.47750763473137253,
+        0.5749363866745837
+       ],
+       "auprc_ci95": [
+        0.30834962723961046,
+        0.4234638462501246
+       ],
+       "resamples_used": 2000
+      }
+     },
+     "r1b_five_seeds_auc": {
+      "mean": 0.5049402627821209,
+      "min": 0.4980789579117143,
+      "max": 0.5139198504258139
+     },
+     "paired_delong_r1b_vs_control": {
+      "auc_a": 0.5059069475976701,
+      "auc_b": 0.5552530741809889,
+      "difference": -0.04934612658331883,
+      "se": 0.02239258012242501,
+      "z": -2.2036820372432757,
+      "p_one_sided": 0.9862266433532938,
+      "n_pos": 313,
+      "n_neg": 622,
+      "component_correlation_pos": 0.40218952591263846
+     }
+    }
+   },
+   "breast": {
+    "whole": {
+     "images": 256,
+     "malignant": 98,
+     "figures": {
+      "R1b seed 1": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5021312322397313,
+       "auprc": 0.4241258567399501,
+       "accuracy": 0.59765625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         17,
+         81
+        ],
+        [
+         22,
+         136
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.42510227913352144,
+        0.5794938823415318
+       ],
+       "auprc_ci95": [
+        0.3405225295668284,
+        0.5287119035778566
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 2": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5144665461121157,
+       "auprc": 0.4281920957458948,
+       "accuracy": 0.6015625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         18,
+         80
+        ],
+        [
+         22,
+         136
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4397247124150666,
+        0.5914413032937466
+       ],
+       "auprc_ci95": [
+        0.34513774031296734,
+        0.5306339901622159
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 3": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5067811934900542,
+       "auprc": 0.4239605953945606,
+       "accuracy": 0.6015625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         17,
+         81
+        ],
+        [
+         21,
+         137
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4288394544658286,
+        0.5813557474573696
+       ],
+       "auprc_ci95": [
+        0.34110670372784835,
+        0.5232082772533264
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 4": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5122707310772411,
+       "auprc": 0.4213221148338224,
+       "accuracy": 0.59765625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         17,
+         81
+        ],
+        [
+         22,
+         136
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.43523329798515376,
+        0.5877861926168867
+       ],
+       "auprc_ci95": [
+        0.3402527159174156,
+        0.5261660850148201
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 5": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5300309997416688,
+       "auprc": 0.43899436867757036,
+       "accuracy": 0.6015625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         18,
+         80
+        ],
+        [
+         22,
+         136
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.45492672278105334,
+        0.6056991214429389
+       ],
+       "auprc_ci95": [
+        0.35528814193165514,
+        0.5383384713196054
+       ],
+       "resamples_used": 2000
+      },
+      "control (seed 2)": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.6289718419013175,
+       "auprc": 0.5210515769077241,
+       "accuracy": 0.5703125,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         54,
+         44
+        ],
+        [
+         66,
+         92
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.5588287934071033,
+        0.6959890743111571
+       ],
+       "auprc_ci95": [
+        0.42921816273629376,
+        0.6242680854880537
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.square_student": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.6289718419013175,
+       "auprc": 0.5210515769077241,
+       "accuracy": 0.5703125,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         54,
+         44
+        ],
+        [
+         66,
+         92
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.5588287934071033,
+        0.6959890743111571
+       ],
+       "auprc_ci95": [
+        0.42921816273629376,
+        0.6242680854880537
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.resnet18 (fp32)": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.4967708602428313,
+       "auprc": 0.41956230081894924,
+       "accuracy": 0.5859375,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         16,
+         82
+        ],
+        [
+         24,
+         134
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.420045254481822,
+        0.5733200088101655
+       ],
+       "auprc_ci95": [
+        0.33758974051493756,
+        0.519763323488299
+       ],
+       "resamples_used": 2000
+      }
+     },
+     "r1b_five_seeds_auc": {
+      "mean": 0.5131361405321622,
+      "min": 0.5021312322397313,
+      "max": 0.5300309997416688
+     },
+     "paired_delong_r1b_vs_control": {
+      "auc_a": 0.5144665461121157,
+      "auc_b": 0.6289718419013175,
+      "difference": -0.11450529578920177,
+      "se": 0.047410014716947495,
+      "z": -2.415213251310592,
+      "p_one_sided": 0.9921370002480391,
+      "n_pos": 98,
+      "n_neg": 158,
+      "component_correlation_pos": 0.13797385436567397
+     }
+    },
+    "crop": {
+     "images": 256,
+     "malignant": 98,
+     "figures": {
+      "R1b seed 1": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5588995091707569,
+       "auprc": 0.4269808722296256,
+       "accuracy": 0.546875,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         49,
+         49
+        ],
+        [
+         67,
+         91
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4856356547742528,
+        0.6304497785646813
+       ],
+       "auprc_ci95": [
+        0.344492040545744,
+        0.5278833287818505
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 2": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5585120123998967,
+       "auprc": 0.41281557232144844,
+       "accuracy": 0.53125,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         50,
+         48
+        ],
+        [
+         72,
+         86
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.48541719309219244,
+        0.6302219890586455
+       ],
+       "auprc_ci95": [
+        0.33694030645388745,
+        0.5121280456564101
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 3": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5495350038749677,
+       "auprc": 0.41140780655176146,
+       "accuracy": 0.546875,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         55,
+         43
+        ],
+        [
+         73,
+         85
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4751337726819231,
+        0.6216649392988862
+       ],
+       "auprc_ci95": [
+        0.3353220893602386,
+        0.5113563667224026
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 4": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5522474812709894,
+       "auprc": 0.4227972594911563,
+       "accuracy": 0.5546875,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         52,
+         46
+        ],
+        [
+         68,
+         90
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4784961637758069,
+        0.6235091092141912
+       ],
+       "auprc_ci95": [
+        0.34151612328938863,
+        0.5273339120357989
+       ],
+       "resamples_used": 2000
+      },
+      "R1b seed 5": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5503745802118316,
+       "auprc": 0.4109466216055557,
+       "accuracy": 0.5390625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         55,
+         43
+        ],
+        [
+         75,
+         83
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.47831840038826373,
+        0.6215745468611847
+       ],
+       "auprc_ci95": [
+        0.3347149994402609,
+        0.5094987233291598
+       ],
+       "resamples_used": 2000
+      },
+      "control (seed 2)": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.6271635236373031,
+       "auprc": 0.46686921355861327,
+       "accuracy": 0.6015625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         66,
+         32
+        ],
+        [
+         70,
+         88
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.5577990824775666,
+        0.6958648730753453
+       ],
+       "auprc_ci95": [
+        0.3824074881399462,
+        0.5743734099138793
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.square_student": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.6271635236373031,
+       "auprc": 0.46686921355861327,
+       "accuracy": 0.6015625,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         66,
+         32
+        ],
+        [
+         70,
+         88
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.5577990824775666,
+        0.6958648730753453
+       ],
+       "auprc_ci95": [
+        0.3824074881399462,
+        0.5743734099138793
+       ],
+       "resamples_used": 2000
+      },
+      "medical_fl.resnet18 (fp32)": {
+       "images": 256,
+       "malignant": 98,
+       "auc": 0.5629682252647895,
+       "auprc": 0.4252342511978189,
+       "accuracy": 0.54296875,
+       "confusion_rows_true_cols_predicted_malignant_benign": [
+        [
+         57,
+         41
+        ],
+        [
+         76,
+         82
+        ]
+       ],
+       "patients": 256,
+       "auc_ci95": [
+        0.4918574237598919,
+        0.6328512895033953
+       ],
+       "auprc_ci95": [
+        0.34758930953471046,
+        0.5251759802609842
+       ],
+       "resamples_used": 2000
+      }
+     },
+     "r1b_five_seeds_auc": {
+      "mean": 0.5539137173856884,
+      "min": 0.5495350038749677,
+      "max": 0.5588995091707569
+     },
+     "paired_delong_r1b_vs_control": {
+      "auc_a": 0.5585120123998967,
+      "auc_b": 0.627163523637303,
+      "difference": -0.06865151123740632,
+      "se": 0.04163844058204449,
+      "z": -1.648753178019124,
+      "p_one_sided": 0.9504008945972138,
+      "n_pos": 98,
+      "n_neg": 158,
+      "component_correlation_pos": 0.2546814345618341
+     }
+    }
+   }
+  },
+  "criteria": {
+   "E1": {
+    "busbra_odd": {
+     "p_one_sided": 0.002369588728733385,
+     "rejected_by_holm": true,
+     "r1b_carries_better_than_the_control": true
+    },
+    "breast": {
+     "p_one_sided": 0.9921370002480391,
+     "rejected_by_holm": false,
+     "r1b_carries_better_than_the_control": false
+    }
+   },
+   "E1_alpha": 0.05
+  }
+ },
+ "ckks": {
+  "sets": {
+   "busbra_odd": {
+    "A2": {
+     "runs": 30,
+     "rows": 935,
+     "largest_logit_error": 3.0309455425481246e-06,
+     "median_logit_error": 1.7845380009262612e-06,
+     "runs_over_limit": 0,
+     "decisions_changed_beyond_twice_the_error": 0,
+     "decisions_differ_any_margin": 0
+    },
+    "B": {
+     "runs": 30,
+     "rows": 935,
+     "largest_logit_error": 8.227550196693301e-08,
+     "median_logit_error": 5.643669176436106e-08,
+     "runs_over_limit": 0,
+     "decisions_changed_beyond_twice_the_error": 0,
+     "decisions_differ_any_margin": 0
+    }
+   },
+   "breast": {
+    "A2": {
+     "runs": 30,
+     "rows": 256,
+     "largest_logit_error": 2.8720060782916335e-06,
+     "median_logit_error": 1.5726224420475887e-06,
+     "runs_over_limit": 0,
+     "decisions_changed_beyond_twice_the_error": 0,
+     "decisions_differ_any_margin": 0
+    },
+    "B": {
+     "runs": 30,
+     "rows": 256,
+     "largest_logit_error": 6.285526232829852e-08,
+     "median_logit_error": 5.015863013824173e-08,
+     "runs_over_limit": 0,
+     "decisions_changed_beyond_twice_the_error": 0,
+     "decisions_differ_any_margin": 0
+    }
+   }
+  },
+  "E2_holds": true,
+  "limit": 0.001
+ },
+ "descriptive_after_the_record": {
+  "control_vs_page_square_student": {
+   "busbra_odd_whole": {
+    "rows": 935,
+    "largest_logit_difference": 1.9073486328125e-06,
+    "argmax_differs": 0
+   },
+   "busbra_odd_crop": {
+    "rows": 935,
+    "largest_logit_difference": 2.384185791015625e-06,
+    "argmax_differs": 0
+   },
+   "breast_whole": {
+    "rows": 256,
+    "largest_logit_difference": 2.384185791015625e-06,
+    "argmax_differs": 0
+   },
+   "breast_crop": {
+    "rows": 256,
+    "largest_logit_difference": 3.814697265625e-06,
+    "argmax_differs": 0
+   }
+  }
+ }
+}

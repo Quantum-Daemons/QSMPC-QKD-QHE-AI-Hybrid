@@ -96,7 +96,7 @@ def sites() -> dict:
     keep = [i for i, p in enumerate(bb["patient"]) if int(p) in held]
     busbra = {"name": "BUS-BRA, patients at odd positions", "gray": [bb["gray"][i] for i in keep],
               "box": [bb["box"][i] for i in keep], "label": bb["label"][keep], "patient": [bb["patient"][i] for i in keep],
-              "patients": len(held), "patients_in_the_pool": len(cases) - len(held), "archive_sha256": BUSBRA_SHA256}
+              "patients": len(held), "pool_patients_not_scored": len(cases) - len(held), "archive_sha256": BUSBRA_SHA256}
     breast = S2.load_breast(root / "raw" / "breast-lesions-usg")
     return {"busbra_odd": busbra, "breast": breast}
 
@@ -285,7 +285,7 @@ def stage_data(work: Path) -> dict:
                       "leakage_largest_r": float(r.max()), "leakage_flagged_indices": flagged.tolist(),
                       "leakage_flagged": int(len(flagged))}
         print(site, {k: v for k, v in data[site].items() if k not in ("patient", "leakage_flagged_indices")}, flush=True)
-    data["busbra_odd"]["patients_in_the_pool"] = ds["busbra_odd"]["patients_in_the_pool"]
+    data["busbra_odd"]["pool_patients_not_scored"] = ds["busbra_odd"]["pool_patients_not_scored"]
     np.savez(work / "inputs.npz", **arrays)
     (work / "data.json").write_text(json.dumps(data))
     return data
@@ -324,11 +324,33 @@ def stage_ckks(work: Path, second: Path) -> dict:
     return {"sets": out, "E2_holds": bool(e2), "limit": E2.LIMIT}
 
 
+def stage_compare(work: Path, second: Path) -> dict:
+    """Descriptive, added after the record: why the control's figures equal the page's square student's.
+
+    The control is that student's recipe refitted (the second run); here its logits (PyTorch) are set against the published
+    ONNX graph's on every input scored above. It decides nothing.
+    """
+    check_preregistration()
+    arrays = np.load(work / "inputs.npz")
+    control = control_model(second)
+    pub = published_sessions()
+    out = {}
+    for site in SITES:
+        for arm in ARMS:
+            u8 = arrays[f"{site}_{arm}"]
+            lc = control_logits(control, u8)
+            lp = S2.scores(pub, B.normalise(u8))["medical_fl.square_student"]
+            out[f"{site}_{arm}"] = {"rows": int(len(u8)), "largest_logit_difference": float(np.max(np.abs(lc - lp))),
+                                    "argmax_differs": int((lc.argmax(1) != lp.argmax(1)).sum())}
+            print(site, arm, out[f"{site}_{arm}"], flush=True)
+    return {"control_vs_page_square_student": out}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--second-work", type=Path, required=True)
     ap.add_argument("--work", type=Path, required=True, help="this run's work directory, outside the repository")
-    ap.add_argument("--stage", choices=("data", "score", "ckks", "all"), default="all")
+    ap.add_argument("--stage", choices=("data", "score", "ckks", "compare", "all"), default="all")
     a = ap.parse_args()
     check_preregistration()
     if REPO in a.work.resolve().parents or a.work.resolve() == REPO:
@@ -343,6 +365,8 @@ def main() -> int:
         rec["score"] = stage_score(a.work, a.second_work)
     if a.stage in ("ckks", "all"):
         rec["ckks"] = stage_ckks(a.work, a.second_work)
+    if a.stage == "compare":
+        rec["descriptive_after_the_record"] = stage_compare(a.work, a.second_work)
     import onnxruntime
     import sklearn
     import torch
