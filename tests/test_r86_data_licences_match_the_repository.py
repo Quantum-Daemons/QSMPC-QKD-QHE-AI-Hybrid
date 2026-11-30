@@ -29,7 +29,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one",
+         "twenty-two", "twenty-three"]
+#: A distilled student whose key names its parts (Round 86, batch 19): its encoder runs in the clear and its head under
+#: CKKS, and it is fitted to the teacher, so the register counts it with the encrypted students.
+SPLIT_STUDENTS = {"medical_fl.encoder_square_head"}
 #: The models published beside the teachers and the students: the two finance models, each with held-out rows in its
 #: weights, and the federated 5G-NIDD model (Round 86, batch 6), which is trained on labels and distilled from no teacher.
 NEITHER = {"finance_aml.mlp_large", "finance_aml.gnn_compact", "telecom_ids.nidd_federated"}
@@ -51,7 +55,7 @@ def _published() -> tuple[set[str], set[str], set[str]]:
     from qsh.models import registry
 
     published = {s.key for s in registry.specs() if s.hf_repo}
-    students = {k for k in published if k.endswith("student")}
+    students = {k for k in published if k.endswith("student") or k in SPLIT_STUDENTS}
     return published, students, published - students - NEITHER
 
 

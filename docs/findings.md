@@ -533,9 +533,9 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   distilled student sized for CKKS: 115 parameters for finance against a 123,956-parameter teacher,
   3,226 against 11,171,266 for medical, 294 against 84,860 for satellite. Which of them CKKS
   evaluates in the browser, page by page, is under
-  [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt). All twenty repos are public, and
-  twenty are pinned: the chest X-ray model since 2026-11-15, IBM's two from 2026-11-18, the fully encrypted
-  medical student from 2026-11-19, the 3D nodule student from 2026-11-25, the 5G-NIDD federation from 2026-11-26. The evaluation sample
+  [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt). All twenty-one repos are public, and twenty-one are pinned: the chest X-ray model since 2026-11-15, IBM's two from 2026-11-18, the fully encrypted
+  medical student from 2026-11-19, the 3D nodule student from 2026-11-25, the 5G-NIDD federation from 2026-11-26, the
+  medical client encoder from 2026-11-30. The evaluation sample
   for each lives in that model's own repo at the same revision as its weights. Since Round 86 that
   includes the satellite student's, which is a stretch of a timeline rather than independent rows,
   because its metric is defined over a timeline.

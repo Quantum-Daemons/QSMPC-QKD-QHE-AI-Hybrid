@@ -219,13 +219,14 @@ def test_the_readme_counts_the_published_repos_and_their_one_exception() -> None
     and it rotted again: "All ten repos" with eleven published, and "the evaluation sample for each"
     with one published by design without one."""
     words = {"nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
-             "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+             "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+             "twenty-one": 21, "twenty-two": 22, "twenty-three": 23}
     # The sentence moved from the README to docs/findings.md in Round 80, with the findings it
     # belongs to; the README now links there.
     readme = (REPO / "docs" / "findings.md").read_text()
     # Round 86 withdrew the satellite student's pin while it was replaced, and the sentence counted both; its
     # successor was pinned on 2026-11-07, so the two counts are equal again and still checked separately.
-    m = re.search(r"All (\w+) repos are public, and\s+(\w+) are\s+pinned", readme)
+    m = re.search(r"All ([\w-]+) repos are public, and\s+([\w-]+) are\s+pinned", readme)
     assert m, "the sentence counting the published repos moved; update this gate with it"
     assert words.get(m.group(1)) == len(_published()), (
         f"README says {m.group(1)} published repos, the registry has {len(_published())}")
@@ -234,7 +235,7 @@ def test_the_readme_counts_the_published_repos_and_their_one_exception() -> None
         f"the sentence says {m.group(2)} are pinned; the records pin {len(pinned)}: {pinned}")
     # Round 86: the satellite student publishes a stretch of a timeline, so no published model goes without a sample.
     no_sample = [s.key for s in _published() if s.eval_sample_reason]
-    tail = readme[m.end():m.end() + 400]
+    tail = readme[m.end():m.end() + 500]           # 500 since the twenty-first repo lengthened the list (2026-11-30)
     assert no_sample == [] and "satellite student" in tail and "stretch of a timeline" in tail, (
         f"the README's account of samples no longer matches the registry's: {no_sample}")
 
@@ -243,9 +244,9 @@ def test_the_other_copies_of_the_count_follow_the_registry() -> None:
     """The README's models row said "thirteen published models" and DATA_LICENSES.md "all thirteen repos ship one" with
     fifteen published (Round 86, found 2026-11-15): only docs/findings.md's copy had a gate."""
     words = {"thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
-             "twenty": 20}
+             "twenty": 20, "twenty-one": 21, "twenty-two": 22, "twenty-three": 23}
     n = len(_published())
-    row = re.search(r"\| Models \| (\w+) published models: (\w+) run with ONNX Runtime in the browser, (\w+) only from "
+    row = re.search(r"\| Models \| ([\w-]+) published models: ([\w-]+) run with ONNX Runtime in the browser, ([\w-]+) only from "
                     r"their weights files", (REPO / "README.md").read_text())
     assert row, "README's models row moved; update this gate with it"
     assert words.get(row.group(1)) == n, f"README's models row says {row.group(1)}, the registry publishes {n}"
@@ -256,7 +257,7 @@ def test_the_other_copies_of_the_count_follow_the_registry() -> None:
     # said seventeen, counting the satellite student, whose graph the page re-scores on 8,640 rows, only under its weights.
     onnx = sum(1 for s in _published() if any(a.fmt == "onnx" and a.serves in ("browser", "both") for a in s.artifacts))
     assert words.get(row.group(2)) == onnx, f"README says {row.group(2)} run with ONNX Runtime; {onnx} have a browser graph"
-    m = re.search(r"all (\w+) repos ship one", " ".join((REPO / "DATA_LICENSES.md").read_text().split()))
+    m = re.search(r"all ([\w-]+) repos ship one", " ".join((REPO / "DATA_LICENSES.md").read_text().split()))
     assert m and words.get(m.group(1)) == n, f"DATA_LICENSES.md says {m and m.group(1)} repos ship a sample, of {n}"
 
 

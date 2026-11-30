@@ -272,7 +272,7 @@ this as synthetic; it is never presented as measured on real traffic.
 - **Published evaluation samples (`models/*/eval_sample.json`), committed and redistributed.** Each
   model's held-out sample ships inside that model's own Hugging Face repo at the same pinned
   revision as the weights, so a sample can never be paired with a different revision of the model it
-  scores; all twenty repos ship one, the satellite student's a stretch of a timeline, the compact GNN's the
+  scores; all twenty-one repos ship one, the satellite student's a stretch of a timeline, the compact GNN's the
   16 rows its weights carry, the 3D nodule student's the twelve crops its card runs and the federated 5G-NIDD
   model's the 2,048 held-out flows the telecom page scores, as raw values. They carry their source
   corpus's licence: AMLworld under CDLA-Sharing-1.0, BreastMNIST
@@ -287,8 +287,7 @@ this as synthetic; it is never presented as measured on real traffic.
 
 - **The encrypted-tier students are published too.** `finance_aml.student` (115 params),
   `medical_fl.student` (3226), `medical_fl.square_student` (434), `satellite_comms.student` (294),
-  `satellite_comms.opssat_student` (210), `telecom_ids.student` (64) and `medical_fl.nodule3d_square_student`
-  (22066, LIDC-IDRI under CC BY 3.0) are the models sized for CKKS. They are distilled from the teachers on the same corpora and
+  `satellite_comms.opssat_student` (210), `telecom_ids.student` (64) `medical_fl.nodule3d_square_student` (22066, LIDC-IDRI under CC BY 3.0) and `medical_fl.encoder_square_head` (1179250, an encoder the client runs in the clear and a square head under CKKS; also fitted on unlabelled CC BY 4.0 breast ultrasound, credited in its card) are the models sized for CKKS. They are distilled from the teachers on the same corpora and
   inherit the same licences, and their small `weights.json` files are also tracked in git. Which of
   them CKKS evaluates in the browser is in
   [`docs/models-and-benchmarks.md`](docs/models-and-benchmarks.md#which-pages-encrypt).
@@ -313,10 +312,9 @@ this as synthetic; it is never presented as measured on real traffic.
   0.901 (`docs/measurements/medical-resnet18-seeds-2026-11-22.json`). Six runs of the pretrained
   variant, taken earlier, averaged $`0.8905 \pm 0.0198`$
   (`references/medical-student-collapse-investigation.md`); the two means are within one standard
-  deviation of each other, so these runs do not show whether dropping ImageNet cost AUC. All twenty
-  Hub repos, ten teachers, seven encrypted students, the finance MLP, the compact GNN and the federated 5G-NIDD model, are public (the
+  deviation of each other, so these runs do not show whether dropping ImageNet cost AUC. All twenty-one Hub repos, ten teachers, eight encrypted students, the finance MLP, the compact GNN and the federated 5G-NIDD model, are public (the
   Hub's API, 2026-11-22; the 3D nodule student's, staged privately and made public on the owner's approval, 2026-11-25, all nineteen read again that day;
-  the federated 5G-NIDD model's the same way, 2026-11-26, all twenty read again that day without a token).
+  the federated 5G-NIDD model's the same way, 2026-11-26, all twenty read again that day without a token; the medical client encoder's the same way, 2026-11-30).
 
 - **PGS Catalog is not blanket CC BY 4.0: a score's terms are its publication's.** The scoring-file
   format defines an optional `#license` line, and neither bundled file of the two recent scores has
@@ -432,7 +430,7 @@ this as synthetic; it is never presented as measured on real traffic.
 The published models' graphs live on the Hugging Face Hub (repo ids in `src/qsh/models/registry.py`),
 pinned by 40-character commit sha, and never in git (`.gitignore` excludes `*.onnx`, `*.safetensors`,
 `*.pt`, `*.npy`; CI fails the build if one is staged). Small JSON weight files are a different matter and are tracked in
-git: the QCNN angles, the seven Hub students' (the telecom student's also in section 2b), the finance MLP's, the compact GNN's and the federated 5G-NIDD model's `weights.json`, the
+git: the QCNN angles, the eight Hub students' (the telecom student's also in section 2b), the finance MLP's, the compact GNN's and the federated 5G-NIDD model's `weights.json`, the
 finance scorecard, and the PGS000783 effect weights the page scores (158 of them in
 `models/genomics_prs/weights.json` and in the browser payload
 `web/public/data/genomics/pgs000783_breast_cancer.json`; all 162 in the bundled scoring file). Those
