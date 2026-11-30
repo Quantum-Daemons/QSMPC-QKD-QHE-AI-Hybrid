@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cdxgen's cryptographic assets for web/ beside the CBOM's, as Markdown for the CI job summary (Round 86, 2026-11-23).
 
-Report only, the owner's choice of 2026-11-23: cdxgen 13.8.0 reads a copy of web/ with --include-crypto in CI, and this
+Report only, the owner's choice of 2026-11-23: cdxgen 13.9.0 reads a copy of web/ with --include-crypto in CI, and this
 lists what it found next to `web/public/cbom/qsh.cdx.json`, matched by name with case, spaces and punctuation ignored.
 It never fails: a missing or unreadable document is reported as such. The CBOM stays this repository's own list; cdxgen
 follows node:crypto, WebCrypto and JWT calls, so it is not expected to see the noble libraries, node-seal or the Python
@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
     if len(argv) != 3:
         print(__doc__.strip().splitlines()[-1].strip())
         return 0
-    print("### cdxgen 13.8.0 on web/ (report only)\n")
+    print("### cdxgen 13.9.0 on web/ (report only)\n")
     found_path, cbom_path = Path(argv[1]), Path(argv[2])
     try:
         found = json.loads(found_path.read_text(encoding="utf-8"))

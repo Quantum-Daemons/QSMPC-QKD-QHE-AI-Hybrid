@@ -19,6 +19,13 @@ sys.path.insert(0, str(REPO / "src"))
 OUTPUT = REPO / "web" / "public" / "cbom" / "qsh.cdx.json"
 NOTE = ("Generated from this repository's own list of the cryptography its code calls (src/qsh/crypto_inventory.py), each entry checked against the source. Not the output of a scanner; "
         "library internals are not listed, and nothing here is FIPS 140-3 validated.")
+# Facts already public in the repository, on the owner's choices of 2026-11-30: the organisation that publishes it, its
+# licence, its package URL (without a version: the file describes the source tree it was generated from, not a tag),
+# where to report a vulnerability, and the generator itself. "pre-build" is CycloneDX 1.7's phase for a BOM from source
+# files before any build, which is how this one is made.
+ORGANISATION = {"name": "Quantum-Daemons", "url": ["https://github.com/Quantum-Daemons"]}
+REPOSITORY = "https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid"
+PURL = "pkg:github/quantum-daemons/qsmpc-qkd-qhe-ai-hybrid"
 
 
 def _component(a) -> dict:
@@ -62,7 +69,12 @@ def build() -> dict:
         "specVersion": "1.7",
         "version": 1,
         "metadata": {
-            "component": {"type": "application", "bom-ref": root, "name": "qsh", "version": qsh.__version__},
+            "lifecycles": [{"phase": "pre-build"}],
+            "tools": {"components": [{"type": "application", "name": "scripts/generate_cbom.py", "version": qsh.__version__}]},
+            "manufacturer": ORGANISATION,
+            "component": {"type": "application", "bom-ref": root, "supplier": ORGANISATION, "name": "qsh", "version": qsh.__version__,
+                          "licenses": [{"license": {"id": "Apache-2.0"}}], "purl": PURL,
+                          "externalReferences": [{"type": "security-contact", "url": f"{REPOSITORY}/blob/main/SECURITY.md"}]},
             "properties": [{"name": "qsh:scope", "value": NOTE}],
         },
         "components": components,

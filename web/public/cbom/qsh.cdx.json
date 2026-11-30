@@ -1,14 +1,54 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:6e98a929-bf76-587e-9f40-0d00582d1b0d",
+ "serialNumber": "urn:uuid:230aba1f-b27b-5073-b7e3-f4046d93da8f",
  "version": 1,
  "metadata": {
+  "lifecycles": [
+   {
+    "phase": "pre-build"
+   }
+  ],
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "scripts/generate_cbom.py",
+     "version": "0.86.1"
+    }
+   ]
+  },
+  "manufacturer": {
+   "name": "Quantum-Daemons",
+   "url": [
+    "https://github.com/Quantum-Daemons"
+   ]
+  },
   "component": {
    "type": "application",
    "bom-ref": "qsh",
+   "supplier": {
+    "name": "Quantum-Daemons",
+    "url": [
+     "https://github.com/Quantum-Daemons"
+    ]
+   },
    "name": "qsh",
-   "version": "0.86.1"
+   "version": "0.86.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:github/quantum-daemons/qsmpc-qkd-qhe-ai-hybrid",
+   "externalReferences": [
+    {
+     "type": "security-contact",
+     "url": "https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid/blob/main/SECURITY.md"
+    }
+   ]
   },
   "properties": [
    {
@@ -350,7 +390,8 @@
      ],
      "algorithmFamily": "ChaCha20",
      "classicalSecurityLevel": 256
-    }
+    },
+    "oid": "1.2.840.113549.1.9.16.3.18"
    },
    "properties": [
     {
@@ -689,7 +730,8 @@
      "cryptoFunctions": [
       "digest"
      ]
-    }
+    },
+    "oid": "1.3.6.1.4.1.1722.12.2.2.8"
    },
    "properties": [
     {

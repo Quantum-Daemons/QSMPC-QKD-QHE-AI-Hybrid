@@ -470,7 +470,8 @@ submodules/    upstream submodules: HEonGPU, hpmpc
 prototypes/    measurement harnesses, not part of the demo: net-bench, polytune-argmax
 spaces/        a Hugging Face Space's card and app, kept but not deployed (docs/findings.md says why)
 references/    primary-source notes and REFERENCES.md
-schemas/       the CycloneDX 1.7 JSON schema, vendored to validate the CBOM and SBOMs; sbom-utility's rules for the CBOM
+schemas/       the CycloneDX 1.7 JSON schema, vendored to validate the CBOM and SBOMs; sbom-utility's rules for the CBOM;
+               cdx-validate's expected CISA scorecard of it
 scripts/       bootstrap, benchmark, export_config.py, publish_hf.py, deploy_demo.sh, ci_local.sh,
                train/ (per-vertical training), data/ (dataset provenance)
 env/           the venv set-up and the OpenFHE build for EL9

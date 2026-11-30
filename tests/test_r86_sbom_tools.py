@@ -6,7 +6,7 @@ The owner's choices of 2026-11-23: sbom-tools 0.4.0 reads the CBOM against NIST 
 reading is compared with the Validations page's, every difference reviewed by hand and none adopted automatically;
 the CBOM part of its Markdown view is committed under docs/ as dated tool output, its whole view and JSON kept as CI
 artefacts; sbom-utility v1.0.1 checks the CBOM against rules this repository writes; sbomqs 2.1.3 scores the four SBOMs;
-cdxgen 13.8.0 reads a copy of web/ and only reports. Nothing any of them says is shown on the site. This file holds:
+cdxgen 13.9.0 reads a copy of web/ and only reports. Nothing any of them says is shown on the site. This file holds:
 
 1. `scripts/compare_sbom_tools.py` reading a report the way its docstring says, passing reviewed differences and failing
    an unreviewed one, on a small report written here;
@@ -39,7 +39,7 @@ PINS = {  # release asset: (version in its URL, SHA-256 GitHub records)
     "sbom-utility": ("v1.0.1", "05e62a9b79929203451c25b0ad11cdb3dc3c827cfee024297d1dc12fa25c53a6"),
     "sbom-tools": ("v0.4.0", "94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8"),
     "sbomqs": ("v2.1.3", "c96f07a6a27314c1c268af141af04f1c1b49e61400d7058f6419ca4f7f3bdd6b"),
-    "cdxgen": ("v13.8.0", "01f2a7f822449242987942ae81da7464dc9d8eed27ae36d33b0f4ddce95e5b43"),
+    "cdxgen": ("v13.9.0", "5e4960e692569f487331709aa112c9ef04428be97de267188e0f5fcf5fe5d47c"),
 }
 
 
