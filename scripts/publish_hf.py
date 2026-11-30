@@ -70,6 +70,32 @@ NODULE3D_MODELS = {"medical_fl.nodule3d_square_student"}
 #: Trained by federation on labels, not distilled from a teacher (Round 86, batch 6): the encrypted tier's generic
 #: paragraph, which reads it against a teacher, would be false of it.
 FEDERATED_MODELS = {"telecom_ids.nidd_federated"}
+#: The teacher-guided client encoder with an encrypted square head (Round 86, batch 19): split inference whose encoder
+#: also saw unlabelled CC BY 4.0 ultrasound beyond BreastMNIST, which its card must credit as CC BY 4.0 section 3(a) asks.
+ENCODER_HEAD_MODELS = {"medical_fl.encoder_square_head"}
+EXTRA_TRAINING_DATA = {
+    "medical_fl.encoder_square_head": [
+        "### Further training data, without labels",
+        "",
+        "The encoder was fitted to the teacher's pooled features on these images as well as BreastMNIST's 546 training",
+        "images; no label of theirs was read. Each image was converted to grey levels and resized whole to 28 x 28 (the",
+        "changes made), and any image within Pearson r = 0.98 of a BreastMNIST validation or test image would have been",
+        "removed (none was). None of their images is in this repository.",
+        "",
+        "- **BUS-UCLM** v3 (Vallez, Bueno, Deniz, Rienda and Pastor; Mendeley Data, 2025, doi:10.17632/7fvgj4jsp7.3),",
+        "  CC BY 4.0; its 37 Doppler images left out.",
+        "- **BUSI_WHU** v3 (Huang, Zhang, Zhang, Li, Ma, Deng, Shen, Wang, Mei and Lei; Mendeley Data, 2025,",
+        "  doi:10.17632/k6cpmwybk3.3), CC BY 4.0.",
+        "- **Breast Ultrasound Image** v1 (Rodrigues; Mendeley Data, 2017, doi:10.17632/wmy84gzngw.1), CC BY 4.0.",
+        "- **BUS-BRA** (Gomez-Flores, Gregorio-Calas and Coelho de Albuquerque Pereira, 'BUS-BRA: A Breast Ultrasound Dataset",
+        "  for Assessing Computer-aided Diagnosis Systems', Medical Physics, 2024; Zenodo 8231412), CC BY 4.0 on its record",
+        "  and a permissive licence in its archive that asks this citation; the patients at even positions of the sorted",
+        "  case numbers only.",
+        "",
+        "Licences: https://creativecommons.org/licenses/by/4.0/",
+        "",
+    ],
+}
 
 
 def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool = False) -> str:
@@ -143,6 +169,13 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
                  "site's own copy of these weights, and draws each crop as three orthogonal planes; its fidelity under CKKS on",
                  "all 347 test crops was measured offline, by the page's own module under node-seal. The notes below give the",
                  "pre-registered comparison and the parameter sets."]
+    elif spec.key in ENCODER_HEAD_MODELS:
+        body += [f"This is a **split** model for the `{spec.usecase}` use case: a small CNN encoder the client runs in the",
+                 "clear on its own image (`onnx/encoder.onnx`), and a square head (`weights.json`) that the page evaluates",
+                 "under CKKS on the encoder's 128 encrypted latents. `onnx/model.onnx` is the two joined, in plaintext, for",
+                 "re-scoring. The encoder is teacher-guided: fitted by function matching to the pooled features of the page's",
+                 "ResNet-18, and the head trained on the teacher's soft labels, so this carries the teacher's representation",
+                 "in a smaller network. Its weights are public, so a client can also reach the same decision in the clear."]
     elif spec.key in FEDERATED_MODELS:
         body += [f"This is the **federated** model for the `{spec.usecase}` use case: a linear model the corpus's two base",
                  "stations trained together without pooling their flows, by FedAvg under pairwise masks agreed by X25519, the",
@@ -230,6 +263,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
     if spec.dataset.notes:
         body += ["", spec.dataset.notes]
     body.append("")
+    body += EXTRA_TRAINING_DATA.get(spec.key, [])
 
     if spec.notes:
         body += ["## Notes and limitations", "", spec.notes, ""]

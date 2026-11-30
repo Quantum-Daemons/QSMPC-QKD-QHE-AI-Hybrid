@@ -851,6 +851,84 @@ on the satellite and 5G-NIDD pages the margins are larger and each runs against 
 error, the first station alone). CKKS fidelity is not the obstacle in any of the four: under A2 the largest errors are
 1.8 to 139 times below the rule's $`10^{-3}`$, under B more than 80 times.
 
+#### A client-side encoder with an encrypted square head for the medical page, pre-registered (Round 86, batch 19)
+
+On the owner's choice of 2026-11-30 (the square head as written, the GPU approved), the draft of 2026-11-29 was frozen
+([`references/medical-encoder-head-preregistration.md`](../references/medical-encoder-head-preregistration.md);
+`scripts/check_medical_encoder_head.py`; `docs/measurements/medical-encoder-head-2026-11-30.json`), its script holding
+the SHA-256 and committed before any arm was fitted. The candidate is a small convolutional autoencoder trained on the
+546 training images without labels, a latent of 64 values the client computes under onnxruntime-web, and a square head
+(64 to 16, $`x^2`$, 16 to 2) under CKKS, trained on the teacher's labels by the page's square-student recipe. The
+encoder's validation reconstruction error was nearly flat at its 200-epoch cap (0.0106 at epoch 150, 0.0103 at the
+epoch kept, 199).
+
+- **The control reproduces its record.** The page's square student refitted by its own trainer gives every seed's
+  recorded test AUC, the exported seed 2 at 0.819758; its mean over seeds 1 to 5 is 0.8435.
+- **Criterion 1 fails.** The candidate's test AUCs over seeds 1 to 5 are 0.8360, 0.8454, 0.8377, 0.8137 and 0.8303, a
+  mean of 0.8326: below the control's mean, let alone the threshold of 0.8875 (the control's mean plus 0.044, one
+  standard error of this test split).
+- **Criteria 2 to 5 hold.** Every seed scores above 0.60 and predicts both classes; the latent fits 4,096 slots; over
+  30 runs a set with fresh keys the largest logit error is $`4.7 \times 10^{-6}`$ under A2 and $`1.3 \times 10^{-7}`$
+  under B, no decision changed; in a fresh worker, onnxruntime-web on one thread, the slowest of three runs over the
+  156 test images takes 1.93 s and 0.060 GB under A2 and 3.79 s and 0.125 GB under B, the latents within
+  $`10^{-6}`$ of Python's.
+- **The representation limits it, not the head.** The same head on the teacher's 512 pooled features (the reference,
+  never for the page, since a client running the teacher's layers already holds its decision) scores a mean test AUC
+  of 0.9005, from 0.8802 to 0.9105.
+- **No page changes on this result.** By the owner's instruction of 2026-11-30, written into the pre-registration, the
+  page did not simply keep its students: two searches read at source
+  ([`references/medical-encoder-head-improvements-2026-11.md`](../references/medical-encoder-head-improvements-2026-11.md))
+  led to the second pre-registration below, which the owner chose.
+
+#### Four client encoders against the square student, judged without near-duplicates (Round 86, batch 19)
+
+On the owner's choices of 2026-11-30, frozen after the owner read it
+([`references/medical-encoder-head-second-preregistration.md`](../references/medical-encoder-head-second-preregistration.md);
+`scripts/check_medical_encoder_head_second.py`; `docs/measurements/medical-encoder-head-second-2026-11-30.json`). The
+arms are judged on the 104 test images without a near-duplicate (36 malignant; the next section). Criterion 1 needs
+two things against the refitted square student: a mean over five seeds of at least its mean plus one Hanley and McNeil
+standard error ($`0.8393 + 0.0448 = 0.8841`$), and a one-sided paired DeLong test of the exported seeds rejected by
+Holm's procedure at 0.05 over the four arms. Two fixes to the script came before any arm was fitted: the control scored
+on the CPU after its trainer, and TF32 off in the arms' stages, which brought the teacher's PyTorch features within
+$`10^{-4}`$ of its graph's ($`8.3 \times 10^{-5}`$; $`1.2 \times 10^{-2}`$ with TF32).
+
+| Arm | Encoder and head | Mean test AUC, judging set | All 156 | Paired DeLong p (Holm) | Criterion 1 |
+|---|---|---|---|---|---|
+| R1a | a 1.2 M-parameter CNN fitted to the teacher's pooled features by function matching; the teacher's own classifier as one affine head (depth 1) | 0.9043 | 0.9072 | 0.0033 (0.0133) | holds |
+| R1b | the same encoders; a square head on the teacher's soft labels | 0.9091 | 0.9106 | 0.0035 (0.0133) | holds |
+| R2 | a label-free SimCLR ResNet-18 at 64 px on the unlabelled breast pool; square head | 0.8425 | 0.8434 | 0.592 | fails |
+| R3 | R2 distilled without labels into the small CNN; square head | 0.8373 | 0.8415 | 0.089 | fails |
+| R2g, reported | R2 on the breast and general pools | 0.8582 | 0.8513 | 0.126 | not judged |
+
+- **Against the teacher.** The teacher scores 0.9134 on the judging set; R1b's exported seed agrees with its decisions
+  on 93% of the 104 images, and its lead over the control's exported seed is 0.0952 (standard error 0.0353).
+- **The label-free routes stay at the control's level**, as the searches expected for a network this small on this
+  little data; R3's student aligned poorly with R2's standardised features (cosine loss 0.88 to 0.92).
+- **Criteria 2 to 5 hold for all four.**
+  - Over 30 runs a set with fresh keys, R1b's largest logit error is $`3.3 \times 10^{-6}`$ under A2 and
+    $`1.2 \times 10^{-7}`$ under B, and R1a's $`2.1 \times 10^{-8}`$ on the page's linear path; no decision changed.
+  - In a fresh worker, onnxruntime-web on one thread, over the 156 test images, R1b takes 4.2 s and 0.105 GB under A2
+    and 7.5 s and 0.217 GB under B, from a 4.7 MB encoder; R1a takes 1.6 s; R2's 44.7 MB encoder 13.1 s and 25.2 s.
+- **The page's choice by the pre-registered rule is R1b**, the passing arm of the higher mean validation AUC (0.9612
+  against R1a's 0.9584). On the owner's choice of 2026-11-30 it goes to the Hub, privately first, and to the medical
+  page, labelled a teacher-guided encoder; R1a is reported only.
+
+#### BreastMNIST's test images with a near-duplicate among the seen images (Round 86, batch 19)
+
+BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list forms 145 groups (Al Shafi et
+al., arXiv:2603.01295v3, 2026-10-30, read at source; under image-level splits 32.5% of BUSI's test images have a
+duplicate or a same-patient image in training). Measured at 28 x 28 (`scripts/check_breastmnist_near_duplicates.py`;
+`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`), with the training and validation images as the seen
+ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use:
+
+- 52 of the 156 test images have a near-duplicate (48 against the training images alone), 6 of them malignant; 16 differ
+  from their closest seen image by under 2 grey levels on average, and 92% share its label. 145 training images have
+  another training image above the threshold.
+- Without the 52, the teacher scores 0.9134 (0.9146 on all 156) and the page's square student 0.8219 (0.8198): the
+  duplicates do not inflate these figures materially.
+- The 104 test images left (36 malignant) are the judging set of the next pre-registration, on the owner's choice of
+  2026-11-30.
+
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
 On the owner's choices of 2026-11-28 (each dataset downloaded on approval, its check pre-registered after an EDA of its
@@ -1084,11 +1162,23 @@ recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
   its imputation, and CTD5G's MP flag.
 - **The HE parameter sets against the Homomorphic Encryption Standard**
   (`scripts/check_he_parameter_sets.py`; `docs/measurements/he-parameter-sets-2026-11-29.json`). The check reads every
-  place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets. Every set is within the Standard's
+  place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets (25 places from 2026-11-30, the medical
+  client encoder's head adding A2 and B again). Every set is within the Standard's
   128-bit post-quantum column for a ternary secret (its Table 2) as well as the classical one SEAL's `tc128` enforces;
   the $`N = 8192`$ square-network set sits at exactly its 202 bits. Each square network's three rescalings are covered by
   its set's three levels. The pairs of ring dimension and modulus size the code uses are exactly those the published
   CBOM names (`tests/test_r86_he_parameter_sets.py` holds the two together).
+- **The same sets against the 2025 security guidelines** (added 2026-11-30;
+  `docs/measurements/he-parameter-sets-2026-11-30.json`). Bossuat et al., *Security Guidelines for Implementing
+  Homomorphic Encryption*, IACR Communications in Cryptology 1(4), published 2025-01-13 (doi:10.62056/anxra69p1), read
+  on the CiC PDF: Table 5.2 gives the largest $`\log_2 q`$, for $`q = PQ`$, a uniform ternary secret and
+  $`\sigma = 3.19`$, at category 128, from the Lattice Estimator at commit 8f1ff7e (2024-08-27) under the RC.MATZOV cost
+  model, classical only (Section 4.3.1 explains why the paper dropped its quantum-sieving tables). At $`N = 8192`$ it is
+  214 bits, between the Standard's classical 218 and post-quantum 202; at $`N = 16384`$, 430. All 9 sets are inside it;
+  the tightest are the two 202-bit sets at $`N = 8192`$ (the A2 square-network set and the BFV meter's), 12 bits under.
+  Lattigo's default secret, which the threshold tier's sets take, is the same uniform ternary (`DefaultXs` is
+  `Ternary{P: 2/3}` in v6.2.0) with $`\sigma = 3.2`$. The CBOM's sets are held to this table too
+  (`tests/test_r86_cbom_he_parameters.py`).
 - **The outside-data cards' files keep six decimals.** They kept four, and the cards round again at three, which put three
   shown figures one unit off in the last digit: the BUS-BRA card's interval bound 0.419 for 0.420, and the SatQKD card's
   phase errors 0.141 for 0.142 and 0.068 for 0.067.

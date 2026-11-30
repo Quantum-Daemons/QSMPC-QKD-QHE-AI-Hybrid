@@ -1076,6 +1076,11 @@ Added in Round 18 and previously recorded only in source docstrings.
     v2 2026-11-19), also IACR ePrint 2026/2665 (CC BY): about 23,000 cat qubits and 3.14 days for RSA-2048 with a 1 us cycle, a
     10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 if the bit-flip time is about
     an hour; secp256k1 with at most 30,000 cat qubits in an hour. Read 2026-11-21.
+  - Haener, Tripier, Young, Naehrig et al., "Computing 256-bit elliptic curve discrete logarithms in 26 days on a
+    fault-tolerant trapped-ion quantum computer with 20,000 qubits", arXiv:2609.05625 (v1 2026-09-04): the ECDLP on
+    secp256k1 by Shor's algorithm in about 25.7 days on 19,397 physical qubits of their Walking Cat architecture, with an
+    estimated success probability of 63%; the logical circuit uses about 1,450 qubits and $`40 \times 10^{6}`$ Toffoli
+    gates. Read 2026-11-30 (the arXiv record).
 - **The Business of Quantum Technologies** - copyrighted book, `[R-local]`, deliberately not
   redistributed (`.gitignore` rule `references/The Business of Quantum Technologies.pdf`). Background
   reading only; no technical claim in this repository rests on it.
@@ -1431,6 +1436,35 @@ boundary**, not displaying a value.
   q-IND-CPA-D-Secure Approximate Homomorphic Encryption", now "Accurate and Composable Noise
   Estimates for CKKS with Application to Exact HE Computation". Citing the old title points at a
   paper that no longer exists under that name.
+- **Post-quantum masked aggregation and PSI, 2026**, each read at its IACR ePrint record on 2026-11-30 (title,
+  authors, publication note, abstract) and cited in `docs/threat-model.md`'s residuals; none is implemented here:
+  - Perez, Cavicchioni, Cretti, Longo, Tomasi and Ranise, "SecAgg++: A Post-Quantum Privacy Preserving Federated
+    Learning Protocol", ePrint 2026/2497 (received 2026-10-15), AISec 2026 (19th ACM Workshop on Artificial
+    Intelligence and Security): masking-based single-server secure aggregation with post-quantum primitives and dropout
+    recovery. URL: https://eprint.iacr.org/2026/2497
+  - Azimi, Pilaram and Mohajeri, "Post-Quantum Dropout-Resilient Verifiable Secure Aggregation for Federated Learning"
+    (PQ-DVSA), ePrint 2026/2394 (received 2026-10-07), a preprint: weighted aggregation that survives dropouts and lets
+    clients verify the server's result under bounded collusion. URL: https://eprint.iacr.org/2026/2394
+  - Liu, Rosulek and Trieu, "Post-Quantum Private Set Intersection for Small Sets", ePrint 2026/1985 (received
+    2026-09-11), ACM CCS 2026: RT21 adapted to post-quantum KEMs such as ML-KEM, with an ideal permutation extended
+    from Keccak. URL: https://eprint.iacr.org/2026/1985
+  - Li, Wang and Zhang, "Beasley: Efficient Zero-Knowledge Proofs for Lattice-based Round-Optimal Oblivious
+    Pseudorandom Functions", ePrint 2026/2010 (received 2026-09-13), a preprint: a prototype of a round-optimal,
+    maliciously secure lattice VOPRF. URL: https://eprint.iacr.org/2026/2010
+  - Shin, Kim, Hong and Lee, "Shifting Dark Matter: Two-Query Key Recovery on a Post-Quantum OPRF", ePrint 2026/2928
+    (received 2026-11-18), a preprint: key recovery on Aranha et al.'s OPRF (IEEE S&P 2026) from two chosen queries,
+    estimated at $`2^{67.3}`$ time and $`2^{51.8}`$ memory against a claimed 128 bits. URL: https://eprint.iacr.org/2026/2928
+- **Bossuat, Cammarota, Chillotti, Curtis, Dai, Gong, Hales, Kim, Kumara, Lee, Lu, Maple, Pedrouzo-Ulloa,
+  Player, Polyakov, Ruiz Lopez, Song and Yhee, "Security Guidelines for Implementing Homomorphic
+  Encryption"**, IACR Communications in Cryptology 1(4), published 2025-01-13 (received 2024-10-08,
+  accepted 2024-12-03), DOI 10.62056/anxra69p1; ePrint 2024/463 `[link]`
+  URL: https://cic.iacr.org/p/1/4/26
+  **VERIFIED on the CiC PDF, 2026-11-30** (40 pages; the ePrint PDF was behind a browser check). Table 5.2
+  (p. 13): the largest log2 q, for q = PQ, a uniform ternary secret and Gaussian error sigma 3.19, at
+  category 128: 26, 53, 106, 214, 430 and 868 bits for N = 1024 to 32768. Classical only: Lattice
+  Estimator commit 8f1ff7e (2024-08-27), cost model RC.MATZOV; Section 4.3.1 explains the removal of the
+  quantum-sieving tables. Used by `scripts/check_he_parameter_sets.py` and
+  `tests/test_r86_cbom_he_parameters.py` beside the 2018 Standard's tables.
 - **Chan, Mazzanti, Swaminathan, Vega, Mocskos and Venkatagiri, "When and Where Faults Matter: A Study
   of Transient Errors in CKKS Multiplication"**, arXiv:2608.11147 v1, 2026, preprint `[link]`
   URL: https://arxiv.org/abs/2608.11147
@@ -1849,6 +1883,8 @@ by the date each gives for its writing; the analyses are in `docs/models-and-ben
 - 2026-11-28: [Pre-registration: a square network for the satellite page's encrypted forecaster](satellite-forecaster-square-student-preregistration.md) (frozen 2026-11-29)
 - 2026-11-28: [Pre-registration: a square network federated over 5G-NIDD's two base stations](telecom-nidd-federated-square-preregistration.md) (frozen 2026-11-29)
 - 2026-11-28: [Pre-registration: a square network for the telecom page's QKD-layer student](telecom-qkd-square-student-preregistration.md) (frozen 2026-11-29)
+- 2026-11-29: [Pre-registration: a client-side encoder and an encrypted square head for the medical page's BreastMNIST students](medical-encoder-head-preregistration.md) (frozen 2026-11-30)
+- 2026-11-30: [Pre-registration: four client encoders for the medical page's encrypted BreastMNIST head, judged on the test images without a near-duplicate](medical-encoder-head-second-preregistration.md) (frozen 2026-11-30); the search behind it: [What could close the medical encoder head's gap](medical-encoder-head-improvements-2026-11.md)
 - 2026-11-28: [Addendum to the RED-LIQ pre-registration: the fee at each event's time, after the result](defi-red-liq-liquidation-arithmetic-preregistration-addendum-fee-history.md)
 - 2026-11-28: [Pre-registration: the lending page's liquidation arithmetic against Aave V3 liquidations that need no price](defi-red-liq-liquidation-arithmetic-preregistration.md)
 - 2026-11-28: [Pre-registration: the BreastMNIST models on lesion-framed images, after label-free normalisation, and on a second site](medical-breast-framing-normalisation-second-site-preregistration.md)

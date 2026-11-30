@@ -1,0 +1,16 @@
+{
+  "fp32_path": "onnx/model.onnx",
+  "encoder_path": "onnx/encoder.onnx",
+  "fp32_bytes": 4720759,
+  "encoder_bytes": 4710970,
+  "int8_path": null,
+  "int8_skipped_reason": "not produced: the encrypted path reads the float32 encoder and head",
+  "opset": 17,
+  "joined_vs_apart_max_abs_logit": 1.3273024148219292e-05,
+  "n_fixtures": 156,
+  "passed": true,
+  "onnx_domains": [
+    "ai.onnx"
+  ],
+  "browser_runnable": true
+}

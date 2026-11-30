@@ -1592,6 +1592,80 @@
     "transfer_learning": "none: trained from random initialisation, so the weights carry no ImageNet terms (DATA_LICENSES.md)",
     "wall_clock_s": 7513.3
   },
+  "medical_fl.encoder_square_head": {
+    "agreement": 0.948718,
+    "auc": 0.922932,
+    "auc_judging": 0.917075,
+    "both_scored_zero": false,
+    "ckks": {
+      "A2": {
+        "N": 8192,
+        "browser_memory_bytes": 104529920,
+        "browser_slowest_s": 4.226,
+        "decisions_differ": 0,
+        "max_abs_logit_error": 3.270865533977485e-06,
+        "runs": 30,
+        "scale_bits": 34
+      },
+      "B": {
+        "N": 16384,
+        "browser_memory_bytes": 216858624,
+        "browser_slowest_s": 7.463,
+        "decisions_differ": 0,
+        "max_abs_logit_error": 1.1572581826158057e-07,
+        "runs": 30,
+        "scale_bits": 40
+      }
+    },
+    "disagreement_on_positives": 0.095238,
+    "export_seed": 2,
+    "five_seeds_test_auc": {
+      "all_156": {
+        "mean": 0.91061,
+        "seeds": {
+          "1": 0.902673,
+          "2": 0.922932,
+          "3": 0.917084,
+          "4": 0.911863,
+          "5": 0.898496
+        }
+      },
+      "holm_adjusted_p": 0.013269821894518863,
+      "judging_set": {
+        "control_mean": 0.839297,
+        "mean": 0.909069,
+        "sd": 0.006015,
+        "seeds": {
+          "1": 0.90768,
+          "2": 0.917075,
+          "3": 0.913399,
+          "4": 0.903595,
+          "5": 0.903595
+        },
+        "threshold": 0.884092
+      },
+      "paired_delong_p_one_sided": 0.003493912968737467
+    },
+    "hf_revision": "70fde7ca8e1fab9a58803a0261ffe90bce15c765",
+    "majority_class_rate": 0.730769,
+    "metric_name": "accuracy",
+    "metric_note": "`auc` is the exported seed's test AUC on all 156 images (the registry's headline) and `auc_judging` the same on the 104 without a near-duplicate, the pre-registration's judging set; `five_seeds_test_auc` is the pre-registered comparison. `student_metric`/`teacher_metric` are accuracy on all 156, because fidelity compares decisions.",
+    "n_classes_predicted": 2,
+    "n_eval": 156,
+    "n_scoring_units": null,
+    "preregistration": {
+      "file": "references/medical-encoder-head-second-preregistration.md",
+      "sha256": "c3ef98464e4507d2817b21bb4bdc2a48c88b266e0f3d7d2c0ee5448b6ef16692"
+    },
+    "scoring_unit": "samples",
+    "student_key": "medical_fl.encoder_square_head",
+    "student_metric": 0.865385,
+    "student_params": 1179250,
+    "teacher_key": "medical_fl.resnet18",
+    "teacher_metric": 0.865385,
+    "teacher_params": 11171266,
+    "teacher_scored_zero": false
+  },
   "medical_fl.nodule3d_square_student": {
     "auc": 0.892568,
     "auc_ci95_high": 0.933242,

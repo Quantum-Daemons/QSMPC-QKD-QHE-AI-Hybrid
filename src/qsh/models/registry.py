@@ -911,6 +911,13 @@ M_BREASTMNIST_RESNET18 = replace(M_BREASTMNIST, baseline_source=(
 #: The CKKS student against the same baseline (Round 86). The bars share the metric and the test split, not the input:
 #: the chart said "Both bars are the same metric on the same axis" over a 14 x 14 single-convolution student and a
 #: 28 x 28 ResNet-18. The card does not print this field, so the student's card is unchanged.
+#: The teacher-guided encoder with its encrypted square head (Round 86, batch 19): same split and input size as the
+#: baseline, but its pre-registration judges on the 104 test images without a near-duplicate.
+M_BREASTMNIST_ENCODER_HEAD = replace(M_BREASTMNIST, comparison_caveat=(
+    "Both bars are AUC on the official BreastMNIST test split at 28 x 28. This model's pre-registration judged it on the "
+    "104 test images without a near-duplicate among the training and validation images (0.9091 over five seeds; the "
+    "exported seed 0.9171), and the headline here is the exported seed on all 156. Its encoder was fitted to the "
+    "teacher's features, so it is the teacher's representation in a smaller network, not an independent method."))
 M_BREASTMNIST_STUDENT = replace(M_BREASTMNIST, comparison_caveat=(
     "Both bars are AUC on the official BreastMNIST test split, and that is where the agreement stops: this student "
     "reads 14 x 14 images, downsampled from the 28 x 28 the baseline's ResNet-18 reads, and it is a single-convolution "
@@ -1536,6 +1543,43 @@ _SPECS: tuple[ModelSpec, ...] = (
                "1.6e-5 (B) of the plaintext ones, with no decision changed. The labels are the readers' median malignancy "
                "rating, not a diagnosis. For research and demonstration only, not for clinical use."),
     ),
+    # The teacher-guided client encoder with an encrypted square head (Round 86, batch 19): R1b of
+    # `references/medical-encoder-head-second-preregistration.md`, the page's choice by its rule, exported by
+    # `scripts/export_medical_encoder_square_head.py`; to the Hub privately first and to the page on the owner's choice of
+    # 2026-11-30. After the 2D and 3D students, so the medical page's default model and headline do not move.
+    ModelSpec(
+        usecase="medical_fl",
+        tier="t1_crypto",
+        key="medical_fl.encoder_square_head",
+        label="Teacher-guided BreastMNIST client encoder with an encrypted square head",
+        architecture=("encoder in the clear: six 3x3 convolutions (64, 128, 256 channels, batch norm, ReLU), global "
+                      "average pool, dense to 128; head under CKKS: standardise, dense 128->16, x^2, dense 16->2; "
+                      "28x28 input"),
+        params=1179250,
+        dataset=DS_BREASTMNIST,
+        metric=M_BREASTMNIST_ENCODER_HEAD,
+        runs_encrypted=True,
+        artifacts=(ArtifactSpec("onnx/model.onnx", "onnx", "fp32", "browser"),
+                   ArtifactSpec("onnx/encoder.onnx", "onnx", "fp32", "browser"),
+                   ArtifactSpec("weights.json", "json", "none", "browser")),
+        hf_repo="qsh-medical-breastmnist-encoder-square-head",
+        eval_split="the official BreastMNIST test split, whole, at 28x28",
+        notes=("Split inference: the client runs the encoder in the clear on its own image and encrypts the 128 latents; "
+               "the square head runs on the ciphertexts under CKKS (N=8192 with 48+34+34+34+52 bits, A2, or N=16384 with "
+               "60+40+40+40+60, B, both within the HomomorphicEncryption.org standard's 128-bit post-quantum bound and "
+               "the 2025 security guidelines' table), and the client decrypts two logits. The encoder is teacher-guided: "
+               "fitted to the pooled features of this page's ResNet-18 (medical_fl.resnet18) by function matching on "
+               "unlabelled breast ultrasound (BreastMNIST's training images, BUS-UCLM, BUSI_WHU, Rodrigues 2017 and half "
+               "of BUS-BRA's patients, all CC BY 4.0), and the head on the teacher's soft labels, so this is the "
+               "teacher's representation in a 1.2 M-parameter network. Pre-registered (R1b of "
+               "references/medical-encoder-head-second-preregistration.md), judged on the 104 test images without a "
+               "near-duplicate: test AUC 0.9091 over five seeds against 0.8393 for the refitted fully encrypted square "
+               "student and 0.9134 for the teacher, a one-sided paired DeLong test surviving Holm's correction over four "
+               "arms; the exported seed, chosen by validation AUC, scores 0.9171 there and 0.9229 on all 156. Under CKKS "
+               "over 30 runs a set the decrypted logits are within 3.3e-6 (A2) and 1.2e-7 (B) of the plaintext ones, "
+               "with no decision changed. Its weights are public, so a client can also reach the same decision in the "
+               "clear. MedMNIST states that its dataset is NOT intended for clinical use, and neither is this model."),
+    ),
     # The chest X-ray federation's FedAvg ResNet-18 (Round 86). Exported by `scripts/train/export_cxr_fedavg.py` and checked
     # by `scripts/data/check_cxr_preupload.py` before any upload, as the owner asks. Uploaded to a private repository for the
     # owner's review (2026-11-14) and made public with the owner's approval on 2026-11-15.
@@ -2056,6 +2100,7 @@ ARTIFACT_DIRS: dict[str, str] = {
     "finance_aml.student": "models/finance_aml_student",
     "medical_fl.student": "models/medical_breastmnist_student",   # already on disk from training
     "medical_fl.square_student": "models/medical_breastmnist_square_student",
+    "medical_fl.encoder_square_head": "models/medical_breastmnist_encoder_square_head",
     "medical_fl.nodule3d_square_student": "models/medical_lidc_nodule3d_square_student",
     "medical_fl.cxr_fedavg": "models/medical_cxr14_fedavg_resnet18",
     "satellite_comms.student": "models/satellite_telemanom_student",

@@ -5,6 +5,9 @@ parameter sets the code uses, so this reads them from the published CBOM itself 
 `tests/test_r86_cbom.py` holds to its generator) and checks each ciphertext modulus against the Homomorphic Encryption
 Security Standard v1.1 (homomorphicencryption.org, November 2018), ternary secret (-1, 1), 128-bit security: Table 1
 (cost model BKZ.sieve, classical) and Table 2 (BKZ.qsieve, post-quantum), both read on the rendered page on 2026-11-21.
+Since 2026-11-30 each modulus is also held to the classical table of the 2025 security guidelines, Bossuat et al.,
+IACR Communications in Cryptology 1(4), Table 5.2 (read on the CiC PDF), which is lower than the Standard's classical
+table at every N and higher than its post-quantum one.
 
 The identifier is read as written: an `N = <n>` sets the ring dimension for the moduli that follow it, and a modulus is
 written `{a, b, ...} bits`, `Q k x b bits` or `Q a+b+... bits`. On 2026-11-21 the CKKS entry's identifier stopped
@@ -25,6 +28,9 @@ CBOM = REPO / "web" / "public" / "cbom" / "qsh.cdx.json"
 #: The largest log2 q for a ternary secret at 128-bit security, HE Standard v1.1 (2018).
 CLASSICAL_128 = {1024: 27, 2048: 54, 4096: 109, 8192: 218, 16384: 438, 32768: 881}     # Table 1, BKZ.sieve
 POST_QUANTUM_128 = {1024: 25, 2048: 51, 4096: 101, 8192: 202, 16384: 411, 32768: 827}  # Table 2, BKZ.qsieve
+#: The same limit, q = PQ, uniform ternary secret, sigma 3.19, category 128, in Bossuat et al. (2025), Table 5.2: Lattice
+#: Estimator commit 8f1ff7e, cost model RC.MATZOV, classical only (the paper removed its quantum tables, Section 4.3.1).
+GUIDELINES_128 = {1024: 26, 2048: 53, 4096: 106, 8192: 214, 16384: 430, 32768: 868}
 HE_NAME = re.compile(r"\b(CKKS|BGV|BFV)\b")
 TOKEN = re.compile(r"N = (?P<n>\d+)|\{(?P<set>\d+(?:, \d+)*)\} bits|Q (?P<k>\d+) x (?P<b>\d+) bits|Q (?P<sum>\d+(?:\+\d+)+) bits")
 
@@ -72,6 +78,9 @@ def _problems(cbom: dict) -> list[str]:
             if log_q > POST_QUANTUM_128[n]:
                 problems.append(f"{ref}: {text} is log2 q = {log_q} at N = {n}, past the post-quantum 128-bit limit "
                                 f"{POST_QUANTUM_128[n]} (classical {CLASSICAL_128[n]})")
+            if log_q > GUIDELINES_128[n]:
+                problems.append(f"{ref}: {text} is log2 q = {log_q} at N = {n}, past the 2025 guidelines' 128-bit limit "
+                                f"{GUIDELINES_128[n]}")
     return problems
 
 
@@ -117,3 +126,10 @@ def test_an_identifier_that_stops_mid_phrase_is_refused() -> None:
 def test_the_post_quantum_limit_is_below_the_classical_one(n: int) -> None:
     """A transcription check on the two tables: the quantum cost model always allows less."""
     assert POST_QUANTUM_128[n] < CLASSICAL_128[n]
+
+
+@pytest.mark.parametrize("n", sorted(GUIDELINES_128))
+def test_the_guidelines_limit_lies_between_the_standards_two(n: int) -> None:
+    """A transcription check on the 2025 table: a newer classical cost model allows less than the 2018 classical one,
+    and still more than the 2018 post-quantum one, so a set inside the post-quantum column is inside both."""
+    assert POST_QUANTUM_128[n] <= GUIDELINES_128[n] < CLASSICAL_128[n]

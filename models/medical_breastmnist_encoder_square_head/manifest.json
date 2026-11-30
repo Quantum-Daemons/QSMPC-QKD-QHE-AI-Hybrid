@@ -1,0 +1,32 @@
+{
+  "key": "medical_fl.encoder_square_head",
+  "seed": 2,
+  "preregistration": {
+    "file": "references/medical-encoder-head-second-preregistration.md",
+    "sha256": "c3ef98464e4507d2817b21bb4bdc2a48c88b266e0f3d7d2c0ee5448b6ef16692"
+  },
+  "record": "docs/measurements/medical-encoder-head-second-2026-11-30.json",
+  "arm": "R1b",
+  "encoder": {
+    "objective": "function matching to the teacher's standardised pooled features",
+    "kept_epoch": 2900,
+    "validation_feature_loss": 0.2241096943616867,
+    "transfer_set": "the unlabelled breast pool, docs/measurements/breast-ultrasound-pool-2026-11-30.json"
+  },
+  "head": {
+    "objective": "KL to the teacher's soft labels at temperature 4",
+    "best_epoch": 76
+  },
+  "metrics": {
+    "test_auc_judging": 0.917075,
+    "test_auc_all_156": 0.922932,
+    "val_auc": 0.968254,
+    "mean_test_auc_judging_five_seeds": 0.9090688
+  },
+  "environment": {
+    "python": "3.12.15",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "arms_tf32": false
+  }
+}

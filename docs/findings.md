@@ -288,6 +288,12 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   post-quantum column for a ternary secret, the $`N = 8192`$ square-network set at exactly 202 bits; the square networks'
   levels cover their depth (`docs/measurements/he-parameter-sets-2026-11-29.json`). Recommendation: a new set is added
   with its CBOM entry, which the test now requires; a set with more levels at $`N = 8192`$ needs $`N = 16384`$.
+- **The same 9 sets are inside the 2025 security guidelines' table (2026-11-30).** Bossuat et al., IACR Communications
+  in Cryptology 1(4), Table 5.2 (classical, RC.MATZOV, $`q = PQ`$, ternary secret): 214 bits at $`N = 8192`$ and 430 at
+  $`N = 16384`$, read on the CiC PDF. The tightest sets are 12 bits under it
+  (`docs/measurements/he-parameter-sets-2026-11-30.json`, 25 places with the medical client encoder's head). The paper
+  gives no quantum table, so the Standard's
+  post-quantum column stays the stricter test; the check and the CBOM test now apply both.
 - **Three figures on two cards were one unit off from double rounding (2026-11-29).** Page files kept four decimals and
   the cards rounded again at three: BUS-BRA's 0.419 for 0.420, SatQKD's 0.141 for 0.142 and 0.068 for 0.067. The files
   now keep six. Recommendation: a page file keeps more digits than its card shows.
@@ -313,6 +319,28 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   Recommendation: no page says a square network is better than its model; the satellite network's extra event is
   reported beside its larger forecast error, and the federation card keeps saying that the first station's own model
   is the best arm.
+- **An unlabelled autoencoder's latent does not bring the medical page closer to its teacher (2026-11-30).**
+  Pre-registered and run on the GPU: a 64-value latent learnt by reconstruction from the 546 training images, with a
+  square head under CKKS, scores a mean test AUC of 0.8326 over five seeds against the page's fully encrypted square
+  student's 0.8435, where the threshold was 0.8875, so criterion 1 fails; it holds under CKKS, A2 and B, and runs in
+  1.93 s and 3.79 s in a fresh worker (`docs/measurements/medical-encoder-head-2026-11-30.json`). The same head on the
+  teacher's own 512 pooled features scores 0.9005, so the representation, not the head, is what falls short.
+  Recommendation: per the owner's instruction, the page does not fall back without a search for a fix: a method that
+  addresses the representation is proposed to the owner and pre-registered anew before any fit.
+- **A third of BreastMNIST's test images have a near-duplicate in its training or validation split (2026-11-30).**
+  BreastMNIST is BUSI split image by image; 52 of its 156 test images have a seen image at Pearson $`r \ge 0.98`$ at
+  28 x 28, 16 of them almost pixel for pixel (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`). Leaving
+  them out moves the teacher's AUC from 0.9146 to 0.9134 and the page's square student's from 0.8198 to 0.8219, so the
+  published figures stand. Recommendation: a new BreastMNIST comparison is judged on the 104 images without one, which
+  the owner chose for the next pre-registration, and the figure on all 156 is reported beside it.
+- **A small client encoder fitted to the teacher's features nearly closes the medical page's gap (2026-11-30).** Under
+  the second pre-registration, judged on the 104 BreastMNIST test images without a near-duplicate, a 1.2 M-parameter
+  CNN fitted to the teacher's pooled features by function matching scores 0.9091 over five seeds with a square head
+  under CKKS (R1b), against 0.8393 for the refitted fully encrypted square student and 0.9134 for the teacher; the
+  paired DeLong test survives Holm's correction (`docs/measurements/medical-encoder-head-second-2026-11-30.json`). The
+  label-free routes stay near the control (SimCLR 0.8425, its distillation 0.8373). Recommendation: the page says the
+  encoder is teacher-guided and runs in the clear on the client, only the head under CKKS, and that public weights let
+  a client reach the same decision unencrypted.
 - **The 5G-Attacks check's window ranks are now recorded as ranges (2026-11-29).** 623 of its 780 pairs of detector and
   malicious window tie with another window, and the ordinal rank had broken those ties by the windows' order; the
   record now gives each pair's range beside it, every other figure unchanged
@@ -506,9 +534,9 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   distilled student sized for CKKS: 115 parameters for finance against a 123,956-parameter teacher,
   3,226 against 11,171,266 for medical, 294 against 84,860 for satellite. Which of them CKKS
   evaluates in the browser, page by page, is under
-  [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt). All twenty repos are public, and
-  twenty are pinned: the chest X-ray model since 2026-11-15, IBM's two from 2026-11-18, the fully encrypted
-  medical student from 2026-11-19, the 3D nodule student from 2026-11-25, the 5G-NIDD federation from 2026-11-26. The evaluation sample
+  [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt). All twenty-one repos are public, and twenty-one are pinned: the chest X-ray model since 2026-11-15, IBM's two from 2026-11-18, the fully encrypted
+  medical student from 2026-11-19, the 3D nodule student from 2026-11-25, the 5G-NIDD federation from 2026-11-26, the
+  medical client encoder from 2026-11-30. The evaluation sample
   for each lives in that model's own repo at the same revision as its weights. Since Round 86 that
   includes the satellite student's, which is a stretch of a timeline rather than independent rows,
   because its metric is defined over a timeline.
