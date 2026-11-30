@@ -363,12 +363,39 @@
   "1_closer_to_the_teacher": false,
   "1_threshold": 0.8875254000000001,
   "2_no_collapse": true,
-  "3_latent_fits_the_slots": true
+  "3_latent_fits_the_slots": true,
+  "4_fidelity_from_run_to_run": {
+   "A2": true,
+   "B": true
+  }
  },
  "environment": {
   "python": "3.12.15",
   "torch": "2.13.0+cu130",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
   "train_stage_seconds": 18.7
+ },
+ "ckks": {
+  "inputs": "the 156 test images' latents from the ONNX encoder, raw, scaled by the module",
+  "sets": {
+   "A2": {
+    "runs": 30,
+    "rows": 156,
+    "largest_logit_error": 4.650181744558779e-06,
+    "median_logit_error": 2.5660190208220968e-06,
+    "runs_over_limit": 0,
+    "decisions_changed_beyond_twice_the_error": 0,
+    "decisions_differ_any_margin": 0
+   },
+   "B": {
+    "runs": 30,
+    "rows": 156,
+    "largest_logit_error": 1.261157276388758e-07,
+    "median_logit_error": 7.751501085451196e-08,
+    "runs_over_limit": 0,
+    "decisions_changed_beyond_twice_the_error": 0,
+    "decisions_differ_any_margin": 0
+   }
+  }
  }
 }
