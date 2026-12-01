@@ -13,8 +13,8 @@ verified against the source instead.
 Markers:
 
 - `[R]` the PDF is committed to this folder and you get it when you clone.
-- `[R-local]` the PDF sits in this folder on the author's machine but is **gitignored**, so a clone
-  does not contain it. Fetch from the URL. Two are ~17 MB each and one is a copyrighted book;
+- `[R-local]` the PDF is kept on the author's machine under `private/references/`, which git ignores, so a
+  clone does not contain it. Fetch from the URL. Two are ~17 MB each and one is a copyrighted book;
   since Round 45 four more are excluded on LICENCE rather than size, adjudicated per file in
   [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8.
 - `[link]` never bundled. Fetch from the URL.

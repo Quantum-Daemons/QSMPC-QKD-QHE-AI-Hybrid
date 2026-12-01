@@ -24,9 +24,10 @@ if git ls-files | grep -q '\.docx$'; then bad "a .docx is tracked"; else ok "rep
 if git ls-files -z | tr '\0' '\n' | grep -qP '[\x{3040}-\x{309F}\x{30A0}-\x{30FF}\x{4E00}-\x{9FFF}]'; then
   bad "a file with a Japanese name is tracked - this repository's tracked files are English-named"
 else ok "no CJK-named file tracked"; fi
-if git ls-files | grep -q 'browser-verification-checklist'; then
-  bad "the browser verification checklist is tracked - it must never be published"
-else ok "verification checklist untracked"; fi
+# Files that support the checks on one machine live under private/, which .gitignore names and nothing may track.
+if git ls-files | grep -q '^private/'; then
+  bad "a file under private/ is tracked - that folder is never published"
+else ok "nothing under private/ tracked"; fi
 # Round 86: the technical report and the verification summary are kept in a separate private
 # repository, by the owner's choice, and return here under no path.
 if git ls-files | grep -qE '^report/|(^|/)(technical-report|verification-summary)\.(pdf|tex)$'; then

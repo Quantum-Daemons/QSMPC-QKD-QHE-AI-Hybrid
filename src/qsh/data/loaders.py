@@ -179,6 +179,18 @@ def load_genomic(n: int = 1000, n_snps: int = 64, seed: int = 0
 #: authority and a check rather than two authorities and a hope.
 ACTIVE_PRS = "breast_cancer_pgs000783"
 
+def dosage_path(dosage_file: str):
+    """Where this machine keeps a score's dosage matrix: `data/genomics/` when the file is committed there (the retired
+    PRS77's 400-row file), else `private/data/genomics/`, the folder git ignores, where the full 2,504-row matrices
+    are kept (DATA_LICENSES section 4 justifies about 30,800 genotype cells per tracked file). The path is returned
+    whether or not the file is there; a clone has only the committed slices."""
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[3]
+    tracked = repo / "data" / "genomics" / dosage_file
+    return tracked if tracked.exists() else repo / "private" / "data" / "genomics" / dosage_file
+
+
 _PRS_FILES = {
     "breast_cancer": ("pgs000001_breast_cancer.tsv", "g1k_dosages.tsv"),
     "breast_cancer_pgs000072": ("pgs000072_breast_cancer.tsv", "g1k_dosages_pgs000072.tsv"),
@@ -340,7 +352,7 @@ def genomic_prs_super_populations(n_individuals: int = 400, name: str = ACTIVE_P
     """
     _, dosage_file = _PRS_FILES[name]
     root = Path(__file__).resolve().parents[3] / "data" / "genomics"
-    g1k = root / dosage_file
+    g1k = dosage_path(dosage_file)
     if not g1k.exists():
         g1k = root / f"{Path(dosage_file).stem}_slice.tsv"
         if not g1k.exists():
@@ -370,10 +382,10 @@ def load_genomic_prs(n_individuals: int = 400, seed: int = 0, name: str = ACTIVE
     m = len(weights)
     _, dosage_file = _PRS_FILES[name]
     root = Path(__file__).resolve().parents[3] / "data" / "genomics"
-    g1k = root / dosage_file
+    g1k = dosage_path(dosage_file)
     if not g1k.exists():
         # A COMMITTED SLICE OF REAL GENOTYPES, not a synthetic substitute. The active score's full
-        # 2,504-row matrix is gitignored because DATA_LICENSES section 4 justifies about 30,800
+        # 2,504-row matrix is kept under private/, which git ignores, because DATA_LICENSES section 4 justifies about 30,800
         # genotype cells per file and the full matrix is far more. So on a fresh clone and in CI the
         # file above is absent, and the `except Exception` below would return Hardy-Weinberg samples -
         # the documented fallback, correctly loud, but it would leave the active score's path without

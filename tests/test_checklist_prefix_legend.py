@@ -30,7 +30,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-DOC = REPO / "docs" / "browser-verification-checklist.md"
+DOC = REPO / "private" / "browser-verification-checklist.md"
 
 #: The row-ID pattern the document itself specifies, `[a-z]?` included. That optional suffix was
 #: missing once and `RS2b` went uncounted, which also blinded the duplicate-ID guard to the one
@@ -56,7 +56,7 @@ def _legend_block(text: str) -> str:
 def doc() -> str:
     if not DOC.exists():
         pytest.skip(
-            "LOCAL-ONLY GATE, SKIPPED. docs/browser-verification-checklist.md is gitignored by "
+            "LOCAL-ONLY GATE, SKIPPED. private/browser-verification-checklist.md is not published (git ignores private/) by "
             "design (it must not be published), so this check is a no-op in CI and in every "
             "clone - it enforces nothing there and its green tick means only that the file was "
             "absent. `scripts/ci_local.sh` gate 15 fails when the file is missing, so the one "
@@ -78,7 +78,7 @@ def test_every_prefix_in_use_is_explained(doc: str) -> None:
     assert not missing, (
         f"{len(missing)} prefix families are used by rows but absent from the legend: {missing}.\n"
         "Regenerate it with the command the document itself gives:\n"
-        "    grep -oE '^\\| [A-Z]{1,3}[0-9]{1,3}[a-z]? \\|' docs/browser-verification-checklist.md \\\n"
+        "    grep -oE '^\\| [A-Z]{1,3}[0-9]{1,3}[a-z]? \\|' private/browser-verification-checklist.md \\\n"
         "      | sed 's/[0-9].*//' | sort -u\n"
         "The legend already says to regenerate rather than hand-edit. It drifted five families "
         "behind anyway, which is why this test exists rather than a third reminder."
@@ -107,7 +107,7 @@ def test_no_row_id_is_used_twice():
     text = DOC.read_text() if DOC.exists() else ""
     if not text:
         pytest.skip(
-            "LOCAL-ONLY GATE, SKIPPED. docs/browser-verification-checklist.md is gitignored by "
+            "LOCAL-ONLY GATE, SKIPPED. private/browser-verification-checklist.md is not published (git ignores private/) by "
             "design, so this check is a no-op anywhere the file is absent.")
 
     # The document's own row-ID pattern, `[a-z]?` included - the suffix `RS2b` uses. Dropping it
@@ -135,6 +135,6 @@ def test_no_row_id_is_used_twice():
         + "\n\nEvery cross-reference in this document is by ID, so a collision makes each reference "
         "to it ambiguous and hides the second row from anyone who searches and stops at the first. "
         "Renumber the NEWER row to the next free number in its family:\n"
-        "    grep -oE '^\\| <PREFIX>[0-9]+' docs/browser-verification-checklist.md \\\n"
+        "    grep -oE '^\\| <PREFIX>[0-9]+' private/browser-verification-checklist.md \\\n"
         "      | grep -oE '[0-9]+' | sort -n | tail -1"
     )

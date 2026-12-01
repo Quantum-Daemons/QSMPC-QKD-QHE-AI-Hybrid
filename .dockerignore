@@ -2,6 +2,7 @@
 .venv/
 .git/
 .claude/
+private/
 web/node_modules/
 web/dist/
 submodules/

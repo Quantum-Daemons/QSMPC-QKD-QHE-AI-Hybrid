@@ -74,7 +74,7 @@ def _read_dosages(path: Path) -> tuple[list[str], dict[str, str], dict[str, str]
 
 def main() -> int:
     sys.path.insert(0, str(REPO / "src"))
-    from qsh.data.loaders import _PRS_FILES, ACTIVE_PRS  # noqa: PLC0415
+    from qsh.data.loaders import _PRS_FILES, ACTIVE_PRS, dosage_path  # noqa: PLC0415
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--score", choices=sorted(_PRS_FILES), default=ACTIVE_PRS)
@@ -103,9 +103,9 @@ def main() -> int:
                          + "\n  ".join(problems[:20]))
     keys_in_order = [r["rsID"] for r in rows]
 
-    full_src = GENOMICS / src_dosage_file
+    full_src = dosage_path(src_dosage_file)
     slice_src = GENOMICS / f"{Path(src_dosage_file).stem}_slice.tsv"
-    out_full = GENOMICS / dosage_file
+    out_full = dosage_path(dosage_file)
     out_slice = GENOMICS / f"{Path(dosage_file).stem}_slice.tsv"
     panel_n = len(f.read_panel(GENOMICS / "g1k_panel.tsv"))
 

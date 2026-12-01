@@ -66,10 +66,15 @@ def test_every_variant_agrees_on_what_the_resolver_reads() -> None:
 @pytest.mark.parametrize("stem", ["g1k_dosages_pgs000783_slice", "g1k_dosages_pgs000783"])
 def test_each_copied_column_and_declaration_is_the_sources(stem: str) -> None:
     d = _derive()
-    path = GEN / f"{stem}.tsv"
-    src = GEN / f"{stem.replace('783', '072')}.tsv"
+    from qsh.data.loaders import dosage_path
+
+    def where(s: str) -> Path:  # a committed slice beside the scores; a full matrix where the loader keeps it
+        return GEN / f"{s}.tsv" if s.endswith("_slice") else dosage_path(f"{s}.tsv")
+
+    path = where(stem)
+    src = where(stem.replace("783", "072"))
     if not path.exists() or not src.exists():
-        pytest.skip("the 2,504-individual matrices are local only (gitignored)")
+        pytest.skip("the 2,504-individual matrices are local only (under private/, which git ignores)")
     titles, unscored, resolved, header, rows = d._read_dosages(path)
     s_titles, s_unscored, s_resolved, s_header, s_rows = d._read_dosages(src)
     keys = header[3:]
@@ -108,5 +113,11 @@ def test_the_retired_score_is_kept_and_not_served() -> None:
 
 
 def test_the_full_matrices_stay_out_of_git() -> None:
-    for rel in ("data/genomics/g1k_dosages_pgs000072.tsv", "data/genomics/g1k_dosages_pgs000783.tsv"):
-        assert subprocess.run(["git", "check-ignore", "-q", rel], cwd=REPO).returncode == 0, f"{rel} is not ignored"
+    """They are kept under private/, the one folder .gitignore names (2026-12-01), and the loader reads them there."""
+    from qsh.data.loaders import dosage_path
+
+    for name in ("g1k_dosages_pgs000072.tsv", "g1k_dosages_pgs000783.tsv"):
+        assert dosage_path(name).relative_to(REPO).as_posix() == f"private/data/genomics/{name}"
+        # `private` itself: in a worktree it is a link to the main checkout's folder, and git does not look past a link.
+        assert subprocess.run(["git", "check-ignore", "-q", "private"], cwd=REPO).returncode == 0
+        assert not subprocess.run(["git", "ls-files", f"*{name}"], cwd=REPO, capture_output=True, text=True).stdout

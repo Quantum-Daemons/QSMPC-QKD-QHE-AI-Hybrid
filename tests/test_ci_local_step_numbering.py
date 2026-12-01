@@ -81,10 +81,10 @@ def test_the_checklist_row_does_not_hardcode_the_count() -> None:
     """
     import pytest
 
-    doc = REPO / "docs" / "browser-verification-checklist.md"
+    doc = REPO / "private" / "browser-verification-checklist.md"
     if not doc.exists():
         pytest.skip(
-            "LOCAL-ONLY GATE, SKIPPED. docs/browser-verification-checklist.md is gitignored by "
+            "LOCAL-ONLY GATE, SKIPPED. private/browser-verification-checklist.md is not published (git ignores private/) by "
             "design (it must not be published), so this check is a no-op in CI and in every "
             "clone - it enforces nothing there and its green tick means only that the file was "
             "absent. `scripts/ci_local.sh` gate 15 fails when the file is missing, so the one "

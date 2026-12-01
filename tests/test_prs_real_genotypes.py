@@ -35,9 +35,12 @@ REPO = Path(__file__).resolve().parents[1]
 #: is the same in both places and the assertions below mean the same thing wherever they run.
 def _dosage_path(name: str) -> Path | None:
     """The file `load_genomic_prs` will actually read: full matrix, else the committed slice."""
+    from qsh.data.loaders import dosage_path
+
     _, dosage_file = _PRS_FILES[name]
     d = REPO / "data" / "genomics"
-    for cand in (d / dosage_file, d / f"{Path(dosage_file).stem}_slice.tsv"):
+    # The full matrix where the loader keeps it (private/ unless committed), else the committed slice.
+    for cand in (dosage_path(dosage_file), d / f"{Path(dosage_file).stem}_slice.tsv"):
         if cand.exists():
             return cand
     return None

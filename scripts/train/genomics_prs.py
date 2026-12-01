@@ -45,6 +45,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from qsh.data.loaders import _PRS_FILES, ACTIVE_PRS, load_prs, unscored_variants  # noqa: E402
+from qsh.data.loaders import dosage_path as kept_dosage_path  # noqa: E402
 from qsh.models import datasets, train  # noqa: E402
 from qsh.models.registry import get as get_spec  # noqa: E402
 
@@ -180,17 +181,18 @@ def main() -> int:
     prs_path = Path("data/genomics") / score_file
     dosage_path = args.dosages
     if dosage_path is None:
-        dosage_path = Path("data/genomics") / dosage_file
+        # Where the loader keeps it: data/genomics/ for a committed file, else private/ (git ignores the folder).
+        dosage_path = kept_dosage_path(dosage_file).relative_to(Path(__file__).resolve().parents[2])
         # `g1k_dosages_full.tsv` is the 2,504-sample panel for the retired PRS77 ONLY, keyed by its
         # own rsIDs; each score's dosage file is its own.
         if args.score == "breast_cancer":
-            full = Path("data/genomics/g1k_dosages_full.tsv")
+            full = kept_dosage_path("g1k_dosages_full.tsv").relative_to(Path(__file__).resolve().parents[2])
             if full.exists():
                 dosage_path = full
-        # The committed slice, when the full matrix is not there (it is gitignored; DATA_LICENSES
+        # The committed slice, when the full matrix is not there (it is kept under private/; DATA_LICENSES
         # section 4). This is the script that writes models/metrics.json, so it must run from a clone.
         if not dosage_path.exists():
-            slice_path = dosage_path.with_name(f"{dosage_path.stem}_slice.tsv")
+            slice_path = Path("data/genomics") / f"{Path(dosage_file).stem}_slice.tsv"
             if slice_path.exists():
                 print(f"  {dosage_path.name} absent (gitignored); using the committed slice "
                       f"{slice_path.name} - REAL genotypes, fewer individuals")

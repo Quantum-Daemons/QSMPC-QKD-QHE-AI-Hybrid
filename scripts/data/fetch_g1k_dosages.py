@@ -252,18 +252,20 @@ def resolve(row: dict[str, str], record: dict, panel: dict[str, tuple[str, str]]
 
 def main() -> int:
     sys.path.insert(0, str(REPO / "src"))
-    from qsh.data.loaders import _PRS_FILES, ACTIVE_PRS  # noqa: PLC0415
+    from qsh.data.loaders import _PRS_FILES, ACTIVE_PRS, dosage_path  # noqa: PLC0415
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--score", choices=sorted(_PRS_FILES), default=ACTIVE_PRS)
     ap.add_argument("--panel", type=Path, default=REPO / "data" / "genomics" / "g1k_panel.tsv")
     ap.add_argument("--cache", type=Path, default=None, help="directory for the raw Ensembl records")
-    ap.add_argument("--out", type=Path, default=None, help="defaults to the score's dosage file")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="defaults to the score's dosage file where the loader keeps it (private/ unless committed)")
     a = ap.parse_args()
 
     score_file, dosage_file = _PRS_FILES[a.score]
     score_path = REPO / "data" / "genomics" / score_file
-    out = a.out or REPO / "data" / "genomics" / dosage_file
+    out = a.out or dosage_path(dosage_file)
+    out.parent.mkdir(parents=True, exist_ok=True)
     rows = read_score(score_path)
     panel = read_panel(a.panel)
     samples = sorted(panel)

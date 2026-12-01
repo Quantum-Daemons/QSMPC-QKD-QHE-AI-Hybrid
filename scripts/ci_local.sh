@@ -454,15 +454,15 @@ step "15/18 a model's output becomes a probability before it is binned as one"
   || { bad "a model output is binned as a probability without conversion"; tail -6 /tmp/ci_calib.log; }
 
 step "16/18 the local-only checklist gates are actually running"
-# THE GATE ON THE GATES. docs/browser-verification-checklist.md is gitignored by design - it must not
-# be published - so the four tests that read it (prefix legend, WS index, CI1 step numbering, prose
+# THE GATE ON THE GATES. private/browser-verification-checklist.md is never published (git ignores
+# private/, the one folder .gitignore names) - so the four tests that read it (prefix legend, WS index, CI1 step numbering, prose
 # counts) SKIP in CI and in every clone. Measured on a fresh `git archive` checkout: four skips, and
 # `pytest -q` still prints PASS. Their green tick in CI means only that the file was absent.
 #
 # This machine is therefore the only place those invariants are enforced, which makes a missing or
 # renamed checklist here indistinguishable from four passing checks. That is the same
 # scope-measured-on-one-side defect this project keeps finding, applied to its own enforcement point.
-if [ -f docs/browser-verification-checklist.md ]; then
+if [ -f private/browser-verification-checklist.md ]; then
   # CAPTURE ONCE AND TEST THREE THINGS: pytest's exit status, that no test SKIPPED, and that the
   # expected number of tests actually RAN. The previous form piped pytest straight into `grep -c`
   # wrapped in `|| true`, so only the skip count survived and pytest's status was thrown away.
@@ -490,7 +490,7 @@ if [ -f docs/browser-verification-checklist.md ]; then
     ok "checklist present; its four gates ran here ($cl_ran tests; they cannot run anywhere else)"
   fi
 else
-  bad "docs/browser-verification-checklist.md is missing; four invariants now enforce nothing, here or in CI"
+  bad "private/browser-verification-checklist.md is missing; four invariants now enforce nothing, here or in CI"
 fi
 
 step "17/18 this machine's own local gates, if it has any"

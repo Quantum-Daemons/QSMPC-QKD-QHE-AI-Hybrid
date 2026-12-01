@@ -38,9 +38,10 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 GEN = REPO / "data" / "genomics"
 SLICE = GEN / "g1k_dosages_pgs000072_slice.tsv"
-FULL = GEN / "g1k_dosages_pgs000072.tsv"
+#: The full matrices are kept under private/ (git ignores the folder), where the loader looks for them.
+FULL = REPO / "private" / "data" / "genomics" / "g1k_dosages_pgs000072.tsv"
 ACTIVE_SLICE = GEN / "g1k_dosages_pgs000783_slice.tsv"
-ACTIVE_FULL = GEN / "g1k_dosages_pgs000783.tsv"
+ACTIVE_FULL = REPO / "private" / "data" / "genomics" / "g1k_dosages_pgs000783.tsv"
 PAYLOAD = REPO / "web" / "public" / "data" / "genomics" / "pgs000783_breast_cancer.json"
 
 #: The browser payload's 30 individuals, the same as the PGS000004 payload's: the seed-0 draw of 30
@@ -188,7 +189,7 @@ def test_the_resolver_rejects_a_wrong_frequency_and_a_constant_column() -> None:
 @pytest.mark.parametrize(("path", "variants"), [(FULL, 183), (ACTIVE_FULL, 158)], ids=["pgs000072", "pgs000783"])
 def test_the_full_matrix_where_present(path: Path, variants: int) -> None:
     if not path.exists():
-        pytest.skip("the 2,504-individual matrix is local only (gitignored)")
+        pytest.skip("the 2,504-individual matrix is local only (under private/, which git ignores)")
     header, rows = _read(path)
     panel = _panel()
     assert [r[0] for r in rows] == sorted(panel) and len(rows) == 2504
