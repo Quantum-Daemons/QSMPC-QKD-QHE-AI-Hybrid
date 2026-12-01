@@ -174,7 +174,7 @@ FROZEN = {
     "references/telecom-nidd-ckks-student-preregistration.md":
         "b356193c073606ffa2ef8aa66b2cfa5ac3b9dcf679bd3b558ce4d0c44de5d34d",
     # The finance QCNN on AMLworld: frozen on 2026-11-26 as 5a411b05d7e19843...; the commit id it cites was renamed by the
-    # history rewrite of 2026-12-02, which is the only change (docs/deliverable-verification.md, the third rewrite).
+    # history rewrite of 2026-12-01, which is the only change (docs/deliverable-verification.md, the third rewrite).
     "references/finance-qcnn-amlworld-preregistration.md":
         "d7fc978fe11d71366759688db362510638179503a551734f3d4bb7a8dffa48de",
     # Federated learning across 5G-NIDD's two base stations: committed 2026-11-26 before any of its models was trained.

@@ -9386,7 +9386,7 @@ A walk of the deployed pages at 1280 px with every `<details>` opened, each SVG 
 an orphan is either registered or deleted by the owner. Checked on 2026-11-13 against the Hub's public API: 14
 repositories on the Hub, the same 14 in the registry, no datasets.
 
-### The public history rewritten a third time (2026-12-02): the BUSI-crop weights
+### The public history rewritten a third time (2026-12-01): the BUSI-crop weights
 
 **Why.** The two BUSI-crop students' `weights.json` files (batch 14; trained on BUSI, whose authors publish no licence;
 staged on the Hub, private, by the owner's choice of 2026-11-29) were tracked in this public repository by an error

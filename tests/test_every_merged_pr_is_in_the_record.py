@@ -20,11 +20,11 @@ REPO = Path(__file__).resolve().parents[1]
 REGISTER = REPO / "docs" / "deliverable-verification.md"
 
 #: Pull-request numbers restarted at 1 with the second history rewrite (2026-11-06) and again with the third
-#: (2026-12-02, the repository re-created without the BUSI-crop weights), so each numbering's merges, by date, are
-#: checked against its own table: the first table after its heading.
+#: (2026-12-01, the repository re-created without the BUSI-crop weights at 21:00 JST, after #111's merge at 09:56), so
+#: each numbering's merges, by date, are checked against its own table: the first table after its heading.
 NUMBERINGS = (
-    ("2026-11-07T00:00:00+09:00", "2026-12-02T00:00:00+09:00", "**What merged since the second rewrite**"),
-    ("2026-12-02T00:00:00+09:00", None, "**What merged since the third rewrite**"),
+    ("2026-11-07T00:00:00+09:00", "2026-12-01T21:00:00+09:00", "**What merged since the second rewrite**"),
+    ("2026-12-01T21:00:00+09:00", None, "**What merged since the third rewrite**"),
 )
 _MERGE = re.compile(r"^Merge pull request #(\d+) from ", re.M)
 

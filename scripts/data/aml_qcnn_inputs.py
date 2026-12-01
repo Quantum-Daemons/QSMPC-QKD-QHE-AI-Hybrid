@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO / "scripts" / "train"))
 from qsh.models import datasets  # noqa: E402
 
 PREREG = REPO / "references" / "finance-qcnn-amlworld-preregistration.md"
-#: The text cites one commit id, which the history rewrite of 2026-12-02 renamed; frozen and run on 2026-11-26, it hashed
+#: The text cites one commit id, which the history rewrite of 2026-12-01 renamed; frozen and run on 2026-11-26, it hashed
 #: to 5a411b05d7e19843... (docs/deliverable-verification.md, the third rewrite).
 PREREG_SHA256 = "d7fc978fe11d71366759688db362510638179503a551734f3d4bb7a8dffa48de"
 K = 8

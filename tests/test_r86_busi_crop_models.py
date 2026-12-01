@@ -85,7 +85,7 @@ def test_no_busi_data_or_fixture_is_tracked() -> None:
     assert {f.rsplit("/", 1)[1] for f in tracked} >= {"README.md", "model_summary.json"}
     # The owner's choices of 2026-12-01: weights trained on BUSI, whose authors publish no licence, are not in this public
     # repository; they stay on the Hub, private. Tracked from 2026-11-29 by an error, they left the whole history on
-    # 2026-12-02.
+    # 2026-12-01.
     assert not [f for f in tracked if f.endswith((".npy", ".png", ".onnx", ".safetensors", "weights.json"))]
     # The weights sit under private/, the one folder .gitignore names, so .gitignore names no BUSI file.
     ignore = (REPO / ".gitignore").read_text()
