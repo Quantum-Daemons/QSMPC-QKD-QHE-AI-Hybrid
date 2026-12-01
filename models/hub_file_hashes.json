@@ -63,7 +63,7 @@
    "onnx/model.onnx": "493df74a44f7c3beecaab59b681eddc686b4889adc76923034523d1bdad80846",
    "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
   },
-  "revision": "70fde7ca8e1fab9a58803a0261ffe90bce15c765"
+  "revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b"
  },
  "medical_fl.nodule3d_square_student": {
   "files": {
