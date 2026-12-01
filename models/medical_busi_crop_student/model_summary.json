@@ -1,0 +1,68 @@
+{
+ "kind": "cnn-1conv-2dense",
+ "note": "The BUSI lesion-crop retraining of the QSH page's CKKS student, in that student's layout, so the page's CKKS modules can evaluate it as they evaluate the student; the QSH page does not run this model. Inputs are 14x14 lesion crops (the box widened by 0.12 of its size on each side), not whole frames. Not for clinical use; BUSI's authors publish no licence.",
+ "teacher_key": "none (trained on BUSI's ground-truth labels)",
+ "student_key": "medical_fl.student.busi_crops",
+ "input": {
+  "shape": [
+   1,
+   1,
+   14,
+   14
+  ],
+  "preprocessing": [
+   "divide by 255",
+   "subtract 0.5",
+   "divide by 0.5",
+   "resize to 14x14"
+  ]
+ },
+ "conv": {
+  "in_ch": 1,
+  "out_ch": 4,
+  "kernel": 3,
+  "padding": 1,
+  "activation": "relu"
+ },
+ "pool": {
+  "type": "avg",
+  "stride": 2
+ },
+ "classes": [
+  "malignant",
+  "normal/benign"
+ ],
+ "n_parameters": 3226,
+ "metrics": {
+  "export_seed": 4,
+  "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
+  "busi_validation_auc": 0.9222222222222223,
+  "five_seeds_busi_validation_auc": {
+   "mean": 0.9166666666666667,
+   "min": 0.9114583333333334,
+   "max": 0.9222222222222223
+  },
+  "busbra_auc": 0.7415302023188979,
+  "busbra_auc_ci95_low": 0.7083353093316593,
+  "busbra_auc_ci95_high": 0.7720815158679099,
+  "five_seeds_busbra_auc": {
+   "mean": 0.7387129129659753,
+   "min": 0.730092922216621,
+   "max": 0.745268138801262
+  },
+  "breast_auc": 0.6555153707052441,
+  "breast_auc_ci95_low": 0.5882563603560164,
+  "breast_auc_ci95_high": 0.718025252826883,
+  "five_seeds_breast_auc": {
+   "mean": 0.6484887625936451,
+   "min": 0.6326530612244897,
+   "max": 0.6677215189873418
+  },
+  "breastmnist_test_auc": 0.6012949039264829,
+  "five_seeds_breastmnist_test_auc": {
+   "mean": 0.5987886382623224,
+   "min": 0.5511695906432749,
+   "max": 0.693609022556391
+  }
+ }
+}

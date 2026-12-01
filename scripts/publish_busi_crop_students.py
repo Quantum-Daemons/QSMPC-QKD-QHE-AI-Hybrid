@@ -17,7 +17,9 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -48,9 +50,11 @@ def main() -> int:
     for key, out in E.OUT.items():                          # the gates first: a card and its metrics are the record's
         if (out / "README.md").read_text() != E.card(key, rec):
             raise SystemExit(f"{out.name}/README.md is not the record's card: stage nothing")
-        if json.loads((out / "weights.json").read_text()).get("metrics") != E.metrics(key, rec):
+        if not E.local(key, "weights.json").exists():
+            raise SystemExit(f"{E.local(key, 'weights.json')} is not on this machine: stage nothing")
+        if json.loads(E.local(key, "weights.json").read_text()).get("metrics") != E.metrics(key, rec):
             raise SystemExit(f"{out.name}/weights.json's metrics are not the record's: stage nothing")
-    staged = {k: [f for f in FILES if (out / f).exists()] for k, out in E.OUT.items()}
+    staged = {k: [f for f in FILES if E.local(k, f).exists()] for k in E.OUT}
     if args.dry_run:
         print(json.dumps({f"{registry.HF_NAMESPACE}/{E.HUB[k]}": v for k, v in staged.items()}, indent=1))
         return 0
@@ -64,13 +68,17 @@ def main() -> int:
         api.create_repo(repo_id, repo_type="model", private=True, exist_ok=True)
         if not api.repo_info(repo_id).private:
             raise SystemExit(f"{repo_id} is not private: stage nothing")
-        commit = api.upload_folder(folder_path=str(out), repo_id=repo_id, allow_patterns=list(staged[key]),
-                                   commit_message="Stage the BUSI lesion-crop student privately, with its card")
+        with tempfile.TemporaryDirectory() as td:  # the Hub folder's layout, the weights copied from private/
+            for f in staged[key]:
+                (Path(td) / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(E.local(key, f), Path(td) / f)
+            commit = api.upload_folder(folder_path=td, repo_id=repo_id, allow_patterns=list(staged[key]),
+                                       commit_message="Stage the BUSI lesion-crop student privately, with its card")
         revision = commit.oid
         info = {i.path: i for i in api.get_paths_info(repo_id, list(staged[key]), revision=revision, expand=True)}
         files = {}
         for f in staged[key]:
-            data = (out / f).read_bytes()
+            data = E.local(key, f).read_bytes()
             remote = info.get(f)
             if remote is None:
                 raise SystemExit(f"{repo_id}: {f} is not in the staged revision")

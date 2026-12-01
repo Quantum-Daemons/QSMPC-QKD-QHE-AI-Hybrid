@@ -5,9 +5,14 @@
 For each student's export seed in `docs/measurements/medical-busi-crop-students-2026-11-29.json`: the checkpoint from
 the training work directory is reloaded and must reproduce the record's AUC on BUS-BRA and BrEaST crops to 1e-9, or
 nothing is written; then the graph is exported through the project's export gate (fixtures: BUS-BRA crops, kept local),
-and `weights.json`, `manifest.json`, `export_report.json` and the model card `README.md` are written to
-`models/medical_busi_crop_student/` and `models/medical_busi_crop_square_student/`. Every figure on a card is the
-record's. No BUSI image or crop is written anywhere.
+and `weights.json`, `model_summary.json`, `manifest.json`, `export_report.json` and the model card `README.md` are
+written to `models/medical_busi_crop_student/` and `models/medical_busi_crop_square_student/`. Every figure on a card is
+the record's. No BUSI image or crop is written anywhere.
+
+`weights.json` holds weights trained on BUSI, whose authors publish no licence: it is written under `private/`, the one
+folder git ignores (the owner's choices of 2026-12-01), and stays on the machine that exported it and on the Hub,
+private. `model_summary.json` is the same document without the trained parameters, tracked beside the card, so a
+checkout without the weights still checks each card against it.
 
     QSH_DATA_ROOT=... QSH_PUBLISHED_GRAPHS=<checkout> python scripts/export_busi_crop_students.py --work DIR
     python scripts/export_busi_crop_students.py --check        # exit 1 if a card is not what the record gives
@@ -20,6 +25,7 @@ import os
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
 import argparse  # noqa: E402
+import copy  # noqa: E402
 import hashlib  # noqa: E402
 import importlib.util  # noqa: E402
 import json  # noqa: E402
@@ -33,6 +39,14 @@ OUT = {"medical_fl.student": REPO / "models" / "medical_busi_crop_student",
 HUB = {"medical_fl.student": "qsh-medical-busi-crop-ckks-student",
        "medical_fl.square_student": "qsh-medical-busi-crop-ckks-square-student"}
 NAME = {"medical_fl.student": "CKKS student", "medical_fl.square_student": "square student (fully encrypted)"}
+#: The folder git ignores, for files that are not published (`.gitignore`: `/private`).
+PRIVATE = REPO / "private" / "models"
+
+
+def local(key: str, rel: str) -> Path:
+    """Where this machine keeps a file of the model's Hub folder: `weights.json` under `private/`, the rest beside the
+    card in `models/` (the ONNX graphs there too, which the general `*.onnx` rule keeps out of git)."""
+    return PRIVATE / OUT[key].name / rel if rel == "weights.json" else OUT[key] / rel
 
 
 def _load(name: str, path: Path):
@@ -140,6 +154,26 @@ def annotate(key: str, w: dict) -> dict:
     return w
 
 
+# The trained parameters in `weights.json`: the convolution's kernels and biases and every dense layer.
+TRAINED = (("conv", "weight"), ("conv", "bias"), ("dense",))
+
+
+def summary(w: dict) -> dict:
+    """`weights.json` without its trained parameters (`TRAINED`): the kind, the layout's sizes, the CKKS sets, the keys,
+    the note and the metrics, which is everything the card states about the model."""
+    s = copy.deepcopy(w)
+    for path in TRAINED:
+        node = s
+        for k in path[:-1]:
+            node = node.get(k, {})
+        node.pop(path[-1], None)
+    return s
+
+
+def write_summary(out: Path, s: dict) -> None:
+    (out / "model_summary.json").write_text(json.dumps(s, indent=1) + "\n")
+
+
 def metrics(key: str, rec: dict) -> dict:
     """The record's figures for this export seed and its five seeds, the numbers the card's measured table prints."""
     s = rec["students"][key]
@@ -157,20 +191,33 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--work", type=Path, help="the training work directory holding <student>_seed<N>/model.safetensors")
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--cards", action="store_true", help="rewrite each README.md and weights.json's metrics from the record only")
+    ap.add_argument("--cards", action="store_true",
+                    help="rewrite each README.md and the metrics of weights.json (where present) and model_summary.json "
+                         "from the record only")
     args = ap.parse_args()
     rec = json.loads(RECORD.read_text())
     if args.cards:
         for k, d in OUT.items():
             (d / "README.md").write_text(card(k, rec))
-            w = annotate(k, json.loads((d / "weights.json").read_text()))
-            w["metrics"] = metrics(k, rec)
-            (d / "weights.json").write_text(json.dumps(w) + "\n")
+            if local(k, "weights.json").exists():
+                w = annotate(k, json.loads(local(k, "weights.json").read_text()))
+                w["metrics"] = metrics(k, rec)
+                local(k, "weights.json").write_text(json.dumps(w) + "\n")
+                s = summary(w)
+            else:  # under private/: only the machine that exported the model has it
+                s = annotate(k, json.loads((d / "model_summary.json").read_text()))
+                s["metrics"] = metrics(k, rec)
+            write_summary(d, s)
         print("cards and metrics rewritten from the record")
         return 0
     if args.check:
-        bad = [k for k, d in OUT.items() if (d / "README.md").read_text() != card(k, rec)
-               or json.loads((d / "weights.json").read_text()).get("metrics") != metrics(k, rec)]
+        bad = []
+        for k, d in OUT.items():
+            s = json.loads((d / "model_summary.json").read_text())
+            w = local(k, "weights.json")
+            if ((d / "README.md").read_text() != card(k, rec) or s.get("metrics") != metrics(k, rec)
+                    or (w.exists() and summary(json.loads(w.read_text())) != s)):
+                bad.append(k)
         print("cards match the record" if not bad else f"cards not the record's: {bad}")
         return 1 if bad else 0
     if args.work is None:
@@ -201,7 +248,9 @@ def main() -> int:
         report = export.verify_and_quantize(model, ext["busbra"]["x"][:256], out, kind="torch", int8_required=False)
         w = annotate(key, C.weights_json(key, model, published[key], args.work))
         w["metrics"] = metrics(key, rec)
-        (out / "weights.json").write_text(json.dumps(w) + "\n")
+        local(key, "weights.json").parent.mkdir(parents=True, exist_ok=True)
+        local(key, "weights.json").write_text(json.dumps(w) + "\n")
+        write_summary(out, summary(w))
         manifest = json.loads((ckpt.parent / "manifest.json").read_text())
         manifest.update({"key": f"{key}.busi_crops", "dataset": "BUSI lesion crops (no licence from its authors)",
                          "checkpoint_sha256": hashlib.sha256(ckpt.read_bytes()).hexdigest(),
