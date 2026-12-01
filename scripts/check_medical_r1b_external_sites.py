@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R1b on two unseen sites, as pre-registered (Round 86, batch 21).
 
-`references/medical-r1b-external-sites-preregistration.md` was committed (a9a1131) before any model below scored any
+`references/medical-r1b-external-sites-preregistration.md` was committed (0605f54) before any model below scored any
 image named there; this script refuses to run unless that file hashes to the SHA-256 held here, and unless every model
 file is the one it names.
 
@@ -357,7 +357,7 @@ def main() -> int:
         raise SystemExit("--work must be outside the repository")
     a.work.mkdir(parents=True, exist_ok=True)
     rec = json.loads(RECORD.read_text()) if RECORD.exists() else {
-        "preregistration": {"file": str(PREREG.relative_to(REPO)), "sha256": PREREG_SHA256, "committed_in": "a9a1131"}}
+        "preregistration": {"file": str(PREREG.relative_to(REPO)), "sha256": PREREG_SHA256, "committed_in": "0605f54"}}
     if a.stage in ("data", "all"):
         d = stage_data(a.work)
         rec["data"] = {s: {k: v for k, v in d[s].items() if k != "patient"} for s in SITES}

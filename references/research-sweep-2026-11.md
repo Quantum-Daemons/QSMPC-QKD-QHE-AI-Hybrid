@@ -140,7 +140,7 @@ v1.1 the parameter check holds the sets to; checking the sets against it is a fo
 
 Of the 54 arXiv works dated 2026-08 to 2026-11 that the repository cites, 24 are not named in the tracked check
 records (the verification log, the deliverable register and these sweep records), although the second pass of
-2026-11-29 read all 24 among its 45 (commit f150b12). Each was read again at arXiv on 2026-11-30 (the abstract, and the
+2026-11-29 read all 24 among its 45 (commit ad63133). Each was read again at arXiv on 2026-11-30 (the abstract, and the
 HTML or PDF where a figure needed it). All 24 exist, none is withdrawn, and none is attributed to the wrong authors.
 Nine sentences that the earlier pass had left still said more than, or other than, the paper does, and are corrected
 where they stand:

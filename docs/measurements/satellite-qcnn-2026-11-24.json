@@ -1,6 +1,6 @@
 {
  "what": "the satellite QCNNs and their comparators on the pre-registered splits and metrics",
- "preregistration": "references/satellite-qcnn-tn-preregistration.md (824c814 and its addenda)",
+ "preregistration": "references/satellite-qcnn-tn-preregistration.md (f8616aa and its addenda)",
  "opssat": {
   "usecase": "satellite_opssat",
   "features": [
@@ -232,7 +232,7 @@
  },
  "seconds": 21.2,
  "environment": {
-  "git": "e8f2581",
+  "git": "df8db7f",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-24"

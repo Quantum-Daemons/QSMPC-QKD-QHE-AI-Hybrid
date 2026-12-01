@@ -28,16 +28,16 @@ zero ties most packets.
 
 ## The fix and the re-runs
 
-From commit `86c86f0`, `auc` takes midranks (`scipy.stats.rankdata` with method `average`). From commit `3dfbd0b`, it
+From commit `d8fc9e1`, `auc` takes midranks (`scipy.stats.rankdata` with method `average`). From commit `adafa7b`, it
 widens the scores to float64 before ranking them: SciPy 1.18's `rankdata` returns float32 ranks for float32 scores, such
 as a booster's probabilities, and their sum then rounds by up to a thousandth of a pair. A first re-run under
-`86c86f0` showed this, when one AUC came out $`3 \times 10^{-8}`$ below its original, which midranks cannot do.
+`d8fc9e1` showed this, when one AUC came out $`3 \times 10^{-8}`$ below its original, which midranks cannot do.
 `tests/test_r86_auc_ties_count_half.py` does three things. It holds the helper to scikit-learn on tied, continuous and
 float32 scores. It holds the AUC of float32 scores to a whole or half count of pairs. It keeps ordinal ranks out of every
 function in `scripts/` and `src/` that is named for an AUC or builds one from rank sums. The five checks were then re-run
 one at a time on the same machine, data and environment, with nothing else changed.
 
-`scripts/record_auc_ties_correction.py` compares each record, as committed in the tree of `86c86f0` before any re-run, with its re-run, one
+`scripts/record_auc_ties_correction.py` compares each record, as committed in the tree of `d8fc9e1` before any re-run, with its re-run, one
 figure at a time. Every figure other than an AUC or an AUC's interval is identical. Every AUC figure that moved is
 listed with both values in `docs/measurements/auc-ties-correction-2026-11-29.json`.
 
@@ -51,7 +51,7 @@ listed with both values in `docs/measurements/auc-ties-correction-2026-11-29.jso
 
 The two records first written on 2026-11-28 stay as committed, and the corrected records written on 2026-11-29
 supersede them. The three records first written on 2026-11-29 were re-written in place; their originals are in the
-tree of commit `86c86f0`, and every value that moved is in the correction record.
+tree of commit `d8fc9e1`, and every value that moved is in the correction record.
 
 ## What moved that the documents quote
 

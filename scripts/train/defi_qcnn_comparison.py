@@ -33,7 +33,7 @@ sys.path.insert(0, str(REPO / "scripts" / "train"))
 from finance_qcnn_comparison import f1_at_val_best, intervals, seeds_of  # noqa: E402
 
 PREREG = REPO / "references" / "defi-qcnn-aave-v3-preregistration.md"
-PREREG_SHA256 = "af2cc309b6aa3d69b45c3474a6c8d39ce6eadd332baa87a502a98e2166902110"  # with its two addenda, 9031341
+PREREG_SHA256 = "af2cc309b6aa3d69b45c3474a6c8d39ce6eadd332baa87a502a98e2166902110"  # with its two addenda, 42f0346
 WORK = REPO.parent / "tools_external" / "defi_qcnn_work"
 RECORD = REPO / "docs" / "measurements" / "defi-qcnn-aave-v3-2026-11-27.json"
 SITE = REPO / "web" / "public" / "data" / "defi" / "qcnn_comparison.json"

@@ -641,7 +641,7 @@
  "reading": "A mu lower bound under the accountant's mu is consistent with the accounting and proves nothing more; the seeded checks must exceed theirs. The murmur arms' accountant is not Gaussian DP (Poisson-subsampled Gaussian), so they are compared by epsilon at the study's delta, the lower bound's mu converted as Gaussian DP; riskcal's bound from the privacy-loss distribution stands beside them (scripts/audit_dp_kcandidate_bound.py).",
  "seconds": 336.0,
  "environment": {
-  "git": "3b5b6f7",
+  "git": "0a395d4",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-24"

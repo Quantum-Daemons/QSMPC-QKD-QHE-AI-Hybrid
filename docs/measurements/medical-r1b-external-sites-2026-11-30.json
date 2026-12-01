@@ -2,7 +2,7 @@
  "preregistration": {
   "file": "references/medical-r1b-external-sites-preregistration.md",
   "sha256": "081d41734fb9c38debccfb83bea1783c3cae8ce6826426db14f4ece8fe0b1567",
-  "committed_in": "a9a1131"
+  "committed_in": "0605f54"
  },
  "data": {
   "busbra_odd": {

@@ -1,6 +1,6 @@
 """The 3D nodule student reported at each step (Round 86, batch 8; checklist MS29), held to its pre-registration.
 
-`references/medical-nodule3d-reporting-preregistration.md` (with its addendum 5fef91e) asked for the teacher on the test
+`references/medical-nodule3d-reporting-preregistration.md` (with its addendum 5209c5d) asked for the teacher on the test
 part, AUPRC beside every AUC, and the AUC of each CKKS run's decrypted logits, as Lee et al. report theirs; nothing is
 adopted by these figures. `scripts/train/medical_nodule3d_report.py` wrote the record and
 `scripts/export_nodule3d_reporting.py` the page's file. The crops are not in CI, so what is held here is what the

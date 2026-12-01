@@ -5,7 +5,7 @@
   "best_epoch": 25,
   "epochs_run": 51,
   "wall_clock_s": 0.7,
-  "git_sha": "4fabddc",
+  "git_sha": "dd4b9b3",
   "seed": 0,
   "hyperparameters": {
     "epochs": 120,

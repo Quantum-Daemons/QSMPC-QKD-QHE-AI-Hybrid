@@ -275,7 +275,7 @@
  "reading": "A lower bound under the accountant's epsilon is consistent with the accounting and proves nothing more; the seeded checks show the audit catches a mechanism that adds less noise or samples no one.",
  "seconds": 190.9,
  "environment": {
-  "git": "ecbe941",
+  "git": "8d3f7fc",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-23"

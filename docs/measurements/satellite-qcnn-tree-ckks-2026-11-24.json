@@ -95,7 +95,7 @@
  "machine": "x86_64",
  "seconds": 51.2,
  "environment": {
-  "git": "9d94b0e",
+  "git": "e9de701",
   "python": "3.12.15",
   "date": "2026-11-24"
  }

@@ -43,7 +43,7 @@
  "reading": "Relative L2 error of each reconstructed row against the true one. The informed adversary is the worst case differential privacy is defined against; nothing here is a DP-trained model, so an exact reconstruction is the expected outcome, and the training statistics a client must have are a release.",
  "seconds": 1.5,
  "environment": {
-  "git": "9e246bf",
+  "git": "e6091c0",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-23"

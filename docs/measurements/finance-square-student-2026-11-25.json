@@ -124,7 +124,7 @@
   "torch": "2.13.0+cu130",
   "numpy": "2.5.1",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
-  "git": "8f70aa5"
+  "git": "731d175"
  },
  "criteria": {
   "mean_test_auprc": {

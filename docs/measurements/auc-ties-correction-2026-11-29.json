@@ -1,6 +1,6 @@
 {
  "correction": "references/auc-ties-correction-2026-11-29.md",
- "originals_at_commit": "86c86f01471e84378fe360c254713591fe551674",
+ "originals_at_commit": "d8fc9e17a9ed2a19a2cf883f6e50d6873f023ddb",
  "rule": "a tie between a positive and a negative counts one half (midranks), as scikit-learn's roc_auc_score",
  "records": {
   "docs/measurements/telecom-pfcp-held-out-day-2026-11-29.json": {

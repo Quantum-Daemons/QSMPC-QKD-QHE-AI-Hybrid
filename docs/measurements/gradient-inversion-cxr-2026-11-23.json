@@ -54,7 +54,7 @@
  "reading": "SSIM above the best other film's means the reconstruction resembles THIS film more than any other film in the set does; PSNR and SSIM of a flat image at the mean grey are what knowing nothing gives. One step on few films is the worst case; FedAvg's update after local epochs over thousands of augmented films is much harder to invert, and secure aggregation leaves the aggregator only the sum of the hospitals' updates.",
  "seconds": 922.5,
  "environment": {
-  "git": "81b8b18",
+  "git": "4a31cd2",
   "python": "3.12.15",
   "torch": "2.13.0+cu130",
   "date": "2026-11-23"

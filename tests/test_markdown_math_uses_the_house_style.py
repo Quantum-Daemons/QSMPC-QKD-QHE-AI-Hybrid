@@ -158,7 +158,7 @@ def test_the_prose_formula_detector_sees_one_and_skips_quotes_and_code() -> None
 #: pre-registration with its results known. The exemption covers that file at that hash only and lapses, failing below,
 #: the moment the file changes.
 FROZEN = {
-    # "clipped to +-10": committed 2026-11-25 (8f70aa5) before this test read it, the finance square student's run
+    # "clipped to +-10": committed 2026-11-25 (731d175) before this test read it, the finance square student's run
     # under it the same day.
     "references/finance-square-student-preregistration.md":
         "9ac9039309cbf6bfa53b76fcbe749f817a3d25839419670e99413eb14d49759e",
@@ -173,41 +173,43 @@ FROZEN = {
     # The 5G-NIDD CKKS student: committed 2026-11-25 before any student was trained.
     "references/telecom-nidd-ckks-student-preregistration.md":
         "b356193c073606ffa2ef8aa66b2cfa5ac3b9dcf679bd3b558ce4d0c44de5d34d",
+    # The finance QCNN on AMLworld: frozen on 2026-11-26 as 5a411b05d7e19843...; the commit id it cites was renamed by the
+    # history rewrite of 2026-12-02, which is the only change (docs/deliverable-verification.md, the third rewrite).
     "references/finance-qcnn-amlworld-preregistration.md":
-        "5a411b05d7e1984306d08397d95b147ab2a09796a4bfa4a6b624cf515253edd0",
+        "d7fc978fe11d71366759688db362510638179503a551734f3d4bb7a8dffa48de",
     # Federated learning across 5G-NIDD's two base stations: committed 2026-11-26 before any of its models was trained.
     "references/telecom-nidd-federated-preregistration.md":
         "5e3a137bfb4c0382ce626bb733531f94b9a505b7ec93e8500bdad8122affff0d",
-    # The downlink against Jinan-1's measured pass: committed 2026-11-26 (054aaab) before any model figure was set beside
-    # the data, its addendum (df2bae4) before the comparison ran, and addendum 2 after it, saying the windows failed and
+    # The downlink against Jinan-1's measured pass: committed 2026-11-26 (ed87d86) before any model figure was set beside
+    # the data, its addendum (142f803) before the comparison ran, and addendum 2 after it, saying the windows failed and
     # naming the post-hoc analysis as post hoc.
     "references/satellite-jinan1-pass-preregistration.md":
         "11665e2b800dd3f921d9b4bf5122252354e95d85fe773e64130c4ae284ae1984",
     # The Jinan-1 pass's second analysis: committed 2026-11-26 before any of its figures was computed.
     "references/satellite-jinan1-pass-v2-preregistration.md":
         "ddaea49f1f277ef457af9d41c1a775b4134daf0c8aec0dec73ee40b8b338292e",
-    # The finance QCNN's fair comparison: committed 2026-11-26 (dbe2d52) before any of its arms ran, and its addendum
+    # The finance QCNN's fair comparison: committed 2026-11-26 (c54492f) before any of its arms ran, and its addendum
     # (arm 5 on the GPU) before any figure of that arm.
     "references/finance-qcnn-amlworld-comparison-preregistration.md":
         "d9badf51de4834ca2e07e386447d34513a24bc61f32bb1169f3256a16bbc9d31",
-    # The tensor-network checks of the medical, telecom and satellite QCNNs: committed 2026-11-26 (362cfc6) before any
+    # The tensor-network checks of the medical, telecom and satellite QCNNs: committed 2026-11-26 (a472b6b) before any
     # ran, and its addendum the same day after the first run, which traced in single precision (see the addendum).
     "references/qcnn-tensor-network-checks-preregistration.md":
         "07647cb60c7d3b8430eec6fd516c75ca4ec27e2885f3ce1abebd6e623c81aebf",
-    # The encrypted predictor of 3D folding divergence (D1): committed 2026-11-26 (d3543cb) before any model was fitted
-    # or any genotype fetched; its addenda (individuals with no value in a window, 8c3606c; variants with no effect)
+    # The encrypted predictor of 3D folding divergence (D1): committed 2026-11-26 (d44f67d) before any model was fitted
+    # or any genotype fetched; its addenda (individuals with no value in a window, 29c1e4f; variants with no effect)
     # before any figure was computed.
     "references/genomics-3d-divergence-preregistration.md":
         "2e93f4fab32d8f2852c7b5be59284460e3d5488533adc2cd491e0261222884c2",
-    # Round 86's batch 8, the owner's choices of 2026-11-27. The 3D nodule student at each step: committed (16abef9)
-    # before any figure, its addendum (5fef91e, the AUC check at two pairs' worth) before any of its figures was read.
+    # Round 86's batch 8, the owner's choices of 2026-11-27. The 3D nodule student at each step: committed (f9f9a5b)
+    # before any figure, its addendum (5209c5d, the AUC check at two pairs' worth) before any of its figures was read.
     "references/medical-nodule3d-reporting-preregistration.md":
         "90bdaac561b78722626c50e7e5a414d1187d30b684753a10543ea9179432d268",
-    # 5G-NIDD over eight Dirichlet-split clients with a 1D-CNN baseline: committed (16abef9) before any partition.
+    # 5G-NIDD over eight Dirichlet-split clients with a 1D-CNN baseline: committed (f9f9a5b) before any partition.
     "references/telecom-nidd-dirichlet-preregistration.md":
         "0551ea0242bd6a698991c6d555761fd78a147dfb0b29479f6d015c16ec3ebb19",
-    # The DeFi QCNN on Aave v3: committed (28852e8) before the download, its addendum (20c8b2a) before any label and its
-    # second (9031341, arm 2 on the GPU) before any QCNN run.
+    # The DeFi QCNN on Aave v3: committed (b6ad0a7) before the download, its addendum (d6951ee) before any label and its
+    # second (42f0346, arm 2 on the GPU) before any QCNN run.
     "references/defi-qcnn-aave-v3-preregistration.md":
         "af2cc309b6aa3d69b45c3474a6c8d39ce6eadd332baa87a502a98e2166902110",
     # Round 86's batch 9, the owner's choices of 2026-11-27 (four panels): the 5G-NIDD models under leakage-aware
@@ -215,14 +217,14 @@ FROZEN = {
     "references/telecom-nidd-clean-protocols-preregistration.md":
         "7d4feebfdccb8c2626e614445999ef48ac23dff2c8071f20b2fb1140d5750aed",
     # Round 86's batch 12, the owner's choices of 2026-11-27 and 2026-11-28. The telecom square network: committed
-    # (e2d92f1) before any of its seeds was trained, and its addendum on the run-to-run spread before its measurement.
+    # (0982f93) before any of its seeds was trained, and its addendum on the run-to-run spread before its measurement.
     "references/telecom-nidd-square-student-preregistration.md":
         "e23f2515e064475d558ccf07fa6695071e10843d168caa88db1f0bfebd00cdb4",
     "references/telecom-nidd-square-student-preregistration-addendum-spread.md":
         "dabdd902f2c67a1c97cc696f9acf395bd680bb0bd02ad8d5e0ca5d5593794271",
-    # The four checks against outside data: committed (cbf8592) before any figure, and run as frozen. The BUS-BRA text
+    # The four checks against outside data: committed (e240a79) before any figure, and run as frozen. The BUS-BRA text
     # names a CKKS scale as 2^40 and the SatQKD text writes SatQuMA's Eq. (2) and a transmittance as prose, so these two
-    # need the exemption; the SatQKD addendum (8e814fe) was written after its check B's result, and says so.
+    # need the exemption; the SatQKD addendum (3566301) was written after its check B's result, and says so.
     "references/medical-busbra-external-test-preregistration.md":
         "33b3e5abc0c15ef590a0d3e6536abbc750393ae7515495b7459e82b1a06b38c2",
     "references/satellite-satqkd-key-length-preregistration.md":

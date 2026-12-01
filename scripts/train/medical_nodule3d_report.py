@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO / "scripts" / "train"))
 import medical_nodule3d_student as S  # noqa: E402
 
 PREREG = REPO / "references" / "medical-nodule3d-reporting-preregistration.md"
-PREREG_SHA256 = "90bdaac561b78722626c50e7e5a414d1187d30b684753a10543ea9179432d268"  # with its addendum, 5fef91e
+PREREG_SHA256 = "90bdaac561b78722626c50e7e5a414d1187d30b684753a10543ea9179432d268"  # with its addendum, 5209c5d
 OUT = REPO / "docs" / "measurements" / "medical-nodule3d-reporting-2026-11-27.json"
 RESAMPLES, AUC_TOL = 2000, 1e-6
 

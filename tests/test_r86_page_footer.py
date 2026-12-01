@@ -77,7 +77,7 @@ def test_the_footer_says_what_the_draft_says() -> None:
 def test_the_check_refuses_what_the_footer_must_not_carry() -> None:
     src = FOOTER.read_text(encoding="utf-8")
     seeds = {
-        "a commit hash": ' · <a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid/commit/c854b8e">c854b8e</a>',
+        "a commit hash": ' · <a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid/commit/c187826">c187826</a>',
         "a price or tier": " · Reports from $800 per month",
         "a roadmap or TRL": " · Roadmap: TRL 4",
         "a contact line": " · Contact: <a href=\"mailto:someone@example.org\">mail</a>",

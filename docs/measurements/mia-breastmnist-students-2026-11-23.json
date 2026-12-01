@@ -82,7 +82,7 @@
  },
  "reading": "TPR at a fixed low FPR is the measure; an AUC near 0.5 with TPR near the FPR means the attack learns little about membership from this model's outputs. An attack gives a lower bound on leakage, not a proof of its absence.",
  "environment": {
-  "git": "fe54a64",
+  "git": "ca7fe8e",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-23"

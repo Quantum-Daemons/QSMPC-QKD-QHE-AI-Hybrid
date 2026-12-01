@@ -12,7 +12,7 @@ The pre-registration says all 1,018 CT series are used. A crop exists only where
 marks, and those clusters, read from pylidc's own database with no image (`scripts/data/lidc_records.py`), lie in 883
 series of 875 patients: 2,651 clusters. The other 135 series carry no cluster and give no crop, so fetching them would
 add nothing to any arm; they are not fetched. The split was drawn from those records before any image was fetched
-(`docs/measurements/medical-nodule3d-split.json`, f7c42bd). Every file of every fetched series is still checked against
+(`docs/measurements/medical-nodule3d-split.json`, 347c025). Every file of every fetched series is still checked against
 the MD5 that TCIA's API lists with it, and each series' file count against TCIA's `ImageCount`
 (`scripts/data/lidc_stream.py`); a series that fails either check is not used.
 
