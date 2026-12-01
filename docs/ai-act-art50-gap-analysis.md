@@ -3,8 +3,8 @@
 Non-signatories to the Commission's Code of Practice are "expected to demonstrate how they have
 complied with their obligations under Article 50(2), (4) and (5) AI Act through other adequate means"
 and "should carry out a gap analysis that compares the measures they have implemented with the
-measures set out by a code of practice that is assessed as adequate" (Guidelines on Article 50,
-C(2026) 5054 final, 20 July 2026, point 148). This is that document. The Article 50 section of
+measures set out by a code of practice that is assessed as adequate" (Guidelines on Article 50, C(2026) 7702
+final, 5 November 2026, OJ C/2026/6005, point 148; the wording of the draft approved on 20 July 2026, C(2026) 5054). This is that document. The Article 50 section of
 [`docs/pqc-roadmap.md`](pqc-roadmap.md) points here and carries no analysis of its own. Readings of the
 Code below are this project's own; no authority has confirmed them.
 
@@ -14,7 +14,7 @@ Code below are this project's own; no authority has confirmed them.
 |---|---|---|
 | Regulation (EU) 2024/1689 (AI Act), Article 50 | applicable | 2 August 2026 |
 | Code of Practice on Transparency of AI-generated Content | final, assessed **adequate** 8-9 July 2026 | 10 June 2026 |
-| Guidelines on Article 50, C(2026) 5054 final | adopted | 20 July 2026 |
+| Guidelines on Article 50, C(2026) 7702 final (OJ C/2026/6005, 12 November 2026; the draft's approval, C(2026) 5054, 20 July 2026) | adopted | 5 November 2026 |
 | Regulation (EU) 2026/1744 (Digital Omnibus on AI), new Art. 111(4) | in force | 27 July 2026 |
 
 ## What this system does

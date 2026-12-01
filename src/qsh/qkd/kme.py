@@ -13,7 +13,7 @@ crosses the application channel, never the key -- which is why a VPN can carry E
 (arXiv:2607.06602, 2026-07) without carrying key material.
 
 Version note, because it is routinely misreported: **V1.1.1 (2019-02) is still the only published
-edition.** An ed2 stable draft (v1.3.1) existed as of 2025-06 but is not published, so any
+edition.** Ed2 is still a stable draft (v1.3.1) on 2026-12-01, its TB approval targeted for 2027-06-30, so any
 "QKD 014 compliant" claim -- including this one -- targets the 2019 document. Related: GS QKD 020
 (interoperable KMS API) was published **2026-06-29**, not 2024 as widely repeated, and covers the
 KMS<->KMS interface *within a trusted node* rather than general inter-domain transport.

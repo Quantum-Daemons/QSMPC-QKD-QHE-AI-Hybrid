@@ -962,7 +962,8 @@ Added in Round 18 and previously recorded only in source docstrings.
   BSD-3-Clause), the `v2.1.1` tag, which the spec's Annex A names. The spec PDF gives the URLs and not the
   module text. Forge served an incomplete certificate chain until at least August 2026; on 2026-11-03 it
   verified.
-  Added: no PDF bundled; spec and YANG re-verified 2026-08-04
+  Added: no PDF bundled; spec and YANG re-verified 2026-08-04; on 2026-12-01 V2.1.1 is still the latest
+  published edition, ed3 a stable draft (V2.1.2, 2026-05-27) with TB approval targeted for 2027-06-30
   Implemented by `src/qsh/qkd/sdn_controller.py` and mirrored in the browser by
   `web/src/lib/clientSdnController.ts`. Field names (`qkdn_id`, `qkdl_id`, `qkdl_type`,
   `virt_next_hop`, `phys_channel_att`, `skr`, `eskr`) are taken verbatim from the YANG; nothing is
@@ -972,9 +973,10 @@ Added in Round 18 and previously recorded only in source docstrings.
 
 - **ETSI GS QKD 014 V1.1.1 (2019-02)** - key delivery API `[link]`
   URL: https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf
-  Added: no PDF bundled; edition status re-verified 2026-08-04
-  Implemented by `src/qsh/qkd/kme.py`. **V1.1.1 is still the only published edition**; an ed2 stable
-  draft (v1.3.1) existed as of 2025-06 but is not published, so any "QKD 014 compliant" claim,
+  Added: no PDF bundled; edition status re-verified 2026-08-04 and 2026-12-01
+  Implemented by `src/qsh/qkd/kme.py`. **V1.1.1 is still the only published edition**; ed2 is still a
+  stable draft (V1.3.1, 2025-06-02) on 2026-12-01, its TB approval targeted for 2027-06-30 and publication as
+  V2.1.1 (ETSI work programme), not published, so any "QKD 014 compliant" claim,
   including this one, targets the 2019 document. The spec mandates mutual TLS with the SAE identity
   taken from the client certificate, which an in-process model has no transport to attach to; that
   gap is stated in `KeyManagementEntity.authentication_note()` and in `docs/threat-model.md` rather

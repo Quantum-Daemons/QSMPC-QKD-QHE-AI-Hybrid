@@ -205,15 +205,16 @@ export default function SdnControlPlanePanel({
         Three planes, kept apart on purpose. GS QKD 015 clause 1 puts application interfaces
         <b> out of scope</b> of the control interface, so the Agentic-AI panel is a{" "}
         <b>SAE (Secure Application Entity)</b> - it requests keys and issues intents, and does{" "}
-        <b>not</b> control the quantum layer.
+        <b>not</b> control the quantum layer. The editions named are the latest ETSI has published (read on
+        2026-12-01); GS QKD 015 ed3 and GS QKD 014 ed2 are stable drafts, their approval targeted for 2027-06-30.
       </p>
 
       <div className="grid cols-3" style={{ marginTop: 12 }}>
         {[
           ["Application", "SAE · MCP agent", "out of scope of QKD 015", "requests keys, issues intents"],
-          ["Control", "SDN controller", "GS QKD 015 / 018 - ITU-T Y.3804, Y.3805",
+          ["Control", "SDN controller", "GS QKD 015 V2.1.1 / 018 V1.1.1 - ITU-T Y.3804, Y.3805",
             "topology, path computation, key relay, resource allocation"],
-          ["Quantum / link", "QKD node: modules, KME, SDN agent", "GS QKD 004 / 014 / 020; the KME sits in the node (GS QKD 015 cl. 4.2)",
+          ["Quantum / link", "QKD node: modules, KME, SDN agent", "GS QKD 004 V2.1.1 / 014 V1.1.1 / 020 V1.1.1; the KME sits in the node (GS QKD 015 cl. 4.2)",
             "key generation, key management and delivery"],
         ].map(([plane, who, spec, does]) => (
           <div key={plane} className="card" style={{ padding: 12 }}>

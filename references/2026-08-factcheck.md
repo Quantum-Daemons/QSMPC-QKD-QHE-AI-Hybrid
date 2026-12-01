@@ -175,7 +175,8 @@ ETSI portal access to settle; nothing in the repo was changed on it.
 - **`stress-testing-fact-check.md:44,120,122`** cites ETSI GS QKD 010 clause 8 as normative. **010 has
   never been published** and sits at draft v0.6.2.
 - A large ETSI revision wave targets TB approval **2026-12-02**, including 014ed2 and 015ed3 - both
-  specs this project implements.
+  specs this project implements. (Read again on 2026-12-01: both are now targeted for TB approval on
+  2027-06-30, with publication on 2027-08-11.)
 
 ### 7. Two claims in `model-choice-vs-2026-practice.md` no longer hold
 

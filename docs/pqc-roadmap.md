@@ -263,8 +263,8 @@ and 205, and no FIPS 206 or 207.
 | **NIST IR 8214C** - First Call for Multi-Party Threshold Schemes | **Final, Jan 2026** | Scope explicitly includes **FHE, MPC and ZKPs**. The most relevant NIST process to this project's WS3/WS4. |
 | **NIST CSWP 39upd1** - Considerations for Achieving Crypto Agility | Final, 2026-06-29 | Supersedes the 2025-12 original; this is now *the* NIST crypto-agility reference, and `crypto-agility.md` cites it. |
 | **ETSI GS QKD 020** - REST-based Interoperable KMS API | V1.1.1, 2026-06-29 | First cross-vendor KMS-to-KMS spec. `qkd/kme.py` implements GS QKD **014** only; 014 + 020 is the current pair. |
-| **ETSI GS QKD 015 V2.1.1** - SDN control interface | Published 2022-04 | **Implemented in Round 18** (`qkd/sdn_controller.py`, mirrored in `web/src/lib/clientSdnController.ts`). Supplies the control plane the demo previously lacked, and its clause 1 scope statement is what settles that an MCP agent is an SAE rather than a controller. |
-| **ETSI GS QKD 014 V1.1.1** - key delivery API | Published 2019-02, **still the only published edition** | **Implemented in Round 18** (`qkd/kme.py`). An ed2 stable draft (v1.3.1) existed as of 2025-06 but is not published, so "QKD 014 compliant" in this repository means the 2019 document. The mandated mutual TLS is **not** implemented - see `threat-model.md`. |
+| **ETSI GS QKD 015 V2.1.1** - SDN control interface | Published 2022-04; ed3 a stable draft (V2.1.2, 2026-05-27), TB approval targeted for 2027-06-30 and publication as V2.2.1 (ETSI work programme, read 2026-12-01) | **Implemented in Round 18** (`qkd/sdn_controller.py`, mirrored in `web/src/lib/clientSdnController.ts`). Supplies the control plane the demo previously lacked, and its clause 1 scope statement is what settles that an MCP agent is an SAE rather than a controller. |
+| **ETSI GS QKD 014 V1.1.1** - key delivery API | Published 2019-02, **still the only published edition** | **Implemented in Round 18** (`qkd/kme.py`). Ed2 is still a stable draft (V1.3.1, 2025-06-02) on 2026-12-01, its TB approval targeted for 2027-06-30 and publication as V2.1.1 (ETSI work programme), so "QKD 014 compliant" in this repository means the 2019 document. The mandated mutual TLS is **not** implemented - see `threat-model.md`. |
 | **BSI TR-02102-1 v2026-01** | 2026-01-23 | The quotable basis for the hybrid PQC + classical key-agreement recommendation (section 2.2) and for BSI not recommending QKD (section 2.1). It does not recommend QKD as an add-on either: "QKD never standalone" is this project's rule, not BSI's. |
 | **IACR ePrint 2026/935** - SoK: Private LLM Inference using Approximate HE | rev. 2026-10-23 (third revision) | 21 CKKS frameworks surveyed, only 5 of them model-preserving, accuracy maintained up to **Llama-3-8B**, about 4 orders of magnitude slower than plaintext. The largest it reports, which a survey cannot show to be the largest there is. |
 | **IACR ePrint 2026/1231** - Hybrid AKE for QKD networks without signatures | 2026-06-10 | The closest published construction to `hybrid_combiner_mode="its_toeplitz"`: KEM-only hybrid AKE with a conditional information-theoretic guarantee when the QKD leg is uncompromised. This repository's combiner has no such guarantee: its seed is derived from its inputs, and its QKD leg is simulated. |
@@ -282,7 +282,7 @@ pointer and the dates.
   the panel's text**: the panel generates 96 tokens (Transformers.js) or 160 (WebLLM), under the
   200-token "very short text" exception of the Code of Practice on Transparency of AI-generated Content
   (final 10 June 2026, assessed adequate on 8-9 July 2026; the Commission's Article 50 guidelines,
-  C(2026) 5054, followed on 20 July 2026). That exception is written into the Code's watermarking
+  C(2026) 7702 final, adopted on 5 November 2026 and published as OJ C/2026/6005, after the draft's approval on 20 July 2026). That exception is written into the Code's watermarking
   sub-measure (1.1.2) and not into its metadata one (1.1.1), so the JSON download, a format that
   carries metadata, owes signed metadata: the `ai_provenance` record, explained in `ai_provenance_note`
   ([`ai-act-art50-gap-analysis.md`](ai-act-art50-gap-analysis.md)). This bullet called Art. 50(2) not
@@ -292,7 +292,8 @@ pointer and the dates.
   repository; it does not change the conclusion above.
 - Chapter VII (governance) has applied since 2 August 2025.
 - Penalty exposure for Art. 50 non-compliance is up to EUR 15 million or 3 percent of worldwide annual
-  turnover, whichever is higher.
+  turnover, whichever is higher; for SMEs, including start-ups (Art. 99(6)), and SMCs (Art. 99(6a), added by
+  Regulation (EU) 2026/1744), whichever is lower.
 - The JSON download owes signed metadata under the Code's Sub-measure 1.1.1 and has carried it since
   Round 86. What would reopen Art. 50(2): the panel exceeding 200 tokens, a second file format, or a
   usable C2PA binding for the panel's output (Specification 2.5, October 2026; c2pa-rs 0.91.0 handles

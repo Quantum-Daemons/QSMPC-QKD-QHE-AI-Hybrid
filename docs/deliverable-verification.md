@@ -8565,6 +8565,14 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
   Article 50 guidance and the Code of Practice for anything issued at the transition's end, and correct both documents.
 - **BLOCKED UNTIL 2026-12-03.** ETSI's TB approval of GS QKD 015 ed3 and GS QKD 014 ed2 was scheduled for 2026-12-02 (this register,
   above). Read their status at ETSI, update the QKD-SDN control plane's references and name the versions where the pages cite them.
+  **DEADLINE EXECUTED Round 86** (read at ETSI on 2026-12-01). Neither approval is scheduled for 2026-12-02 any more: ETSI's work
+  programme gives RGS/QKD-014ed2_KeyDeliv as a stable draft (V1.3.1, 2025-06-02) and RGS/QKD-015ed3_ContIntSDN as a stable draft
+  (V2.1.2, 2026-05-27), both with TB approval targeted for 2027-06-30 and publication on 2027-08-11 as V2.1.1 and V2.2.1. The
+  published editions are unchanged: GS QKD 014 V1.1.1 (2019-02), GS QKD 015 V2.1.1 (2022-04); also GS QKD 004 V2.1.1 (2020-08),
+  018 V1.1.1 (2022-04) and 020 V1.1.1 (2026-06). The control plane's references (`references/REFERENCES.md`, `docs/pqc-roadmap.md`,
+  `src/qsh/qkd/kme.py`) say so, and the control-plane card and the network card name the editions where they cite them.
+- **BLOCKED UNTIL 2027-07-01.** ETSI targets TB approval of GS QKD 015 ed3 and GS QKD 014 ed2 for 2027-06-30 (above). Read their
+  status at ETSI; if published, decide whether the control plane and the key delivery move to the new editions.
 - **BLOCKED UNTIL 2026-12-20.** EO 14413 section 3(a) directs a National Quantum Strategy update within 180 days, about 2026-12-19 (this register,
   above). If it or section 5 carries a migration or deployment directive, cite it in `docs/pqc-roadmap.md` as a roadmap instrument.
 - **BLOCKED UNTIL 2026-12-19.** The FHE.org 2027 poster's notification is due 2026-12-18, and until then `main` keeps what the poster states and cites
