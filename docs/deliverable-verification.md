@@ -7470,7 +7470,15 @@ GitHub Support can drop; the owner holds a drafted request. Commit ids cited in 
   medium; an out-of-bounds read in SLH-DSA signature verification, fixed only in the unreleased 0.17.0) is compiled
   into that liboqs, whose defaults build SLH-DSA, but no path reaches it: the crypto-agility registry offers ML-DSA-65
   and ML-DSA-87 alone for signatures (`src/qsh/orchestration/crypto_agility.py`), and every `verify` takes its
-  algorithm from that registry.
+  algorithm from that registry. **Read again on 2026-12-01:** GHSA-454p-339c-wp9p (published 2026-11-25, high; an
+  out-of-bounds read in CROSS signature verification, the signature read before its length is checked) lists
+  versions up to 0.15.0 and main as of 2026-03-30, but its fix (liboqs#2555, 2026-09-09) is 34 commits after the
+  0.16.0 tag, and 0.16.0's `.CMake/alg_support.cmake` turns CROSS on by default, so the image's liboqs compiles it;
+  it is fixed only in the unreleased 0.17.0. The 2026-11-29 sentence above was not true of the MCP channel, which
+  verified with the algorithm its message named. Only a holder of the channel key could write that name, and a
+  public key of ML-DSA-65's 1,952 bytes is refused for every CROSS parameter set (77 to 153 bytes) before liboqs
+  runs, so neither advisory was reachable. Since 2026-12-01 the channel verifies with the sender's own algorithm and
+  refuses an envelope naming any other (`tests/test_r86_mcp_signature_alg_is_the_senders.py`).
 - LICENSE is the official Apache License 2.0 text again (SHA-256 cfc7749b...); the file was a
   shortened copy that GitHub could not identify. A test pins it.
 - `make check-secrets` fails when reachable history holds a PDF the tree has dropped.

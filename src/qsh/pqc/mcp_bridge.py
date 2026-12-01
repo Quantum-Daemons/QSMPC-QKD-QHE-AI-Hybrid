@@ -177,11 +177,19 @@ def _sign(signer: SignatureKeypair, message: dict) -> bytes:
                        "alg": signer.sig_name}).encode()
 
 
-def _unwrap(raw: bytes, sender_sig_public: bytes) -> tuple[dict, bool]:
-    """Verify the signature and return (message, authenticated)."""
+def _unwrap(raw: bytes, sender_sig_public: bytes, sender_alg: str) -> tuple[dict, bool]:
+    """Verify the signature and return (message, authenticated).
+
+    The algorithm is the sender's, bound to its public key, never the name the envelope carries: an envelope naming
+    another algorithm is not authenticated, so no message can steer verification into another liboqs scheme (liboqs
+    0.16.0 builds CROSS and SLH-DSA by default, with advisories GHSA-454p-339c-wp9p and GHSA-4v62-6gqr-8xw7 in their
+    verifiers, fixed only in the unreleased 0.17.0).
+    """
     env = json.loads(raw.decode())
     body = env["body"].encode()
-    ok = verify(body, bytes.fromhex(env["sig"]), sender_sig_public, env["alg"])
+    if env.get("alg") != sender_alg:
+        return json.loads(body.decode()), False
+    ok = verify(body, bytes.fromhex(env["sig"]), sender_sig_public, sender_alg)
     return json.loads(body.decode()), bool(ok)
 
 
@@ -230,7 +238,8 @@ def _exchange(caller: Agent, callee: Agent, method: str, params: dict,
                               associated_data=b"mcp")
 
     # 3. callee opens + verifies the post-quantum signature, and the AEAD refuses a flipped bit
-    request, authentic = _unwrap(chan_callee.open(record, associated_data=b"mcp"), caller.sig_public)
+    request, authentic = _unwrap(chan_callee.open(record, associated_data=b"mcp"), caller.sig_public,
+                                caller.signer.sig_name)
     tamper_rejected = _rejects_tampering(chan_callee, record)
 
     # 4. callee answers, signed + sealed the same way (disjoint nonce range)
@@ -239,7 +248,8 @@ def _exchange(caller: Agent, callee: Agent, method: str, params: dict,
     if answer is not None:
         chan_callee._counter = _RESPONDER_NONCE_BASE   # responder reply uses the upper nonce range
         sealed = chan_callee.seal(_sign(callee.signer, answer), associated_data=b"mcp")
-        response, verified = _unwrap(chan_caller.open(sealed, associated_data=b"mcp"), callee.sig_public)
+        response, verified = _unwrap(chan_caller.open(sealed, associated_data=b"mcp"), callee.sig_public,
+                                     callee.signer.sig_name)
         tamper_rejected = tamper_rejected and _rejects_tampering(chan_caller, sealed)
         response_bytes = len(sealed)
     return _Exchange(request, authentic, response, verified, tamper_rejected, response_bytes)
