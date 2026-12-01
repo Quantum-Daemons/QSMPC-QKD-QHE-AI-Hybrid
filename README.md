@@ -232,9 +232,10 @@ flowchart TB
   Q{"Key possible? BB84 and E91: secure key bits above 0"}
   N["Eavesdropper or noise: no QKD key, the session rests on PQC"]
   L["Key length: BB84 finite key of a 1e7-bit block, E91 asymptotic; the full deployment mixes 256 bits or more into the session key"]
-  IDS["QML-IDS: 8-class detector trained in the browser, scored by macro-F1"]
+  IDS["IDS stage: an 8-class classical softmax detector trained in the browser, scored by macro-F1"]
   X["Explainability: exact linear SHAP, signed"]
-  M["Published model: telecom_ids.qml on ONNX Runtime Web, and a CKKS check of the student"]
+  I["Private inference: the published CKKS student on one held-out row, every score masked, its argmax in a garbled circuit (Polytune)"]
+  M["Published model: the random forest for QKD attacks, on ONNX Runtime Web"]
   C["QSMPC-FHE comparison: untrained QOTP and Clifford+T circuit, T-gates counted"]
   S["Result signed with ML-DSA-65"]
   D --> H
@@ -245,7 +246,8 @@ flowchart TB
   N --> IDS
   L --> IDS
   IDS --> X
-  X --> M
+  X --> I
+  I --> M
   M --> C
   C --> S
 ```

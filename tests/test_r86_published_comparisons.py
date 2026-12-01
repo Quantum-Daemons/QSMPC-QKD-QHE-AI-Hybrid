@@ -11,7 +11,9 @@ and run in node with the shipped registry:
 3. the verdicts come out as their rules say: seed 1's FedAvg (0.7005) is reproduced, inside two of FLamby's seed
    standard deviations; ResNet-18 is reproduced inside one of this project's; Telemanom has no spread; the finance
    gradient boosting is a reference; genomics is not comparable; a FedAvg 0.1 away differs;
-4. this run's column reports the model's own re-scoring, outcome first.
+4. this run's column reports the model's own re-scoring, outcome first;
+5. each row names its model, not its registry key (the owner's choice of 2026-12-02: `telecom_ids.qml` holds a random
+   forest), and every registry model has a short name, so none is shown as a label cut at 32 characters.
 """
 
 from __future__ import annotations
@@ -38,7 +40,7 @@ const out = { relation: Object.keys(m.MODEL_RELATION), flamby: m.FLAMBY_HEART, r
 for (const [uc, models] of Object.entries(cfg.models)) {
   const verifications = models.map((s) => ({ modelKey: s.key, selected: false, outcome: "PASS", metric: s.metric?.name,
     score: 0.5, expected: 0.5, n: 10, split: "test" }));
-  out.rows[uc] = m.modelRows(models, verifications).map((r) => [r.figure.split(":")[0], r.verdict, r.thisRun]);
+  out.rows[uc] = m.modelRows(models, verifications).map((r, i) => [models[i].key, r.verdict, r.thisRun, r.figure]);
 }
 out.otherMetric = m.modelRows([cfg.models.medical_fl[0]], [{ modelKey: cfg.models.medical_fl[0].key, selected: true, outcome: "PASS", metric: "accuracy", score: 0.859, expected: 0.859, n: 156, split: "test" }])[0].thisRun;
 out.qcnn = {};
@@ -96,7 +98,7 @@ def test_flamby_figures_are_the_logs(run) -> None:
 
 
 def test_the_verdicts_follow_their_rules(run) -> None:
-    v = {uc: {k: verdict for k, verdict, _ in rows} for uc, rows in run["rows"].items()}
+    v = {uc: {k: verdict for k, verdict, *_ in rows} for uc, rows in run["rows"].items()}
     # 0.901 lies 1.1 sd above the mean of seven from-scratch runs (docs/measurements/medical-resnet18-seeds-2026-11-22.json);
     # it was "reproduced" while the record carried six runs of the ImageNet-pretrained variant.
     assert v["medical_fl"]["medical_fl.resnet18"] == "differs"
@@ -120,7 +122,7 @@ def test_this_run_reports_the_models_own_rescoring_and_names_its_metric(run) -> 
     # The fake re-scoring carries each model's own metric, so no row should add "not this row's metric"; the
     # deployed medical page showed an unnamed accuracy beside an AUC row until this was named.
     for rows in run["rows"].values():
-        for _, _, this_run in rows:
+        for _, _, this_run, _ in rows:
             assert this_run.startswith("PASS: ") and " 0.5000 on 10 rows of its sample (test)" in this_run, this_run
             assert "not this row's metric" not in this_run, this_run
     assert run["otherMetric"].endswith(", not this row's metric"), run["otherMetric"]
@@ -151,3 +153,27 @@ def test_each_trained_qcnn_has_labelled_literature_beside_it(run) -> None:
     assert len(pairs) == len(set(pairs)) == 2, pairs
     card = (WEB / "src/components/PublishedComparisonCard.tsx").read_text()
     assert "<tr key={`${r.figure} | ${r.source}`}>" in card, "the card must key a row by figure and source"
+
+
+def test_each_row_names_its_model_not_its_key(run) -> None:
+    """The figure column starts with the model's name (lib/modelNames.ts), never its registry key: `telecom_ids.qml` has
+    held a random forest since 033bf48, and the card showed it under that key until 2026-12-02 (the owner's choice)."""
+    for uc, rows in run["rows"].items():
+        for key, _, _, figure in rows:
+            name = figure.split(": ")[0]
+            assert name != key and not re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", name), (uc, key, figure)
+    telecom = {key: figure for key, _, _, figure in run["rows"]["telecom_ids"]}
+    assert telecom["telecom_ids.qml"].startswith("Random forest (QKD attacks): "), telecom["telecom_ids.qml"]
+
+
+def test_every_registry_model_has_a_name_on_the_page() -> None:
+    """Every model in the shipped registry has its own short name, so no tab, row or canvas step shows a label cut at
+    32 characters; and no two models on one page share a name, since the card keys a row by figure and source."""
+    names = dict(re.findall(r'"([a-z_]+\.[a-z0-9_]+)": "([^"]+)"', (WEB / "src/lib/modelNames.ts").read_text()))
+    cfg = json.loads((WEB / "src/lib/config.defaults.json").read_text())
+    for uc, models in cfg["models"].items():
+        keys = [m["key"] for m in models]
+        assert not set(keys) - set(names), (uc, sorted(set(keys) - set(names)))
+        page = [names[k] for k in keys]
+        assert len(page) == len(set(page)), (uc, page)
+    assert not set(names) - {m["key"] for ms in cfg["models"].values() for m in ms}, "a name for a model the registry lacks"

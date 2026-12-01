@@ -18,6 +18,7 @@ import { CKKS_FLOOD_BITS, encryptedConv2d, encryptedHeldOutAgreement, encryptedL
 import { encryptedHeldOutAgreementSquare, type FinanceSquare, SQUARE_KEY, squareOneRow } from "./clientFinanceSquare";
 import { squareHeldOutAgreement } from "./clientSquareAgreement";
 import { primaryEncryptedModel } from "./pageEncryptedModels";
+import { nameOfKey } from "./modelNames";
 import { plainLogits } from "./clientFHESquareTabular";
 import { quadraticShap } from "./quadraticShap";
 import type { OcclusionMap } from "./cnnSaliency";
@@ -2311,7 +2312,7 @@ export function runClientPipeline(
       const fellBack = onnxBackendChoice === "webgpu" && p.backend !== "onnx-webgpu"
         ? " (WebGPU was selected; this browser has no usable adapter)" : "";
       emit("log", stage,
-        `published model ${p.modelKey} ran here on ${p.backend}${fellBack}: row ${p.rowIndex} of its `
+        `published model ${nameOfKey(p.modelKey)} (${p.modelKey}) ran here on ${p.backend}${fellBack}: row ${p.rowIndex} of its `
         + `published evaluation sample (${p.split ?? "split not declared"}), input `
         + `${p.inputShape.join("x")}, ${r2(p.latencyMs)} ms. ${outcome}`
         + `. Weights from ${p.repoId} at ${p.revision.slice(0, 12)}${fileSha256 ? `, SHA-256 ${fileSha256.slice(0, 12)}... as recorded for that revision` : ""}, ${p.provenance}`);
@@ -2320,7 +2321,7 @@ export function runClientPipeline(
       // failure, not an occasion to quietly show a different model's number in its place.
       metric(stage, "published_model", pub.modelKey);
       metric(stage, "published_model_status", "failed");
-      emit("log", stage, `published model ${pub.modelKey} did NOT run here: ${pub.error}. `
+      emit("log", stage, `published model ${nameOfKey(pub.modelKey)} (${pub.modelKey}) did NOT run here: ${pub.error}. `
         + `No substitute figure is shown for it.`);
     } else {
       // Recorded as a metric, not only logged: the diagram has to tell "this use case has no
@@ -2331,7 +2332,7 @@ export function runClientPipeline(
       // "unavailable", used to cover both, and it read as "exists but unreachable" for the first.
       if (pub.withheld.length) {
         metric(stage, "published_model_status", "withheld");
-        emit("log", stage, `published model ${pub.withheld.join(", ")} withheld: its Hub pin is stale `
+        emit("log", stage, `published model ${pub.withheld.map((k) => `${nameOfKey(k)} (${k})`).join(", ")} withheld: its Hub pin is stale `
           + `(retrained since it was last published), so it is not run until a republish re-pins it`);
       } else {
         metric(stage, "published_model_status", "none");

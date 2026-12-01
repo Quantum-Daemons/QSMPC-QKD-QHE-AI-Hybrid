@@ -15,6 +15,7 @@ import { modelsFor, recordHasTreeAttribution, type ModelSpec } from "../lib/conf
 import { type ReactNode, useEffect, useState } from "react";
 import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
+import { shortTitle } from "../lib/modelNames";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
 import TeacherStudentPlot, { type DecryptedRows } from "./TeacherStudentPlot";
 import DegreeF1Table from "./DegreeF1Table";
@@ -769,21 +770,7 @@ function EsaScoresRows({ spec }: { spec: ModelSpec }) {
   );
 }
 
-/** Tab titles (Round 86, the owner's choice of 2026-11-13): a model's label runs to 80 characters, too long for a tab. A
- *  model missing here falls back to its label, cut, so a new model still gets a tab. */
-const SHORT_TITLE: Record<string, string> = {
-  "finance_aml.gnn": "Multi-PNA+EU, IBM's protocol", "finance_aml.gnn_causal": "Multi-PNA+EU, causal protocol",
-  "finance_aml.gbm": "Gradient boosting", "finance_aml.student": "CKKS student",
-  "finance_aml.mlp_large": "MLP (CKKS and MPC)", "finance_aml.gnn_compact": "Compact GNN (CKKS and MPC)",
-  "genomics.prs": "Polygenic risk score",
-  "medical_fl.resnet18": "ResNet-18", "medical_fl.resnet50": "ResNet-50", "medical_fl.student": "CKKS student",
-  "medical_fl.square_student": "Square student (fully encrypted)",
-  "satellite_comms.telemanom": "Telemanom LSTM", "satellite_comms.student": "Forecaster student",
-  "satellite_comms.opssat": "OPS-SAT detector", "satellite_comms.opssat_student": "OPS-SAT student",
-  "telecom_ids.transformer": "Transformer IDS", "telecom_ids.qml": "Random forest (QKD attacks)",
-  "telecom_ids.nidd": "5G-NIDD classifier", "telecom_ids.student": "CKKS student",
-};
-export const shortTitle = (spec: ModelSpec) => SHORT_TITLE[spec.key] ?? (spec.label.length > 32 ? `${spec.label.slice(0, 31)}...` : spec.label);
+// Tab titles: `shortTitle` (lib/modelNames.ts), the names the page reads everywhere a model is named.
 
 /** The Models section's first tab: every model on one row, so the page can be read before any tab is opened. */
 function ModelOverview({ specs }: { specs: ModelSpec[] }) {

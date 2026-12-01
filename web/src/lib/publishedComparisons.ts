@@ -19,6 +19,7 @@
 import type { ModelSpec } from "./config";
 import type { VerificationSummary } from "./clientCompute";
 import type { FedHeartResult } from "./clientFedHeart";
+import { shortTitle } from "./modelNames";
 
 export type Verdict = "reproduced" | "differs" | "no spread" | "reference" | "not comparable";
 
@@ -83,7 +84,8 @@ export function modelRows(models: ModelSpec[], verifications: VerificationSummar
     const rel = MODEL_RELATION[m.key];
     const v = verifications?.find((x) => x.modelKey === m.key);
     const base = {
-      figure: `${m.key}: ${m.metric?.display ?? name}`,
+      // The model's name, not its registry key (the owner's choice of 2026-12-02; lib/modelNames.ts says why).
+      figure: `${shortTitle(m)}: ${m.metric?.display ?? name}`,
       source: m.metric?.baseline_source ? m.metric.baseline_source.split(". ")[0] : "-",
       published: published == null ? "none" : f4(published),
       offline: offlineValue == null ? "not measured here" : f4(offlineValue),
