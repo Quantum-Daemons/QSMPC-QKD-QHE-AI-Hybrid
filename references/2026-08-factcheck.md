@@ -118,8 +118,8 @@ Three possibilities and the record does not pretend to know which: the values we
 plotted curve and the curve is at q ~ 1 despite the caption; or they were read correctly and this
 model is 2x low with `q_sift=1.0` closing the gap by coincidence; or they came from this model and
 were then attributed to the paper. **Not resolved in Round 53; resolved 2026-11-08 by reading the rendered figure.** Figure 2's
-asymptotic curve starts near $`2.5 \times 10^{-3}`$ per pulse at 0 km and its caption gives 142.05 km; this model gives $`2.56 \times 10^{-3}`$ and 142.19 km at q = 1/2 (and
-$`5.1 \times 10^{-3}`$ at q = 1), so the curve is at q = 1/2 and the model is right. R/eta of about 0.11 is the paper's closed form above its Eq. (12), which has no q
+asymptotic curve starts near $`2.5 \times 10^{-3}`$ per pulse at 0 km and its caption gives 142.05 km; this model gives $`2.56 \times 10^{-3}`$ and 142.19 km at $`q = 1/2`$ (and
+$`5.1 \times 10^{-3}`$ at $`q = 1`$), so the curve is at $`q = 1/2`$ and the model is right. $`R/\eta`$ of about 0.11 is the paper's closed form above its Eq. (12), which has no $`q`$
 (0.1124), and $`R/\eta^2`$ of about 0.15 is this model's own output. `tests/test_decoy_reference.py` now says which is which.
 
 Reported, and both are quotation-level claims worth re-reading at source before acting:
@@ -180,7 +180,7 @@ ETSI portal access to settle; nothing in the repo was changed on it.
 
 ### 7. Two claims in `model-choice-vs-2026-practice.md` no longer hold
 
-**SECOND CLAIM CONFIRMED AND CORRECTED Round 53.** `runs_encrypted=True` was on **six** specs then (nine since Round 86), not
+**SECOND CLAIM CONFIRMED AND CORRECTED Round 53.** `runs_encrypted=True` was on **six** specs then (twelve since Round 86), not
 five - `finance_aml.student`, `medical_fl.student`, `genomics.prs`, `satellite_comms.student`,
 `satellite_comms.opssat_student`, `telecom_ids.student`. The document contradicted itself: the
 sentence after the count says the telecom gap "is being closed in this same round", which is what

@@ -28,7 +28,7 @@ and is not new, the positioning (quantum-safe, not quantum-advantage) and the fo
 
 | Area | What runs | Real or simulated | What it is checked against |
 |---|---|---|---|
-| Post-quantum cryptography | ML-KEM-768 + X25519 hybrid key agreement, ML-DSA-65 signatures | real, in the browser and in Python | FIPS 203 and FIPS 204; NIST's ACVP cases for ML-KEM-768 |
+| Post-quantum cryptography | ML-KEM-768 + X25519 hybrid key agreement, ML-DSA-65 signatures | real, in the browser and in Python | FIPS 203 and FIPS 204; NIST's ACVP cases for ML-KEM-768 (10) and for ML-DSA-65 (10 keyGen, 15 sigVer); Project Wycheproof's ML-DSA-65 verification cases (29) and X25519 low-order points (31) |
 | QKD on fibre | BB84 decoy-state and E91; the BB84 key is a finite key (Rusca et al. 2018's formula) over a privacy-amplification block of $`10^{7}`$ key-basis bits, E91's stays asymptotic | simulated channel, real bounds | Ma et al. 2005; Rusca et al. 2018 Table I (26 dB row within 2 percent); Yin et al. 2020's Chernoff-type statistics |
 | QKD from a satellite | Micius downlink; the key is the finite key of one pass; a trusted relay and a constellation | simulated | Liao et al. 2017's pass (detections within 1 percent; the key 0.75 of theirs on one basis, 1.50 on both, as they keyed it), 23 measured Micius nights, Lim et al. 2014 |
 | QRNG | quantum-measurement simulation with SP 800-90B health tests and seeded or seedless extraction | simulated source, real tests | NIST SP 800-90B |

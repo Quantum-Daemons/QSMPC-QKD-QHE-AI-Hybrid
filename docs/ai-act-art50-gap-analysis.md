@@ -124,10 +124,10 @@ checked by both in CI. The record carries no prompt and nothing about the visito
 
 Article 111(4) grants until **2 December 2026** only to systems "placed on the market before
 2 August 2026". Whether this demo was placed on the market or put into service before that date is a
-factual question about when the public URL first became reachable, and it is not recorded anywhere in
-this repository. It does not change the conclusion above, since the download has been marked since
-Round 86 and the date of that is before the transition ends, but it should be established and written
-down, because it determines whether the download was compliant from 2 August 2026 or only by 2 December.
+factual question about when the public URL first became reachable. It does not change the conclusion above,
+since the download has been marked since Round 86 and the date of that is before the transition ends, but it
+determines whether the download was compliant from 2 August 2026 or only by 2 December, so it was established
+and is written down below.
 
 **Answered 2026-11-24, from certificate transparency.** The public logs, read through crt.sh on 2026-11-24, list the
 first certificate for the demo's name issued by Let's Encrypt (intermediate

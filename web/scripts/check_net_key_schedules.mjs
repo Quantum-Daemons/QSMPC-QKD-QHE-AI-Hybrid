@@ -25,7 +25,8 @@
 // AND THAT IT CAN FAIL
 //
 // `--corrupt=<family>` (or QSH_NETKEYS_CORRUPT=<family>) flips one byte of one EXPECTED value in memory
-// before anything runs; families are mlkem, noise, ikev2, rfc5903, wginit. The check must then exit
+// before anything runs; families are mlkem, noise, ikev2, rfc5903, wginit, and since Round 86's batch 11 mldsa,
+// mldsasig and wpx25519. The check must then exit
 // non-zero and name the case. tests/test_net_key_schedules.py runs every family. A vector check nobody
 // has seen fail is indistinguishable from one that cannot.
 //
@@ -120,7 +121,7 @@ if (corrupt) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Bundle the four modules exactly as the browser gets them.
+// Bundle the five modules exactly as the browser gets them.
 // ---------------------------------------------------------------------------------------------
 function load() {
   const dir = mkdtempSync(join(tmpdir(), "qsh-netkeys-"));

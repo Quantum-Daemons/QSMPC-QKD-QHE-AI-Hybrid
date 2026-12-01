@@ -57,7 +57,7 @@ note, the figures quoted from them checked against the source's own table.
     likely near one-hot [inference; to be measured before any fit].
 - **The split design is published, with general-purpose encoders.** Gecko (Wei et al., arXiv:2608.02378v1,
   2026-08-03) (re-read):
-  - The client runs a frozen ImageNet encoder in the clear, and one linear layer runs under CKKS (Lattigo, N = 8192).
+  - The client runs a frozen ImageNet encoder in the clear, and one linear layer runs under CKKS (Lattigo, $`N = 8192`$).
   - On breast ultrasound at 128 x 128 it scores 87.18% accuracy, against 87.82% for its plaintext baseline, in
     413 ms.
   - Kim et al. (MICCAI 2025, arXiv:2506.15258) run a whole supervised CNN under HE on a VQGAN latent.
@@ -145,10 +145,12 @@ Related fields and the latest unsupervised methods, read at source on 2026-11-30
 - **BreastMNIST's test split shares near-duplicates with its training split, and it barely moves the AUC.** BreastMNIST
   is built from BUSI (MedMNIST v2's reference), and Al Shafi et al. (arXiv:2603.01295v3, 2026-10-30) (re-read) find
   BUSI's 327 listed duplicates form 145 groups, so that under image-level splits 32.5% of BUSI test images have a
-  duplicate or a same-patient image in training. Measured here on 2026-11-30 at 28 x 28: 48 of the 156 test images
-  (30.8%) have a training or validation image at Pearson $`r \ge 0.98`$, and 15 differ from their closest one by under
-  2 grey levels on average. Without those 48, the teacher scores 0.9134 (0.9146 on all 156) and the page's square
-  student 0.8219 (0.8198); so the duplicates do not inflate these two models' figures materially.
+  duplicate or a same-patient image in training. Measured here on 2026-11-30 at 28 x 28
+  (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`): 52 of the 156 test images (33.3%) have a training
+  or validation image at Pearson $`r \ge 0.98`$ (48 against the training images alone), and 16 differ from their
+  closest one by under 2 grey levels on average. Without those 52, on the 104-image judging set, the teacher scores
+  0.9134 (0.9146 on all 156) and the page's square student 0.8219 (0.8198); so the duplicates do not inflate these two
+  models' figures materially.
 - **More breast ultrasound under CC BY 4.0, read at each repository's API on 2026-11-30.** BUSI_WHU v3 (Mendeley
   k6cpmwybk3, 2025-07-23, 927 images, 128 MB) and Rodrigues 2017 (Mendeley wmy84gzngw, 250 images, 3.3 MB). MedMNIST+
   (Zenodo 10519652, v3.0, CC BY 4.0) holds BreastMNIST at 64 px with the same splits (2.8 MB). General ultrasound:

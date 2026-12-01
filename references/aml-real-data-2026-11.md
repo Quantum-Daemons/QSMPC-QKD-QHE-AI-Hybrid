@@ -53,7 +53,7 @@ in the owner's chosen words.
   reaches minority-class F1 0.069 and AUPRC 0.039 against a base rate of
   0.026 (AUROC 0.65); the linear student is at chance (AUROC 0.52, AUPRC
   0.024). Under CKKS the student's 64 scored rows match its clear score within
-  $`1.1e-06`$ and all 64 decisions agree. So the pipeline and its encrypted path run on
+  $`1.1 \times 10^{-6}`$ and all 64 decisions agree. So the pipeline and its encrypted path run on
   real rows, and a detector fitted on earlier ransomware families does not carry to new ones; it is not a laundering
   result and not a detector.
 - **BitcoinTemporalGraph**: downloaded (MD5s match Figshare's). The archive is a PostgreSQL directory-format dump, two

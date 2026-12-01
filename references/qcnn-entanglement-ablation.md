@@ -28,17 +28,25 @@
 >
 > Nothing below is deleted, and none of it is re-measured. Do not quote 0.714286, 0.870968,
 > 0.809846, 0.622951 or any ratio in this file as a property of the shipped circuit. The current
-> published metrics are in `models/*/weights.json` and on the four QCNN model cards, which are gated
+> published metrics are in `models/*/weights.json` and on the six QCNN model cards, which are gated
 > against them: telecom macro F1 **0.944439**, telecom at 7 wires **0.967932**, finance
-> minority-class F1 **0.228571**, medical accuracy **0.953488**. (Round 47 retrained twice: the
+> minority-class F1 **0.509493** (the 8-wire AMLworld circuit since 2026-11-26; the 4-wire PaySim
+> circuit before it scored **0.228571**), medical accuracy **0.953488**, and the two satellite
+> circuits' minority-class F1, OPS-SAT-AD **0.859903** and ESA-ADB **0.715854** (Round 86). (Round 47 retrained twice: the
 > intermediate figures 0.458324 / 0.500452 / 0.84058 / 0.860465 are superseded by a second retrain in
 > the same round, after two classes of parameter turned out to be analytically dead. Do not quote
 > those either.)
 >
-> **The one conclusion that is untouched** is the one this file shares with `REFERENCES.md`: the QCNN
-> loses to or ties logistic regression on every use case, before and after both changes. Entanglement
-> mattering to a model that loses is not evidence of advantage, which is what the closing section
-> already says.
+> **The one conclusion that is untouched** is the one this file shares with `REFERENCES.md`: no QCNN
+> here shows a quantum advantage. Before and after both changes the QCNN lost to or tied logistic
+> regression on the three use cases it then served. Two circuits added in Round 86 lead logistic
+> regression on the same encoded inputs at their shipped seed, and neither is evidence of advantage:
+> the OPS-SAT-AD circuit (0.859903 against 0.769231) trails the classical surrogate on its Pauli
+> products (0.914798), and the AMLworld finance circuit (0.509493 against 0.496783) is the validation
+> pick of twenty seeds, whose test average precision averages 0.253 against that regression's 0.370
+> (`docs/measurements/finance-qcnn-amlworld-comparison-2026-11-26.json`). Entanglement mattering to a
+> model that does not win is not evidence of advantage, which is what the closing section already
+> says.
 
 Bowles, Ahmed and Schuld (arXiv:2403.07059, 12 quantum models across 160 datasets) report that
 **"removing entanglement from a quantum model often results in as good or better performance,
@@ -152,7 +160,8 @@ recorded digit.
 
 - **Supported:** on this circuit, on these three tasks, the entangling ring carries a large part of
   the result, and removing it is not free.
-- **Supported:** the QCNN still loses to or ties a classical baseline on every use case. That is unchanged
+- **Supported:** the QCNN still loses to or ties a classical baseline on every use case (the three of
+  2026-08-13; the banner above says what holds for the circuits added since). That is unchanged
   by this ablation and is the point PRX Quantum 7, 020304 (2026) makes structurally - see
   `REFERENCES.md`.
 - **NOT supported:** any claim of quantum advantage. Entanglement mattering to a model that loses is

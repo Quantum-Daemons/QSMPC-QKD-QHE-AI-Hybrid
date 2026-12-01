@@ -384,7 +384,7 @@ papers. Where the two used to overlap, that file is the owner.
   cites the article. This entry cited only the posting until 2026-11-08 (`DATA_LICENSES.md` section 8 has the licence of each).
   (t,n)-threshold QSMS = Shamir secret sharing plus QFT plus Pauli ops. Directly reimplemented in
   `secure_summation.py` and `shamir.py` (Qiskit-native, no hardware). Validated on the paper's
-  worked example (t=3, n=7, d=11, X=2, Y=3, giving S=5).
+  worked example ($`t = 3`$, $`n = 7`$, $`d = 11`$, $`X = 2`$, $`Y = 3`$, giving $`S = 5`$).
 
 - **Quantum convolutional neural networks** - Cong, Choi and Lukin, Nature Physics **15**, 1273 (2019), DOI `10.1038/s41567-019-0648-8`,
   arXiv:1810.03787 `[link]`
@@ -731,7 +731,7 @@ directly, not against another file in this repository. The architecture discussi
   A malicious client extracts model weights from semi-honest additive-share protocols by malleating its share, at 22 to 312 times fewer queries than the best black-box extraction, and the attack scales with the parameters, not the depth. Why `docs/threat-model.md` does not claim malicious security for the medical CNN under MPC. Added: 2026-11-08 (abstract, sections 1-2).
 - **Rathee et al., "CrypTFlow2: Practical 2-Party Secure Inference."** ACM CCS 2020, arXiv:2010.06457 `[link]`
   URL: https://arxiv.org/abs/2010.06457
-  A GC ReLU at 32 bits costs 4l-2 = 126 AND gates (Table 2): the literature check on `web/src/lib/clientHybridCnn.ts`'s 86. Added: 2026-11-08.
+  A GC ReLU at 32 bits costs $`4l - 2 = 126`$ AND gates (Table 2): the literature check on the 86 AND gates a ReLU costs here at $`l = 20`$ and $`b = 48`$ (the doc comment of `relu_source` in `wasm/qsh-mpc/src/lib.rs`, the circuit `web/src/lib/clientHybridCnn.ts` runs its ReLUs through). Added: 2026-11-08.
 - **Huang, Lu, Hong and Ding, "Cheetah: Lean and Fast Secure Two-Party Deep Neural Network Inference."** USENIX Security 2022 `[link]`
   URL: https://www.usenix.org/system/files/sec22-huang-zhicong.pdf
   RLWE with coefficient encoding, shares over a ring; 12 fractional bits, the figure this project's fixed point follows. Added: 2026-11-08.
@@ -829,7 +829,7 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   the section that applies.** This repository's QCNNs take classical data in a product angle
   embedding, one RY per feature, which is the case of the paper's Sec. IV.B, "Classical datasets"
   (pp. 020304-10 and -11, Table I; Sec. IV.2 in the arXiv HTML): with a tensor-product embedding the
-  whole model is classically simulable with no quantum device, shown at n = 8 qubits on pairs of
+  whole model is classically simulable with no quantum device, shown at $`n = 8`$ qubits on pairs of
   MNIST, Fashion-MNIST, EuroSAT and GTSRB classes, and the authors conclude that QCNN-based QML for
   classical data "appears to be an ill-motivated task" (read in the published PDF 2026-10-30). The
   finance and medical circuits here are moreover trees of two-qubit blocks on disjoint pairs, which a
@@ -838,13 +838,22 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   Park's SU(4) block on every neighbouring pair, which is not a tree, and at 7 or 8 qubits the state
   vector is a few hundred amplitudes anyway.
   **The paper does not predict that logistic regression beats the circuit; that is measured here.**
-  The trained QCNN loses to or ties logistic regression on the identical split (finance
-  minority-class F1 **0.228571** vs **0.439024** at the shipped seed since its Round 84 retrain on
-  the four columns the linear model reads, and over five seeds the circuit leads on 2 and trails on
-  3, a mean difference of +0.0426 that five seeds do not separate; medical accuracy **0.883721** vs **0.953488**
-  until Round 84, and since its retrain at c = 0.5 a tie, **0.953488** each at the shipped seed, with
+  The trained QCNN lost to or tied logistic regression on the identical split on all three pages
+  until 2026-11-26 (finance minority-class F1 **0.228571** vs **0.439024** at the shipped seed of the
+  4-wire PaySim circuit, retrained in Round 84 on the four columns the linear model reads, and over
+  five seeds that circuit led on 2 and trailed on 3, a mean difference of +0.0426 that five seeds do
+  not separate; medical accuracy **0.883721** vs **0.953488**
+  until Round 84, and since its retrain at $`c = 0.5`$ a tie, **0.953488** each at the shipped seed, with
   logistic regression ahead by 0.0186 over five seeds), and Bowles
-  et al. (next entry) report the same direction across 160 datasets. Corrected 2026-10-30: this said
+  et al. (next entry) report the same direction across 160 datasets. Two circuits added in Round 86
+  lead it at their shipped seed. The finance page's circuit since 2026-11-26, eight wires on eight of
+  AMLworld's inputs, scores **0.509493** against **0.496783** for logistic regression on the same
+  encoded inputs, but that seed is the validation pick of twenty, whose test average precision
+  averages 0.253 against that regression's 0.370
+  (`docs/measurements/finance-qcnn-amlworld-comparison-2026-11-26.json`). The OPS-SAT-AD circuit
+  scores **0.859903** against **0.769231**, and the classical surrogate on its Pauli products leads
+  both at **0.914798**; on ESA-ADB logistic regression leads by a hair, **0.716418** against
+  **0.715854** (the satellite QCNN cards). Corrected 2026-10-30: this said
   the paper "is the reason that is the expected result", resting on its random-initialisation result
   (Sec. III.A), which assumes independent random gates that the trained circuits do not have. The
   QCNN model cards quote it. The 8-class telecom circuit added in Round 34 lands the same way - macro F1
@@ -861,7 +870,9 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   current values are read from `models/*/weights.json`, which each card is now gated against. **The
   direction never moved - the classical baseline is level or ahead on all three use cases (medical ties) before and after every
   one of those changes - and only its size did**, which is the only thing this citation was ever
-  quoted for.
+  quoted for. The two Round 86 circuits that lead logistic regression at their shipped seed, above, do
+  not change that reading: one is a validation pick whose twenty-seed average trails, and the other
+  trails its classical surrogate.
   Added: 2026-08-11; telecom result and journal reference added 2026-08-13; metrics refreshed after
   each of the two Round 47 retrains.
 - **Bowles, Ahmed & Schuld, "Better than classical? The subtle art of benchmarking quantum machine
@@ -1103,7 +1114,13 @@ Added in Round 18 and previously recorded only in source docstrings.
 
 Licences below are what each project publishes. **They are not uniformly commercial-OK** - `PaySim` is
 GPL-3.0, so the previous heading ("all commercial-OK") was wrong on its own table. PaySim is cited
-only, not a dependency. Everything this project actually installs is MIT, Apache-2.0 or BSD.
+only, not a dependency. What this project installs is mostly MIT, Apache-2.0 or BSD, and not entirely: in
+`requirements.lock`, certifi declares MPL-2.0, tqdm MPL-2.0 AND MIT, typing-extensions PSF-2.0 and matplotlib its own
+PSF-based licence, and xgboost's Linux wheel pulls in nvidia-nccl-cu13 under NVIDIA's proprietary licence (each
+package's own metadata in the development environment, read 2026-12-01; certifi and typing-extensions at the locked
+versions, the others at earlier ones); the Go modules compiled into the threshold wasm include ISC ones
+(`DATA_LICENSES.md` section 6); and the HEonGPU module, built locally and carried by no image or release, links NTL
+and GMP under the LGPL (`DATA_LICENSES.md` section 6a).
 
 **MP-SPDZ correction, 2026-08-11.** This paragraph used to say MP-SPDZ "carries a CSIRO licence" and
 listed it beside PaySim as a reason the set is not commercial-OK. Read at the primary source, its
@@ -1192,7 +1209,9 @@ belongs in this file rather than only in a comment.
   baseline and of the corpus's own synthetic-by-construction statement. Added: 2026-08-07.
 - **Egressy et al., "Provably Powerful Graph Neural Networks for Directed Multigraphs" (Multi-PNA+EU),
   AAAI-24, vol. 38 no. 10, pp. 11838-11846.** DOI 10.1609/aaai.v38i10.29069 (it read 29073, which does not resolve, until 2026-11-22). Source of the GNN cards' 0.6816
-  baseline (the finance ceiling is MEGA's 0.7581). Added: 2026-08-07.
+  baseline (the finance ceiling is TCEE-PNA's 0.7788 since 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen,
+  ACM ICAIF '26, arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
+  Added: 2026-08-07.
 - **Liu, Qinghua and Paparrizos, John, "The Elephant in the Room: Towards A Reliable Time-Series
   Anomaly Detection Benchmark" (TSB-AD), NeurIPS 2024 Datasets and Benchmarks Track.** The
   proceedings entry IS the citation - **TSB-AD has no arXiv ID at all**, so there is no preprint
@@ -1464,8 +1483,8 @@ boundary**, not displaying a value.
   accepted 2024-12-03), DOI 10.62056/anxra69p1; ePrint 2024/463 `[link]`
   URL: https://cic.iacr.org/p/1/4/26
   **VERIFIED on the CiC PDF, 2026-11-30** (40 pages; the ePrint PDF was behind a browser check). Table 5.2
-  (p. 13): the largest log2 q, for q = PQ, a uniform ternary secret and Gaussian error sigma 3.19, at
-  category 128: 26, 53, 106, 214, 430 and 868 bits for N = 1024 to 32768. Classical only: Lattice
+  (p. 13): the largest $`\log_2 q`$, for $`q = PQ`$, a uniform ternary secret and Gaussian error $`\sigma = 3.19`$, at
+  category 128: 26, 53, 106, 214, 430 and 868 bits for $`N = 1024`$ to $`32768`$. Classical only: Lattice
   Estimator commit 8f1ff7e (2024-08-27), cost model RC.MATZOV; Section 4.3.1 explains the removal of the
   quantum-sieving tables. Used by `scripts/check_he_parameter_sets.py` and
   `tests/test_r86_cbom_he_parameters.py` beside the 2018 Standard's tables.
@@ -1641,9 +1660,8 @@ established is worth keeping, because otherwise it gets re-litigated every round
   2026-08-10; v2 (2026-11-05) is the published version, *Entropy* 28(11), 1194 (2026), doi:10.3390/e28111194,
   and adds a finite-key analysis for collective attacks. Passive-basis-choice BB84 with mismatch across four threshold detectors plus a
   decoy-state adaptation, parameterised on the **Micius satellite to Zvenigorod ground station** link -
-  a published real-satellite parameterisation rather than a simulation. The string
-  "detection-efficiency mismatch" appears nowhere else in this repository, and the satellite page's
-  free-space link budget has no term for it.
+  a published real-satellite parameterisation rather than a simulation. The satellite page's free-space
+  link budget has no term for detection-efficiency mismatch.
 - **Hossain & Hossain, "SATLOCK: Handover-Coupled Scheduling for Weather-Resilient Quantum Key
   Distribution over LEO Constellations."** arXiv:2607.17076, v1 2026-07-19, v2 2026-07-27. Composite
   channel model with atmospheric loss, pointing jitter, **Markov cloud cover, decoy-state estimation
@@ -1890,6 +1908,8 @@ by the date each gives for its writing; the analyses are in `docs/models-and-ben
 - 2026-11-28: [Pre-registration: a square network for the telecom page's QKD-layer student](telecom-qkd-square-student-preregistration.md) (frozen 2026-11-29)
 - 2026-11-29: [Pre-registration: a client-side encoder and an encrypted square head for the medical page's BreastMNIST students](medical-encoder-head-preregistration.md) (frozen 2026-11-30)
 - 2026-11-30: [Pre-registration: four client encoders for the medical page's encrypted BreastMNIST head, judged on the test images without a near-duplicate](medical-encoder-head-second-preregistration.md) (frozen 2026-11-30); the search behind it: [What could close the medical encoder head's gap](medical-encoder-head-improvements-2026-11.md)
+- 2026-11-30: [Pre-registration: the teacher-guided client encoder with its encrypted square head (R1b) on two unseen sites](medical-r1b-external-sites-preregistration.md)
+- 2026-11-30: [Addendum to the 5G-NIDD CKKS student's pre-registration: a citation read again](telecom-nidd-ckks-student-preregistration-addendum-citation.md)
 - 2026-11-28: [Addendum to the RED-LIQ pre-registration: the fee at each event's time, after the result](defi-red-liq-liquidation-arithmetic-preregistration-addendum-fee-history.md)
 - 2026-11-28: [Pre-registration: the lending page's liquidation arithmetic against Aave V3 liquidations that need no price](defi-red-liq-liquidation-arithmetic-preregistration.md)
 - 2026-11-28: [Pre-registration: the BreastMNIST models on lesion-framed images, after label-free normalisation, and on a second site](medical-breast-framing-normalisation-second-site-preregistration.md)
@@ -2224,8 +2244,8 @@ to no publication.
   not clear even the 100-event bar, and a smooth calibration curve drawn on any of them would be a
   picture of noise. (Telecom: its top-label question - was the winning class right -
   had 250 wrong predictions on the NIDD sample in Round 74, which cleared it; on the sample of the model
-  refitted in Round 86 it has 34 wrong, which does not, nor do the 8 wrong on the QML sample.) The satellite figure above is the OPS-SAT segment model; the telemanom path is far worse
-  (`n_events_scored` **3**, `models/metrics.json`), so the conclusion does not depend on which satellite
+  refitted in Round 86 it has 34 wrong, which does not, nor do the 8 wrong on the QML sample.) The satellite figure above is the OPS-SAT segment model; the telemanom path scores fewer events still
+  (`n_events_scored` **29** in `models/metrics.json` since its Round 86 retrain, 3 before it), so the conclusion does not depend on which satellite
   model is meant. Recorded as the reason for an absence, which is the kind of decision this file exists to hold.
 - **Arp, Quiring, Pendlebury, Warnecke, Pierazzi, Wressnegger, Cavallaro and Rieck, "Dos and Don'ts of
   Machine Learning in Computer Security", USENIX Security 2022.** arXiv:2010.09470; also
@@ -2288,14 +2308,15 @@ two conventions in the literature and this repository should look like one of th
   **Published as** IEEE Access 10, 30039-30054 (2022), DOI 10.1109/ACCESS.2022.3159694, CC BY 4.0 (Crossref record
   read 2026-11-06). The arXiv record carries no journal reference, which is why the entry below said none existed;
   the journal version is the one to cite, and its abstract reports **98.43%** identical results and an accuracy of
-  **92.43% $`\pm`$ 2.65%** against the plaintext ResNet-20's 91.89%. The pages cite it since Round 86. The preprint's
+  **$`92.43\% \pm 2.65\%`$** against the plaintext ResNet-20's 91.89%. The pages cite it since Round 86. The preprint's
   figures, for the record - verified at the arXiv abstract 2026-11-06, verbatim: *"We numerically verify that the proposed model with the CIFAR-10 dataset shows 98.67%
   identical results to the original ResNet-20 model with non-encrypted data. The classification accuracy of the
   proposed model is 90.67%"*. The model is the standard ResNet-20 under RNS-CKKS **with bootstrapping**, its ReLU
   evaluated by a polynomial approximation. **It enters as a relation, not a number to beat** (the owner's choice,
-  Round 36): every agreement figure on this project's pages encrypts one linear layer at one multiplicative level,
-  with no bootstrapping and no approximated activation, so it does far less homomorphic arithmetic and should agree
-  more often. `EncryptedAgreementChart` states that under its figure.
+  Round 36): every agreement figure on this project's pages encrypts one linear layer for a linear student, or a
+  square network of multiplicative depth 3 at most (a dense or convolutional layer, a square and a dense layer), with
+  no bootstrapping and no approximated activation, so it does far less homomorphic arithmetic and should agree more
+  often. `EncryptedAgreementChart` states the encrypted model's own arithmetic under its figure.
 
 ### What the cost literature rules out, and what verifiability does not prove
 
@@ -2351,9 +2372,11 @@ what a reviewer would expect a demo to say about the satellite page's timeline d
   VERIFIED at the abstract 2026-08-12. Bounds the coverage loss by a **"switch coefficient"** and the
   bound is *"sharp over the class of stationary, beta-mixing processes"*.
   So the defensible statement about interval coverage on the satellite timeline is **"valid with a
-  bounded penalty"**, not "invalid" and not "valid" unqualified. No conformal method is implemented here
-  (a grep for `conformal` across the repository returns nothing), so this is recorded as the citation to
-  use if intervals are ever added, and as the correction to the answer a reader is likely to assume.
+  bounded penalty"**, not "invalid" and not "valid" unqualified. No conformal interval is implemented here.
+  The one conformal method in the repository is a weighted conformal threshold, compared with the page's in the
+  pre-registered threshold check of 2026-11-25 (`scripts/measure_satellite_thresholds.py`, above) and not adopted;
+  so this is recorded as the citation to use if intervals are ever added, and as the correction to the answer a
+  reader is likely to assume.
 
 ### Genomics reporting: the reference implementation agrees, and one practice this repo does not follow
 

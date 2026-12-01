@@ -8,7 +8,10 @@ below are the recommended future tracks (PoC milestones M3/M4).
 - **NIST FIPS 204 (ML-DSA)** - implemented for message authentication. yes
 - **NIST FIPS 205 (SLH-DSA)** - add as a hash-based signature option. liboqs carries SLH-DSA since
   0.15.0, and 0.16.0, which the Docker image and the development machine both build, has it by
-  default. No code here registers it. []
+  default. No code here registers it. 0.16.0 also builds CROSS by default, and the advisories in its CROSS and
+  SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7) are fixed only in the unreleased 0.17.0; neither
+  verifier is reachable here: no code registers either algorithm, and the MCP channel verifies only with the sender's
+  own ([`development.md`](development.md), the dependency table). []
 - **NSA CNSA 2.0** - national security systems (NSS) only: NSA *"does not mandate requirements on any
   other entity outside of NSS"* (CNSA 2.0 and Quantum Computing FAQ, Ver. 2.2, October 2026). CNSSP 15
   requires CNSA 2.0 algorithms in all new NSS acquisitions from **2027-01-01**; equipment that cannot
@@ -288,8 +291,10 @@ pointer and the dates.
   ([`ai-act-art50-gap-analysis.md`](ai-act-art50-gap-analysis.md)). This bullet called Art. 50(2) not
   applicable and named a `provenance_note` block until Round 86.
 - Systems placed on the market before 2 August 2026 have until 2 December 2026 for Art. 50(2) (new
-  Art. 111(4)). Whether this demo was placed on the market before that date is not recorded in this
-  repository; it does not change the conclusion above.
+  Art. 111(4)). Certificate transparency shows the demo's public name reachable from 2026-06-27, before that
+  date (answered on 2026-11-24 in [`ai-act-art50-gap-analysis.md`](ai-act-art50-gap-analysis.md), which records
+  reading "reachable" as "placed on the market or put into service" as the operator's working assumption, not as
+  legal advice); it does not change the conclusion above.
 - Chapter VII (governance) has applied since 2 August 2025.
 - Penalty exposure for Art. 50 non-compliance is up to EUR 15 million or 3 percent of worldwide annual
   turnover, whichever is higher; for SMEs, including start-ups (Art. 99(6)), and SMCs (Art. 99(6a), added by

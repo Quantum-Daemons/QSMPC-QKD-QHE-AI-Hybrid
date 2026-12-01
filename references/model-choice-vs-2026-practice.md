@@ -13,7 +13,7 @@ landing page; a figure from a paper's body is marked as such.
 
 | use case | verdict | the nearest work in the window |
 |---|---|---|
-| finance | equivalent. The compact GNN and the MLP run under CKKS and garbled circuits in the tab; the 115-parameter linear student, the page's default, is the weakest encrypted model (macro F1 0.3088 against its teacher's 0.6161) | Bilgi et al., arXiv:2610.18054 (2026-10-13): CKKS GNN inference on the IBM AML benchmark, server side, 5.31 s per queried transaction on one consumer GPU, 1.65 s amortised. Keller, ePrint 2026/2457: secure sorting for graph pattern matching under MPC. OblivDGL, ePrint 2026/2655: secure GNN inference that hides the graph. A stronger public teacher now has code (MEGA-GNN-TMLR, MIT, created 2026-08-12) |
+| finance | equivalent. The compact GNN and the MLP run under CKKS and garbled circuits in the tab; the 115-parameter linear student, the page's encrypted default until F7b's square network replaced it on 2026-11-25, is the weakest encrypted model (minority-class F1 0.3088 against its teacher's 0.6161, `models/metrics.json`) | Bilgi et al., arXiv:2610.18054 (2026-10-13): CKKS GNN inference on the IBM AML benchmark, server side, 5.31 s per queried transaction on one consumer GPU, 1.65 s amortised. Keller, ePrint 2026/2457: secure sorting for graph pattern matching under MPC. OblivDGL, ePrint 2026/2655: secure GNN inference that hides the graph. A stronger public teacher now has code (MEGA-GNN-TMLR, MIT, created 2026-08-12) |
 | medical | a reasonable simplification for a browser tab; the chest X-ray split is current practice | Machado and Idalino, SBSeg 2026 (doi:10.5753/sbseg.2026.29325): an end-to-end benchmark of CKKS-encrypted CNN inference for pneumonia on PneumoniaMNIST, reported against Yanez and Yadav's seven-point checklist; read on the paper on 2026-11-27 (OpenFHE 1.5.1, bootstrapping): AUC 0.9649 for the plaintext baseline and 0.9601 for its HE-friendly network, which the encrypted run reproduces on every one of the 624 test images (Table 1), at 88.0 s an image on a Ryzen 9 9900X, 34.2 percent of it bootstrapping (Table 2), a 27.3 MB input ciphertext and about 23 GB of rotation keys sent to the server, a cost per image far beyond a tab. Wei et al., Gecko, arXiv:2608.02378, and Nguyen et al., PRICE, arXiv:2610.25286: an encoder in the clear and an encrypted head, the chest X-ray card's shape (Gecko's encoder is public and runs on the client; PRICE's runs on a trusted edge that holds the backbone, and is public only in its ImageNet-1K run). Kim and Lee, arXiv:2609.12911: a Safhire-style ResNet-20's linear layers recovered with 5,712 queries; the weights here are public |
 | genomics | equivalent: a clinical score is still a weighted sum, which is what the page encrypts | Galanopoulos et al., arXiv:2609.16211: homomorphic inference for a genomic foundation model, 6,683 s and 9,839 MiB for one input |
 | telecom | a reasonable simplification; the one change worth making, the argmax in a garbled circuit so that only the class leaves, is made (and the accuracy levels are re-measured under leakage-aware protocols in batch 9) | Cho et al., ePrint 2026/2349 (2026-10-05): CKKS anomaly scores on three intrusion datasets. Released scores can reveal a private threshold; quantising them kept 99.864% of decisions; a surrogate trained on 128 decision-only responses reached balanced accuracy 0.817 under random splitting and about 0.5 once time and flow identifiers were separated. The student decrypted all 8 class scores until this re-check; the page now takes the argmax in a garbled circuit on the shares of the masked scores, so only the class leaves (`models/metrics.json`, `argmax_location`), which follows that paper's output policies. On QML, Chakraborty et al., arXiv:2611.12219 (XGBoost 98.94% and 99.41% against Pegasos-QSVC's 91.80% and 82.98%) and Gillani et al., arXiv:2608.18155 (two advantages survive false-discovery correction, one of them at the 1% false-positive point) agree with the page's forest-against-QNN result |
@@ -56,7 +56,7 @@ aggregation: under their threshold CKKS no single client or aggregation server c
 each of the page's two stations can compute the other's update (below). The model is the simplification: the federated
 baselines on 5G-NIDD are neural networks, Jeong et al.'s a 1D CNN, where the page's is linear. The suggestion is their
 evaluation set-up beside the corpus's two real stations: the training flows split into eight clients by a Dirichlet
-draw at alpha = 0.3, as Jeong et al. do, with a plaintext 1D-CNN under FedAvg as the baseline and macro and weighted F1
+draw at $`\alpha = 0.3`$, as Jeong et al. do, with a plaintext 1D-CNN under FedAvg as the baseline and macro and weighted F1
 both reported. Eight clients would also change what the masks hide. With two, each station receives the sum and holds
 its own update and both weights, so it can compute the other's, and the masks hide an update from the aggregator only.
 The page states this on the card, in the run's log and on the Hub card, and the threat model's secure-aggregation row
@@ -212,7 +212,12 @@ edges per transaction, which the client computes from its own transactions and e
 only the tree's shape. Its linear maps run under CKKS and its 608 ReLUs and argmax in garbled circuits
 (52,655 AND gates), beside the MLP (192 ReLUs); both are distilled from IBM's Multi-PNA+EU run on this
 project's windows. The latency argument below still holds for CKKS alone; garbled circuits are how the deeper
-models fit a page interaction.
+models fit a page interaction. And since F7b (2026-11-25) the linear student is not the page's encrypted model: F7b's
+square network, 14,978 weights (dense 114 to 128, batch norm folded, a square, dense 128 to 2; multiplicative depth 3
+under CKKS), runs end to end under CKKS on one transaction in a Web Worker in about 17 s, so a network of that depth now
+fits a page interaction under CKKS alone
+([`docs/models-and-benchmarks.md`](../docs/models-and-benchmarks.md#the-square-network-on-the-finance-pages-fully-encrypted-path-f7b-adopted-under-a2)).
+The linear student stays published as the comparison.
 
 **Stated plainly here in Round 33, because neither of the two reasons this project had on record does the
 work, and leaving the question unanswered flattered the choice.** The table above establishes tree
@@ -603,7 +608,7 @@ Measured rather than inferred: `runs_encrypted=True` appeared on exactly **five*
 in `src/qsh/models/registry.py` - the finance student, the medical student, the genomics PRS, and both
 satellite students.
 
-**RE-MEASURED Round 53: it is now SIX** (nine since Round 86), and the sixth is `telecom_ids.student` - the entry the next
+**RE-MEASURED Round 53: it is now SIX** (twelve since Round 86: eleven T1 students and the genomics PRS), and the sixth is `telecom_ids.student` - the entry the next
 paragraph says was being added in the same round. So this sentence and the one below it have
 contradicted each other since the day they were written, with the count frozen at its pre-closure
 value while the prose described the closure. Left as "appeared" with the correction beside it rather
@@ -616,7 +621,7 @@ CKKS-linear student scores macro F1 **0.988329** against the forest's **0.986629
 agreement. A student exceeding its teacher is not impossible - soft-target distillation regularises,
 and 0.0017 on 600 held-out rows is well inside the noise this project records elsewhere for
 event-wise metrics - but it should be stated rather than assumed away. Recorded here as an
-observation, not as a claim that the linear model is better than the forest. `telecom_ids` had **two T2 specs and no T1** then (since Round 86, three T2 and one T1): `telecom_ids.qml` and
+observation, not as a claim that the linear model is better than the forest. `telecom_ids` had **two T2 specs and no T1** then (since Round 86, three T2, with `telecom_ids.nidd`, and two T1, `telecom_ids.student` and `telecom_ids.nidd_federated`): `telecom_ids.qml` and
 `telecom_ids.transformer`, the latter itself a documented non-artifact. So on the one use case whose whole
 subject matter is the security of a quantum channel, the demo ran no encrypted inference, and this file
 gave it a verdict that did not mention it. **The gap was invisible because the verdict column was full.**
@@ -640,8 +645,12 @@ missed rather than declined.
 
 **Recorded in Round 33 because two unrelated meanings of "quantised" are allowed to blur, and the blur
 flatters the project.** The artifact class this demo advertises has three members. The first two are real
-and measured: every encrypted-tier model here is **distilled** from a teacher, and all of them except the
-medical conv block are **linear** (Round 86 added three that are not: the finance MLP and the compact GNN, their ReLUs in garbled circuits, and the medical square student). The third has no instance in the private-inference path at all.
+and measured: every encrypted-tier model here was **distilled** from a teacher, and all of them except the
+medical conv block were **linear**. Round 86 qualified both. One encrypted registry model is not distilled: the
+federated 5G-NIDD model, `telecom_ids.nidd_federated`, is trained by FedAvg on the two stations' labels; and the two
+square networks the site ships as files rather than as registry models, finance's F7b network and telecom's 5G-NIDD
+network, are trained on the labels too. And five registry models are not linear: the finance MLP and the compact GNN, their ReLUs in garbled circuits,
+and the medical square student, the 3D nodule student and the client encoder's square head under CKKS. The third has no instance in the private-inference path at all.
 
 What exists is `onnx/model_int8.onnx`, and it serves the **plaintext browser tier** - `_ONNX_PAIR` in
 `src/qsh/models/registry.py` marks the int8 graph `browser`, with fp32 kept as the fallback for the cases

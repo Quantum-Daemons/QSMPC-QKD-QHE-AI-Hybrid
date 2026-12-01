@@ -73,7 +73,9 @@ at the version the pages cite.
   Read in a browser on 2026-11-22: Part 3, the CKKS part, and Part 4 are under publication (stage 60.00), Part 1's
   FDIS is registered for formal approval (50.00), Part 2 is at DIS (40.60) and Part 5 at WD (20.60). None is
   published, so the CBOM check stays on the HE Standard v1.1 (2018) until Part 3 is; `docs/threat-model.md` carries the
-  stages.
+  stages. Since 2026-11-30 the check and the CBOM test also hold every set to Table 5.2 of Bossuat et al.'s 2025 security
+  guidelines (IACR Communications in Cryptology 1(4); classical only), the Standard's post-quantum column staying the
+  stricter test (`docs/findings.md`).
 
 ## Additions of 2026-11-27 (each read at its source that day)
 
@@ -190,7 +192,7 @@ Software and standards, read at each project's releases or advisories (GitHub AP
   entries) were closed on 2026-11-29 on the main branch, in no release yet, so the report-only cdxgen job's view of
   `web/` will change at the next release.
 - Microsoft SEAL v4.7.3 (2026-11-28), as `docs/threat-model.md` already records; sbomqs v2.1.4 (2026-11-27), while CI
-  pins 2.1.3, which stays until the owner moves it.
+  pins 2.1.3, which stays until the owner moves it (moved to 2.1.4 the same day, on the owner's choice).
 
 Works read at arXiv (API records) or IACR ePrint (abstract pages) on 2026-12-01, submitted 2026-11-15 to 2026-11-27:
 

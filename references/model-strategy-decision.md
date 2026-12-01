@@ -7,8 +7,10 @@ records the answer per option, with what was measured rather than assumed.
 
 ## The constraint, stated precisely
 
-The encrypted tier evaluates 20-3,226 parameters (Round 24d; since Round 86 the CKKS-only students span
-64 to 3,226, and two finance models of 23,106 and 34,962 pair CKKS with garbled circuits, below). That is not a preference: CKKS at
+The encrypted tier evaluates 20-3,226 parameters (Round 24d; since Round 86 the CKKS-only models span
+64 to 22,066, the 3D nodule student, with F7b's square network at 14,978 and the client encoder's square head at 2,098
+beside its 1,177,152-parameter encoder run in the clear, and two finance models of 23,106 and 34,962 pair CKKS with
+garbled circuits, below). That is not a preference: CKKS at
 `poly_modulus_degree` 8192 gives 4096 slots, and a ciphertext-plaintext dot product is one
 multiplicative level. Anything deeper needs a longer modulus chain or bootstrapping; the square student's depth-3
 contexts (2026-11-19) take the first, and this project does not bootstrap in a browser tab.
@@ -29,7 +31,9 @@ baseline (0.9147 vs 0.901), while opssat (0.9681 vs 0.979), resnet50 (0.7988 vs 
 model (0.1519 vs 0.6323) and telemanom (0.0 vs 0.968) sit below theirs, each for the reasons its card states.
 (Round 86: the finance model scores 0.6161 against 0.6323, which is GFP + XGBoost at a batch of 128, and 64.77
 at the batch of 2,048 its features use; telemanom scores 0.950 against 0.968 by ESA-ADB's own recipe; and
-resnet18's 0.9147 is one run, whose six seeds average 0.8905, below MedMNIST's multi-trial 0.901. Two teachers added since clear theirs: IBM's Multi-PNA+EU trained here, 0.6822 against the paper's 0.6816, and the chest X-ray model, 0.8065 against 0.7585.)
+resnet18's 0.9147 is one run; seven seeds of its shipped configuration, from random initialisation, average
+$`0.8761 \pm 0.0218`$ (`models/metrics.json`, `seed_spread`), below MedMNIST's multi-trial 0.901; the 0.8905 quoted here
+until 2026-11-22 was the six-seed mean of the ImageNet-pretrained variant. Two teachers added since clear theirs: IBM's Multi-PNA+EU trained here, 0.6822 against the paper's 0.6816, and the chest X-ray model, 0.8065 against 0.7585.)
 
 ## Option 2: reinforcement learning - NO, and it is a category error at this scale
 

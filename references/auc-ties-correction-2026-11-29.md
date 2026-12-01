@@ -8,17 +8,17 @@ below. It records an implementation error in the AUC they all name, the fix, the
 The AUC each of these pre-registrations names is the Mann-Whitney statistic over the $`n_+`$ positive and $`n_-`$
 negative scores, in which a tie counts one half, as scikit-learn's `roc_auc_score` computes it:
 
-```math
+$$
 \mathrm{AUC} = \frac{1}{n_+ n_-} \sum_{i \in P} \sum_{j \in N} \left( \mathbf{1}[s_i > s_j] + \tfrac{1}{2}\,\mathbf{1}[s_i = s_j] \right)
-```
+$$
 
 The helper the five checks share, `auc` in `scripts/check_pfcp_held_out_day.py`, ranked the scores with ordinal ranks
 from a stable sort of the positives followed by the negatives. A positive tied with a negative therefore always ranked
 below it, and each tied pair counted 0 instead of one half. The error is exactly
 
-```math
+$$
 \mathrm{AUC}_{\text{midrank}} - \mathrm{AUC}_{\text{ordinal}} = \frac{1}{2} \cdot \frac{\left|\{(i, j) \in P \times N : s_i = s_j\}\right|}{n_+ n_-}
-```
+$$
 
 so it lowered every AUC whose positives and negatives tie: a kNN distance of zero, a histogram's levels, a tree's
 leaves. Scores that almost never tie, such as an IForest score or a logit, were barely touched. Detection rates,

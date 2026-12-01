@@ -11,10 +11,14 @@ third party's system.
 ## Layer 1: SBOM and CBOM ingestion
 
 - **Here already.** CycloneDX 1.7 SBOMs for the Python, web, MPC-wasm and threshold-wasm builds (`cyclonedx-bom`
-  8.0.1, `cargo-cyclonedx` 0.5.10) and a CBOM (`scripts/generate_cbom.py`), validated in CI against the vendored 1.7.2
-  schema (`scripts/validate_cyclonedx.py`).
+  9.0.0 as CI pins it since this was written, 8.0.1 then; `cargo-cyclonedx` 0.5.10) and a CBOM
+  (`scripts/generate_cbom.py`), validated in CI against the vendored 1.7.2 schema (`scripts/validate_cyclonedx.py`).
+  Since then, CI's `sbom` job also scores the CBOM against CISA's 2026 minimum elements with cdx-validate 13.9.0 (the owner's
+  choice of 2026-11-30), and the `cdxgen` job runs cdxgen 13.9.0 on `web/`, report only, listing what it finds beside the
+  CBOM's assets (`.github/workflows/ci.yml`).
 - **Not adopted.** cdxgen's crypto mode covers Java keystores and certificates and JavaScript/TypeScript source, not
-  this repository's Python or Rust, and from v13 it is the `@cdxgen/cdxgen` package. IBM's sonar-cryptography bundles
+  this repository's Python or Rust, and from v13 it is the `@cdxgen/cdxgen` package (its only use here is the
+  report-only `cdxgen` job on `web/`, above, on the owner's choice of 2026-11-23). IBM's sonar-cryptography bundles
   analysers under the Sonar Source-Available License v1.0, which is not OSI-approved, and needs a SonarQube server
   (CBOMkit generates with it). OWASP Dependency-Track cannot ingest cryptographic assets yet (its issues #3145 and
   #6191 are open) and is a server, outside the client-side rule.
@@ -123,8 +127,8 @@ On the owner's choices of 2026-11-22 (the CPU phase first; GPU jobs asked one by
   and 0.21 percent at a false-positive rate of 0.1 percent; the pooled model, LiRA AUC 0.541 and 0.36 percent; the
   record-level DP federation, LiRA AUC 0.548 with clipping alone, 0.544 at epsilon 8 and 0.507 at epsilon 1. RMIA
   matches ML Privacy Meter's exactly for every arm. At epsilon 1 every measured rate is under the guarantee's bound,
-  exp(epsilon) times the false-positive rate plus delta: 0.0977 against 0.2718 at a false-positive rate of 10 percent.
-  At epsilon 8 that bound is above 1 at these rates, so no attack could test it there.
+  $`e^{\epsilon} \cdot \mathrm{FPR} + \delta`$ for a false-positive rate $`\mathrm{FPR}`$: 0.0977 against 0.2718 at a
+  false-positive rate of 10 percent. At epsilon 8 that bound is above 1 at these rates, so no attack could test it there.
 - **Attribute inference, the heart models** (`attribute-inference-fedheart-2026-11-23.json`): asked a patient's sex
   from everything else known about them, no attack beats imputation with the same knowledge and no model (Jayaraman
   and Evans, CCS 2022). On the training rows, model inversion (Fredrikson et al.) gets 75.72 percent from the FedAvg
