@@ -703,7 +703,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   upgrade to react-router 7.18.4 in Round 61; before that they were unreachable, because the app builds
   no link target from input and renders a declarative `<BrowserRouter>` with no hydration.
   `tests/test_navigation_targets_are_not_built_from_input.py` still fails the day a link target is
-  built from a query parameter, because that would be an open redirect under any router version. The
+  built from a query parameter, because that would be an open redirect under any router version. Two
+  more, published on 2026-12-01 against every 7.x before 7.18.5 (GHSA-2rq8-3rm6-2w8f, a denial of service
+  while rendering a document on the server; GHSA-qhgm-jj2j-75wj, prototype pollution in the vendored
+  turbo-stream deserializer), were unreachable for the same reason - this build renders no document on a
+  server and decodes no turbo-stream data - and left with the move to react-router 7.18.7 the same day,
+  found by the gate's refreshed offline advisory databases. The
   vite and esbuild advisories, dev-server issues unreachable from the public image, were fixed by vite
   6.4.5 in Round 62. The zod one, reached through the archived `mpc-framework`, left with that package
   in Round 65. `npm audit` now reports none, development tooling included; the register's Round 59 to
