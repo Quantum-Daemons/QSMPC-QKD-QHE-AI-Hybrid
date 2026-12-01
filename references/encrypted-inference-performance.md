@@ -7,8 +7,9 @@ rule here is that a comparator has to be resolved to the artefact that published
 
 ## The problem with comparing total latency
 
-This project's encrypted tier evaluates between 64 and 3,226 parameters under CKKS alone, and 23,106 and 34,962 in the finance MLP and
-compact GNN beside garbled circuits, on WASM CPU inside a browser
+This project's encrypted tier evaluates between 64 and 22,066 parameters under CKKS alone (the 3D nodule student at the top;
+F7b's square network has 14,978, and the client encoder's square head 2,098 beside a 1,177,152-parameter encoder run in
+the clear), and 23,106 and 34,962 in the finance MLP and compact GNN beside garbled circuits, on WASM CPU inside a browser
 tab. The 2026 encrypted-inference figures it would sit beside are ResNets and transformers on
 datacentre GPUs. Putting the tab's latency for a 64-parameter student next to a few hundred
 milliseconds for a CNN on an A100 tells a reader nothing about either system, and this repository's own rule against
@@ -147,7 +148,7 @@ here: this host is roughly **2.2x faster** than the published M1 Pro figure. Dif
 slightly smaller modulus both point the same way, and neither is quantified here, so the honest
 reading is "the same order, this host faster", not a speedup claim.
 
-**n=16384 is NOT comparable, and quoting it as one would be the error this document exists to
+**$`n = 16384`$ is NOT comparable, and quoting it as one would be the error this document exists to
 avoid.** The published row is at $`\log q = 438`$; this project runs 200 bits at that ring. Key-switching
 cost grows with the number of RNS limbs, so most of the gap between the published 41.2 ms and the
 6.73 ms measured here is the modulus, not the platform. The two numbers are recorded together only

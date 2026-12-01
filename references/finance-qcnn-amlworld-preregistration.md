@@ -7,7 +7,7 @@ addendum with its date and reason.
 
 ## Why
 
-Since #94 (merged as f690f1e) every model on the finance page reads IBM's AMLworld HI-Small except the QCNN, which
+Since #94 (merged as 0e678e9) every model on the finance page reads IBM's AMLworld HI-Small except the QCNN, which
 still encodes four PaySim columns (amount, cross_border, night_tx, new_payee) and reads a PaySim row of its own; the
 run says so. The question is whether a tree QCNN on a few of the 114 AMLworld inputs carries enough signal to take the
 PaySim QCNN's place, read beside classical comparators of the same inputs. It is not a claim of quantum advantage: a

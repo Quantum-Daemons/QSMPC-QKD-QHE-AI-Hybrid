@@ -155,13 +155,19 @@ def _artifact_for(card: Path) -> tuple[str, dict]:
     # in `NON_REGISTRY_METRICS` with the reason. Registering it to satisfy this gate would have made
     # two files contradict each other about whether it is a registry model. The gate's lookup was
     # the thing that was too narrow, so the gate's lookup is what widened.
-    for fname in ("weights.json", "scorecard.json"):
+    #
+    # `model_summary.json` since 2026-12-01: the two BUSI-crop students' weights are ignored by git
+    # (BUSI's authors publish no licence; the models are private on the Hub), so a fresh checkout
+    # has no `weights.json` there, and their export writes the same document without the trained
+    # parameters. It comes last: where the weights are on disk, they are what the card is read
+    # against, and the export's own check holds the summary to them.
+    for fname in ("weights.json", "scorecard.json", "model_summary.json"):
         artifact = directory / fname
         if artifact.exists():
             return str(artifact.relative_to(REPO)), json.loads(artifact.read_text())
     raise AssertionError(
         f"{card.relative_to(REPO)} has no artifact to be checked against: its directory carries "
-        f"none of weights.json / scorecard.json and its name maps to no key in "
+        f"none of weights.json / scorecard.json / model_summary.json and its name maps to no key in "
         "registry.ARTIFACT_DIRS. A card documenting nothing is the failure mode this file exists "
         "for, so this is an error rather than a skip."
     )

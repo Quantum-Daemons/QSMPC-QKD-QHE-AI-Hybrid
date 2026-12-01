@@ -1350,7 +1350,7 @@
               "source": "Dimitriadis, Gneiting and Jordan, arXiv:2008.03033, PNAS 118 e2016191118",
               "unc": 0.00152114
             },
-            "fitted_by": "scripts/train/finance_aml_mlp.py at git 2718809-dirty, in the run that trained these weights",
+            "fitted_by": "scripts/train/finance_aml_mlp.py at git b77996d-dirty, in the run that trained these weights",
             "fitted_on": "validation split; scored on the held-out test split",
             "formula": "p = 1 / (1 + exp(a * logit(clip(score, logit_clip_eps, 1 - logit_clip_eps)) + b)), logit(q) = log(q / (1 - q))",
             "isotonic_measured": {
@@ -1389,7 +1389,7 @@
             "int8": "not shipped: the fp32 graph is already small",
             "opset": 17
           },
-          "git_sha": "2718809-dirty",
+          "git_sha": "b77996d-dirty",
           "hf_revision": "ec43e51cf0c4a08d9b2beaa0f30347b62152043f",
           "max_of_seeds_minority_f1": 0.636814,
           "median_of_seeds_minority_f1": 0.623607,
@@ -1594,7 +1594,7 @@
               "source": "Dimitriadis, Gneiting and Jordan, arXiv:2008.03033, PNAS 118 e2016191118",
               "unc": 0.00152114
             },
-            "fitted_by": "scripts/train/finance_aml_gnn.py at git 2718809-dirty, in the run that trained these weights",
+            "fitted_by": "scripts/train/finance_aml_gnn.py at git b77996d-dirty, in the run that trained these weights",
             "fitted_on": "validation split; scored on the held-out test split",
             "formula": "p = 1 / (1 + exp(a * logit(clip(score, logit_clip_eps, 1 - logit_clip_eps)) + b)), logit(q) = log(q / (1 - q))",
             "isotonic_measured": {
@@ -1630,7 +1630,7 @@
             "teacher_seed": 1
           },
           "endpoint_scaling": "standard",
-          "git_sha": "2718809-dirty",
+          "git_sha": "b77996d-dirty",
           "hf_revision": "49c2e98baab3abd69344dab51a48d9a1659a9aac",
           "max_of_seeds_minority_f1": 0.658602,
           "median_of_seeds_minority_f1": 0.651029,
@@ -1906,7 +1906,7 @@
               "sample_sd": 0.022553
             }
           },
-          "git_sha": "a7ea883-dirty",
+          "git_sha": "d4b41eb-dirty",
           "hf_revision": "8f9a5f5587e9ccf695d67cde2f7ff26f87337de8",
           "kept_epoch": 33,
           "logged_test_f1": 0.6751,
@@ -2315,7 +2315,7 @@
               "sample_sd": 0.032962
             }
           },
-          "git_sha": "a7ea883-dirty",
+          "git_sha": "d4b41eb-dirty",
           "hf_revision": "09e7c6bed2d1a7690e505238e86d0b45f940e459",
           "kept_epoch": 16,
           "logged_test_f1": 0.5474,
@@ -2754,7 +2754,7 @@
       {
         "achieved": {
           "dataset": "PGS Catalog score PGS000783",
-          "git_sha": "fc79ca5-dirty",
+          "git_sha": "264df3c-dirty",
           "licence_audit": {
             "checked": "read from the bundled scoring file at run time",
             "declares_restriction": false,
@@ -2890,7 +2890,7 @@
                 "onnx/model.onnx": 275,
                 "onnx/model_int8.onnx": 150
               },
-              "git_sha": "a7ea883-dirty",
+              "git_sha": "d4b41eb-dirty",
               "why": "torch.export had written each node's stack trace, with the exporting machine's file paths"
             },
             "opset": 18
@@ -3017,7 +3017,7 @@
               "entries": {
                 "onnx/model.onnx": 673
               },
-              "git_sha": "a7ea883-dirty",
+              "git_sha": "d4b41eb-dirty",
               "why": "torch.export had written each node's stack trace, with the exporting machine's file paths"
             },
             "opset": 18
@@ -3666,13 +3666,13 @@
                 "onnx/model.onnx": 300,
                 "onnx/model_int8.onnx": 175
               },
-              "git_sha": "a7ea883-dirty",
+              "git_sha": "d4b41eb-dirty",
               "why": "torch.export had written each node's stack trace, with the exporting machine's file paths"
             },
             "opset": 18
           },
           "features_int8_head_auroc": 0.8062589191862829,
-          "git_sha": "914a39a-dirty",
+          "git_sha": "e81d17b-dirty",
           "hf_revision": "dff90e809f691ed2978953f5c16b279186ca02c7",
           "int8_decisions_differing_at_operating_point": 134,
           "n_parameters": 11170753,
@@ -4680,7 +4680,7 @@
             "int8_bytes": 332048,
             "opset": 17
           },
-          "git_sha": "52cc358-dirty",
+          "git_sha": "02e05ff-dirty",
           "hf_revision": "6fbeb2250f5ac3b65ce5a0af91022de4bd7d3537",
           "metric_note": "ESA-ADB's event-wise F0.5 for anomalies alone, scored by a reimplementation of its ESAScores: an anomaly is detected when any flagged event intersects it, and a flagged event is a false positive only when it intersects no annotated event of any category. corrected_event_wise_f0_5 multiplies event precision by the time-level true-negative rate, as ESA-ADB reports it; event_wise_f0_5 does not. Telemanom's paper prints 0.71 under F0.5 in its Table 2, though its own precision and recall there (87.5% and 80.0% overall) give 0.86. point_adjusted_f1 is shown only to expose how much point adjustment inflates: Kim et al. (AAAI 2022) show that under point adjustment even a random anomaly score can reach state-of-the-art. Only labels whose ESA-ADB Category is 'Anomaly' count as positives; the 63 rare nominal events annotated on these six channels do not.",
           "n_anomaly_events_timeline": 51,
@@ -4831,7 +4831,7 @@
             "student": 0.276142,
             "teacher": 0.304488
           },
-          "git_sha": "97f9990-dirty",
+          "git_sha": "365785e-dirty",
           "hf_revision": "231db244a9fa218501846531ad103644d6c77612",
           "k_rows": 8,
           "metric_delta": 0.010171,
@@ -4978,7 +4978,7 @@
             "opset": 17
           },
           "f1": 0.918918918918919,
-          "git_sha": "f78e9e9-dirty",
+          "git_sha": "21e2e46-dirty",
           "hf_revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
           "n_features": 19,
           "n_test_segments": 529,
@@ -5553,7 +5553,7 @@
             "vectors_under_more_than_one_class": 4
           },
           "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS MADE IN ROUND 86 EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads `IdleTime`, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (`contradictory_copies`). `file_label_counterfactual` and `leak_counterfactual_accuracy` restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. `cross_base_station` trains on one base station and tests on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (`without_ttl_and_hops`).",
-          "git_sha": "9377d27-dirty",
+          "git_sha": "c0e4421-dirty",
           "hf_revision": "a400d8522cb997fd27d5c4ee4fb8822fa4244c70",
           "leak_counterfactual_accuracy": 0.999987,
           "leak_counterfactual_accuracy_gain": 0.002055,

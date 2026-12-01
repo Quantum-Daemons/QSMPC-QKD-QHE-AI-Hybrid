@@ -1161,7 +1161,7 @@
   "total": 2725.2
  },
  "environment": {
-  "git": "84fc43a",
+  "git": "fc20030",
   "script_as_committed": true,
   "fresh_passes": true,
   "python": "3.12.15",

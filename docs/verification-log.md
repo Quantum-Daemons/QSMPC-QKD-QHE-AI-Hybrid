@@ -3939,11 +3939,11 @@ The demo host was returned to `main` after each merge batch and read in a browse
 | medical | The malignant curve at 30 of 42 (0.714); the timing row split into the student and the regression (145.67 and 34.94 ms); the int8 reason on the card; the IID caveat in the log |
 | all pages | Every verification passed and the console showed no error |
 
-`main` was then `2d9210d`, bundle `index-DaZW2Hat.js`. After the kernel and glibc update of 2026-11-08 (5.14.0-687.66.1, glibc 2.34-284), `scripts/ci_local.sh` passed all 25 gates on that commit.
+`main` was then `51bde77`, bundle `index-DaZW2Hat.js`. After the kernel and glibc update of 2026-11-08 (5.14.0-687.66.1, glibc 2.34-284), `scripts/ci_local.sh` passed all 25 gates on that commit.
 
 ### Round 86, PR #14 on the deployed site and the student cards republished (2026-11-08)
 
-`main` was `d1c8474`, bundle `index-BmS-bF8M.js`, read in a browser on the public URL.
+`main` was `97b3a25`, bundle `index-BmS-bF8M.js`, read in a browser on the public URL.
 
 | what | read |
 |---|---|
@@ -3958,7 +3958,7 @@ Republished on the owner's approval, each file fetched back and compared by hash
 
 ### Round 86, PR #15 on the deployed site and three card-only republishes (2026-11-08)
 
-`main` was `6a3c1b7`, bundle `index-r3dPuWGu.js`, read in a browser on the public URL: the five static routes, the five use-case pages, and the three negative paths.
+`main` was `07d79de`, bundle `index-r3dPuWGu.js`, read in a browser on the public URL: the five static routes, the five use-case pages, and the three negative paths.
 
 | what | read |
 |---|---|
@@ -3980,7 +3980,7 @@ Republished on the owner's approval, each file fetched back and compared with th
 
 ### Round 86, PR #16 on the deployed site (2026-11-08)
 
-`main` was `8d4ac02`, bundle `index-CDtBtyom.js`, read in a browser on the public URL.
+`main` was `2f31e4f`, bundle `index-CDtBtyom.js`, read in a browser on the public URL.
 
 | what | read |
 |---|---|
@@ -3994,7 +3994,7 @@ Republished on the owner's approval, each file fetched back and compared with th
 
 ### Round 86, PR #17 on the deployed site (2026-11-09)
 
-`main` was `786bb13`, bundle `index-BFh2pMO-.js`, read in a browser on the public URL.
+`main` was `c61491c`, bundle `index-BFh2pMO-.js`, read in a browser on the public URL.
 
 | what | read |
 |---|---|
@@ -4004,7 +4004,7 @@ Republished on the owner's approval, each file fetched back and compared with th
 
 ### Round 86, PR #18 on the deployed site, and what each page uses in the browser (2026-11-09)
 
-`main` was `12e0a6a`, bundle `index-DoS3Lbnq.js`, read in a browser on the public URL with no other load on the client.
+`main` was `3125a1f`, bundle `index-DoS3Lbnq.js`, read in a browser on the public URL with no other load on the client.
 
 | what | read |
 |---|---|
@@ -4028,7 +4028,7 @@ WebGPU is optional and off by default: the published models use WASM unless it i
 
 ### Round 86, PR #19 on the deployed site (2026-11-09)
 
-`main` was `87fceeb`, bundle `index-Cet92AlO.js`, read in a browser on the public URL.
+`main` was `f24dcda`, bundle `index-Cet92AlO.js`, read in a browser on the public URL.
 
 | what | read |
 |---|---|
@@ -4039,7 +4039,7 @@ WebGPU is optional and off by default: the published models use WASM unless it i
 
 ### Round 86, PR #20 on the deployed site (2026-11-09)
 
-`main` was `e2a0fb3`, bundle `index-ARJpglst.js`, read in a browser on the public URL.
+`main` was `4ece2b9`, bundle `index-ARJpglst.js`, read in a browser on the public URL.
 
 | what | read |
 |---|---|
@@ -4223,7 +4223,7 @@ Read from each paper's own HTML or record, the tables by their captions; the dat
 
 ### PR #33 on the deployed site (2026-11-13)
 
-Deployed from merged `main` (961a3b7) with `scripts/deploy_demo.sh --return-to-main`; the box, the public URL and the
+Deployed from merged `main` (3ed3ad8) with `scripts/deploy_demo.sh --return-to-main`; the box, the public URL and the
 browser all serve `index-DDyVXW9b.js`, which carries the four new finance pins and neither old one. Read in Chrome, two
 full finance runs of all 12 stages, the second after a reload with the console recorded.
 
@@ -4257,7 +4257,7 @@ the local one; `models/hub_file_hashes.json` changed only in the three revisions
 ### Every page's encrypted path, on the deployed site (2026-11-13)
 
 The owner asked whether each page runs its models under encryption as well as in plaintext, as finance does. Read in
-Chrome on the deployed `main` (961a3b7, `index-DDyVXW9b.js`), one default run per page; finance is the entry above. No
+Chrome on the deployed `main` (3ed3ad8, `index-DDyVXW9b.js`), one default run per page; finance is the entry above. No
 console error on any page.
 
 | page | in plaintext, re-scored on the published sample | under encryption |
@@ -4304,7 +4304,7 @@ served ResNet-18: AUC 0.9146 on all 156, 0.9281 without those 24, 0.9107 without
 
 ### PR #34 on the deployed site (2026-11-13)
 
-Deployed from merged `main` (65faffd) with `scripts/deploy_demo.sh --return-to-main`; the box, the public URL and the
+Deployed from merged `main` (0a47274) with `scripts/deploy_demo.sh --return-to-main`; the box, the public URL and the
 browser all serve `index-MC40jGBa.js`, which carries the three new pins and none of the old ones. Read in Chrome:
 
 | where | read |
@@ -4396,8 +4396,8 @@ accuracy comparisons and 51 percent of AUROC ones.
 
 ### PR #35 on the deployed site (2026-11-13)
 
-Merged as `eb53b00` and deployed from `main`; the bundle `index-C8kQEvZF.js` is the same name and the same SHA-256 in the
-deploy log, on the public page and in a local build of `eb53b00` with `VITE_CLIENT_ONLY=1`. The served bundle carries
+Merged as `2e89b5e` and deployed from `main`; the bundle `index-C8kQEvZF.js` is the same name and the same SHA-256 in the
+deploy log, on the public page and in a local build of `2e89b5e` with `VITE_CLIENT_ONLY=1`. The served bundle carries
 all fourteen pins of `config.defaults.json` and none of the three it replaced. Walked in Chrome, one run per page:
 
 | page | models re-scored | rows, as recorded | largest difference |
@@ -4417,8 +4417,8 @@ until the probe answers.
 
 ### PR #36 on the deployed site (2026-11-13)
 
-Merged as `a853fff` and deployed from `main`; the bundle `index-B5Vs94nf.js` is the same name and the same SHA-256 in the
-deploy log, on the public page and in a local `VITE_CLIENT_ONLY=1` build of `a853fff`. One medical run in Chrome, at
+Merged as `ab93fe3` and deployed from `main`; the bundle `index-B5Vs94nf.js` is the same name and the same SHA-256 in the
+deploy log, on the public page and in a local `VITE_CLIENT_ONLY=1` build of `ab93fe3`. One medical run in Chrome, at
 the page's default seed 1 (the seed field starts at 1 because quantumSim's generator maps 0 and 1 to one stream): the
 card is the six-by-five matrix, the four own-test cells underlined; federated 0.7005, pooled 0.7132, the hospitals
 alone 0.6534 on average, the twin's figures for seed 1 to the last digit; the counts read above 3 of the 4 alone, below
@@ -4501,14 +4501,14 @@ here". Both now say what runs.
 
 ### PR #24, a pointer (merged 2026-11-09)
 
-PR #24 merged the audit's remaining items as `38b9e76` on 2026-11-09: labelled rows on the model cards, the QCNN's tree
+PR #24 merged the audit's remaining items as `24952f6` on 2026-11-09: labelled rows on the model cards, the QCNN's tree
 property as a test, a watch on Polytune upstream (`.github/workflows/audit.yml`), the GPU lock, a matched local liboqs
 and the last plain-text formulas. Its record is the register's row #24 and the tests it added; this log had no entry
 for it, which this pointer closes.
 
 ### PR #37 on the deployed site (2026-11-13)
 
-Merged as `52baf07` and deployed; the bundle `index-fDVB_zFP.js` has the same name and SHA-256 in the deploy log, on the
+Merged as `ec5d941` and deployed; the bundle `index-fDVB_zFP.js` has the same name and SHA-256 in the deploy log, on the
 public page and in a local `VITE_CLIENT_ONLY=1` build. The image's new Go stage ran on the demo host. In Chrome, after
 a medical run (seed 1), `Compare encrypted aggregation` showed its progress and then all five rows: the masks $`1.4 \times 10^{-6}`$ from
 the exact FedAvg, 56 bytes and 0.7 ms a round; the shared-key CKKS $`1.1 \times 10^{-8}`$, 262 kB, 14 ms; threshold CKKS $`3.9 \times 10^{-7}`$ and
@@ -4549,7 +4549,7 @@ main's threat model, the new test fires.
 
 ### PRs #38 and #39 on the deployed site (2026-11-13)
 
-PR #38 merged as `cb4d2fa` and deployed: `index-b1ejB7U1.js`, with the same name and SHA-256 in the deploy log, on the
+PR #38 merged as `826a358` and deployed: `index-b1ejB7U1.js`, with the same name and SHA-256 in the deploy log, on the
 public page and in a local `VITE_CLIENT_ONLY=1` build. In Chrome, a medical run (seed 1) showed the DP table under
 the matrix: no noise 0.721; epsilon 8, 4, 2 and 1 with the one-hospital-short epsilons 9.40, 4.66, 2.32 and 1.16, total
 noise 5.2, 9.9, 19.2 and 37.8 in gradient units, and accuracies 0.727, 0.710, 0.726 and 0.731 from that run's draws.
@@ -4557,7 +4557,7 @@ The genomics selector offered 0.5 to 8; at 0.5 the card released 41.81 against a
 standard deviation 19.40. All six pages showed their `Differential privacy:` line. No console error. The walk found
 delta printed as `0.000001`, JavaScript's form, which PR #40 writes as `1e-6`.
 
-PR #39 merged as `7e780c0` and deployed: `index-Bo5Ln4ci.js`, the same three ways. In Chrome: the finance card
+PR #39 merged as `b7211ed` and deployed: `index-Bo5Ln4ci.js`, the same three ways. In Chrome: the finance card
 published 55 against an exact 60 from lists of 260 (epsilon 1.00, delta $`10^{-8}`$, standard deviation 6.16 accounts); the
 genomics button decrypted 968 from the BGV sum, the masked sum's integer, 60.50 released, with 394 kB of ciphertext
 and a 197 kB decryption share per cohort, and a second press gave the same; the medical DP table's note gave epsilon
@@ -4567,7 +4567,7 @@ the table's rows. No console error.
 
 ### PR #40 on the deployed site (2026-11-13)
 
-Merged as `b7430a6` and deployed: `index-CGv08KFf.js`, the same name in the deploy log and on the public page, and the
+Merged as `909f44a` and deployed: `index-CGv08KFf.js`, the same name in the deploy log and on the public page, and the
 same SHA-256 there as from a local `VITE_CLIENT_ONLY=1` build. In Chrome, on every use-case page, the Models section is
 a tablist (finance: Overview and five models; medical three; genomics one; telecom four; satellite four, beside its
 own Downlink and Network tabs), the arrow keys move between tabs, and the hidden panels keep their model blocks. The
@@ -4598,7 +4598,7 @@ stay below $`Q/(2t)`$ and the decryption cannot fail; a BGV share is now 393 kB,
 
 ### PR #42 on the deployed site (2026-11-14)
 
-Deployed from `main` at 4c8c6d0 by `scripts/deploy_demo.sh --return-to-main`: the box is on `main` and serves
+Deployed from `main` at 16b7c86 by `scripts/deploy_demo.sh --return-to-main`: the box is on `main` and serves
 `index-veWbIFx8.js`, whose SHA-256 (`4c59d231...253f`) is the same in the deploy log's bundle name, on the public page and
 in a local `VITE_CLIENT_ONLY=1` build of `main`. Walked in Chrome: the medical page's encrypted-aggregation comparison
 prints each threshold row's flooding, uniform on $`\pm(2^{51} - 1)`$, $`\pm(2^{75} - 1)`$ and $`\pm(2^{163} - 1)`$ for
@@ -4649,7 +4649,7 @@ a synthetic NIH folder (`tests/test_r86_cxr_prepare.py`) and the analysis's arit
 local preview of the branch drew the card from the file with no console error and no table wider than its box.
 ### PR #43 on the deployed site (2026-11-14)
 
-Merged as `f7e69fc` and deployed by `scripts/deploy_demo.sh --return-to-main`: the box is on `main` and serves
+Merged as `e3ed5e2` and deployed by `scripts/deploy_demo.sh --return-to-main`: the box is on `main` and serves
 `index-BmeXKk2o.js`, whose SHA-256 (`29fd89ed...cc96`) is the same in the deploy log, on the public page and in a local
 `VITE_CLIENT_ONLY=1` build of `main` with the wasm rebuilt by `scripts/build_wasm.sh`. The image's Go and Rust stages ran
 their tests on the demo host. Walked in Chrome on the DeFi page with "A 2-of-3 committee, re-encrypting to Carol
@@ -4661,7 +4661,7 @@ sealed CKKS traffic. No console error.
 
 ### PR #44 on the deployed site (2026-11-14)
 
-Merged as `2799d79` and deployed: the box is on `main` and serves `index-CfC7X8aP.js`, whose SHA-256 (`d89f1eef...a51d`) is
+Merged as `48e84ef` and deployed: the box is on `main` and serves `index-CfC7X8aP.js`, whose SHA-256 (`d89f1eef...a51d`) is
 the same in the deploy log, on the public page and in a local `VITE_CLIENT_ONLY=1` build of `main`; the served
 `data/medical/cxr_fl.json` is byte for byte the file on `main`. In Chrome the medical page draws "Chest X-ray federation,
 four hospitals by view" with the badge "measured offline": the four hospitals (AP 11.9% to 77.4%), the eight arms (pooled
@@ -4700,7 +4700,7 @@ on an unseen domain.
 
 ### PR #46 on the deployed site (2026-11-14)
 
-Merged as 8187e1b with the owner's approval and deployed from the main checkout: the box is on main at 8187e1b and serves
+Merged as a088fc6 with the owner's approval and deployed from the main checkout: the box is on main at a088fc6 and serves
 `index-CZHHL0Fi.js`, the bundle a local `VITE_CLIENT_ONLY=1` build of main produces, SHA-256 `a8cf2eb1...aecf` on both
 sides; the served `data/medical/pcg_fl.json` equals main's (SHA-256 `dab8dda7...`). In Chrome the medical page shows the
 heart-sound card with its six held-out sources, the band-mean key point (0.554 to 0.599 pooled, 0.477 to 0.530 under
@@ -4723,8 +4723,8 @@ rows together epsilon 9.75 (9.56 before). Tests: `tests/test_r86_dp_conversion.p
 
 ### PR #47 on the deployed site (2026-11-14)
 
-Merged as dd16204 with the owner's approval after the local CI (all gates; the checklist gate's twelve tests run on
-this machine) and GitHub's eight checks, and deployed from the main checkout: the box is on main at dd16204 and serves
+Merged as 7a8f2aa with the owner's approval after the local CI (all gates; the checklist gate's twelve tests run on
+this machine) and GitHub's eight checks, and deployed from the main checkout: the box is on main at 7a8f2aa and serves
 `index-CNYcZDfX.js`, the bundle a local `VITE_CLIENT_ONLY=1` build of main produces, SHA-256 `3229681f...faba` on both
 sides. In Chrome after a run of each pipeline: the finance count released at epsilon 0.98 with a noise standard
 deviation of 5.48 accounts (the square root of 30); the genomics card at epsilon 1 with 8.09 alleles and 1.17 if one
@@ -4748,8 +4748,8 @@ only, without the search's K or its losing candidates. Tests: `tests/test_r86_mu
 
 ### PR #48 on the deployed site (2026-11-14)
 
-Merged as cdc6d94 with the owner's approval after the local CI (all blocking gates) and GitHub's eight checks, and deployed
-from the main checkout: the box is on main at cdc6d94 and serves `index-PNyoH7-C.js`, the bundle a local
+Merged as 9a86d7e with the owner's approval after the local CI (all blocking gates) and GitHub's eight checks, and deployed
+from the main checkout: the box is on main at 9a86d7e and serves `index-PNyoH7-C.js`, the bundle a local
 `VITE_CLIENT_ONLY=1` build of main produces, SHA-256 `e1ea86cd...5aef` on both sides; the served
 `data/medical/murmur_dp.json` is byte for byte the file on main. In Chrome the medical page draws "Murmur detection under
 differential privacy, the person as the unit" with the badge "measured offline": the three arms at epsilon 8 to 1
@@ -5051,17 +5051,17 @@ from its cache; the new image no longer served that bundle, and `index-PNyoH7-C.
 old shell and no copy of the old bundle would get a blank page. Both Caddyfiles now give a file under `/assets/` that
 exists "public, max-age=31536000, immutable" (Vite names each by its content hash) and everything else "no-cache": the
 shell, the routes, the data and licence files, and a 404 for a hash the image lacks, which cached for a year would
-keep a rollback broken in that browser. A real Caddy (caddy:2-alpine) serving the client-only build of `a9cc2f3` gave
+keep a rollback broken in that browser. A real Caddy (caddy:2-alpine) serving the client-only build of `752280c` gave
 exactly that for ten paths, with COOP and COEP unchanged; `caddy validate` passes for both files.
 `tests/test_r86_caching_headers.py` holds both rules, the matchers' root against the file server's, and the hash in
 Vite's asset names, and fails when the file matcher is removed.
 
 ### PRs #49 to #54 on the deployed site (2026-11-15)
 
-Merged with a merge commit each, on green CI: #49 (`8d1aea5`), #50 (`f8a2a5d`), #51 (`7c8cb5e`), #52 (`8569760`), #53
-(`5f1e19b`) and #54 (`a9cc2f3`). One deploy of `a9cc2f3` with `--return-to-main`: the box is on `main` at `a9cc2f3` and
+Merged with a merge commit each, on green CI: #49 (`42f72f5`), #50 (`929ebda`), #51 (`4666dca`), #52 (`f3f3df8`), #53
+(`631613a`) and #54 (`752280c`). One deploy of `752280c` with `--return-to-main`: the box is on `main` at `752280c` and
 serves `/assets/index-J8JJSd0J.js`, public URL 200. The bundle agrees three ways: the deploy's report, the live
-`index.html`, and a local client-only build of `a9cc2f3`, the live file and the local one with SHA-256
+`index.html`, and a local client-only build of `752280c`, the live file and the local one with SHA-256
 `042f66732ec32eb1b91913a2dc5a86cf71d5252cf269e77098eecedb62c5e529`.
 
 Walked in Chrome on the deployed site, each path loaded fresh (see the caching finding in PR #56's entry):
@@ -5086,9 +5086,9 @@ The checklist's PI43 to PI49 rows record the live readings.
 
 ### PRs #55 and #56 on the deployed site (2026-11-15)
 
-Merged on green CI with the owner's approval: #55 (`dbbb4ab`), after the chest X-ray card was republished as
-revision 88f4f96, and #56 (`15fb720`). One deploy of `15fb720` with `--return-to-main`: the box serves
-`/assets/index-BngVCAF0.js`, public URL 200, and the live file and a local client-only build of `15fb720` share the SHA-256
+Merged on green CI with the owner's approval: #55 (`3e9497c`), after the chest X-ray card was republished as
+revision 88f4f96, and #56 (`e3ae8db`). One deploy of `e3ae8db` with `--return-to-main`: the box serves
+`/assets/index-BngVCAF0.js`, public URL 200, and the live file and a local client-only build of `e3ae8db` share the SHA-256
 `f27610f0f2c6d03d5ec9420a82540a1ee90d50939cd20d1e44941e599b8048ee`.
 
 - **The cache headers, read with `curl -I`.** `/`, `/usecase/medical_fl`, `/data/medical/cxr_head.json`,
@@ -5124,7 +5124,7 @@ found. Every image changed by SHA-256; the finance and E2E pages now show the ba
 
 ### PR #57 on the deployed site (2026-11-15)
 
-Deployed from `main` at `a3db039` (bundle `index-NTqXpn5h.js`) and re-read in Chrome that evening, after a reload. No
+Deployed from `main` at `9aad8ea` (bundle `index-NTqXpn5h.js`) and re-read in Chrome that evening, after a reload. No
 console error appeared on load or during the run.
 - **Before a run.** The finance canvas draws the PSI step as `bank 1` to `bank 3` (the control's default), with "one
   garbled circuit: only the accounts all hold leave it" and "each bank: brings its account list into the circuit". No
@@ -5134,7 +5134,7 @@ console error appeared on load or during the run.
 
 ### The deployed site walked on every page (2026-11-15)
 
-`a3db039`, bundle `index-NTqXpn5h.js`, read in Chrome in one tab. No page logged a console error, and no run showed a
+`9aad8ea`, bundle `index-NTqXpn5h.js`, read in Chrome in one tab. No page logged a console error, and no run showed a
 FAIL, a "did not run" or an alert.
 
 **Use-case pages**, each run once with its defaults:
@@ -5272,7 +5272,7 @@ GitHub-rendered documents became inline math in the house form.
 - The dry run also found a sentence-final number the first pattern skipped. A second pass finds nothing left.
 
 The local gate passed all 18 blocking steps once the worktree linked the checklist and `.env.demo`; step 16 fails in a
-fresh worktree without the checklist. CI passed its 8 checks. It was merged as `5c0f642` (2026-11-15 14:40 UTC) on the
+fresh worktree without the checklist. CI passed its 8 checks. It was merged as `0681277` (2026-11-15 14:40 UTC) on the
 owner's approval to merge when green. No deploy followed: no file under `web/` changed, so the served bundle is the
 same.
 
@@ -5406,10 +5406,10 @@ machine down for about 30 minutes, and on the evening of 11-18 the public names 
 copies of the same images. The QSH image there was PR #57's build, served from a copied `docker/` folder with no git
 checkout, so `scripts/deploy_demo.sh` could not reach it as it stood (checklist DP18, new).
 
-**The deploy.** On the owner's approval, after both PRs merged (#62 as 723a7c9, #61 as e8ea912): a fresh clone of the
+**The deploy.** On the owner's approval, after both PRs merged (#62 as cff06c5, #61 as 6e850d6): a fresh clone of the
 repository at a new path on the temporary host, then `scripts/deploy_demo.sh --return-to-main` against it from the
 main checkout, with that host's connection details in a private file outside the repository and the output redacted.
-It took 9 minutes and left the host on `main` at `e8ea912`, serving `index-DsXacjtg.js` on the shared proxy network
+It took 9 minutes and left the host on `main` at `6e850d6`, serving `index-DsXacjtg.js` on the shared proxy network
 (DP7). The bundle was the same through the public name and through a pinned resolve to the temporary host, and the
 name resolved there from the local resolver, 1.1.1.1, 8.8.8.8, 9.9.9.9 and the authoritative server. The served bundle
 carries every new pin (`b01fba64`, `d8b27ed2`, `60642a20`, `69e4fb7c`, `3ee6e722`, `0d682eda`, `dff90e80`) and no home
@@ -5508,7 +5508,7 @@ test a student that does not, offline first and then in the browser, under two p
 approval of its card.
 
 **Pre-registered before any run.** `references/medical-square-student-preregistration.md`, committed at 09:55 JST
-(0100414) and corrected before any run to name the recipe's optimizer as AdamW (68f7dee; SHA-256 `c8a8b5d5...`): the
+(2818e31) and corrected before any run to name the recipe's optimizer as AdamW (ab2a58f; SHA-256 `c8a8b5d5...`): the
 control is the published student's architecture, the candidate a convolution, batch norm (folded), $`x^2`$, average
 pool and dense layer, multiplicative depth 3; five seeds each on the published ResNet-18 teacher's labels; criteria
 fixed in advance (mean test AUC at least the control's minus 0.05; no collapse; every decrypted logit within
@@ -5520,7 +5520,7 @@ best validation AUC 0.9267) scores 0.8198. Under TenSEAL on all 156 images, set 
 within $`6.1 \times 10^{-5}`$; set A ($`N = 8192`$, 50+30+30+30+50, scale $`2^{30}`$) reached $`8.2 \times 10^{-3}`$,
 over the limit on every image though no decision changed, and the smallest decision margin on the split is 0.0077. On
 the owner's choice an addendum pre-registered A2 before its run (48+34+34+34+52 bits, exactly the 202-bit post-quantum
-bound at $`N = 8192`$, scale $`2^{34}`$; 2ed2e4c, SHA-256 `858cfd4b...`): within $`3.1 \times 10^{-4}`$, no decision
+bound at $`N = 8192`$, scale $`2^{34}`$; b15ef57, SHA-256 `858cfd4b...`): within $`3.1 \times 10^{-4}`$, no decision
 changed. Found after the run and corrected in the record with a note: its float64 AUC field had ranked by the raw
 class-1 logit (0.77193 for 0.819758). The argmax, the pre-registered operating point, flags 66 of 156 images
 malignant: recall 0.738 and specificity 0.693 against the CKKS student's 0.571 and 0.842, and accuracy 0.705, below
@@ -5547,7 +5547,7 @@ moved to a new host, not back to the usual one), and the section read on the liv
 
 ### The walkthrough's export no longer downloads ruff itself (2026-11-19)
 
-**Found deploying `main` at 35eb8f1 to the host the demo is moving to.** The image build failed in the walkthrough
+**Found deploying `main` at 6ed5507 to the host the demo is moving to.** The image build failed in the walkthrough
 stage. marimo 0.25.2's WebAssembly export finds the notebook's local imports by running
 `uv tool run --from ruff==0.15.18 ruff analyze graph`, under a fixed 120-second timeout (`_RUFF_REQUIREMENT` and
 `_RUFF_GRAPH_TIMEOUT_SECONDS` in `marimo/_export/local_modules.py`, read at the 0.25.2 tag), so uv downloaded ruff from
@@ -5569,7 +5569,7 @@ A local build of the walkthrough stage downloaded and checked the wheel, exporte
 **The move.** On 2026-11-19 the owner chose to move the public demo to a new host rather than back to the usual one
 after its maintenance; the usual host is not public again and was not redeployed. The front proxy and the other demo
 were already running there; this project's part was QSH's own container. The first deploy of
-`main` (35eb8f1, a git clone on the host) failed in the image build, which PR #68 fixed (the entry above).
+`main` (6ed5507, a git clone on the host) failed in the image build, which PR #68 fixed (the entry above).
 
 **Before the names moved** (checklist DP18). At 00:03 JST `scripts/deploy_demo.sh --return-to-main` passed in 27 s on
 the build cache; its pinned read gave 200 and `index-DsXacjtg.js` while the public name still reached the temporary
@@ -5591,7 +5591,7 @@ and deployed by that command at 02:14: the walkthrough came out byte-identical, 
 
 ### The fully encrypted medical student on the deployed site (2026-11-20)
 
-PR #67, merged as 66e11d1 after the names had moved, deployed by the standard command at 03:0x JST (bundle
+PR #67, merged as 32ae78c after the names had moved, deployed by the standard command at 03:0x JST (bundle
 `index-DdHnc4YV.js`), read in Chrome on the public name (checklist PI51):
 
 | run | largest logit error | decisions unchanged | accuracy, decrypted and in the clear | wall time with the keys |
@@ -5705,7 +5705,7 @@ runtime files are this site's (`check_csp.mjs` and the earlier wire check, check
 
 ### PRs #59 and #60 merged; #60 on the deployed site (2026-11-20)
 
-#59 (tests only) merged as 9e62983 with no deploy. #60 merged as 619b86b and was deployed by the standard command
+#59 (tests only) merged as 1c41831 with no deploy. #60 merged as 1f50f69 and was deployed by the standard command
 (bundle `index-BQ3DRfK6.js`). Read in Chrome on the public name: `/validations`, "Run the key schedule": the row
 "CAVP SP 800-135 cases" reads "true - 6/6", and "ECP-256 shared secret, RFC 5903 section 8.1" reads "true" on its own
 row; the two exchange rows read "true"; no console error.
@@ -5820,7 +5820,7 @@ from outside; inline-style needs removed one at a time after a Report-Only pass)
 
 ### #72 on the deployed site, and its table loading when the tab is shown (2026-11-20)
 
-Merged as 34b71ec and deployed with the standard command: the box on main, `index-Bqkn2RpW.js` through the pinned
+Merged as b09b641 and deployed with the standard command: the box on main, `index-Bqkn2RpW.js` through the pinned
 resolve and through DNS. In the owner's Chrome, every cell of the degree table equalled the record, under all six
 settings of its two selectors, and so did the 24 hover intervals of each setting and the six rows of SALT-GNN's
 Table 2; a buffered `ReportingObserver` had no CSP report.
@@ -5837,7 +5837,7 @@ trigger.
 
 ### #73 on the deployed site; the placeholder's styles and Caddy's error responses (2026-11-20)
 
-#73 merged as eedad59 and was deployed with the standard command; its own new check passed on the box: both policies,
+#73 merged as 69838aa and was deployed with the standard command; its own new check passed on the box: both policies,
 the Report-Only candidate, HSTS, `nosniff`, the referrer policy, COOP, COEP and CORP as the Caddyfile writes them, and
 no `Server` header. `npm run check:csp` on the deployed site passed all 13 pages with every run finished (online: the
 medical page ran 4 actions where the offline walk ran 2) and no violation. The candidate's whole would-block list
@@ -5914,7 +5914,7 @@ year-long rule, its files revalidated on each load as they were under `/walkthro
 
 ### #74 on the deployed site, and the candidate read on every path (2026-11-20)
 
-#74 merged as 5d1fd0e and was deployed with the standard command; its checks passed on the box, the new one included (a
+#74 merged as 4bc4459 and was deployed with the standard command; its checks passed on the box, the new one included (a
 missing file's 404 carries the six static headers). The entry bundle stayed `index-BvWI9GhZ.js`: #74 changed no app
 code. From outside, `index.html` had no `style` attribute and linked `/placeholder.css` (200, `text/css`, 730 bytes), and
 a missing file's 404 was empty, with HSTS, `nosniff`, the referrer policy, COOP, COEP and CORP, and no `Server` header.
@@ -5942,7 +5942,7 @@ send no Report-Only header while the Caddyfile sets none (a stale image would), 
 The order the owner approved, so that no visitor met a redirect loop: the front proxy's site for
 the new name went back from the interim 302 (which had sent the name to the app's `/walkthrough/`
 while it showed the whole app) to forwarding, under the testbed's watchdog lock, with the two existing names' headers
-unchanged; then #75 (merged as fa649d3) was deployed with `QSH_WALKTHROUGH_ORIGIN` set to that
+unchanged; then #75 (merged as 37119ea) was deployed with `QSH_WALKTHROUGH_ORIGIN` set to that
 name in the deploy's environment. The deploy's own split checks passed on the box. From outside: the new name's root
 answered 200 with the walkthrough, its policy, COOP and no Report-Only header; an app page and `/walkthrough/` there
 answered 404; the app's `/`, pages and policy were unchanged, and its `/walkthrough/` and `/walkthrough/?x=1` answered
@@ -5954,7 +5954,7 @@ nothing from the Report-Only candidate.
 
 ### #76 on the deployed site: style-src 'self' enforced (2026-11-20)
 
-#76 merged as 1ae3ed4 and was deployed with the standard command; the deploy's checks passed on the box, the new one
+#76 merged as e9eef73 and was deployed with the standard command; the deploy's checks passed on the box, the new one
 included: both policies as the Caddyfile writes them and no Report-Only header, since the Caddyfile sets none. From
 outside the app's policy read `style-src 'self'` and no Report-Only header arrived. `npm run check:csp` on the deployed
 site passed all 13 pages with every run finished and no violation, the walkthrough through its 301. In the owner's
@@ -5977,7 +5977,7 @@ advisories it reported before (zod, through the archived `mpc-framework`), with 
 
 ### #77 on the deployed site, and the CBOM's HE parameters checked against the standard (2026-11-21)
 
-#77 merged as ff54b8e and was deployed with the standard command; the deploy's checks passed on the box, and the
+#77 merged as 14dcaf6 and was deployed with the standard command; the deploy's checks passed on the box, and the
 running container reported Caddy v2.11.9. The bundle stayed `index-BvWI9GhZ.js`: vite 6.4.6's one fix did not change
 this build's output. `npm run check:csp` on the deployed site passed all 13 pages with every run finished and no
 violation. The main checkout's development install was brought to vite 6.4.6 with `npm ci`, from the lock.
@@ -6089,7 +6089,7 @@ pass in Noto and in DejaVu Sans on the local client-only build, and at 375 px th
 
 ### #78 on the deployed site, and the two telecom cards republished (2026-11-21)
 
-#78 was merged as 1345526 on the owner's approval (CI 8 of 8, the local gate passed) and deployed from the main checkout. The
+#78 was merged as 3025341 on the owner's approval (CI 8 of 8, the local gate passed) and deployed from the main checkout. The
 deploy's checks passed on the box, which serves `index-74vbtZED.js` under the public name. Read on the deployed site in headless
 Chrome:
 
@@ -6119,7 +6119,7 @@ changed only the two revisions in `models/hub_file_hashes.json`, since every fil
 
 ### #79 on the deployed site (2026-11-21)
 
-#79 was merged as b2d98d7 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
+#79 was merged as 37efacb on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
 `index-BIYazPZ7.js`. Read on the deployed site in headless Chrome:
 
 - **The modelled view.** On the lending page, after a run of 5 checks that all matched the clear check, *FHEVM, modelled* drew
@@ -6163,7 +6163,7 @@ and why each item is or is not cited, is in `references/research-sweep-2026-11.m
 
 ### #80 on the deployed site (2026-11-21)
 
-#80 was merged as 51a7b25 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
+#80 was merged as 71dd8d4 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
 `index-C-GZhrkH.js`. Read on the deployed site in headless Chrome:
 
 - **`/value`.** It names Webster et al. and Pappalardo et al. beside Cain et al. and Babbush et al., ends "All are estimates,
@@ -6213,7 +6213,7 @@ was seeded: the boundary as it shipped, and a credit without its licence, each f
 
 ### #81 on the deployed site (2026-11-22)
 
-#81 was merged as 2691732 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
+#81 was merged as 6c69baa on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
 `index-C-GZhrkH.js`, the bundle #80 left, since #81 changed data files, scripts, tests and records and no web source. Read on
 the deployed site:
 
@@ -6268,7 +6268,7 @@ telecom page's pin); the four others the capture changed differed only in a timi
 
 ### #82 on the deployed site (2026-11-22)
 
-#82 was merged as 9a45829 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
+#82 was merged as 78b7dc5 on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed; the box serves
 `index-C-GZhrkH.js`, the bundle it served before, since #82 changed documents, images, one Python module and tests, and no
 web source. The deploy's checks passed (the security headers, the walkthrough on its own origin, the box on main), and the
 CSP walk passes every page, worker and run.
@@ -6300,7 +6300,7 @@ neither header, which the threat model states.
 
 ### #83 on the deployed site (2026-11-22)
 
-#83 was merged as 7e6d84b on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed. The box
+#83 was merged as a5f7f7c on the owner's approval (CI 8 of 8, the local gate passed on its head) and deployed. The box
 serves `index-C-GZhrkH.js`, the bundle it served before: #83 changed the full deployment's compose file and API, which
 the public demo does not run. The deploy's checks passed, and the CSP walk passes every page, worker and run.
 
@@ -6353,8 +6353,8 @@ republishing the card is the owner's decision.
 
 ### #84 on the deployed site (2026-11-22)
 
-#84 was merged as c854b8e on the owner's approval, given again for its new head after main was merged into it (CI 8 of
-8, the local gate passed on bcf346d), and deployed. The box serves `index-C-GZhrkH.js`, unchanged: #84 changed
+#84 was merged as c187826 on the owner's approval, given again for its new head after main was merged into it (CI 8 of
+8, the local gate passed on 4448deb), and deployed. The box serves `index-C-GZhrkH.js`, unchanged: #84 changed
 documents, references and one code comment, which the build drops. The deploy's checks passed, and the CSP walk
 passes every page, worker and run.
 
@@ -6392,7 +6392,7 @@ were restored from git, so the published student is unchanged.
 
 ### #85 on the deployed site (2026-11-23)
 
-#85 was merged as b16f7a0 on the owner's approval (CI 8 of 8 and the local gate on 839a9f5, after the contrast fix) and
+#85 was merged as bf28967 on the owner's approval (CI 8 of 8 and the local gate on d071bfa, after the contrast fix) and
 deployed shortly after midnight. The box serves `index-B6bupnnu.js`; the deploy's checks passed (main, the public name's
 build, the security headers, the walkthrough's own origin). Read on the public site:
 
@@ -6404,7 +6404,7 @@ build, the security headers, the walkthrough's own origin). Read on the public s
 
 ### #87 on the deployed site (2026-11-23)
 
-#87 was merged as b6ea87c on the owner's approval (CI 8 of 8, the local gate on 1094a5f) and deployed. The box serves
+#87 was merged as b23a14c on the owner's approval (CI 8 of 8, the local gate on 08d81af) and deployed. The box serves
 `index-DYOUPQXi.js`; the deploy's checks passed. Read on the public site:
 
 - The finance page, run in a headless Chrome with every tab and disclosure opened, names the six republished revisions
@@ -6416,22 +6416,22 @@ build, the security headers, the walkthrough's own origin). Read on the public s
 
 ### #86 on the deployed site (2026-11-23)
 
-#86 was merged as 48bc1d0 on the owner's approval (CI 8 of 8; the local gate passed on d3923d9, and d4248a7, which merged
+#86 was merged as 172ebf5 on the owner's approval (CI 8 of 8; the local gate passed on cb5cf62, and 9f0429a, which merged
 main, has the same tree) and deployed. The box serves `index-B7UEX40n.js`; the deploy's checks passed. In Chrome, on all
 eleven routes and the not-found page, the footer is `<main>`'s last element, with the same text and three links: the
 repository, the models' Hub page and the organisation's page; it shows v0.85.0, the version in `web/package.json`.
 
 ### #88 on the deployed site (2026-11-23)
 
-#88 was merged as 86d4542 on the owner's approval (CI 8 of 8, the local gate on 91bc679) and deployed. The box serves
+#88 was merged as e2f8dd0 on the owner's approval (CI 8 of 8, the local gate on 63439f3) and deployed. The box serves
 `index-B7UEX40n.js`, the bundle #86 left, because nothing #88 changed is served: its records, notes, scripts and tests are
-not part of the site. The deploy's checks passed (the box on main at 86d4542, the public name, the security headers and
+not part of the site. The deploy's checks passed (the box on main at e2f8dd0, the public name, the security headers and
 the walkthrough's own origin). In Chrome, the Validations page loads that bundle, and the footer is `<main>`'s last
 element, showing v0.85.0.
 
 ### #89 on the deployed site (2026-11-23)
 
-#89 was merged as 4caf31e on the owner's approval (CI 8 of 8, the local gate on 3c48e04) and deployed. The box serves
+#89 was merged as c838689 on the owner's approval (CI 8 of 8, the local gate on 548139f) and deployed. The box serves
 `index-Dd7Al-OM.js`; the deploy's checks passed. Read on the public site:
 
 - After a run in a headless Chrome, with every tab and disclosure opened: genomics, finance and medical show the ledger panel
@@ -6449,7 +6449,7 @@ element, showing v0.85.0.
 
 ### #90 on the deployed site (2026-11-23)
 
-#90 was merged as 3bdedb2 on the owner's approval (all 17 checks; the local gate on 0ff3fea, with OSV-Scanner and the SBOM
+#90 was merged as 2da9bf1 on the owner's approval (all 17 checks; the local gate on 9b83924, with OSV-Scanner and the SBOM
 tools run) and deployed. The box serves `index-P2Py_ipU.js`; the deploy's checks passed. Read on the public site:
 
 - The Validations page's CBOM panel, in a headless Chrome: the served file's SHA-256 is the build's and the in-tab check says

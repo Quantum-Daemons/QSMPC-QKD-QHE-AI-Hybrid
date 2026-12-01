@@ -62,8 +62,8 @@ export default function NetworkPositioning() {
       </svg>
       <figcaption className="figure-note">
         The network layer runs for real in the companion pqc-qkd-HybridNetwork demo
-        (WireGuard and strongSwan between containers; its QKD key servers are simulated too). Nothing on this
-        page connects to it, and no figure from it is quoted here.
+        (WireGuard and strongSwan between containers; its QKD key servers are simulated too, behind ETSI GS QKD 014
+        V1.1.1, the published edition). Nothing on this page connects to it, and no figure from it is quoted here.
       </figcaption>
     </figure>
   );

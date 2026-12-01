@@ -90,7 +90,7 @@ Round 24h. Implemented on `finance_aml`: 32 features binned to deciles on the tr
 integer coefficients in {-8..8}, at most 12 non-zero, fitted by maximising net benefit across five
 thresholds (0.002 to 0.05) over 2,843,872 rows in 212 s.
 
-All three models judged on **net benefit at p=0.01**, cut chosen on validation, reported on the same
+All three models judged on **net benefit at $`p = 0.01`$**, cut chosen on validation, reported on the same
 1,523,504 test rows:
 
 | model | net benefit | minority-F1 |
@@ -123,7 +123,7 @@ alone, and it is the reason to show both rather than replace one with the other.
 
 **A methodological note, because I made the error twice in one session.** The first evaluation of
 this scorecard reported minority-F1 0.0518 and a net-benefit margin of +0.000009 - computed at
-p=0.5, while the fit had integrated 0.002 to 0.05. At a 1-in-656 base rate, p=0.5 prices one false
+$`p = 0.5`$, while the fit had integrated 0.002 to 0.05. At a 1-in-656 base rate, $`p = 0.5`$ prices one false
 positive at one true positive, an exchange rate no model can win and one this scorecard was never
 fitted for. The same matched-threshold discipline had already been established earlier in the
 session, for the medical decision curve, and it did not transfer. Evaluating a model at a threshold

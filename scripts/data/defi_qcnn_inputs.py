@@ -34,7 +34,7 @@ sys.path.insert(0, str(REPO / "src"))
 from qsh.models import datasets  # noqa: E402
 
 PREREG = REPO / "references" / "defi-qcnn-aave-v3-preregistration.md"
-PREREG_SHA256 = "af2cc309b6aa3d69b45c3474a6c8d39ce6eadd332baa87a502a98e2166902110"  # with its two addenda, 9031341
+PREREG_SHA256 = "af2cc309b6aa3d69b45c3474a6c8d39ce6eadd332baa87a502a98e2166902110"  # with its two addenda, 42f0346
 ZIP_BYTES, ZIP_MD5 = 13_863_498_879, "d9f43ce5010d10a1f836719e795c6db7"
 TABLE = "data/Borrow/Liquidated/data.csv"
 HORIZON_S = 30 * 86_400

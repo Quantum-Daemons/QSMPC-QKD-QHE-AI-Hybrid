@@ -81,7 +81,7 @@ REGISTER = REPO / "docs" / "deliverable-verification.md"
 
 #: Gitignored, so it is not in a clone and a promise in it binds one machine. Same exclusion, and the
 #: same reason, as `test_model_artifact_inventory.py`'s `UNPUBLISHED`.
-UNPUBLISHED = {"docs/browser-verification-checklist.md"}
+UNPUBLISHED = {"private/browser-verification-checklist.md"}
 
 
 def _watched() -> list[Path]:

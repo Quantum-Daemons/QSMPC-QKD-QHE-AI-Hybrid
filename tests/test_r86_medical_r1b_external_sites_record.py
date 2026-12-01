@@ -38,7 +38,7 @@ def _record() -> dict:
 
 def test_the_record_was_written_under_the_frozen_preregistration() -> None:
     r = _record()
-    assert r["preregistration"]["file"] == PREREG and r["preregistration"]["committed_in"] == "a9a1131"
+    assert r["preregistration"]["file"] == PREREG and r["preregistration"]["committed_in"] == "0605f54"
     assert r["preregistration"]["sha256"] == hashlib.sha256((REPO / PREREG).read_bytes()).hexdigest()
     assert f'PREREG_SHA256 = "{r["preregistration"]["sha256"]}"' in SCRIPT.read_text()
 

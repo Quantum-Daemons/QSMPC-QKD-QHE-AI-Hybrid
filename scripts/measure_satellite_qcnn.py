@@ -118,7 +118,7 @@ def main() -> int:
         out[short] = entry
         print(short, json.dumps({"qcnn": spread, "lr": comp["logistic_regression_z"], "surrogate": comp["classical_surrogate"]}), flush=True)
     record = {"what": "the satellite QCNNs and their comparators on the pre-registered splits and metrics",
-              "preregistration": "references/satellite-qcnn-tn-preregistration.md (824c814 and its addenda)", **out,
+              "preregistration": "references/satellite-qcnn-tn-preregistration.md (f8616aa and its addenda)", **out,
               "seconds": round(time.time() - t0, 1),
               "environment": {"git": subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
                                                     capture_output=True, text=True).stdout.strip(),

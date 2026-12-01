@@ -193,7 +193,7 @@
  "reading": "An attack shows disclosure from the model only where it beats the imputation with the same knowledge and does better on members than on non-members. Accuracy is beside the always-male rate, because most patients here are men; recall and precision on women are the minority value's.",
  "seconds": 0.9,
  "environment": {
-  "git": "ecaa07f",
+  "git": "12d5fad",
   "python": "3.12.15",
   "numpy": "2.5.1",
   "date": "2026-11-23"

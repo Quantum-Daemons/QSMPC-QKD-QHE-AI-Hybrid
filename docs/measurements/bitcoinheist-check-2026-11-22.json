@@ -103,7 +103,7 @@
   "flagged_at_the_test_threshold": 181339
  },
  "environment": {
-  "git": "b16f7a0",
+  "git": "bf28967",
   "python": "3.12.15",
   "xgboost": "3.3.0",
   "numpy": "2.5.1",

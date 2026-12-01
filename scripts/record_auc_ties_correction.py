@@ -16,7 +16,7 @@ import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-ORIGINALS_AT = "86c86f01471e84378fe360c254713591fe551674"   # the fix, committed before any re-run
+ORIGINALS_AT = "d8fc9e17a9ed2a19a2cf883f6e50d6873f023ddb"   # the fix, committed before any re-run
 MEAS = "docs/measurements"
 RECORDS = {   # the check's pre-registration: (its record before the fix, its record re-run after it)
     "references/telecom-pfcp-held-out-day-preregistration.md":

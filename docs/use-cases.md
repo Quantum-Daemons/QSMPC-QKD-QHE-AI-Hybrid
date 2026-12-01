@@ -112,7 +112,9 @@ official filesystem MCP server); the public demo keeps the zero-server client mi
 The **public demo computes real encrypted inference in the browser** on the finance, medical and
 genomics pages - node-seal **CKKS** (a genuine homomorphic linear layer) + a real **Polytune
 garbled-circuit 2PC** for the non-linear argmax, so those FHE/MPC figures are **measured client-side,
-zero VPS compute** (telecom's IDS stage does the same for one held-out row, CKKS and then the garbled-circuit argmax, and
+zero VPS compute** (the DeFi lending page computes a rule rather than a model the same way, each check's margin under
+CKKS and its sign in a garbled circuit; telecom's IDS stage does the same for one held-out row, CKKS and then the
+garbled-circuit argmax, and its 5G-NIDD path runs the square network end to end under CKKS on 2,048 test flows; and
 satellite runs a CKKS check of a published student and no 2PC:
 [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt)). The model and the data are
 public, the PSI's two banks are notional parties in one tab with generated account lists, and the secure-aggregation step keeps

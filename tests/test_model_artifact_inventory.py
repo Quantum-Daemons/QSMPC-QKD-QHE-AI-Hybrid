@@ -120,7 +120,7 @@ def test_each_card_reports_the_classical_baseline(directory: str) -> None:
 
 #: The checklist is GITIGNORED. A link from it is not a link for anyone who clones this repository,
 #: which is what "reachable" has to mean here.
-UNPUBLISHED = {"docs/browser-verification-checklist.md"}
+UNPUBLISHED = {"private/browser-verification-checklist.md"}
 
 
 def _tracked_files() -> list[str]:

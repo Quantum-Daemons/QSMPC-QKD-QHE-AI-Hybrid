@@ -87,10 +87,12 @@ export const hasTrainedQcnn = (usecase: string) => QCNN_USECASES.has(usecase);
  *
  * WHY THE SETS DIFFER, and it is a property of the data rather than a choice. A wire must carry a
  * feature or be padded, so the floor is the feature count: telecom has 7 features, medical 8 and
- * finance 4, and `qcnn_variational.py` refuses a narrower run outright ("8 features exceeds 7
+ * finance 8, and `qcnn_variational.py` refuses a narrower run outright ("8 features exceeds 7
  * wires"). Telecom can therefore be narrowed and the others can only be widened. Finance ships at
- * its floor: since its Round 84 retrain it encodes the four columns the finance linear model reads,
- * one per wire, so its one trained width is 4.
+ * its floor: since Round 86's batch 6 (2026-11-26) it is the AMLworld circuit of the pre-registered
+ * comparison, which encodes eight of AMLworld's inputs, one per wire, so its one trained width is 8;
+ * from its Round 84 retrain until then it encoded the four columns the finance linear model reads,
+ * at width 4.
  *
  * Kept beside `QCNN_USECASES` and gated the same way - `tests/test_qcnn_usecases.py` compares this
  * against `web/public/data/<dir>/qcnn_weights*.json` in BOTH directions, so adding a width without

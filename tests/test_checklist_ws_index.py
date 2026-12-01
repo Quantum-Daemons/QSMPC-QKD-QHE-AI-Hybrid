@@ -35,7 +35,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-DOC = REPO / "docs" / "browser-verification-checklist.md"
+DOC = REPO / "private" / "browser-verification-checklist.md"
 
 #: `| **WS1** AI-QKD | ...claim... | **29** - `QK1`-`QK7`, `QN1`-`QN6`, ... | ...verdict... |`
 _WS_ROW = re.compile(r"^\|\s*\*\*(WS\d)\*\*[^|]*\|[^|]*\|\s*\*\*(\d+)\*\*\s*-\s*([^|]*)\|", re.M)
@@ -49,7 +49,7 @@ _SPEC_ID = re.compile(r"`([A-Z]{1,3}\d{1,3}[a-z]?)`")
 def doc() -> str:
     if not DOC.exists():
         pytest.skip(
-            "LOCAL-ONLY GATE, SKIPPED. docs/browser-verification-checklist.md is gitignored by "
+            "LOCAL-ONLY GATE, SKIPPED. private/browser-verification-checklist.md is not published (git ignores private/) by "
             "design (it must not be published), so this check is a no-op in CI and in every "
             "clone - it enforces nothing there and its green tick means only that the file was "
             "absent. `scripts/ci_local.sh` gate 15 fails when the file is missing, so the one "

@@ -128,24 +128,24 @@ def test_every_excluded_pdf_is_actually_gone() -> None:
     )
 
 
-def test_the_gitignore_rules_state_a_licence_reason() -> None:
-    """Excluding on size is what produced the inversion this round removed.
+def test_the_exclusions_state_a_licence_reason_and_name_no_file_in_gitignore() -> None:
+    """Excluding on size is what produced the inversion Round 45 removed.
 
-    The three older rules exclude on ~35 MB and on one copyright call, which is why two CC BY 4.0
-    papers were dropped while a CC BY-NC-ND camera-ready shipped. Those rules are left alone - the
-    files are genuinely large and one is genuinely a book - but any rule added for a licence reason
-    must say so, or the next reader will assume size again.
+    Rules that excluded on ~35 MB and on one copyright call dropped two CC BY 4.0 papers while a
+    CC BY-NC-ND camera-ready shipped, so a licence reason has to be stated. Since 2026-12-01 the
+    excluded PDFs are kept under private/references/, the one folder .gitignore names, so .gitignore
+    names no PDF and the reason is stated where each file was adjudicated: DATA_LICENSES.md
+    section 8, which must name arXiv's default licence, the one that looks like a grant and is not.
     """
-    lines = (REPO / ".gitignore").read_text().splitlines()
-    block = "\n".join(lines)
-    assert "NO REDISTRIBUTION GRANT" in block, (
-        "the licence-based exclusion block is gone from .gitignore. Without it the only stated "
-        "reason for excluding a reference PDF is size, which is the rule that let a CC BY-NC-ND "
-        "PDF ship while two CC BY 4.0 papers were dropped."
+    ignore = (REPO / ".gitignore").read_text()
+    assert ".pdf" not in ignore and "/private" in ignore.splitlines(), (
+        ".gitignore names a PDF again: excluded reference PDFs are kept under private/references/, so "
+        "no line here needs to name one."
     )
-    assert re.search(r"nonexclusive-distrib", block), (
-        "the .gitignore comment no longer names arXiv's default licence. It is the one that looks "
-        "like a grant and is not, so naming it is the whole point of the comment."
+    section = _section_8()
+    assert re.search(r"nonexclusive-distrib", section), (
+        "DATA_LICENSES.md section 8 no longer names arXiv's default licence. It is the one that looks "
+        "like a grant and is not, so naming it is the whole point of the adjudication."
     )
 
 

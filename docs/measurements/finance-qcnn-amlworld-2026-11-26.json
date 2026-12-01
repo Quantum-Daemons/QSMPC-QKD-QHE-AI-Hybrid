@@ -1,7 +1,8 @@
 {
  "preregistration": {
   "file": "references/finance-qcnn-amlworld-preregistration.md",
-  "sha256": "5a411b05d7e1984306d08397d95b147ab2a09796a4bfa4a6b624cf515253edd0"
+  "sha256": "d7fc978fe11d71366759688db362510638179503a551734f3d4bb7a8dffa48de",
+  "sha256_when_frozen_2026_11_26": "5a411b05d7e1984306d08397d95b147ab2a09796a4bfa4a6b624cf515253edd0"
  },
  "inputs": {
   "features": [

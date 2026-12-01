@@ -115,6 +115,6 @@ def test_the_gate_fires_on_an_unreferenced_path() -> None:
 def test_document_basenames_are_unique() -> None:
     """The gate above accepts a document's bare file name as a link to it, which is sound only while no two tracked documents share one."""
     out = subprocess.run(["git", "ls-files", "docs", "references"], cwd=REPO, capture_output=True, text=True, check=True).stdout
-    names = [Path(f).name for f in out.split() if f.endswith(".md") and f != "docs/browser-verification-checklist.md"]
+    names = [Path(f).name for f in out.split() if f.endswith(".md") and f != "private/browser-verification-checklist.md"]
     duplicates = sorted({n for n in names if names.count(n) > 1})
     assert not duplicates, f"two documents share a name, so a bare-name link is ambiguous: {duplicates}"

@@ -19,7 +19,7 @@ Every file listed was downloaded on 2026-10-24 and hashed on arrival. The SHA-25
 | `web/src/lib/netkeys/noiseIKpsk2.ts` | Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s, initiator and responder, Split(); `runNoiseVectors()` |
 | `web/src/lib/netkeys/wireguard.ts` | `wireguardHandshake({ psk, seed })`: both peers in one tab on the Noise core |
 | `web/src/lib/netkeys/ikev2.ts` | prf+, SKEYSEED, SK_*, RFC 9370, RFC 8784; `runIkev2Cavp()`, `ikev2KeySchedule({ seed, ppk })` |
-| `web/scripts/check_net_key_schedules.mjs` | `npm run check:netkeys`: bundles the four modules and runs every stored vector through them |
+| `web/scripts/check_net_key_schedules.mjs` | `npm run check:netkeys`: bundles the five modules above and runs every stored vector through them |
 | `tests/test_net_key_schedules.py` | runs that check, asserts provenance, and runs the seeded negative for every vector family |
 
 The node check compares bytes itself and then requires each in-tab runner to reach the same verdict, so
@@ -27,9 +27,9 @@ a runner that compared a value with itself would be caught. It holds the IKEv2 r
 `passed` and `total`, which the page prints in its "CAVP SP 800-135 cases" row, count the six CAVP
 cases alone, and the RFC 5903 example, which has its own row, is counted apart. Until 2026-11-18 the
 runner counted the example among them and the row read 7/7. `--corrupt=<family>` (or
-`QSH_NETKEYS_CORRUPT`) flips one byte of one expected value in memory; families `mlkem`, `noise`,
-`ikev2`, `rfc5903`, `wginit`. Each must make the check exit 1 and name the case, and the pytest file
-asserts that it does.
+`QSH_NETKEYS_CORRUPT`) flips one byte of one expected value in memory; eight families, `mlkem`, `noise`,
+`ikev2`, `rfc5903`, `wginit`, and since Round 86's batch 11 `mldsa`, `mldsasig` and `wpx25519`. Each must make the
+check exit 1 and name the case, and the pytest file asserts that it does.
 
 ## Specifications (formulas confirmed against these texts)
 
@@ -191,6 +191,10 @@ offers them as constants.
 | ML-KEM-768 KeyGen (d, z -> ek, dk) | `mlkemKat.ts` | ACVP tcIds 26-28 | official vector |
 | ML-KEM-768 Encaps (ek, m -> c, K) | `mlkemKat.ts` | ACVP tcIds 26-28 | official vector |
 | ML-KEM-768 Decaps, including implicit rejection | `mlkemKat.ts` | ACVP tcIds 86, 87, 88, 91 | official vector |
+| ML-DSA-65 KeyGen (seed -> pk, sk) | `mldsaKat.ts` | ACVP keyGen tgId 2, tcIds 26-35 (10 cases) | official vector |
+| ML-DSA-65 Verify, external pure interface | `mldsaKat.ts` | ACVP sigVer tgId 3, tcIds 31-45 (15 cases: 3 verify, 12 must not) | official vector |
+| ML-DSA-65 Verify on malformed inputs | `mldsaKat.ts` (`mldsaVerify`), in the node check only | Wycheproof `mldsa_65_verify_test.json`, 29 cases, the first two of each of its 16 (result, flags) classes | published vector |
+| X25519 low-order public keys refused | `mldsaKat.ts` (`x25519Shared`), in the node check only | Wycheproof `x25519_test.json`, its 31 low-order points with an all-zero shared secret, and 5 valid cases | published vector |
 | Noise IKpsk2: HKDF, MixKey / MixHash / MixKeyAndHash, EncryptAndHash, psk2, both messages, handshake hash, Split(), transport nonces | `noiseIKpsk2.ts` | cacophony vector 505 (listed by the Noise wiki, consumed by snow) | published vector |
 | WireGuard Ci and Hi (Construction, Identifier as prologue) | `wireguard.ts` | boringtun constants | independent implementation, one step |
 | WireGuard framing: type, reserved, indices, TAI64N, mac1, mac2, the 148 / 92 sizes | `wireguard.ts` | nothing | per whitepaper only |

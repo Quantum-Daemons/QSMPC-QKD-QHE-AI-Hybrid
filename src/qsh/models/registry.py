@@ -288,9 +288,10 @@ PAYSIM_SAMPLE_COLUMNS: tuple[str, ...] = (
     "new_payee", "amount_zscore", "device_risk", "geo_mismatch",
 )
 
-#: The four columns the demo's linear model reads (the bundled PaySim surrogate that the finance page
-#: encrypts for its one-row step and explains with exact linear SHAP, and the full deployment's
-#: `usecases/finance_aml` model), each with what it is in PaySim's terms. The finance QCNN artifact
+#: The four columns the demo's linear model reads (the bundled PaySim surrogate, the full deployment's
+#: `usecases/finance_aml` model, which the finance page encrypted for its one-row step and explained with exact
+#: linear SHAP until F7b, 2026-11-25, when F7b's square network on AMLworld rows took both; the page's federated
+#: step still trains on the PaySim sample), each with what it is in PaySim's terms. The finance QCNN artifact
 #: (`models/qcnn_finance`) read the same four, one per wire, from Round 84 until Round 86's batch 6, when it became
 #: the AMLworld circuit of the pre-registered comparison, which reads eight of AMLworld's inputs (its `feature_names`).
 PAYSIM_MODEL_FEATURES: dict[str, str] = {

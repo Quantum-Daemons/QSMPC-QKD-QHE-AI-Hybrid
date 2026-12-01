@@ -41,6 +41,7 @@ from qsh.data.loaders import (  # noqa: E402
     load_prs,
     unscored_variants,
 )
+from qsh.data.loaders import dosage_path as kept_dosage_path  # noqa: E402
 from qsh.models.registry import (  # noqa: E402
     BUNDLED_DEMO_SAMPLES,
     DEMO_SAMPLE_FILES,
@@ -166,7 +167,7 @@ def main() -> int:
     # Load the FULL matrix, then subsample, so the population baseline the browser shows is computed
     # over everyone available, not over the 30 rows that happen to ship.
     dosages, w, keys, eff, _freq = load_genomic_prs(n_individuals=10_000, seed=args.seed, name=args.score)
-    dosage_path = REPO / "data" / "genomics" / _PRS_FILES[args.score][1]
+    dosage_path = kept_dosage_path(_PRS_FILES[args.score][1])
     if not dosage_path.exists():
         raise SystemExit(f"{dosage_path.name} is absent: run scripts/data/fetch_g1k_dosages.py first. "
                          "The committed slice is not a population, so it cannot stand in here.")

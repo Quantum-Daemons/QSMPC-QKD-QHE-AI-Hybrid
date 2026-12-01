@@ -1,0 +1,91 @@
+{
+ "kind": "cnn-1conv-square-1dense",
+ "input": {
+  "shape": [
+   1,
+   14,
+   14
+  ],
+  "preprocessing": [
+   "pixel / 255",
+   "(x - 0.5) / 0.5",
+   "area resize to 14x14"
+  ]
+ },
+ "pool": {
+  "type": "avg",
+  "stride": 2
+ },
+ "classes": [
+  "malignant",
+  "normal/benign"
+ ],
+ "ckks": {
+  "B": {
+   "N": 16384,
+   "coeff_mod_bits": [
+    60,
+    40,
+    40,
+    40,
+    60
+   ],
+   "scale_bits": 40
+  },
+  "A2": {
+   "N": 8192,
+   "coeff_mod_bits": [
+    48,
+    34,
+    34,
+    34,
+    52
+   ],
+   "scale_bits": 34
+  }
+ },
+ "conv": {
+  "in_ch": 1,
+  "out_ch": 4,
+  "kernel": 3,
+  "padding": 1,
+  "activation": "square",
+  "batch_norm": "folded"
+ },
+ "n_parameters": 434,
+ "metrics": {
+  "export_seed": 0,
+  "record": "docs/measurements/medical-busi-crop-students-2026-11-29.json",
+  "busi_validation_auc": 0.9142361111111111,
+  "five_seeds_busi_validation_auc": {
+   "mean": 0.9053472222222222,
+   "min": 0.8979166666666667,
+   "max": 0.9142361111111111
+  },
+  "busbra_auc": 0.7414171677433101,
+  "busbra_auc_ci95_low": 0.7113613457583257,
+  "busbra_auc_ci95_high": 0.769531192551752,
+  "five_seeds_busbra_auc": {
+   "mean": 0.7535565614622257,
+   "min": 0.7414171677433101,
+   "max": 0.7629444077767789
+  },
+  "breast_auc": 0.6657194523378972,
+  "breast_auc_ci95_low": 0.6002253600542193,
+  "breast_auc_ci95_high": 0.7320295266544117,
+  "five_seeds_breast_auc": {
+   "mean": 0.6897830018083183,
+   "min": 0.6657194523378972,
+   "max": 0.7091836734693877
+  },
+  "breastmnist_test_auc": 0.5737259816207185,
+  "five_seeds_breastmnist_test_auc": {
+   "mean": 0.5626148705096072,
+   "min": 0.5064745196324143,
+   "max": 0.591687552213868
+  }
+ },
+ "student_key": "medical_fl.square_student.busi_crops",
+ "teacher_key": "none (trained on BUSI's ground-truth labels)",
+ "note": "The BUSI lesion-crop retraining of the QSH page's square student (fully encrypted), in that student's layout, so the page's CKKS modules can evaluate it as they evaluate the student; the QSH page does not run this model. Inputs are 14x14 lesion crops (the box widened by 0.12 of its size on each side), not whole frames. Not for clinical use; BUSI's authors publish no licence."
+}

@@ -84,7 +84,7 @@
   "torch": "2.13.0+cu130",
   "numpy": "2.5.1",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
-  "git": "de94388"
+  "git": "1969ae4"
  },
  "control": {
   "model": "finance_aml.student",

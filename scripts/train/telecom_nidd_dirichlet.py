@@ -30,7 +30,7 @@ from qsh.models import datasets as D  # noqa: E402
 from qsh.models.registry import DS_5G_NIDD  # noqa: E402
 
 PREREG = REPO / "references" / "telecom-nidd-dirichlet-preregistration.md"
-PREREG_SHA256 = "0551ea0242bd6a698991c6d555761fd78a147dfb0b29479f6d015c16ec3ebb19"  # committed in 16abef9
+PREREG_SHA256 = "0551ea0242bd6a698991c6d555761fd78a147dfb0b29479f6d015c16ec3ebb19"  # committed in f9f9a5b
 RECORD = REPO / "docs" / "measurements" / "telecom-nidd-dirichlet-2026-11-27.json"
 WEB = REPO / "web" / "public" / "data" / "telecom_nidd" / "dirichlet.json"
 CLIENTS, ALPHA, MIN_FIT_ROWS = 8, 0.3, 100

@@ -8,7 +8,9 @@ tree's CKKS set, the federated aggregation's set, the BFV meter's), and the thre
 source (wasm/qsh-fedthresh: the aggregation settings and the lending committee's). For each: the modulus's total bits
 against the Standard's 128-bit bounds for a ternary secret, classical and post-quantum, and against the 2025 security
 guidelines' classical table (Bossuat et al.; added 2026-11-30); the rescaling levels against the multiplicative depth of
-the networks that use it; and the first prime's bits above the scale, the headroom for a decrypted value. Writes
+the networks that use it; and the first prime's bits above the scale, the headroom for a decrypted value. Only the
+weights files git tracks are read (from 2026-12-01): a model the public repository does not hold ships no set, and a
+file left on one machine must not make that machine's record differ from CI's. Writes
 docs/measurements/he-parameter-sets-<date>.json, or with --check only checks.
 
     python scripts/check_he_parameter_sets.py [--check]
@@ -19,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -99,7 +102,12 @@ def collect() -> list[dict]:
                      f["global_scale_bits"], 1, "the linear CKKS path (clientFHE.ts) and the hybrid CNN's head (clientHybridCnn.ts)"))
     for where, p in _ckks_blocks(cfg, "web/src/lib/config.defaults.json"):
         sets.append(_set(where, "CKKS", p["N"], p["coeff_mod_bits"], p.get("scale_bits"), 3, "a square network's CKKS path"))
-    files = sorted((REPO / "web" / "public" / "data").rglob("*.json")) + sorted((REPO / "models").glob("*/weights.json"))
+    # Tracked weights files only: the two BUSI-crop students' (private on the Hub; BUSI's authors publish no licence) are
+    # untracked since 2026-12-01 and stay on the machine that exported them.
+    tracked = subprocess.run(["git", "ls-files", "-z", "--", "models/*/weights.json"], cwd=REPO, capture_output=True,
+                             text=True, check=True).stdout.split("\0")
+    files = sorted((REPO / "web" / "public" / "data").rglob("*.json")) + sorted(
+        REPO / f for f in tracked if f and f.count("/") == 2)
     for path in files:
         try:
             doc = json.loads(path.read_text())

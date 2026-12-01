@@ -91,7 +91,7 @@
   "sha256": "3a22d2a4625e7dd8903f0f59030e81a3d0c222bece2e5e10927456cb50efdec1"
  },
  "environment": {
-  "git": "7e6d84b",
+  "git": "a5f7f7c",
   "python": "3.12.15",
   "torch": "2.13.0+cu130",
   "cuda_runtime": "13.0",

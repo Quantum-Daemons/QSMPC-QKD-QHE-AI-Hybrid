@@ -73,7 +73,9 @@ at the version the pages cite.
   Read in a browser on 2026-11-22: Part 3, the CKKS part, and Part 4 are under publication (stage 60.00), Part 1's
   FDIS is registered for formal approval (50.00), Part 2 is at DIS (40.60) and Part 5 at WD (20.60). None is
   published, so the CBOM check stays on the HE Standard v1.1 (2018) until Part 3 is; `docs/threat-model.md` carries the
-  stages.
+  stages. Since 2026-11-30 the check and the CBOM test also hold every set to Table 5.2 of Bossuat et al.'s 2025 security
+  guidelines (IACR Communications in Cryptology 1(4); classical only), the Standard's post-quantum column staying the
+  stricter test (`docs/findings.md`).
 
 ## Additions of 2026-11-27 (each read at its source that day)
 
@@ -138,7 +140,7 @@ v1.1 the parameter check holds the sets to; checking the sets against it is a fo
 
 Of the 54 arXiv works dated 2026-08 to 2026-11 that the repository cites, 24 are not named in the tracked check
 records (the verification log, the deliverable register and these sweep records), although the second pass of
-2026-11-29 read all 24 among its 45 (commit f150b12). Each was read again at arXiv on 2026-11-30 (the abstract, and the
+2026-11-29 read all 24 among its 45 (commit ad63133). Each was read again at arXiv on 2026-11-30 (the abstract, and the
 HTML or PDF where a figure needed it). All 24 exist, none is withdrawn, and none is attributed to the wrong authors.
 Nine sentences that the earlier pass had left still said more than, or other than, the paper does, and are corrected
 where they stand:
@@ -173,3 +175,80 @@ The 2026 DOIs: of 74 distinct DOIs in the documents, 20 are dated 2026; all carr
 three, checked that day and as cited: Bermejo et al., PRX Quantum 7, 020304 (published 2026-04-06); Chiu and Danisman,
 Bank of Canada Staff Analytical Paper 2026-13 (April 2026); Ivchenko et al., Entropy 28(11), 1194, through arXiv:2608.09793's
 journal reference, the publisher's page refusing automated access.
+
+## Additions of 2026-12-01 (a fifth pass: what changed since 2026-11-26, each read at its source that day)
+
+Software and standards, read at each project's releases or advisories (GitHub API) on 2026-12-01:
+
+- **liboqs GHSA-454p-339c-wp9p** (published 2026-11-25, high): CROSS signature verification reads the signature
+  before checking its length. The advisory names versions up to 0.15.0 and main as of 2026-03-30; its fix
+  (liboqs#2555, 2026-09-09) is 34 commits after the 0.16.0 tag, 0.16.0 turns CROSS on by default, and the API image
+  builds 0.16.0 with the defaults, so the verifier is compiled in. It is fixed only in 0.17.0, not released (the latest
+  release is 0.16.0, 2026-07-09). The 2026-11-29 pass had missed it. No path here reaches it; the MCP channel, which
+  took the scheme from its message, now verifies with the sender's own algorithm
+  (`tests/test_r86_mcp_signature_alg_is_the_senders.py`; `docs/deliverable-verification.md`).
+- CycloneDX: the latest specification release is still 1.7.2 (2026-09-17); there is no 2.0 tag.
+- cdxgen: the latest release is still 13.9.0 (2026-11-27); issues #4917 and #4918 (JavaScript CBOM primitives and key
+  entries) were closed on 2026-11-29 on the main branch, in no release yet, so the report-only cdxgen job's view of
+  `web/` will change at the next release.
+- Microsoft SEAL v4.7.3 (2026-11-28), as `docs/threat-model.md` already records; sbomqs v2.1.4 (2026-11-27), while CI
+  pins 2.1.3, which stays until the owner moves it (moved to 2.1.4 the same day, on the owner's choice).
+
+Works read at arXiv (API records) or IACR ePrint (abstract pages) on 2026-12-01, submitted 2026-11-15 to 2026-11-27:
+
+| Work | What it reports | Bearing here |
+|---|---|---|
+| Gao, Shenghan et al., arXiv:2611.37085 | distilling pathology foundation models into ResNet-18 and ConvNeXt-T on MIDOG++'s breast subset, one scanner held out: distillation transfers the teacher's AUROC but not its F1 robustness; for ResNet-18 and three of four teachers the operating point and BatchNorm statistics account for 51 to 75 percent of the teacher's advantage; one logit offset fitted to the teacher's predictions on unlabelled images recovers the operating point | the medical client encoder is a distilled student; its BreastMNIST ranking did not carry to an unseen site (`docs/measurements/medical-r1b-external-sites-2026-11-30.json`), a different setting (ranking lost, not only the threshold) |
+| Fan and Li, arXiv:2611.33843 | unsupervised domain adaptation for breast-ultrasound segmentation on BUSI, BUS-BRA, BrEaST, BUS-UCLM and OASBUD, eleven source-target directions; with BrEaST as the source none of the methods surpasses source-only training on BUS-UCLM; the authors call the study exploratory | the same public sites as the medical cross-site checks; segmentation, not classification |
+| Park, Jungmin et al., arXiv:2611.25339 | an ML-KEM-768/ML-DSA-65 accelerator passes all 85 interface-applicable NIST ACVP cases and 484 ML-DSA known answers, yet its simulation gates kill only 76 percent of 399 netlist mutants | passing official vectors is evidence of conformance on those cases, not of a correct implementation, as the Validations page states |
+| Chang, Ke et al., DuetFHE, arXiv:2611.29350v2 | a compiler that squares both lanes of a complex-packed CKKS slot with one ciphertext multiplication | the square-activation heads use real packing and one square; noted, not adopted |
+| Pentyala, Sikha et al., arXiv:2611.25664 | two-server secret-shared inference for drug-target interaction on GPUs, the iDASH 2026 Track III method | the published MPC-inference practice the page's split designs are compared with |
+| Ciuonzo, Domenico et al., arXiv:2611.32314 | a hybrid QML intrusion detector against deep learning on IoT traffic: deep learning generally ahead | consistent with the pages not claiming a QCNN advantage |
+| Wang, Ruize et al., ePrint 2026/3027 | a chosen-ciphertext side-channel attack on the Adams Bridge ML-KEM/ML-DSA accelerator of Caliptra 2.1 | hardware side channels are outside this project's scope (`docs/threat-model.md`); noted |
+| Salom, Magali et al., ePrint 2026/2914 | recovery of an HQC secret key from its distance spectrum by side channel | HQC appears only as a roadmap entry; noted |
+| Lee, Jonghoo et al., ePrint 2026/3066 | homomorphic matrix multiplication in every encoding | relevant to encrypted dense layers; noted, not adopted |
+
+Nothing here changes a figure on the pages.
+
+## Additions of 2026-12-01 (a sixth pass, the evening)
+
+Read at each source on 2026-12-01, after the fifth pass of the same day: GitHub's API, npm, PyPI, the Go proxy, OSV, the
+arXiv API and abstract pages, IACR ePrint's abstract pages and the IETF Datatracker. Nothing tracked here was found wrong;
+one date was made precise (`docs/threat-model.md`, react-router).
+
+- **Software.** No release since the fifth pass of anything the page or the gate pins: liboqs 0.16.0 (no 0.17.0 tag;
+  its RC1 notes, liboqs#2742, still open), liboqs-python 0.16.0.2, @noble/post-quantum 0.7.1, @noble/curves 2.4.0,
+  node-seal 7.0.0, SEAL 4.7.3, Lattigo v6.2.0, OpenFHE 1.6.1, CycloneDX 1.7.2, cdxgen 13.9.0, sbomqs 2.1.4, OSV-Scanner
+  2.7.1, Polytune v0.2.0-alpha.4, MPyC 0.11, marimo 0.26.0 and Pyodide 314.0.8. OSV's batch query finds no advisory
+  against a pinned version. On cdxgen's main branch, cdxgen/cdxgen#4926 (merged 2026-11-30, unreleased) changes how the
+  JavaScript CBOM reads Node.js RSA calls and WebCrypto arguments, so the report-only `cdxgen` job's view of `web/`
+  changes at its next release.
+- **react-router.** GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj were disclosed by the maintainers on 2026-11-18 and
+  entered the GitHub Advisory Database, which the offline databases follow, on 2026-12-01; the page moved to 7.18.7 that
+  day. GHSA-mjj8-rxh9-q8f5 (medium, entered the same day) is fixed in 7.18.4, which the page already ran.
+- **Standards.** draft-ietf-tls-mlkem went back to Stream Hold on 2026-11-30 (its Datatracker history); nothing here
+  cites it. FIPS 206 is still unpublished; ETSI GS QKD 014 and 015 publish the same editions as on the fifth pass.
+- **Works read at arXiv or ePrint (2026-11-25 to 11-29).** None changes a figure on the pages.
+  - ePrint 2026/3037, Shokri and Tsoutsos, *LUTune*: rewriting TFHE activation lookup tables runs VGG6 5.2 times faster
+    with evaluation keys 17.2 times smaller than Concrete ML's fastest configuration. TFHE, not the CKKS squares here.
+  - ePrint 2026/3042, Hwang and Seo, *End-to-End Framework for Maliciously Secure Threshold Homomorphic Encryption*:
+    security against malicious parties from key generation to decryption, about 5 s of proving per phase at ring degree
+    $`2^{13}`$ and a 200-bit modulus, the size of the threshold tier's `bgv-128` aggregation setting
+    (`wasm/qsh-fedthresh/agg/agg.go`). It qualifies, without contradicting, the threat model's statement that none of
+    the federated-aggregation designs here authenticates a party.
+  - arXiv:2611.35116, Shin, Sweke and Eisert: trained variational models often admit learnable tensor-network classical
+    representations; arXiv:2611.37121, Asinari and Piredda: gradient-boosted trees stay competitive with their quantum
+    models; arXiv:2611.38592, Bhatia and Choudhary: a classical residual with the same routing matches the quantum one.
+    All three agree with the comparators' standing here (`docs/use-cases.md`). arXiv:2611.37006, Tomono and Tsujimura,
+    reports quantum kernels ahead of an RBF kernel and an isolation forest on one acoustic task; nothing here claims an
+    advantage, so it does not conflict.
+  - arXiv:2611.39684 (*PRCA-Net*, breast ultrasound on BUSI, BUS-BRA and UDIAT) makes no cross-site claim, so it does not
+    bear on the external checks.
+  - arXiv:2611.36399, Campos: leakage-resistant splits and cross-dataset tests deflate published intrusion-detection
+    scores, as the 5G-NIDD re-run found here (`docs/models-and-benchmarks.md`).
+  - arXiv:2611.39984, Alotaibi, Fetais and Al-Kuwari: a hybrid that falls back to post-quantum keys when QKD fails adds
+    nothing over the post-quantum part alone, and a QKD block at $`\varepsilon = 10^{-10}`$ is worth about 33 bits;
+    consistent with the threat model's reading of the simulated QKD link.
+  - ePrint 2026/3104, Stehle: ML-KEM's failure probabilities proved to within one bit of the values FIPS 203 states.
+  - ePrint 2026/3052, *One-Bit-per-Gate Distributed Garbling and Constant-Round Malicious MPC*: theory only; it bears on
+    Polytune's per-gate cost.

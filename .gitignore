@@ -4,34 +4,8 @@
 # No Word document is ever tracked, whatever it is called. Case-folded by hand: gitignore matching is
 # case-SENSITIVE on Linux, so a plain `*.docx` lets `Report.DOCX` straight through. Word writes either.
 *.[dD][oO][cC][xX]
-# Copyrighted reference book (do not redistribute)
-references/The Business of Quantum Technologies.pdf
-# Large third-party research PDFs (Round 16, ~35 MB total) — cited in references/REFERENCES.md, not redistributed
-references/OptiQKD_*.pdf
-references/AML-QKD_*.pdf
-references/Information-Theoretic_Solutions_for_Seedless_QRNG_*.pdf
-#
-# NO REDISTRIBUTION GRANT (Round 45). The four rules below exclude on LICENCE, which is what the
-# three rules above never did: they exclude on SIZE (~35 MB) and on one copyright call, and the
-# result was an inversion - the two most permissively licensed reference PDFs in the project, both
-# CC BY 4.0, were excluded for being ~17 MB each, while a CC BY-NC-ND camera-ready shipped.
-# Adjudicated per file at primary source and recorded in DATA_LICENSES.md section 8.
-#
-# arXiv's default "nonexclusive-distrib/1.0" grants arXiv the right to distribute and grants THIRD
-# PARTIES NOTHING, so bundling one of these in a public repository is redistribution without a
-# licence. Verified through the arXiv OAI-PMH interface, whose <license> element carries the real
-# value; the Atom API used by export.arxiv.org/api/query reports no licence field at all and would
-# have read every paper here as unlicensed, including a CC0 one.
-references/EncFormer_Secure_and_Efficient_Transformer_Inference_over_Encrypted_Data.pdf
-references/Reverse_Delegated_Training_and_Private_Inference_via_Perfectly-Secure_Quantum_Homomorphic_Encryption.pdf
-# CC BY-NC-ND 4.0 (Crossref, both `vor` and `tdm`). NonCommercial and NoDerivatives both conflict
-# with this repository's Apache-2.0 posture, and DATA_LICENSES.md section 7 already rejects a
-# dataset on exactly this licence - so shipping it was the inconsistency, not excluding it.
-references/Experimental_secure_multiparty_computation_from_quantum_oblivious_transfer_with_bit_commitment.pdf
-# No grant found anywhere in the document or on the page it was printed from. NOT the same claim as
-# "all rights reserved", which is nowhere in the source and would be an inference; an absent grant is
-# simply an absent grant, and this project's own rule is that silence is not permission.
-references/Quantum-Safe_Multi-Party_Computation_for_Distributed_AI_Datasets*.pdf
+# Reference PDFs without a redistribution grant are kept under private/references/ (adjudicated per file in
+# DATA_LICENSES.md section 8); only those with a grant are tracked.
 # Only these Markdown files belong at the root. Anything else there stays local, by default and without
 # naming it; `make check-secrets` fails on one added with `git add -f`.
 /*.md
@@ -40,20 +14,6 @@ references/Quantum-Safe_Multi-Party_Computation_for_Distributed_AI_Datasets*.pdf
 !/SECURITY.md
 !/CONTRIBUTING.md
 !/CHANGELOG.md
-# The browser verification checklist: still maintained, no longer published (Round 28).
-#
-# It is the round-by-round verification run sheet, and it accumulated the deploy procedure, the
-# internal failure history and the reasoning behind every check. That is the right shape for a working
-# document and the wrong shape for a public one, so it stays on disk and out of the repository.
-#
-# It was tracked once; it left the history in the rewrite of 2026-10-29.
-docs/browser-verification-checklist.md
-# HAZARD, learned the hard way in Round 29: an ignored file is NOT protected from git. Switching to a
-# branch or commit where this file was still TRACKED restores the tracked copy over the working one,
-# and pulling past the commit that untracked it then deletes the result. That is exactly how a round's
-# worth of edits to this file was lost - the commit message described changes that, because the file
-# was already untracked, had never been committed. Keep a copy outside the repository
-# (~/.local/share/qsh-private/) and re-copy it after any branch switch.
 
 # ============================================================================
 #  Python
@@ -134,8 +94,6 @@ web/.vite/
 *.swp
 *~
 
-# Local Claude Code session artifacts / notes
-.claude/
 
 # ============================================================================
 #  Secrets / local config
@@ -155,20 +113,8 @@ web/.vite/
 # not be redistributed under the training data's licence.
 models/**/fixtures.npy
 
-# Full 1000 Genomes dosage matrix (2,504 individuals). Regenerable via
-# scripts/data/fetch_g1k_dosages.py; kept local so the repository does not redistribute more
-# per-sample genotype data than the demo actually needs.
-data/genomics/g1k_dosages_full.tsv
-# Same reasoning, PRS313: 2,504 individuals x 313 variants is a 24x larger per-sample genotype
-# disclosure than the 400 x 77 slice DATA_LICENSES section 4 analysed and justified. Committing it
-# would silently widen that scope, so it stays local; a tracked artefact for PRS313 would need its own
-# entry in section 4 and a subset matching the justification's shape.
-data/genomics/g1k_dosages_prs313.tsv
-# The 2,504-individual matrices of the retired PGS000072 and of the active PGS000783 (Round 86), the same
-# reasoning: the committed artefact of each is its 97-individual slice, written beside it by
-# scripts/data/fetch_g1k_dosages.py (PGS000072) and scripts/data/derive_g1k_dosages.py (PGS000783).
-data/genomics/g1k_dosages_pgs000072.tsv
-data/genomics/g1k_dosages_pgs000783.tsv
+# The full 1000 Genomes dosage matrices (2,504 individuals) are kept under private/data/genomics/, where the loader
+# reads them (src/qsh/data/loaders.py, dosage_path); a clone gets each score's committed slice.
 # pysam caches remote tabix indexes in the CWD, so a dosage fetch leaves ALL.chr*.tbi in the repo root.
 *.vcf.gz.tbi
 
@@ -214,3 +160,7 @@ wasm/qsh-mpc/.cargo-home/
 
 # Generated by scripts/generate_sbom.sh
 sbom-out/
+
+# Files that support the checks on one machine but are not published, kept in one folder (no trailing slash, so a
+# worktree's link to that folder is ignored too).
+/private

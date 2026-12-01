@@ -285,18 +285,18 @@ jobs:
       # Three tools the owner chose on 2026-11-23, each pinned and checked against the SHA-256 GitHub records for its
       # release asset, and run offline. sbom-utility v1.0.1 checks the CBOM against this repository's own rules and fails
       # the job on a broken one; sbom-tools 0.4.0 reads the CBOM against NIST IR 8547, and scripts/compare_sbom_tools.py
-      # fails the job on a difference from the Validations page's reading that has no review note; sbomqs 2.1.3 scores the
+      # fails the job on a difference from the Validations page's reading that has no review note; sbomqs 2.1.4 scores the
       # four SBOMs and never fails it. Nothing any of them says is shown on the site.
       - name: Install sbom-utility, sbom-tools and sbomqs
         run: |
           d="$RUNNER_TEMP/sbomtools" && mkdir -p "$d/su" "$d/st" "$d/sq" && cd "$d"
           curl -sSfL -o su.tgz https://github.com/CycloneDX/sbom-utility/releases/download/v1.0.1/sbom-utility-v1.0.1-linux-amd64.tar.gz
           curl -sSfL -o st.tgz https://github.com/sbom-tool/sbom-tools/releases/download/v0.4.0/sbom-tools-linux-x86_64.tar.gz
-          curl -sSfL -o sq.tgz https://github.com/interlynk-io/sbomqs/releases/download/v2.1.3/sbomqs_2.1.3_Linux_x86_64.tar.gz
+          curl -sSfL -o sq.tgz https://github.com/interlynk-io/sbomqs/releases/download/v2.1.4/sbomqs_2.1.4_Linux_x86_64.tar.gz
           printf '%s\n' \
             "05e62a9b79929203451c25b0ad11cdb3dc3c827cfee024297d1dc12fa25c53a6  su.tgz" \
             "94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8  st.tgz" \
-            "c96f07a6a27314c1c268af141af04f1c1b49e61400d7058f6419ca4f7f3bdd6b  sq.tgz" | sha256sum -c -
+            "74ad56c6cef4e2ddf301fde9e4700c14d4163e4cbb64a8263b3694ff8686698c  sq.tgz" | sha256sum -c -
           tar -xzf su.tgz -C su && tar -xzf st.tgz -C st && tar -xzf sq.tgz -C sq
           printf '%s\n' "$d/su" "$d/st" "$d/sq" >> "$GITHUB_PATH"
 
@@ -395,6 +395,49 @@ jobs:
           path: ${{ runner.temp }}/cdxgen-web.cdx.json
           if-no-files-found: warn
           retention-days: 30
+
+  # A GitHub artifact attestation of the CBOM (the owner's choice of 2026-12-01). On a push to main, actions/attest signs an
+  # in-toto statement naming web/public/cbom/qsh.cdx.json and its SHA-256, with SLSA build provenance, through Sigstore
+  # under this workflow's identity: no key, and no person's name or address in the public log. A reader verifies the file
+  # the site serves with `gh attestation verify`. It is skipped when this workflow's attestation of the same digest
+  # already verifies, so an unchanged CBOM adds no new log entry. cdx-validate's CISA-MIN-002 reads only a signature
+  # embedded in the file, so that control stays failed, as schemas/cdx-validate/cisa-2026-expected.json says.
+  cbom-attestation:
+    name: attest the CBOM (push to main)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is this digest already attested by this workflow?
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh attestation verify web/public/cbom/qsh.cdx.json -R "$GITHUB_REPOSITORY" \
+               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" > /dev/null 2>&1; then
+            echo "attested=true" >> "$GITHUB_OUTPUT"
+            echo "- the CBOM's digest is already attested by this workflow; nothing new signed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "attested=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Attest the CBOM
+        if: steps.existing.outputs.attested != 'true'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-path: web/public/cbom/qsh.cdx.json
+
+      - name: Verify the attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify web/public/cbom/qsh.cdx.json -R "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" | tee -a "$GITHUB_STEP_SUMMARY"
 
   osv:
     name: known vulnerabilities in the lockfiles
