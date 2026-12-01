@@ -71,7 +71,8 @@ ASSETS: tuple[CryptoAsset, ...] = (
                 parameter_set="256", nist_quantum_level=5, classical_bits=256, mode="gcm", oid="2.16.840.1.101.3.4.1.46"),
     CryptoAsset("chacha20-poly1305", "ChaCha20-Poly1305", "ae", "ChaCha20", ("encrypt", "decrypt", "tag"),
                 "The WireGuard handshake test on the Validations page", "RFC 8439", (BROWSER,),
-                (("web/src/lib/netkeys/noiseIKpsk2.ts", "chacha20poly1305"),), classical_bits=256),
+                (("web/src/lib/netkeys/noiseIKpsk2.ts", "chacha20poly1305"),), classical_bits=256,
+                oid="1.2.840.113549.1.9.16.3.18"),     # id-alg-AEADChaCha20Poly1305, the CMS identifier (RFC 8103 section 3)
     CryptoAsset("ml-dsa-65", "ML-DSA-65", "signature", "ML-DSA", ("keygen", "sign", "verify"),
                 "Signs each run's result, by default; the MCP channel", "FIPS 204", BOTH,
                 (("web/src/lib/clientCompute.ts", "ml_dsa65"), ("src/qsh/pqc/signatures.py", "oqs.Signature")),
@@ -96,7 +97,7 @@ ASSETS: tuple[CryptoAsset, ...] = (
                 (("web/src/lib/netkeys/ikev2.ts", "hmac"),), oid="1.2.840.113549.2.9"),
     CryptoAsset("blake2s-256", "BLAKE2s-256", "hash", None, ("digest",),
                 "The WireGuard handshake test on the Validations page", "RFC 7693", (BROWSER,),
-                (("web/src/lib/netkeys/wireguard.ts", "blake2s"),)),
+                (("web/src/lib/netkeys/wireguard.ts", "blake2s"),), oid="1.3.6.1.4.1.1722.12.2.2.8"),  # id-blake2s256 (RFC 7693 section 4)
     CryptoAsset("oprf-ristretto255", "OPRF(ristretto255, SHA-512)", "other", None, ("other",),
                 "The private set intersection between two banks", "RFC 9497, mode 0x00", BOTH,
                 (("web/src/lib/oprfPsi.ts", "ristretto255_oprf"), ("src/qsh/qsmpc/oprf.py", "ristretto255")), parameter_set="suite ristretto255-SHA512, mode 0x00 (OPRF); elements 32 bytes, outputs 64 (RFC 9497 section 4.1)",

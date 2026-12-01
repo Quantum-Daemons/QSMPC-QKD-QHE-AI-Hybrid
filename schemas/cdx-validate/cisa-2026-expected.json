@@ -1,0 +1,26 @@
+{
+ "about": "What cdx-validate's CISA benchmark (CISA's 2026 minimum elements for an SBOM) finds in web/public/cbom/qsh.cdx.json, control by control. scripts/check_cdx_validate.py fails the gate and CI on any difference, so a control that starts passing or failing is a reviewed change to this file. A failing control says why it is not met.",
+ "tool": {"name": "cdx-validate", "version": "13.9.0", "asset": "cdx-validate-linux-amd64", "sha256": "6c72b998b51de59795526afe4d9ff75daea104302a9d1fb908d5cf0387797a5f"},
+ "arguments": ["--benchmark", "cisa", "-r", "json", "--include-pass", "--fail-severity", "critical"],
+ "schemaValid": true,
+ "controls": {
+  "CISA-MIN-001": {"status": "pass"},
+  "CISA-MIN-002": {"status": "fail", "why": "The file carries no JSON Signature Format signature: it is published unsigned, and nothing here signs it yet."},
+  "CISA-MIN-003": {"status": "pass"},
+  "CISA-MIN-004": {"status": "pass"},
+  "CISA-MIN-005": {"status": "pass"},
+  "CISA-MIN-006": {"status": "pass"},
+  "CISA-MIN-007": {"status": "fail", "why": "No metadata.timestamp: the file is generated deterministically and tests/test_r86_cbom.py holds it byte for byte to its generator, which a creation time would break at every run."},
+  "CISA-MIN-008": {"status": "pass"},
+  "CISA-MIN-009": {"status": "pass"},
+  "CISA-MIN-010": {"status": "pass"},
+  "CISA-MIN-011": {"status": "pass"},
+  "CISA-MIN-012": {"status": "fail", "why": "No inventory components, so no component hashes: a CBOM lists cryptographic assets, not the software components an SBOM inventories."},
+  "CISA-MIN-013": {"status": "pass"},
+  "CISA-MIN-014": {"status": "fail", "why": "No inventory components to relate, for the same reason; the dependencies the CBOM does give run from the application to its assets."},
+  "CISA-MIN-015": {"status": "manual", "why": "A process question one document cannot answer."},
+  "CISA-MIN-016": {"status": "manual", "why": "A process question one document cannot answer."},
+  "CISA-MIN-017": {"status": "manual", "why": "A process question one document cannot answer."},
+  "CISA-MIN-018": {"status": "manual", "why": "A process question one document cannot answer."}
+ }
+}

@@ -164,6 +164,14 @@ export default function EncoderSquareHeadCkks() {
         images: test AUC 0.9091 over five seeds, against 0.8393 for the refitted fully encrypted square student above and
         0.9134 for the teacher; the exported seed scores 0.9171 there and 0.9229 on all 156.
       </p>
+      <p className="small">
+        On two other sites, pre-registered and judged on whole images: on 935 images of BUS-BRA&apos;s patients outside
+        the unlabelled pool (the encoder had seen other patients&apos; images from that site, without labels), AUC 0.633
+        against 0.578 for the square student above, a one-sided paired DeLong test surviving Holm&apos;s correction over
+        the two sites (p = 0.0024); on BrEaST-Lesions-USG&apos;s 256 images, a site it never saw, 0.514 against 0.629, not
+        better. Its BreastMNIST accuracy does not carry to a site it never saw. Under CKKS the head stayed within 3.0e-6
+        (A2) and 8.2e-8 (B) of the clear on both sites, with no decision changed.
+      </p>
       {!file || !weights ? (
         <button className="btn" onClick={load} disabled={busy != null}>
           {busy ?? "Load the 156 test images and the head (1.4 MB from the model's Hub repository; the 4.7 MB encoder on Run)"}
@@ -214,7 +222,9 @@ export default function EncoderSquareHeadCkks() {
             0.8425, its distillation 0.8373), and the same encoder with the teacher&apos;s own classifier as a linear head
             also passed (0.9043) but has the lower validation AUC, so the page shows this one by the rule. Records:{" "}
             <code>docs/measurements/medical-encoder-head-second-2026-11-30.json</code>; pre-registration:{" "}
-            <code>references/medical-encoder-head-second-preregistration.md</code>. MedMNIST v2 BreastMNIST (Yang et al.,
+            <code>references/medical-encoder-head-second-preregistration.md</code>; the two other sites:{" "}
+            <code>docs/measurements/medical-r1b-external-sites-2026-11-30.json</code> and{" "}
+            <code>references/medical-r1b-external-sites-preregistration.md</code>. MedMNIST v2 BreastMNIST (Yang et al.,
             Scientific Data 2023); for research and demonstration only, not for clinical use.
           </p>
         </>

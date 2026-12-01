@@ -357,6 +357,27 @@ else
   echo "  SKIP  sbom-utility and sbom-tools: set QSH_SBOM_UTILITY and QSH_SBOM_TOOLS to run them here (a skip, not a pass; CI runs them)"
 fi
 
+step "11o/18 The CBOM against CISA's 2026 minimum elements (cdx-validate), control by control"
+# CI's job `sbom` downloads cdx-validate each run. Here it comes from QSH_CDX_VALIDATE and must be the binary that
+# schemas/cdx-validate/cisa-2026-expected.json names, by SHA-256; every control's status must be that file's. Without it
+# this prints a SKIP, which is not a pass, and QSH_REQUIRE_CDX_VALIDATE=1 fails.
+if [ -n "${QSH_CDX_VALIDATE:-}" ] && [ -x "${QSH_CDX_VALIDATE:-}" ]; then
+  cdxv_want=$("$PY" -c "import json; print(json.load(open('schemas/cdx-validate/cisa-2026-expected.json'))['tool']['sha256'])")
+  if [ "$(sha256sum "$QSH_CDX_VALIDATE" | cut -d' ' -f1)" != "$cdxv_want" ]; then
+    bad "cdx-validate: QSH_CDX_VALIDATE is not the binary schemas/cdx-validate/cisa-2026-expected.json names"
+  else
+    CDXV_OUT=$(mktemp /tmp/ci_cdxv.XXXXXX)
+    { "$QSH_CDX_VALIDATE" -i web/public/cbom/qsh.cdx.json --benchmark cisa -r json --include-pass --fail-severity critical -o "$CDXV_OUT" \
+        && "$PY" scripts/check_cdx_validate.py "$CDXV_OUT"; } >/tmp/ci_cdxv.log 2>&1 \
+      && ok "cdx-validate's CISA scorecard of the CBOM is the expected one, control by control" \
+      || { bad "cdx-validate's CISA scorecard"; tail -12 /tmp/ci_cdxv.log; }
+  fi
+elif [ "${QSH_REQUIRE_CDX_VALIDATE:-}" = "1" ]; then
+  bad "cdx-validate: QSH_REQUIRE_CDX_VALIDATE=1, and QSH_CDX_VALIDATE is not set"
+else
+  echo "  SKIP  cdx-validate: set QSH_CDX_VALIDATE to run it here (a skip, not a pass; CI runs it)"
+fi
+
 step "11f/18 The Python walkthrough's record and its notebook"
 # In its own environment: it needs marimo, which the project's lock file does not carry. A new one each run: the step
 # reused /tmp/ci_walkthrough_venv until 2026-11-20, when the system's ten-day /tmp clean-up (systemd-tmpfiles,
