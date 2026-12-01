@@ -44,7 +44,7 @@ export default function NetworkPositioning() {
         <rect x={10} y={140} width={940} height={96} rx={10} fill="var(--bg-2)" stroke="var(--accent)" />
         <text x={24} y={162} fontSize={13} fontWeight={700} fill="var(--text)">Network layer - the companion network demo, between containers</text>
         {[["WireGuard hop tunnel", "PSK = HKDF(QKD || PQC-HPKE)"], ["WireGuard data tunnel", "PSK from Rosenpass"],
-          ["IPsec / IKEv2 lane", "ML-KEM-768 (draft) + PPK (RFC 8784)"], ["QKD key servers", "simulated BB84, ETSI GS QKD 014 V1.1.1"]].map(([a, b], i) => (
+          ["IPsec / IKEv2 lane", "ML-KEM-768 (draft) + PPK (RFC 8784)"], ["QKD key servers", "simulated BB84, ETSI GS QKD 014"]].map(([a, b], i) => (
           <g key={a}>
             <rect x={24 + i * 230} y={174} width={214} height={50} rx={8} fill="var(--panel)"
               stroke={i === 3 ? "var(--quantum)" : "var(--border)"} strokeDasharray={i === 3 ? "5 4" : undefined} />
@@ -62,8 +62,8 @@ export default function NetworkPositioning() {
       </svg>
       <figcaption className="figure-note">
         The network layer runs for real in the companion pqc-qkd-HybridNetwork demo
-        (WireGuard and strongSwan between containers; its QKD key servers are simulated too). Nothing on this
-        page connects to it, and no figure from it is quoted here.
+        (WireGuard and strongSwan between containers; its QKD key servers are simulated too, behind ETSI GS QKD 014
+        V1.1.1, the published edition). Nothing on this page connects to it, and no figure from it is quoted here.
       </figcaption>
     </figure>
   );
