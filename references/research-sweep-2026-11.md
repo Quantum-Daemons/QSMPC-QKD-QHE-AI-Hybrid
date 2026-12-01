@@ -173,3 +173,37 @@ The 2026 DOIs: of 74 distinct DOIs in the documents, 20 are dated 2026; all carr
 three, checked that day and as cited: Bermejo et al., PRX Quantum 7, 020304 (published 2026-04-06); Chiu and Danisman,
 Bank of Canada Staff Analytical Paper 2026-13 (April 2026); Ivchenko et al., Entropy 28(11), 1194, through arXiv:2608.09793's
 journal reference, the publisher's page refusing automated access.
+
+## Additions of 2026-12-01 (a fifth pass: what changed since 2026-11-26, each read at its source that day)
+
+Software and standards, read at each project's releases or advisories (GitHub API) on 2026-12-01:
+
+- **liboqs GHSA-454p-339c-wp9p** (published 2026-11-25, high): CROSS signature verification reads the signature
+  before checking its length. The advisory names versions up to 0.15.0 and main as of 2026-03-30; its fix
+  (liboqs#2555, 2026-09-09) is 34 commits after the 0.16.0 tag, 0.16.0 turns CROSS on by default, and the API image
+  builds 0.16.0 with the defaults, so the verifier is compiled in. It is fixed only in 0.17.0, not released (the latest
+  release is 0.16.0, 2026-07-09). The 2026-11-29 pass had missed it. No path here reaches it; the MCP channel, which
+  took the scheme from its message, now verifies with the sender's own algorithm
+  (`tests/test_r86_mcp_signature_alg_is_the_senders.py`; `docs/deliverable-verification.md`).
+- CycloneDX: the latest specification release is still 1.7.2 (2026-09-17); there is no 2.0 tag.
+- cdxgen: the latest release is still 13.9.0 (2026-11-27); issues #4917 and #4918 (JavaScript CBOM primitives and key
+  entries) were closed on 2026-11-29 on the main branch, in no release yet, so the report-only cdxgen job's view of
+  `web/` will change at the next release.
+- Microsoft SEAL v4.7.3 (2026-11-28), as `docs/threat-model.md` already records; sbomqs v2.1.4 (2026-11-27), while CI
+  pins 2.1.3, which stays until the owner moves it.
+
+Works read at arXiv (API records) or IACR ePrint (abstract pages) on 2026-12-01, submitted 2026-11-15 to 2026-11-27:
+
+| Work | What it reports | Bearing here |
+|---|---|---|
+| Gao, Shenghan et al., arXiv:2611.37085 | distilling pathology foundation models into ResNet-18 and ConvNeXt-T on MIDOG++'s breast subset, one scanner held out: distillation transfers the teacher's AUROC but not its F1 robustness; for ResNet-18 and three of four teachers the operating point and BatchNorm statistics account for 51 to 75 percent of the teacher's advantage; one logit offset fitted to the teacher's predictions on unlabelled images recovers the operating point | the medical client encoder is a distilled student; its BreastMNIST ranking did not carry to an unseen site (`docs/measurements/medical-r1b-external-sites-2026-11-30.json`), a different setting (ranking lost, not only the threshold) |
+| Fan and Li, arXiv:2611.33843 | unsupervised domain adaptation for breast-ultrasound segmentation on BUSI, BUS-BRA, BrEaST, BUS-UCLM and OASBUD, eleven source-target directions; with BrEaST as the source none of the methods surpasses source-only training on BUS-UCLM; the authors call the study exploratory | the same public sites as the medical cross-site checks; segmentation, not classification |
+| Park, Jungmin et al., arXiv:2611.25339 | an ML-KEM-768/ML-DSA-65 accelerator passes all 85 interface-applicable NIST ACVP cases and 484 ML-DSA known answers, yet its simulation gates kill only 76 percent of 399 netlist mutants | passing official vectors is evidence of conformance on those cases, not of a correct implementation, as the Validations page states |
+| Chang, Ke et al., DuetFHE, arXiv:2611.29350v2 | a compiler that squares both lanes of a complex-packed CKKS slot with one ciphertext multiplication | the square-activation heads use real packing and one square; noted, not adopted |
+| Pentyala, Sikha et al., arXiv:2611.25664 | two-server secret-shared inference for drug-target interaction on GPUs, the iDASH 2026 Track III method | the published MPC-inference practice the page's split designs are compared with |
+| Ciuonzo, Domenico et al., arXiv:2611.32314 | a hybrid QML intrusion detector against deep learning on IoT traffic: deep learning generally ahead | consistent with the pages not claiming a QCNN advantage |
+| Wang, Ruize et al., ePrint 2026/3027 | a chosen-ciphertext side-channel attack on the Adams Bridge ML-KEM/ML-DSA accelerator of Caliptra 2.1 | hardware side channels are outside this project's scope (`docs/threat-model.md`); noted |
+| Salom, Magali et al., ePrint 2026/2914 | recovery of an HQC secret key from its distance spectrum by side channel | HQC appears only as a roadmap entry; noted |
+| Lee, Jonghoo et al., ePrint 2026/3066 | homomorphic matrix multiplication in every encoding | relevant to encrypted dense layers; noted, not adopted |
+
+Nothing here changes a figure on the pages.
