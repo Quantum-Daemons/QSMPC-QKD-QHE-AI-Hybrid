@@ -111,3 +111,23 @@ def test_the_checker_fails_on_any_difference() -> None:
     assert m.compare({**report, "schemaValid": False}, e) == ["schemaValid is False, expected True"]
     extra = {"schemaValid": True, "findings": [*report["findings"], {"ruleId": "CISA-MIN-019", "status": "pass"}]}
     assert m.compare(extra, e) == ["CISA-MIN-019: pass in the report, not in the expected file"]
+
+
+def test_the_cbom_is_attested_on_main_by_the_workflow_identity_alone() -> None:
+    """The owner's choice of 2026-12-01: a GitHub artifact attestation, keyless, only on a push to main."""
+    import yaml
+
+    text = (REPO / ".github" / "workflows" / "ci.yml").read_text()
+    job = yaml.safe_load(text)["jobs"]["cbom-attestation"]
+    assert job["if"] == "github.event_name == 'push' && github.ref == 'refs/heads/main'"
+    assert job["permissions"] == {"contents": "read", "id-token": "write", "attestations": "write"}
+    uses = [s["uses"] for s in job["steps"] if "uses" in s]
+    attest = [u for u in uses if u.startswith("actions/attest@")]
+    assert len(attest) == 1 and re.fullmatch(r"actions/attest@[0-9a-f]{40}", attest[0]), "pin the signing action by commit"
+    step = next(s for s in job["steps"] if s.get("uses", "").startswith("actions/attest@"))
+    assert step["with"] == {"subject-path": "web/public/cbom/qsh.cdx.json"}
+    runs = "\n".join(s.get("run", "") for s in job["steps"])
+    assert runs.count("gh attestation verify web/public/cbom/qsh.cdx.json") == 2
+    assert '--signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml"' in runs
+    reason = json.loads(EXPECTED.read_text())["controls"]["CISA-MIN-002"]
+    assert reason["status"] == "fail" and "attested" in reason["why"]

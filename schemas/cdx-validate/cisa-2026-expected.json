@@ -5,7 +5,7 @@
  "schemaValid": true,
  "controls": {
   "CISA-MIN-001": {"status": "pass"},
-  "CISA-MIN-002": {"status": "fail", "why": "The file carries no JSON Signature Format signature: it is published unsigned, and nothing here signs it yet."},
+  "CISA-MIN-002": {"status": "fail", "why": "The file carries no embedded JSON Signature Format signature, which is all this rule reads. It is attested instead: on each push to main, CI's cbom-attestation job signs an in-toto statement of its SHA-256 through Sigstore under the workflow's identity, verified with gh attestation verify."},
   "CISA-MIN-003": {"status": "pass"},
   "CISA-MIN-004": {"status": "pass"},
   "CISA-MIN-005": {"status": "pass"},

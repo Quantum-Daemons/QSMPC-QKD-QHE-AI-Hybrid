@@ -5,7 +5,7 @@ WHY THIS EXISTS
 The owner's choices of 2026-11-23: sbom-tools 0.4.0 reads the CBOM against NIST IR 8547 in CI, offline, and its
 reading is compared with the Validations page's, every difference reviewed by hand and none adopted automatically;
 the CBOM part of its Markdown view is committed under docs/ as dated tool output, its whole view and JSON kept as CI
-artefacts; sbom-utility v1.0.1 checks the CBOM against rules this repository writes; sbomqs 2.1.3 scores the four SBOMs;
+artefacts; sbom-utility v1.0.1 checks the CBOM against rules this repository writes; sbomqs 2.1.4 scores the four SBOMs;
 cdxgen 13.9.0 reads a copy of web/ and only reports. Nothing any of them says is shown on the site. This file holds:
 
 1. `scripts/compare_sbom_tools.py` reading a report the way its docstring says, passing reviewed differences and failing
@@ -38,7 +38,7 @@ CI = REPO / ".github" / "workflows" / "ci.yml"
 PINS = {  # release asset: (version in its URL, SHA-256 GitHub records)
     "sbom-utility": ("v1.0.1", "05e62a9b79929203451c25b0ad11cdb3dc3c827cfee024297d1dc12fa25c53a6"),
     "sbom-tools": ("v0.4.0", "94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8"),
-    "sbomqs": ("v2.1.3", "c96f07a6a27314c1c268af141af04f1c1b49e61400d7058f6419ca4f7f3bdd6b"),
+    "sbomqs": ("v2.1.4", "74ad56c6cef4e2ddf301fde9e4700c14d4163e4cbb64a8263b3694ff8686698c"),
     "cdxgen": ("v13.9.0", "5e4960e692569f487331709aa112c9ef04428be97de267188e0f5fcf5fe5d47c"),
 }
 
