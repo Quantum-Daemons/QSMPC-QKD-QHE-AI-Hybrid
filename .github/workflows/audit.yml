@@ -51,8 +51,8 @@ jobs:
     name: npm audit (development tooling included)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail on any advisory against web/package-lock.json
@@ -63,8 +63,8 @@ jobs:
     name: pip-audit (requirements.lock)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Fail on any advisory against requirements.lock
@@ -78,8 +78,8 @@ jobs:
     name: node-seal is npm's newest (SEAL residual risk)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail once npm's newest node-seal is not the locked one
@@ -91,8 +91,8 @@ jobs:
     name: Polytune upstream (protocol source, issues 63 and 100)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail once the protocol source or either issue changes
@@ -104,10 +104,10 @@ jobs:
     name: cargo-deny (advisories, sources)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # cargo-deny and its advisory database, kept between runs. The database is fetched fresh on every
       # run regardless; the cache only saves compiling cargo-deny.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: wasm/qsh-mpc/.cargo-home
           key: audit-cargo-${{ hashFiles('wasm/qsh-mpc/Cargo.lock', 'scripts/audit_deps.sh') }}
