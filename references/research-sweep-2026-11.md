@@ -209,3 +209,46 @@ Works read at arXiv (API records) or IACR ePrint (abstract pages) on 2026-12-01,
 | Lee, Jonghoo et al., ePrint 2026/3066 | homomorphic matrix multiplication in every encoding | relevant to encrypted dense layers; noted, not adopted |
 
 Nothing here changes a figure on the pages.
+
+## Additions of 2026-12-01 (a sixth pass, the evening)
+
+Read at each source on 2026-12-01, after the fifth pass of the same day: GitHub's API, npm, PyPI, the Go proxy, OSV, the
+arXiv API and abstract pages, IACR ePrint's abstract pages and the IETF Datatracker. Nothing tracked here was found wrong;
+one date was made precise (`docs/threat-model.md`, react-router).
+
+- **Software.** No release since the fifth pass of anything the page or the gate pins: liboqs 0.16.0 (no 0.17.0 tag;
+  its RC1 notes, liboqs#2742, still open), liboqs-python 0.16.0.2, @noble/post-quantum 0.7.1, @noble/curves 2.4.0,
+  node-seal 7.0.0, SEAL 4.7.3, Lattigo v6.2.0, OpenFHE 1.6.1, CycloneDX 1.7.2, cdxgen 13.9.0, sbomqs 2.1.4, OSV-Scanner
+  2.7.1, Polytune v0.2.0-alpha.4, MPyC 0.11, marimo 0.26.0 and Pyodide 314.0.8. OSV's batch query finds no advisory
+  against a pinned version. On cdxgen's main branch, cdxgen/cdxgen#4926 (merged 2026-11-30, unreleased) changes how the
+  JavaScript CBOM reads Node.js RSA calls and WebCrypto arguments, so the report-only `cdxgen` job's view of `web/`
+  changes at its next release.
+- **react-router.** GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj were disclosed by the maintainers on 2026-11-18 and
+  entered the GitHub Advisory Database, which the offline databases follow, on 2026-12-01; the page moved to 7.18.7 that
+  day. GHSA-mjj8-rxh9-q8f5 (medium, entered the same day) is fixed in 7.18.4, which the page already ran.
+- **Standards.** draft-ietf-tls-mlkem went back to Stream Hold on 2026-11-30 (its Datatracker history); nothing here
+  cites it. FIPS 206 is still unpublished; ETSI GS QKD 014 and 015 publish the same editions as on the fifth pass.
+- **Works read at arXiv or ePrint (2026-11-25 to 11-29).** None changes a figure on the pages.
+  - ePrint 2026/3037, Shokri and Tsoutsos, *LUTune*: rewriting TFHE activation lookup tables runs VGG6 5.2 times faster
+    with evaluation keys 17.2 times smaller than Concrete ML's fastest configuration. TFHE, not the CKKS squares here.
+  - ePrint 2026/3042, Hwang and Seo, *End-to-End Framework for Maliciously Secure Threshold Homomorphic Encryption*:
+    security against malicious parties from key generation to decryption, about 5 s of proving per phase at ring degree
+    $`2^{13}`$ and a 200-bit modulus, the size of the threshold tier's `bgv-128` aggregation setting
+    (`wasm/qsh-fedthresh/agg/agg.go`). It qualifies, without contradicting, the threat model's statement that none of
+    the federated-aggregation designs here authenticates a party.
+  - arXiv:2611.35116, Shin, Sweke and Eisert: trained variational models often admit learnable tensor-network classical
+    representations; arXiv:2611.37121, Asinari and Piredda: gradient-boosted trees stay competitive with their quantum
+    models; arXiv:2611.38592, Bhatia and Choudhary: a classical residual with the same routing matches the quantum one.
+    All three agree with the comparators' standing here (`docs/use-cases.md`). arXiv:2611.37006, Tomono and Tsujimura,
+    reports quantum kernels ahead of an RBF kernel and an isolation forest on one acoustic task; nothing here claims an
+    advantage, so it does not conflict.
+  - arXiv:2611.39684 (*PRCA-Net*, breast ultrasound on BUSI, BUS-BRA and UDIAT) makes no cross-site claim, so it does not
+    bear on the external checks.
+  - arXiv:2611.36399, Campos: leakage-resistant splits and cross-dataset tests deflate published intrusion-detection
+    scores, as the 5G-NIDD re-run found here (`docs/models-and-benchmarks.md`).
+  - arXiv:2611.39984, Alotaibi, Fetais and Al-Kuwari: a hybrid that falls back to post-quantum keys when QKD fails adds
+    nothing over the post-quantum part alone, and a QKD block at $`\varepsilon = 10^{-10}`$ is worth about 33 bits;
+    consistent with the threat model's reading of the simulated QKD link.
+  - ePrint 2026/3104, Stehle: ML-KEM's failure probabilities proved to within one bit of the values FIPS 203 states.
+  - ePrint 2026/3052, *One-Bit-per-Gate Distributed Garbling and Constant-Round Malicious MPC*: theory only; it bears on
+    Polytune's per-gate cost.
