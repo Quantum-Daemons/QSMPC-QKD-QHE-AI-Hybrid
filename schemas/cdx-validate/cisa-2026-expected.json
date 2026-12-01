@@ -10,7 +10,7 @@
   "CISA-MIN-004": {"status": "pass"},
   "CISA-MIN-005": {"status": "pass"},
   "CISA-MIN-006": {"status": "pass"},
-  "CISA-MIN-007": {"status": "fail", "why": "No metadata.timestamp: the file is generated deterministically and tests/test_r86_cbom.py holds it byte for byte to its generator, which a creation time would break at every run."},
+  "CISA-MIN-007": {"status": "fail", "why": "No metadata.timestamp: the file is generated deterministically; tests/test_r86_cbom.py requires it to equal what the generator writes, and the site's build records its SHA-256 for the CBOM panel to check against the served file, so a creation time would change both at every generation."},
   "CISA-MIN-008": {"status": "pass"},
   "CISA-MIN-009": {"status": "pass"},
   "CISA-MIN-010": {"status": "pass"},

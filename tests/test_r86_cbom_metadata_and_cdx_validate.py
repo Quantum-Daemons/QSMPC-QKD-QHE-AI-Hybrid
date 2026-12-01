@@ -55,7 +55,7 @@ def test_the_metadata_states_the_chosen_phase_and_the_repositorys_public_facts()
     refs = c["externalReferences"]
     assert refs == [{"type": "security-contact", "url": "https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid/blob/main/SECURITY.md"}]
     assert "Report a vulnerability" in (REPO / "SECURITY.md").read_text()
-    assert "timestamp" not in m, "a creation time would break the byte-for-byte check of the generated file"
+    assert "timestamp" not in m, "a creation time would make each generation differ from the committed file and from the digest the build records"
 
 
 def test_the_metadata_names_no_person_and_no_address() -> None:
