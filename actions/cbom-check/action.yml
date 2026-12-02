@@ -1,0 +1,39 @@
+# CycloneDX 1.7 format check for CBOMs and SBOMs, offline (Round 86, the owner's choice of 2026-12-02).
+# It validates each file against the official CycloneDX 1.7 JSON schema vendored in this repository (schemas/cyclonedx,
+# tag 1.7.2, Apache-2.0) with scripts/validate_cyclonedx.py. It checks the format only: it does not judge the
+# cryptography, rate algorithms, read deadlines or advise anything, and it sends nothing anywhere.
+name: "CycloneDX 1.7 format check"
+description: "Validate CycloneDX 1.7 JSON documents, CBOMs included, against the official 1.7 schema, offline. Format only."
+author: "Quantum-Daemons"
+branding:
+  icon: "check-square"
+  color: "gray-dark"
+inputs:
+  files:
+    description: "Space-separated paths or globs (bash globstar) of CycloneDX 1.7 JSON files to check."
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Install the validator's dependencies, hash-pinned, in a virtual environment
+      shell: bash
+      run: |
+        python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' \
+          || { echo "this action needs Python 3.10 or newer as python3 (actions/setup-python can provide it)"; exit 1; }
+        python3 -m venv "$RUNNER_TEMP/cbom-check-venv"
+        "$RUNNER_TEMP/cbom-check-venv/bin/python" -m pip install --quiet --disable-pip-version-check \
+          --require-hashes --no-deps -r "$GITHUB_ACTION_PATH/requirements.lock"
+    - name: Validate each file against the CycloneDX 1.7 schema
+      shell: bash
+      env:
+        CBOM_FILES: ${{ inputs.files }}
+      run: |
+        shopt -s globstar nullglob
+        read -r -a patterns <<< "$CBOM_FILES"
+        files=()
+        for p in "${patterns[@]}"; do
+          matched=( $p )
+          [ ${#matched[@]} -gt 0 ] || { echo "no file matches '$p'"; exit 1; }
+          files+=( "${matched[@]}" )
+        done
+        "$RUNNER_TEMP/cbom-check-venv/bin/python" "$GITHUB_ACTION_PATH/../../scripts/validate_cyclonedx.py" "${files[@]}"

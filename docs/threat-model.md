@@ -689,7 +689,9 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   than closed by changing the metric.
 
 - **No operator visibility into the public demo.** The client-only build serves no `/metrics` (404 by
-  `Caddyfile.client-only`) and logs nothing server-side, so a demo that breaks in a visitor's browser is
+  `Caddyfile.client-only`), and since 2026-12-02 its only server-side log is a filtered access log that keeps the time,
+  method, host, path, status, size and duration of each request and nothing about the visitor, counted by route
+  ([deployment.md](deployment.md#counting-page-loads-by-route)). A demo that breaks in a visitor's browser is still
   undetectable by the operator. Accepted for now; recorded here so it is a choice rather than an omission.
 - **The demo's own attack surface belongs in this document.** Until Round 17 the demo stack ran an API
   container that left `/api/run/*` writable by anonymous visitors while the page displayed "No computation

@@ -158,6 +158,30 @@ to it. GitHub CI and `scripts/ci_local.sh` step 8b walk the site with the walkth
 origin on the same port, reached through the app's 301, and also check that without the setting it stays at
 `/walkthrough/`.
 
+## Counting page loads by route
+
+Since 2026-12-02 (the owner's choice) the demo's Caddy writes an access log so that the pages people arrive at can be
+counted, and keeps no visitor data in it: the filter in `docker/env/Caddyfile.client-only` deletes the client's address
+and port, every request header (the User-Agent, cookies and the front proxy's `X-Forwarded-For` included), the TLS
+details, the user ID and the response headers, and cuts the query string off the URI, before a line is written. Each
+line keeps the time, method, host, path, protocol, status, size and duration. The log is a file in the `caddy_data`
+volume (`/data/access/qsh.log`, rolled at 10 MiB, two kept), never stdout, so `docker logs` does not carry it.
+
+`scripts/count_route_visits.py` counts it by host and route: GETs answered 200 or 304 for an app route (no file
+extension, outside `/assets/`, `/api/` and `/data/`) within a window, printing counts only, and it stops with status 2 on
+a line that still carries an address, a header, TLS details or a query string. These are page loads, not visitors:
+moving between pages inside the app does not reach the server, and nothing tells two loads by one person, or a crawler,
+apart. To count weekly on the host, as the deploying user, add one cron line (the counts go to `~/qsh-visits/`, mode
+700, and are not published):
+
+```bash
+( crontab -l; echo '20 3 * * 1 /path/to/checkout/scripts/visits_weekly.sh' ) | crontab -
+```
+
+To stop counting, remove the `log access` block from the Caddyfile and redeploy, then delete the log from the volume;
+remove the cron line with `crontab -e`. `tests/test_r86_demo_visit_counts.py` holds the filter, the counter and the
+weekly script.
+
 ## Verify the deploy, in this order
 
 Order matters. The first command says what the server sends; it says nothing about what a browser
