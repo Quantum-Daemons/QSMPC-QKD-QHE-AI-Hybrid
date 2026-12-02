@@ -279,6 +279,13 @@ by hand the same morning (liboqs's and OpenSSL's releases, the TLS draft's histo
   hashes, AES-GCM, X25519) are not among them. CycloneDX 2.0 is not released (the latest tag is 1.7.2; ECMA-424 is
   still its second edition, and Ecma's General Assembly meets on 2026-12-08 and 09). web-llm 0.2.88 and 0.2.89 are bug
   fixes; the pin stays 0.2.87. Everything else the sixth pass listed is unchanged.
+- **Taken on 2026-12-03.** cryptography 51.0.0, on PyPI from 2026-12-02 00:09 UTC (after this pass), builds its Linux,
+  macOS and Windows wheels with OpenSSL 4.1.1, where 50.0.2's carry 4.0.3. No advisory requires it, and none of 4.1.1's
+  fixes is in the functions imported here (above), but the wheels the image and CI install now carry them: moved on the
+  owner's choice of 2026-12-02, with the floor at 51.0.0 in `requirements-core.txt` and `pyproject.toml` and the lock
+  regenerated (only cryptography moved; its 62 hashes are PyPI's). Its other changes (stricter X.509 parsing, DSA
+  deprecated, the `*_into` methods refusing overlapping buffers, among others) touch no call here: the combiner, MCP and
+  QRNG vectors regenerate byte for byte, and the tests that import it pass.
 - **Standards.** draft-ietf-tls-mlkem left its Stream Hold on 2026-12-01 (the Datatracker's history), a day after
   re-entering it; nothing here cites the draft. RFC 10024 and RFC 10073 are as `docs/crypto-agility.md` names them;
   draft-ietf-ipsecme-ikev2-mlkem-09 is still awaiting its first editor. NIST lists no FIPS 206 or 207. ETSI publishes
