@@ -65,7 +65,7 @@ window and source stated.
 |---|---|---|
 | HCU limit per transaction, Ethereum mainnet | `getMaxHCUPerTx()` on HCULimit, block 26,492,404 | 20,000,000 |
 | HCU limit in sequence, Ethereum mainnet | `getMaxHCUDepthPerTx()` | 5,000,000 |
-| Releases | `gh api repos/zama-ai/fhevm/releases` | v0.13.9 (2026-11-20) carries GitHub's "latest" marker; v0.14.7 (2026-11-16) is a stable release of a higher line |
+| Releases | `gh api repos/zama-ai/fhevm/releases` (the repository is private by 2026-12-02, so the call now answers 404) | v0.13.9 (2026-11-20) carries GitHub's "latest" marker; v0.14.7 (2026-11-16) is a stable release of a higher line |
 
 The page takes these limits from Zama's documentation, which calls them the devnet's; the mainnet contract returns the
 same values. The survey also found Zama's published per-operation timings, which, summed (not measured), put the

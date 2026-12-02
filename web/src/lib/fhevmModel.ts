@@ -7,8 +7,11 @@
  *
  * WHY IT IS NOT RUN. Zama's libraries are free under BSD-3-Clause-Clear "only for development, research, prototyping, and
  * experimentation"; any commercial use needs Zama's patent licence, and the licence grants no patent rights (zama-ai/fhevm, the README's FAQ
- * and LICENSE, read 2026-11-21). Their WASM build of TFHE-rs encrypts and decrypts and does not compute (checklist CS11). So the project
- * describes the protocol from its documentation and draws it, and uses none of it.
+ * and LICENSE, read 2026-11-21). That repository is private by 2026-12-02: zama-ai/zama-protocol, created 2026-11-26, calls itself the
+ * public home of artifacts "whose source lives in the private zama-ai/fhevm monorepo", and github.com/zama-ai/fhevm answers 404. The same
+ * FAQ stands in TFHE-rs's README, the library FHEVM's coprocessors run (read 2026-12-02), so the page links there. Their WASM build of
+ * TFHE-rs encrypts and decrypts and does not compute. So the project describes the protocol from its documentation and draws it, and uses
+ * none of it.
  *
  * THE CHECK, RESTATED. The page computes the margin M = sum_i c_i p_i LT_i / 1000 - (d / 1000) I and asks whether M < 0
  * (lending/privateCheck.ts). FHEVM's integers are unsigned (signed integers are on its roadmap) and it divides only by a plaintext, so the
@@ -32,8 +35,14 @@ export const FHEVM_SOURCES = {
   operations: "https://docs.zama.org/protocol/solidity-guides/smart-contract/operations",
   hcu: "https://docs.zama.org/protocol/solidity-guides/development-guide/hcu",
   roadmap: "https://docs.zama.org/protocol/protocol/roadmap",
-  licence: "https://github.com/zama-ai/fhevm#license",
+  /** The licence FAQ as Zama keeps it in TFHE-rs's README; FHEVM's own README held the same FAQ until its repository went private. */
+  licence: "https://github.com/zama-ai/tfhe-rs#license",
+  /** FHEVM's public home since its source repository went private: the deployed contracts and the npm packages' build attestations. */
+  home: "https://github.com/zama-ai/zama-protocol",
 } as const;
+
+/** The day the FHEVM source repository was found private (github.com/zama-ai/fhevm answers 404; see `FHEVM_SOURCES.home`). */
+export const FHEVM_PRIVATE_READ = "2026-12-02";
 
 /** The releases current on FHEVM_READ (GitHub's latest release and the npm registry). */
 export const FHEVM_RELEASES = "fhevm v0.13.9 (2026-11-20) and @zama-fhe/sdk 3.8.0 (2026-11-16)";
