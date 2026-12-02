@@ -64,11 +64,15 @@ def test_each_label_is_still_printed_by_the_source(label: str) -> None:
 
 
 def test_both_walks_read_the_list_and_keep_no_copy() -> None:
-    assert re.search(r'import \{[^}]*\bCSP_PAGES\b[^}]*\} from "\./walk_targets\.mjs";', WALKS["check_csp.mjs"])
-    assert re.search(r'import \{[^}]*\bMUST_PRESS\b[^}]*\} from "\./walk_targets\.mjs";', WALKS["live_walk.mjs"])
+    assert re.search(r'import \{[^}]*\bCSP_PAGES\b[^}]*\}\s*from "\./walk_targets\.mjs";', WALKS["check_csp.mjs"])
+    assert re.search(r'import \{[^}]*\bMUST_PRESS\b[^}]*\}\s*from "\./walk_targets\.mjs";', WALKS["live_walk.mjs"])
     for name, src in WALKS.items():
         for own in ("const USE_CASES", "const MUST_PRESS", "const VALIDATIONS"):
             assert own not in src, f"{name} keeps its own {own.split()[1]}"
+        # The rule for which other buttons to press is shared too: both build it from ACTION_START and ACTION_SKIP.
+        assert re.search(r'import \{[^}]*\bACTION_START\b[^}]*\}\s*from "\./walk_targets\.mjs";', src), name
+        assert "new RegExp(${JSON.stringify(ACTION_START)}" in src, f"{name} does not build its button rule from ACTION_START"
+        assert "Compare encrypted aggregation|Sum under threshold BGV" not in src, f"{name} keeps its own copy of the rule"
 
 
 @pytest.mark.parametrize("name", ["walk_targets.mjs", "check_csp.mjs", "live_walk.mjs", "check_links.mjs"])

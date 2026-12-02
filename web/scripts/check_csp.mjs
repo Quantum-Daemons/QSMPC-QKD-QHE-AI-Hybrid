@@ -14,7 +14,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CSP_PAGES } from "./walk_targets.mjs";
+import { ACTION_SKIP, ACTION_START, CSP_PAGES } from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
 const CHROME = process.env.CHROME ?? "google-chrome";
@@ -149,7 +149,7 @@ try {
             // found: the DeFi QCNN's re-score, the medical BFV budget meter, and the telecom QRNG stream and BB84 photon run.
             // The word boundary is written with two backslashes: inside this template string one reaches the page, and
             // written with one it reached the page as a backspace, so for one commit of 2026-11-28 nothing matched at all.
-            const ok = /^(Run|Load|Compute|Check|Score|Aggregate|Train|Simulate|Fetch|Verify|Federate|Compare encrypted aggregation|Sum under threshold BGV|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b/i, no = /download|reset|stop|pause|cancel|clear/i;
+            const ok = new RegExp(${JSON.stringify(ACTION_START)}, "i"), no = new RegExp(${JSON.stringify(ACTION_SKIP)}, "i");
             const seen = ${JSON.stringify(seen)};
             const b = [...document.querySelectorAll("main button")].find((x) => !x.disabled && ok.test(x.textContent.trim()) && !no.test(x.textContent)
               && !seen.includes(x.textContent.trim().slice(0, 80)));

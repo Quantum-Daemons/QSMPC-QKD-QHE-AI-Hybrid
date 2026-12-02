@@ -52,6 +52,15 @@ export const CSP_PAGES = [
   ...OTHER_PAGES.slice(5),
 ];
 
+/** Which other buttons on a use-case page both walks press, as regular-expression sources (case-insensitive): the start
+ *  of a label that runs or loads something, and the words that mark a button not to press. The two Lattigo worker
+ *  buttons, the DeFi QCNN's re-score, the medical BFV budget meter and the telecom QRNG stream and BB84 photon run begin
+ *  with none of the verbs, so they are named. The CSP walk presses each under the policy; the live walk presses each
+ *  after the run and reads what it added (the owner's choice of 2026-12-02). */
+export const ACTION_START = "^(Run|Load|Compute|Check|Score|Aggregate|Train|Simulate|Fetch|Verify|Federate|Compare encrypted aggregation"
+  + "|Sum under threshold BGV|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b";
+export const ACTION_SKIP = "download|reset|stop|pause|cancel|clear";
+
 /** Where a label above is built by a template, the source text that builds it, so the gate can find it in web/src;
  *  every other label is looked for as written. */
 export const LABEL_SOURCES = {

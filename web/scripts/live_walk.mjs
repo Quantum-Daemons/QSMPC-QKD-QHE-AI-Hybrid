@@ -8,7 +8,8 @@
 // What it does, page by page (the pages, use cases and buttons come from scripts/walk_targets.mjs):
 //   * each use case: the run to its last stage, the event log (lines, PASS, any FAIL), the metrics table (no empty or
 //     not-a-number value), every published model's re-score, then each button that appears after a run, pressed and
-//     waited for until its label comes back, with the lines it added read for FAIL, NaN and alerts;
+//     waited for until its label comes back, with the lines it added read for FAIL, NaN and alerts; then every other
+//     button that runs or loads something (the rule in walk_targets.mjs that the CSP walk uses), on every tab, the same way;
 //   * the trained QCNN under CKKS where the page offers it: the class from the decrypted readout must match the circuit
 //     in the clear; the medical client-encoder card: all six choices within the pre-registered bound, no decision changed;
 //   * the validations page: each button, and its result must not read false;
@@ -24,7 +25,8 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTHER_PAGES, QCNN_CKKS, USE_CASES, VALIDATIONS } from "./walk_targets.mjs";
+import { ACTION_SKIP, ACTION_START, ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTHER_PAGES, QCNN_CKKS, USE_CASES, VALIDATIONS }
+  from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
 const SITE_HOST = new URL(BASE).host;
@@ -144,7 +146,7 @@ const HELPERS = `window.__walk = (() => {
   };
   // A button by the start of its label: press it, wait until the label comes back and the card has changed, and return
   // only the lines it added, with any alert the card shows.
-  const press = async (label, maxMs) => {
+  const press = async (label, maxMs, needChange = true) => {
     let btn = null;
     for (let i = 0; i < 60 && !btn; i++) { btn = [...document.querySelectorAll("button")].find((x) => x.textContent.trim().startsWith(label) && !x.disabled); if (!btn) await sleep(500); }
     if (!btn) return { label, error: "not found, or never enabled, in 30 s" };
@@ -167,7 +169,7 @@ const HELPERS = `window.__walk = (() => {
       const busy = wasEnabled.some((x) => x.isConnected && x.disabled);
       const back = [...card.querySelectorAll("button")].some((x) => x.textContent.trim() === idle && !x.disabled);
       const changed = now.split("\\n").some((l) => l.trim() && !before.has(l.trim()));
-      if (changed && !busy && still >= (back ? 2 : 3)) { finished = true; break; }
+      if ((changed || !needChange) && !busy && still >= (back ? 2 : 3)) { finished = true; break; }
     }
     await sleep(800);
     const fresh = card.innerText.split("\\n").map((l) => l.trim()).filter((l) => l && !before.has(l));
@@ -223,7 +225,26 @@ const HELPERS = `window.__walk = (() => {
     }
     return out;
   };
-  return { scan, log, metrics, readouts, openAll, scrollThrough, tabs, run, press, qcnn, encoder };
+  // Every other button that runs or loads something (the rule both walks share), on every tab in turn, pressed once after
+  // the run; a button that adds nothing is allowed (a load that only enables the next button), one still busy is not.
+  const ACTION = new RegExp(${JSON.stringify(ACTION_START)}, "i"), SKIP = new RegExp(${JSON.stringify(ACTION_SKIP)}, "i");
+  const pressAll = async (already, maxMs) => {
+    const out = [], seen = [...already];
+    const n = document.querySelectorAll("[role=tab]").length;
+    for (let tab = 0; tab < Math.max(1, n); tab++) {
+      if (n) { document.querySelectorAll("[role=tab]")[tab]?.click(); await sleep(1500); }
+      for (let k = 0; k < 30; k++) {
+        const b = [...document.querySelectorAll("main button")].find((x) => !x.disabled && ACTION.test(x.textContent.trim())
+          && !SKIP.test(x.textContent) && !seen.some((s) => x.textContent.trim().startsWith(s)));
+        if (!b) break;
+        const label = b.textContent.trim().slice(0, 80);
+        seen.push(label);
+        out.push(await press(label, maxMs, false));
+      }
+    }
+    return out;
+  };
+  return { scan, log, metrics, readouts, openAll, scrollThrough, tabs, run, press, pressAll, qcnn, encoder };
 })(); "ready"`;
 
 async function connect() {
@@ -351,10 +372,17 @@ try {
       else if (!a.finished) rec.problems.push(`"${label}" did not finish`);
       for (const l of [...a.alerts, ...a.bad]) rec.problems.push(`"${label}": ${l}`);
     }
+    rec.more = await ev(`window.__walk.pressAll(${JSON.stringify(MUST_PRESS[uc])}, 300000)`);
+    for (const a of rec.more) {
+      if (a.error) rec.problems.push(`"${a.label}": ${a.error}`);
+      else if (!a.finished) rec.problems.push(`"${a.label}" was still busy after 300 s`);
+      for (const l of [...a.alerts, ...a.bad]) rec.problems.push(`"${a.label}": ${l}`);
+    }
     await readPage(rec);
     await closePage(rec);
     rec.notes.unshift(`${rec.run.stages} in ${rec.run.secs} s, log ${rec.log.lines} lines with ${rec.log.pass} PASS, ${rec.metrics?.rows ?? 0} metrics, `
-      + `${rec.actions.length} after-run actions`);
+      + `${rec.actions.length} after-run actions, ${rec.more.length} other actions`
+      + (rec.more.length ? ` (${rec.more.map((a) => a.label.slice(0, 28)).join("; ")})` : ""));
     if (QCNN_CKKS.includes(uc)) {
       await go(path);
       rec.qcnn = await ev("window.__walk.qcnn(900000)");

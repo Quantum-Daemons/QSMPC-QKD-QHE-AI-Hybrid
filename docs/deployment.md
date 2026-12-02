@@ -212,7 +212,7 @@ Grep for a **string literal**. Function names are minified, so only literals sur
 
 Step 5 (`web/scripts/live_walk.mjs`) reads what step 4 only presses. Each use case is run to its last stage; the event
 log, the metrics table and every published model's re-score are read; each card that appears only after a run (the
-medical aggregation, the genomics threshold sum) is pressed after it and its added lines read; the QCNN under CKKS must
+medical aggregation, the genomics threshold sum) is pressed after it and its added lines read, and so is every other button that runs or loads something, on every tab; the QCNN under CKKS must
 give the circuit's class in the clear and the medical encoder card must keep all six choices within its bound with no
 decision changed. Then every page has each tab clicked and read, every collapsible section opened and read, the page
 scrolled from top to bottom, every chart that offers a keyboard readout moved with the arrow keys and its readout read,
