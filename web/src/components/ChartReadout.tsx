@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { Fragment, createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 /**
@@ -34,10 +34,30 @@ export const HINT_POINTER = "Hover a point to read its values here.";
 export function ChartReadout({ hint, children }: { hint: string; children: ReactNode }) {
   const [el, setEl] = useState<HTMLParagraphElement | null>(null);
   const last = useRef<ReactNode>(null);
+  // Recharts' keyboard layer takes the chart's container once, when the chart mounts (recharts 2.15's
+  // AccessibilityManager: set in componentDidMount, never updated). A chart that mounts in a hidden panel (the Models
+  // panel keeps every tab mounted) is measured at width 0, renders no container, and its arrow keys then threw
+  // "Cannot read properties of undefined (reading 'getBoundingClientRect')" once its tab was shown (found by the live
+  // walk on 2026-12-02: genomics' "Share flagged high-risk" chart). So the chart is mounted again each time its box goes
+  // from no width to a width, and the layer is handed a container that exists.
+  const box = useRef<HTMLDivElement>(null);
+  const [mount, setMount] = useState(0);
+  useEffect(() => {
+    const node = box.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    let hidden = node.getBoundingClientRect().width === 0;
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 0;
+      if (width > 0 && hidden) setMount((n) => n + 1);
+      hidden = width === 0;
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <ReadoutContext.Provider value={{ el, hint, last }}>
-      <div className="chart-with-readout">
-        {children}
+      <div className="chart-with-readout" ref={box}>
+        <Fragment key={mount}>{children}</Fragment>
         <p ref={setEl} className="chart-readout" role="status" />
       </div>
     </ReadoutContext.Provider>
