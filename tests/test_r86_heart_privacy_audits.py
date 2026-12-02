@@ -126,7 +126,7 @@ def note_problems(note: str) -> list[str]:
         "false-positive rate of 0.1 percent",
         f"the pooled model, LiRA AUC {lira['pooled']['auc']:.3f} and {_pct(lira['pooled']['tpr_at_fpr_0.001'])}",
         f"LiRA AUC {lira['dp_clip_only']['auc']:.3f} with clipping alone, {lira['dp_epsilon_8']['auc']:.3f} at "
-        f"epsilon 8 and {lira['dp_epsilon_1']['auc']:.3f} at epsilon 1",
+        f"$`\\epsilon = 8`$ and {lira['dp_epsilon_1']['auc']:.3f} at $`\\epsilon = 1`$",
         f"{e1['tpr']} against {e1['bound']:.4f} at a false-positive rate of 10 percent",
         f"model inversion (Fredrikson et al.) gets {_acc(fm['model_inversion'])} percent from the FedAvg model and "
         f"{_acc(pm['model_inversion'])} from the pooled one, where answering \"male\" every time gets "

@@ -110,7 +110,9 @@ def _lb(arm: dict) -> str:
 def note_problems(note: str, record: dict) -> list[str]:
     flat = re.sub(r"\s+", " ", note)
     fh, mu, sc = record["fedheart"], record["murmur"], record["seeded_checks"]
-    want = [", ".join(f"{_lb(fh[f'epsilon_{e:g}'])} at epsilon {e:g}" for e in (8, 4, 2, 1)),
+    # The note writes the levels in the house math form (2026-12-02): the first as $`\epsilon = 8`$, the rest bare.
+    bounds = [_lb(fh[f'epsilon_{e:g}']) for e in (8, 4, 2, 1)]
+    want = [f"{bounds[0]} at $`\\epsilon = 8`$, {bounds[1]} at 4, {bounds[2]} at 2, {bounds[3]} at 1",
             f"{_lb(mu['noise_1.89138'])} against its accountant's {mu['noise_1.89138']['epsilon_accounted']:.2f}",
             f"{_lb(mu['noise_3.45294'])} against {mu['noise_3.45294']['epsilon_accounted']:.2f}",
             f"{_lb(sc['fedheart_a_sixteenth_of_the_variance'])} against the 1",
