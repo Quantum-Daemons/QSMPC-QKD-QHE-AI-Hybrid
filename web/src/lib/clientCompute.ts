@@ -1579,7 +1579,11 @@ function mpcFheRow(usecase: string | undefined, workload: string, modelSize: str
       ? `node-seal CKKS + Polytune 2PC (measured: real ${measured.conv.channels}-channel encrypted `
         + `convolution, ${measured.conv.rotations} rotations over `
         + `${measured.conv.patchesPerCiphertext} packed patches)`
-      : "node-seal CKKS + Polytune 2PC (measured per-op, scaled to the selected architecture)";
+      // Scale 1 is the model the page encrypts at its own size (finance's square network, genomics' score, medical's student
+      // on the linear workload); the generic demo's cost model, and medical's CNN when its convolution did not run, are scaled.
+      : scale === 1
+        ? "node-seal CKKS + Polytune 2PC (measured, at the encrypted model's own size)"
+        : `node-seal CKKS + Polytune 2PC (measured per-op, scaled ${r2(scale)}x to the cost model's architecture)`;
     // null propagates. Previously a failed size read became 0 and this printed "ct/pt 0" beside
     // rows carrying real ratios - an impossible value in a MEASURED column. The cost-model
     // default is NOT substituted here either: this branch is the measured one, and quietly
