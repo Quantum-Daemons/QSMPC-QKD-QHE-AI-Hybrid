@@ -463,9 +463,13 @@ def test_the_masking_claim_names_the_linear_stage_and_the_one_exception() -> Non
 def test_the_seal_residual_risk_carries_versions_and_its_check() -> None:
     tm = _flat(_read(DOCS / "threat-model.md"))
     for needle in ("node-seal 7.0.0 (SEAL 4.1.2)", "TenSEAL 0.3.18", "bundles SEAL 4.3.3", "TenSEAL 0.3.16 (SEAL 4.1.1)",
-                   "PR #168", "7.1.0", "neither tier deserializes a SEAL object it did not create",
+                   "7.1.0", "neither tier deserializes a SEAL object it did not create",
                    "`scripts/audit_deps.sh seal`"):
         assert needle in tm, f"the SEAL residual risk lost {needle!r}"
+    # node-seal's upstream history (SEAL 4.7.2 merged by its PR #168, the unreleased 7.1.0) is told once, in the
+    # development guide, since 2026-12-02; the threat model points there.
+    assert "PR #168" in _flat(_read(DOCS / "development.md")), "node-seal's upstream history lost its PR"
+    assert "is told once, in `docs/development.md`" in tm
     script = _read(REPO / "scripts" / "audit_deps.sh")
     assert "audit_seal()" in script and "seal) audit_seal ;;" in script
     assert "all) audit_npm && audit_seal && audit_polytune && audit_python && audit_rust ;;" in script

@@ -10,7 +10,7 @@ Nat Commun 11:6084, 2020). The synthetic
 generators are an offline-CI fallback only (logged as such, never a silent substitute):
 - **Finance/AML** (demo sample): **PaySim simulator output** (Kaggle `ealaxi/paysim1`, CC-BY-SA-4.0) -> eight AML-named columns, of which the full deployment's linear surrogate reads four (amount, cross_border, night_tx, new_payee) and none built from PaySim's balance columns, which the dataset's description says must not be used for fraud detection. PaySim is a *simulator*: these are synthetic transactions from aggregated real mobile-money logs, not real transactions. The **training** corpus of the AMLworld models is IBM AMLworld HI-Small (CDLA-Sharing-1.0), 5,078,345 transactions at 1 laundering in 981; the full deployment's four-column linear surrogate is fitted on the PaySim sample, and the page's federated step trains on its rows; since F7b the page's encrypted steps score AMLworld test-window rows (below), and since 2026-11-26 the finance QCNN is an 8-qubit circuit on eight of AMLworld's 114 inputs, in place of the 4-qubit circuit on four PaySim columns. **AMLworld is synthetic too** - IBM generates it with a multi-agent virtual-world model and states "Everything is synthetic"; the NeurIPS 2023 D&B paper is titled *Realistic Synthetic Financial Transactions for Anti-Money Laundering Models*. It is used because it is calibrated to real transaction statistics and its CDLA-Sharing terms permit publishing derived weights - **not** because it is real data. No real laundering-labelled corpus under a permissive licence was found (2026-11-22): Elliptic and Elliptic2 are CC BY-NC-ND 4.0, and the one real bank set found is GPL-3.0 with differentially private PCA features (arXiv:2507.08835); [`DATA_LICENSES.md`](../DATA_LICENSES.md#7-rejected-as-not-commercial-ok) lists what was checked.
 - **Medical**: MedMNIST v2 BreastMNIST for the BreastMNIST models (CC BY 4.0 asserted by MedMNIST; the BUSI authors publish no licence - see [DATA_LICENSES.md](../DATA_LICENSES.md)), NIH ChestX-ray14 for the federated chest X-ray model (`medical_fl.cxr_fedavg`, under NIH's terms), LIDC-IDRI chest CT (TCIA, CC BY 3.0) for the 3D nodule student (`medical_fl.nodule3d_square_student`; only twelve 28 mm test crops ship), unlabelled breast ultrasound under CC BY 4.0 (BUS-UCLM, BUSI_WHU, Rodrigues 2017 and BUS-BRA's patients at even positions) beside BreastMNIST's training images for the client encoder (`medical_fl.encoder_square_head`; no image of theirs ships), UCI Heart Disease for the four-hospital federation and its differential-privacy arm, PhysioNet/CinC 2016 and CirCor for the heart-sound cards, BreastMNIST also for the full deployment's CNN path (`benchmark.medical_cnn`; PneumoniaMNIST until Round 86), Wisconsin breast-cancer (bundled demo sample; UCI, CC BY 4.0 - attribution required). MedMNIST states that its data "is NOT intended for clinical use", and nothing here is either.
-- **Genomics**: **real 1000 Genomes** phase-3 genotypes, read through the Ensembl REST API (open *access*, but IGSR attaches **no licence instrument**: "rights claimed on pieces of data vary"; cite The 1000 Genomes Project Consortium, Nature 526:68-74, 2015) + the **real PGS-Catalog** PGS000783 weights (Kachuri et al., Nat Commun 11:6084, 2020, **CC BY 3.0 IGO**; since Round 86's batch 6, on the owner's choice of 2026-11-26, in place of PGS000072, whose 162 variants they re-weight by $`\beta / \mathrm{SE}`$; 158 of the 162 variants have a 1000 Genomes genotype and are scored, the other 4 are left out). The weights are cleared for redistribution with credit; the genotypes are shipped as a slice under the cell budget, not under a licence. See [DATA_LICENSES.md](../DATA_LICENSES.md).
+- **Genomics**: **real 1000 Genomes** phase-3 genotypes, read through the Ensembl REST API (open *access*, but IGSR attaches **no licence instrument**: "rights claimed on pieces of data vary"; cite The 1000 Genomes Project Consortium, Nature 526:68-74, 2015) + the **real PGS-Catalog** PGS000783 weights (Kachuri et al., Nat Commun 11:6084, 2020, **CC BY 3.0 IGO**; since Round 86's batch 6, on the owner's choice of 2026-11-26, in place of PGS000072, re-weighting 162 of its 187 variants by $`\beta / \mathrm{SE}`$; 158 of the 162 variants have a 1000 Genomes genotype and are scored, the other 4 are left out). The weights are cleared for redistribution with credit; the genotypes are shipped as a slice under the cell budget, not under a licence. See [DATA_LICENSES.md](../DATA_LICENSES.md).
 - **Satellite**: the browser demo scores **real OPS-SAT-AD** telemetry segments (ESA OPS-SAT; Ruszczak et al., Scientific Data 2025; CC BY 4.0) since Round 84, with a demo anomaly regression fitted on 370 test-partition segments and verdicts drawn from the other 159. The **real NASA SMAP/MSL** spacecraft telemetry it served before (Telemanom; Hundman et al. 2018; NASA JPL) has **no licence granted by any provider** (checked at each source on 2026-10-30), so it is neither served nor kept in the repository; the full deployment's CKKS telemetry stage scores one of the same OPS-SAT-AD segments per run, with the same demo regression as the browser ([which pages encrypt](#which-pages-encrypt)). Telemanom's `LICENSE.txt` is a Caltech copyright assertion covering the *code*; the Kaggle mirror is labelled "Data files (c) Original Authors". 17 U.S.C. 105 removes US copyright only, covers works of federal employees (JPL staff are Caltech employees), and is not a grant. Bundled demo sample only - the satellite forecaster and its student are trained on ESA-ADB (CC BY 3.0 IGO), and the segment classifier and its student on OPS-SAT-AD. See [DATA_LICENSES.md](../DATA_LICENSES.md).
 - **DeFi lending**: the page's check computes Aave V3's rule, not a model. The pre-registered QCNN on its own card is fitted on Aave v3 borrows on Polygon from Spadea and Seneviratne's *From Risk to Rescue* dataset (Figshare, doi:10.6084/m9.figshare.31058368.v1, CC BY 4.0); 4,096 test-window borrows ship, each reduced to its eight inputs and a label computed here, with no account, transaction or other identifier. See [DATA_LICENSES.md](../DATA_LICENSES.md).
 - **Telecom/defense**: synthetic QKD-attack telemetry for the QKD-layer detectors, and real 5G-NIDD traffic (CC BY 4.0) for `telecom_ids.nidd`. The class list comes from the literature; the signature values are this project's own illustrative design and are not fitted to any measurement (no public real capture of **QKD-layer** attacks was found: arXiv:2508.12749 reports anomalies recorded on an experimental receiver and states no data release).
@@ -128,7 +128,7 @@ Measured in Node on the shipped weights (`npm run check:qcnn-ckks`, the module t
 
 **The satellite circuits** (Round 86, pre-registered in `references/satellite-qcnn-tn-preregistration.md`; `docs/measurements/satellite-qcnn-2026-11-24.json`) are scored on the benchmarks' own splits by average precision, five seeds each. OPS-SAT-AD, eight of nineteen features: QCNN $`0.931 \pm 0.003`$, logistic regression on the same inputs 0.881, the same estimator on the circuit's 6,561 products 0.943. ESA-ADB Mission1, 64-step windows of channels 41-46: $`0.864 \pm 0.006`$, 0.857 and 0.892. The surrogate leads on both. Their tree network also runs under CKKS one row a slot (`clientQcnnTreeCkks.ts`; N = 16384, 360 bits): on all 115,064 ESA-ADB test windows the largest readout error was $`8.5 \times 10^{-8}`$ with no decision changed, at 0.28 ms and 3.8 kB a row on node, against 164 ms and 787 kB a row for the per-row form above (`docs/measurements/satellite-qcnn-tree-ckks-2026-11-24.json`).
 
-The classical comparators are level or ahead on medical and telecom, which matches Bowles, Ahmed and Schuld (arXiv:2403.07059). On finance the shipped circuit is ahead of both, but it is seed 6 of twenty, the rule's pick on validation average precision: over its twenty seeds the circuit scores test average precision $`0.253 \pm 0.090`$, below logistic regression on the same encoded inputs at 0.370 ([the pre-registered comparison](#the-finance-qcnn-on-amlworld-pre-registered-and-on-the-page-since-round-86s-batch-6)). Nothing here claims a quantum advantage. The circuit diagram on each of those pages (`Quantum circuits on this page`) is drawn from a recording of the circuit function, and the gates it draws are replayed against the simulator in the same check.
+Logistic regression on the same inputs is level on medical and ahead on telecom, which matches Bowles, Ahmed and Schuld (arXiv:2403.07059); on the circuit's products it is ahead on telecom and behind on medical (0.9419 against 0.9535). On finance the shipped circuit is ahead of both, but it is seed 6 of twenty, the rule's pick on validation average precision: over its twenty seeds the circuit scores test average precision $`0.253 \pm 0.090`$, below logistic regression on the same encoded inputs at 0.370 ([the pre-registered comparison](#the-finance-qcnn-on-amlworld-pre-registered-and-on-the-page-since-round-86s-batch-6)). Nothing here claims a quantum advantage. The circuit diagram on each of those pages (`Quantum circuits on this page`) is drawn from a recording of the circuit function, and the gates it draws are replayed against the simulator in the same check.
 
 **The QCNN column is re-scored in the tab** (Round 86). Until then the pages printed it from the weights file and said so. Each page now ships its circuit's test rows, `public/data/<dir>/qcnn_heldout.json`: the last 15 percent of the trainer's seed-0 shuffle, in raw units, written by `scripts/data/build_qcnn_heldout.py` only after the trainer's own circuit reproduces every recorded figure from them. Finance's, since 2026-11-26, are the 8,192 AMLworld test-window transactions `finance/student_heldout.json` ships, a draw enriched to 2 percent laundering on which the circuit never trained or chose a checkpoint or threshold, written with the trainer's figures on them by `scripts/export_finance_qcnn_amlworld.py`, since the whole test window (1,523,504 transactions) is too large to ship. A run with a QCNN selected, and the `Re-score on the held-out rows` button in the circuit card, run the page's circuit over every row and compute the same metric: medical 0.9535 over 86 rows, finance 0.5304 over 8,192, telecom 0.9444 over 480 (and 0.9679 at 7 wires), each equal to the record (medical and telecom in about 10 to 170 ms; finance's 600 PaySim rows took 7 ms before 2026-11-26, and no time is recorded for its 8,192). `npm run check:qcnn-rescore` asserts the equality for every served artifact and that one flipped label breaks it. The logistic-regression columns are still read from the weights files.
 
@@ -201,12 +201,12 @@ and the same on every run. "MPC-non-linear" is the protocol's time on the partie
 parties standing between requests would not, so that time is left out of the latency and reported as
 `mpc_session_overhead_ms`. Loopback has no network delay, so a LAN or WAN adds a round trip per
 communication round. Each row's `view_statistical_distance_max` bounds what the key holder's whole
-view of one inference gives away, and `mask_statistical_distance_max` ($`9 \times 10^{-8}`$ or less in the rows
-recorded before Round 84) covers only the values that enter and leave the MPC through slot 0; what
+view of one inference gives away, and `mask_statistical_distance_max` ($`3.8 \times 10^{-8}`$ at the lightweight size and $`9.0 \times 10^{-8}`$
+at the medium one, in the rows of 2026-11-06) covers only the values that enter and leave the MPC through slot 0; what
 the masking hides is in [the threat model's table](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment),
 and what the bounds cover in [`architecture.md`](architecture.md#where-the-non-linear-half-goes-and-why-that-choice-is-a-security-decision).
-Masking every slot adds about 3.2 ms per linear output to the 3.6 ms dot product, so an FHE-linear
-latency recorded before Round 84 is lower than a run gives now.
+Masking every slot adds about 3.2 ms per linear output to TenSEAL's 3.6 ms dot product
+(`src/qsh/mpc/secret_inference.py`); the rows of 2026-11-06 were measured with every slot masked.
 
 The ct/pt column, and the dash in its QSMPC-FHE cell, are explained under
 [What ct/pt measures](#what-ctpt-measures) below.
@@ -317,8 +317,8 @@ visible number.
   real protocol with notional parties, simulated, or simulated with a seeded pad. The simulated QKD link
   is drawn off the key path, because nothing it produces reaches the browser's session key.
 - **Value** - the novelty sentence first, then a regulatory clock (a timeline by jurisdiction and a
-  table) in which every date carries who it binds and how firm it is: requirement, proposed rule,
-  draft, company target, deferred, or passed.
+  table) in which every date carries who it binds and how firm it is, in the page's labels: in force,
+  requirement, ordered, announced, draft, target, deferred, or passed.
 - **Validations** - the PQC primitives; the simulated BB84 channel with a sweep of QBER and secure bits
   against the eavesdropper fraction; the MCP agent call; a secure argmax over a shaped network under two garbled-circuit engines, measured; the CBOM of the cryptography the project calls, read against NIST IR 8547 on a date the reader picks; and handshakes of the network layer's kinds,
   keyed with the page's own material and computed in the tab:
@@ -373,7 +373,8 @@ and its prevalence is not; $`\mu`$ is the window's own, 2,321 of 1,523,504 (0.15
 estimator of Pfeiffer and Gail (2020, eq. 11). The score passes through the record's Platt map first, and the
 threshold range, 0.002 to 0.05, is the use case's decision context in the config, shared with the BFV scorecard's
 fit. Measured on 2026-11-11 against the whole window with the published graph, and again on 2026-11-12 and on 2026-11-13 at the
-pins its republishes moved (the record is the last, at `b74d16f`), with the same figures, per 10,000 transactions
+pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; three README-only republishes since
+then moved its pin, to `9660ce8` on 2026-11-29, with every file it reads unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 
 | $`t`$ | whole window | the page's sample, pointwise 95% | weighted by the sample's 2.0% | treat-all |
@@ -445,7 +446,11 @@ layer over its 512 pooled features; the telecom student; on the telecom page's 5
 end under set B on the 2,048 test flows its file carries (below); the full 158-variant genomics
 score; on finance, since F7b, the square network end to end on an AMLworld test-window transaction and on the 8,192
 shipped test-window rows for its agreement figure (below), and the published MLP and the compact GNN on one held-out
-transaction each, their ReLUs and argmax in garbled circuits; on the lending page, each check's margin; and, where a trained QCNN is chosen under CKKS, its input as a linear form. What each step hides, in either tier, is in
+transaction each, their ReLUs and argmax in garbled circuits; on the lending page, each check's margin; on the
+satellite page, the trained QCNN's tree network for whichever benchmark the visitor picks, over the rows its file ships,
+one row a slot, in a Web Worker (`clientQcnnTreeCkks.ts`); and, where a trained QCNN is chosen under CKKS, its input as a linear form. BFV runs in one
+place: the medical page's noise-budget meter squares a ciphertext it makes itself (`web/src/lib/bfvMeter.ts`,
+$`N = 8192`$, a 202-bit modulus), and encrypts nothing of the visitor's. What each step hides, in either tier, is in
 [the threat model's table](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment).
 
 #### The fully encrypted square student
@@ -588,7 +593,9 @@ clip) and is not part of the pre-registration. On the page:
 - the pipeline's transaction is an AMLworld test-window row, not a PaySim row: the network evaluates it under CKKS in a
   Web Worker (a block of its own, about 17 s, since the work does not shrink with the rows), the garbled-circuit argmax
   runs over its decrypted logits, and the SHAP bars are its exact quadratic Shapley values
-  (`web/src/lib/quadraticShap.ts`, held to the definition by brute force in `tests/test_explainability.py`). The finance
+  (`web/src/lib/quadraticShap.ts`, equal to its Python mirror on the page's network in
+  `tests/test_r86_quadratic_shap_in_node.py`, the mirror held to the definition by brute force in
+  `tests/test_explainability.py`). The finance
   QCNN reads the same transaction at its eight inputs since Round 86's batch 6 (a PaySim transaction of its own until
   then, in PaySim's four columns), and the run says so;
 - the accuracy-against-cost plot prices the network's batch in place of the linear student's.
@@ -898,7 +905,7 @@ epoch kept, 199).
 On the owner's choices of 2026-11-30, frozen after the owner read it
 ([`references/medical-encoder-head-second-preregistration.md`](../references/medical-encoder-head-second-preregistration.md);
 `scripts/check_medical_encoder_head_second.py`; `docs/measurements/medical-encoder-head-second-2026-11-30.json`). The
-arms are judged on the 104 test images without a near-duplicate (36 malignant; the next section). Criterion 1 needs
+arms are judged on the 104 test images without a near-duplicate (36 malignant; [BreastMNIST's test images with a near-duplicate among the seen images](#breastmnists-test-images-with-a-near-duplicate-among-the-seen-images-round-86-batch-19)). Criterion 1 needs
 two things against the refitted square student: a mean over five seeds of at least its mean plus one Hanley and McNeil
 standard error ($`0.8393 + 0.0448 = 0.8841`$), and a one-sided paired DeLong test of the exported seeds rejected by
 Holm's procedure at 0.05 over the four arms. Two fixes to the script came before any arm was fitted: the control scored
@@ -923,8 +930,8 @@ $`10^{-4}`$ of its graph's ($`8.3 \times 10^{-5}`$; $`1.2 \times 10^{-2}`$ with 
   - In a fresh worker, onnxruntime-web on one thread, over the 156 test images, R1b takes 4.2 s and 0.105 GB under A2
     and 7.5 s and 0.217 GB under B, from a 4.7 MB encoder; R1a takes 1.6 s; R2's 44.7 MB encoder 13.1 s and 25.2 s.
 - **The page's choice by the pre-registered rule is R1b**, the passing arm of the higher mean validation AUC (0.9612
-  against R1a's 0.9584). On the owner's choice of 2026-11-30 it goes to the Hub, privately first, and to the medical
-  page, labelled a teacher-guided encoder; R1a is reported only.
+  against R1a's 0.9584). On the owner's choice of 2026-11-30 it went to the Hub, staged privately and public since that
+  day, and to the medical page, labelled a teacher-guided encoder; R1a is reported only.
 
 #### R1b on two sites it was not trained on, pre-registered (Round 86, batch 21)
 
@@ -956,8 +963,8 @@ the file the pre-registration names.
 
 - **E1 holds at BUS-BRA and not at BrEaST.** The direction is the one the pre-registration expected, and the reason is
   likely the one it gave [inference]: the encoder had seen BUS-BRA's other patients without labels. At the site it never
-  saw, R1b scores below the control and near chance, as the teacher does. Its BreastMNIST accuracy (0.9091 on the judging
-  set) does not carry to a site it never saw. The page's other BreastMNIST models had already scored 0.59 to 0.66 at
+  saw, R1b scores below the control and near chance, as the teacher does. Its BreastMNIST AUC (0.9091, the five seeds'
+  mean on the judging set) does not carry to a site it never saw. The page's other BreastMNIST models had already scored 0.59 to 0.66 at
   BUS-BRA and 0.49 to 0.63 at BrEaST.
 - **The crops, described only**: R1b scores 0.506 at BUS-BRA (control 0.555) and 0.559 at BrEaST (control 0.627), below
   the control at both sites.
@@ -981,8 +988,9 @@ ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use:
   another training image above the threshold.
 - Without the 52, the teacher scores 0.9134 (0.9146 on all 156) and the page's square student 0.8219 (0.8198): the
   duplicates do not inflate these figures materially.
-- The 104 test images left (36 malignant) are the judging set of the next pre-registration, on the owner's choice of
-  2026-11-30.
+- The 104 test images left (36 malignant) are the judging set of
+  [the four client encoders' pre-registration](#four-client-encoders-against-the-square-student-judged-without-near-duplicates-round-86-batch-19),
+  on the owner's choice of 2026-11-30.
 
 #### Four checks against outside data, pre-registered (Round 86, batch 12)
 
@@ -1064,7 +1072,7 @@ As run on 2026-11-28:
   its attack scored as the most normal traffic, the teacher's 0.65), where a third of the day's normal flows also pass
   the threshold. The days are small, 264 to 486 flows, and the intervals are in the record.
 
-Three follow-ups ran the same day, each pre-registered and frozen before any of its figures, on the owner's choices of
+Two follow-ups ran the same day, each pre-registered and frozen before any of its figures, on the owner's choices of
 2026-11-28 after these results:
 
 - **BreastMNIST models on a second site, framed on the lesion and adapted without labels**
@@ -1132,7 +1140,7 @@ fitted on its data:
   attack packet in the nine benign-only captures, and 9,800 to 19,994 attack PFCP packets in each mixed one. Fitted on
   eight benign captures with no address or port among the inputs, kNN on message structure alone scores AUC 0.996 to
   0.999 (0.995 to 0.998 before the AUC tie correction below) on the four unseen mixed captures at a false-positive rate of 0.3 to 0.9 percent, finding every flood packet and
-  half of the modification and SEID-fuzzing packets; adding recent message rates finds more of those (0.73 to 0.99) at a
+  half of the modification and SEID-fuzzing packets; adding recent message rates finds more of those (0.73 to 1.00) at a
   false-positive rate of 23 to 30 percent. That message structure alone separates the floods may reflect the
   generator's own message templates rather than floods in general (an inference here, tested in batch 15 below).
 
@@ -1259,8 +1267,8 @@ Criterion 1 holds: every seed's test AUPRC is at least twice the test window's p
 $`0.029`$). At eight wires the circuit trails logistic regression on the same inputs on average and varies widely by
 seed; at four it is ahead of both comparators. The seed best on validation at eight wires is seed 3 (validation F1
 0.179, test minority F1 0.193, the best of the five, test AUPRC 0.117). Criterion 2, the page's clear contraction
-against the state vector, is checked on the seed the owner chooses to ship, and the PaySim QCNN stays on the page
-until then. For scale, not like for like: F7b's square network on all 114 inputs scores 0.500.
+against the state vector, is checked on the seed the owner chooses to ship; the PaySim QCNN stayed on the page until
+the AMLworld circuit replaced it on 2026-11-26 (below). For scale, not like for like: F7b's square network on all 114 inputs scores 0.500.
 
 That run selected each checkpoint and seed by a validation F1 at a logit of 0, a threshold the four-to-one fit sample
 sets, so the comparison that followed re-ran the circuit selected by validation average precision, over twenty seeds,
@@ -1550,11 +1558,11 @@ not something the demo does: the browser simulates its circuits in TypeScript.
 
 Every backend gives the same $`\langle Z_0\rangle`$ to $`5.5\times10^{-7}`$, the widest being single precision. What it shows:
 
-- **At the sizes the shipped circuits use, 4 to 9 wires, the choice does not matter.** Every backend answers in a few milliseconds, so
+- **At the sizes the shipped circuits use, 4 to 8 wires, the choice does not matter.** Every backend answers in a few milliseconds, so
   `quantum_sim.device` stays `default.qubit`, which runs everywhere and trains the hybrid network by backpropagation.
 - **The GPU pays from about 18 qubits**, where `default.qubit` takes 77 ms against 3.6 ms on `lightning.gpu`, and at 20 qubits it is 200
   times faster. `qsh.quantum_device` lets a larger experiment use it without editing a module.
-- **CUDA-Q in single precision is about 10 times faster than in double from 24 qubits up** (3.1 times at 22, 14.6 at 24, 9.8 to 10.3 from 26 to 30), more than halving the memory traffic alone
+- **CUDA-Q in single precision is about 10 times faster than in double from 24 qubits up** (3.1 times at 22, 14.7 at 24, 9.8 to 10.3 from 26 to 30), more than halving the memory traffic alone
   explains. The cause is not established here.
 - **Qiskit Aer GPU 0.18.2 runs on this Blackwell GPU.** The earlier records said its wheels did not target `sm_120` and that it had no
   release since 2024; 0.18.2 was released on 2026-10-26, built on the CUDA 12 runtime, and ran these circuits.
@@ -1606,7 +1614,8 @@ one a timer reads the launch.
 ## The published graphs on WebGPU beside WASM, measured
 
 Every page with a published ONNX graph lets a visitor pick WebGPU for it (the Model backend select), and until Round 86's
-batch 8 only the medical page had that measured. Each use-case page now carries a card, "WebGPU beside WASM, on this
+batch 8 only the medical page had that measured. Each use-case page with one, four of the six (genomics and DeFi
+publish no ONNX graph), now carries a card, "WebGPU beside WASM, on this
 page's fp32 graphs" (`web/src/components/BackendCompareCard.tsx`), that runs a model's fp32 graph in the tab on WASM and
 then on WebGPU over every row of its published evaluation sample, compares every output value and each row's decision by
 the sample's own rule, and times both (`compareBackends` in `web/src/lib/onnxInference.ts`, the rule and the tolerance in
@@ -1650,7 +1659,7 @@ and of five on one row, after a first run, in milliseconds:
   the input to the GPU and the result back, which a small graph or a single row does not repay.
 - **One comparison per model, so the times are indicative.** The telecom student's WebGPU median over every row read 161 ms
   on a first comparison and 0.57 ms on a second, minutes apart; the differences and the decisions were the same both times.
-- **On the deploy** the card runs the same way; its figures are in checklist CS23.
+- **On the deploy** the card runs the same way, on the visitor's own GPU, so its times are the visitor's.
 
 ## Secret-shared matrix multiplication on the GPU, measured
 
@@ -1664,7 +1673,7 @@ time of party 0, the median of three runs (one for the CPU at 4096), each starte
 |---|---|---|---|---|
 | 128 | 0.023 s | 0.319 s | 0.07 | 1.3 MB |
 | 256 | 0.084 s | 0.318 s | 0.26 | 5.2 MB |
-| 512 | 0.616 s | 0.776 s | 0.79 | 21 MB |
+| 512 | 0.616 s | 0.775 s | 0.79 | 21 MB |
 | 1024 | 4.75 s | 0.685 s | 6.9 | 84 MB |
 | 2048 | 38.6 s | 1.98 s | 19.5 | 336 MB |
 | 4096 | 316 s | 5.75 s | 54.9 | 1,342 MB |
