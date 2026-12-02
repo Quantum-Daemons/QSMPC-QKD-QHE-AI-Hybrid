@@ -93,7 +93,7 @@
   included) and the arguments, unauthenticated, with CORS open to every origin and the port published
   on every interface; this sentence said the server was sandboxed. CORS is now off unless the operator
   names origins. Since 2026-11-22 every port the full deployment publishes binds to `127.0.0.1` unless
-  `QSH_BIND_ADDRESS` says otherwise (the web service forwards `/api/*` and `/metrics` to the API without
+  `QSH_BIND_ADDRESS` says otherwise, and the API's own port stays on loopback either way (the web service forwards `/api/*` and `/metrics` to the API without
   authentication), and the API refuses a request whose `Host` is not one of `QSH_ALLOWED_HOSTS` (400) or whose
   `Origin` names another site (403): the defence the MCP specification requires against DNS rebinding (revision
   2026-07-28, Streamable HTTP; `api/host_guard.py`). Grafana and Prometheus check neither header, so a deployment
@@ -357,7 +357,7 @@ do not address timing, which stays out of scope here.
 - ePrint 2026/2524 (GCKKS) and 2026/2675 (noise cleaning, threshold CKKS): keeping precision after flooding.
 
 **No standard requires testing for this.** The HomomorphicEncryption.org standard contains no
-testing or conformance clause and names CKKS with others as schemes that "are not described in this standard"; ISO/IEC 28033 is not published, and the part that matters here is **Part 3** - mechanisms for arithmetic on approximate numbers, i.e. CKKS - which has passed its FDIS ballot and is **under publication, stage 60.00** (read at iso.org on 2026-11-22; on 2026-11-03 it was at the ballot, stage 50.20). The other parts, read the same day: Part 1 general, its FDIS registered for formal approval, 50.00; Part 2 DIS 40.60; Part 4 under publication, 60.00; Part 5 WD 20.60. Part 1 scopes correctness out. Naming "Parts 1-4 at DIS" was imprecise in both directions: Part 3 is further along than DIS and is the CKKS part, so this claim has a shelf life of months and carries a date for that reason. Checked 2026-08-10. So this section is a
+testing or conformance clause and names CKKS with others as schemes that "are not described in this standard"; ISO/IEC 28033 is not published, and the part that matters here is **Part 3** - mechanisms for arithmetic on approximate numbers, i.e. CKKS - which has passed its FDIS ballot and is **under publication, stage 60.00** (read at iso.org on 2026-11-22; on 2026-11-03 it was at the ballot, stage 50.20). The other parts, read the same day: Part 1 general, its FDIS registered for formal approval, 50.00; Part 2 DIS 40.60; Part 4 under publication, 60.00; Part 5 WD 20.60. Part 1 scopes correctness out. Naming "Parts 1-4 at DIS" was imprecise in both directions: Part 3 is further along than DIS and is the CKKS part, so this claim has a shelf life of months and carries a date for that reason. First checked 2026-08-10; the stages above are those of 2026-11-22. So this section is a
 statement of known limitations, not a conformance gap against any published requirement.
 
 ## The medical page's federation, aggregated five ways, and its DP arm under threshold BGV
@@ -729,8 +729,9 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   either algorithm, and the MCP channel verifies only with the sender's own algorithm (the dependency table in
   [`development.md`](development.md)). `osv-scanner.toml` accepts two more, each until a date after which it stops
   being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
-  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; zod is in `prototypes/net-bench/bench` only, a measurement
-  harness outside the demo, through mpc-framework 0.3.0. **Since 2026-12-02** (the seventh research pass) it also
+  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; that zod is in `prototypes/net-bench/bench` only, a measurement
+  harness outside the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7,
+  past the fix). **Since 2026-12-02** (the seventh research pass) it also
   accepts GHSA-g36m-r6gw-cj73 in anyio 4.16.0, the newest release, with no fixed one, until 2027-03-02:
   `run_process()` and `open_process()` hand a single path-like command to the shell, and nothing here calls either
   (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an argument list). It was listed in
@@ -826,7 +827,7 @@ it carries none.
 
 | page | released | unit | mechanism | parameters |
 |---|---|---|---|---|
-| medical | the model of the record-level arm, beside FedAvg's | one patient, added or removed | full-batch gradient descent; each patient's gradient clipped to $`L_2`$ norm 1, each hospital's sum rounded to $`2^{-16}`$ with its share of discrete Gaussian noise added, inside fresh pairwise masks | 50 steps; $`\epsilon`$ = 8, 4, 2, 1; $`\delta = 10^{-6}`$ |
+| medical | the model of the record-level arm, beside FedAvg's | one patient, added or removed | full-batch gradient descent; each patient's gradient clipped to $`L_2`$ norm 1, each hospital's sum rounded to $`2^{-16}`$ with its share of discrete Gaussian noise added, inside fresh pairwise masks | 50 steps; $`\epsilon = 8, 4, 2, 1`$; $`\delta = 10^{-6}`$ |
 | genomics | the pooled allele count at one variant | one person, who moves it by at most 2 | each cohort's count in the fixed point $`1/16`$ plus its share of the noise, inside the secure sum | $`\epsilon`$ chosen on the page from 0.5 to 8; $`\delta = 10^{-5}`$ |
 | finance | the count of accounts the two banks share, as it would be published | one account, which moves it by at most 1 | one party adds $`\mathcal{N}_{\mathbb{Z}}(0, V)`$ to the count once, clamped at 0 | $`\epsilon = 1`$; $`\delta = 10^{-8}`$; $`V = 30`$ |
 

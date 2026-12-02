@@ -24,7 +24,7 @@ from the box itself, and `--return-to-main` re-reads the branch afterwards rathe
 checkout. The box is read through a resolve pinned to its own address (the one ssh connects to, or
 `QSH_DEMO_ADDRESS`), and the name as DNS resolves it is reported beside it, as a note when another
 machine answers it: during a move between hosts the name can reach a different machine, and a pass
-read through DNS alone would describe that machine (checklist DP18, 2026-11-19). Connection details
+read through DNS alone would describe that machine (found during the move of 2026-11-19). Connection details
 come from `QSH_DEMO_SSH`, `QSH_DEMO_DIR`, `QSH_DEMO_URL`, `PROXY_NETWORK` and, optionally, `QSH_DEMO_KEY`,
 `QSH_DEMO_ADDRESS` and `QSH_WALKTHROUGH_ORIGIN` in the environment - the script is tracked, so it carries none of them.
 
@@ -150,8 +150,8 @@ second name for the same box, not recorded here), and the container splits the t
 - unset (the default), nothing changes: the walkthrough is at `/walkthrough/` on the app's origin.
 
 The name must reach the same container before the setting is useful: DNS for it, and on a box behind a front proxy, a
-site for it that proxies to the container like the app's name (on the demo, the host's `deploy/caddy.d/` holds one,
-added 2026-11-20, with the same treatment as the app's: no `Server` header, the isolation headers). `scripts/deploy_demo.sh`
+site for it that proxies to the container like the app's name (the demo's front proxy has one, added 2026-11-20, with
+the same treatment as the app's: no `Server` header, the isolation headers). `scripts/deploy_demo.sh`
 passes the setting to compose and, when it is set, reads the walkthrough's name through the same pinned resolve: its root
 under the walkthrough's policy with no Report-Only candidate, an app page there a 404, and the app's `/walkthrough/` a 301
 to it. GitHub CI and `scripts/ci_local.sh` step 8b walk the site with the walkthrough on `http://127.0.0.1:4183`, a second

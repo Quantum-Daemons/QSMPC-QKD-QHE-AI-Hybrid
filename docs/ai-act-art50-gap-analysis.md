@@ -120,7 +120,7 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   2.2-only entry lists `txt`. A JSON file is not a format C2PA binds, so this is no route for the panel's
   download today. Read 2026-11-03.
 
-## Open question for the operator
+## When the demo was placed on the market (the operator's question, answered 2026-11-24)
 
 Article 111(4) grants until **2 December 2026** only to systems "placed on the market before
 2 August 2026". Whether this demo was placed on the market or put into service before that date is a

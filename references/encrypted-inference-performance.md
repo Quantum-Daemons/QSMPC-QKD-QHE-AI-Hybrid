@@ -96,7 +96,7 @@ Measured with the scopes separated, medical page, one run:
 | published student, dense layers | 136 | 421.40 | 490.23 | **86%** |
 | published student, total | 152 | 489.21 | 586.83 | 83% |
 
-The two stages sum to the total exactly - 96.60 + 490.23 = 586.83 - so nothing is unattributed.
+The two stages sum to the total exactly, $`96.60 + 490.23 = 586.83`$, so nothing is unattributed.
 
 Since Round 84 (2026-10-31) the dense layers are packed one ciphertext per layer: 12 rotations instead of 136,
 and the student 28 instead of 152. Measured in Chrome on the deployed demo (2026-11-01, the environment
@@ -205,7 +205,8 @@ separated".
 Each figure is dated with the MPC engine that produced it. Round 38 measured the first two with
 emp-wasm as the in-tab MPC engine. Round 65 replaced it with Polytune, which took the medical
 secret-shared stage from 690 to 730 ms to 139.17 ms (`docs/deliverable-verification.md`, Round 65),
-and the last two are that build's. None has been re-measured in a browser since:
+and the next two are that build's. Those four have not been re-measured in a browser since; the last row is
+finance's square network, which replaced its linear student in the browser on 2026-11-25 (F7b):
 
 | use case | measured encrypted inference | MPC engine, when measured | at most 10 s (the code's test) |
 |---|---|---|---|
@@ -213,9 +214,11 @@ and the last two are that build's. None has been re-measured in a browser since:
 | medical | 1,269 ms (convolution 84.35 ms, the student's dense layers 506.69 ms) | emp-wasm, Round 38 | yes |
 | finance | about 0.13 s (the secret-shared stage 116.59 ms) | Polytune, Round 65; the 0.13 s recorded 2026-10-30 | yes, and below the window's assumed lower end |
 | medical | 742.66 ms (the secret-shared stage 139.17 ms) | Polytune, Round 65 | yes |
+| finance | about 17 s: the square network end to end on one row, a block of 4,096 slots of its own (17.04 to 17.37 s over three runs under set A2, `docs/measurements/finance-square-student-page-2026-11-25.json`) | Polytune, F7b, 2026-11-25 | no |
 
-All four pass the 10 s test with room. A run under 1 s, as both are on Polytune, sits below the
-assumed window rather than inside it, which is not a failure. The page reports the verdict rather
+The first four pass the 10 s test with room; finance's square network does not, and its run says so. A run under
+1 s, as both Polytune rows of Round 65 are, sits below the assumed window rather than inside it, which is not a
+failure. The page reports the verdict rather
 than leaving two numbers for a reader to compare, and a page whose run exceeds 10 s will say so.
 
 ## One-time cost a visitor feels
@@ -233,9 +236,10 @@ It is not noise; the two sessions were. That cost is the main reason the 16384 e
 
 ## What is not claimed
 
-No accuracy comparison appears here. Every published model in this project already carries a cited
-baseline and ceiling in its `MetricSpec` and is re-scored row by row in the visitor's browser against
-a recorded figure with a stated tolerance and a loud failure. Repeating that here would duplicate a
+No accuracy comparison appears here. A published model's `MetricSpec` carries its cited baseline and ceiling where
+one exists (13 of the 21 published models have both; telecom's four have neither, the 3D nodule student neither, and
+the chest X-ray model and the two ESA-ADB models no ceiling), and every published model is re-scored row by row in the
+visitor's browser against a recorded figure with a stated tolerance and a loud failure. Repeating that here would duplicate a
 check that already runs.
 
 No total-latency comparison against GPU encrypted inference appears here either, and that is

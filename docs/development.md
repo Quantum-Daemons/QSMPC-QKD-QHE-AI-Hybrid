@@ -46,8 +46,8 @@ Qiskit Aer GPU 0.18.2 all run on it; `quantum_sim.device` chooses the Python tie
 Target box: **AlmaLinux 9.8, i5-13600K, 128 GB DDR5, NVIDIA RTX PRO 6000 Blackwell 96 GB**. Read
 2026-11-22: kernel 5.14.0-687.66.2, Python 3.12.15, gcc 11.5, cmake 3.31, Node 22.23, Docker 29.9,
 `torch 2.13.0+cu130` with `cuda.is_available() == True`, nvcc 13.5.37, driver 620.70.06
-(CUDA 13 wheels require 580.65.06 or newer on Linux). A GPU figure elsewhere in this repository dated before
-then ran on AlmaLinux 9.7, nvcc 13.0.88 and driver 580.105.08. CUDA 13.0 became a **stable** PyTorch build target in 2.11, so this
+(CUDA 13 wheels require 580.65.06 or newer on Linux). The GPU records from 2026-11-06 on name driver 620.70.06 on
+AlmaLinux 9.8; a GPU figure dated before 2026-11-04 ran on AlmaLinux 9.7, nvcc 13.0.88 and driver 580.105.08. CUDA 13.0 became a **stable** PyTorch build target in 2.11, so this
 box is no longer on a leading edge - the capability is verified by launching a real kernel and
 checking that `get_arch_list()` contains the device's `sm_120`, rather than by trusting a version
 string here.
@@ -115,7 +115,7 @@ Since Round 86 the same script also runs the image's Go stage, which builds the 
 uses the official `golang:1.27.4-bookworm` image pinned by digest, verifies the module checksums (`go mod verify`),
 runs `go vet` and the module's `go test` (threshold BGV exact, each CKKS setting within its bound, every setting clear
 of the Gaussian-sampler defect reported as tuneinsight/lattigo#596), builds it with `GOOS=js GOARCH=wasm`, copies
-Go's `wasm_exec.js` beside it into `web/public/wasm/qsh_fedthresh/`, and writes the notices for the ten Go modules
+Go's `wasm_exec.js` beside it into `web/public/wasm/qsh_fedthresh/`, and writes the notices for the nine Go modules
 and Go itself compiled into it to `web/public/licenses/qsh-fedthresh.txt`, failing on a licence outside Apache-2.0,
 BSD, ISC or MIT. Both outputs are gitignored. `npm run check:fed-agg` then runs the comparison in Node against them.
 
@@ -129,8 +129,9 @@ sudo dnf install rust-std-static-wasm32-unknown-unknown
 cargo install --locked wasm-pack
 ```
 
-Polytune needs Rust 1.89 and this box's system Rust is 1.88, which is why the build uses the
-container. The measurements that led to the module are in `prototypes/polytune-argmax/` (in one tab)
+Polytune needs Rust 1.89 or newer. This box's system Rust (1.92.0, read 2026-12-02) would build it, but the build
+uses the container's toolchain, `rust:1.99.1-bookworm` pinned by digest in `docker/Dockerfile.web`, so the module
+does not depend on the machine that builds it. The measurements that led to the module are in `prototypes/polytune-argmax/` (in one tab)
 and `prototypes/net-bench/` (between two tabs over netem-shaped TCP).
 
 ### Dependency advisories
@@ -144,16 +145,14 @@ bash scripts/audit_deps.sh
 
 - `web/`: `npm audit` at the lowest level, development tooling included. An advisory fails the check unless
   `scripts/npm_audit_ignore.json` lets it through with its reason, the packages it may be reported through, what
-  reopens it and a last day, which `scripts/npm_audit_filter.mjs` checks. None is let through now. The only entry so
-  far, GHSA-fc5q-39xc-vjpf (CVE-2026-112366), a disputed ReDoS in picomatch through 4.0.7 that reaches this project
-  only through vite's build tooling, was let through from 2026-11-18 and removed on 2026-11-19, after GitHub withdrew
-  the advisory on 2026-11-18; `npm audit` has reported nothing since. Were it published again, the audit would fail
-  until it is reviewed again.
+  reopens it and a last day, which `scripts/npm_audit_filter.mjs` checks. None is let through now; the only entry so
+  far, a disputed picomatch advisory let through for a day in November 2026, is told in
+  [the threat model's residual risks](threat-model.md#residual-risk--honest-limitations).
 - `wasm/qsh-mpc/`: cargo-deny 0.20.2, run in the same pinned Rust image as the build. Every RustSec
   advisory fails the check (vulnerability, unsound, unmaintained or yanked) unless
   `wasm/qsh-mpc/deny.toml` ignores it with a reason. Only crates.io and the pinned Polytune repository
-  may supply crates. One advisory is ignored: RUSTSEC-2025-0141, which says bincode 2.0.1 (pulled by
-  Polytune) is unmaintained. That advisory reports no vulnerability, and there is no safe upgrade.
+  may supply crates. One advisory is ignored, RUSTSEC-2025-0141 (bincode 2.0.1 through Polytune, unmaintained),
+  for the reason the maintenance rule below records.
 
 `bash scripts/audit_deps.sh npm` runs only the npm check, and `bash scripts/audit_deps.sh rust` only the
 Rust one. The Rust check needs Docker, and caches cargo-deny in `wasm/qsh-mpc/.cargo-home/`. GitHub
@@ -238,9 +237,12 @@ not part of the demo, through mpc-framework 0.3.0, which requires zod 3 (the fix
 **12 months**, and an advisory with no fix fails a dependency at any age. The window is wide so that a stable cryptographic
 library with few releases is not refused for being finished. Commercial use must be allowed.
 
-**One recorded exception (the owner's choice, 2026-11-08).** `RUSTSEC-2025-0141`: bincode 2.0.1, reached through Polytune, is
-unmaintained. No vulnerability is reported against it and no fixed version exists, so `wasm/qsh-mpc/deny.toml` ignores that one id. Reopens if a
+**Recorded exceptions.** The one to the maintenance window (the owner's choice, 2026-11-08) is `RUSTSEC-2025-0141`: bincode
+2.0.1, reached through Polytune, is unmaintained. No vulnerability is reported against it and no fixed version exists, so `wasm/qsh-mpc/deny.toml` ignores that one id. Reopens if a
 vulnerability is reported against bincode 2.x, or if Polytune changes the dependency; `.github/workflows/audit.yml` runs `cargo deny` on a schedule.
+The advisories with no released fix that are accepted against the rule's second half (zod 3.25.76 in a prototype outside
+the demo, anyio 4.16.0, and two liboqs 0.16.0 verifiers nothing registers) are listed, each with its reason and a date,
+in [the threat model](threat-model.md#residual-risk--honest-limitations) and `osv-scanner.toml`.
 
 **The GPU tier's licences and the published timings (read 2026-11-08; a reading of the texts, not legal advice).** The cuQuantum SDK's "NVIDIA SOFTWARE LICENSE (version
 August 18, 2021)", the CUDA Toolkit EULA and cuTensorNet's shipped LICENSE contain no clause on benchmarks or on publishing results, and CUDA-Q is Apache-2.0, so
@@ -273,7 +275,7 @@ library through its published package does not require vendoring its source tree
 | `qiskit` / `qiskit-aer` | circuit authoring + state-vector simulation | pip | Apache-2.0 | 2.6.2, 2026-11-05 / 0.18.2, 2026-10-26 |
 
 The last column is the version `requirements.lock` pins and the date PyPI gives for that release, read 2026-11-10; each is the newest on PyPI that day, so every row
-has a release inside the last year, which checklist rows TR5 and G3 ask. A development venv can lag the lock: this machine's ran TenSEAL 0.3.16, Qiskit 2.5.1 and Qiskit Aer
+has a release inside the last year, as the maintenance rule above asks. A development venv can lag the lock: this machine's ran TenSEAL 0.3.16, Qiskit 2.5.1 and Qiskit Aer
 0.17.2 that day, while CI and the Docker image install from the lock. TenSEAL 0.3.18's notes name no SEAL bump after 0.3.17's move to 4.3.3.
 
 HEonGPU builds the GPU CKKS backend and hpmpc is vendored for the GPU MPC measurement of 2026-11-06 (`scripts/bench_hpmpc_gpu.sh`), which no stage runs; their pins,

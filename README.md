@@ -272,7 +272,7 @@ flowchart TB
   QT["Telemetry sent one way under the pre-shared key, simulated"]
   F["Nothing sent over the quantum channel: the telemetry falls back to the PQC session key"]
   T["Telemetry sent directly over the simulated quantum channel"]
-  A["Anomaly score, the published model satellite_comms.telemanom, and a CKKS check of the OPS-SAT student, in the browser; the full deployment also scores a bundled OPS-SAT-AD segment under CKKS, whatever QSDC did"]
+  A["Anomaly score, the published model satellite_comms.telemanom, CKKS checks of both published students and the trained QCNN's tree network under CKKS, in the browser; the full deployment also scores a bundled OPS-SAT-AD segment under CKKS, whatever QSDC did"]
   X["Explainability: exact linear SHAP, signed"]
   C["QSMPC-FHE comparison: untrained QOTP and Clifford+T circuit, T-gates counted"]
   S["Result signed with ML-DSA-65"]
@@ -331,6 +331,7 @@ flowchart LR
   U --- G["Genomics"]
   U --- T["Telecom / Defense"]
   U --- ST["Satellite: Downlink and Network tabs"]
+  U --- DL["DeFi lending"]
 ```
 
 | Page | Route | What it shows |
@@ -464,7 +465,7 @@ wasm/          compiled to WebAssembly for the SPA: qsh-mpc (Rust, the garbled-c
                and qsh-fedthresh (Go, threshold CKKS and BGV on Lattigo)
 walkthroughs/  the Python walkthrough (a marimo notebook) and the records its build checks
 models/        the model cards, metrics.json and the Hub file hashes
-data/          the bundled demo samples: finance, genomics, satellite
+data/          the bundled demo samples (finance, genomics, satellite) and Aave V3 on-chain reads (DeFi)
 docker/        Dockerfiles, compose (full and client-only builds), Caddyfile
 monitoring/    Prometheus config and Grafana notes
 native/        the HEonGPU Python binding (GPU CKKS, full deployment)

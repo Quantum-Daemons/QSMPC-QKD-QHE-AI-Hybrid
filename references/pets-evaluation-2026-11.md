@@ -57,7 +57,7 @@ third party's system.
   cross-check of this repository's own accountant.
 - **Repeated queries.** Each DP release on a page was accounted per run, and reruns in one tab were not composed. From
   2026-11-23 the tab keeps a ledger of its releases (`web/src/lib/dpLedger.ts`) and each DP card shows the tab's total
-  beside the run's own, rho added across releases (Bun and Steinke, TCC 2016); `tests/test_r86_dp_ledger.py` holds it
+  beside the run's own, $`\rho`$ added across releases (Bun and Steinke, TCC 2016); `tests/test_r86_dp_ledger.py` holds it
   to `qsh.ai.dp` and checks that every release the page makes is recorded.
 - **Inversion and the decryption surface: covered.** The pages return decrypted scores to the party that owns the
   input, and the weights are published, so extraction gains nothing. The surface that matters is a decryption, or the
@@ -84,7 +84,7 @@ the weights are published, and the federations aggregate updates.
   on the GPU.
 - **DP-trained models.** Hayes, Mahloujifar and Balle, *Bounding Training Data Reconstruction in DP-SGD* (NeurIPS 2023,
   arXiv:2302.07225), and a k-candidate canary game run in one training run (Mahloujifar, Melis and Chaudhuri, *Auditing
-  f-Differential Privacy in One Run*, ICML 2025, arXiv:2410.22235), reported beside the 1/k baseline and the bound that
+  f-Differential Privacy in One Run*, ICML 2025, arXiv:2410.22235), reported beside the $`1/k`$ baseline and the bound that
   riskcal (MIT) computes after Kulynych et al. (NeurIPS 2025, arXiv:2507.06969).
 - **Attribute inference on the tabular heart data**, reported as success over an imputation baseline, because earlier
   attacks did no better than imputing (Jayaraman and Evans, *Are Attribute Inference Attacks Just Imputation?*, CCS
@@ -125,7 +125,7 @@ On the owner's choices of 2026-11-22 (the CPU phase first; GPU jobs asked one by
 - **Membership inference, the heart federation** (`mia-fedheart-2026-11-23.json`, 64 shadow federations through the
   page's Python twin; the script's FedAvg, pooled and DP arms give the twin's weights exactly): FedAvg, LiRA AUC 0.504
   and 0.21 percent at a false-positive rate of 0.1 percent; the pooled model, LiRA AUC 0.541 and 0.36 percent; the
-  record-level DP federation, LiRA AUC 0.548 with clipping alone, 0.544 at epsilon 8 and 0.507 at epsilon 1. RMIA
+  record-level DP federation, LiRA AUC 0.548 with clipping alone, 0.544 at $`\epsilon = 8`$ and 0.507 at $`\epsilon = 1`$. RMIA
   matches ML Privacy Meter's exactly for every arm. At epsilon 1 every measured rate is under the guarantee's bound,
   $`e^{\epsilon} \cdot \mathrm{FPR} + \delta`$ for a false-positive rate $`\mathrm{FPR}`$: 0.0977 against 0.2718 at a
   false-positive rate of 10 percent. At epsilon 8 that bound is above 1 at these rates, so no attack could test it there.
@@ -140,8 +140,8 @@ On the owner's choices of 2026-11-22 (the CPU phase first; GPU jobs asked one by
   arXiv:2305.08846, Corollary 5.4 and their Appendix D's search), implemented here and checked against the four values
   that appendix prints. The canaries are gradients, one per coordinate, seen by an adversary who observes every release
   and knows every other contribution, the strongest setting the paper audits. The heart federation's DP rows, 14,000
-  canaries over 1,000 runs, give lower bounds of 2.99 at epsilon 8, 1.76 at epsilon 4, 0.74 at epsilon 2, 0.37 at
-  epsilon 1 (each truncated, never rounded up). The murmur study's DP-SGD, 5,160 canaries, gives 1.97 against its accountant's 5.66 at noise multiplier
+  canaries over 1,000 runs, give lower bounds of 2.99 at $`\epsilon = 8`$, 1.76 at 4, 0.74 at 2, 0.37 at
+  1 (each truncated, never rounded up). The murmur study's DP-SGD, 5,160 canaries, gives 1.97 against its accountant's 5.66 at noise multiplier
   1.89138, and 1.11 against 2.61 at 3.45294. Every arm is under its accountant's epsilon. Both seeded bugs are caught:
   the federation with a sixteenth of the variance gives 2.20 against the 1 its accountant states, and DP-SGD with
   every person in every step gives 6.17 against 5.66. A bound under the accountant's epsilon is consistent with the
@@ -174,17 +174,17 @@ On the owner's choices of 2026-11-22 (the CPU phase first; GPU jobs asked one by
   *Auditing f-Differential Privacy in One Run* (ICML 2025, arXiv:2410.22235), Theorem 3.1 and Algorithm 3 as the
   paper's appendix code, reimplemented and checked on an idealised Gaussian game, where its bound never passed the
   true $`\mu`$; Gaussian-DP hypotheses, rejected at 95 percent. Each slot holds one of k canaries and the adversary
-  names it or abstains. With k = 2 (adding or removing a canary, the canaries of the earlier one-run audit) the heart
+  names it or abstains. With $`k = 2`$ (adding or removing a canary, the canaries of the earlier one-run audit) the heart
   federation's lower bounds are $`\mu`$ 0.974, 0.442, 0.243 and 0.127 against its accountant's 1.451, 0.789, 0.420
-  and 0.221 at epsilon 8, 4, 2 and 1; with k = 7 one-hot canaries, where a slot's change swaps one record for another,
+  and 0.221 at $`\epsilon = 8, 4, 2, 1`$; with $`k = 7`$ one-hot canaries, where a slot's change swaps one record for another,
   0.965, 0.512, 0.245 and 0.110 against 2.902, 1.578, 0.840 and 0.441 (twice the accountant's, by group privacy). The
   murmur DP-SGD is not Gaussian DP, so its bound is read inside the Gaussian family, as the paper's Definition 7 does,
   and compared by epsilon: 2.77 against 5.66 and 1.15 against 2.61. Every honest arm's accuracy at naming every slot
   is inside Kulynych et al.'s bound on a reconstruction's success, $`1 - f(1/k)`$ (NeurIPS 2025, arXiv:2507.06969,
-  Theorem 3.1), with f from riskcal 1.5.1 (the heart federation's zCDP, 4 rho for a swap; the murmur study's
-  privacy-loss distribution): at epsilon 8, 77.04 percent against a bound of 96.31 for k = 2 and 58.90 against 99.54
-  for k = 7. Both seeded bugs are caught by both measures: a sixteenth of the variance gives $`\mu`$ 0.585 against
-  0.221 and 66.17 percent against a bound of 60.89; every person in every step gives epsilon 9.10 against 5.66 and
+  Theorem 3.1), with f from riskcal 1.5.1 (the heart federation's zCDP, $`4\rho`$ for a swap; the murmur study's
+  privacy-loss distribution): at $`\epsilon = 8`$, 77.04 percent against a bound of 96.31 for $`k = 2`$ and 58.90 against 99.54
+  for $`k = 7`$. Both seeded bugs are caught by both measures: a sixteenth of the variance gives $`\mu`$ 0.585 against
+  0.221 and 66.17 percent against a bound of 60.89; every person in every step gives $`\epsilon = 9.10`$ against 5.66 and
   99.38 percent against 85.95. Beside the earlier one-run audit (Steinke, Nasr and Jagielski) the bounds are tighter,
   as the paper reports: epsilon 4.74 against 2.99 at the heart federation's epsilon 8, 2.77 against 1.97 at the
   murmur study's first noise multiplier. A bound under the accountant's is consistent with the accounting and proves

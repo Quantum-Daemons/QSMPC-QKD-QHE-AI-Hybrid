@@ -23,7 +23,8 @@ HTML page and read for the point named; nothing was downloaded.
 - **One record.** The page already kept every event of a run in order for the live log and the Events (JSON) export.
   The timeline folds that log to a position with the rules the live page applies, so a replayed position shows what the
   page showed at that moment; nothing runs again and no generator is re-seeded. `tests/test_r86_run_timeline.py` holds
-  the fold at the end of a run to the run's own final metrics, on three pages.
+  the fold at the end of a run to the run's own final metrics, on five pages (finance, genomics, satellite, medical
+  and DeFi lending).
 - **The parties' messages are the run's own.** Each stage logs what crossed between the sides and what each side now
   holds, with the size it measured: the handshake's 1,184 + 32 and 1,088 + 32 bytes at ML-KEM-768, the OPRF PSI's sealed
   transcript, the CKKS input ciphertext, the garbled circuit's traffic, the lending checks' own ledger. Where a stage does

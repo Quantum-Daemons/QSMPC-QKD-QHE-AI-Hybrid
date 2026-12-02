@@ -18,6 +18,11 @@ re-read, it says so. None of this is investment advice; it is data provenance an
   (or a 2-of-3 threshold-BGV committee). No chain is involved.
 - The FHEVM view: modelled from Zama's documentation (read 2026-11-21); nothing of Zama's runs.
 
+[Since this note: a run may pick Aave V3 Ethereum Core's own parameters for WETH and WBTC as collateral and USDC as
+debt, read on chain at one pinned block, beside the illustrative ones (the Parameters panel), and since 2026-11-28 the
+page's liquidation rule applies Aave's protocol fee and e-mode bonus as `LiquidationLogic.sol` at aave-v3-origin v3.7.0
+does (`web/src/lib/lending/aaveRule.ts`).]
+
 ## Real Aave V3 facts, re-read
 
 | Fact | Where it was read | Value |

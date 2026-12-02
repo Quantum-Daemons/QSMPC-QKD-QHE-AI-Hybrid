@@ -96,19 +96,10 @@ products after the AI Omnibus, and each use-case page states which, if either, w
 controls, live WebSocket event streaming, config-driven parameters editable in the WebUI (a per-page
 **Parameters** panel - every QKD / QRNG / OptiQKD / IDS / data knob defaults from `config/defaults.py`
 and is editable per run, with reset-to-defaults; no hardcoded values), and
-high-DPI PNG / animated-GIF / WebM export of the run. An **Agentic AI, MCP** capability runs a small language
-model **entirely in the browser** (Transformers.js on WASM by default and WebGPU on request, or WebLLM
-on WebGPU; Apache-2.0) whose
-request/response is sealed + signed over a **client-side quantum-safe MCP** channel - agentic AI with a
-quantum-safe layer, zero server compute. It is **integrated into every use-case page** as a per-industry
-panel (its own MCP tool - `score_transaction` / `query_cohort` / `pool_allele_counts` /
-`inspect_qkd_telemetry` / `relay_mission_telemetry`, and on the lending page, in the browser only, `check_position_health` - fed by that run's live metrics), so MCP is the
-per-use-case **cross-cutting integration layer** (no standalone page - it lives inside each industry use
-case). The **full
-deployment** additionally runs a **real MCP server** (MCP Python SDK, `mcp>=2.2.0`; the class is `MCPServer`,
-and `server.py` still resolves the 1.x `FastMCP`) exposing those 5 tools, bound to the
-quantum-safe transport so a `tools/call` returns a **signed real result** (plus interop with the
-official filesystem MCP server); the public demo keeps the zero-server client mirror.
+high-DPI PNG / animated-GIF / WebM export of the run. An **Agentic AI, MCP** panel on every use-case page runs a
+small language model in the browser, sealed and signed over a client-side quantum-safe MCP channel with that
+industry's tool, and the full deployment adds a real MCP server
+([the panel, its tools and the server](architecture.md#spa-shape)).
 
 The **public demo computes real encrypted inference in the browser** on the finance, medical and
 genomics pages - node-seal **CKKS** (a genuine homomorphic linear layer) + a real **Polytune
@@ -116,7 +107,8 @@ garbled-circuit 2PC** for the non-linear argmax, so those FHE/MPC figures are **
 zero VPS compute** (the DeFi lending page computes a rule rather than a model the same way, each check's margin under
 CKKS and its sign in a garbled circuit; telecom's IDS stage does the same for one held-out row, CKKS and then the
 garbled-circuit argmax, and its 5G-NIDD path runs the square network end to end under CKKS on 2,048 test flows; and
-satellite runs a CKKS check of a published student and no 2PC:
+satellite runs a CKKS check of each of its two published students and the trained QCNN's tree network under CKKS,
+and no 2PC:
 [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt)). The model and the data are
 public, the PSI's two banks are notional parties in one tab with generated account lists, and the secure-aggregation step keeps
 nothing private between the parties ([what each step protects](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)), so this demonstrates the
@@ -161,16 +153,9 @@ could fly. CISA attributes the QKD caution to NSA's published position, which re
 five motivations to avoid: [`references/satellite-motivation-fact-check.md`](../references/satellite-motivation-fact-check.md).
 
 Each use case has its **own page** (`/usecase/:id`) - a **live architecture simulator** you Start /
-Pause / Step / Stop / Restart. A **single Run** drives both the animated E2E protocol **and** the
-benchmark: the benchmark is **assembled from that very run** (no separate "Run benchmark" button) -
-the MPC-FHE row is built from the run's **measured FHE-linear + MPC-non-linear cost** (at scale 1,
-the run's own measured cost, on finance, medical and genomics; only the generic demo, and medical when its convolution
-did not run, is scaled to a cost-model architecture), shown next to
-the QSMPC-FHE comparison, security posture, and (on the five industry pages) a signed
-SHAP explanation. The architecture canvas makes the **MPC-FHE secret-sharing over a LAN <-> WAN <-> LAN** link
-explicit - linear layers cross as a **CKKS ciphertext**, non-linear layers as **secret-shares**. The
-**E2E Orchestration** page draws the same canvas for any use case, and for its generic
-demo between Party A and Party B, in an Architecture tab beside the stage-order graph. In
+Pause / Step / Stop / Restart. A **single Run** drives both the animated protocol and the benchmark, which is
+assembled from that run, and the E2E Orchestration page draws the same canvas for any use case
+([how the run, the benchmark and the canvas fit](architecture.md#spa-shape)). In
 the **public demo** (a client-only build) every use case runs **entirely in the browser**, with **real,
 measured FHE/MPC** (node-seal CKKS + a Polytune garbled-circuit 2PC) on the pages whose flow has a
 private-inference stage, and an in-browser federated stage on every finance and medical run (the

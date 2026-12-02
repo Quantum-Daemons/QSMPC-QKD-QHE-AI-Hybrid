@@ -4,8 +4,8 @@
 # No Word document is ever tracked, whatever it is called. Case-folded by hand: gitignore matching is
 # case-SENSITIVE on Linux, so a plain `*.docx` lets `Report.DOCX` straight through. Word writes either.
 *.[dD][oO][cC][xX]
-# Reference PDFs without a redistribution grant are kept under private/references/ (adjudicated per file in
-# DATA_LICENSES.md section 8); only those with a grant are tracked.
+# Reference PDFs that are not redistributed are kept locally, outside the repository, each with its licence and
+# reason in DATA_LICENSES.md section 8; a tracked one needs a grant there (the bundled-reference test enforces it).
 # Only these Markdown files belong at the root. Anything else there stays local, by default and without
 # naming it; `make check-secrets` fails on one added with `git add -f`.
 /*.md

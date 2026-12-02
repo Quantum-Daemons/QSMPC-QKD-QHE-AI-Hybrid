@@ -17,7 +17,7 @@ below are the recommended future tracks (PoC milestones M3/M4).
   requires CNSA 2.0 algorithms in all new NSS acquisitions from **2027-01-01**; equipment that cannot
   support them is phased out by **2030-12-31**; CNSA 2.0 is mandatory for all use by **2031-12-31**;
   **2035** is the NSM-10 goal. A 2033 date appears only in the 2022 advisory's per-technology table,
-  not in CNSSP 15 or the FAQ. The required parameter sets are ML-KEM-1024, ML-DSA-87, AES-256 and
+  not in the FAQ, which gives the CNSSP 15 dates above (CNSSP 15 itself has not been read; below). The required parameter sets are ML-KEM-1024, ML-DSA-87, AES-256 and
   SHA-384/512; this repository's defaults (ML-KEM-768 + X25519, ML-DSA-65, HKDF-SHA256) are none of
   them, so nothing here is CNSA 2.0 by default (ML-KEM-1024 and ML-DSA-87 are selectable). **NSA does
   not endorse QKD in any form for national security systems**, and its position is not
@@ -84,8 +84,8 @@ not a code rewrite. Add remote re-key + in-flight algorithm substitution next. [
   constant. yes
 
 ## Reference implementations (licences and last commits read 2026-11-08; three have no licence)
-Projects that could deepen each workstream. None is a dependency here: QRNG and OptiQKD above import
-none of them. Licence and last commit on the default branch were read from each repository on 2026-11-08. A
+Projects that could deepen each workstream. None is a dependency here except OpenFHE, in WS4's row, which the FHE
+tier installs (`requirements-fhe.txt`, `src/qsh/fhe/backends.py`); QRNG and OptiQKD above import none of them. Licence and last commit on the default branch were read from each repository on 2026-11-08. A
 repository with no licence file grants no right to copy or reuse it, so those entries are for reading only:
 
 | WS | Reference implementations |
@@ -106,7 +106,7 @@ repository with no licence file grants no right to copy or reuse it, so those en
 3. **Malicious-secure MPC** - upgrade PSI to a post-quantum OPRF and add identifiable
    abort with ML-DSA-signed transcripts.
 4. **Fault-tolerant QHE costing** - turn the measured T-counts into resource estimates
-   under a chosen QEC code; track against Gidney's **<1 million noisy qubits** for RSA-2048 (arXiv:2505.15917) - note that is a *qubit* count; the "~1.1M T-gate" figure previously quoted here appears in none of the cited papers.
+   under a chosen QEC code; track against Gidney's **fewer than a million noisy qubits** for RSA-2048 (arXiv:2505.15917) - note that is a *qubit* count; the "~1.1M T-gate" figure previously quoted here appears in none of the cited papers.
 5. **GPU FHE at scale** - HEonGPU runs the linear half on the GPU since Round 86 (`scripts/build_heongpu.sh`),
    and the MPC half is still MPyC on the CPU. What remains: batched CNN/Transformer private inference,
    bootstrapping on the GPU, and a stage on hpmpc, whose GPU code covers matrix multiplication and convolution (its non-linear layers stay on the CPU; measured in `models-and-benchmarks.md`).
@@ -123,7 +123,7 @@ repository with no licence file grants no right to copy or reuse it, so those en
 ## Timeline anchors
 
 **Scope of this list, stated because it is a limit rather than a judgement.** Every instrument below is
-a **US** one, apart from the BSI, Japanese and EU entries. The EU entry was read in its primary
+a **US** one, apart from the Japanese and EU entries and the 2029 entry, which is two companies' targets. The EU entry was read in its primary
 document on 2026-08-15; `references/REFERENCES.md` records the two ways an earlier lead overstated it.
 
 - **2026-12-31 / 2030-12-31 / 2035-12-31** - **EU: the NIS Cooperation Group PQC transition

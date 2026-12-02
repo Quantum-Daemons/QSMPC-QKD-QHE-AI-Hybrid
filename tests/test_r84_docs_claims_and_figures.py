@@ -191,6 +191,26 @@ def test_reference_notes_cite_no_private_checklist_row() -> None:
     assert not bad, "private checklist rows cited in public reference notes:\n  " + "\n  ".join(bad)
 
 
+#: The two dated logs record which checklist rows each round ran; the other documents state a check's content.
+_LOGS = {"verification-log.md", "deliverable-verification.md"}
+
+
+def test_documents_cite_no_private_checklist_row() -> None:
+    """The same rule for docs/, the README and DATA_LICENSES.md (the docs audit of 2026-12-02 found four rows cited
+    there, `CS23`, `CS12`, TR5 and G3, and DP18), the two dated logs aside."""
+    paths = [p for p in sorted((REPO / "docs").glob("*.md")) if p.name not in _LOGS]
+    paths += [REPO / "README.md", REPO / "DATA_LICENSES.md"]
+    bad = []
+    for path in paths:
+        text = path.read_text()
+        for m in re.finditer(r"`([A-Z]{1,3}[0-9]{1,3}[a-z]?)`", text):
+            if m.group(1) not in _NOT_ROWS:
+                bad.append(f"{path.name}: `{m.group(1)}`")
+        for m in re.finditer(r"[Cc]hecklist (?:rows?|items?)?\s*`?[A-Z]{1,3}[0-9]{1,3}\b", text):
+            bad.append(f"{path.name}: {m.group(0)!r}")
+    assert not bad, "private checklist rows cited in public documents:\n  " + "\n  ".join(bad)
+
+
 #: Plain-text formulas the audit listed, each now in the house MathJax form.
 _PLAIN_FORMULAS = [
     ("docs/architecture.md", r"B / 2\^30"),
