@@ -6,6 +6,10 @@ name: dependency advisories
 # push-triggered workflow would see it. This one runs daily, on demand, and whenever a manifest, a
 # lockfile, the cargo-deny policy or this check changes. Both jobs run scripts/audit_deps.sh, the
 # script a developer runs locally, so the two cannot drift apart.
+#
+# The osv job (Round 86, 2026-12-02) runs OSV-Scanner over every tracked lockfile daily, as CI's osv job does on a push
+# or a pull request: until then a new advisory against a Go module, the walkthrough's lock, the GPU lock or a
+# prototype's lock was seen only at the next change. Same pinned scanner, same digest, same script.
 
 on:
   schedule:
@@ -25,6 +29,14 @@ on:
       - "scripts/npm_audit_ignore.json"
       - "scripts/npm_audit_filter.mjs"
       - ".github/workflows/audit.yml"
+      - "osv-scanner.toml"
+      - "scripts/scan_lockfiles.sh"
+      - "requirements-gpu.lock"
+      - "walkthroughs/requirements.lock"
+      - "prototypes/net-bench/bench/package-lock.json"
+      - "prototypes/polytune-argmax/Cargo.lock"
+      - "wasm/qsh-fedthresh/go.mod"
+      - "wasm/qsh-fedthresh/go.sum"
   pull_request:
     paths:
       - "web/package.json"
@@ -38,6 +50,14 @@ on:
       - "scripts/npm_audit_ignore.json"
       - "scripts/npm_audit_filter.mjs"
       - ".github/workflows/audit.yml"
+      - "osv-scanner.toml"
+      - "scripts/scan_lockfiles.sh"
+      - "requirements-gpu.lock"
+      - "walkthroughs/requirements.lock"
+      - "prototypes/net-bench/bench/package-lock.json"
+      - "prototypes/polytune-argmax/Cargo.lock"
+      - "wasm/qsh-fedthresh/go.mod"
+      - "wasm/qsh-fedthresh/go.sum"
 
 permissions:
   contents: read
@@ -114,3 +134,16 @@ jobs:
           restore-keys: audit-cargo-
       - name: Fail on any advisory or unexpected source in wasm/qsh-mpc/Cargo.lock
         run: CARGO_JOBS=4 bash scripts/audit_deps.sh rust
+
+  osv:
+    name: OSV-Scanner over every tracked lockfile
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install OSV-Scanner
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum -c -
+          chmod +x osv-scanner
+      - name: Scan every tracked lockfile
+        run: bash scripts/scan_lockfiles.sh ./osv-scanner --download-offline-databases

@@ -63,3 +63,28 @@ def test_ci_and_the_local_gate_run_the_same_scan() -> None:
     local = (REPO / "scripts" / "ci_local.sh").read_text(encoding="utf-8")
     assert 'bash scripts/scan_lockfiles.sh "$QSH_OSV_SCANNER"' in local
     assert "SKIP  OSV-Scanner" in local and "QSH_REQUIRE_OSV" in local
+
+
+def test_the_daily_audit_runs_the_same_scan_and_watches_its_inputs() -> None:
+    """CI's osv job runs only on a push or a pull request, so an advisory published against a locked Go module or a
+    prototype's lock waited for the next change (the 2026-11-23 sweep). Since 2026-12-02 the daily audit runs the same
+    scan: the same pinned release and SHA-256 as CI's job, the same script, and it reruns when a scanned lockfile, the
+    exceptions or the script change."""
+    import yaml
+
+    ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    ci_job = ci[ci.index("\n  osv:\n"):ci.index("\n  web:\n")]
+    audit = yaml.safe_load((REPO / ".github" / "workflows" / "audit.yml").read_text(encoding="utf-8"))
+    steps = [s.get("run", "") for s in audit["jobs"]["osv"]["steps"]]
+    install = next(s for s in steps if "osv-scanner_linux_amd64" in s)
+    for line in install.strip().splitlines():
+        assert line.strip() in ci_job, f"the daily scan's install differs from CI's: {line.strip()}"
+    assert "bash scripts/scan_lockfiles.sh ./osv-scanner --download-offline-databases" in steps
+    script = (REPO / "scripts" / "scan_lockfiles.sh").read_text(encoding="utf-8")
+    scanned = {m.split(":")[-1] for m in re.findall(r"-L (\S+)", script)}
+    on = audit.get("on", audit.get(True))
+    assert on["schedule"], "the audit must run on a schedule"
+    for event in ("push", "pull_request"):
+        paths = set(on[event]["paths"])
+        missing = (scanned | {"osv-scanner.toml", "scripts/scan_lockfiles.sh"}) - paths
+        assert not missing, f"the audit's {event} trigger does not watch {sorted(missing)}"
