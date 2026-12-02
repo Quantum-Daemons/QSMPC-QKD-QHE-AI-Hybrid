@@ -1,0 +1,33 @@
+{
+  "model": "medical_fl.resnet18",
+  "hf_revision": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+  "split": "BreastMNIST official test split",
+  "n": 156,
+  "preprocessing": "pixel/255 then (x-0.5)/0.5",
+  "graphs": {
+    "fp32": {
+      "file": "onnx/model.onnx",
+      "sha256": "e25b8dc2cba9294e2adfa81358627b2239208a7cf890820a323c6c8447bd169f",
+      "auc": 0.914578,
+      "accuracy": 0.865385
+    },
+    "int8": {
+      "file": "onnx/model_int8.onnx",
+      "sha256": "a1e5b6ce9cef59d06e3d6a48aa99444150523e8e4e00ac661a18348eb77de088",
+      "auc": 0.915414,
+      "accuracy": 0.865385
+    }
+  },
+  "fp32_against_the_registry": {
+    "difference": -0.000105,
+    "one_pair": 0.000209,
+    "in_pairs": -0.5
+  },
+  "argmax_agreement": 1.0,
+  "registry_auc": 0.9146825396825395,
+  "environment": {
+    "onnxruntime": "1.31.1",
+    "provider": "CPUExecutionProvider",
+    "date": "2026-12-02"
+  }
+}

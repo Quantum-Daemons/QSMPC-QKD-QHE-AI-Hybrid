@@ -1012,7 +1012,7 @@ As run on 2026-11-28:
 - **BUS-BRA** (`docs/measurements/medical-busbra-external-2026-11-28.json`): every published model falls far on
   images from another site. The malignant class's AUC on all 1,875 images, with a 95 percent interval resampled by
   patient, beside the same graph on BreastMNIST's test split: ResNet-18 0.66 (0.63 to 0.69) against 0.92 on its int8
-  graph and 0.66 against 0.91 on its fp32 graph, ResNet-50 0.61 against 0.80, the CKKS student 0.61 against 0.79, and
+  graph and 0.66 against 0.91 on its fp32 graph (on the test split to six places, 0.915414 for the int8 graph the page loads and 0.914578 for the fp32 graph, whose half-pair gap to the registry's 0.9147 is the PyTorch model's at training; the two graphs agree on all 156 decisions: `docs/measurements/medical-resnet18-int8-auc-2026-12-02.json`), ResNet-50 0.61 against 0.80, the CKKS student 0.61 against 0.79, and
   the square student 0.59 against 0.82; on each of the three devices with at least 100 images every model stays
   between 0.54 and 0.68. At its own rule ResNet-18 finds 177 of the 607 malignant images. BUS-BRA's images are framed
   differently from BUSI's, so the fall is not the site's alone. The students' encrypted paths agree with their
