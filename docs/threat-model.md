@@ -585,14 +585,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   security-patch path. That does not make the protocol wrong or the measurements false, and nothing
   here is being withdrawn; it means the tier carried an unmaintained-upstream risk. The CKKS tier
   carries a related one: `node-seal` 7.0.0, still its newest release, is aligned with Microsoft SEAL
-  4.1.2 (2024), and upstream SEAL is at 4.7.3 (2026-11-28; its one change is a BGV fix, issue #768, and this project
-  runs SEAL's CKKS and BFV only), past 4.4.0's critical security update
-  (`docs/development.md`). **The residual risk, with versions (Round 86, review PI-2).** The browser
-  runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL 0.3.18, the version `requirements.lock` names,
-  which bundles SEAL 4.3.3, and a development environment may still hold TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL
-  release bundles 4.4.0 or later. node-seal's main branch moved to SEAL 4.7.2 on 2026-10-31 (PR #168;
-  its `CHANGES.md` calls the release 7.1.0, and that release also rejects NaN and infinities at CKKS
-  encode), and npm's newest node-seal was still 7.0.0 on 2026-11-24 (`npm view node-seal`). What bounds the exposure until
+  4.1.2 (2024), while upstream SEAL is past 4.4.0's critical security update; the upstream history (SEAL's releases,
+  node-seal's unreleased 7.1.0 on SEAL 4.7.2) is told once, in `docs/development.md`. **The residual risk, with
+  versions (Round 86, review PI-2).** The browser runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL
+  0.3.18, the version `requirements.lock` names, which bundles SEAL 4.3.3, and a development environment may still hold
+  TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL release bundles 4.4.0 or later, and no node-seal
+  release on npm bundles a newer SEAL. What bounds the exposure until
   then: neither tier deserializes a SEAL object it did not create: the MPC and lending paths pass keys and
   ciphertexts as bytes between their notional parties and workers, but the same tab created every one of them, so 4.4.0's hardened deserialization guards an input this project never takes,
   while 4.4.0's fixes to ciphertext evaluation and 4.7.2's sampler fix are missing from every build either tier can run.

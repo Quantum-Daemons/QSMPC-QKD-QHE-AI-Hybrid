@@ -378,7 +378,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   (`docs/measurements/medical-breast-framing-normalisation-second-site-2026-11-28.json`). Recommendation: the medical
   page's figures stay labelled as within one dataset; a model meant for another site is trained on more than one.
 
-- **CKKS-friendly students: planned on 2026-11-02 (the owner's decision), the medical half done on 2026-11-19.** The Round 86
+- **CKKS-friendly students: planned on 2026-11-02 (the owner's decision), the medical half done on 2026-11-19, the finance
+  half on 2026-11-25.** The Round 86
   review found the encrypted tier evaluating students that are weak or fed out of domain, and the
   owner chose to plan a replacement as research rather than retrain now. The facts the plan starts from:
   - `finance_aml.student` (115 parameters, on the teacher's 114 inputs since Round 86) scores
@@ -390,6 +391,11 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
     inputs it would also cost the browser more than a ciphertext holds: $`114 + 114 \cdot 115/2 = 6{,}669`$
     features against the 4,096 slots of an $`N = 8192`$ ciphertext, where the 114 linear inputs take a
     128-slot block, 32 rows to a ciphertext.
+    **Done on 2026-11-25:** F7b's square network (14,978 parameters, a site file rather than a registry model), measured
+    under a preregistered rule ([its preregistration](../references/finance-square-student-page-preregistration.md)):
+    mean test AUPRC 0.4998 over five seeds against the linear student's 0.1840, and adopted under parameter set A2. On
+    the owner's choice of that day it replaced `finance_aml.student` on both of the finance page's encrypted paths
+    (`docs/measurements/finance-square-student-page-2026-11-25.json`; `web/src/lib/pageEncryptedModels.ts` names it).
   - `medical_fl.student` decrypts after every layer for its ReLU and pooling. Its encrypted input is a
     held-out image of its published evaluation sample, the one the CNN-under-MPC card takes for the same
     seed, named with its true class; until 2026-11-13 it was a tabular row tiled to fill the image
