@@ -502,8 +502,8 @@ and notices of what they link.
 - **MCP Python SDK** (`mcp`, MIT) - the quantum-safe MCP server; the official
   **@modelcontextprotocol/server-filesystem** for external-MCP interop, MIT and Apache-2.0 while its
   project moves from one to the other (its repository's LICENSE explains which contributions are under
-  which; npm 2.2.0, the version `docker/mcp-fs/` locks, declares "SEE LICENSE IN LICENSE" and its tarball has no
-  such file, nor has 2.4.0's, the latest on 2026-11-22). Installed from a lockfile in the
+  which; npm 2.4.1, the version `docker/mcp-fs/` locks since 2026-12-02, declares "SEE LICENSE IN LICENSE" and its
+  tarball has no such file, as 2.2.0's and 2.4.0's had none). Installed from a lockfile in the
   full deployment's image (`docker/mcp-fs/`), and started with `npx` elsewhere; not in the demo.
 - **IBM/Multi-GNN** (Apache-2.0, at commit `252b025`; the repository ships a LICENSE and no NOTICE file) - the
   official Multi-GIN+EU and Multi-PNA+EU of Egressy et al. (AAAI 2024).

@@ -30,7 +30,7 @@ import shutil
 #: advisories and not in GitHub's global database, so a dependency audit did not see them.
 #: 2.2.0 (2026-11-04) drops `glob` and moves `minimatch` to ^11, which clears the two moderate advisories `npm audit` reported
 #: against 2.1.0's locked dependencies (GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249).
-FILESYSTEM_SERVER = "@modelcontextprotocol/server-filesystem@2.2.0"
+FILESYSTEM_SERVER = "@modelcontextprotocol/server-filesystem@2.4.1"
 
 
 #: The server's tools that read and never write (Round 86). The interop calls only these: the server's
