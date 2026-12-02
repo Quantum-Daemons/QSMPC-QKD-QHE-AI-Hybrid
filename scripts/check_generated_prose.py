@@ -42,7 +42,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from qsh.models import train  # noqa: E402  (for RUN_SCOPED)
 
 METRICS = ROOT / "models" / "metrics.json"
-TRAINERS = sorted((ROOT / "scripts" / "train").glob("*.py"))
+#: Every script that can write metrics.json: the trainers and their subfolders (IBM's Multi-GNN recorder), and the export,
+#: calibration and measurement scripts under scripts/ that call `train.record_metrics`. Until 2026-12-02 only
+#: scripts/train/*.py was read, and seven prose fields written elsewhere sat beyond this gate (the open-items sweep of
+#: 2026-11-23).
+TRAINERS = sorted(set((ROOT / "scripts" / "train").rglob("*.py"))
+                  | {p for p in (ROOT / "scripts").glob("*.py") if p.name != Path(__file__).name})
 
 #: Free-text fields whose wording carries a CLAIM rather than a measurement. These are the ones worth
 #: gating: a number that drifts shows up in a test, a sentence that drifts shows up nowhere. Keys are
@@ -83,25 +88,72 @@ def _static_str(node: ast.expr, constants: dict[str, str]) -> str | None:
     return value if isinstance(value, str) else None
 
 
-def _record_metrics_calls(tree: ast.Module, constants: dict[str, str]) -> list[tuple[str, ast.Dict]]:
-    """Every ``record_metrics(<key>, {...})`` in the module, as (key, dict-node) pairs.
+def _returned_dicts(tree: ast.Module) -> dict[str, ast.Dict]:
+    """Module-level functions whose body returns a dict literal, by name (`payload = registry_record(...)`)."""
+    out: dict[str, ast.Dict] = {}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Dict):
+                    out[node.name] = sub.value
+                    break
+    return out
+
+
+def _bound_dict(name: str, scope: ast.AST, returned: dict[str, ast.Dict]) -> ast.Dict | None:
+    """The dict a name is bound to in this scope: a dict literal, or the dict a module function returns."""
+    for node in ast.walk(scope):
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == name):
+            if isinstance(node.value, ast.Dict):
+                return node.value
+            if (isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
+                    and node.value.func.id in returned):
+                return returned[node.value.func.id]
+    return None
+
+
+def _record_metrics_calls(tree: ast.Module, constants: dict[str, str]) -> list[tuple[str | None, ast.Dict]]:
+    """Every ``record_metrics(<key>, <dict>)`` in the module, as (key, dict-node) pairs.
 
     The key is resolved through module constants, not only as a string literal. `satellite_opssat.py`
     writes `record_metrics(STUDENT, {...})` with a perfectly readable literal dict, and this skipped
     the whole call because `STUDENT` is a Name - so a prose field sat outside the gate for a reason
     that had nothing to do with the prose.
+
+    Since 2026-12-02 the dict may also be a name bound in the calling function, to a dict literal or to the dict a
+    module function returns (the export scripts' `payload = registry_record(...)`), and a key known only at run time
+    (`record_metrics(a.key, record)` in IBM's recorder) is returned as None, for the caller to match by content.
     """
-    found: list[tuple[str, ast.Dict]] = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call) or len(node.args) < 2:
-            continue
-        func = node.func
-        name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
-        if name != "record_metrics":
-            continue
-        key = _static_str(node.args[0], constants)
-        if key is not None and isinstance(node.args[1], ast.Dict):
-            found.append((key, node.args[1]))
+    returned = _returned_dicts(tree)
+    scopes: list[ast.AST] = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    found: list[tuple[str | None, ast.Dict]] = []
+    seen_calls: set[int] = set()
+    for scope in [*scopes, tree]:
+        for node in ast.walk(scope):
+            if not isinstance(node, ast.Call) or len(node.args) < 2 or id(node) in seen_calls:
+                continue
+            func = node.func
+            name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
+            if name != "record_metrics":
+                continue
+            seen_calls.add(id(node))
+            key = _static_str(node.args[0], constants)
+            arg = node.args[1]
+            dict_node = arg if isinstance(arg, ast.Dict) else (
+                _bound_dict(arg.id, scope, returned) if isinstance(arg, ast.Name) else None)
+            if isinstance(arg, ast.Name):
+                # Fields set on the name after it is built (`record["baseline_gap_note"] = mlp_gap_note(...)` in the
+                # MLP trainer) are the generator's too.
+                extra = [(sub.targets[0].slice, sub.value) for sub in ast.walk(scope)
+                         if isinstance(sub, ast.Assign) and len(sub.targets) == 1
+                         and isinstance(sub.targets[0], ast.Subscript) and isinstance(sub.targets[0].value, ast.Name)
+                         and sub.targets[0].value.id == arg.id]
+                if extra:
+                    base = dict_node or ast.Dict(keys=[], values=[])
+                    dict_node = ast.Dict(keys=[*base.keys, *(k for k, _ in extra)], values=[*base.values, *(v for _, v in extra)])
+            if dict_node is not None:
+                found.append((key, dict_node))
     return found
 
 
@@ -145,6 +197,8 @@ def main() -> int:
     checked = mismatched = uncheckable = 0
     problems: list[str] = []
     holes: list[str] = []
+    #: (key, field) pairs a run-time key's literal was matched to, by content, for the coverage count.
+    matched_by_content: set[tuple[str, str]] = set()
 
     for path in TRAINERS:
         tree = ast.parse(path.read_text())
@@ -156,6 +210,18 @@ def main() -> int:
                 if field not in PROSE_FIELDS:
                     continue
                 generated = _static_str(value_node, constants)
+                if metrics_key is None:
+                    # A key known only at run time: the literal is held to every record that carries it.
+                    matches = [] if generated is None else [
+                        k for k, v in recorded.items() if isinstance(v, dict) and v.get(field) == generated]
+                    if matches:
+                        checked += len(matches)
+                        matched_by_content.update((k, field) for k in matches)
+                    else:
+                        uncheckable += 1
+                        holes.append(f"{rel}: {field} for a key set at run time "
+                                     + ("is built at runtime" if generated is None else "matches no record's text"))
+                    continue
                 if generated is None:
                     uncheckable += 1
                     holes.append(f"{rel}: {metrics_key}.{field} is built at runtime")
@@ -190,10 +256,13 @@ def main() -> int:
         tree2 = ast.parse(path.read_text())
         consts2 = _module_constants(tree2)
         for mk, dn in _record_metrics_calls(tree2, consts2):
+            if mk is None:
+                continue
             for kn in dn.keys:
                 f = _static_str(kn, {}) if kn is not None else None
                 if f in PROSE_FIELDS:
                     seen.add((mk, f))
+    seen |= matched_by_content
     in_artifact = {(k, f) for k, v in recorded.items() if isinstance(v, dict)
                    for f in v if f in PROSE_FIELDS}
     unreached = sorted(in_artifact - seen)
