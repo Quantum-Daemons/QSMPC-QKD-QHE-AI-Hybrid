@@ -9,6 +9,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "check:csp": "node scripts/check_csp.mjs",
+    "links": "node scripts/check_links.mjs",
+    "walk": "node scripts/live_walk.mjs",
     "check:pqc": "node scripts/check_mlkem_modulus_vectors.mjs",
     "check:qkd": "node scripts/check_qkd.mjs",
     "check:qfl": "node scripts/check_qfl.mjs",

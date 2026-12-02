@@ -14,30 +14,15 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { CSP_PAGES } from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
 const CHROME = process.env.CHROME ?? "google-chrome";
 const PORT = Number(process.env.CDP_PORT ?? 9356);
-const USE_CASES = ["finance_aml", "medical_fl", "genomics", "telecom_ids", "satellite_comms", "defi_lending"];
-// The buttons each page's walk must press (2026-11-28), each one that starts a worker or a WebAssembly module and is
-// there offline as in CI: a walk that presses none of them checked nothing there. Finance has no action button (its
-// work is the run itself), so it must press none. Each is matched as the start of a label ("Send " is the BB84 photon
-// run's "Send 400,000 pulses", and satellite's "Run all " its CKKS run over every row, whatever the counts).
-const MUST_PRESS = { finance_aml: [], medical_fl: ["Compare encrypted aggregation", "Run crop 1 under A2"],
-                     genomics: ["Sum under threshold BGV"], telecom_ids: ["Start the stream", "Send "],
-                     satellite_comms: ["Run all ", "Run the first row the per-row way"], defi_lending: ["Re-score the sample here"] };
-const PAGES = [
-  { path: "/" }, { path: "/value" }, { path: "/usecases" },
-  // Each label as the page prints it, and a label not found is a failure (2026-11-28): "Run handshake" matched nothing
-  // ("Run the handshake" is the button), so neither it nor the other network-key buttons, each of which loads its own
-  // module on click, had been pressed under the enforced policy.
-  { path: "/validations", click: ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
-                                  "Run the handshake", "Run the key schedule"] },
-  { path: "/orchestration", run: true, tabs: true },
-  ...USE_CASES.map((uc) => ({ path: `/usecase/${uc}`, run: true, tabs: true, actions: true, mustPress: MUST_PRESS[uc] })),
-  { path: "/walkthrough/", settle: 45000 },
-  { path: "/no-such-page" },
-].filter((p) => !process.env.CSP_PAGES || process.env.CSP_PAGES.split(",").includes(p.path));
+// The pages, the use cases and the buttons each page must have pressed come from scripts/walk_targets.mjs, the list
+// scripts/live_walk.mjs reads too (2026-12-02): a page that gains a button is added there once. Each label is matched as
+// the start of a button's text, and a label not found is a failure.
+const PAGES = CSP_PAGES.filter((p) => !process.env.CSP_PAGES || process.env.CSP_PAGES.split(",").includes(p.path));
 // CSP_PAGES=/a,/b checks only those paths: for a seeded run, which must fail.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const POLICY = /Content Security Policy|Content-Security-Policy|EvalError|unsafe-eval|wasm-unsafe-eval/i;

@@ -204,6 +204,27 @@ Grep for a **string literal**. Function names are minified, so only literals sur
     # 4. the site under its Content-Security-Policy (Round 86): every page, tab, run and action, every worker attached
     cd web && npm run check:csp -- https://your-domain.example
 
+    # 5. the walk (Round 86, 2026-12-02): every run and result read, every tab, section, scroll step and chart readout
+    cd web && npm run walk -- https://your-domain.example
+
+    # 6. the links: every external link the pages carry, and whether it answers
+    cd web && npm run links -- https://your-domain.example
+
+Step 5 (`web/scripts/live_walk.mjs`) reads what step 4 only presses. Each use case is run to its last stage; the event
+log, the metrics table and every published model's re-score are read; each card that appears only after a run (the
+medical aggregation, the genomics threshold sum) is pressed after it and its added lines read; the QCNN under CKKS must
+give the circuit's class in the clear and the medical encoder card must keep all six choices within its bound with no
+decision changed. Then every page has each tab clicked and read, every collapsible section opened and read, the page
+scrolled from top to bottom, every chart that offers a keyboard readout moved with the arrow keys and its readout read,
+and every table cell read; a value reading NaN, undefined, Infinity or `[object Object]`, a console error or uncaught
+exception, a CSP report, a request other than GET or HEAD, or a run reaching a host other than the site, the Hub and its
+CDN fails it. The gate runs it on the client-only build (step 8b, after the CSP walk). Its first run found a real
+defect: a chart in a model tab that the Models panel keeps mounted while hidden threw on the arrow keys, which
+`ChartReadout` now prevents by mounting the chart again once its box has a width. Step 6 (`web/scripts/check_links.mjs`)
+is read, not enforced: other sites go down and some refuse a script, so a refused link is opened by hand.
+`web/scripts/walk_targets.mjs` holds the pages and buttons both walks use: when a page gains a button or a use case, it
+is added there, and `tests/test_r86_walk_targets.py` fails until it is.
+
 Step 4 reads what the policy blocks, which the server's headers alone cannot say: a source the policy misses breaks a
 feature rather than logging a warning, since the policy is enforced. `scripts/ci_local.sh` runs the same check (step
 8b) against the client-only build served by the image's own Caddy and Caddyfile. A WebGPU path runs only where a
