@@ -439,6 +439,41 @@ jobs:
           gh attestation verify web/public/cbom/qsh.cdx.json -R "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" | tee -a "$GITHUB_STEP_SUMMARY"
 
+  cbom-check-action:
+    name: the CBOM-format check action, on this CBOM and on a broken copy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # The free action others can use in their CI (actions/cbom-check, the owner's choice of 2026-12-02): it must pass
+      # this repository's CBOM and fail a copy that breaks the schema, or it is not checking anything.
+      - name: The action passes this repository's CBOM
+        uses: ./actions/cbom-check
+        with:
+          files: web/public/cbom/qsh.cdx.json
+
+      - name: A copy that breaks the schema
+        run: |
+          mkdir -p "$RUNNER_TEMP/broken"
+          python3 -c "import json,sys; d=json.load(open('web/public/cbom/qsh.cdx.json')); d['components'][0]['type']='not-a-component-type'; json.dump(d, open(sys.argv[1],'w'))" "$RUNNER_TEMP/broken/qsh.cdx.json"
+
+      - name: The action fails the broken copy
+        id: broken
+        continue-on-error: true
+        uses: ./actions/cbom-check
+        with:
+          files: ${{ runner.temp }}/broken/qsh.cdx.json
+
+      - name: It did fail
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: |
+          [ "$OUTCOME" = failure ] || { echo "the action passed a CBOM that breaks the schema"; exit 1; }
+          echo "PASS  the action passes the CBOM and fails a broken copy"
+
   osv:
     name: known vulnerabilities in the lockfiles
     runs-on: ubuntu-24.04

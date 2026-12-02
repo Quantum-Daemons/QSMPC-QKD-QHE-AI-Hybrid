@@ -475,6 +475,7 @@ spaces/        a Hugging Face Space's card and app, kept but not deployed (docs/
 references/    primary-source notes and REFERENCES.md
 schemas/       the CycloneDX 1.7 JSON schema, vendored to validate the CBOM and SBOMs; sbom-utility's rules for the CBOM;
                cdx-validate's expected CISA scorecard of it
+actions/       cbom-check, a free GitHub Action that checks CycloneDX 1.7 documents against that schema, format only
 scripts/       bootstrap, benchmark, export_config.py, publish_hf.py, deploy_demo.sh, ci_local.sh,
                train/ (per-vertical training), data/ (dataset provenance)
 env/           the venv set-up and the OpenFHE build for EL9
@@ -502,6 +503,7 @@ tests/         pytest suite
 | [`docs/verification-log.md`](docs/verification-log.md) | the verification log |
 | [`references/REFERENCES.md`](references/REFERENCES.md) | the annotated primary sources |
 | [`DATA_LICENSES.md`](DATA_LICENSES.md) | the datasets and their licences, and the submodules |
+| [`actions/cbom-check/README.md`](actions/cbom-check/README.md) | the free CycloneDX 1.7 format check for other repositories' CI |
 
 ---
 

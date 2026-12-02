@@ -13,6 +13,7 @@ exec "$scanner" scan source --offline-vulnerabilities --config osv-scanner.toml 
   -L requirements.txt:requirements.lock \
   -L requirements.txt:requirements-gpu.lock \
   -L requirements.txt:walkthroughs/requirements.lock \
+  -L requirements.txt:actions/cbom-check/requirements.lock \
   -L web/package-lock.json \
   -L docker/mcp-fs/package-lock.json \
   -L prototypes/net-bench/bench/package-lock.json \
