@@ -730,7 +730,14 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   [`development.md`](development.md)). `osv-scanner.toml` accepts two more, each until a date after which it stops
   being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
   3.25.76 fixed only in zod 4.6.6, until 2027-02-23; zod is in `prototypes/net-bench/bench` only, a measurement
-  harness outside the demo, through mpc-framework 0.3.0.
+  harness outside the demo, through mpc-framework 0.3.0. **Since 2026-12-02** (the seventh research pass) it also
+  accepts GHSA-g36m-r6gw-cj73 in anyio 4.16.0, the newest release, with no fixed one, until 2027-03-02:
+  `run_process()` and `open_process()` hand a single path-like command to the shell, and nothing here calls either
+  (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an argument list). It was listed in
+  anyio's repository on 2026-11-19 and not yet in the reviewed database, so it is accepted before the scanner meets it.
+  The same pass moved, each by its own advisory, the full deployment's filesystem MCP server to 2.4.1 and its
+  minimatch to 11.0.10, fastapi to 0.165.0, the walkthrough's uv to 0.13.12 and, among the development tools,
+  DOMPurify to 3.5.0; none of the five was reachable from the demo, and the first was failing the audits.
 - **The headline comparison row is simulated.** The QSMPC-FHE row is a state-vector simulation
   (8 qubits by default) of an untrained QOTP + Clifford+T circuit, and the simulated-vs-hardware caveat above
   covers it. The quantum-advantage score once derived from it is retired (no run computes it, in
