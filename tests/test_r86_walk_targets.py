@@ -9,7 +9,9 @@ the list says so, so neither walk silently stops checking it:
   * its QCNN pages are `QCNN_USECASES` in `web/src/lib/usePipelineRun.ts`;
   * each label it presses is still printed by the source (a templated label by the source text it records);
   * both walks read the list, and neither keeps a copy of its own;
-  * neither names a host (each takes the site to walk as its argument), so no public or private address is written in;
+  * neither names a host (each takes the site to walk as its argument), so no public or private address is written in
+    (the deploy's own names are held out of every tracked file by scripts/check_secrets.sh, which reads them from the
+    git-ignored .env.demo, so this test names none of them either);
   * the gate runs the live walk, and the deployment guide says to run it after a deploy.
 """
 
@@ -75,11 +77,20 @@ def test_both_walks_read_the_list_and_keep_no_copy() -> None:
         assert "Compare encrypted aggregation|Sum under threshold BGV" not in src, f"{name} keeps its own copy of the rule"
 
 
+# A host written without a scheme, as a comment or a string might: third-party sites a comment may name are listed (the
+# walks reach none of them but the Hub, by ALLOWED_HOSTS); any other is a failure, reported by line, not by name.
+NAMED_THIRD_PARTIES = {"github.com", "huggingface.co", "hf.co"}
+BARE_HOST = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:jp|com|net|org|io|dev|app|ai|co|uk|de|eu|cloud|xyz|gov|edu)\b")
+
+
 @pytest.mark.parametrize("name", ["walk_targets.mjs", "check_csp.mjs", "live_walk.mjs", "check_links.mjs"])
 def test_no_walk_names_a_host(name: str) -> None:
     src = (WEB / "scripts" / name).read_text(encoding="utf-8")
     urls = re.findall(r"https?://[^\s\"'`<>)]+", src)
     assert all(re.match(r"https?://(localhost|127\.0\.0\.1)([:/]|$)", u) for u in urls), f"{name} names a host: {urls}"
+    bare = [n for n, line in enumerate(src.splitlines(), 1)
+            if any(h not in NAMED_THIRD_PARTIES for h in BARE_HOST.findall(line))]
+    assert not bare, f"{name} names a host on line(s) {bare}"
     ips = [ip for ip in re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", src) if ip != "127.0.0.1"]
     assert not ips, f"{name} names an address: {ips}"
 
