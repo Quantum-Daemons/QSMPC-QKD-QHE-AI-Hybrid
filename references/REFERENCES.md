@@ -591,10 +591,11 @@ Added 2026-08-11, verified at the arXiv abstract page.
   classical FHE. **Reframes rather than contradicts** this repository's "rate-1 transport, no
   Eval" caveat: as of April 2026 the direction of travel is a fully classical client, which is
   architecturally closer to the browser-tab story than to the caveat's pessimism. Added:
-  2026-08-11. **Caution, 2026-10-23:** v3 (2026-10-13) carries the authors' comment that the
-  conclusion contains mistakes that need to be corrected. It is NOT withdrawn - the abstract stands -
-  but treat its conclusions as provisional until a corrected version appears, and do not build an
-  argument on them.
+  2026-08-11. **Withdrawn on 2026-10-13 (corrected here on 2026-12-02):** its v3 is a 1 KB withdrawal by
+  its first author, commented "There are minor mistakes in the conclusion of the article that need to be
+  corrected" (arxiv.org/abs/2604.23490v3, read 2026-12-02). The note of 2026-10-23 read that comment as a
+  caution and called the paper not withdrawn; arXiv marks it withdrawn. Nothing here rests on it: the
+  "reframes" sentence above is history, and no argument may cite it until a corrected version appears.
 
 **What this project can and cannot claim on this machinery, recorded here because the split
 matters.** WS4(c), circuit privacy against a malicious server, is met for Clifford circuits: the
@@ -1818,6 +1819,11 @@ so ML-KEM is the only quantum-resistant leg; if this result were confirmed AND s
 ML-KEM's concrete parameters, the hybrid would not preserve quantum security. Neither condition holds
 today. *Reopens if* the paper is refereed and published, or a version removes the sketch markers and
 the personal-communication dependencies, or any analysis extends it to concrete ML-KEM parameters.
+*Re-read 2026-12-02 (the seventh research pass, at the abstract pages):* seven revisions, the last on 2026-11-03,
+and still a preprint; ePrint 2026/1693 (Gupte, Ragavan and Zhandry, "The ePrint:2026/1591 Quantum Algorithm Does Not
+Solve DCP", received 2026-08-15, revised 2026-09-01, with Lean 4 code for its results) argues the algorithm cannot
+work. Whether the latest revision drops the sketch proofs or the personal-communication citations needs its PDF and
+was not read; the conclusion above stands, and the published refutation strengthens it.
 
 A related result surfaced while chasing this one and is recorded to stop it being re-found as news:
 **ePrint 2026/155**, Wen and Zheng, Module-LWE and structured extrapolated dihedral cosets (CRYPTO
@@ -2017,7 +2023,7 @@ Where a source could not be loaded it is marked and no number is taken from it.
   resilient to collusion between the third party and participants. This is the QSMPC x QHE composition
   this repository is named after, in one protocol: `qhe/rate1_qfhe.py` had a quantum anchor
   (Chardouvelis-Doettling-Malavolta) and Round 31 added a classical ThFHE anchor (2026/1559) separately.
-  Note Fengxia Liu is also first author of arXiv:2604.23490, already cited.
+  Note Fengxia Liu is also first author of arXiv:2604.23490, already cited (withdrawn on 2026-10-13).
 
 ### QKD security proofs and hardware, receiver side
 
