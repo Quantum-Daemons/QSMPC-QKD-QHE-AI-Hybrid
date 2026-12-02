@@ -108,17 +108,24 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   watermarking required. The implementable route is a Kirchenbauer green-list logits processor on
   the WebLLM `LogitProcessor` hook or the Transformers.js `logits_processor` option; both runtimes
   expose the hook. SynthID-Text is not viable here - it replaces the sampler, which neither runtime
-  exposes, and its own paper evaluates nothing smaller than Gemma 2B.
+  exposes. Its paper evaluates nothing smaller than Gemma 2B, but its repository's reference notebook now
+  runs on Gemma 3 270M IT or GPT-2 (README, last commit 2026-11-18, read 2026-12-02), so the obstacle is the
+  hook, not the model's size.
 - **The 200 moving.** The glossary states it "with the expectation that this threshold will decrease as
   new methods become available", and a Marking & Detection signatory task force has met since 30
   September 2026. Re-read it each round.
 - **A second file format.** A PDF, DOCX or HTML download would need the same record inside that format,
   where a C2PA manifest is the Code's natural fit, rather than beside it.
-- **C2PA.** Specification 2.5 (October 2026) added embedding and binding for append-only text, and
-  c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler. On the Conforming Products List of
-  2026-11-02, 292 entries (220 on 2.2 only, 67 on 2.4 only, 5 on both), none lists `text/plain` and one
-  2.2-only entry lists `txt`. A JSON file is not a format C2PA binds, so this is no route for the panel's
-  download today. Read 2026-11-03.
+- **C2PA.** Specification 2.5 (October 2026) added embedding and binding for append-only text files
+  (section A.3.17, a segment hash, for application logs, event logs and JSON Lines streams), and it also
+  defines embedding into unstructured text with Unicode variation selectors (section A.8), which it says
+  "remains under review"; c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler. On the Conforming
+  Products List of 2026-12-01, 372 entries (253 on 2.2 only, 113 on 2.4 only, 6 on both, none on 2.5), one
+  2.2-only entry generates `text/plain` as unstructured text. A plain JSON file has no C2PA embedding of its
+  own: 2.5 lets a JSON-based format define its own extension point (section A.9.3), and any file can carry
+  an external manifest (section 11.8) bound by a byte-range hash, which "can be used on any type of asset"
+  (section 12.2.2.1). But c2pa-rs has no JSON handler (main, 2026-12-01), so no validator reads either route
+  for the panel's download today. Read 2026-11-03; the list, these sections and c2pa-rs re-read 2026-12-02.
 
 ## When the demo was placed on the market (the operator's question, answered 2026-11-24)
 
