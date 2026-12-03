@@ -24,6 +24,7 @@ import PcgFlCard from "../components/PcgFlCard";
 import MurmurDpCard from "../components/MurmurDpCard";
 import SatBoundaryCard from "../components/SatBoundaryCard";
 import SatOpssatBenchmarkCard from "../components/SatOpssatBenchmarkCard";
+import FinanceHiSmallForest from "../components/FinanceHiSmallForest";
 import SatelliteQcnnCard from "../components/SatelliteQcnnCard";
 import SatVusPrCard from "../components/SatVusPrCard";
 import SatThresholdsCard from "../components/SatThresholdsCard";
@@ -490,6 +491,8 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "genomics" && state === "done" ? <GenomicsReferenceCurves metrics={metrics} /> : null}
       {usecase === "finance_aml" && <TransactionGraphCard scoredRow={artifacts?.mpc_mlp ? (artifacts.mpc_mlp as MpcMlpReport).rowIndex : null} />}
       {usecase === "finance_aml" && <FinanceQcnnComparisonCard />}
+      {/* Round 86, batch 24: two CC BY papers' HI-Small F1s beside this page's models, grouped by source, no ranking. */}
+      {usecase === "finance_aml" && <FinanceHiSmallForest />}
       {usecase === "finance_aml" && artifacts?.financeDp ? <FinanceDpCard dp={artifacts.financeDp as FinanceDpArtifact} /> : null}
       {usecase === "finance_aml" && artifacts?.multi_party_psi ? <MultiPsiPanel report={artifacts.multi_party_psi as MultiPsiReport} /> : null}
 

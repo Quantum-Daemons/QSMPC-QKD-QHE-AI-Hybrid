@@ -1,0 +1,169 @@
+{
+ "what": "Minority-class F1 (%) on AMLworld HI-Small as two papers print it, mean and standard deviation over each paper's runs; each paper has its own split and protocol",
+ "papers": [
+  {
+   "id": "egressy2024",
+   "citation": "Egressy, von Nieder\u00e4usern, Blanusa, Altman, Wattenhofer and Atasu, 'Provably Powerful Graph Neural Networks for Directed Multigraphs', AAAI 2024",
+   "url": "https://arxiv.org/abs/2306.11586v3",
+   "licence": "CC BY 4.0",
+   "table": "Table 2, column AML Small HI",
+   "read": "2026-12-03",
+   "protocol": "the paper's own split of AMLworld HI-Small",
+   "note": "its first two rows and its GIN, GIN+EU and PNA rows repeat Altman et al. (NeurIPS 2023 Datasets and Benchmarks, arXiv:2306.16424v3), whose own table is under arXiv's non-exclusive licence and is not copied here",
+   "rows": [
+    {
+     "method": "LightGBM+GFs (Altman et al. 2023)",
+     "f1": 62.86,
+     "sd": 0.25
+    },
+    {
+     "method": "XGBoost+GFs (Altman et al. 2023)",
+     "f1": 63.23,
+     "sd": 0.17
+    },
+    {
+     "method": "GIN",
+     "f1": 28.7,
+     "sd": 1.13
+    },
+    {
+     "method": "PNA",
+     "f1": 56.77,
+     "sd": 2.41
+    },
+    {
+     "method": "GIN+EU",
+     "f1": 47.73,
+     "sd": 7.86
+    },
+    {
+     "method": "R-GCN",
+     "f1": 41.78,
+     "sd": 0.48
+    },
+    {
+     "method": "GIN+EgoIDs",
+     "f1": 39.65,
+     "sd": 4.73
+    },
+    {
+     "method": "GIN+Ports",
+     "f1": 54.85,
+     "sd": 0.89
+    },
+    {
+     "method": "GIN+ReverseMP",
+     "f1": 46.79,
+     "sd": 4.97
+    },
+    {
+     "method": "GIN+ReverseMP+Ports",
+     "f1": 56.85,
+     "sd": 2.64
+    },
+    {
+     "method": "Multi-GIN (+EgoIDs)",
+     "f1": 57.15,
+     "sd": 4.99
+    },
+    {
+     "method": "Multi-GIN+EU",
+     "f1": 64.79,
+     "sd": 1.22
+    },
+    {
+     "method": "Multi-PNA",
+     "f1": 64.59,
+     "sd": 3.6
+    },
+    {
+     "method": "Multi-PNA+EU",
+     "f1": 68.16,
+     "sd": 2.65
+    }
+   ]
+  },
+  {
+   "id": "savvidi2026",
+   "citation": "Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26",
+   "url": "https://arxiv.org/abs/2610.29667v1",
+   "licence": "CC BY 4.0",
+   "table": "Table 2, HI-Small F1, mean and standard deviation over 5 seeds",
+   "read": "2026-12-03",
+   "protocol": "a 64/19/17 split of AMLworld HI-Small; it re-runs Multi-GNN at 49.28 under this split",
+   "rows": [
+    {
+     "method": "GINe",
+     "f1": 53.77,
+     "sd": 3.39
+    },
+    {
+     "method": "PNAe",
+     "f1": 60.93,
+     "sd": 3.35
+    },
+    {
+     "method": "Multi-GNN (Egressy et al., 2024)",
+     "f1": 49.28,
+     "sd": 4.11
+    },
+    {
+     "method": "MEGA-GNN (Bilgi et al., 2024)",
+     "f1": 73.63,
+     "sd": 2.45
+    },
+    {
+     "method": "Multi-FraudGT (Lin et al., 2024)",
+     "f1": 75.68,
+     "sd": 0.78
+    },
+    {
+     "method": "Chronos-MLP",
+     "f1": 60.04,
+     "sd": 1.48
+    },
+    {
+     "method": "Chronos-PNA",
+     "f1": 62.22,
+     "sd": 2.17
+    },
+    {
+     "method": "TCEE-MLP",
+     "f1": 68.66,
+     "sd": 2.02
+    },
+    {
+     "method": "TCEE-MLP + Pair-PNA",
+     "f1": 73.95,
+     "sd": 1.85
+    },
+    {
+     "method": "TCEE-MLP + Nbr-Attn",
+     "f1": 72.41,
+     "sd": 2.46
+    },
+    {
+     "method": "TCEE-MLP + Pair-PNA + Nbr-Attn",
+     "f1": 76.75,
+     "sd": 1.26
+    },
+    {
+     "method": "TCEE-PNA",
+     "f1": 73.17,
+     "sd": 1.36
+    },
+    {
+     "method": "TCEE-PNA + Pair-PNA",
+     "f1": 76.81,
+     "sd": 1.4
+    },
+    {
+     "method": "TCEE-PNA + Pair-PNA + Nbr-Attn",
+     "f1": 77.88,
+     "sd": 1.34
+    }
+   ]
+  }
+ ],
+ "modifications": "the rows copied as printed; nothing recomputed"
+}

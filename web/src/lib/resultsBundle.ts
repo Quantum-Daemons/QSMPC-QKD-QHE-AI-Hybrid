@@ -46,6 +46,7 @@ export const CARD_EXPORT_CLASSES: Record<string, { card: string; pages?: string[
   "vus-pr": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the VUS-PR figures", pages: ["satellite_comms"] },
   "boundary": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the boundary slice", pages: ["satellite_comms"] },
   "opssat-benchmark": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the OPS-SAT-AD benchmark beside this page's models", pages: ["satellite_comms"] },
+  "hi-small-forest": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the published HI-Small F1s beside this page's models", pages: ["finance_aml"] },
   "busbra-external": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the BUS-BRA figures", pages: ["medical_fl"] },
   "satqkd-check": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the SatQKD figures", pages: ["satellite_comms"] },
   "pfcp-held-out-day": { leftOut: "a committed record's figures, the same on every run, which its own download carries", label: "the PFCP figures", pages: ["telecom_ids"] },
