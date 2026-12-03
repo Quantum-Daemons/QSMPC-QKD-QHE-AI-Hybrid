@@ -29,6 +29,7 @@ import { modelsFor } from "../lib/config";
 import Details from "./Details";
 import { CanvasMarks, corners, type MarkSeries, NO_MARK } from "./CanvasMarks";
 import { ChartReadout, HINT_KEYBOARD, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
+import ErrorMarginChart from "./ErrorMarginChart";
 
 // The tick text's FILL (Round 86). This set `stroke`, which outlines each glyph and leaves recharts'
 // default fill, #666, inside the outline: 2.96:1 on the chart panel, measured on every verification
@@ -478,6 +479,8 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
         </MarksHidden>
       </ChartReadout>
       <AgreementEvidence plot={plot} />
+      {/* Round 86, batch 24: each row's error in the decision against its plaintext margin (two-class figures). */}
+      <ErrorMarginChart plot={plot} />
       {plot.plane ? <DecisionPlane plot={plot} plane={plot.plane} /> : null}
       {plot.decisionCurve ? (
         <DecisionCurveChart curve={plot.decisionCurve} modelKey={plot.modelKey ?? "the model"} n={plot.rows}
