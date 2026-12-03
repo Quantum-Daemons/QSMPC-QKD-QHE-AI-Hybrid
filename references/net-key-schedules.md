@@ -56,7 +56,9 @@ check exit 1 and name the case, and the pytest file asserts that it does.
 (https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/) shows draft-ietf-ipsecme-ikev2-mlkem-09,
 latest revision 2026-07-05, intended status Proposed Standard, IESG state "RFC Ed Queue". IANA already
 lists `ml-kem-768` as Key Exchange Method 36 with the draft as its reference. The datatracker page is
-generated per request, so it is recorded by date and state rather than by hash.
+generated per request, so it is recorded by date and state rather than by hash. Read again on 2026-12-03
+(the Datatracker's API): still revision 09, IESG state RFC Ed Queue and no number, the RFC Editor's state In
+Progress since 2026-12-02 18:04 UTC, and IANA's entry for method 36 unchanged.
 
 **draft-ietf-ipsecme-ikev2-qr-alt is now RFC 9867** (Proposed Standard, November 2025). It is relevant
 because this module combines RFC 9370 with a PPK; see the composition note below.
