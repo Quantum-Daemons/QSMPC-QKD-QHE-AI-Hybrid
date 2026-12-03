@@ -29,6 +29,7 @@ import { modelsFor } from "../lib/config";
 import Details from "./Details";
 import { CanvasMarks, corners, type MarkSeries, NO_MARK } from "./CanvasMarks";
 import { ChartReadout, HINT_KEYBOARD, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
+import ErrorMarginChart from "./ErrorMarginChart";
 
 // The tick text's FILL (Round 86). This set `stroke`, which outlines each glyph and leaves recharts'
 // default fill, #666, inside the outline: 2.96:1 on the chart panel, measured on every verification
@@ -41,7 +42,7 @@ const Y_AXIS_W = 72;
  *  its START, at the axis middle, so the title runs upward by its whole length, and on these 230 px
  *  charts every title longer than about 100 px left the chart at the top - " (log)" was cut off
  *  "source burst fan-out (log)", and a `textAnchor` in the label props is overridden. */
-const yAxisTitle = (text: string, dx: number) =>
+export const yAxisTitle = (text: string, dx: number) =>
   // A render function for Recharts' `label`, not a named component: it is passed, never written as a
   // tag, and tests/test_nothing_is_computed_and_then_rendered_nowhere.py reads a capitalised
   // function nobody writes as a tag as dead.
@@ -478,6 +479,8 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
         </MarksHidden>
       </ChartReadout>
       <AgreementEvidence plot={plot} />
+      {/* Round 86, batch 24: each row's error in the decision against its plaintext margin (two-class figures). */}
+      <ErrorMarginChart plot={plot} />
       {plot.plane ? <DecisionPlane plot={plot} plane={plot.plane} /> : null}
       {plot.decisionCurve ? (
         <DecisionCurveChart curve={plot.decisionCurve} modelKey={plot.modelKey ?? "the model"} n={plot.rows}

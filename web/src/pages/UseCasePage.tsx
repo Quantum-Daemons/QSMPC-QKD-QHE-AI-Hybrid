@@ -23,6 +23,9 @@ import Nodule3dCard from "../components/Nodule3dCard";
 import PcgFlCard from "../components/PcgFlCard";
 import MurmurDpCard from "../components/MurmurDpCard";
 import SatBoundaryCard from "../components/SatBoundaryCard";
+import SatOpssatBenchmarkCard from "../components/SatOpssatBenchmarkCard";
+import FinanceHiSmallForest from "../components/FinanceHiSmallForest";
+import MedBreastMnistBenchmarkCard from "../components/MedBreastMnistBenchmarkCard";
 import SatelliteQcnnCard from "../components/SatelliteQcnnCard";
 import SatVusPrCard from "../components/SatVusPrCard";
 import SatThresholdsCard from "../components/SatThresholdsCard";
@@ -471,11 +474,15 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "medical_fl" && <PcgFlCard />}
       {usecase === "medical_fl" && <MurmurDpCard />}
       {usecase === "medical_fl" && <BusbraExternalCard />}
+      {/* Round 86, batch 24: MedMNIST v2's BreastMNIST table beside this page's models, AUC against accuracy, no ranking. */}
+      {usecase === "medical_fl" && <MedBreastMnistBenchmarkCard />}
       {usecase === "satellite_comms" && <SatVusPrCard />}
       {usecase === "satellite_comms" && <SatThresholdsCard />}
       {/* Jinan-1's measured pass against the downlink model (Round 86, batch 6): a post-hoc comparison, and it says so. */}
       {usecase === "satellite_comms" && <SatJinanPassCard />}
       {usecase === "satellite_comms" && <SatBoundaryCard />}
+      {/* Round 86, batch 24: the OPS-SAT-AD paper's Table 3 beside this page's models, AUC PR against F1, no ranking. */}
+      {usecase === "satellite_comms" && <SatOpssatBenchmarkCard />}
       {usecase === "satellite_comms" && <SatelliteQcnnCard />}
       {usecase === "satellite_comms" && <SatqkdCheckCard />}
       {usecase === "satellite_comms" && artifacts?.forecast_residual ? <SatForecastResidual report={artifacts.forecast_residual as ForecastResidualReport} /> : null}
@@ -487,6 +494,8 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "genomics" && state === "done" ? <GenomicsReferenceCurves metrics={metrics} /> : null}
       {usecase === "finance_aml" && <TransactionGraphCard scoredRow={artifacts?.mpc_mlp ? (artifacts.mpc_mlp as MpcMlpReport).rowIndex : null} />}
       {usecase === "finance_aml" && <FinanceQcnnComparisonCard />}
+      {/* Round 86, batch 24: two CC BY papers' HI-Small F1s beside this page's models, grouped by source, no ranking. */}
+      {usecase === "finance_aml" && <FinanceHiSmallForest />}
       {usecase === "finance_aml" && artifacts?.financeDp ? <FinanceDpCard dp={artifacts.financeDp as FinanceDpArtifact} /> : null}
       {usecase === "finance_aml" && artifacts?.multi_party_psi ? <MultiPsiPanel report={artifacts.multi_party_psi as MultiPsiReport} /> : null}
 

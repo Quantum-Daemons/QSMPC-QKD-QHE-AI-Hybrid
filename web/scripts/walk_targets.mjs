@@ -27,7 +27,9 @@ export const MUST_PRESS = {
 /** The validations page's buttons, each as the page prints it; a label not found is a failure (2026-11-28: "Run
  *  handshake" matched nothing, so neither it nor the other network-key buttons had been pressed). */
 export const VALIDATIONS = ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
-  "Run the handshake", "Run the key schedule"];
+  "Run the handshake", "Run the key schedule",
+  // The C2PA tool (Round 86, batch 24): the two buttons that need no file of the visitor's.
+  "Sign a sample image drawn in this tab", "Run the RFC examples"];
 
 /** The use cases whose inference select offers the trained QCNN under CKKS (QCNN_USECASES in usePipelineRun.ts). */
 export const QCNN_CKKS = ["finance_aml", "medical_fl", "telecom_ids"];

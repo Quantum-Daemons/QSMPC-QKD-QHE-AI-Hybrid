@@ -71,7 +71,8 @@ at the version the pages cite.
   (2026-10-27). No page names either.
 - ISO/IEC 28033 (fully homomorphic encryption): the ISO catalogue could not be read past its bot check on 2026-11-21.
   Read in a browser on 2026-11-22: Part 3, the CKKS part, and Part 4 are under publication (stage 60.00), Part 1's
-  FDIS is registered for formal approval (50.00), Part 2 is at DIS (40.60) and Part 5 at WD (20.60). None is
+  FDIS is registered for formal approval (50.00), Part 2 is at DIS (40.60) and Part 5 at WD (20.60). On 2026-12-03
+  Parts 1 to 4 were at the same stages and Part 4's page gave a publication date of 2026-12. None is
   published, so the CBOM check stays on the HE Standard v1.1 (2018) until Part 3 is; `docs/threat-model.md` carries the
   stages. Since 2026-11-30 the check and the CBOM test also hold every set to Table 5.2 of Bossuat et al.'s 2025 security
   guidelines (IACR Communications in Cryptology 1(4); classical only), the Standard's post-quantum column staying the
@@ -347,8 +348,9 @@ Crossref and Europe PMC. The facts the batch acted on were read again by hand th
 - **Data licences.** `DATA_LICENSES.md` corrects two excluded datasets (NSL-KDD's licence allows redistribution with a
   citation; Bank Account Fraud's authors list CC BY-NC-SA 4.0, still non-commercial), names the aave-address-book's new home
   (`aave-dao`, the same MIT and commit), and gives PGS000001's paper licence (CC BY on Europe PMC). Every other dataset's
-  source agrees with the file; TCIA's pages, NIH's Box folder, the BUSI authors' page and IEEE-CIS's rules could not be read
-  from here (each already recorded).
+  source agrees with the file; TCIA's pages, the BUSI authors' page and IEEE-CIS's rules could not be read
+  from here (each already recorded); NIH's Box folder, read in a browser on 2026-12-03, says what the records say (FAQ Q04,
+  and the change log's pixel-identical pairs of 2026-10-09, which `references/chest-xray-fl-prior-work.md` already handles).
 - **Works of 2026-12-01 and 12-02** (arXiv's listings in cs, quant-ph, q-bio, q-fin, eess and stat, 26 ePrint records, and
   the CCS 2026 and NeurIPS 2026 programmes). None changes a figure on the pages, and no new work combines a QCNN with HE or
   MPC, keeps polygenic scores private, or encrypts GNN inference. Read at their abstracts: *Prior Shift in Disguise*

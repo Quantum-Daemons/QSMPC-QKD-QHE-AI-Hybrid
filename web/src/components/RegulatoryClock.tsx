@@ -5,7 +5,7 @@ import { CLOCK, type Firmness, type Lane } from "../lib/regulatoryClock";
  * without who it binds and how firm it is. Colour carries firmness and the table repeats it in words,
  * so nothing depends on colour alone.
  */
-const LANES: Lane[] = ["NIST", "US federal", "US NSS", "EU", "Companies"];
+const LANES: Lane[] = ["NIST", "US federal", "US NSS", "EU", "UK", "Canada", "Japan", "G7", "Companies"];
 const T0 = 2024, T1 = 2036.6, X0 = 120, X1 = 950;
 const x = (t: number) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
 const LANE_GAP = 54;   // labels alternate above/below; 40 stacked neighbouring lanes' labels
@@ -21,7 +21,7 @@ const HALO = { paintOrder: "stroke", stroke: "var(--panel)", strokeWidth: 6, str
 
 const COLOR: Record<Firmness, string> = {
   "in force": "var(--accent-2)", requirement: "var(--accent-2)", ordered: "var(--accent)", announced: "var(--accent)",
-  draft: "var(--warn)", deferred: "var(--warn)", target: "var(--quantum)", passed: "var(--muted)",
+  draft: "var(--warn)", deferred: "var(--warn)", target: "var(--quantum)", passed: "var(--muted)", advice: "var(--quantum)",
 };
 
 export default function RegulatoryClock() {
@@ -65,7 +65,8 @@ export default function RegulatoryClock() {
             );
           })}
           {CLOCK.map((r, i) => {
-            const hollow = r.firmness === "draft" || r.firmness === "deferred" || r.firmness === "target" || r.firmness === "announced";
+            const hollow = r.firmness === "draft" || r.firmness === "deferred" || r.firmness === "target" || r.firmness === "announced"
+              || r.firmness === "advice";
             return (
               <circle key={`m${i}`} cx={x(r.t)} cy={laneY(r.lane)} r={5.5} fill={hollow ? "var(--bg)" : COLOR[r.firmness]}
                 stroke={COLOR[r.firmness]} strokeWidth={2} />
@@ -74,7 +75,7 @@ export default function RegulatoryClock() {
         </svg>
         <figcaption className="figure-note">
           Filled = in force or a binding requirement for the stated scope; hollow = draft, target,
-          deferred or a schedule its issuer has announced; grey = passed; blue = a rule ordered but not
+          deferred, advice that binds no one, or a schedule its issuer has announced; grey = passed; blue = a rule ordered but not
           yet proposed, or that schedule. Each marker is one row of the table below.
         </figcaption>
       </figure>
@@ -99,6 +100,12 @@ export default function RegulatoryClock() {
           ))}
         </tbody>
       </table>
+      {/* N1 (Round 86, batch 24; the owner's choice of 2026-12-03): the build writes these from CLOCK. */}
+      <p className="small muted" style={{ marginTop: 8, marginBottom: 0 }}>
+        These rows as a feed, each entry dated by the day its row last changed here: <a href="/feeds/regulatory-clock.atom">Atom</a> or{" "}
+        <a href="/feeds/regulatory-clock.json">JSON Feed</a>. Static files, dedicated to the public domain under CC0 1.0; the
+        instruments they describe are their issuers&apos;. A summary for reading, not legal advice.
+      </p>
     </div>
   );
 }

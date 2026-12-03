@@ -119,7 +119,8 @@ checked by both in CI. The record carries no prompt and nothing about the visito
 - **C2PA.** Specification 2.5 (October 2026) added embedding and binding for append-only text files
   (section A.3.17, a segment hash, for application logs, event logs and JSON Lines streams), and it also
   defines embedding into unstructured text with Unicode variation selectors (section A.8), which it says
-  "remains under review"; c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler. On the Conforming
+  "remains under review"; c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler, which c2pa 0.92.0
+  keeps behind the Cargo feature `unstable_plain_text` and c2patool 0.29.0 does not enable. On the Conforming
   Products List of 2026-12-01, 372 entries (253 on 2.2 only, 113 on 2.4 only, 6 on both, none on 2.5), one
   2.2-only entry generates `text/plain` as unstructured text. A plain JSON file has no C2PA embedding of its
   own: 2.5 lets a JSON-based format define its own extension point (section A.9.3), and any file can carry

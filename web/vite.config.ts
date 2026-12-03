@@ -136,6 +136,28 @@ const thirdPartyNotices = (write: boolean) => ({
   },
 });
 
+// The regulatory clock as an Atom feed and a JSON Feed (Round 86, batch 24, N1; the owner's choice of 2026-12-03),
+// written from the clock's rows by every build, so the files cannot drift from the page. Static: nothing is fetched or
+// counted when they are read. The module is bundled by esbuild (the one Vite uses) and imported at build time rather
+// than imported by this file, so src/ stays in the app's TypeScript project alone: a file in this config's project too
+// fails `tsc --noEmit` with TS6305 on a clean checkout (CI, 2026-12-03), which a local node_modules/.tmp had hidden.
+const PACKAGE_VERSION: string = JSON.parse(readFileSync(fileURLToPath(new URL("./package.json", import.meta.url)), "utf8")).version;
+const regulatoryFeeds = {
+  name: "regulatory-clock-feeds",
+  apply: "build" as const,
+  async generateBundle(this: any) {
+    const { build } = await import("esbuild");
+    const out = await build({
+      entryPoints: [fileURLToPath(new URL("./src/lib/regulatoryFeed.ts", import.meta.url))],
+      bundle: true, format: "esm", platform: "node", write: false, logLevel: "error",
+    });
+    const feed = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+    const generator = { name: "QSH", version: PACKAGE_VERSION };
+    this.emitFile({ type: "asset", fileName: feed.FEED_FILES.atom, source: feed.atomFeed(generator) });
+    this.emitFile({ type: "asset", fileName: feed.FEED_FILES.json, source: feed.jsonFeed(generator) });
+  },
+};
+
 // Dev server port + API proxy target are env-driven (VITE_DEV_PORT / VITE_API_TARGET) with the
 // historical defaults, so they are no longer hard-coded literals.
 const DEV_PORT = Number(process.env.VITE_DEV_PORT ?? 5173);
@@ -146,7 +168,7 @@ const API_TARGET = process.env.VITE_API_TARGET ?? "http://127.0.0.1:8000";
 const CBOM_SHA256 = createHash("sha256").update(readFileSync(fileURLToPath(new URL("./public/cbom/qsh.cdx.json", import.meta.url)))).digest("hex");
 
 export default defineConfig({
-  plugins: [react(), crossOriginIsolation, dropDanglingSourceMapComments, thirdPartyNotices(true)],
+  plugins: [react(), crossOriginIsolation, dropDanglingSourceMapComments, thirdPartyNotices(true), regulatoryFeeds],
   define: { __CBOM_SHA256__: JSON.stringify(CBOM_SHA256) },
   server: {
     port: DEV_PORT,

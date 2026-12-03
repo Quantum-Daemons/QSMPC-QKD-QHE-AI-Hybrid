@@ -117,13 +117,16 @@ def test_the_loading_placeholder_needs_no_inline_style() -> None:
 
 #: The hosts a regulatory-clock source may live on: the issuing body's own site.
 OFFICIAL = {"www.nist.gov", "csrc.nist.gov", "eur-lex.europa.eu", "www.whitehouse.gov", "www.federalregister.gov",
-            "digital-strategy.ec.europa.eu", "media.defense.gov", "blog.cloudflare.com", "blog.google"}
+            "digital-strategy.ec.europa.eu", "media.defense.gov", "blog.cloudflare.com", "blog.google",
+            # RG30 (2026-12-03): the UK NCSC, the Government of Canada and its Cyber Centre, Japan's Cabinet Secretariat, and
+            # the US Treasury, which hosts the G7 Cyber Expert Group's statement.
+            "www.ncsc.gov.uk", "www.canada.ca", "www.cyber.gc.ca", "www.cas.go.jp", "home.treasury.gov"}
 
 
 def test_every_instrument_on_the_clock_links_its_primary_source() -> None:
     clock = _read("src/lib/regulatoryClock.ts")
-    rows = re.findall(r"\{ lane: .*?firmness: \"[a-z ]+\", sources: \[([^\]]*)\] \},", clock, flags=re.S)
-    total = len(re.findall(r"\{ lane: ", clock))
+    rows = re.findall(r"\{ id: \"[a-z0-9-]+\", changed: \"[0-9-]+\", lane: .*?firmness: \"[a-z ]+\", sources: \[([^\]]*)\] \},", clock, flags=re.S)
+    total = len(re.findall(r"\{ id: \"[a-z0-9-]+\", changed: \"[0-9-]+\", lane: ", clock))
     assert total >= 15 and len(rows) == total, f"{len(rows)} of {total} clock rows carry sources"
     assert all(r.strip() for r in rows), "a clock row has an empty source list"
     urls = re.findall(r'url: "([^"]+)"', clock)

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import C2paTool from "../components/C2paTool";
 import CbomPanel from "../components/CbomPanel";
 import MpcNetBench from "../components/MpcNetBench";
 import NetKeyCards from "../components/NetKeyCards";
@@ -248,6 +249,10 @@ export default function Validations() {
           </table>
         )}
       </div>
+
+      {/* Round 86, batch 24 (AI5): C2PA 2.5 manifests whose claims are signed with ML-DSA-65, made and checked here. */}
+      <h2 style={{ marginTop: 28 }}>Content provenance: C2PA 2.5 manifests signed with ML-DSA-65 (in your tab)</h2>
+      <C2paTool />
 
       {/* Recorded, not live (Round 64): the secure argmax under the shipped engine and its
           replacement candidate, between two tabs over a shaped link. */}

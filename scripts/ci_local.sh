@@ -34,6 +34,8 @@ step "1/18 test suite (pytest -m 'not slow')"
 # every worktree; tests/test_r86_published_rescore.py serves a graph absent here from there, under the page's digest
 # check, and QSH_REQUIRE_PUBLISHED_GRAPHS=1 makes a graph found in neither a failure rather than a skip (2026-11-28:
 # until then the only test that runs the real runtime on every published graph skipped in every worktree gate).
+# QSH_C2PATOOL names c2patool 0.29.0, or a wrapper that runs it in a container (it needs glibc 2.38);
+# tests/test_r86_c2pa_c2patool.py reads the C2PA twins with it, and QSH_REQUIRE_C2PATOOL=1 fails its absence, as ci.yml does.
 run_pytest() {
   HF_HUB_OFFLINE=1 QSH_REQUIRE_BROWSER_GATES=1 QSH_REQUIRE_LIBSODIUM=1 "$PY" -m pytest -m "not slow" -q -p no:warnings \
     >/tmp/ci_pytest.log 2>&1
@@ -112,6 +114,9 @@ step "8/18 web typecheck, build and text layout"
 # this seconds when wasm/qsh-mpc has not changed. Without it tsc cannot resolve clientMPC.ts's import.
 bash scripts/build_wasm.sh >/tmp/ci_wasm.log 2>&1 \
   && ok "MPC and threshold-aggregation wasm built; cargo and go tests passed; notices written" || { bad "wasm build (scripts/build_wasm.sh)"; tail -15 /tmp/ci_wasm.log; }
+# Without node_modules/.tmp, as on CI's clean checkout: a build's `tsc -b` leaves the config project's outputs there,
+# and with them a file in both TypeScript projects passed here and failed CI with TS6305 (2026-12-03).
+rm -rf web/node_modules/.tmp
 ( cd web && npx tsc --noEmit >/tmp/ci_tsc.log 2>&1 ) \
   && ok "tsc --noEmit" || { bad "tsc --noEmit"; tail -15 /tmp/ci_tsc.log; }
 # Round 74: JSX drops a line break where it meets a value, and a caption read "0.644against".

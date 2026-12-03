@@ -90,6 +90,18 @@ jobs:
           ONNXRUNTIME_NODE_INSTALL: skip
         run: npm ci
 
+      # c2patool 0.29.0 (contentauth/c2patool, Apache-2.0), the C2PA SDK's command-line tool, reads the C2PA tool's
+      # twin stores in tests/test_r86_c2pa_c2patool.py (the owner's choice of 2026-12-03). The release asset is checked
+      # against the SHA-256 GitHub's release record gives for it. It needs glibc 2.38, which ubuntu-24.04 has. The twins
+      # carry their manifests and no trust list is given, so it has nothing to fetch; the test checks it skipped OCSP.
+      - name: Install c2patool
+        run: |
+          d="$RUNNER_TEMP/c2patool" && mkdir -p "$d" && cd "$d"
+          curl -sSfL -o c2patool.tgz https://github.com/contentauth/c2patool/releases/download/v0.29.0/v0.29.0-x86_64-unknown-linux-gnu.tar.gz
+          echo "af5494722fc8c3f239980f36ceb3acf496d1481850d356a4bb34777b33b08043  c2patool.tgz" | sha256sum -c -
+          tar -xzf c2patool.tgz c2patool/c2patool
+          echo "QSH_C2PATOOL=$d/c2patool/c2patool" >> "$GITHUB_ENV"
+
       - name: Test suite
         # Offline by design: no test may reach the network. Where a dataset is unavailable the
         # loader falls back to synthetic data and logs that loudly (see qsh/data/loaders.py) — a
@@ -129,6 +141,7 @@ jobs:
           # that satisfiable.
           QSH_REQUIRE_BROWSER_GATES: "1"
           QSH_REQUIRE_LIBSODIUM: "1"
+          QSH_REQUIRE_C2PATOOL: "1"
         run: pytest -m "not slow" -q
 
       - name: OpenFHE CKKS bootstrapping (the slow test the suite above deselects)

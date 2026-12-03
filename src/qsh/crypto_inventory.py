@@ -73,15 +73,19 @@ ASSETS: tuple[CryptoAsset, ...] = (
                 "The WireGuard handshake test on the Validations page", "RFC 8439", (BROWSER,),
                 (("web/src/lib/netkeys/noiseIKpsk2.ts", "chacha20poly1305"),), classical_bits=256,
                 oid="1.2.840.113549.1.9.16.3.18"),     # id-alg-AEADChaCha20Poly1305, the CMS identifier (RFC 8103 section 3)
+    CryptoAsset("ml-dsa-44", "ML-DSA-44", "signature", "ML-DSA", ("keygen", "sign", "verify"),
+                "The C2PA tool's COSE layer: RFC 9964's ML-DSA-44 example, and a COSE_Sign1 signed with ML-DSA-44, which C2PA 2.5 allows (the tool signs with ML-DSA-65)",
+                "FIPS 204; RFC 9964", (BROWSER,),
+                (("web/src/lib/c2pa/cose.ts", "ml_dsa44"),), parameter_set="44", nist_quantum_level=2, oid="2.16.840.1.101.3.4.3.17"),
     CryptoAsset("ml-dsa-65", "ML-DSA-65", "signature", "ML-DSA", ("keygen", "sign", "verify"),
-                "Signs each run's result, by default; the MCP channel", "FIPS 204", BOTH,
+                "Signs each run's result, by default; the MCP channel; the C2PA tool's claim signatures and its one-time signer certificates", "FIPS 204", BOTH,
                 (("web/src/lib/clientCompute.ts", "ml_dsa65"), ("src/qsh/pqc/signatures.py", "oqs.Signature")),
                 parameter_set="65", nist_quantum_level=3, oid="2.16.840.1.101.3.4.3.18"),
     CryptoAsset("ml-dsa-87", "ML-DSA-87", "signature", "ML-DSA", ("keygen", "sign", "verify"),
                 "Signs each run's result, when selected", "FIPS 204", BOTH,
                 (("web/src/lib/clientCompute.ts", "ml_dsa87"),), parameter_set="87", nist_quantum_level=5, oid="2.16.840.1.101.3.4.3.19"),
     CryptoAsset("sha-256", "SHA-256", "hash", "SHA-2", ("digest",),
-                "Inside HKDF and HMAC; digests of published files, including the check of every model file fetched from the Hub against its recorded digest and WebLLM's check of each model library against its recorded SRI digest; the account hashes of the PSI among banks", "FIPS 180-4", BOTH,
+                "Inside HKDF and HMAC; digests of published files, including the check of every model file fetched from the Hub against its recorded digest and WebLLM's check of each model library against its recorded SRI digest; the account hashes of the PSI among banks; the C2PA tool's hashed URIs, data hashes and certificate key identifiers", "FIPS 180-4", BOTH,
                 (("web/src/lib/clientMultiPsi.ts", '"SHA-256"'), ("web/src/lib/hybridCombiner.ts", "@noble/hashes/sha2.js"), ("web/src/lib/pinnedFetch.ts", 'crypto.subtle.digest("SHA-256"'), ("web/src/lib/clientAI.ts", "model_lib: spec.lib_sri")), oid="2.16.840.1.101.3.4.2.1"),
     CryptoAsset("sha-384", "SHA-384", "hash", "SHA-2", ("digest",),
                 "The IKEv2 key schedule test; WebLLM's check of each model's config and tokenizer against their recorded SRI digests", "FIPS 180-4", (BROWSER,),
@@ -150,7 +154,7 @@ TS_UTILITY_IMPORTS = frozenset({"bytesToHex", "concatBytes", "equalBytes", "hexT
 
 #: Each algorithm imported from a crypto library, by the name it is imported under, and the entry that accounts for it.
 TS_IMPORTS = {
-    "ml_kem768": "ml-kem-768", "ml_kem1024": "ml-kem-1024", "ml_dsa65": "ml-dsa-65", "ml_dsa87": "ml-dsa-87", "x25519": "x25519", "p256": "ecdh-p256",
+    "ml_kem768": "ml-kem-768", "ml_kem1024": "ml-kem-1024", "ml_dsa44": "ml-dsa-44", "ml_dsa65": "ml-dsa-65", "ml_dsa87": "ml-dsa-87", "x25519": "x25519", "p256": "ecdh-p256",
     "hkdf": "hkdf-sha256", "hmac": "hmac-sha256", "sha256": "sha-256", "sha384": "sha-384", "sha512": "sha-512", "shake256": "shake256",
     "blake2s": "blake2s-256", "chacha20poly1305": "chacha20-poly1305", "ristretto255": "oprf-ristretto255", "ristretto255_hasher": "oprf-ristretto255",
     "ristretto255_oprf": "oprf-ristretto255",

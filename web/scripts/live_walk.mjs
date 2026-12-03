@@ -71,21 +71,58 @@ const HELPERS = `window.__walk = (() => {
     const rows = [...card.querySelectorAll("tr")].map((tr) => [tr.querySelector("th")?.textContent.trim(), tr.querySelector("td")?.textContent.trim()]);
     return { rows: rows.length, bad: rows.filter(([, v]) => !v || BAD.test(v)).map(([k, v]) => k + "=" + v).slice(0, 6) };
   };
-  // Each chart that offers a keyboard readout: focus its surface, press the right arrow twice, and read the line under it.
+  // A chart that shows its values only under the pointer (UX78, 2026-12-03): a scatter drawn on a canvas layer (CanvasMarks)
+  // has no keyboard layer, so the pointer is moved onto a drawn pixel of the canvas, which picks the nearest point within
+  // 8 px; any other chart whose keyboard layer said nothing gets the pointer over its first drawn mark. Returns the line.
+  const hover = async (box, line) => {
+    const canvas = [...box.querySelectorAll("canvas")].find((c) => c.width > 0 && c.height > 0 && c.getBoundingClientRect().width > 0);
+    let el = null, cx = 0, cy = 0;
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      const r = canvas.getBoundingClientRect();
+      const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let at = null;
+      for (let y = 0; y < height && !at; y += 2) for (let x = 0; x < width; x += 2) if (data[(y * width + x) * 4 + 3] > 0) { at = [x, y + 2]; break; }
+      if (!at) return "";
+      el = canvas; cx = r.left + at[0] * (r.width / width); cy = r.top + at[1] * (r.height / height);
+    } else {
+      const mark = [...box.querySelectorAll(MARKS)].find((m) => { const b = m.getBoundingClientRect(); return b.width > 0 || b.height > 0; });
+      el = box.querySelector(".recharts-wrapper");
+      if (!mark || !el) return null;
+      const b = mark.getBoundingClientRect();
+      cx = b.left + b.width / 2; cy = b.top + b.height / 2;
+    }
+    const opts = { clientX: cx, clientY: cy, bubbles: true, pointerType: "mouse" };
+    for (const type of ["pointerover", "pointermove"]) el.dispatchEvent(new PointerEvent(type, opts));
+    for (const type of ["mouseenter", "mousemove"]) el.dispatchEvent(new MouseEvent(type, opts));
+    await sleep(150);
+    return line.innerText.trim();
+  };
+  // Each chart that offers a keyboard readout: focus its surface, press the right arrow twice, and read the line under it;
+  // a chart whose values show only under the pointer is read by hover() instead.
   const readouts = async (root = main()) => {
     const boxes = [...root.querySelectorAll(".chart-with-readout")];
-    const out = { charts: boxes.length, read: 0, silent: 0, bad: [] };
+    const out = { charts: boxes.length, read: 0, hovered: 0, silent: 0, bad: [] };
+    const count = (text, by) => {
+      if (!text || !/\\d/.test(text)) { out.silent++; return; }
+      if (BAD.test(text)) { out.bad.push(text.slice(0, 120)); return; }
+      out.read++; if (by === "pointer") out.hovered++;
+    };
     for (const box of boxes) {
-      const target = box.querySelector("svg.recharts-surface[tabindex], .recharts-wrapper[tabindex], [tabindex='0']");
       const line = box.querySelector(".chart-readout");
-      if (!target || !line) { out.silent++; continue; }
-      target.focus();
-      for (let k = 0; k < 2; k++) { target.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", code: "ArrowRight", bubbles: true })); await sleep(120); }
-      const text = line.innerText.trim();
-      if (!text || !/\\d/.test(text)) out.silent++;
-      else if (BAD.test(text)) out.bad.push(text.slice(0, 120));
-      else out.read++;
-      target.blur();
+      if (!line) { out.silent++; continue; }
+      if (box.querySelector("canvas")) { count(await hover(box, line), "pointer"); continue; }
+      const target = box.querySelector("svg.recharts-surface[tabindex], .recharts-wrapper[tabindex], [tabindex='0']");
+      let text = "";
+      if (target) {
+        target.focus();
+        for (let k = 0; k < 2; k++) { target.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", code: "ArrowRight", bubbles: true })); await sleep(120); }
+        text = line.innerText.trim();
+        target.blur();
+      }
+      if (text && /\\d/.test(text)) count(text, "keyboard");
+      else count(await hover(box, line), "pointer");
     }
     return out;
   };
@@ -335,7 +372,7 @@ try {
     const c = rec.scroll.charts;
     rec.notes.push(`${rec.tabs?.length ?? 0} tabs, ${rec.sections.details + rec.sections.toggles} sections opened, ${rec.scroll.steps} scroll steps, `
       + `${c.recharts} recharts (${c.emptyRecharts} on screen with nothing drawn), ${c.svg} svg, ${c.canvas} canvas, ${rec.scan.tables.tables} tables, `
-      + `${rec.readouts.read} of ${rec.readouts.charts} readouts read`);
+      + `${rec.readouts.read} of ${rec.readouts.charts} readouts read (${rec.readouts.hovered} under the pointer)`);
   };
   // What every page is held to at its end: no error, no violation, no write, no host but the site, the Hub and its CDN.
   const closePage = async (rec, { hosts = true } = {}) => {

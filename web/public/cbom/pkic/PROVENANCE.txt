@@ -1,0 +1,12 @@
+Copied verbatim from the PKI Consortium's CBOM working group repository, https://github.com/pkic/cbom (MIT License,
+copyright 2026 PKI Consortium; the licence is LICENSE beside this file), at commit
+1f6288cab76a21000f83dbb3341279428bafed69 (2026-11-26), read on 2026-12-03. Nothing in these files was changed.
+
+docs/methodology/policies/policy-algorithm-transition.policy.json
+  SHA-256 e1b99cee28cc0494ce5f2c220cc4238021867bad52d9669d0d479d66bba1b08d
+  pkic.cbom.policy 0.2, policyId pkic.example.policy.algorithm-transition, version 0.4, status illustrative,
+  interpretation mechanical; source NIST IR 8547 (final, 2026-10-27)
+docs/methodology/policies/pkic-example-algorithms.classification.json
+  SHA-256 463c109c0cc29f3ea48e286cf80ff83fceb6821a000158043be3c40c8e04a57d
+  pkic.cbom.classification 0.1, setId pkic.example.classification.algorithms, version 0.1, status illustrative;
+  the digest the policy pins under classificationSource

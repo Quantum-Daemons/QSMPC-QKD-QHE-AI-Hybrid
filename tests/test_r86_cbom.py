@@ -131,7 +131,7 @@ def test_the_quantum_exposure_is_stated_for_what_shor_breaks() -> None:
     by_ref = {a.ref: a for a in ASSETS}
     for ref in ("x25519", "ecdh-p256", "oprf-ristretto255", "wrk17b"):
         assert by_ref[ref].nist_quantum_level == 0, ref
-    for ref, level in (("ml-kem-768", 3), ("ml-kem-1024", 5), ("ml-dsa-65", 3), ("ml-dsa-87", 5)):
+    for ref, level in (("ml-kem-768", 3), ("ml-kem-1024", 5), ("ml-dsa-44", 2), ("ml-dsa-65", 3), ("ml-dsa-87", 5)):
         assert by_ref[ref].nist_quantum_level == level, ref
 
 

@@ -69,7 +69,7 @@ def test_rd23_the_line_prints_them():
 
 def test_e14_nist_ir_8547_rows_are_a_schedule_not_a_requirement():
     clock = _read("web/src/lib/regulatoryClock.ts")
-    rows = re.findall(r'\{ lane: "NIST", short: "(?:deprecate|disallow) RSA/ECC".*?firmness: "([a-z ]+)"', clock, flags=re.S)
+    rows = re.findall(r'\{ id: "[a-z0-9-]+", changed: "[0-9-]+", lane: "NIST", short: "(?:deprecate|disallow) RSA/ECC".*?firmness: "([a-z ]+)"', clock, flags=re.S)
     assert rows == ["announced", "announced"]
 
 
