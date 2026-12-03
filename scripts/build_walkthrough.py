@@ -50,6 +50,24 @@ BASE = f"https://cdn.jsdelivr.net/pyodide/{PYODIDE}/full/"
 CORE = ("pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip")
 #: What marimo's worker asks for by name, and what its kernel imports as it starts.
 ROOTS = ("micropip", "msgspec", "marimo-base", "markdown", "pymdown-extensions", "narwhals", "packaging", "pyodide-http", "jedi", "pygments", "docutils")
+#: Wheels taken past marimo's own lock file, each for a published advisory (Round 86, research pass 8, 2026-12-03, on the
+#: owner's choice). marimo 0.26.0's lock for Pyodide v314.0.0 ships pymdown-extensions 10.21.3, inside GHSA-9xwg-3r6f-jcx2
+#: (path traversal in the b64 extension, fixed in 11.0.0) and GHSA-gm37-52c6-37mw (ReDoS in caret, tilde, betterem and
+#: magiclink, fixed in 11.0.1); marimo-base 0.26.0 itself asks for pymdown-extensions>=10.21.2,<12, and 11.0.2 needs only
+#: markdown>=3.6 and pyyaml, both in the lock. --refresh applies each entry whose version is above marimo's, and --check fails
+#: when the lock file carries an older wheel than the entry. Drop an entry once marimo's own lock reaches its version.
+OVERRIDES = {
+    "pymdown-extensions": {
+        "version": "11.0.2",
+        "url": "https://files.pythonhosted.org/packages/a6/43/9f45ec4d14e596efc32c925a78104934790438b0c0628b70d741016734ad/"
+               "pymdown_extensions-11.0.2-py3-none-any.whl",
+        "sha256": "259910762019732caa1dfd76f3faa62c59f191d46573e80bcb1d13c0f675bbe5",
+    },
+}
+
+
+def _version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", version)[:4])
 
 
 def _fetch(url: str) -> bytes:
@@ -81,6 +99,9 @@ def refresh() -> int:
         if name not in keep:
             keep[name] = dict(packages[name])
             stack += keep[name].get("depends", [])
+    for name, override in OVERRIDES.items():
+        if name in keep and _version_key(keep[name]["version"]) < _version_key(override["version"]):
+            keep[name].update(version=override["version"], file_name=override["url"], sha256=override["sha256"])
     sources: dict[str, dict[str, str]] = {}
     for name in CORE:
         sources[name] = {"url": BASE + name, "sha256": hashlib.sha256(_fetch(BASE + name)).hexdigest()}
@@ -130,6 +151,16 @@ def check() -> list[str]:
     for root in ROOTS:
         if root not in lock["packages"]:
             problems.append(f"{root} is not in the lock file")
+    for name, override in OVERRIDES.items():
+        package = lock["packages"].get(name)
+        wheel = override["url"].rsplit("/", 1)[-1]
+        if package is None:
+            problems.append(f"{name} has an override and is not in the lock file")
+        elif _version_key(package["version"]) < _version_key(override["version"]):
+            problems.append(f"{name} {package['version']} is older than its override {override['version']}: apply it (--refresh)")
+        elif package["version"] == override["version"] and (package["file_name"] != wheel or package["sha256"] != override["sha256"]
+                                                            or files.get(wheel, {}).get("url") != override["url"]):
+            problems.append(f"{name} {override['version']}: the lock file or the record does not carry the override's wheel")
     wanted = MARIMO_RUFF.get(_marimo_version())
     pinned = _ruff_version()
     if wanted is None:

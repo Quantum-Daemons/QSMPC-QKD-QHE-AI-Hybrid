@@ -231,6 +231,13 @@ x/sys/windows) and rustix 1.1.5 in both Cargo lockfiles; they were moved to x/cr
 "unmaintained" advisory naming no vulnerability, through polytune; and zod 3.25.76 in the net-bench prototype, which is
 not part of the demo, through mpc-framework 0.3.0, which requires zod 3 (the fix is in zod 4).
 
+The walkthrough's Pyodide lock (`walkthroughs/pyodide-lock.json`) was outside that list until 2026-12-03: OSV-Scanner reads
+no Pyodide lock format, so the script writes its packages out as a Pipfile.lock first, read as locked (a requirements list
+would be resolved, and the marimo lock it comes from pairs marimo-base 0.26.0 with msgspec 0.20.0, below what PyPI's marimo
+asks for, which fails the resolution and scans nothing). Its first scan found pymdown-extensions 10.21.3 under
+GHSA-9xwg-3r6f-jcx2 and GHSA-gm37-52c6-37mw; `scripts/build_walkthrough.py` now overrides that one wheel with 11.0.2, inside
+marimo-base 0.26.0's own range, and `--check` fails if the lock carries an older one.
+
 ## OSS / submodules
 
 **The maintenance rule, in one place** (owner's choice, 2026-11-05): a dependency's project must have moved within the last
