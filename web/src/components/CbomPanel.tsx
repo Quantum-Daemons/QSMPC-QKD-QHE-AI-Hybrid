@@ -3,6 +3,7 @@
 // the document's dependency graph, and the report as Markdown or CSV. The owner's choice of 2026-11-23.
 import { useEffect, useMemo, useState } from "react";
 import CbomLive from "./CbomLive";
+import CbomPkicPolicy from "./CbomPkicPolicy";
 import { downloadCSV, downloadText } from "../lib/export";
 import { IR8547, localIsoDate, type Standing } from "../lib/ir8547";
 import { reportCounts, reportCsvRows, reportMarkdown, reportRows, sha256Hex, type CbomDoc } from "../lib/cbomReport";
@@ -104,6 +105,8 @@ export default function CbomPanel() {
           </tbody>
         </table>
       </div>
+
+      <CbomPkicPolicy doc={doc} file={FILE} cbomSha256={sha} date={day} />
 
       <h3 style={{ marginTop: 16 }}>What depends on what, checked in the tab</h3>
       <p>

@@ -1,0 +1,11 @@
+Copied verbatim from https://github.com/pkic/cbom (MIT License, copyright 2026 PKI Consortium; LICENSE beside this
+file) at commit 1f6288cab76a21000f83dbb3341279428bafed69 (2026-11-26), read on 2026-12-03, to hold this repository's
+reading of the working group's policy format to the group's own schemas and to a result its own evaluator wrote.
+
+docs/methodology/policy.schema.json            SHA-256 8089af94699171906e8e456d96eae6862271460c54f17a046f7f316daed44f2d
+docs/methodology/classification.schema.json    SHA-256 a307de4098b973d3641f77a70973d7ba248e5760d4cb7f7387b5acc1bf115327
+docs/methodology/policy-result.schema.json     SHA-256 587895582bf4121258691c8d79b53ea9ac3075e4191e56bed531c1ac0ebb2dd8
+docs/methodology/examples/results/result-algorithm-transition-keycloak-product.json
+                                               SHA-256 2c2033fc1e7a41be3ed9621253f5adc72acb8cc63f7dcd7fe628af38c4198692
+  written by docs/methodology/evaluate_policy.py under policy-algorithm-transition 0.4 (the policy's SHA-256 above,
+  e1b99cee...), evaluation date 2026-10-25
