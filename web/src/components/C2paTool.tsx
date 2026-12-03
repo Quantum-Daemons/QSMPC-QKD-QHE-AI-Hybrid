@@ -97,8 +97,14 @@ export default function C2paTool() {
         end as invisible Unicode variation selectors (Appendix A.8, which C2PA marks as under review; many systems strip such
         characters when text is copied); any other file gets it beside it, as a .c2pa file. The
         manifest says what the file is in its c2pa.created action, as you choose below; it does not check that this is true. This is
-        not a statement of conformance to C2PA, nor of compliance with any law, and whether other C2PA validators accept ML-DSA
-        claims has not been checked here yet.
+        not a statement of conformance to C2PA, nor of compliance with any law.
+      </p>
+      <p className="small muted">
+        Checked outside this tab with the C2PA SDK&apos;s own command-line tool, c2patool 0.29.0: the same store signed with Ed25519
+        instead (which C2PA 2.5 also lists; a test builds both from the same code) reads as valid, not trusted, in a PNG, a JPEG and a sidecar. In
+        the ML-DSA-65 store it matches every assertion and the data hash but cannot check the claim signature
+        (algorithm.unsupported), as the SDK reads no ML-DSA yet; its build leaves out the SDK&apos;s plain-text handler, so it does not
+        read the .txt embedding at all.
       </p>
 
       <div className="btn-row" style={{ alignItems: "center", flexWrap: "wrap" }}>

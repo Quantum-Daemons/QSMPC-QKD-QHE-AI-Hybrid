@@ -257,9 +257,11 @@ def test_the_card_claims_no_conformance_no_compliance_and_no_trust() -> None:
     page = (WEB / "src" / "pages" / "Validations.tsx").read_text(encoding="utf-8")
     assert "<C2paTool />" in page and 'from "../components/C2paTool"' in page
     for must in ("not a statement of conformance to C2PA", "nor of compliance with any law", "not trusted",
-                 "has not been checked here yet", "names no person or organisation", "the file is not uploaded"):
+                 "cannot check the claim signature (algorithm.unsupported)", "c2patool 0.29.0", "names no person or organisation",
+                 "the file is not uploaded"):
         assert must in " ".join(card.split()), f"the card no longer says: {must}"
     low = card.lower()
     for never in ("c2pa compliant", "c2pa-compliant", "conforms to c2pa", "c2pa certified", "article 50", "eu ai act",
-                  "is trusted", "verified signer", "post-quantum provenance end to end"):
+                  "is trusted", "verified signer", "post-quantum provenance end to end", "c2patool accepts the ml-dsa",
+                  "other validators accept"):
         assert never not in low, f"the card says {never!r}"

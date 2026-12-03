@@ -10,7 +10,7 @@ with a sidecar. This file runs it and reads the Ed25519 twin back with code that
 the few lines of JUMBF and CBOR in tests/test_r86_c2pa_manifest.py, the certificate and the claim signature with
 OpenSSL (cryptography 51.0.0), the PNGs with Pillow. Ed25519 appears only in the gate; the page signs with ML-DSA.
 
-An outside C2PA validator is the next check: it is not run here yet.
+c2patool, the C2PA SDK's own command-line tool, reads both twins as well: tests/test_r86_c2pa_c2patool.py.
 """
 
 from __future__ import annotations

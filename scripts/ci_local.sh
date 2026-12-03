@@ -34,6 +34,8 @@ step "1/18 test suite (pytest -m 'not slow')"
 # every worktree; tests/test_r86_published_rescore.py serves a graph absent here from there, under the page's digest
 # check, and QSH_REQUIRE_PUBLISHED_GRAPHS=1 makes a graph found in neither a failure rather than a skip (2026-11-28:
 # until then the only test that runs the real runtime on every published graph skipped in every worktree gate).
+# QSH_C2PATOOL names c2patool 0.29.0, or a wrapper that runs it in a container (it needs glibc 2.38);
+# tests/test_r86_c2pa_c2patool.py reads the C2PA twins with it, and QSH_REQUIRE_C2PATOOL=1 fails its absence, as ci.yml does.
 run_pytest() {
   HF_HUB_OFFLINE=1 QSH_REQUIRE_BROWSER_GATES=1 QSH_REQUIRE_LIBSODIUM=1 "$PY" -m pytest -m "not slow" -q -p no:warnings \
     >/tmp/ci_pytest.log 2>&1

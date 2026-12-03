@@ -332,7 +332,7 @@ pointer and the dates.
 - The JSON download owes signed metadata under the Code's Sub-measure 1.1.1 and has carried it since
   Round 86. What would reopen Art. 50(2): the panel exceeding 200 tokens, a second file format, or a
   usable C2PA binding for the panel's output (Specification 2.5, October 2026; c2pa-rs 0.91.0 handles
-  plain text; no conforming product validates it).
+  plain text behind an unstable feature that c2patool 0.29.0 leaves off; no conforming product validates it).
 
 ## Hybrid acceptance: the failure mode this design avoids, and where it would bite (added 2026-08-13)
 
