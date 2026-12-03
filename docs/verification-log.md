@@ -2047,8 +2047,8 @@ is confirmed, with all eight classes listed in the paper's section III-C.
 BreastMNIST-under-encryption baselines" was wrong: PriMed (*Expert Systems* 42(1):e13283) is
 chronologically FIRST, three years before the two that were listed - and it performs a genuine
 homomorphic convolution. So the sentence resting on the count, "neither performs a genuine homomorphic
-convolution, this project does", fell with it. A claim of the form "nobody else does X" is only ever as
-good as the search behind it, and this one had a search behind it that stopped at two. What replaces it
+convolution, this project does", fell with it; `references/model-choice-vs-2026-practice.md` says why such a
+claim is only as good as the search behind it. What replaces it
 is a cost claim, which is checkable rather than exhaustive: PriMed pays 294.2 MB of encrypted input and
 a mid-inference re-encryption round-trip under BFV, against CKKS at $`N = 8192`$ with no round-trip. A fourth,
 Gecko (arXiv:2608.02378), is listed with the caveat that has to travel with it - its 413 ms never
