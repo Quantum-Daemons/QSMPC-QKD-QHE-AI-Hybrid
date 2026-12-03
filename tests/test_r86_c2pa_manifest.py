@@ -209,3 +209,38 @@ def test_openssl_accepts_the_claim_signature_and_the_certificate(emitted: dict) 
     eku = cert.extensions.get_extension_for_class(x509.ExtendedKeyUsage).value
     assert CLAIM_SIGNING in [o.dotted_string for o in eku]
     cert.public_key().verify(signature, _sig_structure(protected, claim_bytes))
+
+
+def test_the_png_carries_the_store_in_cabx_before_idat(emitted: dict) -> None:
+    """Appendix A.3.2 and section 16.3.1.4, read here: chunk order and CRCs with zlib, the exclusion is the chunk, the
+    PNG without it is the original, Pillow decodes both to the same pixels, and OpenSSL accepts the store's signature."""
+    import io
+    import zlib
+
+    from PIL import Image
+
+    pytest.importorskip("cryptography.hazmat.primitives.asymmetric.mldsa")
+    from cryptography import x509
+
+    out, original = emitted["png"], emitted["pngOriginal"]
+    assert out[:8] == b"\x89PNG\r\n\x1a\n"
+    chunks, at = [], 8
+    while at < len(out):
+        n = int.from_bytes(out[at:at + 4], "big")
+        ctype, data = out[at + 4:at + 8], out[at + 8:at + 8 + n]
+        assert int.from_bytes(out[at + 8 + n:at + 12 + n], "big") == zlib.crc32(ctype + data), f"{ctype!r}: CRC"
+        chunks.append((ctype.decode(), at, 12 + n, data))
+        at += 12 + n
+    assert [c[0] for c in chunks] == ["IHDR", "caBX", "IDAT", "IEND"]
+    _, start, size, store_bytes = chunks[1]
+    assert out[:start] + out[start + size:] == original, "without caBX the PNG is not the original"
+    with Image.open(io.BytesIO(out)) as a, Image.open(io.BytesIO(original)) as b:
+        assert a.size == b.size == (2, 2) and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
+    manifest = _superbox(store_bytes)["children"][0]
+    assertions, claim_box, sig_box = manifest["children"]
+    data_hash = _one({a["label"]: a for a in assertions["children"]}["c2pa.hash.data"]["cbor"][0])
+    assert data_hash["exclusions"] == [{"start": start, "length": size}]
+    assert data_hash["hash"] == hashlib.sha256(original).digest()
+    _, _, (protected, _, _, signature) = _one(sig_box["cbor"][0])
+    cert = x509.load_der_x509_certificate(_one(protected)[33])
+    cert.public_key().verify(signature, _sig_structure(protected, claim_box["cbor"][0]))

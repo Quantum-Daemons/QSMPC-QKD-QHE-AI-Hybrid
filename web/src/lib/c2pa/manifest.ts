@@ -52,8 +52,12 @@ export interface Exclusion {
 }
 
 export interface BuildInput {
-  /** The asset's bytes as the data hash covers them (with the exclusions left out). */
+  /**
+   * The bytes the data hash covers: the whole file for a sidecar manifest, or the file as it will be with the excluded
+   * ranges taken out (for an embedded store, the file as it was before the store went in).
+   */
   asset: Uint8Array;
+  /** Where, in the file as it will be written, the bytes the hash leaves out sit (recorded, not applied here). */
   exclusions?: Exclusion[];
   digitalSourceType: DigitalSourceType;
   signer: { name: MlDsaName; seed: Uint8Array; certificate: Uint8Array };
@@ -101,7 +105,7 @@ export function buildManifestStore(input: BuildInput): Uint8Array {
   ]));
   const hashMap: [CborKey, CborValue][] = [
     ["alg", "sha256"],
-    ["hash", dataHash(input.asset, input.exclusions)],
+    ["hash", dataHash(input.asset)],
     ["name", "the asset's bytes"],
     ["pad", new Uint8Array(input.padBytes ?? 0)],
   ];

@@ -15,7 +15,9 @@
 // claim changed (claimSignature.mismatch), the signature changed (claimSignature.mismatch), a CA certificate as the
 // signer (signingCredential.invalid), a time after the certificate (claimSignature.outsideValidity), a COSE algorithm
 // that is not ML-DSA (algorithm.unsupported), a box length past its parent (manifest.inaccessible.malformed), and a
-// data hash over the wrong exclusions (assertion.dataHash.mismatch).
+// data hash over exclusions the asset does not have (assertion.dataHash.malformed). And the same store embedded in a
+// PNG (Appendix A.3.2): a caBX chunk after IHDR and before IDAT, the exclusion the whole chunk, the PNG without it the
+// original byte for byte, a changed pixel failing the data hash, a second embedding and a bad CRC refused.
 //
 // It does NOT show that another C2PA implementation accepts these bytes: that needs a validator such as c2patool,
 // which this repository does not yet run (the owner's approval to fetch it is pending). tests/test_r86_c2pa_manifest.py
@@ -26,6 +28,7 @@
 // Run: node web/scripts/check_c2pa_manifest.mjs   (npm run check:c2pa-manifest)
 
 import { execFileSync } from "node:child_process";
+import { deflateSync } from "node:zlib";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -49,6 +52,7 @@ function load() {
     `export * as jumbf from ${JSON.stringify(join(LIB, "jumbf"))};`,
     `export * as x509 from ${JSON.stringify(join(LIB, "x509"))};`,
     `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
+    `export * as png from ${JSON.stringify(join(LIB, "png"))};`,
   ].join("\n") + "\n");
   const out = join(dir, "bundle.mjs");
   execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node",
@@ -57,7 +61,7 @@ function load() {
 }
 
 const { out, dir } = load();
-const { man, jumbf, x509, cbor } = await import(`file://${out}`);
+const { man, jumbf, x509, cbor, png } = await import(`file://${out}`);
 
 const AT = new Date("2026-12-04T00:00:00Z");
 const seed = Uint8Array.from({ length: 32 }, (_, i) => (i * 13 + 5) & 0xff);
@@ -143,11 +147,56 @@ section("refusals", () => {
              man.buildManifestStore({ ...input, exclusions: [{ start: 2, length: 4 }] }), asset.slice(0, 2), "assertion.dataHash.malformed");
 });
 
+// A 2 x 2 RGBA PNG, written here (zlib from node), to embed a store in.
+function tinyPng() {
+  const chunk = (type, data) => {
+    const t = Buffer.from(type, "ascii");
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(png.crc32(t, data));
+    return Buffer.concat([len, t, Buffer.from(data), crc]);
+  };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(2, 0); ihdr.writeUInt32BE(2, 4); ihdr[8] = 8; ihdr[9] = 6;
+  const raw = Buffer.from([0, 255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 0, 255, 255, 128, 128, 128, 255]);
+  return new Uint8Array(Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", new Uint8Array(0))]));
+}
+
+let pngOut, pngIn;
+section("png", () => {
+  pngIn = tinyPng();
+  check("crc32 of IEND is ae426082 (PNG clause 5.5)", png.crc32(new TextEncoder().encode("IEND")) === 0xae426082, png.crc32(new TextEncoder().encode("IEND")).toString(16));
+  const { asset: _a, exclusions: _e, ...rest } = input;
+  const r = png.embedInPng(pngIn, rest);
+  pngOut = r.png;
+  const chunks = png.readChunks(pngOut);
+  check("the caBX chunk sits right after IHDR, before IDAT, and every CRC checks",
+        JSON.stringify(chunks.map((c) => c.type)) === JSON.stringify(["IHDR", "caBX", "IDAT", "IEND"]), JSON.stringify(chunks.map((c) => c.type)));
+  check("the recorded exclusion is the whole caBX chunk", r.exclusion.start === chunks[1].start && r.exclusion.length === chunks[1].size, JSON.stringify(r.exclusion));
+  const store = png.storeInPng(pngOut);
+  const v = man.validateManifestStore(store, pngOut, AT);
+  check("the embedded store validates against the PNG it is in", v.valid && codes(v).ok.includes("assertion.dataHash.match"), JSON.stringify(codes(v).bad));
+  const withoutChunk = new Uint8Array([...pngOut.subarray(0, r.exclusion.start), ...pngOut.subarray(r.exclusion.start + r.exclusion.length)]);
+  check("without the chunk the PNG is the original, byte for byte", hex(withoutChunk) === hex(pngIn), "differs");
+  const idat = chunks[2];
+  const changed = pngOut.slice();
+  changed[idat.start + 8] ^= 0x01;
+  const view = new DataView(changed.buffer);
+  view.setUint32(idat.start + 8 + idat.data.length, png.crc32(changed.subarray(idat.start + 4, idat.start + 8), changed.subarray(idat.start + 8, idat.start + 8 + idat.data.length)));
+  const vb = man.validateManifestStore(png.storeInPng(changed), changed, AT);
+  check("a changed IDAT byte (its CRC fixed) fails the data hash", !vb.valid && codes(vb).bad.includes("assertion.dataHash.mismatch"), JSON.stringify(codes(vb).bad));
+  let again = "";
+  try { png.embedInPng(pngOut, rest); } catch (err) { again = err.message; }
+  check("a PNG that already carries a manifest is refused", /already carries/.test(again), again || "accepted");
+  const badCrc = pngIn.slice(); badCrc[pngIn.length - 1] ^= 1;
+  let crcMsg = "";
+  try { png.readChunks(badCrc); } catch (err) { crcMsg = err.message; }
+  check("a chunk whose CRC does not match is refused", /CRC/.test(crcMsg), crcMsg || "accepted");
+});
+
 const emitArg = process.argv.find((a) => a.startsWith("--emit="));
 if (emitArg) {
   section("emit", () => {
     const path = emitArg.slice("--emit=".length);
-    writeFileSync(path, JSON.stringify({ store: hex(store), asset: hex(asset), certificate: hex(cert) }, null, 1));
+    writeFileSync(path, JSON.stringify({ store: hex(store), asset: hex(asset), certificate: hex(cert), png: hex(pngOut), pngOriginal: hex(pngIn) }, null, 1));
     check("emit", true, "");
   });
 }
