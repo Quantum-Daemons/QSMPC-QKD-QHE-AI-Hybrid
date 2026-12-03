@@ -4,16 +4,16 @@
   "name": "sbom-tools",
   "version": "0.4.0"
  },
- "as_of": "2026-11-23",
- "cbom_sha256": "d708c1ef0a9c6c66c09064208264b22568f47a24c45813834ee56b08bf21b2af",
- "tool_read_sha256": "d708c1ef0a9c6c66c09064208264b22568f47a24c45813834ee56b08bf21b2af",
+ "as_of": "2026-12-03",
+ "cbom_sha256": "135174d7d0222089e5a7b1be12335e500b096ba731d523a0b4287965b07bf758",
+ "tool_read_sha256": "135174d7d0222089e5a7b1be12335e500b096ba731d523a0b4287965b07bf758",
  "tool_summary": {
-  "score": 26,
+  "score": 25,
   "counts": {
    "error": 1,
-   "warning": 23,
+   "warning": 24,
    "info": 4,
-   "passed": 4
+   "passed": 5
   }
  },
  "assets": [
@@ -194,6 +194,28 @@
    "agreement": "no verdict"
   },
   {
+   "ref": "crypto/ml-dsa-44",
+   "name": "ML-DSA-44",
+   "in_house": {
+    "class": "post-quantum",
+    "basis": "Table 3",
+    "quantum_vulnerable": false,
+    "standing": "post-quantum",
+    "label": "Post-quantum; no transition date",
+    "deprecated_after": null
+   },
+   "sbom_tools": {
+    "verdict": "post-quantum",
+    "rule": "SBOM-PQC-009",
+    "severity": "Pass",
+    "deadline": null,
+    "rules": [
+     "SBOM-PQC-009"
+    ]
+   },
+   "agreement": "agree"
+  },
+  {
    "ref": "crypto/ml-dsa-65",
    "name": "ML-DSA-65",
    "in_house": {
@@ -359,15 +381,16 @@
     "deprecated_after": null
    },
    "sbom_tools": {
-    "verdict": "no verdict",
-    "rule": null,
-    "severity": null,
+    "verdict": "unclassified",
+    "rule": "SBOM-PQC-ALG-UNKNOWN",
+    "severity": "Warning",
     "deadline": null,
     "rules": [
-     "SBOM-PQC-012"
+     "SBOM-PQC-012",
+     "SBOM-PQC-ALG-UNKNOWN"
     ]
    },
-   "agreement": "no verdict"
+   "agreement": "agree"
   },
   {
    "ref": "crypto/oprf-ristretto255",
@@ -578,9 +601,9 @@
   }
  ],
  "counts": {
-  "agree": 13,
+  "agree": 15,
   "differ": 3,
-  "no verdict": 9
+  "no verdict": 8
  },
  "unreviewed": []
 }

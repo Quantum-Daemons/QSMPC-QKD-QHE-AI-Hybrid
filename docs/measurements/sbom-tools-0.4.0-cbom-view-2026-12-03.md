@@ -1,11 +1,11 @@
 > **Dated tool output, not a compliance statement.** This is the CBOM part of what sbom-tools 0.4.0 (MIT; release asset
 > `sbom-tools-linux-x86_64.tar.gz`, SHA-256 `94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8`) printed on
-> 2026-11-23 for `web/public/cbom/qsh.cdx.json` (SHA-256 `d708c1ef0a9c6c66c09064208264b22568f47a24c45813834ee56b08bf21b2af`), offline:
-> `sbom-tools view qsh.cdx.json --bom-type cbom --as-of 2026-11-23 --offline -o markdown`. Below the line the text is the
+> 2026-12-03 for `web/public/cbom/qsh.cdx.json` (SHA-256 `135174d7d0222089e5a7b1be12335e500b096ba731d523a0b4287965b07bf758`), offline:
+> `sbom-tools view qsh.cdx.json --bom-type cbom --as-of 2026-12-03 --offline -o markdown`. Below the line the text is the
 > tool's, unaltered, up to its CRA section, which is left out here: it scores product metadata (a PSIRT contact, a supplier,
 > a CE marking, a support period) that a cryptography inventory does not carry. CI keeps the whole view, unaltered, as an
 > artefact of every run. "Quantum Readiness" and its percentage are the tool's own measure. This repository's reading of the
-> same document is on the Validations page; where the two differ is in `sbom-tools-comparison-2026-11-23.json` beside this file.
+> same document is on the Validations page; where the two differ is in `sbom-tools-comparison-2026-12-03.json` beside this file.
 
 ---
 
@@ -19,8 +19,8 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Components | 26 |
-| Total Dependencies | 29 |
+| Total Components | 27 |
+| Total Dependencies | 30 |
 | Total Vulnerabilities | 0 |
 | Critical | 0 |
 | High | 0 |
@@ -31,7 +31,7 @@
 
 | Name | Version | Ecosystem | License | Vulnerabilities |
 |------|---------|-----------|---------|-----------------|
-| qsh | 0.86.0 | - | - | 0 |
+| qsh | 0.86.1 | github | Apache-2.0 | 0 |
 | ML-KEM-768 | - | - | - | 0 |
 | ML-KEM-1024 | - | - | - | 0 |
 | X25519 | - | - | - | 0 |
@@ -40,6 +40,7 @@
 | ML-KEM + X25519 two-step HKDF combiner | - | - | - | 0 |
 | AES-256-GCM | - | - | - | 0 |
 | ChaCha20-Poly1305 | - | - | - | 0 |
+| ML-DSA-44 | - | - | - | 0 |
 | ML-DSA-65 | - | - | - | 0 |
 | ML-DSA-87 | - | - | - | 0 |
 | SHA-256 | - | - | - | 0 |
@@ -70,6 +71,7 @@
 | ML-KEM + X25519 two-step HKDF combiner | algorithm | - | combiner | - | - |
 | AES-256-GCM | algorithm | AES | ae | 256 | 5 |
 | ChaCha20-Poly1305 | algorithm | ChaCha20 | ae | 256 | - |
+| ML-DSA-44 | algorithm | ML-DSA | signature | - | 2 |
 | ML-DSA-65 | algorithm | ML-DSA | signature | - | 3 |
 | ML-DSA-87 | algorithm | ML-DSA | signature | - | 5 |
 | SHA-256 | algorithm | SHA-2 | hash | - | - |
@@ -88,4 +90,4 @@
 | Shamir secret sharing | algorithm | - | other | - | - |
 | Platform CSPRNG | algorithm | - | drbg | - | - |
 
-**Quantum Readiness:** 20% (5 safe / 25 total algorithms)
+**Quantum Readiness:** 23% (6 safe / 26 total algorithms)

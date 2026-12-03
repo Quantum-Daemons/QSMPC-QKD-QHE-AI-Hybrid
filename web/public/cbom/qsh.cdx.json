@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:53479d1d-bd72-5d15-8519-b66317974989",
+ "serialNumber": "urn:uuid:020a5b96-f890-585c-b512-602fa8623a2a",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -407,6 +407,49 @@
     "occurrences": [
      {
       "location": "web/src/lib/netkeys/noiseIKpsk2.ts"
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/ml-dsa-44",
+   "name": "ML-DSA-44",
+   "description": "The C2PA tool's COSE layer: RFC 9964's ML-DSA-44 example, and a COSE_Sign1 signed with ML-DSA-44, which C2PA 2.5 allows (the tool signs with ML-DSA-65)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "certificationLevel": [
+      "none"
+     ],
+     "cryptoFunctions": [
+      "keygen",
+      "sign",
+      "verify"
+     ],
+     "algorithmFamily": "ML-DSA",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2
+    },
+    "oid": "2.16.840.1.101.3.4.3.17"
+   },
+   "properties": [
+    {
+     "name": "qsh:standard",
+     "value": "FIPS 204; RFC 9964"
+    },
+    {
+     "name": "qsh:scope",
+     "value": "browser"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "web/src/lib/c2pa/cose.ts"
      }
     ]
    }
@@ -1148,6 +1191,7 @@
     "crypto/hybrid-combiner",
     "crypto/aes-256-gcm",
     "crypto/chacha20-poly1305",
+    "crypto/ml-dsa-44",
     "crypto/ml-dsa-65",
     "crypto/ml-dsa-87",
     "crypto/sha-256",

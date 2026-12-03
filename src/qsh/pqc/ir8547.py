@@ -57,6 +57,7 @@ RULES: tuple[Ir8547Rule, ...] = (
     _r("hybrid-combiner", "hybrid", "Sections 3.2.1 and 4.1.2"),
     _r("aes-256-gcm", "symmetric", "Table 6", category=5, classical_bits=256),
     _r("chacha20-poly1305", "outside", "none"),
+    _r("ml-dsa-44", "post-quantum", "Table 3", category=2, classical_bits=128),
     _r("ml-dsa-65", "post-quantum", "Table 3", category=3, classical_bits=192),
     _r("ml-dsa-87", "post-quantum", "Table 3", category=5, classical_bits=256),
     _r("sha-256", "symmetric", "Table 8", category=2, preimage_category=5, classical_bits=128),

@@ -300,17 +300,11 @@ export function displayRows(loaded: LoadedPolicy, findings: readonly PkicFinding
 
 // ---- This page's IR 8547 reading, written in the working group's format -------------------------------------------
 
-/** The families of the assets IR 8547's tables name, and ML-DSA-44, which Table 3 lists and the CBOM does not use. */
+/** The families of the assets IR 8547's tables name. */
 const FAMILY: Record<string, string> = {
   "crypto/ml-kem-768": "ML-KEM", "crypto/ml-kem-1024": "ML-KEM", "crypto/x25519": "EC", "crypto/ecdh-p256": "EC",
-  "crypto/aes-256-gcm": "AES", "crypto/ml-dsa-65": "ML-DSA", "crypto/ml-dsa-87": "ML-DSA",
+  "crypto/aes-256-gcm": "AES", "crypto/ml-dsa-44": "ML-DSA", "crypto/ml-dsa-65": "ML-DSA", "crypto/ml-dsa-87": "ML-DSA",
   "crypto/sha-256": "SHA-2", "crypto/sha-384": "SHA-2", "crypto/sha-512": "SHA-2", "crypto/shake256": "SHA-3",
-};
-
-/** IR 8547 Table 3's third ML-DSA parameter set (128 bits of classical security, category 2), which the CBOM does not use. */
-export const ML_DSA_44: PkicClassificationEntry = {
-  names: ["ML-DSA-44"], family: "ML-DSA", securityStrength: 128, quantumVulnerable: false,
-  note: "NIST IR 8547 Table 3 (final): 128 bits of classical security, security category 2. Not used by this repository's code; listed so the ML-DSA row is whole.",
 };
 
 function entryFor(r: Ir8547Rule, name: string): PkicClassificationEntry {
@@ -324,14 +318,13 @@ function entryFor(r: Ir8547Rule, name: string): PkicClassificationEntry {
 /**
  * This page's reading of NIST IR 8547 as a pkic.cbom.policy 0.2 document with its classification inline: an entry for
  * each asset whose row rests on one of IR 8547's tables (the CBOM's name, the table's classical strength where it
- * states one, and whether a large quantum computer breaks it), ML-DSA-44 from Table 3, and the schedule section 4.1.2
+ * states one, and whether a large quantum computer breaks it), and the schedule section 4.1.2
  * and Table 4 give: quantum-vulnerable cryptography deprecated after 2030 and disallowed after 2035. Assets outside the
  * tables are left out, so this policy reads them as unclassified. Illustrative and mechanical, like the group's example.
  */
 export function ir8547AsPkicPolicy(names: Record<string, string>): PkicPolicy {
   const classification = RULES.filter((r) => r.basis.startsWith("Table") || r.ref === "crypto/x25519")
     .map((r) => entryFor(r, names[r.ref] ?? r.ref.replace(/^crypto\//, "")));
-  classification.push(ML_DSA_44);
   return {
     policyFormat: "pkic.cbom.policy",
     policyFormatVersion: "0.2",

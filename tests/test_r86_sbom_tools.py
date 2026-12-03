@@ -31,8 +31,8 @@ from qsh.pqc import ir8547 as py
 
 REPO = Path(__file__).resolve().parents[1]
 MEASURED = REPO / "docs" / "measurements"
-RECORD = MEASURED / "sbom-tools-comparison-2026-11-23.json"
-VIEW = MEASURED / "sbom-tools-0.4.0-cbom-view-2026-11-23.md"
+RECORD = MEASURED / "sbom-tools-comparison-2026-12-03.json"
+VIEW = MEASURED / "sbom-tools-0.4.0-cbom-view-2026-12-03.md"
 RULES = REPO / "schemas" / "sbom-utility" / "qsh-cbom-rules.json"
 CI = REPO / ".github" / "workflows" / "ci.yml"
 PINS = {  # release asset: (version in its URL, SHA-256 GitHub records)
@@ -108,10 +108,10 @@ def test_the_committed_view_is_labelled_and_the_tool_s_own_text() -> None:
     assert label.startswith("> **Dated tool output, not a compliance statement.**")
     assert PINS["sbom-tools"][1] in label
     assert json.loads(RECORD.read_text(encoding="utf-8"))["cbom_sha256"] in label
-    assert "--as-of 2026-11-23 --offline" in label and "CRA section, which is left out here" in label
+    assert "--as-of 2026-12-03 --offline" in label and "CRA section, which is left out here" in label
     assert body.lstrip().startswith("# SBOM Report") and "## Cryptographic Inventory" in body
     assert "## CRA Compliance" not in body and "Non-compliant" not in body
-    assert body.rstrip().endswith("**Quantum Readiness:** 20% (5 safe / 25 total algorithms)")
+    assert body.rstrip().endswith("**Quantum Readiness:** 23% (6 safe / 26 total algorithms)")
 
 
 def test_the_workflow_pins_each_tool_and_cdxgen_cannot_fail_the_build() -> None:

@@ -82,6 +82,8 @@ export const RULES: readonly Ir8547Rule[] = [
     { category: 5, classicalBits: 256 }),
   rule("chacha20-poly1305", "outside", "none",
     "IR 8547 does not name ChaCha20-Poly1305 (RFC 8439); its AEAD table lists only Ascon-AEAD128. A symmetric cipher with a 256-bit key."),
+  rule("ml-dsa-44", "post-quantum", "Table 3",
+    "ML-DSA-44 [FIPS 204]: 128 bits of classical security, security category 2.", { category: 2, classicalBits: 128 }),
   rule("ml-dsa-65", "post-quantum", "Table 3",
     "ML-DSA-65 [FIPS 204]: 192 bits of classical security, security category 3.", { category: 3, classicalBits: 192 }),
   rule("ml-dsa-87", "post-quantum", "Table 3",

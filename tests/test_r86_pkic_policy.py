@@ -17,7 +17,7 @@ that is worth only its faithfulness to the group's method, so this file holds:
 3. the page's reading of this repository's CBOM on the dates the schedule turns on, and the result it writes to the
    group's result schema, with the policy and the CBOM by digest and the group's own list of what it does not assert;
 4. the page's IR 8547 reading, written as a policy, to the group's policy schema, to IR 8547's tables as the Python
-   twin holds them, and with ML-DSA-44 (Table 3), which the CBOM does not use;
+   twin holds them, ML-DSA-44 (Table 3) among them since the C2PA tool's COSE layer (batch 24) calls it;
 5. a set whose digest is not the pinned one, a set of another id, a missing set and another method all refused;
 6. what the panel shows held to the rule, the status, the next transition, the source, the version, the digests and the
    date read, and its words free of a verdict.

@@ -54,7 +54,7 @@ TABLE_6 = {"AES-128": (128, 1), "AES-192": (192, 3), "AES-256": (256, 5)}
 TABLE_8 = {"SHA-256": (128, 2, 256, 5), "SHA-384": (192, 4, 384, 5), "SHA-512": (256, 5, 512, 5), "SHAKE256": (256, 5, 256, 5)}
 # Table 4's elliptic-curve row and section 4.1.2: deprecated after 2030, disallowed after 2035.
 QUANTUM_VULNERABLE_DATES = (2030, 2035)
-IN_TABLES = {"crypto/ml-dsa-65": ("Table 3", "ML-DSA-65"), "crypto/ml-dsa-87": ("Table 3", "ML-DSA-87"),
+IN_TABLES = {"crypto/ml-dsa-44": ("Table 3", "ML-DSA-44"), "crypto/ml-dsa-65": ("Table 3", "ML-DSA-65"), "crypto/ml-dsa-87": ("Table 3", "ML-DSA-87"),
              "crypto/ml-kem-768": ("Table 5", "ML-KEM-768"), "crypto/ml-kem-1024": ("Table 5", "ML-KEM-1024"),
              "crypto/aes-256-gcm": ("Table 6", "AES-256"), "crypto/sha-256": ("Table 8", "SHA-256"),
              "crypto/sha-384": ("Table 8", "SHA-384"), "crypto/sha-512": ("Table 8", "SHA-512"),
@@ -202,7 +202,7 @@ def test_every_asset_outside_the_tables_says_so(page: dict) -> None:
     for ref in ("crypto/ckks", "crypto/ckks-threshold", "crypto/bgv-threshold", "crypto/bgv-threshold-committee", "crypto/bfv"):
         assert "post-quantum limit for 128-bit security, which the build checks" in next(r for r in outside if r["ref"] == ref)["reading"]
     counts = {c["standing"]: c["count"] for c in page["counts"]["2026-11-23"]}
-    assert counts == {"post-quantum": 4, "symmetric": 7, "approved-quantum-vulnerable": 1, "quantum-vulnerable": 1,
+    assert counts == {"post-quantum": 5, "symmetric": 7, "approved-quantum-vulnerable": 1, "quantum-vulnerable": 1,
                       "allowed-composite": 1, "not-classified": 11}, counts
     assert {c["standing"]: c["count"] for c in page["counts"]["2036-01-01"]}["disallowed"] == 2
 
