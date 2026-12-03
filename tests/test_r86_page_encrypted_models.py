@@ -10,7 +10,9 @@ square network since batch 12, in place of batch 6's linear student.
 `web/src/lib/pageEncryptedModels.ts` declares each page's encrypted models; this holds:
 1. every site-file network's parameter count to the file the page fetches;
 2. each replaced model to being replaced: no code path runs it, and no text the page renders says it is encrypted on
-   the page, while the registry notes say when it was and what replaced it;
+   the page, while the registry notes say when it was and what replaced it; where the page still shows it (a registry
+   model, in the Published model select and the Models panel), its short name says it was replaced and its block carries
+   a visible line naming what replaced it, where and when (the owner's re-check of 2026-12-03);
 3. the texts whose words depend on the model's kind (the SHAP footer, the canvas lane, the Benchmark card, the figure's
    fit note) to the kind each page encrypts.
 """
@@ -95,3 +97,24 @@ def test_the_kind_dependent_words_follow_the_kind() -> None:
     assert "pageEncryptedModels(u.id)" in cards and "studentModel(u.id)" not in cards and "primaryEncryptedModel(u.id)" not in cards
     compute = (LIB / "clientCompute.ts").read_text()
     assert "const student = usecase ? primaryEncryptedModel(usecase) : null;" in compute
+
+
+def test_a_replaced_model_the_page_still_shows_is_named_and_marked_as_replaced() -> None:
+    """Batch 23's short names titled finance_aml.student "CKKS student" in the Models panel, beside a tier tag reading
+    "encrypted", while what replaced it sat only in the collapsed registry note: the owner's re-check of 2026-12-03 found
+    the linear student still presented as the finance page's CKKS model three weeks after F7b."""
+    names = (LIB / "modelNames.ts").read_text()
+    panel = (WEB / "src" / "components" / "ModelPanel.tsx").read_text()
+    assert "<ReplacedNote usecase={usecase} spec={spec} />" in panel and "replacementOf(usecase, spec.key)" in panel
+    shown = 0
+    for entry in _site_entries().values():
+        key = entry["replaced"]
+        try:
+            registry.get(key)
+        except KeyError:
+            continue  # not a registry model, so neither the select nor the Models panel shows it
+        shown += 1
+        m = re.search(rf'"{re.escape(key)}": "([^"]+)"', names)
+        assert m and "replaced" in m.group(1).lower() and "CKKS" not in m.group(1), (key, m and m.group(1))
+        assert re.search(rf'replaced: "{re.escape(key)}", replacedOn: "\d{{4}}-\d{{2}}-\d{{2}}"', DECL), key
+    assert shown >= 1, "finance_aml.student is a registry model the finance page still shows"

@@ -16,6 +16,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
 import { shortTitle } from "../lib/modelNames";
+import { replacementOf } from "../lib/pageEncryptedModels";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
 import TeacherStudentPlot, { type DecryptedRows } from "./TeacherStudentPlot";
 import DegreeF1Table from "./DegreeF1Table";
@@ -809,6 +810,20 @@ function ModelOverview({ specs }: { specs: ModelSpec[] }) {
   );
 }
 
+/** A visible line in the block of a model this page shows but no longer encrypts (the owner's re-check of 2026-12-03:
+ *  finance's linear student kept the title "CKKS student" and a tier tag reading "encrypted", with what replaced it only in
+ *  the collapsed registry note, three weeks after F7b's square network took over both encrypted paths). */
+function ReplacedNote({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
+  const by = replacementOf(usecase, spec.key);
+  if (!by) return null;
+  return (
+    <p className="muted small replaced-note">
+      This page no longer encrypts this model: {by.label} replaced it in {by.where}
+      {by.replacedOn ? ` on ${by.replacedOn}` : ""}. It stays published, and every run re-scores it on its own sample.
+    </p>
+  );
+}
+
 /** One model's block in the panel: its metrics, notes and how this page verifies it. */
 function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
   return (
@@ -823,6 +838,7 @@ function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
             {spec.runs_encrypted ? <span className="tag">CKKS-evaluable</span> : null}
           </div>
           <p className="muted small">{spec.architecture}</p>
+          <ReplacedNote usecase={usecase} spec={spec} />
 
           <MetricRows spec={spec} />
 
