@@ -1,0 +1,160 @@
+// The C2PA tool's manifest store, built and validated through the REAL browser modules (Round 86, batch 24, AI5; the
+// owner's choice of 2026-12-02).
+//
+// WHAT THIS COVERS
+//
+//   web/src/lib/c2pa/jumbf.ts     JUMBF boxes as C2PA 2.5 section 11.5 uses them
+//   web/src/lib/c2pa/manifest.ts  the store (c2pa.actions.v2, c2pa.hash.data, c2pa.claim.v2, the claim signature)
+//
+// It builds a store for a small asset with a fixed signer and the deterministic variant, and requires: the same bytes
+// twice; the structure section 11.5 fixes (a c2pa store holding one c2ma manifest labelled urn:c2pa:<UUID> whose boxes
+// are the assertion store, the claim and the claim signature, each with its Table 2 type UUID and label); and a clean
+// validation (two hashed URIs matching, the claim signature validated inside the certificate's validity, the data hash
+// matching, the credential untrusted and nothing failing). Then each way it must fail, with the status code section 15
+// names: the asset changed (assertion.dataHash.mismatch), an assertion changed (assertion.hashedURI.mismatch), the
+// claim changed (claimSignature.mismatch), the signature changed (claimSignature.mismatch), a CA certificate as the
+// signer (signingCredential.invalid), a time after the certificate (claimSignature.outsideValidity), a COSE algorithm
+// that is not ML-DSA (algorithm.unsupported), a box length past its parent (manifest.inaccessible.malformed), and a
+// data hash over the wrong exclusions (assertion.dataHash.mismatch).
+//
+// It does NOT show that another C2PA implementation accepts these bytes: that needs a validator such as c2patool,
+// which this repository does not yet run (the owner's approval to fetch it is pending). tests/test_r86_c2pa_manifest.py
+// reads the store with its own Python code and checks the signature and the certificate with OpenSSL.
+//
+// --emit=<file> writes one store and its asset for that test.
+//
+// Run: node web/scripts/check_c2pa_manifest.mjs   (npm run check:c2pa-manifest)
+
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const LIB = join(WEB, "src/lib/c2pa");
+const failures = [];
+const passes = [];
+const check = (name, ok, detail) => { (ok ? passes : failures).push(ok ? name : `${name}: ${detail}`); };
+const section = (name, body) => {
+  try { body(); } catch (err) { failures.push(`${name}: threw ${err?.message ?? err}`); }
+};
+const hex = (u8) => Buffer.from(u8).toString("hex");
+
+function load() {
+  const dir = mkdtempSync(join(tmpdir(), "qsh-c2pa-manifest-"));
+  const entry = join(dir, "entry.ts");
+  writeFileSync(entry, [
+    `export * as man from ${JSON.stringify(join(LIB, "manifest"))};`,
+    `export * as jumbf from ${JSON.stringify(join(LIB, "jumbf"))};`,
+    `export * as x509 from ${JSON.stringify(join(LIB, "x509"))};`,
+    `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
+  ].join("\n") + "\n");
+  const out = join(dir, "bundle.mjs");
+  execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node",
+                       `--outfile=${out}`, "--log-level=error"], { cwd: WEB, stdio: "pipe" });
+  return { out, dir };
+}
+
+const { out, dir } = load();
+const { man, jumbf, x509, cbor } = await import(`file://${out}`);
+
+const AT = new Date("2026-12-04T00:00:00Z");
+const seed = Uint8Array.from({ length: 32 }, (_, i) => (i * 13 + 5) & 0xff);
+const cert = x509.c2paSignerCertificate({ name: "ML-DSA-65", seed, commonName: "QSH C2PA test signer", notBefore: new Date("2026-12-03T00:00:00Z"),
+                                          notAfter: new Date("2027-12-03T00:00:00Z"), serial: Uint8Array.from({ length: 16 }, (_, i) => i + 1) });
+const asset = new TextEncoder().encode("A small asset for the C2PA tool's gate, made by a model.\n");
+const input = { asset, digitalSourceType: "trainedAlgorithmicMedia", signer: { name: "ML-DSA-65", seed, certificate: cert },
+                generator: { name: "QSH C2PA tool", version: "test" }, manifestUuid: "F9168C5E-CEB2-4FAA-B6BF-329BF39FA1E4",
+                instanceId: "xmp:iid:5e7b01fc-4932-4bab-ab32-d4f12a8aa322", deterministic: true };
+const codes = (v) => ({ ok: v.success.map((s) => s.code), info: v.informational.map((s) => s.code), bad: v.failure.map((s) => s.code) });
+
+let store;
+section("build", () => {
+  store = man.buildManifestStore(input);
+  check("the same inputs give the same bytes", hex(store) === hex(man.buildManifestStore(input)), "two builds differ");
+  const s = jumbf.readSuperbox(store);
+  const [manifest] = s.children;
+  check("the store is c2pa with one c2ma manifest labelled urn:c2pa:<UUID>",
+        s.type === jumbf.JUMBF_TYPE.manifestStore && s.label === "c2pa" && s.children.length === 1
+        && manifest.type === jumbf.JUMBF_TYPE.manifest && manifest.label === "urn:c2pa:F9168C5E-CEB2-4FAA-B6BF-329BF39FA1E4", JSON.stringify([s.type, s.label]));
+  check("the manifest holds the assertion store, the claim and the claim signature, in that order",
+        JSON.stringify(manifest.children.map((c) => [c.type, c.label])) === JSON.stringify([
+          [jumbf.JUMBF_TYPE.assertionStore, "c2pa.assertions"], [jumbf.JUMBF_TYPE.claim, "c2pa.claim.v2"], [jumbf.JUMBF_TYPE.claimSignature, "c2pa.signature"]]),
+        JSON.stringify(manifest.children.map((c) => c.label)));
+  check("every description box sets Requestable and Label Present (section 11.5.3.2)",
+        [s, manifest, ...manifest.children, ...manifest.children[0].children].every((b) => (b.toggles & 0x03) === 0x03), "a toggle is missing");
+  const claim = cbor.decode(jumbf.cborContent(manifest.children[1]), { deterministic: true });
+  check("the claim is c2pa.claim.v2 in deterministic CBOR with its required fields",
+        claim instanceof Map && ["instanceID", "claim_generator_info", "signature", "created_assertions"].every((k) => claim.has(k)), "a field is missing");
+  const actions = cbor.decode(jumbf.cborContent(manifest.children[0].children[0]), { deterministic: true });
+  const first = actions.get("actions")[0];
+  check("the first action is c2pa.created with trainedAlgorithmicMedia, and allActionsIncluded is false",
+        first.get("action") === "c2pa.created" && first.get("digitalSourceType") === "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+        && actions.get("allActionsIncluded") === false, "other values");
+});
+
+section("validate", () => {
+  const v = man.validateManifestStore(store, asset, AT);
+  const c = codes(v);
+  check("a clean store validates", v.valid && c.bad.length === 0, JSON.stringify(c.bad));
+  check("its success codes", JSON.stringify(c.ok) === JSON.stringify(["assertion.hashedURI.match", "assertion.hashedURI.match", "claimSignature.validated",
+        "claimSignature.insideValidity", "assertion.dataHash.match"]), JSON.stringify(c.ok));
+  check("the credential is untrusted and only that", JSON.stringify(c.info) === JSON.stringify(["signingCredential.untrusted"]), JSON.stringify(c.info));
+  check("the signer is read back", v.signer?.algorithm === "ML-DSA-65" && v.signer.subject === "QSH C2PA test signer", JSON.stringify(v.signer));
+});
+
+section("refusals", () => {
+  const expectFail = (label, bytes, assetBytes, code, at = AT) => {
+    const v = man.validateManifestStore(bytes, assetBytes, at);
+    check(`refuses ${label} with ${code}`, !v.valid && codes(v).bad.includes(code), JSON.stringify(codes(v).bad));
+  };
+  const flipAt = (bytes, needle, offset = 0) => {
+    const i = Buffer.from(bytes).indexOf(Buffer.from(needle));
+    if (i < 0) throw new Error(`${hex(needle)} not found`);
+    const c = bytes.slice();
+    c[i + offset] ^= 0x01;
+    return c;
+  };
+  const changedAsset = asset.slice(); changedAsset[3] ^= 0x01;
+  expectFail("a changed asset", store, changedAsset, "assertion.dataHash.mismatch");
+  const s = jumbf.readSuperbox(store);
+  const [manifest] = s.children;
+  const actionsCbor = jumbf.cborContent(manifest.children[0].children[0]);
+  expectFail("a changed assertion", flipAt(store, actionsCbor, actionsCbor.length - 3), asset, "assertion.hashedURI.mismatch");
+  expectFail("a changed claim", flipAt(store, new TextEncoder().encode("QSH C2PA tool"), 1), asset, "claimSignature.mismatch");
+  const sig = jumbf.cborContent(manifest.children[2]);
+  expectFail("a changed signature", flipAt(store, sig.subarray(sig.length - 40), 5), asset, "claimSignature.mismatch");
+  expectFail("a time after the certificate", store, asset, "claimSignature.outsideValidity", new Date("2028-01-01T00:00:00Z"));
+  const caFields = { ...x509.parseCertificate(cert).fields };
+  caFields.extensions = [x509.ext.keyUsage([0, 5]), x509.ext.basicConstraints(true)];
+  const caCert = x509.signCertificate(caFields, "ML-DSA-65", seed, true);
+  expectFail("a CA certificate as the signer", man.buildManifestStore({ ...input, signer: { ...input.signer, certificate: caCert } }), asset, "signingCredential.invalid");
+  const sign1 = cbor.decode(sig);
+  const [, unprotectedHeader, payload, signatureBytes] = sign1.value;
+  const forged = cbor.encode(new cbor.CborTag(18, [cbor.encode(new Map([[1, -7], [33, cert]])), unprotectedHeader, payload, signatureBytes]));
+  const T = jumbf.JUMBF_TYPE;
+  const es256 = jumbf.superbox(T.manifestStore, "c2pa", jumbf.superbox(T.manifest, manifest.label, manifest.children[0].raw, manifest.children[1].raw,
+    jumbf.superbox(T.claimSignature, "c2pa.signature", jumbf.box("cbor", forged))));
+  expectFail("a COSE algorithm that is not ML-DSA (ES256, -7)", es256, asset, "algorithm.unsupported");
+  const truncated = store.slice(0, store.length - 1);
+  expectFail("a box length past its parent", truncated, asset, "manifest.inaccessible.malformed");
+  expectFail("a data hash over exclusions the asset does not have",
+             man.buildManifestStore({ ...input, exclusions: [{ start: 2, length: 4 }] }), asset.slice(0, 2), "assertion.dataHash.malformed");
+});
+
+const emitArg = process.argv.find((a) => a.startsWith("--emit="));
+if (emitArg) {
+  section("emit", () => {
+    const path = emitArg.slice("--emit=".length);
+    writeFileSync(path, JSON.stringify({ store: hex(store), asset: hex(asset), certificate: hex(cert) }, null, 1));
+    check("emit", true, "");
+  });
+}
+
+rmSync(dir, { recursive: true, force: true });
+if (failures.length) {
+  console.error(`check:c2pa-manifest FAILED (${failures.length} of ${failures.length + passes.length}):\n  ` + failures.join("\n  "));
+  process.exit(1);
+}
+console.log(`check:c2pa-manifest OK: ${passes.length} checks (the store's structure, a clean validation, and each failure with its status code)`);
