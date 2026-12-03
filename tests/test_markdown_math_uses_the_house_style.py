@@ -96,6 +96,8 @@ def test_github_markdown_has_no_plain_inline_math() -> None:
 #: catches math in the wrong delimiters; these are formulas with none, which Round 86 found 88 of in the
 #: tracked documents, most in the register. A quotation keeps its source's own typing, so text in double
 #: quotes and blockquote lines are not read, nor are code, math spans and display blocks.
+#: Batch 25 (2026-12-03) added scientific notation typed as prose (5.96e-08 for $`5.96 \times 10^{-8}`$), 28 of
+#: them in the register; a short token with a digit both sides of an "e", such as a commit id (3393e48), is not one.
 _PROSE_FORMULA = {
     "power": re.compile(r"(?<![\w/.-])(?:\d+|[A-Za-z]|\))\^[-+]?(?:\d+|[A-Za-z]\w*|\{[^}]*\}|\([^)]*\))"),
     "subscript": re.compile(r"(?<![\w/.`-])[A-Za-z]_(?:[a-z0-9]|\{[^}]*\})(?![\w/])"),
@@ -103,6 +105,7 @@ _PROSE_FORMULA = {
     "inequality": re.compile(r"(?<=\s)(?:<=|>=|!=)(?=\s)"),
     "plus-minus": re.compile(r"(?<!\w)\+/?-\s?\d"),
     "absolute value": re.compile(r"(?<![|\w])\|[a-zA-Z][\w ]{0,12}\|(?![|\w])"),
+    "scientific notation": re.compile(r"(?<![\w.$/-])(?:\d+\.\d+e[-+]?\d+|\d+e[-+]\d+|\d{1,2}e\d{1,2})(?![\w]|\.\d)"),
 }
 _QUOTED = re.compile(r'"[^"]*"')
 
@@ -145,11 +148,11 @@ def _prose_formulas(text: str) -> list[str]:
 
 def test_the_prose_formula_detector_sees_one_and_skips_quotes_and_code() -> None:
     """Without this, a detector that matches nothing would pass the test below."""
-    sample = ("A mask of 2^30 hides x_k, and S = 2 sqrt(2) holds when p <= 1, within +/- 0.4 of |B|.\n\n"
-              'Quoted: "rises with n >= 15". Code: `2^30` and $`2^{30}`$.\n\n> A quote: 2^30.\n\n'
-              "$$\nC_s = 10^{-5}\n$$\n")
+    sample = ("A mask of 2^30 hides x_k, and S = 2 sqrt(2) holds when p <= 1, within +/- 0.4 of |B|, to 1e-9.\n\n"
+              'Quoted: "rises with n >= 15" and "within 1e-9". Code: `2^30`, `1e-9` and $`2^{30}`$.\n\n'
+              "> A quote: 2^30.\n\nMerged as 3393e48, and 2818e31 too, at 1.5.\n\n$$\nC_s = 10^{-5}\n$$\n")
     names = sorted({hit.split()[1] for hit in _prose_formulas(sample)})
-    assert names == ["absolute", "inequality", "plus-minus", "power", "root", "subscript"], names
+    assert names == ["absolute", "inequality", "plus-minus", "power", "root", "scientific", "subscript"], names
     assert all(hit.startswith("1:") for hit in _prose_formulas(sample)), _prose_formulas(sample)
 
 
@@ -235,6 +238,17 @@ FROZEN = {
         "8fc961e67158e0a991dbd119e0d3607932d80d2c4d5ee334ed6a2ce41bf16b04",
     "references/telecom-pfcp-held-out-day-preregistration.md":
         "bf469fc90783dd3f7ef9f090b1678c9ecfd49eb921521322996dc0b97d62bebe",
+    # Batch 25 (2026-12-03), when scientific notation joined the checks: three texts that write it as prose and are
+    # frozen. The satellite QCNN and its tree network: committed 2026-11-24 (f8616aad) before any training, its addenda
+    # 1 to 3 before the figures they govern and addendum 4 after the runs, saying so.
+    "references/satellite-qcnn-tn-preregistration.md":
+        "88cf1eee4ea097f1bf2fd5688eccb148131969ebb4f16f6bee1d69bcdb53d825",
+    # The medical encoder with an encrypted square head, first and second: each committed on 2026-11-30 (6027452b,
+    # 3a78310c) before any of its arms ran, its trainer pinning the same hash.
+    "references/medical-encoder-head-preregistration.md":
+        "14aa1a9817513e6302e0764b84ec2f15ffe18530e5895078c5a20ed54a68facb",
+    "references/medical-encoder-head-second-preregistration.md":
+        "c3ef98464e4507d2817b21bb4bdc2a48c88b266e0f3d7d2c0ee5448b6ef16692",
 }
 
 
