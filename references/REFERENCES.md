@@ -39,7 +39,8 @@ section at their cover pages and re-derives every internal figure exact, and it 
 claims - the SP 800-90B health tests being run on conditioned rather than raw samples, the
 `FiniteKeyParams` defaults still carrying the retired intensities, "two-intensity decoy-state bound"
 naming a protocol the cited equations are not, two attributions in `decoy_reference.py`, permissive
-terms in the E91 and QSDC models, and the ITU-T series running past Y.3835 (to Y.3839, prepublished, as of 2026-11-03).
+terms in the E91 and QSDC models, and the ITU-T series running past Y.3835 (to Y.3839, prepublished, as of 2026-11-03; to Y.3840 (11/26), to be
+published, as of 2026-12-03).
 Each carries whether it was reproduced locally or is recorded as reported-and-unreproduced.
 
 - **AML-QKD: Adaptive Machine Learning Framework for Real-time Parameter Tuning in QKD** - Mohamed,
@@ -544,7 +545,8 @@ papers. Where the two used to overlap, that file is the owner.
   Added: 2026-06-27
   File: `Leveraging_ASIC_AI_Chips_for_Homomorphic_Encryption.pdf`
   Maps FHE NTT and modular ops onto AI accelerators (BAT/MAT). Reference for the GPU benchmark's
-  NTT and throughput discussion. Code: `EfficientHE/CROSS`, TPU-oriented, reference only.
+  NTT and throughput discussion. Code: `EfficientPPML/CROSS` (MIT, v3.0.0 of 2026-09-18; it moved from
+  `EfficientHE/CROSS`, which answers 404, read 2026-12-03), TPU-oriented, reference only.
 
 - **EncFormer: Secure and Efficient Transformer Inference over Encrypted Data** - Zhu, Jin, Aung and
   Xiao (NUS and A*STAR), arXiv:2604.09975 [cs.CR], 11 Apr 2026 `[link]`
@@ -1555,7 +1557,8 @@ Three further facts that stop any single number being quoted safely:
 **No standards body has specified QSDC**, and this was checked exhaustively rather than assumed.
 All ETSI QKD deliverables then reachable were searched full-text (**"14 published" is one too many, corrected Round 55**: the portal shows **13 published**, plus GS QKD 003 V1.1.1 which is WITHDRAWN, and GS QKD 001 and 006 Stopped - 14 only if the withdrawn one is counted) (2.0 M characters): zero hits for
 QSDC or "secure direct communication", against a control of 7 documents matching "BB84". ITU-T's
-complete X.1700-X.1749 and Y.3800-**Y.3839** sets are QKD or QRNG throughout (Y.3839 (10/26), *QKD networks - Framework of cryptographic application registration*, approved 2026-10-19 and prepublished, read 2026-11-03; this said Y.3835 until Round 51; Y.3836, Y.3837 and Y.3838 were approved 2026-08-13 and **all three are flagged prepublished**, not just Y.3836 - corrected Round 56, re-fetched per recommendation: Y.3835 reads "In force" alone at 9,796 B while Y.3836/3837/3838 read "In force" AND "prepublished" at 9,647/9,590/9,515 B. The ceiling then held: Y.3839 and Y.3840 returned **200 with a zero-length body**, as Y.3840 and Y.3841 still do on 2026-11-05, which is this project's established discriminator for a recommendation that does not exist - and note that a browser User-Agent collapses ALL of these to a 245 B stub, so the UA that defeats ETSI's bot block destroys the signal here), and the work programme
+complete X.1700-X.1749 and Y.3800-**Y.3840** sets are QKD or QRNG throughout (Y.3840 (11/26), *QKD networks - Quantitative
+objectives for delay-related QoS parameters*, to be published, read 2026-12-03; Y.3839 (10/26), *QKD networks - Framework of cryptographic application registration*, approved 2026-10-19 and prepublished, read 2026-11-03; this said Y.3835 until Round 51; Y.3836, Y.3837 and Y.3838 were approved 2026-08-13 and **all three are flagged prepublished**, not just Y.3836 - corrected Round 56, re-fetched per recommendation: Y.3835 reads "In force" alone at 9,796 B while Y.3836/3837/3838 read "In force" AND "prepublished" at 9,647/9,590/9,515 B. The ceiling then held: Y.3839 and Y.3840 returned **200 with a zero-length body**, as Y.3840 and Y.3841 still do on 2026-11-05, which is this project's established discriminator for a recommendation that does not exist - and note that a browser User-Agent collapses ALL of these to a 245 B stub, so the UA that defeats ETSI's bot block destroys the signal here), and the work programme
 across every study period 2001-2028 and every status returns zero QSDC items against a control of
 186 quantum-titled items. ISO/IEC JTC 1/SC 27's entire catalogue contains exactly two
 quantum-titled standards, both parts of 23837, both QKD. IEEE has no QSDC standard - and no QKD one

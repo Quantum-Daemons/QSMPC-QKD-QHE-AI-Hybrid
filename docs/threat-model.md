@@ -782,11 +782,13 @@ a mixture from roughly 50,000 SNPs.
 frequencies against 53.4% using binary yes/no responses** - so publishing the counts this pipeline
 computes raises reconstruction risk by about 17 points over publishing mere presence.
 
-**A single released score can be enough, for a small score.** A Feb 2026 preprint (Nikitin and
-Gursoy, DOI 10.64898/2026.02.16.706191) reconstructs genotypes from polygenic risk scores by solving
-a subset-sum problem: of 4,723 PGS Catalog models, at least 447 would be vulnerable if patient-level
-scores were shared, and a typical 27-locus PRS uniquely identifies 95% of individuals in a
-450,000-participant cohort. The recovery covers scores of up to about 50 variants and the
+**A single released score can be enough, for a small score.** Nikitin and Gursoy (*Genome Research*,
+published 2026-08-17, DOI 10.1101/gr.282202.126; preprint DOI 10.64898/2026.02.16.706191) reconstruct part
+of a genome from a single polygenic risk score with dynamic programming and population-based likelihood
+estimation, shown on panels of up to 50 variants. Their February preprint also reported that, of 4,723 PGS
+Catalog models, at least 447 would be vulnerable if patient-level scores were shared, and that a typical
+27-locus PRS uniquely identifies 95% of individuals in a 450,000-participant cohort; the published abstract
+does not repeat those two figures (read 2026-12-03). The recovery covers scores of up to about 50 variants and the
 vulnerability assessment about 80, so PGS000783's 158 scored variants sit outside the recovery regime,
 though a high-precision individual score still carries uniqueness and linkage risk. Non-European
 ancestries are at greater risk, because GWAS panels are less diverse.
