@@ -503,7 +503,7 @@ the date go stale.
 | A fidelity quantum kernel beating a random forest at 8 qubits or fewer | **NO LONGER BLOCKED - Round 55.** The blocker read "concentration bound says >= 15 qubits"; arXiv:2605.31449 says 15 is where the fidelity kernel FAILS and that concentration worsens with qubit count, so 8 qubits is the favourable regime. Measured 2026-10-30 on finance and medical (pre-registered, five seeds): no quantum kernel, GP or QELM/QRC beats a tuned RBF-SVM, so **declined there** ("Round 86, 2026-11-08" below); telecom's kernel lost to its forest (`references/model-choice-vs-2026-practice.md`) |
 | An encrypted transformer or tabular foundation model on any finance tabular benchmark | none published |
 | Anyone publishing an encrypted BreastMNIST result above this project's | two exist, both simpler architectures |
-| **A latent-space encoder whose latent fits 4096 CKKS slots at multiplicative depth 1 AND runs under `onnxruntime-web`** | Kim et al. (arXiv:2506.15258) encode chest X-rays with a VQGAN latent at downsampling factor 8, but $`f = 8`$ on this project's 28x28 gives 3.5x3.5, so the transfer is the open measurement rather than a citation. Added Round 34. **MET 2026-11-30**, pre-registered (`docs/measurements/medical-encoder-head-second-2026-11-30.json`): a client encoder distilled from the teacher's features runs under `onnxruntime-web` and its latent fits the slots; with the teacher's classifier as a linear head (depth 1, arm R1a) and with a square head (R1b) both met every criterion on the 104 judging images, and R1b, chosen by the pre-registered rule, is published as `medical_fl.encoder_square_head`. Within BreastMNIST only: at BrEaST-Lesions-USG, a site it never saw, it scores 0.514 against the control's 0.629 |
+| **A latent-space encoder whose latent fits 4096 CKKS slots at multiplicative depth 1 AND runs under `onnxruntime-web`** | Kim et al. (arXiv:2506.15258) encode chest X-rays with a VQGAN latent at downsampling factor 8, but $`f = 8`$ on this project's $`28 \times 28`$ gives $`3.5 \times 3.5`$, so the transfer is the open measurement rather than a citation. Added Round 34. **MET 2026-11-30**, pre-registered (`docs/measurements/medical-encoder-head-second-2026-11-30.json`): a client encoder distilled from the teacher's features runs under `onnxruntime-web` and its latent fits the slots; with the teacher's classifier as a linear head (depth 1, arm R1a) and with a square head (R1b) both met every criterion on the 104 judging images, and R1b, chosen by the pre-registered rule, is published as `medical_fl.encoder_square_head`. Within BreastMNIST only: at BrEaST-Lesions-USG, a site it never saw, it scores 0.514 against the control's 0.629 |
 
 The sixth is the one `metrics.json` was already claiming existed. It is now here, with the condition
 stated as a measurement someone could take rather than as a direction someone could agree with.
@@ -859,7 +859,7 @@ latent-encoder route with the measurement that currently blocks it, and the `bas
 asserting the record until the row exists - "not recorded anywhere yet" is a true sentence and costs
 nothing. The row's own content when it is written: *an encoder whose latent fits 4096 CKKS slots at
 multiplicative depth 1 and which runs under `onnxruntime-web`* - the paper's own regime is chest X-ray
-at downsampling factor 8, and 28x28 at factor 8 is 3.5x3.5, so whether the technique transfers to this
+at downsampling factor 8, and $`28 \times 28`$ at factor 8 is $`3.5 \times 3.5`$, so whether the technique transfers to this
 input size at all is the open measurement and must be stated as unmeasured rather than assumed either
 way.
 
@@ -877,7 +877,7 @@ interaction.* Recorded as a decision so the architecture note stops being the on
 
 **3. Quantum crosstalk in the SDN controller - CONDITIONED, and it is in scope.** `src/qsh/qkd/sdn_controller.py`
 contains no crosstalk term (measured: zero occurrences of the string), while Konteli et al.
-(arXiv:2607.24299) publish all-to-all quantum-level crosstalk on a **commercial** 16x16 MEMS switch with
+(arXiv:2607.24299) publish all-to-all quantum-level crosstalk on a **commercial** $`16 \times 16`$ MEMS switch with
 the impact expressed directly in decoy-state BB84 terms. The tempting decline is that this project's
 quantum layer is simulated, so a physical-layer penalty is out of scope. That is wrong, and checking it
 is what makes the condition writable: `qkd/decoy_reference.py` already carries a **background-count**
@@ -1239,8 +1239,8 @@ one in `defaults.py`.
 **The medical batched-convolution figure: DEFERRED, with the arithmetic that decides it.** This was
 the item the ring change existed to serve, and it is recorded separately rather than as a clause
 inside that decision, because a reader asking "what happened to it?" should not have to find it
-there. The student's encrypted convolution needs 3,136 slots per image - a 14x14 image padded to
-16x16, a 3x3 kernel giving 196 patches at a 16-slot block - so ring 8192 holds one image and ring
+there. The student's encrypted convolution needs 3,136 slots per image - a $`14 \times 14`$ image padded to
+$`16 \times 16`$, a $`3 \times 3`$ kernel giving 196 patches at a 16-slot block - so ring 8192 holds one image and ring
 16384 would hold two. Two points is not a figure, and medical already carries a 400-row linear
 agreement chart, so the marginal reader gains nothing while every FHE number on the page doubles.
 Building it properly needs explicit chunking across ciphertexts, which pays linear homomorphic cost
@@ -1525,7 +1525,7 @@ that was answered:
   `by **Round N**` and `BLOCKED UNTIL`.
 
 **WebNN: still declined, and now with the condition it always needed.** `README.md` records the
-measurement - probed by building and executing a 2x2 matmul, three cheaper checks having lied, then
+measurement - probed by building and executing a $`2 \times 2`$ matmul, three cheaper checks having lied, then
 left unused because ORT's WebNN provider cannot complete a session for the medical ResNet - and `CS8`
 checks it. What it lacked was a reopening condition, exactly as WebGL did before Round 39. The
 context moved this round (corrected 2026-11-05: the trial was planned and then disabled on 2026-03-27, so WebNN stays behind a flag, per blink-dev and chromestatus): Chrome 146 promoted WebNN to an **origin trial** and the W3C specification
@@ -2043,7 +2043,7 @@ said the same stale thing and was corrected in the same edit.
 
 **Verified on the deployed site**, which no source gate can do: `skr_per_pulse` 0.00958 x
 `source_rate_hz` $`10^{8}`$ = `skr_bit_s` 957,659; `channel_time_s` 0.002 = 200,000 / $`10^{8}`$;
-957,659 x 0.002 = 1915 = `secure_key_bits`; panel `skr` 958,000 and `eskr` 718,500 =
+$`957{,}659 \times 0.002`$ = 1915 = `secure_key_bits`; panel `skr` 958,000 and `eskr` 718,500 =
 958,000 - 479 bits / 0.002 s; `key budget` 1,436 bit; **`stored_key_count` 4 = floor(1436/352)**,
 restored from a permanent 0. No NaN, no Infinity.
 
@@ -3141,8 +3141,8 @@ one level up. The "0.45 max readout difference, argmax disagreeing on 39 of 64 t
 `web/src/lib/quantumSim.ts` was withdrawn as unrecoverable, on the grounds that two retrains had
 replaced the artifacts. It is recoverable: checking out `3c63ea8`, using ITS trainer and ITS
 `models/qcnn_telecom/weights.json`, and collapsing only the fully-connected block to the shared
-scalar reproduces **0.585404 with 8 of 8 argmax disagreements at n=8**, and **0.598319 with 62 of
-64 at n=64**, on rows built as `tanh(standardise(randn(n, 7) * 0.7))` at torch seed 0.
+scalar reproduces **0.585404 with 8 of 8 argmax disagreements at $`n = 8`$**, and **0.598319 with 62 of
+64 at $`n = 64`$**, on rows built as `tanh(standardise(randn(n, 7) * 0.7))` at torch seed 0.
 
 The published figures therefore UNDERSTATED the defect rather than overstating it - the only claim
 in this round's record that erred in that direction - and 39 of 64 is reachable only by feeding the
@@ -4048,7 +4048,7 @@ checklist; every "verified" line names how it was checked.
 
 | item | state | what would close it |
 |---|---|---|
-| **Mobile layout** | **UNMEASURED.** The automation here resizes the OS window without moving the viewport - `innerWidth` stays 1280, `outerWidth` reads 0 | CDP device emulation, then assert zero horizontal overflow and WCAG 2.2 AA 2.5.8 tap targets at 24x24 CSS px. `UX12` |
+| **Mobile layout** | **UNMEASURED.** The automation here resizes the OS window without moving the viewport - `innerWidth` stays 1280, `outerWidth` reads 0 | CDP device emulation, then assert zero horizontal overflow and WCAG 2.2 AA 2.5.8 tap targets at $`24 \times 24`$ CSS px. `UX12` |
 | **WebGPU node placement** | **UNMEASURED.** The badge reports an accepted adapter, not per-node assignment; ORT 1.27.0's op registry is not enumerable from the shipped bundle | `endProfiling()` or `logSeverityLevel: 1`, plus a THIRD badge state - two cannot express a partial answer. `CS17` |
 | **Telecom's separability estimator** | **UNDETERMINED and recorded as such.** Its four readings are 0.9798 / 0.9915 / 0.9925 / 1.0000; every plausible estimator lands inside any usable band | Nothing can fix this by tolerance. Either state the estimator in the payload or accept it. `RD22` skips with the reason |
 | **QSDC finite-size certification** | Working as designed and the design is now honest: at the demo's 74-byte telemetry no block can be certified | Nothing to fix. `QS13` records the crossovers - 32 KB on fibre, 4 MB on the downlink |
@@ -4147,7 +4147,7 @@ models where prose stood. Doing it surfaced more corrections than it made layout
 | page or component | change | what the change exposed |
 |---|---|---|
 | Overview | an architecture diagram of the stages as they run, each badged real / notional parties / simulated / seeded pad; workstreams and crypto-agility as tables; the Research PoC note moved up unchanged | the pill row drew QRNG as its own stage (it runs inside the PQC handshake), coloured real CKKS as a scaffold and put QKD on the key path; the agility paragraph listed the PQC+QKD combiner and TenSEAL/OpenFHE as demo run options (neither is) |
-| Value | the novelty sentence, verbatim, directly under the heading (it was about 1,300 px down; measured at 248-440 px in a 1280x621 window after); a regulatory clock - timeline by jurisdiction plus a table - replacing a 191-word paragraph | every date now carries who it binds and how firm it is; the closing "preparation, not a present-day mandate" sentence stays visible |
+| Value | the novelty sentence, verbatim, directly under the heading (it was about 1,300 px down; measured at 248-440 px in a $`1280 \times 621`$ window after); a regulatory clock - timeline by jurisdiction plus a table - replacing a 191-word paragraph | every date now carries who it binds and how firm it is; the closing "preparation, not a present-day mandate" sentence stays visible |
 | Validations | the real PQC hybrid handshake moved out of a "Quantum simulations" heading; QBER and secure bits against the eavesdropper fraction as a chart | the subtitle dropped "simulated" in demo mode |
 | Use-case pages | model curves: BB84 rate with and without decoy states and E91's CHSH value against fibre length (telecom); QSDC secrecy capacity against downlink range (satellite) | without decoy states the bound is zero at EVERY distance shown, so the decoy states carry the whole link; QSDC closes only with the fixed losses near zero (out to about 129 km at 0 + 0 dB), never at a LEO slant range |
 | Benchmark, agreement chart, SDN panel, model panel | tables and a stat strip in place of paragraphs; long generated registry prose shows its first sentence with the rest folded at render time (it cannot be edited: CI regenerates it) | four wrong references: "Press Run" for a Start button, "table above", "model panel below", "benchmark below" |
@@ -4762,7 +4762,7 @@ in `secure_summation.py` are a simulator's measurement outcomes, not classical s
   - the argmax's shares reach the module as Uint32Array and reconstruct mod $`2^{32}`$;
   - they are fresh on every call and span the 32-bit range;
   - a generator passed anyway does not reach them;
-  - `randomBelow` stays in range, is uniform for p = 3, and refuses moduli outside `[1, 2^32]`.
+  - `randomBelow` stays in range, is uniform for $`p = 3`$, and refuses moduli outside `[1, 2^32]`.
 - Statically:
   - the secure sum uses `randomBelow` and keeps the stream;
   - the circuit adds in 64 bits with no offset, and its test wraps;
@@ -5113,7 +5113,7 @@ verified between Rounds 47 and 58. This round walks them in that order, oldest f
 - **OptiQKD.** arXiv:2603.04192 is still at v2 (AML-QKD, 2026-06-01, +14-25 percent), and the repo
   quotes it correctly. On the demo, two runs with the optimiser on return bit-identical results
   (`OQ1`): surrogate SKR $`1.98 \times 10^{-3}`$ to $`3.53 \times 10^{-3}`$, +78.4 percent, 50 evaluations, converged in 22, within
-  the `OQ3` ceiling of 2 + 8 x 6.
+  the `OQ3` ceiling of $`2 + 8 \times 6`$.
 - **Licences.** All eight corpora were re-read at their sources of record and are unchanged.
   `DATA_LICENSES.md` now carries the list and the date.
 - **The 2D overlays.** They render on all five use-case pages: finance 8,192 points, genomics 307,
@@ -5194,7 +5194,7 @@ Telemanom. Following them led to the evaluation samples themselves, and then to 
   Its model panel said it would be "re-scored on its published held-out sample" when you pressed
   Start. It now says why it is not.
 - **The shape warning.** The Telemanom graph declared input `[batch, 250, 6]` and output `[1, 6]`.
-  torch>=2.9 exports through torch.export, which fixes any dimension whose example size is 0 or 1, and
+  `torch>=2.9` exports through torch.export, which fixes any dimension whose example size is 0 or 1, and
   the exporter traced on one row. The ResNets went through the same call and kept `[batch, 2]`, which
   is why one row had looked safe. The exporter now traces on at least two rows and refuses a graph
   whose output batch is still fixed. Re-exported from the same weights, the new graphs give
@@ -5747,10 +5747,10 @@ sourced Micius set, and make the MPC tier multi-party now, and then mask its con
 
 **The MPC tier: real parties, then real masking.**
 - **It was one party.** The hybrid's non-linear half ran MPyC in-process with its command line
-  cleared, which leaves MPyC at m = 1, t = 0, k = 30. A degree-0 share is the value, so the "real
+  cleared, which leaves MPyC at $`m = 1`$, $`t = 0`$, $`k = 30`$. A degree-0 share is the value, so the "real
   Shamir secure comparison" computed in the clear and sent nothing, and the communication column was
   256 B per comparison multiplied out. **By the user's decision it is now three parties**, each its
-  own process over loopback TCP (`src/qsh/mpc/parties.py`), t = 1, k = 40. Measured: 15,120 B per
+  own process over loopback TCP (`src/qsh/mpc/parties.py`), $`t = 1`$, $`k = 40`$. Measured: 15,120 B per
   secure comparison across the three, the same on every run, 59x the old figure, and about 2.2 ms of
   protocol time each. Each session also spends about 0.25 s starting processes, now reported apart
   from the latency.
@@ -5810,7 +5810,7 @@ party. With three real parties it passed on the pull-request run and failed on t
 same commit: 2,421 ms against 2,868 ms on a two-core runner, where three party processes share two
 cores, against 1,460 ms and 475 ms on the 20-core development box. The test now asserts the work
 instead, every convolution output's ReLU run under MPC and the masked path taken, and the README's
-"the conv cost dominates" names the machine it was measured on (14x14: 4.6 s against 2.0 s).
+"the conv cost dominates" names the machine it was measured on ($`14 \times 14`$: 4.6 s against 2.0 s).
 
 **Walked on the deploy (2b70f2d, `index-D7qL8NgB.js`), in fresh tabs, after the two deploys of this
 round.** The first deploy (892c43b) was walked too, and the page showed two defects; both are fixed
@@ -6131,7 +6131,7 @@ exceeds every published finite key, by 2.9x to 5.1x; the paper's sifted packets 
 its detections and it does not say which states they count, so part of that factor may be protocol.
 
 **Kept as it is: Liao's own diffraction budget.** Liao's measured far field (Extended Data Fig. 5c, a
-9 x 11 urad Gaussian) would give about 3 dB less diffraction than the 22 dB at 1200 km the paper
+$`9 \times 11`$ urad Gaussian) would give about 3 dB less diffraction than the 22 dB at 1200 km the paper
 budgets and this model uses; adopting it would need an atmosphere outside Liao's own 3-8 dB to keep the
 nights centred. Recorded rather than adopted, by the user's choice.
 
@@ -6373,7 +6373,7 @@ al. were "cited elsewhere in this README", and the only other citation is in
 
 **Three defects the screenshots showed, each on the deploy (959ce41, `index-BksqMex-.js`).**
 - E2E Orchestration: after a run, six of the ten pipeline nodes were not drawn. React Flow v12 keeps
-  a node hidden until it has measured it. Each node now has an explicit width and height (190 x 100),
+  a node hidden until it has measured it. Each node now has an explicit width and height ($`190 \times 100`$),
   which it draws without measuring.
 - Satellite: the QSDC "not available" label was one line of 199 characters on the live run, wider
   than the diagram: it ran from -107 to 891 in a drawing 780 units wide. It now wraps at its
@@ -6421,7 +6421,7 @@ check and a client-only build.
 **CI green on 8773af6 (six checks), then deployed from git and walked in Chrome
 (`index-CO2HFevZ.js`, replacing `index-BksqMex-.js`).** Measured on the live pages, the same way the
 three defects were measured before the fix:
-- E2E Orchestration after a finance run reached "done": ten nodes, all drawn, each 190 x 100; none
+- E2E Orchestration after a finance run reached "done": ten nodes, all drawn, each $`190 \times 100`$; none
   hidden. The event log's 22 "log" labels have no padding, border or background and are one line
   (18 px); no span carries the class `log`.
 - Satellite: the QSDC label is three lines (40, 98 and 55 characters) from 154 to 630 in the
@@ -6449,7 +6449,7 @@ TikZ in the report and Mermaid in the README, held together by a test; the use-c
 collapsible in the README, naming what implements each stage, in a new report section before the
 results.
 
-**Measured on the deploy (8773af6, Chrome, 1280 x 677) before the fixes.**
+**Measured on the deploy (8773af6, Chrome, $`1280 \times 677`$) before the fixes.**
 - E2E Orchestration: ten stages in one row at 0.36 scale, captions about 4.7 px. And no edges at all:
   0 of 9 at load, during a run and after it. Round 80's explicit node size kept the nodes drawn, but
   a node object rebuilt without `measured` loses its handle positions in React Flow 12, and a node of
@@ -6516,7 +6516,7 @@ points to the analysis, as the appendix does.
 **Gates.** All 18 local gates on the final tree, the full suite among them; tsc, the JSX-spaces
 check and the web node checks; the new figure and protocol tests.
 
-**CI green on eed888b (six checks), then deployed from git and walked in Chrome at 1280 x 677
+**CI green on eed888b (six checks), then deployed from git and walked in Chrome at $`1280 \times 677`$
 (`index-DLwSRnva.js`).**
 - E2E Orchestration: two rows of five at 0.88 scale, nine edges at load, two seconds into a run and
   after "done". In a tab Chrome had not yet shown, the first measurement read no edges and the default
@@ -6659,8 +6659,8 @@ with each kind of failure, through the real module, and checks both readers. It 
 `tests/test_a_failed_fetch_is_not_an_absent_sample.py`, so CI runs it. Seeded, the module before the
 fix fails it on all four kinds.
 
-**Gates for the pages.** After the fixes the scan passes in both fonts at three sizes: 1280 x 720,
-1024 x 700 and 390 x 800. It runs in three places:
+**Gates for the pages.** After the fixes the scan passes in both fonts at three sizes: $`1280 \times 720`$,
+$`1024 \times 700`$ and $`390 \times 800`$. It runs in three places:
 - `scripts/ci_local.sh` step 8, on a client-only build, in the local font;
 - the CI web job, on the runner, in DejaVu Sans, offline (`SCAN_OFFLINE=1`: localhost only);
 - `npm run check:text-layout`.
@@ -6695,7 +6695,7 @@ component nobody renders. It is now an anonymous render function, with the same 
 - **The scan against the deploy.** No findings in the local font (Noto Sans CJK JP) at 1280 and
   390 px, nor in DejaVu Sans at 1280 px. The scan now prints the font it measured, so "the runner's
   font" is read from a run rather than assumed.
-- **Overview and Validations, in the user's Chrome** (1280 x 677; `system-ui` as wide as Noto Sans
+- **Overview and Validations, in the user's Chrome** ($`1280 \times 677`$; `system-ui` as wide as Noto Sans
   CJK JP). The scan's own measurement, run in the page after each page's run, found nothing on
   either page.
   - Overview: "count only - not mixed in" clears the QKD box by 27 px.
@@ -6789,7 +6789,7 @@ gate. Choices:
 same bundle the local build produced).**
 - **CI.** On the runner, offline and in DejaVu Sans, the scan passed on all eleven views with the
   canvas on all five pages. The README diagram gate passed on all eleven diagrams, each within 830 px.
-- **In the user's Chrome** (1280 x 677), every use case was run, and the scan's measurement run in
+- **In the user's Chrome** ($`1280 \times 677`$), every use case was run, and the scan's measurement run in
   the page found nothing:
 
   | Use case | Stages | Parties drawn | Session-key bus |
@@ -6886,9 +6886,9 @@ their pages unchanged.
   - The E2E page ran to "done".
   - The console was clean, the tab was closed, and no sidebar preference was stored.
 - **The README on `main` shows its screenshots.** All eleven images served for `main` match the
-  committed files by SHA-256, and GitHub's rendered README loaded all eleven at 1366 x 1500.
+  committed files by SHA-256, and GitHub's rendered README loaded all eleven at $`1366 \times 1500`$.
 - **The page scan, against the live site.** In the local font and in the CI runner's DejaVu Sans,
-  at 1280 x 720, eleven views passed.
+  at $`1280 \times 720`$, eleven views passed.
 
 **The user's choices for this round.** Tabs: "Architecture" and "Stage order" on the E2E page. The
 generic demo drawn between Party A and Party B.
@@ -6938,10 +6938,10 @@ canvas draws, in `src/lib/useCaseFlows.ts`:
   - the demo's spec removed.
 - **The Python suite pins the first seed:** `test_the_check_fails_on_the_one_caption_for_all`.
 - **The page scan covers thirteen views**, adding the E2E page's Stage order tab and the demo's
-  canvas. They pass on a local client-only build in both fonts at 1280 x 720, and at 390 x 844 and
-  768 x 1024.
+  canvas. They pass on a local client-only build in both fonts at $`1280 \times 720`$, and at $`390 \times 844`$ and
+  $`768 \times 1024`$.
 - **The GIF export after a mid-run switch to Stage order and back** encodes to a GIF89a of
-  1417 x 1864 (checked in the page, without downloading anything).
+  $`1417 \times 1864`$ (checked in the page, without downloading anything).
 
 **CI green on fdee674 (six checks), then deployed (`index-aqLCns1S.js`, the bundle the local
 client-only build produced) and walked in the user's Chrome.**
@@ -6956,7 +6956,7 @@ client-only build produced) and walked in the user's Chrome.**
 - **Storage.** Nothing was stored: local storage was empty, and the key source was back to its
   default after a reload.
 - **Console and tab.** The console was clean on every page, and the tab was closed.
-- **The page scan against the deploy.** All thirteen views passed in both fonts at 1280 x 720.
+- **The page scan against the deploy.** All thirteen views passed in both fonts at $`1280 \times 720`$.
 
 **The README's screenshots were taken from the deploy after the walk, and read.**
 - **Changed by this round, committed:** the E2E page, now on its Architecture tab, and the
@@ -7233,13 +7233,13 @@ fixed in the repository two rounds ago and never republished).
   - The published `telecom_ids.qml` is a 200-tree RandomForest in ONNX. The quantum-kernel SVC
     (0.832) and the QNN (0.467) are not run by the page, and the SVC's fidelity kernel equals the
     classical product kernel $`\prod_i \cos^2((x_i - x'_i)/2)`$, to 2.2e-16 on 200 random pairs.
-  - The trained QCNNs are trees of two-qubit blocks on disjoint pairs: a chain of 2x2 density-matrix
+  - The trained QCNNs are trees of two-qubit blocks on disjoint pairs: a chain of $`2 \times 2`$ density-matrix
     maps reproduces all six shipped artefacts to 1.6e-6. Bermejo et al. (PRX Quantum 7, 020304,
     2026) apply through Sec. IV.B, classical data in a product angle embedding, which the published
     PDF shows fully classically simulable at 8 qubits; the references had cited the
     random-initialisation result of Sec. III.A instead, as the reason logistic regression wins. That
     is measured, not predicted: logistic regression beats every QCNN on the same split (paired
-    McNemar p = 0.012 on finance, 0.031 on medical, 3.7e-57 on telecom; QCNN review, 2026-10-30).
+    McNemar $`p = 0.012`$ on finance, 0.031 on medical, 3.7e-57 on telecom; QCNN review, 2026-10-30).
   - Nothing on the QCNN path is encrypted, so no "QHE" label belongs on it, and genomics and
     satellite run only the untrained QOTP and Clifford+T comparison circuit, which is not a QCNN.
 - **Numbers and wording.**
@@ -7558,7 +7558,7 @@ against post-August-2026 primary sources; six implementation agents fixed what t
 **The finance QCNN at four wires** (dfa93b1). Retrained on the four columns the linear model reads,
 under the protocol pre-registered on 2026-10-30, kept unchanged (c = 1, tree, 3 layers, 120 epochs,
 validation-F1 checkpoint). Held-out minority-class F1 0.2286 against the logistic regression's
-0.4390; they disagree on 6 test rows, exact McNemar p = 0.21875. Over five seeds the QCNN's mean F1 is
+0.4390; they disagree on 6 test rows, exact McNemar $`p = 0.21875`$. Over five seeds the QCNN's mean F1 is
 0.4218 and it leads on two; no winner.
 
 **Genomics scores PGS000072, and the satellite page drops SMAP/MSL** (f5c3055).
@@ -7680,8 +7680,8 @@ Bank A learns the intersection and $`\lvert B \rvert`$; Bank B learns $`\lvert A
   tab or one process.
 - Metrics: `psi_intersection_size` (unchanged), `psi_set_size_a`, `psi_set_size_b`,
   `psi_blind_evaluations` and `psi_protocol`; `psi_set_size` is retired. Cost: about 1.0 s for the
-  browser's finance stage (260 x 260, measured in node; the keyed hash took 18 ms), 9.6 s at the
-  2000-per-party cap, and 1.3 s in Python for the finance use case's sets (312 x 292).
+  browser's finance stage ($`260 \times 260`$, measured in node; the keyed hash took 18 ms), 9.6 s at the
+  2000-per-party cap, and 1.3 s in Python for the finance use case's sets ($`312 \times 292`$).
   `private_set_intersection`, `multiparty_psi` and `keyedHashPSI` are removed.
 
 **All 11 Hub repos republished and re-pinned** (069498c), with the owner's approval and public as
@@ -7704,7 +7704,7 @@ walked in Chrome 152.
   7.8 px.
 - Finance: at the default intensity pair 5,214,327 bits on $`5.33 \times 10^{9}`$ pulses, and at the second pair
   4,977,636 on $`5.2467 \times 10^{9}`$, with 0.399 / 0.098 in the metrics. The PSI reports RFC 9497's OPRF, 60 shared
-  accounts over 260 x 260 with 260 blind evaluations, and its log says what each bank learns. The masks
+  accounts over $`260 \times 260`$ with 260 blind evaluations, and its log says what each bank learns. The masks
   come from 6 X25519-agreed pair seeds (key agreement 4.4 ms). CKKS agrees on every row at 4.138 ms per
   rotation, and the SHAP panel says its bars explain the reported class; with the trained QCNN selected
   (4 qubits) it shows the QCNN warning instead.
@@ -7901,7 +7901,7 @@ walk's one finding, below, was fixed and deployed at 9bc737e (bundle `index-jM5M
   noble 0.7.1 and 2.4.0). In desktop Chrome the Validations checks all passed on it (ML-KEM agreement,
   the ACVP cases 10 of 10, the WireGuard handshake with the mismatched PSK rejected, the key schedule,
   the agent call with the tampered message rejected) and a finance run gave the same PSI as before (60
-  shared accounts over 260 x 260, 260 blind evaluations), masks from 6 X25519 pair seeds and a verified
+  shared accounts over $`260 \times 260`$, 260 blind evaluations), masks from 6 X25519 pair seeds and a verified
   ML-DSA-65 signature, with no console error; headless, all 129 all-pairs rows finished again with
   verification PASS wherever a model is published and no console error.
 
@@ -7982,7 +7982,7 @@ Round 85 walked, since the version and the comments this change edited do not re
 full `headSha`; it expands the sha now (`tests/test_r86_wait_for_ci_expands_a_short_sha.py`).
 
 **The audit of the deployed pages (2026-11-02), by the owner's order.** Every route of the deployed main,
-in headless Chrome at Lighthouse's desktop (1350 x 940) and mobile (412 x 823) sizes, before and after a
+in headless Chrome at Lighthouse's desktop ($`1350 \times 940`$) and mobile ($`412 \times 823`$) sizes, before and after a
 default run on every use-case page. No console error on any route; every image, button, link and control
 has a name; links in running text are underlined.
 - Seven of the ten open accessibility rows (`UX36` to `UX45`) had passed for rounds while the checklist
@@ -8077,7 +8077,7 @@ student rather than retrain. Branch `round86-private-inference`, from `main` at 
   `tests/test_secret_sharing_masks_come_from_the_csprng.py` reconstructs the new quantisation.
 
 - **On the deployed branch** (ffa236b, bundle `index-DvhB42OF.js`), a default run on each CKKS page in
-  headless Chrome at 1350 x 940, no console error on any. Finance: accuracy 0.9695 beside its majority
+  headless Chrome at $`1350 \times 940`$, no console error on any. Finance: accuracy 0.9695 beside its majority
   baseline 0.98, over 8,192 rows. Medical: `fhe_student_input` and "not a diagnosis" beside the CNN's
   class. Genomics: the log reads "zeroed by the output mask and flooded". Telecom: the chart's caption
   ends "always calling the most common class would score 12.5%". `mpc_matches_float_argmax` read 1 on
@@ -8662,8 +8662,8 @@ seen to fail with its old code put back.
 - **The medical precision-recall curve named neither class.** It scores class 1, which BreastMNIST calls "normal,
   benign", while the Wisconsin charts on the same page call 1 malignant. The caption and the histogram legend take both
   names from the sample.
-- **The medical student was drawn against ResNet-18 as like for like.** It reads 14 x 14 images and is a single
-  convolution; the baseline reads 28 x 28. It has its own comparison caveat, which the published card does not print,
+- **The medical student was drawn against ResNet-18 as like for like.** It reads $`14 \times 14`$ images and is a single
+  convolution; the baseline reads $`28 \times 28`$. It has its own comparison caveat, which the published card does not print,
   so the card did not change.
 - **`build_resnet()` defaulted to ImageNet weights** while the command line did not, and DATA_LICENSES named a
   `--from-scratch` flag that never existed.
@@ -8746,8 +8746,8 @@ from the logits it decrypts on the 8,192 rows. A risk needs a map, and the stude
 
 **The sources, re-read on 2026-11-06.**
 
-- **MEGA v3, Table 16** (arXiv:2412.00241v3, AML Small HI): Multi-FraudGT 75.81 $`\pm`$ 0.75, MEGA-PNA 74.01 $`\pm`$
-  1.55, MEGA-GenAgg 74.48 $`\pm`$ 0.84, Multi-PNA 67.35 $`\pm`$ 2.89 and GFP+XGBoost 63.23 $`\pm`$ 0.17, each as the
+- **MEGA v3, Table 16** (arXiv:2412.00241v3, AML Small HI): Multi-FraudGT $`75.81 \pm 0.75`$, MEGA-PNA $`74.01 \pm 1.55`$,
+  MEGA-GenAgg $`74.48 \pm 0.84`$, Multi-PNA $`67.35 \pm 2.89`$ and GFP+XGBoost $`63.23 \pm 0.17`$, each as the
   registry, the cards and the trainer cite them. No change.
 - **node-seal**: npm's newest is still 7.0.0 (2025-11-08), so the poster's pin stands.
 - **Pyodide**: versioned by its Python since 314.0.0. The newest, 314.0.7 (2026-09-14, Python 3.14.2), ships 357
@@ -8876,7 +8876,7 @@ agreement, and the QKD Forensic Dataset's record does not say whether its sample
     - Gentry and Halevi: $`1-\epsilon`$.
     - Brakerski, Doettling, Garg and Malavolta: $`1-o(1)`$.
   - The 5G-NIDD cross-station accuracies are 78.2-78.9% and 57.2-81.6% (Wang, Fok and Thing, Tables V and VI).
-  - The GNN card's target is Multi-PNA+EU's own 68.16 $`\pm`$ 2.65 (Egressy et al., AAAI 2024, Table 2).
+  - The GNN card's target is Multi-PNA+EU's own $`68.16 \pm 2.65`$ (Egressy et al., AAAI 2024, Table 2).
 - **Figures the page computed or labelled wrong.**
   - The student card printed the teacher's calibration comparison. It now prints each record's own
     `why_not_isotonic`.
@@ -9142,7 +9142,7 @@ recorded separately, and nothing here changes the published model.
 | #90 | One combined PR, as the owner asked so that PRs, merges and deploys stay few. Dependencies past their advisories (golang.org/x/crypto 0.59.0, x/sys 0.50.0, rustix 1.1.6) and OSV-Scanner v2.7.1 over all nine lockfiles in CI, two exceptions recorded; cyclonedx-bom 9.0.0. The hybrid combiner described by its form: in the form of SP 800-227 s4.6.2's two-step combiner, over the s4.6.3 transcript, not validated. The CBOM read against NIST IR 8547 (final, October 2026) on a chosen date, each asset with the table or section it rests on and the hybrid by both parts, with the served file's SHA-256 against the build's and Markdown and CSV downloads; checked in the tab against the CycloneDX 1.7 schema by Ajv 8.20.0, compiled ahead of time (464 KB, 59 KB gzipped, loaded with the panel); its graph live: a run of the checks with a replay, the years 2026 to 2037, selection, five broken copies. In CI: sbom-utility v1.0.1's rules, sbom-tools 0.4.0 beside the page (12 agree, 3 reviewed differences, 9 without a verdict), sbomqs 2.1.3's scores and cdxgen 13.8.0's report. The GPU privacy audits: BreastMNIST's whole pipeline (the teacher's LiRA AUC 0.770), gradient inversion on the chest X-ray model (median SSIM 0.215 and 0.170, below a flat grey image), BitcoinTemporalGraph's entity types (booster 0.614, one-hop GNN 0.570, the same network without neighbours 0.470; a selection rule changed once, disclosed). #89's register row. Merged as 2da9bf1 on the owner's approval (all 17 checks; the local gate on 9b83924, OSV and the SBOM tools run) and deployed: bundle `index-P2Py_ipU.js`. Live: the panel's counts, dates, digest and "valid"; a run of 29 events; all five broken copies refused; the new combiner wording on the handshake card and in a finance run's log; the layout scan on the public site passing on every page, after runs, in this machine's system font and in DejaVu Sans. |
 | #91 | One batch, as the owner asked: the SBOMs' metadata made reproducible (the commit's time, a serial number derived from the content, the supplier and the BOM's manufacturer, the lifecycle phase); the web SBOM's components carrying each package's SHA-512 from `web/package-lock.json`, checked against cyclonedx-npm's distribution hashes (151 agreeing); the Python SBOM's licences read in the `python` job from the environment it installs with hashes; the Go modules' zip SHA-256 as `go mod download` verified them against `go.sum`; version 0.86.0 in the package, the web package and the CBOM; #66, the prior-art re-run of 2026-11-19, merged in with its commits (the value page's browser row names a teaching demo outside peer review, beside the Safhire row); stale records corrected (the deploy runbook and the README's workflow deploy only merged `main`; ML-KEM in IKEv2 and the FAR line re-read on 2026-11-23; the gate removes the walkthrough's venv); the Polytune watch reads the API's responses from files, since the compare past the pin outgrew Linux's 131,072-byte limit on one string; #90's register row. Merged as 8df02bd on the owner's approval (all 17 checks; the local gate on 3a431bf) and deployed: bundle `index-DCoc07o1.js`; tagged v0.86.0 on the owner's approval, with its release. Live in the real Chrome on 2026-11-24: the footer reads v0.86.0 on all twelve routes, the not-found page included, and no CSP violation is reported on any, the six use-case pages after a full run; the re-scoring table lists five models on medical and five on finance, each PASS and each matching its log line; the value page's two prior-art rows; the network-keys card and the regulatory clock dated 2026-11-23. |
 | #66 | The prior-art re-run of 2026-11-19, held for the owner's review: outside peer review, a browser teaching demo (crypto-lab-ckks-lab, 2026) runs a two-layer network on its own toy CKKS, now named on the value page, in `docs/use-cases.md` and in `references/REFERENCES.md`. Merged into #91's branch with its commits, so #91's merge closed it (GitHub records it merged at 2026-11-23T15:06Z); its live read is #91's. |
-| #92 | One batch, as the owner asked: the BFV meter at the HomomorphicEncryption.org standard's post-quantum bound (40 + 40 + 40 + 41 + 41 = 202 bits at N = 8192, where SEAL's default is 218) and the CBOM's 25th asset, `crypto/bfv`; telecom's class taken by a garbled-circuit argmax on the shares of its CKKS-masked scores, as the finance MLP's; four plots (the square student's parameter sets, error against time; finance's AUPRC against encrypted cost; every satellite forecast's decrypted-minus-plaintext difference; all 16 chest X-ray films through the split); the 12 px type floor on the collapsed sidebar's badge and the CBOM's year strip; records re-read; the AI Act gap analysis's date from certificate transparency (the demo's name first certified 2026-06-27); the README's screenshots; #91's and #66's rows. The daily Polytune watch failed on its CI: upstream's d0921018 rewrote `*v = *v << 1` as `*v <<= 1` in the portable transpose, the same assignment in wide 1.7.1, so the pin stays and the watch passes that file only at the version read. Merged as af5c4e2 on the owner's approval (all CI checks; the local gate on 28b6dcb, 45 checks) and deployed: bundle `index-De-FfASr.js`. Live in the real Chrome on 2026-11-24: no CSP report on any of the twelve routes; the four plots after runs (finance in 32.8 s, satellite's 8,640 forecasts in 21.0 s in a Web Worker, 16 films in 5.1 s); the BFV ladder 133, 101, 68, 36, 3 and 0 bits, the fifth decryption wrong; telecom's class from the garbled circuit, as in the clear. Found there and fixed on round86-batch4: a tab point on the sets plot's axis floor, the films plot's uneven ticks, six sentences still saying telecom runs no 2PC and its canvas drawing neither half, the collapsed rail's 10 px labels, and, from the layout scan at 375 px in DejaVu Sans, the genomics locus plot's 18 over 19. |
+| #92 | One batch, as the owner asked: the BFV meter at the HomomorphicEncryption.org standard's post-quantum bound ($`40 + 40 + 40 + 41 + 41 = 202`$ bits at $`N = 8192`$, where SEAL's default is 218) and the CBOM's 25th asset, `crypto/bfv`; telecom's class taken by a garbled-circuit argmax on the shares of its CKKS-masked scores, as the finance MLP's; four plots (the square student's parameter sets, error against time; finance's AUPRC against encrypted cost; every satellite forecast's decrypted-minus-plaintext difference; all 16 chest X-ray films through the split); the 12 px type floor on the collapsed sidebar's badge and the CBOM's year strip; records re-read; the AI Act gap analysis's date from certificate transparency (the demo's name first certified 2026-06-27); the README's screenshots; #91's and #66's rows. The daily Polytune watch failed on its CI: upstream's d0921018 rewrote `*v = *v << 1` as `*v <<= 1` in the portable transpose, the same assignment in wide 1.7.1, so the pin stays and the watch passes that file only at the version read. Merged as af5c4e2 on the owner's approval (all CI checks; the local gate on 28b6dcb, 45 checks) and deployed: bundle `index-De-FfASr.js`. Live in the real Chrome on 2026-11-24: no CSP report on any of the twelve routes; the four plots after runs (finance in 32.8 s, satellite's 8,640 forecasts in 21.0 s in a Web Worker, 16 films in 5.1 s); the BFV ladder 133, 101, 68, 36, 3 and 0 bits, the fifth decryption wrong; telecom's class from the garbled circuit, as in the clear. Found there and fixed on round86-batch4: a tab point on the sets plot's axis floor, the films plot's uneven ticks, six sentences still saying telecom runs no 2PC and its canvas drawing neither half, the collapsed rail's 10 px labels, and, from the layout scan at 375 px in DejaVu Sans, the genomics locus plot's 18 over 19. |
 | #93 | One batch, as the owner asked, so that PRs, merges and deploys stay few: the 3D nodule student on LIDC-IDRI, pre-registered before any image was fetched with an addendum before any model was trained, every file of the 883 series checked against TCIA's MD5 and each series against its ImageCount (the training patients' 522 series twice, after a part-naming bug let the HU cubes overwrite their crops), teachers out of fold (3D ResNet-18 0.874, TotalSegmentator size 0.786, CT-FM probe 0.641), test AUC square $`0.907 \pm 0.009`$ against the ReLU control's $`0.882 \pm 0.027`$, every test crop under CKKS within $`3.2 \times 10^{-5}`$, and its card on the medical page; membership inference against the 3D students with the teacher held fixed and through the whole pipeline, members drawn by patient; the privacy audits on the Validations page; the satellite QCNNs on OPS-SAT-AD and ESA-ADB, pre-registered, the classical surrogate leading on both, their circuit drawn from the shipped weights and their tree network under CKKS one row a slot; F7, a fully encrypted finance student, pre-registered and not adopted (mean test AUPRC 0.500 against the control's 0.549), every test row under CKKS within $`3.1 \times 10^{-6}`$; the published IBM GNN's calibration from the probabilities its record was scored from; the square student's batches on a pool of Web Workers; the CBOM's gaps (WebLLM's digests, the square students' sets, the tree network's set, the OPRF suite); the box's host names out of five tracked places; the footer's review date; and, after CI on a5d4275 failed two satellite tests that need what CI lacks, the exporter's check taking the rows from the shipped files where the corpora are absent (and still failing on a changed figure) and the tree harness stubbing the MPC wasm it never calls. Merged as 223d5ea on the owner's approval (all 12 CI checks and the local gate's 45 on 991f4ed; the gate's 45 on a5d4275 before the CI fix) and deployed: bundle `index-CCgpufSK.js`, no Server or Via header. Live in the real Chrome on 2026-11-25: a 3D crop under A2 within $`2.1 \times 10^{-5}`$ of the plaintext logits in 1.9 s in a Web Worker ($`3.1 \times 10^{-5}`$ on a second run with fresh keys), the same decision; the 156-image square run in four Web Workers at once, 156 of 156 decisions unchanged in 3.8 s; the privacy card's 3D studies as recorded; the satellite circuits drawn from each corpus's weights and the tree network on 529 OPS-SAT-AD and 8,192 ESA-ADB rows within $`5.9 \times 10^{-8}`$, no decision changed; DeFi's canvas holding every label; no POST in the runs' network log, no CSP report, no console error. |
 | #94 | One batch, on the owner's choices of 2026-11-25: #93's row; the published IBM GNN's calibration in its own record, so the finance model card and the Hub card show it (the card alone republished, `efbea6a`); the 3D nodule student on the Hub (registry entry, LIDC-IDRI under CC BY 3.0 with TCIA's citations, a generated card, the twelve crops as its sample; uploaded private and made public on approval, `f44b3c6`; nineteen public repos, their files pinned); F7b, pre-registered before its seeds were trained and adopted under A2 only (mean test AUPRC 0.500 against the linear student's 0.184; every test row under CKKS within $`4.2 \times 10^{-6}`$; one block in a browser Web Worker in 17.4 s under A2 and 35.6 s under B against 30 s); and, on the owner's choice after the result, the square network in place of the linear student on the finance page: the private-inference figure and its decision curve (a map fitted after the run, labelled so), the accuracy-against-cost plot, and the pipeline's transaction, now an AMLworld test-window row, under CKKS in a Web Worker, with the garbled-circuit argmax over its decrypted logits and exact quadratic Shapley values with each input's definition; the finance QCNN reads a PaySim row of its own and says so. The local gate's 45 and all 12 CI checks passed on c805d54. Merged as 0e678e9 on the owner's approval and deployed: bundle `index-DgDqJxH8.js`, no Server or Via header. Live in the real Chrome on 2026-11-25: a finance run in 58 s; the figure's 8,192 rows in two A2 blocks (228 input ciphertexts) in two Web Workers in 17.3 s, within $`2.65 \times 10^{-6}`$ of the plaintext logits, no decision changed; the pipeline's transaction, AMLworld test row 1,857 of 8,192, under CKKS in 17.2 s, the garbled-circuit argmax agreeing (944,619 bytes) and its exact quadratic Shapley values with each input's definition; the decision curve drawn, the cost plot pricing the network, the QCNN's PaySim row stated; the finance model card's GNN block with its Platt map and the Hub card's calibration section; the medical page's model list linking the 3D student's public repo; only GET requests, no CSP report, no console error. |
 | #95 | A small batch ahead of the rest of batch 6, on the owner's choice of 2026-11-25 to publish the corrections first: #94's register row; the finance blurb, which still said the scored rows were PaySim with four columns after #94 had moved the encrypted transaction to an AMLworld row through the square network (the agent's miss, found live), now names what the browser scores and what the full deployment scores, each half held to its file by a test; the lending model's text says which of Aave V3's close-factor rules it models (the USD 2,000 and USD 1,000 rules of `LiquidationLogic.sol` at v3.7.0 are not), and the garbled circuit's range is stated and checked (every simulated margin inside $`2^{15}`$ thousand stable units; largest 197,254 of 32,768,000); and the real-data notes for genomics, telecom, satellite and DeFi, read at source. The local gate's 46 steps and all 12 CI checks passed on 253cf23. Merged as aa964d8 on the owner's approval and deployed: bundle `index-BgwuH1XN.js`, the security headers as the Caddyfile sends them. Live in the real Chrome on 2026-11-26: the finance page reads the new text and not the old, no console error, every resource from the site's own origin. |

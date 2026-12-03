@@ -333,7 +333,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   addresses the representation is proposed to the owner and pre-registered anew before any fit.
 - **A third of BreastMNIST's test images have a near-duplicate in its training or validation split (2026-11-30).**
   BreastMNIST is BUSI split image by image; 52 of its 156 test images have a seen image at Pearson $`r \ge 0.98`$ at
-  28 x 28, 16 of them almost pixel for pixel (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`). Leaving
+  $`28 \times 28`$, 16 of them almost pixel for pixel (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`). Leaving
   them out moves the teacher's AUC from 0.9146 to 0.9134 and the page's square student's from 0.8198 to 0.8219, so the
   published figures stand. Recommendation: a new BreastMNIST comparison is judged on the 104 images without one, which
   the owner chose for the next pre-registration, and the figure on all 156 is reported beside it.
@@ -651,7 +651,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   held-out test windows - until then both had been drawn from the whole corpus, training rows
   included - and the run log prints the current figures with the split each sample comes from.
 
-  WebNN is probed by **building and executing a 2x2 matmul** - three cheaper checks all lied - and
+  WebNN is probed by **building and executing a $`2 \times 2`$ matmul** - three cheaper checks all lied - and
   then deliberately left unused: with the flag the API works, but ORT's WebNN provider still cannot
   complete a session for the medical ResNet (162.7 s and a timeout, against 5.1 s on wasm).
 
@@ -685,7 +685,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   pipeline, which reads `benchmark.medical_cnn` and runs its CNN path from the page. Until then that
   pipeline defaulted to PneumoniaMNIST, a different MedMNIST v2 subset, and the page never reached it.
 - **The full deployment's federated CNN answered one class until 2026-11-13, and its log printed that as a
-  result.** On `{"dataset": "medmnist", "model": "cnn"}` - 409 BreastMNIST training images of 14x14 split
+  result.** On `{"dataset": "medmnist", "model": "cnn"}` - 409 BreastMNIST training images of $`14 \times 14`$ split
   across four hospitals by label, two of them holding one class each - plain SGD at 0.05 ended at 0.7282 on
   seeds 0, 1 and 2, which is the 103 evaluation rows' majority class, and the log read "global model accuracy =
   0.728". Each hospital's own inverse-frequency class weights with Adam at 0.01 move it off that, weakly: on

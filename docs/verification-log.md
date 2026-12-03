@@ -119,15 +119,15 @@ Published model running inside the orchestration, per use case:
 
 | Use case | Model | Adapter | Execution provider | Latency | Input |
 |---|---|---|---|---|---|
-| finance_aml | finance_aml.gbm | B | onnx-wasm | 1.42 ms | 1x32 |
+| finance_aml | finance_aml.gbm | B | onnx-wasm | 1.42 ms | $`1 \times 32`$ |
 | medical_fl | medical_fl.resnet18 | A software | onnx-webgpu | 288 ms | 1x1x28x28 |
 | medical_fl | medical_fl.resnet50 | A software | onnx-webgpu | 12842 ms | 1x1x28x28 |
 | medical_fl | medical_fl.resnet50 | B none | onnx-wasm | **42 ms** | 1x1x28x28 |
 | genomics | none registered, and the run says so | | | | |
-| telecom_ids | telecom_ids.qml | B | onnx-wasm | 5.94 ms | 1x7 |
-| satellite_comms | satellite_comms.telemanom | A software | onnx-webgpu | 151 ms | 1x250x6 |
-| satellite_comms | satellite_comms.opssat | B | onnx-wasm | 4.36 ms | 1x19 |
-| satellite_comms | satellite_comms.opssat_student | B | onnx-wasm | 5.98 ms | 1x19 |
+| telecom_ids | telecom_ids.qml | B | onnx-wasm | 5.94 ms | $`1 \times 7`$ |
+| satellite_comms | satellite_comms.telemanom | A software | onnx-webgpu | 151 ms | $`1 \times 250 \times 6`$ |
+| satellite_comms | satellite_comms.opssat | B | onnx-wasm | 4.36 ms | $`1 \times 19`$ |
+| satellite_comms | satellite_comms.opssat_student | B | onnx-wasm | 5.98 ms | $`1 \times 19`$ |
 
 The two ResNet-50 rows are the finding: 12842 ms on a software WebGPU adapter against 42 ms on wasm,
 same model and same row. `hasWebGPU()` now declines software adapters, so the 12842 row is no longer
@@ -593,7 +593,7 @@ trusting the container's own reported status.
 | No silent fallback | no "skipped" or "weights unavailable" line present |
 | `crossOriginIsolated` | `true` |
 | Server compute | **zero** `/api/` requests; the page contacted only its own origin |
-| Bundled student weights served | `data/telecom/student_weights.json`, HTTP 200, `application/json`, 3,482 bytes, W 8x7, b 8, 64 parameters |
+| Bundled student weights served | `data/telecom/student_weights.json`, HTTP 200, `application/json`, 3,482 bytes, W $`8 \times 7`$, b 8, 64 parameters |
 | The withdrawn TSB-AD figure | **0** occurrences of "26th of 32" in the served bundle |
 | Registry-driven labels before any run | the "runs under CKKS" tag and "CKKS-linear IDS student" both render |
 
@@ -891,8 +891,8 @@ measured 3.18**. `rotateVector` is now timed directly.
 | genomics | 6 | 19.07 | 3.18 |
 
 Published comparator, fetched and read directly: node-seal `BENCHMARK.md` (2025-03-27, M1 Pro),
-CKKS `EvaluateRotate` at n=8192/log(q)=218 reads **6830 us in Chrome**. Same order, this host
-roughly 2.2x faster. The n=16384 row is at log(q)=438 against 200 bits here and is recorded as NOT
+CKKS `EvaluateRotate` at $`n = 8192`$, $`\log q = 218`$, reads **6830 us in Chrome**. Same order, this host
+roughly 2.2x faster. The $`n = 16384`$ row is at $`\log q = 438`$ against 200 bits here and is recorded as NOT
 comparable.
 
 **A claim first refuted and then restored.** The round reported rotations at 57% of the dense layer
@@ -1059,7 +1059,7 @@ exactly. Log and table now answer the same question the same way.
 
 **Splitting the error key showed something the single key hid**: `fhe_conv_max_abs_error` $`4.65 \times 10^{-9}`$
 against `fhe_student_logit_max_abs_error` $`3.46 \times 10^{-9}`$ - the convolution's error is LARGER than the
-student's final one. Average pooling over 2x2 divides the deviation by about two before the dense
+student's final one. Average pooling over $`2 \times 2`$ divides the deviation by about two before the dense
 layers see it, so the end-to-end figure understates the convolution. Under one key the larger of the
 two was invisible, which is the concrete form of what that metric's own comment had claimed to
 prevent.
@@ -1384,7 +1384,7 @@ Two rendered strings promised this control before it existed. The third row is t
 a control that moved the per-pulse figure too would mean the clock had leaked into the physics.
 
 **`/validations` shows a number again.** `secret key rate (per pulse)` reads **0.002355** where it
-had rendered an empty cell since Round 44; `secure key bits` **94** = floor(0.002355 x 40,000), the
+had rendered an empty cell since Round 44; `secure key bits` **94** = floor($`0.002355 \times 40{,}000`$), the
 `demo_alice_bob_pulses` count. QBER 0.0124, eavesdropper false.
 
 **`/orchestration?usecase=` resolves or explains itself.**
@@ -1625,7 +1625,7 @@ fix is a second, independent source: git merge subjects name `roundN-` branches.
    and 9 wires at every seed on both corpora - the pad-wire finding is now exact where it was one
    seed. Telecom 7-vs-8 is the honest half: 7 wins 4 of 5 seeds and the mean gap is +0.0463, LARGER
    than the single-seed figure it replaces, but the ranges overlap and neither test separates them
-   (paired t p = 0.059, Wilcoxon p = 0.125). Reported as a direction that survives and a magnitude
+   (paired t $`p = 0.059`$, Wilcoxon $`p = 0.125`$). Reported as a direction that survives and a magnitude
    that does not. Seed 0 reproduces all four shipped artifacts to every recorded digit, which is what
    makes the sweep about the current circuit rather than some other one.
 2. **Isotonic against Platt, and the answer was neither.** The shipped `fit_platt` is fed a
@@ -1755,7 +1755,7 @@ page. Genomics renders its orphaned baseline as an explanation rather than a bar
 > PASS telecom_ids.nidd: re-scored all 16379 published held-out rows in this tab and got macro_f1 0.93
 > against the recorded 0.93 (|delta| 0.00e+0)
 
-on `onnx-wasm`, 1x39, 6.3 ms, predicted class 7 against true 7, with the full IEEE Data Descriptions
+on `onnx-wasm`, $`1 \times 39`$, 6.3 ms, predicted class 7 against true 7, with the full IEEE Data Descriptions
 citation and CC BY 4.0 attribution rendered. Backend is wasm rather than WebGPU because the graph is
 `ai.onnx.ml` and the WebGPU build does not register `TreeEnsembleClassifier` - correct, not a
 regression. Independently corroborated this round (corrected 2026-11-05: the trial was planned for M147-M149 and
@@ -2115,7 +2115,7 @@ other and both be wrong, which is exactly what had been happening.
 **What the bound costs, stated rather than tuned around.** A 2 km fibre link at misalignment 0.001 needs
 a **32 KB** block before a certificate is possible - 8 KB gives $`C_s = -0.485`$. The satellite downlink is
 reachable only at zero atmospheric AND zero pointing loss with a **4 MB** block. The demo sends **74
-bytes**. Qi et al.'s own experiment runs blocks of 1,312 x 830 = 1,088,960 pulses, so the requirement is
+bytes**. Qi et al.'s own experiment runs blocks of $`1{,}312 \times 830`$ = 1,088,960 pulses, so the requirement is
 not an artefact of strictness - it is the regime the published experiments already occupy.
 
 The satellite test's previous docstring, written earlier in this same round, said the fixture sat "far
@@ -3869,7 +3869,7 @@ none, and nothing listed it as owed. Re-reading the orders against the page is w
 
 **An enriched sample is right about rates and wrong about the rate.** The finance sample draws each class on its own,
 so its true- and false-positive rates are fair and its 2 percent is not. Weighted by that 2 percent, net benefit at
-t = 0.01 reads 95.4 per 10,000 where the whole window gives 5.44; at the window's own rate the sample reads 6.26, with
+$`t = 0.01`$ reads 95.4 per 10,000 where the whole window gives 5.44; at the window's own rate the sample reads 6.26, with
 an interval that holds the window's value at 40 of 43 thresholds. Measuring against the window, not only reasoning
 about it, is what turned the correction from plausible into checked.
 
@@ -4636,7 +4636,7 @@ the 741 ms of BGV; Carol's custody and the bilateral mode unchanged (367 AND gat
 index and 25 groups of pixel-identical images, three of them across the official split; all ten pairs NIH's change log
 lists are among them. `scripts/train/medical_cxr_fl.py` drops 26 duplicates (a train_val copy where a group crosses the
 split), places the train_val patients in four hospitals by how well each patient's AP share matches a hospital's target,
-sharpened until the realised shares came closest (k = 4.0: 11.9%, 21.1%, 51.6%, 77.4%), and trains on the GPU with the
+sharpened until the realised shares came closest ($`k = 4.0`$: 11.9%, 21.1%, 51.6%, 77.4%), and trains on the GPU with the
 whole set resident: 12 epochs or FedAvg rounds of one local epoch, AdamW at $`10^{-3}`$, batch 128, seeds 1 to 3, the
 split fixed. On NVIDIA RTX PRO 6000 Blackwell Workstation Edition, driver 620.70.06, PyTorch 2.13.0+cu130 (CUDA 13.0,
 cuBLAS 12.9.3 as loaded), kernel 5.14.0-687.66.1.el9_8.x86_64: pooled 0.812 (PA 0.849, AP 0.781),
@@ -4711,7 +4711,7 @@ at 1,280 px on the live site or at 375 px in a local build.
 ### PR #47: the Renyi conversion for the DP rows (2026-11-14)
 
 `qsh.ai.dp.cdp_to_dp` and `cdpToDp` in `web/src/lib/clientDp.ts` now convert rho-zCDP by Canonne, Kamath and Steinke's
-Proposition 12 on the Renyi curve, minimised over the order by the same 120 golden-section steps on log(a - 1) in both
+Proposition 12 on the Renyi curve, minimised over the order by the same 120 golden-section steps on $`\log(a - 1)`$ in both
 languages and capped by the simple bound. Checked: the search reaches a dense grid's minimum for 154 random (rho, delta)
 pairs with rho from $`10^{-7}`$ to $`10^{3}`$ and delta from $`10^{-14}`$ to $`10^{-2}`$; rho 1.0491 at delta $`10^{-5}`$ gives 7.2804 (8.00 by the
 simple bound), the figure the murmur study's separate accountant gave. With the targets unchanged the variances fall:
@@ -4838,7 +4838,7 @@ Each stage now logs what crossed between the sides (`message`: from, to, what, t
 what protects it, and for bytes sent in the clear their first eight in hex) and what each side holds (`holds`), and
 `PartyLedger` draws them at the position under the canvas's own party names. The handshake reports its two messages,
 1,216 and 1,120 bytes at ML-KEM-768 (the 1,184-byte key or 1,088-byte ciphertext with 32 bytes of X25519); the OPRF PSI
-its sealed transcript each way; the CKKS input ciphertext, 393,329 bytes on the genomics run in Chrome (2 x 8,192 x 3
+its sealed transcript each way; the CKKS input ciphertext, 393,329 bytes on the genomics run in Chrome ($`2 \times 8{,}192 \times 3`$
 primes x 8 bytes and a 113-byte header); the garbled circuit's traffic; the lending checks' own ledger, grouped as the
 lending panel groups it; the signed record. The federated updates and the simulated channel's classical messages are
 "not measured", which is what the run knows of them.
@@ -4965,7 +4965,7 @@ in the tab. Only those 512 numbers are encrypted: the network's own last layer i
 the model's operating point. Both parties run in the tab and the last layer is published, so the card says the
 separation is notional and that what it shows is the split, its cost and its precision.
 
-`scripts/export_cxr_head.py` reads the last layer (`fc.weight`, 1 x 512, and `fc.bias`) from the published
+`scripts/export_cxr_head.py` reads the last layer (`fc.weight`, $`1 \times 512`$, and `fc.bias`) from the published
 `model.safetensors` and writes it only after checking it against the pinned graphs on all 16 films: the float32 features
 graph followed by it gives the float32 classifier's logit to $`1.23 \times 10^{-6}`$, and the int8 features graph
 followed by it gives the int8 classifier's decision on all 16 (logits within 0.0032). In Chrome on a local client-only
@@ -5830,7 +5830,7 @@ the IBM tab opens. In a 621 px tall window the table, at the foot of the tab, wa
 stayed on its loading line until scrolled to. The gate measured it anyway, since the layout scan scrolls each page,
 but a visitor who opens the tab and reads it by keyboard or screen reader without scrolling never got it. The tab's
 panel is mounted hidden, and a hidden element has no box, so the table now loads when the element first has one (a
-ResizeObserver reports it), which is the tab being opened, at any height. In headless Chrome at 1280 x 600, without
+ResizeObserver reports it), which is the tab being opened, at any height. In headless Chrome at $`1280 \times 600`$, without
 scrolling: this build loaded its 8 rows on opening the tab, where the deployed build stayed on its loading line; the
 file was fetched no time before the tab was opened and once after. `tests/test_r86_finance_degree_f1.py` holds the
 trigger.
@@ -5992,7 +5992,7 @@ aggregation ($`140`$), threshold CKKS ($`120`$) and threshold BGV ($`200`$) at $
 threshold BGV ($`260`$) at $`N = 16384`$; every bound the CBOM's own text quotes is the table's. Writing it found the
 CKKS entry's identifier stopping mid-phrase since 2026-11-13 ("..., NVIDIA FLARE's"), so the shared-key aggregation's
 settings were half missing from the published CBOM; the inventory now names them as `web/src/lib/clientFedAgg.ts` runs
-them (N = 8192, moduli {60, 40, 40} bits, scale $`2^{40}`$), the CBOM is regenerated, and the test refuses an identifier
+them ($`N = 8192`$, moduli {60, 40, 40} bits, scale $`2^{40}`$), the CBOM is regenerated, and the test refuses an identifier
 that stops mid-phrase. The genomics card already states how repeated runs compose (each run a fresh release, $`k`$
 runs $`k`$ times the $`\rho`$ of one), so it needs no change.
 
@@ -6594,11 +6594,11 @@ the owner chose what to add, in panels that day.
 - **The satellite QCNNs**, pre-registered before any training (`references/satellite-qcnn-tn-preregistration.md` and
   four addenda), on OPS-SAT-AD and ESA-ADB Mission1, five seeds each: the classical surrogate leads on both, and the
   page says so. Their tree network is exact in numpy and in ONNX, and under CKKS one row a slot it met its criterion on
-  every test row (all 115,064 ESA-ADB windows within 8.5e-8, no decision changed), at 0.28 ms and 3.8 kB a row against
+  every test row (all 115,064 ESA-ADB windows within $`8.5 \times 10^{-8}`$, no decision changed), at 0.28 ms and 3.8 kB a row against
   164 ms and 787 kB for the per-row form. The satellite page shows both circuits and runs the encrypted tree network in a
   Web Worker.
 - **CBOM gaps closed.** WebLLM's integrity checks (SHA-384 and SHA-256), the square students' two CKKS sets, which had
-  shipped without an entry, and the tree network's set (N = 16384, 360 bits), each held inside the HE standard's
+  shipped without an entry, and the tree network's set ($`N = 16384`$, 360 bits), each held inside the HE standard's
   post-quantum bound by `tests/test_r86_cbom_he_parameters.py`.
 - **Repository settings.** Secret scanning, push protection and Dependabot security updates turned on (the owner's
   choice; the GitHub API confirms each).
@@ -6633,8 +6633,8 @@ membership audit both with the teacher held fixed and through the whole pipeline
   $`3.2 \times 10^{-5}`$, B $`1.6 \times 10^{-5}`$, no decision changed, 1.7 s and 2.2 s a crop; criterion 3 met under
   both sets, so both are offered.
 - **The card.** `Nodule3dCard.tsx` on the medical page: twelve test crops, three planes and the exact contribution map,
-  a crop under CKKS in a Web Worker. In the preview at 1280 and 375 px: crop 1 under A2 (error 1.26e-5, 1.9 s with keys)
-  and crop 6 under B (4.83e-6, 2.4 s), the decision unchanged on both, redraw median 1.8 ms; fixed there, the select
+  a crop under CKKS in a Web Worker. In the preview at 1280 and 375 px: crop 1 under A2 (error $`1.26 \times 10^{-5}`$, 1.9 s with keys)
+  and crop 6 under B ($`4.83 \times 10^{-6}`$, 2.4 s), the decision unchanged on both, redraw median 1.8 ms; fixed there, the select
   pushed past the card on a phone, a plural, the seed's test rank beside "best on validation", and a double fetch.
 - **Membership inference, the teacher held fixed** (`docs/measurements/mia-nodule3d-students-2026-11-25.json`, 64
   shadows, members drawn by patient): the shipped student's LiRA TPR is 0.41 % at 0.1 % FPR and 1.74 % at 1 % (AUC

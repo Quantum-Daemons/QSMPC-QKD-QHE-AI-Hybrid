@@ -29,7 +29,7 @@ none of the published figures below is compared with this project's, whose metri
 
 | model | verdict | the nearest work |
 |---|---|---|
-| medical: the 3D square student (one 3 x 3 x 3 convolution, a square, a 2 x 2 x 2 average pool and a dense layer, under CKKS) | equivalent in method, without a direct peer: no encrypted inference on a CT or MRI volume was found in the window, and the nearest works are 2D | Lee et al., Radiology: Artificial Intelligence 7(6):e240798 (November 2025, before the window), doi:10.1148/ryai.240798: a ResNet on 12 446 kidney CT images in three steps, a reference CNN, an approximated one (ReLU replaced by a polynomial, max pooling by average pooling) and the CKKS one, with AUC from 0.89 to 0.99 and AUPRC from 0.67 to 0.99; one 256 x 256 image grows from 65 KB to 32 MB and takes 50 minutes on a CPU, 90 seconds on a GPU. Njungle and Kinsy, arXiv:2508.11575 (August 2025, before the window): the square activation works in a shallow LeNet-5 (99.4% at 128 s an image), and a polynomial ReLU in ResNet-20 reaches 83.8% at 1,145 s. In the window, Elkhatib et al., arXiv:2610.19325 (submitted 14 October 2026, accepted at IEEE GLOBECOM 2026): a polynomial activation chosen per dataset and model for ResNet-18 to ResNet-50 and ViT-S/16 to ViT-L/16, and convolutional models lose more accuracy under the polynomial as the task grows harder |
+| medical: the 3D square student (one $`3 \times 3 \times 3`$ convolution, a square, a $`2 \times 2 \times 2`$ average pool and a dense layer, under CKKS) | equivalent in method, without a direct peer: no encrypted inference on a CT or MRI volume was found in the window, and the nearest works are 2D | Lee et al., Radiology: Artificial Intelligence 7(6):e240798 (November 2025, before the window), doi:10.1148/ryai.240798: a ResNet on 12 446 kidney CT images in three steps, a reference CNN, an approximated one (ReLU replaced by a polynomial, max pooling by average pooling) and the CKKS one, with AUC from 0.89 to 0.99 and AUPRC from 0.67 to 0.99; one $`256 \times 256`$ image grows from 65 KB to 32 MB and takes 50 minutes on a CPU, 90 seconds on a GPU. Njungle and Kinsy, arXiv:2508.11575 (August 2025, before the window): the square activation works in a shallow LeNet-5 (99.4% at 128 s an image), and a polynomial ReLU in ResNet-20 reaches 83.8% at 1,145 s. In the window, Elkhatib et al., arXiv:2610.19325 (submitted 14 October 2026, accepted at IEEE GLOBECOM 2026): a polynomial activation chosen per dataset and model for ResNet-18 to ResNet-50 and ViT-S/16 to ViT-L/16, and convolutional models lose more accuracy under the polynomial as the task grows harder |
 | telecom: the federated 5G-NIDD detector (a $`9 \times 36`$ linear model, FedAvg across the corpus's two base stations under pairwise masks, the global model under CKKS) | ahead of the 5G-NIDD papers in cryptography but not of the window's threshold aggregation, and a simplification in model | In the window: Shamim et al., Sensors 26(17):5337 (23 August 2026), federated intrusion detection with distributed key generation and threshold CKKS, so that no client and no aggregation server decrypts alone, with 4, 8 and 12 clients on InSDN, CICDDoS2017 and CICDDoS2019, not 5G-NIDD; Demchig and Lee, IMIS-2026, LNDECT 305:87-99 (online 2 September 2026), a CKKS logistic-regression intrusion detector, about 56 times faster than encrypting one sample at a time and 2.5 times faster than batch-wise encryption, without federation; and on 5G-NIDD itself, Hameed and Ibrahim, J. Cybersecur. Priv. 6(6):205 (15 November 2026), LEAF, federated over eight clients under IID and two Dirichlet splits with Byzantine-robust aggregation and no secure aggregation, on a protocol rebuilt against two leaks (below). Before the window, on 5G-NIDD itself: Ilias et al., Electronics 15(5):1057 (3 March 2026), a mixture-of-experts network, federated, weighted F1 98.0440% under FedAvg and 98.1134% under FedTrimmedAvg, with no secure aggregation in its text; Jeong et al., CMC 87(1) (10 February 2026), sections 5.2 and 5.3.1: a 1D CNN on eight nodes whose class proportions are drawn from a Dirichlet distribution at alpha = 0.3, accuracy 0.9711 federated and 0.9735 split-federated in its non-IID scenario and 0.8433 federated in its skewed one |
 
 **The 3D student.** Its parts are the field's: a square suits a shallow network (Njungle and Kinsy), and Lee et al.
@@ -118,7 +118,7 @@ compared with this project's, whose data, resolution and metric differ.
 
 | model | verdict | the nearest work |
 |---|---|---|
-| medical: the teacher-guided client encoder (six 3 x 3 convolutions, a global average pool and a dense layer to 128 values, 4.7 MB, run in the clear on the client and distilled from the teacher's 512 features on unlabelled CC BY 4.0 ultrasound) with a square head under CKKS (standardise, dense 128 to 16, a square, dense 16 to 2) | equivalent in method to the published split design, with one difference the window did not show: the client's encoder is distilled from the task's own teacher | Gecko (Wei et al., arXiv:2608.02378v1, 2026-08-03): a frozen ImageNet encoder in the clear on the client and one linear layer under CKKS (Lattigo, $`N = 8192`$), 87.18% accuracy on breast ultrasound at 128 x 128 against 87.82% in the clear, in 413 ms. PRICE (Nguyen et al., arXiv:2610.25286): the encoder on a trusted edge. Kim et al. (MICCAI 2025, arXiv:2506.15258): a whole CNN under HE on a VQGAN latent. No design was found that distils a task teacher into the client's encoder |
+| medical: the teacher-guided client encoder (six $`3 \times 3`$ convolutions, a global average pool and a dense layer to 128 values, 4.7 MB, run in the clear on the client and distilled from the teacher's 512 features on unlabelled CC BY 4.0 ultrasound) with a square head under CKKS (standardise, dense 128 to 16, a square, dense 16 to 2) | equivalent in method to the published split design, with one difference the window did not show: the client's encoder is distilled from the task's own teacher | Gecko (Wei et al., arXiv:2608.02378v1, 2026-08-03): a frozen ImageNet encoder in the clear on the client and one linear layer under CKKS (Lattigo, $`N = 8192`$), 87.18% accuracy on breast ultrasound at $`128 \times 128`$ against 87.82% in the clear, in 413 ms. PRICE (Nguyen et al., arXiv:2610.25286): the encoder on a trusted edge. Kim et al. (MICCAI 2025, arXiv:2506.15258): a whole CNN under HE on a VQGAN latent. No design was found that distils a task teacher into the client's encoder |
 
 **What follows for the page.** Under CKKS the evaluator never sees the client's latents. Both the encoder and the head
 are published, so a client could reach the same decision in the clear, which the page's card says. One square needs no
@@ -418,7 +418,7 @@ latter needs $`N = 32768`$ for ImageNet and is a different claim entirely.
 the raw image is never encrypted. The client runs the frozen backbone in plaintext and encrypts only the
 compressed feature vector, so it is a hybrid, and it belongs in this table only under the "or its
 features" reading. It also never spells the dataset's name - Table 5 reads "Breast", identified as
-BreastMNIST structurally (ultrasound, 128x128, 2 classes, MedMNIST v2 cited), which is weaker evidence
+BreastMNIST structurally (ultrasound, $`128 \times 128`$, 2 classes, MedMNIST v2 cited), which is weaker evidence
 than a verbatim mention and is recorded as such.
 
 **The ring-degree comparison that used to follow is withdrawn (Round 33).** This section said the
@@ -429,7 +429,7 @@ about efficiency at fixed capability. Comparing the two operating points honestl
 
 | | Al Badawi & Bin Yusof | this project's `medical_fl.student` |
 |---|---|---|
-| input | full **28x28** | **14x14** downsample |
+| input | full **$`28 \times 28`$** | **$`14 \times 14`$** downsample |
 | model | RBF-kernel SVM | one conv block, 3,226 parameters |
 | result | **F1 0.80** | **AUC 0.788221** against the ResNet-18 baseline's 0.9146825; teacher agreement 0.826923 |
 | ring | $`N = 65536`$ | $`N = 8192`$ |
@@ -439,7 +439,7 @@ ring on a smaller input at lower accuracy is a different operating point, not an
 claim would need the same accuracy at one eighth the ring, and that is not what was measured.
 
 This is the same demotion Round 32 already applied to the identical claim in `models/metrics.json`, where
-`medical_fl.student.baseline_gap_note` stopped calling 3,226 parameters over a 14x14 input "a
+`medical_fl.student.baseline_gap_note` stopped calling 3,226 parameters over a $`14 \times 14`$ input "a
 CKKS-feasibility budget" and started calling it a **representation choice**. That correction did not reach
 this file, so for one round the artifact was honest and the reference document arguing for it was not -
 and the reference document is the one written to be quoted. **A claim demoted in one artifact should be
