@@ -52,7 +52,7 @@ export function wrapperBytes(store: Uint8Array): Uint8Array {
 
 /** U+FEFF and the wrapper's bytes as variation selectors. */
 export function encodeWrapper(store: Uint8Array): string {
-  const parts: string[] = ["﻿"];
+  const parts: string[] = ["\uFEFF"];
   for (const b of wrapperBytes(store)) parts.push(String.fromCodePoint(byteToSelector(b)));
   return parts.join("");
 }
@@ -138,7 +138,7 @@ export function findWrappers(bytes: Uint8Array): Found[] {
   for (let i = 0; i < cps.length; i++) {
     const ch = cps[i];
     const width = utf8.encode(ch).length;
-    if (ch === "﻿") {
+    if (ch === "\uFEFF") {
       const vals: number[] = [];
       let j = i + 1;
       let runBytes = 0;
