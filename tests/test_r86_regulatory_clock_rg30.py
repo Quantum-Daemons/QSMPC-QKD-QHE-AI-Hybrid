@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[1]
 CLOCK = (REPO / "web" / "src" / "lib" / "regulatoryClock.ts").read_text(encoding="utf-8")
 VIEW = (REPO / "web" / "src" / "components" / "RegulatoryClock.tsx").read_text(encoding="utf-8")
 
-ROW = re.compile(r'\{ lane: "(?P<lane>[^"]+)", short: "(?P<short>[^"]+)", when: "(?P<when>[^"]+)", t: (?P<t>[0-9.]+), '
+ROW = re.compile(r'\{ id: "(?P<id>[a-z0-9-]+)", changed: "(?P<changed>[0-9-]+)", lane: "(?P<lane>[^"]+)", short: "(?P<short>[^"]+)", when: "(?P<when>[^"]+)", t: (?P<t>[0-9.]+), '
                  r'instrument: "(?P<instrument>[^"]+)",\s*binds: "(?P<binds>[^"]+)",\s*what: "(?P<what>(?:[^"\\]|\\.)+)", '
                  r'firmness: "(?P<firmness>[a-z ]+)", sources: \[(?P<sources>[^\]]+)\] \},', re.S)
 

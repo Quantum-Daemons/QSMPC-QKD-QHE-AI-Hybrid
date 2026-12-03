@@ -223,6 +223,8 @@ QCNN or student weights are a model fitted on one.
 
 **`docs/measurements/`** holds this repository's measurement records, under its Apache-2.0 licence: figures, model outputs and split identifiers (LIDC-IDRI's published patient IDs among them), and no third-party data rows. Where a record's figures come from a third-party corpus, that corpus's row in section 1 names it, and records such as the chest X-ray federation's, the murmur study's and D1's also carry the credit in an `attribution` object.
 
+**`/feeds/`** holds the regulatory clock as an Atom feed and a JSON Feed (`feeds/regulatory-clock.atom` and `feeds/regulatory-clock.json`), which every build writes from `web/src/lib/regulatoryClock.ts` (Round 86, batch 24, N1; not in git). Their text is this repository's own and is dedicated to the public domain under CC0 1.0, as each feed states; the dedication covers only that text. The entries summarise public instruments, quote a few words of them and link to their primary sources, which remain their issuers'. Each entry is dated by the day its row last changed, which `tests/fixtures/regulatory_clock_fingerprints.json` holds to the row's text.
+
 ## 2c. What the licences ask of shipped files, and where each file carries it
 
 Read at the licence texts on 2026-10-30. Every licence here except CC0 asks for more than a name when

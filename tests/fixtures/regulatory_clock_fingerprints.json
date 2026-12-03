@@ -1,0 +1,160 @@
+{
+ "about": "regulatoryClock.ts rows: id, the day each last changed, and a SHA-256 of what it says. Written by scripts/regulatory_clock_fingerprints.py --write.",
+ "rows": [
+  {
+   "id": "canada-all-systems-done",
+   "changed": "2026-12-03",
+   "sha256": "ff9be7aeb48ef45caf20d57079f5c2760f49eb4f14b5ea2895fbd0735413cc2c"
+  },
+  {
+   "id": "canada-high-priority-done",
+   "changed": "2026-12-03",
+   "sha256": "dae1a949bbe9cd90c8879fdec7d53aa7599a29d0c785cfec9f60e5e17a330612"
+  },
+  {
+   "id": "canada-pqc-contract-clauses",
+   "changed": "2026-12-03",
+   "sha256": "3a36e41907d3b9f7e28ca6f84577b90b75ca092b2f5468cfc82d0c9ee3ab0404"
+  },
+  {
+   "id": "canada-systems-recorded",
+   "changed": "2026-12-03",
+   "sha256": "b0db05db40b0a3e29e180b042b218d453067f713c4d96db5f82241700722034d"
+  },
+  {
+   "id": "companies-2029-targets",
+   "changed": "2026-11-02",
+   "sha256": "64523077b90e392215eeb294120f8246e04872cf9ac086b7081845ed87384c4e"
+  },
+  {
+   "id": "eu-ai-act-art-50",
+   "changed": "2026-12-03",
+   "sha256": "c4b65c4b1519249887568486f5c4b6be2df6b8c67cf7cf551af7adf19df430b7"
+  },
+  {
+   "id": "eu-annex-i-deferred",
+   "changed": "2026-11-02",
+   "sha256": "aca087f85f2093ef1297cf88e34b6a99e825bd427bbdb4a350300ec86215d7b7"
+  },
+  {
+   "id": "eu-art-13-deferred",
+   "changed": "2026-11-02",
+   "sha256": "f695cf2088a9c56e701ab9bd96feaeaecaf80964f1eaab9a4aa45975f894ce4a"
+  },
+  {
+   "id": "eu-first-steps",
+   "changed": "2026-11-24",
+   "sha256": "2fad9b98b6ef68a1fe9f6b159c1bb517fe4071440e20864ab8806f1638a04ae5"
+  },
+  {
+   "id": "eu-high-risk-done",
+   "changed": "2026-11-24",
+   "sha256": "d7c0b887ff4a2336da78aadb4a8878e033b93fe61a41e4da368aa5ac686b4dd1"
+  },
+  {
+   "id": "eu-medium-risk-done",
+   "changed": "2026-11-24",
+   "sha256": "47f01a1effac4fa42c444594957ddf029c8a706ff84f9199afcda9f926933485"
+  },
+  {
+   "id": "eu-nis2-pqc",
+   "changed": "2026-12-03",
+   "sha256": "117998bb7642aece8edf2da7ef724bf2ea8c9e3bb36695198ecaba91ef2222c2"
+  },
+  {
+   "id": "g7-critical-systems",
+   "changed": "2026-12-03",
+   "sha256": "ff4fde21680bddcb116d3c3e858bb62344b910825a4084098594bbf426c5cb4c"
+  },
+  {
+   "id": "g7-overall-2035",
+   "changed": "2026-12-03",
+   "sha256": "237bfa771a041d856b90913c84642a22fbb3c44a1d23a00086dff65dcf522d5f"
+  },
+  {
+   "id": "japan-2035-target",
+   "changed": "2026-12-03",
+   "sha256": "55b8afa719aa36ee5d1c882f284bd4b0538e6b59e69f3df4cfb3a4a7d34ff5c5"
+  },
+  {
+   "id": "nist-deprecate-rsa-ecc",
+   "changed": "2026-11-08",
+   "sha256": "41a7f9c73466061d653b995210395e1d1adbc6d374b37e2161392333d79576fd"
+  },
+  {
+   "id": "nist-disallow-rsa-ecc",
+   "changed": "2026-11-08",
+   "sha256": "cb0835ca618d3bd6a321e8fdf6e9db9e1b5559018a9c1d77d8291e4050676997"
+  },
+  {
+   "id": "nist-fips-140-2-historical",
+   "changed": "2026-11-05",
+   "sha256": "c36904be65d396999e0ef5f689023b5177a2d27eb39940d5a9d76f42b4db4609"
+  },
+  {
+   "id": "nist-fips-203-205-final",
+   "changed": "2026-11-02",
+   "sha256": "9f6f0c9b72b1810050d11a1752e538f313ce39bb077de6af4b40621666198495"
+  },
+  {
+   "id": "uk-discovery-done",
+   "changed": "2026-12-03",
+   "sha256": "32e099109735f402a7511a7c5bc8396cc029b34dbe8b4584bf559159946c5cca"
+  },
+  {
+   "id": "uk-migration-done",
+   "changed": "2026-12-03",
+   "sha256": "69777222595dabbccc2e70c3dc4c40b714efee6b11d1e7d82e85e2d30a1249fc"
+  },
+  {
+   "id": "uk-priority-done",
+   "changed": "2026-12-03",
+   "sha256": "8d26e277069e29a916b66ed8e83ec77250bafcf91a1c8f2449d470248428c838"
+  },
+  {
+   "id": "us-federal-agency-plans-due",
+   "changed": "2026-11-02",
+   "sha256": "03b5279720eed8af0de555b44012da6a157e776a35bac12c67ee09182a2aa5ea"
+  },
+  {
+   "id": "us-federal-far-proposal-due",
+   "changed": "2026-11-23",
+   "sha256": "721bc25e69c084e2390f4758a5acfa0be3c20af03651710f0175af9291e9026b"
+  },
+  {
+   "id": "us-federal-pqc-key-establishment",
+   "changed": "2026-11-05",
+   "sha256": "21e45e2a8aea423685705bf0b629aaddd6a1775470686399389b33c3214ab4a9"
+  },
+  {
+   "id": "us-federal-pqc-signatures",
+   "changed": "2026-11-05",
+   "sha256": "554a3963c116d210c50062ca71d6d56ae167d6a4698efae3711f2433a4834a8e"
+  },
+  {
+   "id": "us-federal-tls-1-3-support",
+   "changed": "2026-11-02",
+   "sha256": "9200f82333a1dcce2adf9ba09e44d7bae75a1c0b13fdc9cb99345b012e21ca2c"
+  },
+  {
+   "id": "us-nss-all-nss-use",
+   "changed": "2026-11-02",
+   "sha256": "5d1848f8419583ad514975629a7c89f1f2a355010b887877f04a3120b28de33f"
+  },
+  {
+   "id": "us-nss-new-nss-acquisitions",
+   "changed": "2026-11-02",
+   "sha256": "66110e722cd0682495968d92c84bda4a61b21e14b7ae6911580350776eb86bca"
+  },
+  {
+   "id": "us-nss-nsa-advisory",
+   "changed": "2026-12-03",
+   "sha256": "4d4e36a03ddc6e8f05192566e3e0bdbb9847b2fcc3057cf5da18e514ea6877c5"
+  },
+  {
+   "id": "us-nss-phase-out",
+   "changed": "2026-11-02",
+   "sha256": "f40081d650915508c54d439a7e42b6f5cc6cbf7e34c74d3a23f6a4bb7b83a432"
+  }
+ ]
+}

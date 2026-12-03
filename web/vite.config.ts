@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { FEED_FILES, atomFeed, jsonFeed } from "./src/lib/regulatoryFeed";
 
 // COOP/COEP make the page cross-origin isolated -> enables SharedArrayBuffer,
 // multithreaded WASM and WebGPU (needed for in-browser FHE / quantum sim / ONNX).
@@ -136,6 +137,20 @@ const thirdPartyNotices = (write: boolean) => ({
   },
 });
 
+// The regulatory clock as an Atom feed and a JSON Feed (Round 86, batch 24, N1; the owner's choice of 2026-12-03),
+// written from the clock's rows by every build, so the files cannot drift from the page. Static: nothing is fetched or
+// counted when they are read.
+const PACKAGE_VERSION: string = JSON.parse(readFileSync(fileURLToPath(new URL("./package.json", import.meta.url)), "utf8")).version;
+const regulatoryFeeds = {
+  name: "regulatory-clock-feeds",
+  apply: "build" as const,
+  generateBundle(this: any) {
+    const generator = { name: "QSH", version: PACKAGE_VERSION };
+    this.emitFile({ type: "asset", fileName: FEED_FILES.atom, source: atomFeed(generator) });
+    this.emitFile({ type: "asset", fileName: FEED_FILES.json, source: jsonFeed(generator) });
+  },
+};
+
 // Dev server port + API proxy target are env-driven (VITE_DEV_PORT / VITE_API_TARGET) with the
 // historical defaults, so they are no longer hard-coded literals.
 const DEV_PORT = Number(process.env.VITE_DEV_PORT ?? 5173);
@@ -146,7 +161,7 @@ const API_TARGET = process.env.VITE_API_TARGET ?? "http://127.0.0.1:8000";
 const CBOM_SHA256 = createHash("sha256").update(readFileSync(fileURLToPath(new URL("./public/cbom/qsh.cdx.json", import.meta.url)))).digest("hex");
 
 export default defineConfig({
-  plugins: [react(), crossOriginIsolation, dropDanglingSourceMapComments, thirdPartyNotices(true)],
+  plugins: [react(), crossOriginIsolation, dropDanglingSourceMapComments, thirdPartyNotices(true), regulatoryFeeds],
   define: { __CBOM_SHA256__: JSON.stringify(CBOM_SHA256) },
   server: {
     port: DEV_PORT,

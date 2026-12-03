@@ -100,6 +100,12 @@ export default function RegulatoryClock() {
           ))}
         </tbody>
       </table>
+      {/* N1 (Round 86, batch 24; the owner's choice of 2026-12-03): the build writes these from CLOCK. */}
+      <p className="small muted" style={{ marginTop: 8, marginBottom: 0 }}>
+        These rows as a feed, each entry dated by the day its row last changed here: <a href="/feeds/regulatory-clock.atom">Atom</a> or{" "}
+        <a href="/feeds/regulatory-clock.json">JSON Feed</a>. Static files, dedicated to the public domain under CC0 1.0; the
+        instruments they describe are their issuers&apos;. A summary for reading, not legal advice.
+      </p>
     </div>
   );
 }

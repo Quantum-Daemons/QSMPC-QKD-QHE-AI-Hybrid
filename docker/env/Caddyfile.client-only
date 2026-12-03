@@ -51,6 +51,11 @@
 	header @walkthrough_csp >Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 	@wasm path *.wasm
 	header @wasm Content-Type application/wasm
+	# The regulatory clock's feeds (N1, 2026-12-03): their own media types, which the image's MIME table may not name.
+	@atom_feed path /feeds/*.atom
+	header @atom_feed Content-Type "application/atom+xml; charset=utf-8"
+	@json_feed path /feeds/*.json
+	header @json_feed Content-Type "application/feed+json; charset=utf-8"
 
 	# Page loads counted by route, keeping no visitor data (Round 86, the owner's choice of 2026-12-02; docs/deployment.md,
 	# "Counting page loads by route"). The filter deletes the client's address and port, every request header (the

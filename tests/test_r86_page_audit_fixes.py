@@ -125,8 +125,8 @@ OFFICIAL = {"www.nist.gov", "csrc.nist.gov", "eur-lex.europa.eu", "www.whitehous
 
 def test_every_instrument_on_the_clock_links_its_primary_source() -> None:
     clock = _read("src/lib/regulatoryClock.ts")
-    rows = re.findall(r"\{ lane: .*?firmness: \"[a-z ]+\", sources: \[([^\]]*)\] \},", clock, flags=re.S)
-    total = len(re.findall(r"\{ lane: ", clock))
+    rows = re.findall(r"\{ id: \"[a-z0-9-]+\", changed: \"[0-9-]+\", lane: .*?firmness: \"[a-z ]+\", sources: \[([^\]]*)\] \},", clock, flags=re.S)
+    total = len(re.findall(r"\{ id: \"[a-z0-9-]+\", changed: \"[0-9-]+\", lane: ", clock))
     assert total >= 15 and len(rows) == total, f"{len(rows)} of {total} clock rows carry sources"
     assert all(r.strip() for r in rows), "a clock row has an empty source list"
     urls = re.findall(r'url: "([^"]+)"', clock)
