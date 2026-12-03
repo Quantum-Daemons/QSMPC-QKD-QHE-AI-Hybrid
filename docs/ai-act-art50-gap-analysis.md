@@ -127,6 +127,10 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   an external manifest (section 11.8) bound by a byte-range hash, which "can be used on any type of asset"
   (section 12.2.2.1). But c2pa-rs has no JSON handler (main, 2026-12-01), so no validator reads either route
   for the panel's download today. Read 2026-11-03; the list, these sections and c2pa-rs re-read 2026-12-02.
+  Since 2026-12-03 the Validations page's C2PA tool writes an external manifest beside any file (section 11.8) and the
+  section A.8 embedding into text, for the files a reader gives it, signed with ML-DSA-65; c2patool 0.29.0 cannot
+  verify that signature (it reports `algorithm.unsupported`) and reads no text file, so the panel's download is not
+  marked with it.
 
 ## When the demo was placed on the market (the operator's question, answered 2026-11-24)
 
