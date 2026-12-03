@@ -25,6 +25,7 @@ import MurmurDpCard from "../components/MurmurDpCard";
 import SatBoundaryCard from "../components/SatBoundaryCard";
 import SatOpssatBenchmarkCard from "../components/SatOpssatBenchmarkCard";
 import FinanceHiSmallForest from "../components/FinanceHiSmallForest";
+import MedBreastMnistBenchmarkCard from "../components/MedBreastMnistBenchmarkCard";
 import SatelliteQcnnCard from "../components/SatelliteQcnnCard";
 import SatVusPrCard from "../components/SatVusPrCard";
 import SatThresholdsCard from "../components/SatThresholdsCard";
@@ -473,6 +474,8 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "medical_fl" && <PcgFlCard />}
       {usecase === "medical_fl" && <MurmurDpCard />}
       {usecase === "medical_fl" && <BusbraExternalCard />}
+      {/* Round 86, batch 24: MedMNIST v2's BreastMNIST table beside this page's models, AUC against accuracy, no ranking. */}
+      {usecase === "medical_fl" && <MedBreastMnistBenchmarkCard />}
       {usecase === "satellite_comms" && <SatVusPrCard />}
       {usecase === "satellite_comms" && <SatThresholdsCard />}
       {/* Jinan-1's measured pass against the downlink model (Round 86, batch 6): a post-hoc comparison, and it says so. */}

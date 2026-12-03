@@ -1,0 +1,83 @@
+{
+ "what": "BreastMNIST's results in MedMNIST v2 (Table 3) as printed, and the accuracy each of this page's students scores on the same 156-image test split",
+ "source": {
+  "citation": "Yang, Shi, Wei, Liu, Zhao, Ke, Pfister and Ni, 'MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification', Scientific Data 10, 41 (2023)",
+  "doi": "https://doi.org/10.1038/s41597-022-01721-8",
+  "read_at": "https://www.nature.com/articles/s41597-022-01721-8/tables/4",
+  "read": "2026-12-03",
+  "licence": "CC BY 4.0",
+  "table": "Table 3, BreastMNIST",
+  "metrics_code": {
+   "repository": "https://github.com/MedMNIST/MedMNIST",
+   "file": "medmnist/evaluator.py",
+   "commit": "11d54c2eb4f94102ec3a6f81dfd6054a686f2f46",
+   "licence": "Apache-2.0",
+   "auc": "roc_auc_score(y_true, y_score[:, -1])",
+   "acc": "accuracy_score(y_true, y_score[:, -1] > 0.5)"
+  }
+ },
+ "rows": [
+  {
+   "method": "ResNet-18 (28)",
+   "AUC": 0.901,
+   "ACC": 0.863
+  },
+  {
+   "method": "ResNet-18 (224)",
+   "AUC": 0.891,
+   "ACC": 0.833
+  },
+  {
+   "method": "ResNet-50 (28)",
+   "AUC": 0.857,
+   "ACC": 0.812
+  },
+  {
+   "method": "ResNet-50 (224)",
+   "AUC": 0.866,
+   "ACC": 0.842
+  },
+  {
+   "method": "auto-sklearn",
+   "AUC": 0.836,
+   "ACC": 0.803
+  },
+  {
+   "method": "AutoKeras",
+   "AUC": 0.871,
+   "ACC": 0.831
+  },
+  {
+   "method": "Google AutoML Vision",
+   "AUC": 0.919,
+   "ACC": 0.861
+  }
+ ],
+ "this_page_accuracy": {
+  "note": "the accuracy each student's published evaluation sample records (expected.accuracy, the 156 rows of the official test split, the argmax of two logits, which for two classes is the evaluator's probability above 0.5); the students' AUCs and the ResNets' figures are the registry's",
+  "models": {
+   "medical_fl.student": {
+    "accuracy": 0.769231,
+    "graph": "model.onnx",
+    "eval_sample_sha256": "3ede61f812699634845ce0496542f91a39823b16ef086d8d03347e471dbda5e1",
+    "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-student",
+    "hf_revision": "1de47e045918bdff706943a9d2ee26db788c48b9"
+   },
+   "medical_fl.square_student": {
+    "accuracy": 0.705128,
+    "graph": "model.onnx",
+    "eval_sample_sha256": "c39992bbd44d8f4e3504fd12de70279e9a5d59efdf174412edde320ef9a9fbc6",
+    "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-square-student",
+    "hf_revision": "04189759cef06ab9f159b26b45c05122ab54a699"
+   },
+   "medical_fl.encoder_square_head": {
+    "accuracy": 0.865385,
+    "graph": "model.onnx",
+    "eval_sample_sha256": "5b64963deb04d9a261caa14edf352700582a6e9b157ae3d0716e1e0e5e17d0e8",
+    "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-encoder-square-head",
+    "hf_revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b"
+   }
+  }
+ },
+ "modifications": "the table's rows copied as printed (three decimals); nothing recomputed"
+}
