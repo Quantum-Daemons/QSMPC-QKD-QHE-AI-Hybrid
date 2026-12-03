@@ -205,14 +205,32 @@ export function verifyCertificate(cert: ParsedCertificate, issuerPublicKey: Uint
   return p.impl.verify(cert.signature, cert.tbsDer, issuerPublicKey);
 }
 
-/** Sign a TBSCertificate and wrap it in a Certificate. */
-export function signCertificate(fields: TbsFields, issuerName: MlDsaName, issuerSeed: Uint8Array, deterministic = false): Uint8Array {
-  if (fields.signatureAlgorithm !== OID[issuerName]) throw new DerError("the TBSCertificate names another signature algorithm than the issuer's key");
+/** A certificate signer: the signature algorithm's OID (parameters absent) and a function that signs the TBSCertificate. */
+export interface CertificateSigner {
+  oid: string;
+  sign: (tbs: Uint8Array) => Uint8Array;
+}
+
+/** Sign a TBSCertificate with any signer whose AlgorithmIdentifier has no parameters, and wrap it in a Certificate. */
+export function signCertificateWith(fields: TbsFields, signer: CertificateSigner): Uint8Array {
+  if (fields.signatureAlgorithm !== signer.oid) throw new DerError("the TBSCertificate names another signature algorithm than the signer's");
   const tbs = encodeTbs(fields);
-  const { secretKey } = ML_DSA[issuerName].impl.keygen(issuerSeed);
-  const signature = ML_DSA[issuerName].impl.sign(tbs, secretKey, deterministic ? { extraEntropy: false } : {});
-  secretKey.fill(0);
-  return sequence(tbs, sequence(oid(OID[issuerName])), bitStringBytes(signature));
+  return sequence(tbs, sequence(oid(signer.oid)), bitStringBytes(signer.sign(tbs)));
+}
+
+/** Sign a TBSCertificate with an ML-DSA key from its seed and wrap it in a Certificate. */
+export function signCertificate(fields: TbsFields, issuerName: MlDsaName, issuerSeed: Uint8Array, deterministic = false): Uint8Array {
+  return signCertificateWith(fields, {
+    oid: OID[issuerName],
+    sign: (tbs) => {
+      const { secretKey } = ML_DSA[issuerName].impl.keygen(issuerSeed);
+      try {
+        return ML_DSA[issuerName].impl.sign(tbs, secretKey, deterministic ? { extraEntropy: false } : {});
+      } finally {
+        secretKey.fill(0);
+      }
+    },
+  });
 }
 
 /** RFC 5280 section 4.2.1.2 method 1: SHA-1 of the subjectPublicKey; this tool uses the leftmost 160 bits of SHA-256 instead (RFC 7093 section 2, method 1). */
@@ -228,6 +246,42 @@ export interface SignerOptions {
   notAfter: Date;
   /** 1 to 20 bytes; the top bit is cleared so the INTEGER stays positive without a padding byte. */
   serial: Uint8Array;
+}
+
+export interface ProfileCertificateOptions {
+  /** The key's algorithm OID, which is also the self-signature's (parameters absent). */
+  keyOid: string;
+  publicKey: Uint8Array;
+  sign: (tbs: Uint8Array) => Uint8Array;
+  commonName: string;
+  notBefore: Date;
+  notAfter: Date;
+  serial: Uint8Array;
+}
+
+/** A self-signed end-entity certificate to C2PA 2.5's claim-signer profile (section 13.5.1), for a key of any algorithm. */
+export function c2paProfileCertificate(o: ProfileCertificateOptions): Uint8Array {
+  const serial = o.serial.slice();
+  if (serial.length < 1 || serial.length > 20) throw new DerError("a serial is 1 to 20 bytes");
+  serial[0] &= 0x7f;
+  if (serial.every((b) => b === 0)) serial[serial.length - 1] = 1;
+  const dn: Name = [{ oid: OID.commonName, type: "utf8", value: o.commonName }];
+  return signCertificateWith({
+    serial,
+    signatureAlgorithm: o.keyOid,
+    issuer: dn,
+    notBefore: o.notBefore,
+    notAfter: o.notAfter,
+    subject: dn,
+    publicKeyAlgorithm: o.keyOid,
+    publicKey: o.publicKey,
+    extensions: [
+      ext.keyUsage([KEY_USAGE.digitalSignature], true),
+      ext.basicConstraints(false, true),
+      ext.extKeyUsage([OID.c2paClaimSigning, OID.documentSigning]),
+      ext.subjectKeyIdentifier(keyIdentifier(o.publicKey)),
+    ],
+  }, { oid: o.keyOid, sign: o.sign });
 }
 
 /** A self-signed end-entity certificate to C2PA 2.5's claim-signer profile (section 13.5.1). */

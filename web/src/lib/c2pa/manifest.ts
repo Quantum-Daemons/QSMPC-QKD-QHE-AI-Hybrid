@@ -60,7 +60,11 @@ export interface BuildInput {
   /** Where, in the file as it will be written, the bytes the hash leaves out sit (recorded, not applied here). */
   exclusions?: Exclusion[];
   digitalSourceType: DigitalSourceType;
-  signer: { name: MlDsaName; seed: Uint8Array; certificate: Uint8Array };
+  /**
+   * The claim signer: an ML-DSA key from its seed, which is what the tool signs with, or (for the gate's classical twin,
+   * which an outside C2PA validator can read) any COSE algorithm with a function that signs the Sig_structure.
+   */
+  signer: { name: MlDsaName; seed: Uint8Array; certificate: Uint8Array } | { coseAlg: number; sign: (toBeSigned: Uint8Array) => Uint8Array; certificate: Uint8Array };
   generator: { name: string; version: string };
   /** A UUID v4, upper case; the manifest's label is urn:c2pa:<this>. */
   manifestUuid: string;
@@ -125,11 +129,22 @@ export function buildManifestStore(input: BuildInput): Uint8Array {
   ];
   if (input.title) claimMap.push(["dc:title", input.title]);
   const claim = encode(m(claimMap));
-  const p = ML_DSA[input.signer.name];
-  const protectedBytes = encode(m([[LABEL.alg, p.alg], [LABEL.x5chain, input.signer.certificate]]));
-  const { secretKey } = p.impl.keygen(input.signer.seed);
-  const signature = p.impl.sign(sigStructure(protectedBytes, new Uint8Array(0), claim), secretKey, input.deterministic ? { extraEntropy: false } : {});
-  secretKey.fill(0);
+  const signer = input.signer;
+  const alg = "name" in signer ? ML_DSA[signer.name].alg : signer.coseAlg;
+  const protectedBytes = encode(m([[LABEL.alg, alg], [LABEL.x5chain, signer.certificate]]));
+  const tbs = sigStructure(protectedBytes, new Uint8Array(0), claim);
+  let signature: Uint8Array;
+  if ("name" in signer) {
+    const p = ML_DSA[signer.name];
+    const { secretKey } = p.impl.keygen(signer.seed);
+    try {
+      signature = p.impl.sign(tbs, secretKey, input.deterministic ? { extraEntropy: false } : {});
+    } finally {
+      secretKey.fill(0);
+    }
+  } else {
+    signature = signer.sign(tbs);
+  }
   const sign1 = encode(new CborTag(TAG_COSE_SIGN1, [protectedBytes, new Map(), null, signature]));
   const manifest = superbox(JUMBF_TYPE.manifest, manifestLabel,
     superbox(JUMBF_TYPE.assertionStore, LABELS.assertions, actionsBox, hashBox),
