@@ -9,7 +9,7 @@ import { useId, useMemo } from "react";
 import { CartesianGrid, Customized, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
 import { CanvasMarks, type MarkSeries } from "./CanvasMarks";
 import { ChartReadout, HINT_POINTER } from "./ChartReadout";
-import type { EncryptedAgreementPlot } from "./VerificationChart";
+import { MarksHidden, type EncryptedAgreementPlot, yAxisTitle } from "./VerificationChart";
 
 /** The smallest error the log axis shows: an exact match (error 0) is drawn on this floor, and the caption counts them. */
 const FLOOR = 1e-12;
@@ -64,6 +64,7 @@ export default function ErrorMarginChart({ plot }: { plot: EncryptedAgreementPlo
   return (
     <figure style={{ margin: "10px 0 0" }}>
       <ChartReadout hint={HINT_POINTER}>
+        <MarksHidden>
         <ResponsiveContainer width="100%" height={260}>
           <ScatterChart role="img" title="Each row's error in the encrypted decision against its plaintext margin, with the line where a decision would flip"
                         aria-describedby={captionId} margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
@@ -71,12 +72,13 @@ export default function ErrorMarginChart({ plot }: { plot: EncryptedAgreementPlo
             <XAxis type="number" dataKey="x" name="plaintext margin" scale="log" domain={domain} ticks={ticks} tickFormatter={fmt} tick={AXIS} allowDataOverflow
                    label={{ value: "plaintext margin, |decision logit|", position: "insideBottom", offset: -10, fill: "#8a94a6", fontSize: 12 }} />
             <YAxis type="number" dataKey="y" name="error in the decision" scale="log" domain={domain} ticks={ticks} tickFormatter={fmt} tick={AXIS} width={60} allowDataOverflow
-                   label={{ value: "|encrypted - plaintext|", angle: -90, position: "insideLeft", offset: 12, fill: "#8a94a6", fontSize: 12 }} />
+                   label={yAxisTitle("|encrypted - plaintext|", 12)} />
             <ReferenceLine segment={[{ x: domain[0], y: domain[0] }, { x: domain[1], y: domain[1] }]} stroke={MARK_RED} strokeDasharray="4 3" ifOverflow="hidden" />
             <Scatter name="decision kept (circle)" data={NO_POINTS} fill={MARK_GREEN} shape="circle" isAnimationActive={false} />
             <Customized component={<CanvasMarks series={marks} xName="plaintext margin" yName="error in the decision" format={(v: number) => v.toExponential(3)} />} />
           </ScatterChart>
         </ResponsiveContainer>
+        </MarksHidden>
       </ChartReadout>
       <figcaption id={captionId} className="small muted" style={{ marginTop: 4 }}>
         The same {pts.length.toLocaleString("en-US")} rows, each at its plaintext margin (the distance of its decision logit from zero) against its

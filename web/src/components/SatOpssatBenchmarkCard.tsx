@@ -7,6 +7,7 @@
 import { useEffect, useId, useState } from "react";
 import { CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
+import { MarksHidden } from "./VerificationChart";
 import CardExport from "./CardExport";
 import Details from "./Details";
 import StageBadge from "./StageBadge";
@@ -69,9 +70,9 @@ export default function SatOpssatBenchmarkCard() {
         published numbers, not a ranking.
       </p>
       <ChartReadout hint={HINT_POINTER}>
-        <div aria-describedby={captionId}>
+        <MarksHidden>
           <ResponsiveContainer width="100%" height={300}>
-            <ScatterChart role="img" title="AUC PR against F1 for the OPS-SAT-AD paper's thirty detectors and this page's three models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }} accessibilityLayer>
+            <ScatterChart role="img" aria-describedby={captionId} title="AUC PR against F1 for the OPS-SAT-AD paper's thirty detectors and this page's three models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }}>
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis type="number" dataKey="aucpr" name="AUC PR" domain={[0.2, 1]} ticks={[0.2, 0.4, 0.6, 0.8, 1]} tick={tick}
                 label={{ value: "AUC PR (average precision)", position: "insideBottom", offset: -16, fill: "var(--muted)", fontSize: 12 }} />
@@ -89,7 +90,7 @@ export default function SatOpssatBenchmarkCard() {
               <Scatter name="this page (diamond)" data={ours} fill="var(--warn)" shape="diamond" isAnimationActive={false} />
             </ScatterChart>
           </ResponsiveContainer>
-        </div>
+        </MarksHidden>
       </ChartReadout>
       <p id={captionId} className="small muted">
         Published: {s.citation}, {s.table}, read at <a href={s.read_at} target="_blank" rel="noreferrer">PubMed Central</a> on {s.read} ({s.licence});

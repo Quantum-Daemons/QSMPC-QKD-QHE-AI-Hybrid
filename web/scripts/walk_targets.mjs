@@ -29,7 +29,7 @@ export const MUST_PRESS = {
 export const VALIDATIONS = ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
   "Run the handshake", "Run the key schedule",
   // The C2PA tool (Round 86, batch 24): the two buttons that need no file of the visitor's.
-  "Sign a sample image", "Run the RFC examples"];
+  "Sign a sample image drawn in this tab", "Run the RFC examples"];
 
 /** The use cases whose inference select offers the trained QCNN under CKKS (QCNN_USECASES in usePipelineRun.ts). */
 export const QCNN_CKKS = ["finance_aml", "medical_fl", "telecom_ids"];

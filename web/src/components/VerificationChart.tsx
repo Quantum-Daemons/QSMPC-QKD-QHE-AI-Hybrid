@@ -42,7 +42,7 @@ const Y_AXIS_W = 72;
  *  its START, at the axis middle, so the title runs upward by its whole length, and on these 230 px
  *  charts every title longer than about 100 px left the chart at the top - " (log)" was cut off
  *  "source burst fan-out (log)", and a `textAnchor` in the label props is overridden. */
-const yAxisTitle = (text: string, dx: number) =>
+export const yAxisTitle = (text: string, dx: number) =>
   // A render function for Recharts' `label`, not a named component: it is passed, never written as a
   // tag, and tests/test_nothing_is_computed_and_then_rendered_nowhere.py reads a capitalised
   // function nobody writes as a tag as dead.
