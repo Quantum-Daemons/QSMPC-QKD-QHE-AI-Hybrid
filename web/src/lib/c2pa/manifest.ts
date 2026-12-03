@@ -75,6 +75,11 @@ export interface BuildInput {
   padBytes?: number;
   /** FIPS 204's deterministic variant, for a reproducible test; the tool signs hedged. */
   deterministic?: boolean;
+  /**
+   * For the gate's refusal cases only: write another hash algorithm name in the claim or the data hash, or leave the
+   * field out (null). The tool never sets it; the hashes are SHA-256 whatever is written.
+   */
+  algOverride?: { claim?: string | null; dataHash?: string | null };
 }
 
 export function newUuidV4(random: Uint8Array = crypto.getRandomValues(new Uint8Array(16))): string {
@@ -107,8 +112,9 @@ export function buildManifestStore(input: BuildInput): Uint8Array {
     ["actions", [m([["action", "c2pa.created"], ["digitalSourceType", DIGITAL_SOURCE_TYPES[input.digitalSourceType]]])]],
     ["allActionsIncluded", false],
   ]));
+  const algField = (o: string | null | undefined): [CborKey, CborValue][] => (o === null ? [] : [["alg", o ?? "sha256"]]);
   const hashMap: [CborKey, CborValue][] = [
-    ["alg", "sha256"],
+    ...algField(input.algOverride?.dataHash),
     ["hash", dataHash(input.asset)],
     ["name", "the asset's bytes"],
     ["pad", new Uint8Array(input.padBytes ?? 0)],
@@ -125,7 +131,7 @@ export function buildManifestStore(input: BuildInput): Uint8Array {
       m([["url", `self#jumbf=${LABELS.assertions}/${LABELS.actions}`], ["hash", hashed(actionsBox)]]),
       m([["url", `self#jumbf=${LABELS.assertions}/${LABELS.dataHash}`], ["hash", hashed(hashBox)]]),
     ]],
-    ["alg", "sha256"],
+    ...algField(input.algOverride?.claim),
   ];
   if (input.title) claimMap.push(["dc:title", input.title]);
   const claim = encode(m(claimMap));
@@ -216,8 +222,10 @@ export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array,
   v.claim = claim;
   const created = claim.get("created_assertions");
   if (!Array.isArray(created) || created.length === 0) return fail(v, "claim.malformed", LABELS.claim, "no created_assertions");
-  const alg = claim.get("alg") ?? "sha256";
-  if (alg !== "sha256") return fail(v, "algorithm.unsupported", LABELS.claim, `hash algorithm ${String(alg)}; this reader takes sha256`);
+  // Section 9.4.2.1: a hashed URI's algorithm is its own "alg", else the claim's; "If no value is present in any of these
+  // places, this structure is invalid; there is no default." The data hash follows the same rule (section 16.3.1).
+  const claimAlg = claim.get("alg");
+  if (claimAlg !== undefined && claimAlg !== "sha256") return fail(v, "algorithm.unsupported", LABELS.claim, `hash algorithm ${String(claimAlg)}; this reader takes sha256`);
 
   let dataHashMap: Map<CborKey, CborValue> | null = null;
   let actionsSeen = false;
@@ -227,6 +235,15 @@ export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array,
       continue;
     }
     const url = ref.get("url") as string;
+    const refAlg = ref.get("alg") ?? claimAlg;
+    if (refAlg === undefined) {
+      fail(v, "claim.malformed", url, "no hash algorithm in the hashed URI or the claim (section 9.4.2.1: there is no default)");
+      continue;
+    }
+    if (refAlg !== "sha256") {
+      fail(v, "algorithm.unsupported", url, `hash algorithm ${String(refAlg)}; this reader takes sha256`);
+      continue;
+    }
     const target = resolve(store, active, url);
     if (!target) {
       fail(v, "assertion.missing", url, "the URI does not resolve to exactly one box");
@@ -294,6 +311,9 @@ export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array,
   v.signer = { algorithm: name, subject: cert.fields.subject.map((a) => a.value).join(", "), notBefore: cert.fields.notBefore, notAfter: cert.fields.notAfter };
 
   // The hard binding.
+  const dhAlg = dataHashMap.get("alg") ?? claimAlg;
+  if (dhAlg === undefined) return fail(v, "assertion.dataHash.malformed", LABELS.dataHash, "no hash algorithm in the data hash or the claim (section 16.3.1: there is no default)");
+  if (dhAlg !== "sha256") return fail(v, "algorithm.unsupported", LABELS.dataHash, `hash algorithm ${String(dhAlg)}; this reader takes sha256`);
   const want = dataHashMap.get("hash");
   const ex = dataHashMap.get("exclusions");
   const exclusions: Exclusion[] = [];

@@ -145,6 +145,13 @@ section("refusals", () => {
   expectFail("a COSE algorithm that is not ML-DSA (ES256, -7)", es256, asset, "algorithm.unsupported");
   const truncated = store.slice(0, store.length - 1);
   expectFail("a box length past its parent", truncated, asset, "manifest.inaccessible.malformed");
+  // Section 9.4.2.1 and 16.3.1: no default hash algorithm, and only the ones this reader computes.
+  expectFail("a claim and hashed URIs with no hash algorithm anywhere", man.buildManifestStore({ ...input, algOverride: { claim: null } }), asset, "claim.malformed");
+  expectFail("a claim naming SHA-384", man.buildManifestStore({ ...input, algOverride: { claim: "sha384" } }), asset, "algorithm.unsupported");
+  expectFail("a data hash naming SHA-512", man.buildManifestStore({ ...input, algOverride: { dataHash: "sha512" } }), asset, "algorithm.unsupported");
+  const noDhAlg = man.validateManifestStore(man.buildManifestStore({ ...input, algOverride: { dataHash: null } }), asset, AT);
+  check("a data hash with no alg takes the claim's", noDhAlg.valid, JSON.stringify(codes(noDhAlg).bad));
+  expectFail("a data hash and a claim with no hash algorithm", man.buildManifestStore({ ...input, algOverride: { dataHash: null, claim: null } }), asset, "claim.malformed");
   expectFail("a data hash over exclusions the asset does not have",
              man.buildManifestStore({ ...input, exclusions: [{ start: 2, length: 4 }] }), asset.slice(0, 2), "assertion.dataHash.malformed");
 });
