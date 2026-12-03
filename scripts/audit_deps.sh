@@ -99,8 +99,10 @@ audit_polytune() {
     // at upstream main when it was read: any later change to the file gives a new SHA, and the watch fails again.
     // No apostrophes in this script: it is one single-quoted shell word.
     // 2026-11-24: d0921018 (wide 1.5.0 to 1.7.1) rewrote `*v = *v << 1` as `*v <<= 1` in the portable bit-matrix
-    // transpose of the OT extension, the one a wasm32 build runs; wide 1.7.1 defines <<= as exactly that assignment.
-    // docs/threat-model.md records it. The pin stays.
+    // transpose of the OT extension; the pin stayed and this map passed that file at the blob that was read.
+    // 2026-12-03: d1cd5a65 changed src/mpc/protocol.rs to reject a missing output-wire share (GHSA-49vp-5r6p-c323), and
+    // the pin moved to 0ceb86e7, past both. docs/threat-model.md records both. The entry stays: portable.rs is that blob
+    // at the new pin too, so it matches nothing until upstream changes the file again, which gives a new blob and fails.
     const reviewed = { "src/transpose/portable.rs": "1c706c121d13cf93153df990e0bb6a08c63ee62f" };
     // Protocol source: Rust under src/ of the crate or of a member crate, except the test utilities.
     const source = (c.files || [])

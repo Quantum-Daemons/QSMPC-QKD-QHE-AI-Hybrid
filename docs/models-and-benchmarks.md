@@ -979,7 +979,7 @@ the file the pre-registration names.
 
 BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list forms 145 groups (Al Shafi et
 al., arXiv:2603.01295v3, 2026-10-30, read at source; under image-level splits 32.5% of BUSI's test images have a
-duplicate or a same-patient image in training). Measured at 28 x 28 (`scripts/check_breastmnist_near_duplicates.py`;
+duplicate or a same-patient image in training). Measured at $`28 \times 28`$ (`scripts/check_breastmnist_near_duplicates.py`;
 `docs/measurements/breastmnist-near-duplicates-2026-11-30.json`), with the training and validation images as the seen
 ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use:
 

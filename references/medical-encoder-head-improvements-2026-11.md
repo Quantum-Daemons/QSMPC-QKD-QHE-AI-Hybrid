@@ -33,7 +33,7 @@ note, the figures quoted from them checked against the source's own table.
     MAE has the lowest AUROC of the three methods on all eight ultrasound tasks of its Table 2; on BUS-BRA it scores
     76.63 against 77.92 (DINOv3-style) and 76.78 (I-JEPA).
 - **Label-free learning on BreastMNIST alone lands near the control.** Bundele et al., "Evaluating Self-Supervised
-  Learning in Medical Imaging", arXiv:2412.19124v2 (2025-07-26), BMVC 2025 (re-read). The setting is 64 x 64, each
+  Learning in Medical Imaging", arXiv:2412.19124v2 (2025-07-26), BMVC 2025 (re-read). The setting is $`64 \times 64`$, each
   dataset's own training split, 400 epochs, batch 256, and a linear probe on frozen features (solo-learn). Table 4,
   BreastMNIST AUC from random initialisation:
   - ResNet-50: SimCLR 85.56, MoCo v3 80.93, Barlow Twins 67.44, NNCLR 63.59, DINO 62.23, VICReg 58.48, BYOL 53.18,
@@ -58,13 +58,13 @@ note, the figures quoted from them checked against the source's own table.
 - **The split design is published, with general-purpose encoders.** Gecko (Wei et al., arXiv:2608.02378v1,
   2026-08-03) (re-read):
   - The client runs a frozen ImageNet encoder in the clear, and one linear layer runs under CKKS (Lattigo, $`N = 8192`$).
-  - On breast ultrasound at 128 x 128 it scores 87.18% accuracy, against 87.82% for its plaintext baseline, in
+  - On breast ultrasound at $`128 \times 128`$ it scores 87.18% accuracy, against 87.82% for its plaintext baseline, in
     413 ms.
   - Kim et al. (MICCAI 2025, arXiv:2506.15258) run a whole supervised CNN under HE on a VQGAN latent.
   - No design found distils a task teacher into the client's encoder.
 - **The BreastMNIST context.** The MedMNIST v2 benchmark's test AUCs:
-  - ResNet-18 at 28 x 28: 0.901.
-  - ResNet-50 at 28 x 28: 0.857.
+  - ResNet-18 at $`28 \times 28`$: 0.901.
+  - ResNet-50 at $`28 \times 28`$: 0.857.
   - Google AutoML Vision: 0.919.
 - **More unlabelled ultrasound under CC BY 4.0.** BUS-UCLM (Vallez et al., Mendeley Data, version 3 of 2025-01-27,
   doi:10.17632/7fvgj4jsp7.3, CC BY 4.0 per its record in Mendeley's public API) (re-read): 683 images of 38 patients,
@@ -80,10 +80,10 @@ keeps the margin of 0.044.
 | P1 | Distil the teacher's pooled features into a small client CNN by function matching | no | 0.86 to 0.90 | GPU, under an hour |
 | P2 | SimCLR (VICReg second) on BreastMNIST's training images plus unlabelled CC BY ultrasound | yes | 0.83 to 0.88 | GPU, about an hour; data preparation |
 | P3 | Train the square head on the teacher's soft labels of fresh augmented views, one fixed temperature | n/a (a head recipe) | +0.00 to +0.02 on the same encoder | minutes |
-| P4 | A fixed scattering transform (J = 2, L = 8: 3,969 values), no training, as a floor | yes | 0.78 to 0.86 | minutes |
+| P4 | A fixed scattering transform ($`J = 2`$, $`L = 8`$: 3,969 values), no training, as a floor | yes | 0.78 to 0.86 | minutes |
 
 - **P1.**
-  - *Encoder.* About 0.3 M parameters: three stages of two 3 x 3 convolutions (32, 64, 128 channels), batch
+  - *Encoder.* About 0.3 M parameters: three stages of two $`3 \times 3`$ convolutions (32, 64, 128 channels), batch
     normalisation folded at export, global average pooling, and a 128-value latent. A training-only linear map
     regresses the teacher's standardised 512 features (FitNets, Romero et al., ICLR 2015).
   - *Views.* The teacher and the student see the same augmented, mixed view on every step. There is no vertical
@@ -95,7 +95,7 @@ keeps the margin of 0.044.
     applies in degree, though the client runs only a small network fitted to the teacher's features.
 - **P2.** It keeps the original question.
   - *Data.* BreastMNIST's 546 training images, without labels, and a pool with BUS-UCLM and a declared half of
-    BUS-BRA's patients, all resized whole to 28 x 28. The other half of BUS-BRA and all of BrEaST stay unseen for a
+    BUS-BRA's patients, all resized whole to $`28 \times 28`$. The other half of BUS-BRA and all of BrEaST stay unseen for a
     reported, not judged, external figure. At most one image a patient in a batch.
   - *Selection.* The epoch chosen by RankMe (Garrido et al., ICML 2023), without labels, with collapse floors
     declared first.
@@ -145,7 +145,7 @@ Related fields and the latest unsupervised methods, read at source on 2026-11-30
 - **BreastMNIST's test split shares near-duplicates with its training split, and it barely moves the AUC.** BreastMNIST
   is built from BUSI (MedMNIST v2's reference), and Al Shafi et al. (arXiv:2603.01295v3, 2026-10-30) (re-read) find
   BUSI's 327 listed duplicates form 145 groups, so that under image-level splits 32.5% of BUSI test images have a
-  duplicate or a same-patient image in training. Measured here on 2026-11-30 at 28 x 28
+  duplicate or a same-patient image in training. Measured here on 2026-11-30 at $`28 \times 28`$
   (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`): 52 of the 156 test images (33.3%) have a training
   or validation image at Pearson $`r \ge 0.98`$ (48 against the training images alone), and 16 differ from their
   closest one by under 2 grey levels on average. Without those 52, on the 104-image judging set, the teacher scores
@@ -162,7 +162,7 @@ Related fields and the latest unsupervised methods, read at source on 2026-11-30
 
 | | Arm | Label-free | Expected mean test AUC [inference] |
 |---|---|---|---|
-| R1a | A student CNN (about 1 M parameters, 28 x 28) trained to the teacher's 512 pooled features by function matching through a training-only projector; head: the teacher's own classifier composed with that projector, one linear map under CKKS at depth 1 | no | 0.86 to 0.91 |
+| R1a | A student CNN (about 1 M parameters, $`28 \times 28`$) trained to the teacher's 512 pooled features by function matching through a training-only projector; head: the teacher's own classifier composed with that projector, one linear map under CKKS at depth 1 | no | 0.86 to 0.91 |
 | R1b | The same encoder with the square head, trained on the teacher's soft labels of fresh views | no | 0.85 to 0.90 |
 | R2 | A SimCLR-family encoder on an unlabelled breast-ultrasound pool (BreastMNIST's training images, BUS-UCLM, BUSI_WHU, Rodrigues and a declared half of BUS-BRA's patients), the square head on soft labels | yes | 0.84 to 0.89 |
 | R3 | R2's encoder distilled without labels into a small client CNN | yes | R2 minus 0 to 0.03 |

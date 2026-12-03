@@ -138,7 +138,7 @@ ASSETS: tuple[CryptoAsset, ...] = (
                 "The argmax, the CNN's ReLUs, the PSI among banks and the sign of the lending committee's margin modulo t, on Polytune. Its oblivious transfers rest on a discrete-log assumption", "Wang, Ranellucci and Katz, CCS 2017", (BROWSER,),
                 (("web/src/lib/clientMPC.ts", "WRK17b"), ("wasm/qsh-mpc/Cargo.toml", "polytune")), nist_quantum_level=0,
                 parameter_set="two parties; 128-bit wire labels; statistical security parameter 40 (Polytune at the pinned "
-                              "commit 47dc378: src/block.rs, src/mpc/faand.rs RHO)"),
+                              "commit 0ceb86e: src/block.rs, src/mpc/faand.rs RHO)"),
     CryptoAsset("shamir", "Shamir secret sharing", "other", None, ("other",),
                 "The non-linear layers in the full deployment, on MPyC", "Shamir, CACM 1979", (FULL,),
                 (("src/qsh/benchmark/classical_mpc_fhe.py", "mpyc-shamir"),),

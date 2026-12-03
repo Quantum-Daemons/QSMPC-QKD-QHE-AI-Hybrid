@@ -497,7 +497,7 @@ papers. Where the two used to overlap, that file is the owner.
   teleportation-based, non-interactive evaluation of T gates, and no classical FHE, on QCNNs
   decomposed into Clifford+T. Two scenarios: reverse delegated training on MNIST digits 0 and 1
   reduced to two principal components (test accuracy 0.967 after decryption, 0.496 before), and
-  private inference with an eight-qubit network trained in plaintext with PennyLane on 16x16 MNIST
+  private inference with an eight-qubit network trained in plaintext with PennyLane on $`16 \times 16`$ MNIST
   images of a binary task (accuracy 0.967), whose encrypted inference is shown on five test samples.
   Pauli-gate concealment gives "probabilistic model protection" of the server's circuit. Those are
   the PAPER's properties, and two of them (Clifford+T in Python, and circuit concealment) this
@@ -1310,7 +1310,7 @@ belongs in this file rather than only in a comment.
   **PGS000072**, the breast-cancer score the genomics use case scored from Round 84 until Round 86's
   batch 6 (187 variants; the score sums risk-allele counts times the log odds ratio from each source
   GWAS), retired and kept. Its Catalog record **PPM002038** (AUROC 0.637; Kachuri et al. 2020, below;
-  n=216,273 UK Biobank women, with covariates, AUC at 5 years) was evaluated on "only 162 of the
+  $`n = 216{,}273`$ UK Biobank women, with covariates, AUC at 5 years) was evaluated on "only 162 of the
   original 187 SNPs", the variants of PGS000783, and carries the same figures as PGS000783's PPM002054.
   Added: 2026-10-31; corrected 2026-11-26.
 - **Kachuri L, Graff RE, Smith-Byrne K et al., "Pan-cancer analysis demonstrates that integrating
@@ -1322,7 +1322,7 @@ belongs in this file rather than only in a comment.
   $`P < 5 \times 10^{-8}`$ in the BCAC meta-analysis, each weighted by $`\beta / \mathrm{SE}`$, numbers in
   its Supplementary Data 1. Its external baseline is **AUROC 0.626** from PGS Catalog **PPM002070**
   (age, genotyping array and PCs 1-15 as covariates) and its ceiling **0.637** from **PPM002054** (the
-  risk factors as well), both n=216,273 UK Biobank women and AUC at 5 years, cited and explicitly not
+  risk factors as well), both $`n = 216{,}273`$ UK Biobank women and AUC at 5 years, cited and explicitly not
   measured here. Added: 2026-11-26.
 - **Michailidou K et al., "Association analysis identifies 65 new breast cancer risk loci", *Nature*
   551:92-94 (2017).** DOI 10.1038/nature24284, PMID 29059683, GWAS Catalog GCST004988. The Breast Cancer
@@ -1827,7 +1827,7 @@ project is a browser tab.
   emission-, measurement- and rotation-based and concludes that measurement-based remote state
   preparation and reflection-based teleportation are the default candidates.
 - **Lee, Kim & Chung, "BPBO: Blindness-Preserving Brickwork Optimization by Certified Region
-  Resynthesis."** arXiv:2606.29962, 2026-06-29. Grover-3 pattern reduced from 3x725 to 3x98 while
+  Resynthesis."** arXiv:2606.29962, 2026-06-29. Grover-3 pattern reduced from $`3 \times 725`$ to $`3 \times 98`$ while
   preserving blindness.
 
 ### Read for the lending page (Round 86), each on 2026-11-09
@@ -2028,7 +2028,7 @@ Where a source could not be loaded it is marked and no number is taken from it.
 - **Konteli, Makris, Anastasiou, Tsimvrakidis and Kanellos, "Quantum-Level Crosstalk Characterization of
   a 16x16 MEMS Optical Switch for Dynamic Quantum Communications."** arXiv:2607.24299, 2026-07-27 `[link]`
   URL: https://arxiv.org/abs/2607.24299
-  All-to-all quantum-level crosstalk measured with SNSPDs on a **commercial** 16x16 MEMS switch, with the
+  All-to-all quantum-level crosstalk measured with SNSPDs on a **commercial** $`16 \times 16`$ MEMS switch, with the
   theoretical impact expressed directly in **decoy-state BB84** terms. `qkd/sdn_controller.py` models
   ETSI GS QKD 015 `PHYS`/`VIRT` links and resource allocation with **no crosstalk term**; this is the
   measured physical-layer penalty a switched multi-user QKD network pays.
@@ -2093,8 +2093,8 @@ makes**, in the direction of understating what is possible.
   was this one, and the decision itself lived only in an untracked file, so the appeal could not be
   checked from the repository at all. The trigger is now written and the decision is tracked. Its
   condition is a measurement rather than a direction: the encoder's latent must fit 4096 CKKS slots at
-  multiplicative depth 1 and run under `onnxruntime-web`. Note the paper's $`f = 8`$ on a 28x28 input gives
-  3.5x3.5, so the transfer is exactly what is unmeasured.
+  multiplicative depth 1 and run under `onnxruntime-web`. Note the paper's $`f = 8`$ on a $`28 \times 28`$ input gives
+  $`3.5 \times 3.5`$, so the transfer is exactly what is unmeasured.
 
 ### Standards: nothing newer, and one uncited instrument
 
@@ -2933,7 +2933,7 @@ The page's trained QCNN ran on plaintext features and said so. These are the sou
 - **Bermejo et al.** (PRX Quantum 7, 020304; its entry is above): Sec. IV.B and Table I: classical data in a product (tensor-product) angle encoding needs no quantum resources; the paper calls QCNNs on classical data ill-motivated. This is why the circuit here is simulated classically and described as such.
 - **Schuld, "Supervised quantum machine learning models are kernel methods", arXiv:2101.11020.** A quantum model is linear in the encoded density matrix. For the product RY encoding used here that gives the form over the $`3^n`$ Pauli products: $`\langle O\rangle = \sum_P c_P\,\phi_P(x)`$, with $`c_P = 2^{-n}\operatorname{Tr}(A P)`$ and $`\phi_I = 1,\ \phi_X = \sin\theta,\ \phi_Z = \cos\theta`$ on each wire. `web/src/lib/qcnnPauli.ts` and `src/qsh/qhe/qcnn_pauli.py` compute it, and `npm run check:qcnn-ckks` holds the identity to rounding (at most $`8 \times 10^{-15}`$ on the shipped weights).
 - **Schreiber, Eisert and Meyer, "Classical surrogates for quantum learning models", Phys. Rev. Lett. 131, 100803 (2023), arXiv:2206.11740,** and **Bowles, Ahmed and Schuld, "Better than classical? The subtle art of benchmarking quantum machine learning models", arXiv:2403.07059.** Why the QCNN's figures are read against a classical model on the same split: the raw-input logistic regression the trainer records, and logistic regression on the same Pauli products, which `scripts/train/qcnn_classical_surrogate.py` adds. The QCNN is trained on labels and has no teacher to compare with.
-- **Quantum routes, and why none runs in a browser.** Broadbent and Jeffery (CRYPTO 2015, arXiv:1412.8766) need EPR registers or auxiliary states per T gate; Dulek, Schaffner and Speelman (CRYPTO 2016, arXiv:1603.09717) put one EPR gadget per T gate in a quantum evaluation key. **Ortega and Martin-Delgado** (arXiv:2602.12712, v1, no journal reference; its entry is above) is the only server-held-QCNN private inference found: simulation only, 8 qubits on MNIST at 16x16 with amplitude encoding, plaintext accuracy 0.967, the homomorphic evaluation run on five samples (Fig. 10), two ancilla qubits returned to the client per T gate, and no runtime, communication or concrete T-count reported; its Sec. VI.1 says algorithmic guarantees for the server's model cannot be given for all weights.
+- **Quantum routes, and why none runs in a browser.** Broadbent and Jeffery (CRYPTO 2015, arXiv:1412.8766) need EPR registers or auxiliary states per T gate; Dulek, Schaffner and Speelman (CRYPTO 2016, arXiv:1603.09717) put one EPR gadget per T gate in a quantum evaluation key. **Ortega and Martin-Delgado** (arXiv:2602.12712, v1, no journal reference; its entry is above) is the only server-held-QCNN private inference found: simulation only, 8 qubits on MNIST at $`16 \times 16`$ with amplitude encoding, plaintext accuracy 0.967, the homomorphic evaluation run on five samples (Fig. 10), two ancilla qubits returned to the client per T gate, and no runtime, communication or concrete T-count reported; its Sec. VI.1 says algorithmic guarantees for the server's model cannot be given for all weights.
 - **Search negative, 2026-11-09.** Homomorphic encryption of the input to a simulated QNN or VQC, multi-party computation for QNN inference, and production use of private QNN inference: arXiv API on titles and abstracts, 17 web searches, GitHub. Nothing found. Semantic Scholar and DBLP rate-limited the search and ePrint PDFs were blocked, so absence here is not proof, and no claim of priority is made.
 - **What the page says about flooding.** Li and Micciancio (EUROCRYPT 2021) show CKKS decryptions can leak the key when results return to an adversary; the client here holds the key and the result stays with it. `clientQcnnCkks.ts` still floods the slots it does not read, as `clientFHE.ts` does, so the ciphertext the client decrypts carries fresh encryption randomness.
 
@@ -2943,7 +2943,7 @@ The page's trained QCNN ran on plaintext features and said so. These are the sou
 - **Altman, Blanusa, von Niederhausern, Egressy, Anghel and Atasu, NeurIPS 2023 Datasets and Benchmarks.** Table 2 on HI-Small: GIN 28.70, GIN+EU 47.73, PNA 56.77, GFP+LightGBM 62.86, GFP+XGBoost 63.23. Its Figures 1 and 2 are under "Transaction graphs" below.
 - **Egressy, von Niederhausern, Blanusa, Altman, Wattenhofer and Atasu, AAAI 2024, arXiv:2306.11586.** Table 2 on AML Small HI: Multi-PNA+EU $`68.16 \pm 2.65`$. This is the architecture of the registry's `finance_aml.gnn`, trained here and published since Round 86, card, whose official code is `IBM/Multi-GNN` (Apache-2.0).
 - **Bilgi, Mutluergil, Yildirim, Atasu and Savas, arXiv:2610.18054v2 (14 Oct 2026).** A GNN on IBM AML under CKKS, on HEonGPU with $`N = 65536`$ and bootstrapping: Table 2 plaintext minority-class F1 on Small-HI $`63.72 \pm 1.86`$, hidden dimension 16, 64 and 128 at 57.20, 63.72 and 65.09 (Table 4); 5.31 s per transaction on an RTX 5090, and the FHE and plaintext decisions agree on 99.25 percent of 2,000 seed edges. The nearest published work to private AML inference; it needs the graph and a GPU, and this page's model needs neither.
-- **Literature on the MLP's shape:** QUOTIENT (Agrawal et al., CCS 2019) 2 x 124 on tabular data; Wodzinski and Szczerbiak, arXiv:2611.02856, a pyramid $`[h, \lfloor h/2 \rfloor]`$ on clinical tabular data. **Search negative, 2026-11-09:** no paper found runs a trained MLP on finance tabular data under a CKKS and MPC hybrid.
+- **Literature on the MLP's shape:** QUOTIENT (Agrawal et al., CCS 2019) $`2 \times 124`$ on tabular data; Wodzinski and Szczerbiak, arXiv:2611.02856, a pyramid $`[h, \lfloor h/2 \rfloor]`$ on clinical tabular data. **Search negative, 2026-11-09:** no paper found runs a trained MLP on finance tabular data under a CKKS and MPC hybrid.
 
 ## Model-explanation figures (Round 86), read at primary source 2026-11-09
 

@@ -226,7 +226,12 @@ const HELPERS = `window.__walk = (() => {
     set.call(sel, "qcnn-ckks"); sel.dispatchEvent(new Event("change", { bubbles: true })); await sleep(500);
     if (sel.value !== "qcnn-ckks") return { error: "the select offers no qcnn-ckks" };
     const r = await run(maxMs);
-    const lines = document.body.innerText.split("\\n");
+    // The class line can land after the stages report done. On 2026-12-03 the live walk read the medical page while the
+    // machine also drove another browser, found no line, and a walk of that page alone read it: wait for the line itself.
+    let lines = document.body.innerText.split("\\n");
+    for (let i = 0; i < 240 && !lines.some((l) => /Class from the decrypted readout/.test(l)); i++) {
+      await sleep(500); lines = document.body.innerText.split("\\n");
+    }
     const line = lines.find((l) => /Class from the decrypted readout/.test(l)) || "";
     const diff = lines.find((l) => /^Largest difference from the same circuit in the clear/.test(l)) || "";
     set.call(sel, before); sel.dispatchEvent(new Event("change", { bubbles: true }));

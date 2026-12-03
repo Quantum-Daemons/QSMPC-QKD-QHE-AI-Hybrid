@@ -622,7 +622,8 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       `crypto.getRandomValues`. Shared randomness comes from a commit-then-reveal coin toss. The fixed
       seeds in its source are in tests.
     - The statistical security parameter is 40.
-  - What qualifies the claim: no security advisory is published for Polytune, but two issues are open.
+  - What qualifies the claim: no security advisory is published for Polytune (one, GHSA-49vp-5r6p-c323, is pending
+    upstream; see the entry of 2026-12-03 below), but two issues are open.
     - #63: the OT extension uses KOS15's original consistency check, whose supporting lemma the
       SoftSpokenOT paper proved false. The attack it gives is impractical. Its practical attack needs
       a case the maintainers believe Polytune does not have. The corrected check exists in libOTe and
@@ -661,6 +662,18 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       OT extension uses where AVX2 is absent, wasm32 included. wide 1.7.1 defines `<<=` as that same
       assignment, so the protocol is unchanged and the pin stays at 47dc378. The watch passes that file
       only at the version that was read (blob `1c706c12`), so any later change to it fails again.
+    - On 2026-12-03 (Round 86, batch 25) the watch failed for `src/mpc/protocol.rs`. Upstream's d1cd5a65
+      (2026-12-02, merged on 2026-12-03 with the preparation of 0.2.0-alpha.5) fixes GHSA-49vp-5r6p-c323, an
+      advisory not yet published: in the output phase, an output party that received no share for an output wire
+      from another party skipped both the MAC check and the XOR and returned its own partial value, so a
+      malicious party could withhold its shares and make an honest party accept a wrong output without an error,
+      while learning the correct output itself. A missing share is now rejected with `InvalidOutputMac`, the
+      error of an invalid MAC. The demo's parties are semi-honest and share one tab, so no run here depended on
+      it. The pin moved to 0ceb86e7 (upstream `main` that day, 0.2.0-alpha.5), past the fix, and the four points
+      of the Round 68 review were read again there: `mpc()` and its preprocessing by OT extension, the CSPRNG,
+      and the parameter 40 (`src/mpc/faand.rs`, `src/block.rs`) are unchanged, and #63 and #100 are as they
+      were. The crate's tests pass at the new pin. `prototypes/polytune-argmax/`, which is not built, stays at
+      47dc378.
   - So nothing here claims malicious security for two hosts at this commit. The demo, with both
     parties in one tab, is unaffected.
   - What was fixed: the integration, not the library.

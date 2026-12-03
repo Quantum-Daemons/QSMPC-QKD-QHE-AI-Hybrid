@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:9c8c1817-7036-55ab-bcf8-64612131d296",
+ "serialNumber": "urn:uuid:1bdaecfe-0a8b-5b0f-aadb-b46ee81b83db",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -1078,7 +1078,7 @@
      "cryptoFunctions": [
       "other"
      ],
-     "parameterSetIdentifier": "two parties; 128-bit wire labels; statistical security parameter 40 (Polytune at the pinned commit 47dc378: src/block.rs, src/mpc/faand.rs RHO)",
+     "parameterSetIdentifier": "two parties; 128-bit wire labels; statistical security parameter 40 (Polytune at the pinned commit 0ceb86e: src/block.rs, src/mpc/faand.rs RHO)",
      "nistQuantumSecurityLevel": 0
     }
    },

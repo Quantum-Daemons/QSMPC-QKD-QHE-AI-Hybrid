@@ -38,8 +38,8 @@ source. The figure is not wrong about what it measured; it is measuring the wron
 the quantity a reader would use to judge the noise source.
 
 Also reported, NOT reproduced here: `health.py:171` uses `n` where SP 800-90B section 6.3.1 uses
-`(L-1)` in the MCV estimator, and the Adaptive Proportion cutoffs sit one below Table 2 at H = 0.2 /
-0.6 / 0.8. Both directions are stated as conservative. **Re-derive before touching.** Both fixed since: the MCV estimator divides
+`(L-1)` in the MCV estimator, and the Adaptive Proportion cutoffs sit one below Table 2 at
+$`H \in \{0.2, 0.6, 0.8\}`$. Both directions are stated as conservative. **Re-derive before touching.** Both fixed since: the MCV estimator divides
 by `n - 1`, and the cutoffs reproduce all ten Table 2 values (`src/qsh/qrng/health.py`, `tests/test_qrng.py`).
 
 ### 2. `FiniteKeyParams` hardcodes the retired intensities. spot-checkable from the code
@@ -295,8 +295,8 @@ paragraph above is left as written, and this note corrects it.
 
 ## Round 76 (2026-10-27): the fibre detector set, sourced
 
-The figures above for the fibre channel ($`3.84 \times 10^{7}`$ / $`1.41 \times 10^{7}`$ pulses, 0.002368 / 0.001977 bit/pulse, V = 0.97
-with e = 0.015200, `s^l_{Z,1}` = -216.53 at $`2 \times 10^{6}`$) describe the set shipped until Round 76: detector
+The figures above for the fibre channel ($`3.84 \times 10^{7}`$ / $`1.41 \times 10^{7}`$ pulses, 0.002368 / 0.001977 bit/pulse,
+$`V = 0.97`$ with $`e = 0.015200`$, $`s^{l}_{Z,1} = -216.53`$ at $`2 \times 10^{6}`$) describe the set shipped until Round 76: detector
 efficiency 0.25, $`10^{-5}`$ dark counts per gate, a 1.5 percent error floor and a 100 MHz clock, which matched
 no published source. Checked against the 50 km experiment `QKDConfig` cites for its block size
 (Lucamarini et al., Opt. Express 21, 24550 (2013), arXiv:1310.0240: efficiency 20.5%, dark count

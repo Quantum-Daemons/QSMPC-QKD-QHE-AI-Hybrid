@@ -361,3 +361,51 @@ Crossref and Europe PMC. The facts the batch acted on were read again by hand th
   (arXiv:2509.22857, v3 of 2026-09-09, CCS 2026) trains low-degree polynomial activations close to ReLU, a candidate method
   for the finance square network (a pre-registration first); and *CipherFlow* (arXiv:2611.01450, NeurIPS 2026) places HE and
   MPC jointly by compiler, against the fixed split this project uses (linear layers under FHE, non-linear under MPC).
+
+### Additions of 2026-12-03 (a ninth pass)
+
+Read on 2026-12-03, from 21:30 JST, after the eighth pass: GitHub's advisory database (its REST and GraphQL interfaces),
+RustSec, crates.io, PyPI, npm and the upstream release pages; arXiv's listing of 3 December and its API; IACR ePrint's
+recent pages and OAI-PMH feed; the IETF Datatracker and its API, the RFC Editor and IANA's IKEv2 registry; ITU-T's AAP
+list, ISO's catalogue, NIST's CSRC, CISA, NSA, NCSC, BSI, ETSI, ENISA, the European Commission, ANSSI, CRYPTREC and
+C2PA's specification repository. The facts the batch acted on were read again by hand the same evening.
+
+- **Polytune's fix, taken.** The dependency watch failed for `src/mpc/protocol.rs`: upstream's d1cd5a65 fixes
+  GHSA-49vp-5r6p-c323, still unpublished that evening, in the output phase (`docs/threat-model.md` says what it was and
+  why no run here depended on it). The pin moves to 0ceb86e7, the commit of the tag v0.2.0-alpha.5, which crates.io
+  published at 12:40 UTC.
+- **Advisories and releases, no other action.** GitHub's reviewed database holds 37 advisories published or updated
+  since 2026-12-02 16:00 UTC (npm 14, pip 15, Go 8, crates.io none), and none names a package any lockfile here holds;
+  RustSec's one addition (RUSTSEC-2026-0628, calamine) is not locked either. c2pa 0.92.4, a pre-release of 2026-12-02,
+  moves ed25519-dalek to 3.0 for RUSTSEC-2026-0620; no c2patool release carries it yet, and CI's c2patool 0.29.0 reads
+  only this repository's own test files. Pyodide 315.0.0a3 and JupyterLite 0.9.0b3 (2026-12-02 and 12-01) are
+  pre-releases, and marimo 0.26.0, jupyterlite-core 0.8.7 and pyvista-wasm 0.17.0 are still the latest stable releases
+  `references/notebook-walkthroughs.md` reads (the walkthrough stays on Pyodide 314); onnxruntime-web's latest is still
+  1.31.1, and its repository page still answers 404, as `DATA_LICENSES.md` has recorded since 2026-11-22.
+- **Statements without dates.** ONCD, NSA and CISA's joint statement on recent advances in cryptographic and
+  cybersecurity capabilities (2026-12-02), NSA's press release of the same day with the advisory the clock already
+  carries, NCSC's blog post on cryptographic agility in a PQC migration (2026-12-03) and BSI's press release urging a
+  swift move to quantum-safe cryptography (2026-12-03) set no new date and bind no one, so the clock gains no row; none
+  says RSA or elliptic-curve cryptography is broken.
+- **Standards.** draft-ietf-ipsecme-ikev2-mlkem-09's RFC Editor state moved to In Progress on 2026-12-02 (18:04 UTC); it
+  is still revision 09 in the IESG's RFC Ed Queue with no number, and IANA's method 36 still cites it, so the IKEv2
+  card's dated line is checked again to 2026-12-03 (`references/net-key-schedules.md`). The IETF Last Calls of the MLS
+  post-quantum cipher suites and of SLH-DSA for JOSE and COSE ended on 12-03, both on the IESG's agenda of 12-17. A new
+  individual draft, *A Post-Quantum Profile for Durable Signed Statements in JOSE and COSE*
+  (draft-morrison-pq-durable-statements-00, 12-03), concerns signed records relied on for years, as the page's signed AI
+  records and its C2PA manifests are; only its abstract was read. ISO/IEC 28033-3 and -4 are still at stage 60.00, NIST
+  posted nothing post-quantum, and ETSI, ENISA, the European Commission, ANSSI and CRYPTREC nothing in scope; C2PA 2.5 is
+  still current.
+- **Works of 2026-12-03** (arXiv's listing of that day in cs.CR, cs.LG, quant-ph, q-bio, q-fin, eess.SP and stat.ML, and
+  the ePrint records first made public on 12-02 and 12-03, of which only one, out of scope, was new). None changes a
+  figure on the pages. Read at their abstracts: *A fermionic framework for quantum machine learning benchmarks*
+  (arXiv:2611.31458, v2 of 11-30) builds classically simulable free-fermion surrogates of QML models, and its fermionic
+  surrogate of a generic parameterised circuit ties that circuit in 28 of 31 configurations, in line with the pages'
+  claiming no advantage for the QCNN; *ZeroSphere* (arXiv:2612.03530) excludes identifier and signal-strength features
+  from its Wi-Fi intrusion protocol and reports signal strength lifting closed-set macro-F1 from 0.916 to 0.992, the
+  caution the 5G-NIDD cards state about identifier-like columns; *PQCImplement-Bench* (arXiv:2612.03088) grades
+  implementations of FIPS 203 to 205 against NIST's validation vectors, as the Validations page checks its own; *cDMT*
+  (arXiv:2612.04196) recalibrates mammography scores across sites without labels from the gap between the two standard
+  views, which breast ultrasound does not have, and leaves ranking (the AUC the BUS-BRA and BrEaST checks measure)
+  unchanged; and a study of cost-dependent thresholds on IEEE-CIS (arXiv:2612.04292) finds Platt calibration's
+  validation gain not holding on its test period.

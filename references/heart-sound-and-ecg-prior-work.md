@@ -16,7 +16,7 @@ rest is agent-read.
   AUROC 0.926 (0.911 to 0.939); external validation 964 patients from an independent registry (7.6 percent), AUROC
   0.904 (0.876 to 0.930), sensitivity 86.3 percent, specificity 74.2 percent, accuracy 75.1 percent; a two-site
   version 0.903. In a separate 100-patient reader substudy the AI's accuracy was 82.0 percent against 62.0 percent for
-  the consensus of seven cardiologists (P = 0.004). Funded by AMI Inc. and JSPS KAKENHI 25K19371.
+  the consensus of seven cardiologists ($`P = 0.004`$). Funded by AMI Inc. and JSPS KAKENHI 25K19371.
 - **Two corrections to how it was first summarised.** The AUROC of 0.904 is the external validation, not the comparison
   with cardiologists, which is the accuracy in the 100-patient substudy. And the model is an ensemble of two networks
   whose scores are combined, not one CNN-Transformer hybrid, and not ConvNeXt: the released code (agent-read,

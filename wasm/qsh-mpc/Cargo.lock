@@ -466,8 +466,8 @@ dependencies = [
 
 [[package]]
 name = "polytune"
-version = "0.2.0-alpha.4"
-source = "git+https://github.com/sine-fdn/polytune?rev=47dc37840a241ba0e27c1b2234059746a1ba05b7#47dc37840a241ba0e27c1b2234059746a1ba05b7"
+version = "0.2.0-alpha.5"
+source = "git+https://github.com/sine-fdn/polytune?rev=0ceb86e712b9818e4224d4c371b507cb09d3c5df#0ceb86e712b9818e4224d4c371b507cb09d3c5df"
 dependencies = [
  "aes",
  "bincode",

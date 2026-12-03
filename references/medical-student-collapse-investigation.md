@@ -81,7 +81,7 @@ majority class. On an imbalanced screening task accuracy is maximised by not scr
 point and predicting malignant for all 156 images. That is not a bug in the folding - it is what F1
 does when discrimination is weak, since recall goes to 1 while precision only falls to the base
 rate. The validation score it chose, 0.4242, is exactly the all-positive value $`2p/(1+p)`$ at $`p = 42/156`$, the positive rate.
-Youden's J cannot be gamed that way (all-positive gives TPR=1, FPR=1, J=0), and a guard now rejects
+Youden's J cannot be gamed that way (all-positive gives TPR=1, FPR=1, $`J = 0`$), and a guard now rejects
 any threshold that collapses to one class regardless of what it scored.
 
 ## The number is one draw, and that is measured
@@ -108,7 +108,7 @@ its published 0.857 ([`docs/verification-log.md`](../docs/verification-log.md), 
 
 The student was still weak: balanced accuracy 0.5294, malignant precision 0.348 (the Round 24 student; the shipped
 student scores accuracy 0.7692 and AUC 0.788 on the 156 test images, `models/metrics.json`). A 3,226-parameter
-one-conv-block CNN at 14x14 on 780 ultrasound images is not a diagnostic model, and no threshold
+one-conv-block CNN at $`14 \times 14`$ on 780 ultrasound images is not a diagnostic model, and no threshold
 recovers what the capacity does not support. The honest summary is that it went from *fraudulently
 respectable* to *visibly weak*, which is the direction that matters when the number is displayed
 beside a published baseline.
