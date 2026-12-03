@@ -4,7 +4,7 @@
 // canvas's "FHEVM, modelled" view draws the same flow. This project uses none of Zama's code (fhevmModel.ts says why), so nothing here is a
 // measurement of FHEVM; the page's own column is what this tab runs.
 import type { ReactNode } from "react";
-import { FHEVM_MAINNET_LIMITS, FHEVM_NEWER_LINE, FHEVM_READ, FHEVM_RELEASES, FHEVM_SOURCES, HCU_LIMIT, checkCost } from "../lib/fhevmModel";
+import { FHEVM_MAINNET_LIMITS, FHEVM_NEWER_LINE, FHEVM_PRIVATE_READ, FHEVM_READ, FHEVM_RELEASES, FHEVM_SOURCES, HCU_LIMIT, checkCost } from "../lib/fhevmModel";
 import StageBadge from "./StageBadge";
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -33,7 +33,7 @@ export default function FhevmBeside({ custody }: { custody: string }) {
       "Measured in this tab: the private-check card gives the run's time and bytes per check"],
     ["Limits", <>Division and remainder by a plaintext only, signed integers not yet, and arithmetic that can overflow{src(FHEVM_SOURCES.operations, "operations")}{src(FHEVM_SOURCES.roadmap, "roadmap")}</>,
       "CKKS is approximate and the mask hides the margin statistically; the circuit's oblivious transfers rest on discrete logs"],
-    ["Licence", <>BSD-3-Clause-Clear: free only for development, research, prototyping and experimentation, and commercial use needs Zama&apos;s patent licence{src(FHEVM_SOURCES.licence, "licence")}</>,
+    ["Licence", <>BSD-3-Clause-Clear: free only for development, research, prototyping and experimentation, and commercial use needs Zama&apos;s patent licence, in the FAQ Zama keeps in TFHE-rs&apos;s README{src(FHEVM_SOURCES.licence, "licence")}. FHEVM&apos;s own source repository is private as read on {FHEVM_PRIVATE_READ}; its public home holds the deployed contracts and the npm packages&apos; build attestations{src(FHEVM_SOURCES.home, "protocol home")}</>,
       "Apache-2.0. None of Zama's code is used: the canvas's FHEVM view and this table are drawn from the documentation"],
   ];
   return (
@@ -42,7 +42,7 @@ export default function FhevmBeside({ custody }: { custody: string }) {
       <p className="muted small">
         On Zama&apos;s FHEVM the same check would run on a public chain, with the borrower&apos;s balances encrypted on chain and a
         threshold network releasing only the bit. This table sets its design, as its documentation states it on {FHEVM_READ}, beside what
-        this page runs; the canvas&apos;s <b>FHEVM, modelled</b> view draws the flow. The releases current that day were {FHEVM_RELEASES}; on 2026-11-25 a higher stable line, {FHEVM_NEWER_LINE}, had appeared beside the one GitHub marks latest.
+        this page runs; the canvas&apos;s <b>FHEVM, modelled</b> view draws the flow. The releases current that day were {FHEVM_RELEASES}; on 2026-11-25 a higher stable line, {FHEVM_NEWER_LINE}, had appeared beside the one GitHub marks latest. The repository those releases were listed in has since gone private.
       </p>
       <div style={{ overflowX: "auto" }}>
         <table className="table small">

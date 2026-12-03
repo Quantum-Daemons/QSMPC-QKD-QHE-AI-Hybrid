@@ -2,8 +2,9 @@
 
 The owner's choice of 2026-11-21: a cited comparison and a modelled flow in the canvas, within the terms Zama's code is offered on.
 Zama's libraries are free under BSD-3-Clause-Clear "only for development, research, prototyping, and experimentation", commercial use
-needs Zama's patent licence, and the licence grants no patent rights (zama-ai/fhevm, the README's FAQ and LICENSE, read 2026-11-21). So
-the project takes no Zama package and contacts no Zama host, and this holds it there:
+needs Zama's patent licence, and the licence grants no patent rights (zama-ai/fhevm, the README's FAQ and LICENSE, read 2026-11-21; that
+repository is private by 2026-12-02, and the page now links the same FAQ in TFHE-rs's README). So the project takes no Zama package and
+contacts no Zama host, and this holds it there:
 
   * the HCU figures in `web/src/lib/fhevmModel.ts` are Zama's table as read on 2026-11-21 (docs.zama.org, the HCU page);
   * no package file in the repository takes a Zama package (npm: `@zama-fhe/*`, `@fhevm/*`, `fhevm*`, `tfhe`, `node-tfhe`; Python:

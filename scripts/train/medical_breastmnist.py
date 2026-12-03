@@ -162,11 +162,18 @@ def main() -> int:
                     help="MedMNIST v2 publishes a 28px baseline for both: ResNet-18 AUC 0.901, "
                          "ResNet-50 AUC 0.857. Training the deeper one is expected to score LOWER "
                          "on this 780-image corpus, which MedMNIST v2's table lists, not a failure.")
-    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--out", type=Path, default=None,
+                    help="the teacher's folder (default models/medical_breastmnist_<arch>)")
+    # The student followed no flag: a trial run with --out still wrote the shipped student's folder (the open-items
+    # sweep of 2026-11-23). It now goes beside the teacher's folder, or where --student-out says.
+    ap.add_argument("--student-out", type=Path, default=None,
+                    help="the student's folder (default: beside --out, else models/medical_breastmnist_student)")
     args = ap.parse_args()
 
     key = ARCHS[args.arch]
     artifact_dir = args.out or (Path.cwd() / "models" / f"medical_breastmnist_{args.arch}")
+    student_dir = args.student_out or ((args.out.parent if args.out else Path.cwd() / "models")
+                                       / "medical_breastmnist_student")
 
     import torch
 
@@ -331,7 +338,7 @@ def main() -> int:
         metric_fn=lambda y, p: metrics.auroc(y, p), metric_name="auc",
         loss_fn=torch.nn.CrossEntropyLoss(weight=tweight.to(train._device())),
         cfg=train.TrainConfig(epochs=120, batch_size=32, lr=2e-3, patience=25, seed=args.seed),
-        out_dir=Path.cwd() / "models" / "medical_breastmnist_student",
+        out_dir=student_dir,
         extra_manifest={"role": f"FHE-feasible student distilled from {key}"},
     )
     from safetensors.torch import load_file as _load
@@ -395,7 +402,6 @@ def main() -> int:
 
     # Export the student to ONNX so it can be published and verified in a browser like the teacher.
     # It already had a safetensors checkpoint; what it lacked was a graph anyone could actually run.
-    student_dir = Path.cwd() / "models" / "medical_breastmnist_student"
     student_report = export.verify_and_quantize(
         student, to14(xte).numpy(), student_dir, kind="torch")
     # Readable weights, so the browser can evaluate the PUBLISHED student under CKKS rather than a

@@ -108,26 +108,34 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   watermarking required. The implementable route is a Kirchenbauer green-list logits processor on
   the WebLLM `LogitProcessor` hook or the Transformers.js `logits_processor` option; both runtimes
   expose the hook. SynthID-Text is not viable here - it replaces the sampler, which neither runtime
-  exposes, and its own paper evaluates nothing smaller than Gemma 2B.
+  exposes. Its paper evaluates nothing smaller than Gemma 2B, but its repository's reference notebook now
+  runs on Gemma 3 270M IT or GPT-2 (README, last commit 2026-11-18, read 2026-12-02), so the obstacle is the
+  hook, not the model's size.
 - **The 200 moving.** The glossary states it "with the expectation that this threshold will decrease as
   new methods become available", and a Marking & Detection signatory task force has met since 30
   September 2026. Re-read it each round.
 - **A second file format.** A PDF, DOCX or HTML download would need the same record inside that format,
   where a C2PA manifest is the Code's natural fit, rather than beside it.
-- **C2PA.** Specification 2.5 (October 2026) added embedding and binding for append-only text, and
-  c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler. On the Conforming Products List of
-  2026-11-02, 292 entries (220 on 2.2 only, 67 on 2.4 only, 5 on both), none lists `text/plain` and one
-  2.2-only entry lists `txt`. A JSON file is not a format C2PA binds, so this is no route for the panel's
-  download today. Read 2026-11-03.
+- **C2PA.** Specification 2.5 (October 2026) added embedding and binding for append-only text files
+  (section A.3.17, a segment hash, for application logs, event logs and JSON Lines streams), and it also
+  defines embedding into unstructured text with Unicode variation selectors (section A.8), which it says
+  "remains under review"; c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler. On the Conforming
+  Products List of 2026-12-01, 372 entries (253 on 2.2 only, 113 on 2.4 only, 6 on both, none on 2.5), one
+  2.2-only entry generates `text/plain` as unstructured text. A plain JSON file has no C2PA embedding of its
+  own: 2.5 lets a JSON-based format define its own extension point (section A.9.3), and any file can carry
+  an external manifest (section 11.8) bound by a byte-range hash, which "can be used on any type of asset"
+  (section 12.2.2.1). But c2pa-rs has no JSON handler (main, 2026-12-01), so no validator reads either route
+  for the panel's download today. Read 2026-11-03; the list, these sections and c2pa-rs re-read 2026-12-02.
 
-## Open question for the operator
+## When the demo was placed on the market (the operator's question, answered 2026-11-24)
 
-Article 111(4) grants until **2 December 2026** only to systems "placed on the market before
-2 August 2026". Whether this demo was placed on the market or put into service before that date is a
-factual question about when the public URL first became reachable. It does not change the conclusion above,
-since the download has been marked since Round 86 and the date of that is before the transition ends, but it
-determines whether the download was compliant from 2 August 2026 or only by 2 December, so it was established
-and is written down below.
+Article 111(4) granted until **2 December 2026** only to systems "placed on the market before
+2 August 2026"; that transition has ended (re-read at EUR-Lex on 2026-12-03, when nothing had been issued at its end:
+the Commission's Code of Practice page was last updated on 25 November 2026 and its Article 50 FAQ on 24 July 2026).
+Whether this demo was placed on the market or put into service before 2 August 2026 is a factual question about when
+the public URL first became reachable. It does not change the conclusion above, since the download had been marked
+since Round 86, before the transition ended, but it determines whether the download was compliant from 2 August 2026
+or only by 2 December, so it was established and is written down below.
 
 **Answered 2026-11-24, from certificate transparency.** The public logs, read through crt.sh on 2026-11-24, list the
 first certificate for the demo's name issued by Let's Encrypt (intermediate
@@ -136,7 +144,7 @@ name, 2026-10-24, about 60 days apart, as Caddy renews. Let's Encrypt validated 
 the HTTP-01 or TLS-ALPN-01 challenge that a Caddyfile without a DNS provider uses, as both of this repository's do, that
 means the host answered at its public name that day. The repository's own earliest record of a page on the public host
 is later, Round 21 (2026-08-06 to 08-08). So the demo was reachable at its public URL before 2 August 2026, and the
-transition to 2 December 2026 is the one this document assumes. Whether reachable means "placed on the market or put
+transition to 2 December 2026 was the one that applied. Whether reachable means "placed on the market or put
 into service" is a legal reading, recorded here as the operator's working assumption, not as legal advice.
 
 Scope is also worth stating plainly: the free and open-source exclusion in Art. 2(12) is expressly

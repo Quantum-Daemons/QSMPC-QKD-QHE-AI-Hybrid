@@ -12,6 +12,9 @@ newer, and the API image's Debian Node is 20. The owner chose to apply every fin
 
 A floor is one line in a requirements file, and nothing else notices when a later edit lowers it.
 
+Round 86 (the owner's choice of 2026-12-02) raised cryptography's floor to 51.0.0, whose wheels carry OpenSSL
+4.1.1, that day's security release; 50.0.2's carry 4.0.3. No advisory requires it yet.
+
 WHAT IS ASSERTED
 
 - Each floor, in each place it is declared (`requirements-*.txt` and the matching `pyproject.toml`
@@ -42,7 +45,7 @@ FLOORS = [
     ("mcp", "2.2.0", ["requirements-ai.txt"]),
     ("onnx", "1.23.0", ["requirements-ai.txt", "pyproject.toml"]),
     ("onnxruntime", "1.28.3", ["requirements-ai.txt", "pyproject.toml"]),
-    ("cryptography", "50.0.2", ["requirements-core.txt", "pyproject.toml"]),
+    ("cryptography", "51.0.0", ["requirements-core.txt", "pyproject.toml"]),
 ]
 
 

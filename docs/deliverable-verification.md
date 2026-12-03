@@ -458,11 +458,20 @@ So Rust is not missing from the client-side stack, it is declined, and WASM is p
 reopen this: Zama shipping FHE **evaluation** in the WASM target, or any Rust FHE library doing so under
 a licence that grants patent rights.
 
-### Additional models: DECIDED, re-stated 2026-11-08 (Round 86) - none further needed today
+### Additional models: DECIDED, re-stated 2026-12-02 (Round 86) - none further needed today
 
-**Re-stated 2026-11-08.** Two models were added after the Round 43 statement, each to serve a page rather than to chase a trigger below: `telecom_ids.nidd`
-(Round 49, a licensed real corpus for telecom) and `satellite_comms.student` (Round 86, the CKKS student of the published forecaster). The binding
-constraint below is unchanged, and no further model is needed today. The medical CNN's MPC path, the owner's request of 2026-11-07, reuses the published student.
+**Re-stated 2026-12-02.** Since the statement of 2026-11-08, nine registry models were added, each to serve a page or a
+pre-registered question rather than to chase a trigger below, by the day `models/metrics.json` first names it:
+`finance_aml.mlp_large` (2026-11-10) and `finance_aml.gnn_compact` (11-12), which run under CKKS and garbled circuits;
+`medical_fl.cxr_fedavg` (11-14); IBM's `finance_aml.gnn` (11-16) and `finance_aml.gnn_causal` (11-18);
+`medical_fl.square_student` (11-19) and `medical_fl.nodule3d_square_student` (11-25), whole under CKKS;
+`telecom_ids.nidd_federated` (11-26); and `medical_fl.encoder_square_head` (11-30). Two site-file networks, which the
+registry does not hold, replaced linear students: F7b's square network on finance (2026-11-25) and the 5G-NIDD square
+network on telecom (2026-11-28; `web/src/lib/pageEncryptedModels.ts`). The sixth trigger below is met (2026-11-30).
+The binding constraint is unchanged, and no further model is needed today; the model decisions left open are the
+owner's (Multi-GIN+EU's export, the GPL-3.0 bank set, medical extensions 4 to 6, the PNA paper-split run).
+*Re-stated 2026-11-08:* `telecom_ids.nidd` (Round 49) and `satellite_comms.student` (Round 86) had been added after the
+Round 43 statement; the medical CNN's MPC path, the owner's request of 2026-11-07, reuses the published student.
 
 **Moved here from `docs/browser-verification-checklist.md` in Round 34, and the move is the point.**
 That file is deliberately untracked and gitignored, so a deferred item whose resolving condition was
@@ -494,7 +503,7 @@ the date go stale.
 | A fidelity quantum kernel beating a random forest at 8 qubits or fewer | **NO LONGER BLOCKED - Round 55.** The blocker read "concentration bound says >= 15 qubits"; arXiv:2605.31449 says 15 is where the fidelity kernel FAILS and that concentration worsens with qubit count, so 8 qubits is the favourable regime. Measured 2026-10-30 on finance and medical (pre-registered, five seeds): no quantum kernel, GP or QELM/QRC beats a tuned RBF-SVM, so **declined there** ("Round 86, 2026-11-08" below); telecom's kernel lost to its forest (`references/model-choice-vs-2026-practice.md`) |
 | An encrypted transformer or tabular foundation model on any finance tabular benchmark | none published |
 | Anyone publishing an encrypted BreastMNIST result above this project's | two exist, both simpler architectures |
-| **A latent-space encoder whose latent fits 4096 CKKS slots at multiplicative depth 1 AND runs under `onnxruntime-web`** | Kim et al. (arXiv:2506.15258) encode chest X-rays with a VQGAN latent at downsampling factor 8, but $`f = 8`$ on this project's 28x28 gives 3.5x3.5, so the transfer is the open measurement rather than a citation. Added Round 34 |
+| **A latent-space encoder whose latent fits 4096 CKKS slots at multiplicative depth 1 AND runs under `onnxruntime-web`** | Kim et al. (arXiv:2506.15258) encode chest X-rays with a VQGAN latent at downsampling factor 8, but $`f = 8`$ on this project's 28x28 gives 3.5x3.5, so the transfer is the open measurement rather than a citation. Added Round 34. **MET 2026-11-30**, pre-registered (`docs/measurements/medical-encoder-head-second-2026-11-30.json`): a client encoder distilled from the teacher's features runs under `onnxruntime-web` and its latent fits the slots; with the teacher's classifier as a linear head (depth 1, arm R1a) and with a square head (R1b) both met every criterion on the 104 judging images, and R1b, chosen by the pre-registered rule, is published as `medical_fl.encoder_square_head`. Within BreastMNIST only: at BrEaST-Lesions-USG, a site it never saw, it scores 0.514 against the control's 0.629 |
 
 The sixth is the one `metrics.json` was already claiming existed. It is now here, with the condition
 stated as a measurement someone could take rather than as a direction someone could agree with.
@@ -4097,7 +4106,7 @@ session. Nothing was changed on the strength of a secondary write-up.
 | E91 decoy-state row (found on the deployed branch) | an E91 run showed "Decoy-state necessity" and its warning that "the decoy states are what make this link work at all" - and the gate written earlier this round ASSERTED four QKD rows for both protocols, so it codified the defect | BB84 only; the E91 test now checks the whole table, not three selected rows | Ma, Fung and Lo, Phys. Rev. A 76, 012307 (2007): an entangled source needs no decoy states |
 | Agent prompts (found on the deployed branch) | medical asked why HIPAA needs a "(PQC + QKD)" channel; satellite asked why QSDC beats classical encryption on a link where this page finds QSDC cannot close | neutral questions | HIPAA names no PQC or QKD requirement; the page's own QSDC finding |
 | Three missing spaces (found on the deployed branch) | "foundation -demonstrated", "recommendation:BSI", "thequantum_comparison": a JSX line break before an inline tag or a comment drops the space | `{" "}` at each | rendered text |
-| References | arXiv:2604.23490 called nothing; arXiv:2604.19256 had its v1 title | 2604.23490 v3 carries the authors' comment that its conclusion contains mistakes (NOT withdrawn); 2604.19256 has its v2 title | arXiv API |
+| References | arXiv:2604.23490 called nothing; arXiv:2604.19256 had its v1 title | 2604.23490 v3 carries the authors' comment that its conclusion contains mistakes (NOT withdrawn; **corrected 2026-12-02: v3 is a withdrawal, 1 KB, marked withdrawn at arXiv**); 2604.19256 has its v2 title | arXiv API |
 
 ### Proposals: four adopted in the same PR, two still open
 
@@ -8082,8 +8091,9 @@ student rather than retrain. Branch `round86-private-inference`, from `main` at 
   models' records carry no clean commit).
 - The node-seal and TenSEAL upgrades, on release (above).
 - A CKKS-friendly student, planned and not started (`docs/findings.md`, "Concerns & recommendations").
-  **Since:** its medical half shipped on 2026-11-19 as `medical_fl.square_student` (#67); the finance half has no
-  candidate yet (`docs/findings.md`).
+  **Since:** its medical half shipped on 2026-11-19 as `medical_fl.square_student` (#67); the finance half had no
+  candidate until F7b's square network, which replaced `finance_aml.student` on the finance page on 2026-11-25
+  (`docs/findings.md`; `docs/measurements/finance-square-student-page-2026-11-25.json`).
 
 **The history, rewritten (2026-11-02), by the owner's decision.** The report's earlier versions were still
 retrievable from this repository's public history, by an old commit's raw URL, although the tree no
@@ -8563,6 +8573,13 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
 - **BLOCKED UNTIL 2026-12-03.** The AI Act's Article 111(4) transition for systems placed on the market before 2 August
   2026 ends on 2 December 2026 (`docs/ai-act-art50-gap-analysis.md`, `docs/pqc-roadmap.md`). Re-read the Commission's
   Article 50 guidance and the Code of Practice for anything issued at the transition's end, and correct both documents.
+  **DEADLINE EXECUTED Round 86** (read at source on 2026-12-03, 09:30 to 09:50 JST). EUR-Lex's Regulation (EU) 2026/1744 adds
+  Art. 111(4) as recorded: providers of generative systems placed on the market before 2 August 2026 "shall take the
+  necessary steps in order to comply with Article 50(2) by 2 December 2026". Nothing was issued at the transition's end:
+  the Commission's Code of Practice page was last updated on 25 November 2026 and its Article 50 FAQ on 24 July 2026,
+  and no Commission news item dated 2 or 3 December names Article 50. Both documents, the regulatory clock and the
+  Agentic AI panel's comment now state the transition in the past tense; the comment also said the final guidelines
+  landed on 20 July 2026, the draft's approval date, and now gives the adoption, 5 November 2026 (C(2026) 7702 final).
 - **BLOCKED UNTIL 2026-12-03.** ETSI's TB approval of GS QKD 015 ed3 and GS QKD 014 ed2 was scheduled for 2026-12-02 (this register,
   above). Read their status at ETSI, update the QKD-SDN control plane's references and name the versions where the pages cite them.
   **DEADLINE EXECUTED Round 86** (read at ETSI on 2026-12-01). Neither approval is scheduled for 2026-12-02 any more: ETSI's work
@@ -9416,8 +9433,16 @@ from `5a411b05...` (frozen and run on 2026-11-26) to `d7fc978f...` in the script
 the first) and the house-style test; and the 3D nodule student's addendum, which nothing pins. The rewrite changed
 nothing else in either text. Copies made outside GitHub before the rewrite are out of reach.
 
+**Closed without a merge (2026-12-01, the owner's choices).** Dependabot opened #2 (torch 2.11.0 to 2.13.0 in
+`spaces/qsh-inference`, GHSA-rrmf-rvhw-rf47, low, in `torch.jit.script`): closed, and the alert dismissed as a tolerable
+risk, since the Space pins torch inside ZeroGPU's supported range (2.8.0 to 2.11.0), its `app.py` calls no torch function,
+and the Space is not deployed. The zod alert (GHSA-mrhx-c7xc-m3w5, in `prototypes/net-bench` only) was dismissed on the
+same grounds as `osv-scanner.toml`'s exception, which accepts it until 2027-02-23. #2 merged nothing, so the table below
+has no row for it (the register's test reads merges).
+
 **What merged since the third rewrite** (pull-request numbers restart at 1 again; each line is the merge's own
 description).
 
 | PR | What it did |
 |---|---|
+| #1 | The first pull request after the third history rewrite (the owner's choices of 2026-12-01): the BUSI-crop students' weights written under `private/`, the one folder `.gitignore` names, with a `model_summary.json` beside each card and the HE parameter-set check reading only tracked weights (the 2026-12-01 record: 23 places, 9 sets); the browser verification checklist, the reference PDFs without a grant and the full 1000 Genomes matrices kept under `private/` too, the gate, the tests, the loader and the scripts reading them there; react-router 7.18.7 (GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj, unreachable here); batch twenty-two (the MCP channel verifying with the sender's own algorithm, the CBOM attested on every push to `main`, sbomqs 2.1.4, the fifth and sixth research passes, the ETSI deadline executed, a documentation audit of about forty statements); every commit id cited from 2026-11-07 on rewritten to the new history (283 citations in 49 files; the finance QCNN pre-registration's pin moved; the two BUSI manifests re-staged privately; the two digest-naming cards re-exported); #111's row and the third rewrite in the register; every blocking gate passing on d6dba75a (OSV-Scanner's offline databases refreshed first; the secrets check run with the deploy values); CI green (every job; the first CBOM attestation on `main`); merged as 4bb30a7c on the owner's approval (its tree that of the green head) and deployed |

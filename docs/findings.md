@@ -14,7 +14,7 @@ implementation maps to each, and where gaps remain.
 | HNDL-vulnerable HE / key exchange | PQC-first hybrid **ML-KEM + X25519** (+ simulated QKD key material in the full deployment only; the browser mixes none into any key) | `pqc/hybrid_kem.py`, `pqc/transport.py` |
 | TTP assumption | No dealer in QSMS (entangled state), no third party in the OPRF PSI, which runs between the two banks over the PQC channel, and no dealer in pairwise-mask secure aggregation, whose mask seeds each pair of clients agrees by X25519 ([what each step protects](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)) | `qsmpc/`, `ai/federated.py` |
 | **Agentic-AI / MCP quantum-safe + private agent comms** | A **real MCP server** (MCP Python SDK, `mcp>=2.2.0`; the class is `MCPServer`, and `server.py` still resolves the 1.x `FastMCP`) (5 per-industry tools, full deployment) bound to a quantum-safe channel: two agents establish a PQC session, optionally mixed with a fixed 32-byte QKD-domain constant (no QKD key reaches this channel), the caller sends an **ML-DSA-signed, AES-GCM-sealed** `tools/call`, the callee **dispatches the real tool** and returns the **signed result** (authenticated, confidential, HNDL-resistant, no TTP); also interops with the official filesystem MCP server | `pqc/mcp_bridge.py`, `mcp/server.py`, `/api/mcp/*` |
-| **Explainability / audit trail (XAI)** | Exact SHAP feature attributions for each run's classification (linear SHAP, and on finance since F7b, 2026-11-25, the exact quadratic Shapley values of its square network), **ML-DSA-signed** under a per-run key, so the record shows it is unchanged since signing and not who signed it: anyone can edit a copy and sign again ([limits](threat-model.md)); the attributions serve explanation duties such as (EU AI Act Art. 13, for high-risk systems only - 2 Dec 2027 for Annex III and 2 Aug 2028 for Annex I after the AI Omnibus, not Aug 2026; medical and genomics would be Annex I products; finance AML is not high-risk for a bank but would be for law-enforcement profiling (Annex III 6(e)); the telecom IDS is not as a cybersecurity tool and is outside the Act if used exclusively for military, defence or national security purposes (Art. 2(3)); satellite would be only if its service is itself critical digital infrastructure and the detector a safety component, since space is a separate sector under the CER and NIS2 directives; GDPR Art. 22; SR 11-7); surfaced on all five use-case pages. On telecom and satellite, whose flows have no `private_inference` stage, the attribution is of the model that produced the reported class; on the other three it explains the bundled model that CKKS evaluates (on finance F7b's square network, which replaced the linear surrogate over four PaySim columns there), and the panel says which case applies | `ai/explainability.py`, `ExplainabilityStage` |
+| **Explainability / audit trail (XAI)** | Exact SHAP feature attributions for each run's classification (linear SHAP, and on finance since F7b, 2026-11-25, the exact quadratic Shapley values of its square network), **ML-DSA-signed** under a per-run key, so the record shows it is unchanged since signing and not who signed it: anyone can edit a copy and sign again ([limits](threat-model.md)); the attributions serve explanation duties such as (EU AI Act Art. 13, for high-risk systems only - 2 Dec 2027 for Annex III and 2 Aug 2028 for Annex I after the AI Omnibus, not Aug 2026; medical and genomics would be Annex I products; finance AML is not high-risk for a bank but would be for law-enforcement profiling (Annex III 6(e)); the telecom IDS is not as a cybersecurity tool and is outside the Act if used exclusively for military, defence or national security purposes (Art. 2(3)); satellite would be only if its service is itself critical digital infrastructure and the detector a safety component, since space is a separate sector under the CER and NIS2 directives; GDPR Art. 22; SR 11-7); surfaced on all five industry pages (the sixth, the DeFi lending page, carries none). On telecom and satellite, whose flows have no `private_inference` stage, the attribution is of the model that produced the reported class; on the other three it explains the bundled model that CKKS evaluates (on finance F7b's square network, which replaced the linear surrogate over four PaySim columns there), and the panel says which case applies | `ai/explainability.py`, `ExplainabilityStage` |
 
 **WS4 - QHExAI** (FHE $`10^3`$ to $`10^6`$x overhead; bootstrapping bottleneck; no quantum encoding; plus unsolved (a)-(f)):
 
@@ -22,11 +22,11 @@ implementation maps to each, and where gaps remain.
 |---|---|---|
 | (1)/(e) huge compute + ciphertext/plaintext overhead | The benchmark measures the CKKS ciphertext/plaintext byte ratio of this configuration, which tracks slot utilisation rather than CKKS itself, and renders no quantum ratio beside it, because none can share that column ([what ct/pt measures](models-and-benchmarks.md#what-ctpt-measures)) | `benchmark/`, `qhe/rate1_qfhe.py` |
 | (2) bootstrapping bottleneck | **PARTLY met, on the CPU only.** OpenFHE CKKS `EvalBootstrap` refreshes ciphertext levels: at ring dimension 65536 one bootstrap takes 6.2 to 7.7 s and returns a level-22 ciphertext at level 19, on OpenFHE 1.6.1 (four runs on 2026-11-06; 7.7 to 9.1 s on the 1.5 series, `docs/verification-log.md`). HEonGPU's bootstrapping is **not run here**: since Round 86 `HeongpuBackend` runs the hybrid's linear half on the GPU, and its binding exposes the seven operations that needs and no bootstrap. Both libraries are commercial-OK | `fhe/backends.py` (`OpenFHEBackend(use_bootstrap=True)`, `HeongpuBackend`) |
-| (3)/(a) quantum encoding / practical QHE | QOTP + a variational QCNN + a Rate-1 quantum transport (the module has no homomorphic `Eval`) at small scale. **Three different circuits, and only one is Clifford+T:** the BROWSER's QSMPC-FHE comparison circuit (`qotpQcnnInfer` in `web/src/lib/quantumSim.ts`) is untrained and built from H, CNOT and T on a padded state, counts 7n real T gates (56 at 8 qubits), and predicts nothing; the TRAINED QCNN that decides the class on the finance, medical and telecom pages when Inference is set to QCNN (`qcnnInferTrained`: RY, RZ, CNOT and CRY, and in telecom's circuit, Hur et al.'s, also U3, CRZ, CRX and X) has **no T gate and no mask**, and it is classically simulable at its 7 or 8 wires ([what the trained QCNNs are](use-cases.md#what-the-trained-qcnns-are)); and the PYTHON module (`qhe/qcnn.py`) contains **no T gate at all** - it is `AngleEmbedding` plus CNOT/RY/RZ, and its `t_count()` is a labelled Solovay-Kitaev estimate of what a fault-tolerant deployment would cost, not a count of gates present. | `qhe/qotp.py`, `qhe/qcnn.py`, `web/src/lib/quantumSim.ts` |
+| (3)/(a) quantum encoding / practical QHE | QOTP + a variational QCNN + a Rate-1 quantum transport (the module has no homomorphic `Eval`) at small scale. **Three different circuits, and only one is Clifford+T:** the BROWSER's QSMPC-FHE comparison circuit (`qotpQcnnInfer` in `web/src/lib/quantumSim.ts`) is untrained and built from H, CNOT and T on a padded state, counts $`7n`$ real T gates (56 at 8 qubits), and predicts nothing; the TRAINED QCNN that decides the class on the finance, medical and telecom pages when Inference is set to QCNN (`qcnnInferTrained`: RY, RZ, CNOT and CRY, and in telecom's circuit, Hur et al.'s, also U3, CRZ, CRX and X) has **no T gate and no mask**, and it is classically simulable at its 7 or 8 wires ([what the trained QCNNs are](use-cases.md#what-the-trained-qcnns-are)); and the PYTHON module (`qhe/qcnn.py`) contains **no T gate at all** - it is `AngleEmbedding` plus CNOT/RY/RZ, and its `t_count()` is a labelled Solovay-Kitaev estimate of what a fault-tolerant deployment would cost, not a count of gates present. | `qhe/qotp.py`, `qhe/qcnn.py`, `web/src/lib/quantumSim.ts` |
 | (b) QFL gradient leakage (arXiv:2508.15998) | **NOT met.** Pairwise-mask secure aggregation runs with each pair's mask seed agreed by X25519, so an honest-but-curious aggregator cannot remove a mask, but there is no dropout recovery, no malicious security and no authentication of the public keys, and every client runs in one tab or one process ([what each step protects](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)); even a complete protocol would not bound what the aggregate leaks, and FedAvg carries no differential-privacy budget; since 2026-11-13 the medical page's record-level arm beside it does (distributed discrete Gaussian inside the masks, $`\epsilon`$ 8 to 1, $`\delta = 10^{-6}`$). QOTP-delegated learning is not implemented | `ai/federated.py`, `web/src/lib/clientQFL.ts`, `web/src/lib/clientDp.ts` |
 | (c) input privacy under Clifford evaluation, and correct decryption | **Input privacy holds by the QOTP theorem, and correctness is tested; nothing checks a deviating server.** A random Clifford word over {H, S, CNOT} is evaluated on the QOTP-encrypted state; the client tracks the Pauli frame through the same word and recovers the plaintext result at fidelity 1.0, tested at depths 8, 12, 20 and 30, one seed each. The server sees the maximally-mixed state throughout, so both the input and the computation's operand are hidden from it. Arbitrary Clifford words need the S frame rule (`H` and `CNOT` alone reach only a subgroup) and a CNOT applier not hardcoded to wires 0 and 1, and both are implemented. **Does NOT extend to T:** `T X T-dagger` is not Pauli, so the frame does not propagate, which is why the QCNN's non-linear layers are costed as magic-state T-gates instead. | `qhe/qcnn.py` (`qotp_clifford_random_circuit_demo`), `qhe/qotp.py` (`update_key_h/s/cnot`) |
 | (f) hiding the server's circuit from a malicious client | **NOT met, and in tension with the mechanism rather than merely unimplemented.** The client can only decrypt by applying the circuit's action to its own Pauli frame, so under plain QOTP it must know the circuit - "the client updates its frame" and "the client does not learn the circuit" are close to mutually exclusive. Earning this needs a construction where that does not hold, which is what Ortega and Martin-Delgado's scheme addresses and this repository does not implement. Split from (c) so the one that is met is not held hostage to the one that is not. Cf. QOTPH (arXiv:2604.19256), which builds universal QHE from QOTP over Clifford+T with Pauli key updates and reports results on real quantum processors. | not implemented |
-| (d) efficiency on AI/HPC infra | **PARTLY met, on one GPU and for the linear half.** Since Round 86 HEonGPU runs the hybrid's linear half on the GPU through this project's binding, 19.5 times faster than TenSEAL on the CPU at both measured sizes, and the whole medium inference 5.7 times ([measured](models-and-benchmarks.md#ckks-on-each-backend-measured)). The MPC half is still MPyC on the CPU and is now three quarters of a GPU row's latency; nothing runs batched, bootstrapping runs only in OpenFHE on the CPU, the browser and the API image have no GPU path, and CROSS, Tong et al.'s TPU-oriented HE library (HPCA 2026, `EfficientHE/CROSS`), is not in this repository at all; it is unrelated to the CROSS signature scheme liboqs 0.16.0 builds | `fhe/`, `benchmark/`, `native/heongpu_py/` |
+| (d) efficiency on AI/HPC infra | **PARTLY met, on one GPU and for the linear half.** Since Round 86 HEonGPU runs the hybrid's linear half on the GPU through this project's binding, 19.5 times faster than TenSEAL on the CPU at both measured sizes, and the whole medium inference 5.7 times ([measured](models-and-benchmarks.md#ckks-on-each-backend-measured)). The MPC half is still MPyC on the CPU and is now three quarters of a GPU row's latency; nothing runs batched, bootstrapping runs only in OpenFHE on the CPU, the browser and the API image have no GPU path, and CROSS, Tong et al.'s TPU-oriented HE library (HPCA 2026, `EfficientPPML/CROSS`, MIT, which moved there from `EfficientHE/CROSS`; read 2026-12-03), is not in this repository at all; it is unrelated to the CROSS signature scheme liboqs 0.16.0 builds | `fhe/`, `benchmark/`, `native/heongpu_py/` |
 
 **Residual gaps, each with the condition that would close it.** Two of the four are downstream of
 decisions already recorded in [`docs/deliverable-verification.md`](deliverable-verification.md), so
@@ -149,7 +149,7 @@ sentence.
 regression per 1 Mb window on the carrier indicators of ten variants was taught the folding divergence Akita predicts
 for each of 2,457 1000 Genomes individuals, from Gilbertson et al.'s data (Zenodo 13900918, CC BY 4.0;
 [pre-registration](../references/genomics-3d-divergence-preregistration.md) and its two addenda). Four of its twelve
-windows reached a test $`R^2`$ of at least 0.5 above the comparator that knows only the super-population (0.70, 0.71,
+windows reached a test $`R^2`$ of at least 0.5, and above the comparator that knows only the super-population (0.70, 0.71,
 0.98 and 1.00); the pre-registered bar was six, so the page shows nothing new. Under CKKS the twelve outputs matched
 the plaintext ones within $`1.6 \times 10^{-6}`$ for all 369 test individuals. The record is
 `docs/measurements/genomics-3d-divergence-2026-11-26.json`.
@@ -378,7 +378,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   (`docs/measurements/medical-breast-framing-normalisation-second-site-2026-11-28.json`). Recommendation: the medical
   page's figures stay labelled as within one dataset; a model meant for another site is trained on more than one.
 
-- **CKKS-friendly students: planned on 2026-11-02 (the owner's decision), the medical half done on 2026-11-19.** The Round 86
+- **CKKS-friendly students: planned on 2026-11-02 (the owner's decision), the medical half done on 2026-11-19, the finance
+  half on 2026-11-25.** The Round 86
   review found the encrypted tier evaluating students that are weak or fed out of domain, and the
   owner chose to plan a replacement as research rather than retrain now. The facts the plan starts from:
   - `finance_aml.student` (115 parameters, on the teacher's 114 inputs since Round 86) scores
@@ -390,6 +391,11 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
     inputs it would also cost the browser more than a ciphertext holds: $`114 + 114 \cdot 115/2 = 6{,}669`$
     features against the 4,096 slots of an $`N = 8192`$ ciphertext, where the 114 linear inputs take a
     128-slot block, 32 rows to a ciphertext.
+    **Done on 2026-11-25:** F7b's square network (14,978 parameters, a site file rather than a registry model), measured
+    under a preregistered rule ([its preregistration](../references/finance-square-student-page-preregistration.md)):
+    mean test AUPRC 0.4998 over five seeds against the linear student's 0.1840, and adopted under parameter set A2. On
+    the owner's choice of that day it replaced `finance_aml.student` on both of the finance page's encrypted paths
+    (`docs/measurements/finance-square-student-page-2026-11-25.json`; `web/src/lib/pageEncryptedModels.ts` names it).
   - `medical_fl.student` decrypts after every layer for its ReLU and pooling. Its encrypted input is a
     held-out image of its published evaluation sample, the one the CNN-under-MPC card takes for the same
     seed, named with its true class; until 2026-11-13 it was a tabular row tiled to fill the image
@@ -437,11 +443,14 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   code took the build that was 300x slower than the one it had just declined: every shader dispatch
   is emulated on the CPU while wasm runs SIMD kernels natively. A software rasteriser (SwiftShader,
   lavapipe, llvmpipe, WARP) is now declined by name, which picks the faster of two CPU paths.
-  **A hardware adapter can be just as slow.** On an NVIDIA RTX PRO 6000 under Chrome 152 on Linux,
+  **A hardware adapter was as slow, on 2026-10-28.** On an NVIDIA RTX PRO 6000 under Chrome 152 on Linux,
   one ResNet-18 `session.run` took 18216 ms on `onnx-webgpu`, and distilGPT-2 ran at 750 to 1140 ms
-  per token on WebGPU against about 9 ms on WASM. So both the agent's Transformers.js models and the
-  published ONNX models run on WASM by default, and on WebGPU only when the visitor selects it; other
-  GPUs and browsers were not measured.
+  per token on WebGPU against about 9 ms on WASM. On 2026-11-27, on the same GPU in the owner's Chrome, cross-origin
+  isolated, one ResNet-18 row took 7.0 ms on WebGPU against 2.4 ms on WASM, and over each ResNet's whole published
+  sample WebGPU was 54 to 111 times faster
+  ([the comparison](models-and-benchmarks.md#the-published-graphs-on-webgpu-beside-wasm-measured)). So both the agent's
+  Transformers.js models and the published ONNX models still run on WASM by default, which is the faster backend for a
+  single row and for small graphs, and on WebGPU when the visitor selects it; other GPUs and browsers were not measured.
 
 - **Every encrypted-tier model can be re-scored in a browser, the satellite student on its published stretch.** The
   Models panel runs each student's ONNX graph in plaintext on its held-out sample when the page runs; this checks the published graph, not the
@@ -507,9 +516,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   patches packed into a single ciphertext) and both dense layers (each layer's rows packed into one
   ciphertext) run under CKKS, each layer's bias added under encryption and every slot but its outputs
   masked and flooded; between layers the client decrypts the outputs and applies ReLU and average
-  pooling in plaintext, and the CNN's argmax is taken in the clear (the garbled-circuit argmax on the
-  medical page runs on the WDBC logistic regression, not on this CNN, over logits the client has
-  already decrypted). The run reports **28 counted rotations** - the quantity the 2026 literature
+  pooling in plaintext, and on this layer-by-layer path the CNN's argmax is taken in the clear (the
+  page's "CNN under MPC" step, on by default, runs the same student's ReLUs and argmax in garbled circuits instead). The run reports **28 counted rotations** - the quantity the 2026 literature
   identifies as the cost driver - rather than a latency multiplier standing in for it, and says when
   the published weights could not be fetched, in which case the encrypted student does not run and
   no weights are invented.
@@ -909,8 +917,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
 - **In-browser AI (demo)** - the per-use-case Agentic-AI panel runs **small** models client-side (Transformers.js
   on onnxruntime-web; WebLLM on WebGPU). **Both the agent's Transformers.js models and the published ONNX
   models run on WASM by default, and on WebGPU only when the visitor selects it** (the Backend and Model
-  backend controls), because on the machine measured the WebGPU path was the slow one ("A software
-  WebGPU adapter is slower than no adapter", above). The model
+  backend controls), because for one row and for small graphs WASM is the faster path, and a software adapter is far
+  slower ("A software WebGPU adapter is slower than no adapter", above, with the 2026-11-27 figures beside the earlier ones). The model
   picker's sizes are computed from the bytes the config records for each backend's weights file, at a
   pinned commit: 236.7 MB of q8 weights for distilGPT-2 on WASM, 327.8 MB of fp32 on WebGPU. When
   WebGPU is selected, the ONNX path uses **the WebGPU build only where a real `requestAdapter()` returns a HARDWARE
@@ -932,20 +940,13 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   revision on first run and are browser-cached after, so they cost the demo host nothing. The engines' runtime files do
   come from the demo host: ONNX Runtime's wasm, and the WebLLM model libraries, built from the Apache-2.0 MLC-LLM source
   (`web/public/webllm/`, `scripts/build_webllm_libs.sh`). A run contacts the demo and Hugging Face, and no third
-  host (checklist `CS12`). WebLLM needs WebGPU; without it WebLLM is
+  host: the deploy's Content-Security-Policy (`docker/env/Caddyfile`) allows `connect-src` to those alone. WebLLM needs WebGPU; without it WebLLM is
   disabled, Transformers.js runs on WASM as it does by default, and the quantum-safe MCP envelope still
   runs. The in-browser models
   illustrate the agentic-AI + MCP flow; they are not the production inference path.
-- **MCP** - the **full deployment ships a real MCP server**: an **`MCPServer`** server (MCP Python SDK, MIT, `mcp>=2.2.0` in `requirements-ai.txt`; the class was named `FastMCP` before v2.0.0 and `server.py` resolves either)
-  exposing the 5 per-industry tools, bound to the quantum-safe transport so a `tools/call` runs end-to-end
-  under a PQC session (optionally mixed with a fixed 32-byte QKD-domain constant; the MCP path
-  receives no QKD key) + ML-DSA + AEAD and returns the **signed real result** (`src/qsh/mcp/server.py`,
-  `pqc/mcp_bridge.secure_agent_call`, `/api/mcp/{tools,call}`); it also **interops with the official
-  `@modelcontextprotocol/server-filesystem`** under the same quantum-safe seal (`mcp/fs_interop.py`,
-  `/api/mcp/filesystem`). The public demo keeps the zero-server `clientMcp.ts` mirror (**zero per-user VPS
-  load**). In the WebUI the in-browser agent is **integrated into each use-case page** (its own per-industry
-  MCP tool, fed by the live run) - the standalone Agentic-AI page was **removed**, since this project treats MCP
-  as a per-use-case cross-cutting layer, not a separate feature.
+- **MCP** - the full deployment ships a real MCP server bound to the quantum-safe transport, interoperating with the
+  official filesystem server, and the public demo keeps a zero-server mirror inside each use-case page
+  ([the panel and the server](architecture.md#real-client-side-fhempc-qfl-and-a-real-mcp-server)).
 - **Deploying behind an existing reverse proxy** needs the committed override and the project name
   `-p qsh-demo`, or the container comes up on no network and every request 502s while `docker ps`
   reports it **Up**: [the deployment runbook](deployment.md#demo-tier-behind-a-reverse-proxy-that-already-owns-80-and-443).
@@ -953,13 +954,11 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
 - **Demo vs full** - the public demo is **client-only** (zero `/api` compute) and ships **no backend
   image at all**: `docker/docker-compose.demo.yml` has no `api` service, and `/api/*` and `/metrics`
   return 404. Its FHE/MPC is **genuinely real and measured in the browser**: **node-seal CKKS**
-  (a real homomorphic linear layer, ~$`10^{-9}`$ error) + a real **Polytune garbled-circuit 2PC** for the
+  (a homomorphic linear layer with about $`10^{-9}`$ error, and on finance since F7b the square network end to end,
+  at most $`4.2 \times 10^{-6}`$ under parameter set A2) + a real **Polytune garbled-circuit 2PC** for the
   non-linear argmax, both parties loopback in one tab (zero VPS). In-browser federated learning runs
-  on every run of the finance and medical pages, not behind a toggle. On finance it is a real client-side FedAvg of
-  a 4-weight logistic regression whose inputs are `qcnnExpectation`, a closed-form
-  `tanh(mean(sin(x_i + 0.5 i)))`, so despite the "Quantum Federated Learning" label nothing quantum
-  is computed in that stage; on medical, since 2026-11-13, it is FedAvg across four real hospitals (UCI Heart
-  Disease, FLamby's Fed-Heart-Disease); the full deployment runs the **PennyLane** QFL over this repo's own FedAvg + secure aggregation (each pair of clients agreeing its mask seed by X25519), plus server-side FHE inference (incl.
+  on every run of the finance and medical pages, not behind a toggle, and despite the "Quantum Federated Learning"
+  label nothing quantum is computed in it ([what each page federates](architecture.md#real-client-side-fhempc-qfl-and-a-real-mcp-server)); the full deployment runs the **PennyLane** QFL over this repo's own FedAvg + secure aggregation (each pair of clients agreeing its mask seed by X25519), plus server-side FHE inference (incl.
   the medical CNN under real encrypted convolution). In the browser, node-seal CKKS evaluates the
   published medical student's convolution and both dense layers, 28 counted rotations, each layer's
   bias added under encryption, and the client decrypts each layer's outputs between layers to apply
@@ -1041,7 +1040,8 @@ Recorded on 2026-11-13 at the owner's choice; each was proposed in a plan and le
 | A provenance chip on every number, C2PA-style L1 to L3 with a `LITERATURE` chip (plan 19) | Not adopted per number: results carry the provenance badge and each stage its stage badge, and that table gives every literature figure its source in a column of its own. | A page where, after that table, a reader still cannot tell a measured figure from a cited one. |
 | Quantum random forest and the VAE filter (plans 1 and 11) | Not built: the owner's rule for quantum ML on the finance and medical pages is to introduce nothing whose value has not been shown, and none has been shown here. | A published result on one of these corpora above its classical baseline at a matching protocol. |
 | One-vs-rest QCNN readouts (plan 32) | Not needed: the native readout predicts all eight telecom classes, macro F1 0.968 against 0.976 for logistic regression on the same split (`models/qcnn_telecom_q7`). | A native readout that misses a class. |
-| XGBoost 3.4.0 for its GPU SHAP fix on SM120 (plan 27) | Unreachable here: no source file calls TreeSHAP or `pred_contribs`, and the page's attributions are exact linear SHAP over the distilled students, so the fix cannot change a figure. The lock pins 3.4.1 while the development environment runs 3.3.0, and the GBM's card does not state which trained it: an open record item. | A tree-SHAP view of the GBM. |
+| XGBoost 3.4.0 for its GPU SHAP fix on SM120 (plan 27) | Unreachable here: no source file calls TreeSHAP or `pred_contribs`, and the page's attributions are exact linear SHAP over the distilled students, or on finance since F7b the exact
+quadratic Shapley values of its square network, so the fix cannot change a figure. The lock pins 3.4.1 while the development environment runs 3.3.0, and the GBM's card does not state which trained it: an open record item. | A tree-SHAP view of the GBM. |
 | LightGBM and CatBoost on the GPU (plan 27) | Neither is a dependency, so the private checklist's claims about their GPU builds were removed rather than re-verified. The finance card's GFP + LightGBM figure, 62.86, is a published one (Altman et al., NeurIPS 2023, Table 2) and stays. | Either package becoming a dependency. |
 
 Two items listed as open in the same plans have since been built: a PSI among three to five banks under MPC on the

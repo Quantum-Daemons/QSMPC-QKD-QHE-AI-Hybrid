@@ -12,7 +12,9 @@ so. Everything here is defensive: detectors and the data to test them, no attack
   Al-Kuwari et al. (arXiv:2509.14282; seven attacks and normal). The published random forest, its CKKS student (a
   multinomial logistic regression distilled from the forest) and the QCNNs all train and score on it.
 - **The network-layer detector, real:** 5G-NIDD (CC BY 4.0), gradient-boosted trees over 46 flow features after the
-  leak and duplicate removal `references/5g-nidd-metric-profile.md` records. It has **no encrypted path**; the
+  leak and duplicate removal `references/5g-nidd-metric-profile.md` records. It has **no encrypted path** [the trees
+  still have none; since 2026-11-28 the page runs a square network distilled for this corpus under CKKS end to end,
+  set B, and re-scores the federated detector's global model under CKKS: `docs/models-and-benchmarks.md`]; the
   repository's plaintext linear baseline on it, over 36 features and 9 classes from 300,000 training rows, reaches
   macro-F1 0.969 (`models/metrics.json`).
 - CIC-IDS2017 is declared and not implemented (its provider's pages conflict on terms, `DATA_LICENSES.md`).

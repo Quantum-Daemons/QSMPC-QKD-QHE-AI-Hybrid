@@ -6,6 +6,10 @@ name: dependency advisories
 # push-triggered workflow would see it. This one runs daily, on demand, and whenever a manifest, a
 # lockfile, the cargo-deny policy or this check changes. Both jobs run scripts/audit_deps.sh, the
 # script a developer runs locally, so the two cannot drift apart.
+#
+# The osv job (Round 86, 2026-12-02) runs OSV-Scanner over every tracked lockfile daily, as CI's osv job does on a push
+# or a pull request: until then a new advisory against a Go module, the walkthrough's lock, the GPU lock or a
+# prototype's lock was seen only at the next change. Same pinned scanner, same digest, same script.
 
 on:
   schedule:
@@ -25,6 +29,16 @@ on:
       - "scripts/npm_audit_ignore.json"
       - "scripts/npm_audit_filter.mjs"
       - ".github/workflows/audit.yml"
+      - "osv-scanner.toml"
+      - "scripts/scan_lockfiles.sh"
+      - "requirements-gpu.lock"
+      - "walkthroughs/requirements.lock"
+      - "walkthroughs/pyodide-lock.json"
+      - "actions/cbom-check/requirements.lock"
+      - "prototypes/net-bench/bench/package-lock.json"
+      - "prototypes/polytune-argmax/Cargo.lock"
+      - "wasm/qsh-fedthresh/go.mod"
+      - "wasm/qsh-fedthresh/go.sum"
   pull_request:
     paths:
       - "web/package.json"
@@ -38,6 +52,16 @@ on:
       - "scripts/npm_audit_ignore.json"
       - "scripts/npm_audit_filter.mjs"
       - ".github/workflows/audit.yml"
+      - "osv-scanner.toml"
+      - "scripts/scan_lockfiles.sh"
+      - "requirements-gpu.lock"
+      - "walkthroughs/requirements.lock"
+      - "walkthroughs/pyodide-lock.json"
+      - "actions/cbom-check/requirements.lock"
+      - "prototypes/net-bench/bench/package-lock.json"
+      - "prototypes/polytune-argmax/Cargo.lock"
+      - "wasm/qsh-fedthresh/go.mod"
+      - "wasm/qsh-fedthresh/go.sum"
 
 permissions:
   contents: read
@@ -51,8 +75,8 @@ jobs:
     name: npm audit (development tooling included)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail on any advisory against web/package-lock.json
@@ -63,8 +87,8 @@ jobs:
     name: pip-audit (requirements.lock)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Fail on any advisory against requirements.lock
@@ -78,8 +102,8 @@ jobs:
     name: node-seal is npm's newest (SEAL residual risk)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail once npm's newest node-seal is not the locked one
@@ -91,8 +115,8 @@ jobs:
     name: Polytune upstream (protocol source, issues 63 and 100)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Fail once the protocol source or either issue changes
@@ -104,13 +128,26 @@ jobs:
     name: cargo-deny (advisories, sources)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # cargo-deny and its advisory database, kept between runs. The database is fetched fresh on every
       # run regardless; the cache only saves compiling cargo-deny.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: wasm/qsh-mpc/.cargo-home
           key: audit-cargo-${{ hashFiles('wasm/qsh-mpc/Cargo.lock', 'scripts/audit_deps.sh') }}
           restore-keys: audit-cargo-
       - name: Fail on any advisory or unexpected source in wasm/qsh-mpc/Cargo.lock
         run: CARGO_JOBS=4 bash scripts/audit_deps.sh rust
+
+  osv:
+    name: OSV-Scanner over every tracked lockfile
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install OSV-Scanner
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum -c -
+          chmod +x osv-scanner
+      - name: Scan every tracked lockfile
+        run: bash scripts/scan_lockfiles.sh ./osv-scanner --download-offline-databases

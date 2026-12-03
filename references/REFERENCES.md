@@ -13,10 +13,10 @@ verified against the source instead.
 Markers:
 
 - `[R]` the PDF is committed to this folder and you get it when you clone.
-- `[R-local]` the PDF is kept on the author's machine under `private/references/`, which git ignores, so a
-  clone does not contain it. Fetch from the URL. Two are ~17 MB each and one is a copyrighted book;
-  since Round 45 four more are excluded on LICENCE rather than size, adjudicated per file in
-  [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8.
+- `[R-local]` the PDF is kept on the author's machine, outside the repository, so a clone does not contain
+  it. Fetch from the URL. Four are kept so - the two versions of one arXiv paper under arXiv's default
+  licence, one CC BY 4.0 paper and a copyrighted book - each with its licence and reason in
+  [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8, which also records the four removed in Round 45.
 - `[link]` never bundled. Fetch from the URL.
 
 An earlier revision marked the `[R-local]` entries `[R]`, which told a reader they had files that a
@@ -39,15 +39,16 @@ section at their cover pages and re-derives every internal figure exact, and it 
 claims - the SP 800-90B health tests being run on conditioned rather than raw samples, the
 `FiniteKeyParams` defaults still carrying the retired intensities, "two-intensity decoy-state bound"
 naming a protocol the cited equations are not, two attributions in `decoy_reference.py`, permissive
-terms in the E91 and QSDC models, and the ITU-T series running past Y.3835 (to Y.3839, prepublished, as of 2026-11-03).
+terms in the E91 and QSDC models, and the ITU-T series running past Y.3835 (to Y.3839, prepublished, as of 2026-11-03; to Y.3840 (11/26), to be
+published, as of 2026-12-03).
 Each carries whether it was reproduced locally or is recorded as reported-and-unreproduced.
 
 - **AML-QKD: Adaptive Machine Learning Framework for Real-time Parameter Tuning in QKD** - Mohamed,
   Kaldari and Al-Kuwari, Qatar Center for Quantum Computing (HBKU), **arXiv:2603.04192** [quant-ph]
   `[R-local]`
   URL: https://arxiv.org/abs/2603.04192
-  Added: not committed (17 MB, `.gitignore` rules `references/OptiQKD_*.pdf` and
-  `references/AML-QKD_*.pdf`); claim re-verified 2026-08-04
+  Added: not committed (about 17 MB each, and arXiv's default licence, `nonexclusive-distrib/1.0`, on both
+  versions, read 2026-12-02: [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8); claim re-verified 2026-08-04
   **v1** (4 Mar 2026) was titled *OptiQKD: A Machine Learning-Optimized Framework for Real-Time
   Parameter Tuning in Quantum Key Distribution*; **v2** (1 Jun 2026) retitled it AML-QKD.
   This is one paper in two versions, not two papers. An earlier revision of this file listed it
@@ -178,8 +179,8 @@ Each carries whether it was reproduced locally or is recorded as reported-and-un
   rewords the abstract, "smooth min-entropy" for "min-entropy"; the construction this project follows is unchanged)
   `[R-local]`
   URL: https://arxiv.org/abs/2603.26907
-  Added: not committed (`.gitignore` rule
-  `references/Information-Theoretic_Solutions_for_Seedless_QRNG_*.pdf`); claim re-verified 2026-08-04
+  Added: not committed (kept locally: [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8); claim re-verified
+  2026-08-04
   Licence CC BY 4.0.
   Quantum Leftover Hash Lemma strong (Toeplitz, universal-2) extractors: (1) seedless QRNG
   bootstrapping from two independent entropy sources; (2) a QLHL-extractor **alternative** to XOR
@@ -282,12 +283,15 @@ docstring.
   the published file; the same counts in its Table II show that it used those rows. See
   [`5g-nidd-metric-profile.md`](5g-nidd-metric-profile.md).
 
-- **Withdrawn: a hybrid quantum-classical autoencoder IDS** - arXiv:2512.05069 `[link]`
+- **Withdrawn: a hybrid quantum-classical autoencoder IDS** - Rasyidi, Alhussein, Muhaidat and Damiani, "Hybrid
+  Quantum-Classical Autoencoders for Unsupervised Network Intrusion Detection", arXiv:2512.05069 `[link]`
   URL: https://arxiv.org/abs/2512.05069
   Added: no PDF bundled; withdrawal confirmed 2026-08-04
   Withdrawn **by its own authors** (v2, 2026-04-02) because the evaluation was "insufficient to
   fully support the paper's conclusions". Cited as evidence about the state of the field, not as a
-  method. It is listed here so that a reader who finds v1 elsewhere learns it was withdrawn.
+  method. It is listed here so that a reader who finds v1 elsewhere learns it was withdrawn; no figure
+  from it may be used. Since 2026-11-08 it is also cited in the register's decision not to build a VAE
+  filter here.
 
 **What this repository measured**, and it is a negative result kept deliberately: on the synthetic
 8-class telemetry, RandomForest reaches macro F1 0.9866 on its 600 test rows, while the
@@ -480,12 +484,6 @@ papers. Where the two used to overlap, that file is the owner.
   Added: 2026-11-08
   Read at the abstract. Decision trees of QSVM nodes, with a low-rank Nystrom approximation of the kernel; the abstract
   compares the forest with QSVMs. Cited in the register's decision not to build a quantum random forest here.
-- **Rasyidi, Alhussein, Muhaidat and Damiani, "Hybrid Quantum-Classical Autoencoders for Unsupervised Network Intrusion
-  Detection"**, arXiv:2512.05069 `[link]`
-  URL: https://arxiv.org/abs/2512.05069
-  Added: 2026-11-08
-  Read at the abstract. The arXiv page marks v2 (2026-04-02) as withdrawn pending additional experiments and analysis, so no
-  figure from it may be used. Cited in the register's decision not to build a VAE filter here.
 
 ## WS4 - QHE x AI (quantum/classical homomorphic encryption + AI)
 
@@ -547,7 +545,8 @@ papers. Where the two used to overlap, that file is the owner.
   Added: 2026-06-27
   File: `Leveraging_ASIC_AI_Chips_for_Homomorphic_Encryption.pdf`
   Maps FHE NTT and modular ops onto AI accelerators (BAT/MAT). Reference for the GPU benchmark's
-  NTT and throughput discussion. Code: `EfficientHE/CROSS`, TPU-oriented, reference only.
+  NTT and throughput discussion. Code: `EfficientPPML/CROSS` (MIT, v3.0.0 of 2026-09-18; it moved from
+  `EfficientHE/CROSS`, which answers 404, read 2026-12-03), TPU-oriented, reference only.
 
 - **EncFormer: Secure and Efficient Transformer Inference over Encrypted Data** - Zhu, Jin, Aung and
   Xiao (NUS and A*STAR), arXiv:2604.09975 [cs.CR], 11 Apr 2026 `[link]`
@@ -591,15 +590,16 @@ Added 2026-08-11, verified at the arXiv abstract page.
   classical FHE. **Reframes rather than contradicts** this repository's "rate-1 transport, no
   Eval" caveat: as of April 2026 the direction of travel is a fully classical client, which is
   architecturally closer to the browser-tab story than to the caveat's pessimism. Added:
-  2026-08-11. **Caution, 2026-10-23:** v3 (2026-10-13) carries the authors' comment that the
-  conclusion contains mistakes that need to be corrected. It is NOT withdrawn - the abstract stands -
-  but treat its conclusions as provisional until a corrected version appears, and do not build an
-  argument on them.
+  2026-08-11. **Withdrawn on 2026-10-13 (corrected here on 2026-12-02):** its v3 is a 1 KB withdrawal by
+  its first author, commented "There are minor mistakes in the conclusion of the article that need to be
+  corrected" (arxiv.org/abs/2604.23490v3, read 2026-12-02). The note of 2026-10-23 read that comment as a
+  caution and called the paper not withdrawn; arXiv marks it withdrawn. Nothing here rests on it: the
+  "reframes" sentence above is history, and no argument may cite it until a corrected version appears.
 
 **What this project can and cannot claim on this machinery, recorded here because the split
-matters.** WS4(c), circuit privacy against a malicious server, is met for Clifford circuits: the
-server holds the maximally-mixed state throughout and the client recovers the exact result by
-tracking the Pauli frame. WS4(f), hiding the server's circuit from the client, is NOT met and is
+matters.** WS4(c) is input privacy under Clifford evaluation, with correct decryption: the server
+holds the maximally-mixed state throughout and the client recovers the exact result by tracking the
+Pauli frame; nothing checks a server that deviates from the circuit ([`docs/findings.md`](../docs/findings.md)). WS4(f), hiding the server's circuit from the client, is NOT met and is
 in tension with the mechanism - the client must know the circuit to update its frame. The two are
 now separate rows in `docs/findings.md` (the README's until Round 80) rather than one row that
 could only ever read PARTIAL.
@@ -627,12 +627,6 @@ reporting only the absence would be the omission this file exists to prevent.
   clearest evidence that the field's default division of labour is the opposite of this demo's**,
   which is why it is cited beside the novelty claim rather than in the FHE section. Added:
   2026-08-11.
-- **Biswas et al., "Practical and Private Hybrid ML Inference with Fully Homomorphic Encryption" (Safhire)**, arXiv:2509.01253
-  (v2 2026-10-16, accepted by TMLR) `[link]`
-  URL: https://arxiv.org/abs/2509.01253
-  Read at the abstract on 2026-11-21. Linear layers under FHE on a server and the non-linearities in plaintext at the client,
-  with intermediate values shuffled so the client cannot rebuild the model; no bootstrapping. The medical CNN student's split
-  is this one, without the shuffling (its model is public), so `/value` lists the split as not new.
 - **Galanopoulos, Provatas and Georgakopoulos-Soares, "Feasibility of Homomorphic Inference for a Genomic Foundation Model"**,
   arXiv:2609.16211 (2026-09-14) `[link]`
   URL: https://arxiv.org/abs/2609.16211
@@ -693,6 +687,8 @@ directly, not against another file in this repository. The architecture discussi
   up to 7.6x lower latency than Orion and 7.4x lower than Concrete-ML (v1 said 1.5x-10.5x). Model confidentiality is protected by **randomised shuffling**
   of the intermediates the client sees. This is the closest published architecture to this
   repository's, and the difference is precisely where the non-linear half runs. Added: 2026-08-11.
+  Read again at the abstract on 2026-11-21: the medical CNN student's split is this one, without the shuffling (its
+  model is public), so `/value` lists the split as not new.
 - **Kim & Lee, "Shuffling is Not Enough: Breaking Permutation-Based Model Confidentiality in Hybrid
   FHE Inference."** IACR eprint 2026/1527, ESORICS 2026 (received 2026-07-25). Recovers a
   permutation-invariant summary of a linear layer exactly and achieves perfect model
@@ -845,7 +841,7 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   not separate; medical accuracy **0.883721** vs **0.953488**
   until Round 84, and since its retrain at $`c = 0.5`$ a tie, **0.953488** each at the shipped seed, with
   logistic regression ahead by 0.0186 over five seeds), and Bowles
-  et al. (next entry) report the same direction across 160 datasets. Two circuits added in Round 86
+  et al. (next entry) report the same direction across 160 datasets. Three circuits added in Round 86
   lead it at their shipped seed. The finance page's circuit since 2026-11-26, eight wires on eight of
   AMLworld's inputs, scores **0.509493** against **0.496783** for logistic regression on the same
   encoded inputs, but that seed is the validation pick of twenty, whose test average precision
@@ -853,7 +849,10 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   (`docs/measurements/finance-qcnn-amlworld-comparison-2026-11-26.json`). The OPS-SAT-AD circuit
   scores **0.859903** against **0.769231**, and the classical surrogate on its Pauli products leads
   both at **0.914798**; on ESA-ADB logistic regression leads by a hair, **0.716418** against
-  **0.715854** (the satellite QCNN cards). Corrected 2026-10-30: this said
+  **0.715854** (the satellite QCNN cards). The DeFi circuit on Aave v3 liquidations scores test average precision
+  **0.064208** at its shipped seed against **0.032193** for logistic regression, but every model there falls from
+  validation to test, so its card reads the test column as no ranking of methods
+  (`docs/measurements/defi-qcnn-aave-v3-2026-11-27.json`). Corrected 2026-10-30: this said
   the paper "is the reason that is the expected result", resting on its random-initialisation result
   (Sec. III.A), which assumes independent random gates that the trained circuits do not have. The
   QCNN model cards quote it. The 8-class telecom circuit added in Round 34 lands the same way - macro F1
@@ -899,7 +898,10 @@ Added 2026-08-11. Both verified at the arXiv abstract page.
   conv filter's CNOT and the survivor ring in the fully-connected block, but the pooling stage is a
   controlled rotation, which entangles, and it is not gated. So the sentence "the tendency does not
   reproduce on this circuit" now names a circuit that no longer exists, and re-running it is open
-  work rather than a result carried forward. See the supersession banner on
+  work rather than a result carried forward. Two circuits pre-registered in Round 86 carry a no-entanglement arm of
+  their own: finance's on AMLworld, mean test average precision 0.134 over twenty seeds against the entangling
+  circuit's 0.253 (`docs/measurements/finance-qcnn-amlworld-comparison-2026-11-26.json`), and DeFi's, 0.039 against
+  0.045 (`docs/measurements/defi-qcnn-aave-v3-2026-11-27.json`). See the supersession banner on
   [`qcnn-entanglement-ablation.md`](qcnn-entanglement-ablation.md).
   Added: 2026-08-13; superseded-circuit note added in Round 47.
 - **Li, Wu, Li & Yung, "Barren Plateaus Beyond Observable Concentration."** arXiv:2603.18479, 19 Mar
@@ -1097,7 +1099,7 @@ Added in Round 18 and previously recorded only in source docstrings.
     estimated success probability of 63%; the logical circuit uses about 1,450 qubits and $`40 \times 10^{6}`$ Toffoli
     gates. Read 2026-11-30 (the arXiv record).
 - **The Business of Quantum Technologies** - copyrighted book, `[R-local]`, deliberately not
-  redistributed (`.gitignore` rule `references/The Business of Quantum Technologies.pdf`). Background
+  redistributed (kept locally: [`DATA_LICENSES.md`](../DATA_LICENSES.md) section 8). Background
   reading only; no technical claim in this repository rests on it.
 
 ---
@@ -1555,7 +1557,8 @@ Three further facts that stop any single number being quoted safely:
 **No standards body has specified QSDC**, and this was checked exhaustively rather than assumed.
 All ETSI QKD deliverables then reachable were searched full-text (**"14 published" is one too many, corrected Round 55**: the portal shows **13 published**, plus GS QKD 003 V1.1.1 which is WITHDRAWN, and GS QKD 001 and 006 Stopped - 14 only if the withdrawn one is counted) (2.0 M characters): zero hits for
 QSDC or "secure direct communication", against a control of 7 documents matching "BB84". ITU-T's
-complete X.1700-X.1749 and Y.3800-**Y.3839** sets are QKD or QRNG throughout (Y.3839 (10/26), *QKD networks - Framework of cryptographic application registration*, approved 2026-10-19 and prepublished, read 2026-11-03; this said Y.3835 until Round 51; Y.3836, Y.3837 and Y.3838 were approved 2026-08-13 and **all three are flagged prepublished**, not just Y.3836 - corrected Round 56, re-fetched per recommendation: Y.3835 reads "In force" alone at 9,796 B while Y.3836/3837/3838 read "In force" AND "prepublished" at 9,647/9,590/9,515 B. The ceiling then held: Y.3839 and Y.3840 returned **200 with a zero-length body**, as Y.3840 and Y.3841 still do on 2026-11-05, which is this project's established discriminator for a recommendation that does not exist - and note that a browser User-Agent collapses ALL of these to a 245 B stub, so the UA that defeats ETSI's bot block destroys the signal here), and the work programme
+complete X.1700-X.1749 and Y.3800-**Y.3840** sets are QKD or QRNG throughout (Y.3840 (11/26), *QKD networks - Quantitative
+objectives for delay-related QoS parameters*, to be published, read 2026-12-03; Y.3839 (10/26), *QKD networks - Framework of cryptographic application registration*, approved 2026-10-19 and prepublished, read 2026-11-03; this said Y.3835 until Round 51; Y.3836, Y.3837 and Y.3838 were approved 2026-08-13 and **all three are flagged prepublished**, not just Y.3836 - corrected Round 56, re-fetched per recommendation: Y.3835 reads "In force" alone at 9,796 B while Y.3836/3837/3838 read "In force" AND "prepublished" at 9,647/9,590/9,515 B. The ceiling then held: Y.3839 and Y.3840 returned **200 with a zero-length body**, as Y.3840 and Y.3841 still do on 2026-11-05, which is this project's established discriminator for a recommendation that does not exist - and note that a browser User-Agent collapses ALL of these to a 245 B stub, so the UA that defeats ETSI's bot block destroys the signal here), and the work programme
 across every study period 2001-2028 and every status returns zero QSDC items against a control of
 186 quantum-titled items. ISO/IEC JTC 1/SC 27's entire catalogue contains exactly two
 quantum-titled standards, both parts of 23837, both QKD. IEEE has no QSDC standard - and no QKD one
@@ -1615,24 +1618,9 @@ established is worth keeping, because otherwise it gets re-litigated every round
 - **OMB Memorandum M-26-15, "Execution of the Migration to Post-Quantum Cryptography."** Russell T.
   Vought, Director, Office of Management and Budget, 2026-06-24. Full 11-page PDF read from
   whitehouse.gov. The operational instrument behind EO 14412, and the most consequential item in this
-  batch for [`docs/pqc-roadmap.md`](../docs/pqc-roadmap.md):
-  - Action One: mitigate as much quantum risk as feasible **by 2030-12-31**.
-  - Action Two: agency PQC Migration Plans to OMB and ONCD **within 120 days** (due about 2026-10-22, now passed).
-  - Five phases: **1** 2026-2027 strategy and discovery, **2** 2027-2028 pilots, **3** 2028-2030
-    prioritised migration and key establishment, **4** 2031 signature migration, **5** 2035 full
-    migration.
-  - Phases 3 and 4 each end with the sentence *"Ensure all systems are cryptographically agile."* That
-    is a mandated requirement naming the exact property [`docs/crypto-agility.md`](../docs/crypto-agility.md)
-    claims, which changes that document's status from good practice to alignment with a directive.
-  - **"Agencies must align their plans with NIST Internal Report (IR) 8547 ... or successor
-    document."** This sharpens rather than contradicts the roadmap's line that IR 8547 "is still a
-    draft, not binding": the draft is now normatively referenced by a binding memorandum. Both facts
-    have to be stated together, because either alone misleads. [Superseded 2026-10-27: NIST
-    published IR 8547 final, doi:10.6028/NIST.IR.8547, which deprecates all quantum-vulnerable
-    public-key algorithms after 2030 and disallows them after 2035; the memorandum now points at a
-    final document.]
-  - Does not apply to national security systems, consistent with what this repository already records
-    about EO 14412.
+  batch: its two actions, five phases, the "cryptographically agile" requirement of phases 3 and 4, the
+  alignment with NIST IR 8547 "or successor document" (final since 2026-10-27) and its scope (not national
+  security systems) are stated once, in [`docs/pqc-roadmap.md`](../docs/pqc-roadmap.md) under Timeline anchors.
 - **Two citation checks recorded so they are not repeated.** Secondary sources (Wiz,
   gopher.security) label the executive order **14409**. The Federal Register API returns EO
   **14412**, "Securing the Nation Against Advanced Cryptographic Attacks", signed 2026-06-22,
@@ -1736,10 +1724,9 @@ established is worth keeping, because otherwise it gets re-litigated every round
 - **Ali Sah Ozcan and Erkay Savas**, *GPU Implementations of Three Different Key-Switching Methods
   for Homomorphic Encryption Schemes*, IACR ePrint **2025/124** (November 2024).
   https://eprint.iacr.org/2025/124.pdf - PDF downloaded and text-extracted 2026-08-14.
-  Table 5, CKKS relinearization: single-thread Microsoft SEAL on a Ryzen 9 7950X3D gives **1641 us**
-  at ring 8192 and **14563 us** at 16384; HEonGPU on an RTX 4090 gives **41.8 us** and **84.1 us**.
-  Measures relinearization, not rotation - both are key-switching, and node-seal's own table puts the
-  two within 1% at both ring degrees, so it is a sound proxy but is cited as relinearization.
+  Its Table 5 (CKKS relinearization, SEAL on one CPU thread against HEonGPU on an RTX 4090), and why relinearization
+  stands in for rotation (node-seal's own table puts the two within 1.5% at both ring degrees), are given in
+  [`encrypted-inference-performance.md`](encrypted-inference-performance.md#native-and-gpu-context).
 
   **Recorded here because Round 38 introduced both sources and this file listed neither** - the same
   omission it records above for the Nature Communications figure, repeated by the round that read
@@ -1818,6 +1805,11 @@ so ML-KEM is the only quantum-resistant leg; if this result were confirmed AND s
 ML-KEM's concrete parameters, the hybrid would not preserve quantum security. Neither condition holds
 today. *Reopens if* the paper is refereed and published, or a version removes the sketch markers and
 the personal-communication dependencies, or any analysis extends it to concrete ML-KEM parameters.
+*Re-read 2026-12-02 (the seventh research pass, at the abstract pages):* seven revisions, the last on 2026-11-03,
+and still a preprint; ePrint 2026/1693 (Gupte, Ragavan and Zhandry, "The ePrint:2026/1591 Quantum Algorithm Does Not
+Solve DCP", received 2026-08-15, revised 2026-09-01, with Lean 4 code for its results) argues the algorithm cannot
+work. Whether the latest revision drops the sketch proofs or the personal-communication citations needs its PDF and
+was not read; the conclusion above stands, and the published refutation strengthens it.
 
 A related result surfaced while chasing this one and is recorded to stop it being re-found as news:
 **ePrint 2026/155**, Wen and Zheng, Module-LWE and structured extrapolated dihedral cosets (CRYPTO
@@ -1866,6 +1858,7 @@ project is a browser tab.
   ABSTRACT ONLY. An agent on Aave V3 that estimates liquidation risk by survival analysis, validated on a simulator rather than on live data. No cryptography. Context for what a simulated market can and cannot show.
 
 - **Who holds the key in a private liquidation check**: the 2026 sources on custody and liquidation, read at origin, are in [`defi-lending-key-custody.md`](defi-lending-key-custody.md).
+  Its last section (2026-11-21) carries Zama's FHEVM documentation, licence and releases, read for the lending page's modelled FHEVM view and comparison card.
 - **Evaluating the privacy technologies, 2026-11-22**: a three-layer plan (SBOM and CBOM, parameters and versions, what the outputs leak) checked against this repository, each tool and paper read at source, in [`pets-evaluation-2026-11.md`](pets-evaluation-2026-11.md).
 - **Real anti-money-laundering data, read 2026-11-22**: which real laundering-labelled corpora exist, each licence read at the dataset's own record (Elliptic and Elliptic2 CC BY-NC-ND 4.0, a 2025 corporate-account set GPL-3.0, three related CC BY 4.0 corpora planned as external checks), in [`aml-real-data-2026-11.md`](aml-real-data-2026-11.md).
 - **Real satellite data and teachers, read 2026-11-25**: ESA-ADB beyond channels 41 to 46, the Jinan-1 satellite-QKD pass data (Zenodo 14732295, CC BY 4.0), the time-series teachers whose licences allow a distilled student (TimesFM 3.0 does not), threshold calibration and the options for the page, in [`satellite-real-data-2026-11.md`](satellite-real-data-2026-11.md).
@@ -1876,7 +1869,6 @@ project is a browser tab.
 - **The satellite forecaster's thresholds, pre-registered 2026-11-25**: the page's NDT against an extreme-value and a weighted conformal threshold, each fitted on the validation window only, scored once on the 29 test anomalies, in [`satellite-threshold-calibration-preregistration.md`](satellite-threshold-calibration-preregistration.md).
 - **A CKKS student for the 5G-NIDD detector, pre-registered 2026-11-25**: a distilled and a temperature-scaled direct linear student on the 36 numeric features, the criteria for the telecom page's first encrypted path on real traffic, in [`telecom-nidd-ckks-student-preregistration.md`](telecom-nidd-ckks-student-preregistration.md).
 - **The research sweep of 2026-11-21**: the August to November 2026 work searched for each use case, what it changed on the pages and what was read and left uncited, with reasons, is in [`research-sweep-2026-11.md`](research-sweep-2026-11.md).
-  Its last section (2026-11-21) carries Zama's FHEVM documentation, licence and releases, read for the lending page's modelled FHEVM view and comparison card.
 
 ### Pre-registrations and their addenda (Round 86), indexed 2026-11-29
 
@@ -2017,7 +2009,7 @@ Where a source could not be loaded it is marked and no number is taken from it.
   resilient to collusion between the third party and participants. This is the QSMPC x QHE composition
   this repository is named after, in one protocol: `qhe/rate1_qfhe.py` had a quantum anchor
   (Chardouvelis-Doettling-Malavolta) and Round 31 added a classical ThFHE anchor (2026/1559) separately.
-  Note Fengxia Liu is also first author of arXiv:2604.23490, already cited.
+  Note Fengxia Liu is also first author of arXiv:2604.23490, already cited (withdrawn on 2026-10-13).
 
 ### QKD security proofs and hardware, receiver side
 
@@ -2086,7 +2078,8 @@ makes**, in the direction of understating what is possible.
 ### Medical: latent-space encoding, and a note this repository overstates
 
 - **Kim, Jo, Ra and Park, "Privacy-Preserving Chest X-ray Classification in Latent Space with
-  Homomorphically Encrypted Neural Inference."** arXiv:2506.15258, v1 2025-06-18, v2 2025-06-20 `[link]`
+  Homomorphically Encrypted Neural Inference."** arXiv:2506.15258, v1 2025-06-18, v2 2025-06-20; MICCAI 2025, LNCS 15973,
+  pp. 485-495, doi:10.1007/978-3-032-05185-1_47 `[link]`
   URL: https://arxiv.org/abs/2506.15258
   VQGAN compresses images to latents at an optimum **downsampling factor of eight**; activations replaced
   with lower-degree polynomials; squeeze-and-excitation adapted to HE; two chest X-ray datasets.
@@ -2118,7 +2111,8 @@ makes**, in the direction of understating what is possible.
 - **A second quantum executive order was published the same day as EO 14412 and is cited nowhere here.**
   "Ushering in the Next Frontier of Quantum Innovation", Federal Register document 2026-12910,
   **91 FR 38487**, published 2026-06-25. EO 14412 is 2026-12909 at 91 FR 38483. Recorded because a
-  roadmap that cites one of two same-day quantum EOs looks like it missed one.
+  roadmap that cites one of two same-day quantum EOs looks like it missed one. [Since Round 33
+  `docs/pqc-roadmap.md` cites it as EO 14413, and its text has since been read there: it sets no deadline.]
 
 ### Negative results, re-verified 2026-08-11
 
@@ -2141,7 +2135,9 @@ makes**, in the direction of understating what is possible.
   [Corrected 2026-10-30: wrong for AML when written. This file's own entry for Effendi and
   Chattopadhyay (SPACE 2024), added the same day, is encrypted collaborative-AML inference under TFHE.
   The satellite half still holds as far as the searches reached, and on the satellite page nothing
-  runs under encryption at all: its anomaly score is a plaintext computation in the tab.]
+  ran under encryption then: its anomaly score was, and is, a plaintext computation in the tab. Since Round 86 the
+  page re-scores both published students under CKKS and runs the trained QCNN's tree network under CKKS one row a
+  slot ([which pages encrypt](../docs/models-and-benchmarks.md#which-pages-encrypt)).]
 
 ## Round 33 additions, verified at primary source 2026-08-12
 
@@ -2401,6 +2397,11 @@ what a reviewer would expect a demo to say about the satellite page's timeline d
 
 ### New primary literature, 2026-08-01 to 2026-08-10, all verified at the abstract and all uncited
 
+[Uncited when this section was written. By 2026-12-02 most of it is cited: arXiv:2608.07626 and ePrint 2026/1627,
+2026/1671, 2026/2490, 2026/2524, 2026/2546, 2026/2575 and 2026/2675 in `docs/threat-model.md`, arXiv:2608.00375 in
+`docs/findings.md`, arXiv:2608.08280 on the Overview page and arXiv:2607.23478 in the model registry; ePrint 2026/1612
+and arXiv:2605.21634 remain uncited.]
+
 - **Malik, Anwar and Raza, "Beyond the Quantum Promise: A Security Analysis of Classical Control in
   Quantum Key Distribution."** arXiv:2608.07626, 2026-08-07 `[link]`
   URL: https://arxiv.org/abs/2608.07626
@@ -2529,7 +2530,7 @@ so each one names what was checked and where it stopped.
   **two**, and neither is a source: one is `he-scheme-selection.md` calling a twelve-coefficient
   model readable, and the other is the entry four bullets above recording that no prior art on
   visualising encrypted inference exists. The bundled PDFs are quantum and cryptography papers:
-  **7 committed** to the repository, with 4 more present on a working checkout and deliberately not
+  **7 committed** to the repository, with 4 more kept locally, outside it, and deliberately not
   redistributed (`DATA_LICENSES.md` section 8 adjudicates each). This said "All **15**" until Round
   49, a count matching neither figure, and the one business-of-quantum title it alluded to is among
   the four that are NOT committed. **There is no HCI or human-factors source in this reference set at
@@ -2576,8 +2577,8 @@ so each one names what was checked and where it stopped.
   quantum executive order of 2026-06-25 ("Ushering in the Next Frontier of Quantum Innovation", FR
   document 2026-12910) was verified at the Federal Register API in Round 32 and recorded here, while
   `docs/pqc-roadmap.md` cited only EO 14412 / 91 FR 38483. Round 33 adds the cross-reference to that
-  roadmap, stating only what was verified - title, document number, FR citation and date - because its
-  text was never loaded and it therefore contributes no deadline.
+  roadmap, stating only what was verified then - title, document number, FR citation and date. Its text
+  was read later (`docs/pqc-roadmap.md`, the EO 14412 entry): it contributes no deadline.
 
 ## Round 70 re-check, oldest-verified areas first, read at primary source 2026-10-25
 
@@ -2929,17 +2930,17 @@ in the technical report.
 
 The page's trained QCNN ran on plaintext features and said so. These are the sources the private form rests on, and the search that found nothing nearer.
 
-- **Bermejo, Braccia, Rudolph, Holmes, Cincio and Cerezo, "Quantum Convolutional Neural Networks are Effectively Classically Simulable", PRX Quantum 7, 020304 (2026), doi:10.1103/8qt9-72ts, arXiv:2408.12739v2.** Sec. IV.B and Table I: classical data in a product (tensor-product) angle encoding needs no quantum resources; the paper calls QCNNs on classical data ill-motivated. This is why the circuit here is simulated classically and described as such.
+- **Bermejo et al.** (PRX Quantum 7, 020304; its entry is above): Sec. IV.B and Table I: classical data in a product (tensor-product) angle encoding needs no quantum resources; the paper calls QCNNs on classical data ill-motivated. This is why the circuit here is simulated classically and described as such.
 - **Schuld, "Supervised quantum machine learning models are kernel methods", arXiv:2101.11020.** A quantum model is linear in the encoded density matrix. For the product RY encoding used here that gives the form over the $`3^n`$ Pauli products: $`\langle O\rangle = \sum_P c_P\,\phi_P(x)`$, with $`c_P = 2^{-n}\operatorname{Tr}(A P)`$ and $`\phi_I = 1,\ \phi_X = \sin\theta,\ \phi_Z = \cos\theta`$ on each wire. `web/src/lib/qcnnPauli.ts` and `src/qsh/qhe/qcnn_pauli.py` compute it, and `npm run check:qcnn-ckks` holds the identity to rounding (at most $`8 \times 10^{-15}`$ on the shipped weights).
 - **Schreiber, Eisert and Meyer, "Classical surrogates for quantum learning models", Phys. Rev. Lett. 131, 100803 (2023), arXiv:2206.11740,** and **Bowles, Ahmed and Schuld, "Better than classical? The subtle art of benchmarking quantum machine learning models", arXiv:2403.07059.** Why the QCNN's figures are read against a classical model on the same split: the raw-input logistic regression the trainer records, and logistic regression on the same Pauli products, which `scripts/train/qcnn_classical_surrogate.py` adds. The QCNN is trained on labels and has no teacher to compare with.
-- **Quantum routes, and why none runs in a browser.** Broadbent and Jeffery (CRYPTO 2015, arXiv:1412.8766) need EPR registers or auxiliary states per T gate; Dulek, Schaffner and Speelman (CRYPTO 2016, arXiv:1603.09717) put one EPR gadget per T gate in a quantum evaluation key. **Ortega and Martin-Delgado, arXiv:2602.12712 (v1, 13 Feb 2026, no journal reference)** is the only server-held-QCNN private inference found: simulation only, 8 qubits on MNIST at 16x16 with amplitude encoding, plaintext accuracy 0.967, the homomorphic evaluation run on five samples (Fig. 10), two ancilla qubits returned to the client per T gate, and no runtime, communication or concrete T-count reported; its Sec. VI.1 says algorithmic guarantees for the server's model cannot be given for all weights.
+- **Quantum routes, and why none runs in a browser.** Broadbent and Jeffery (CRYPTO 2015, arXiv:1412.8766) need EPR registers or auxiliary states per T gate; Dulek, Schaffner and Speelman (CRYPTO 2016, arXiv:1603.09717) put one EPR gadget per T gate in a quantum evaluation key. **Ortega and Martin-Delgado** (arXiv:2602.12712, v1, no journal reference; its entry is above) is the only server-held-QCNN private inference found: simulation only, 8 qubits on MNIST at 16x16 with amplitude encoding, plaintext accuracy 0.967, the homomorphic evaluation run on five samples (Fig. 10), two ancilla qubits returned to the client per T gate, and no runtime, communication or concrete T-count reported; its Sec. VI.1 says algorithmic guarantees for the server's model cannot be given for all weights.
 - **Search negative, 2026-11-09.** Homomorphic encryption of the input to a simulated QNN or VQC, multi-party computation for QNN inference, and production use of private QNN inference: arXiv API on titles and abstracts, 17 web searches, GitHub. Nothing found. Semantic Scholar and DBLP rate-limited the search and ePrint PDFs were blocked, so absence here is not proof, and no claim of priority is made.
 - **What the page says about flooding.** Li and Micciancio (EUROCRYPT 2021) show CKKS decryptions can leak the key when results return to an adversary; the client here holds the key and the result stays with it. `clientQcnnCkks.ts` still floods the slots it does not read, as `clientFHE.ts` does, so the ciphertext the client decrypts carries fresh encryption randomness.
 
 ## The finance MLP and what it is compared against (Round 86), read at primary source 2026-11-09
 
 - **Blanusa, Cravero Baraja, Anghel, von Niederhausern, Altman, Pozidis and Atasu, "Graph Feature Preprocessor: Real-time Subgraph-based Feature Extraction for Financial Crime Detection", ACM ICAIF 2024 (extended version arXiv:2402.08593).** Sec. 2.2: graph-pattern features are computed after inserting a batch of edges into an in-memory graph over a time window; batches of 128 and 2,048 on the AML datasets. Table 5, HI-Small, minority-class F1 (percent) at batch 128 and 2048: XGBoost basic features 19.75, fan-in and fan-out 56.88 and 59.71, multi-hop 58.60 and 61.01, vertex statistics 63.23 and 64.77; LightGBM basic 21.30, fan-in and fan-out 50.85 and 49.73. The library is proprietary, which is why `scripts/train/finance_aml_fan.py` computes the same kind of feature in the open; 60/20/20 temporal split.
-- **Altman, Blanusa, von Niederhausern, Egressy, Anghel and Atasu, NeurIPS 2023 Datasets and Benchmarks.** Table 2 on HI-Small: GIN 28.70, GIN+EU 47.73, PNA 56.77, GFP+LightGBM 62.86, GFP+XGBoost 63.23. Figure 1 shows transactions in tabular and graph form and Figure 2 the eight laundering patterns modelled.
+- **Altman, Blanusa, von Niederhausern, Egressy, Anghel and Atasu, NeurIPS 2023 Datasets and Benchmarks.** Table 2 on HI-Small: GIN 28.70, GIN+EU 47.73, PNA 56.77, GFP+LightGBM 62.86, GFP+XGBoost 63.23. Its Figures 1 and 2 are under "Transaction graphs" below.
 - **Egressy, von Niederhausern, Blanusa, Altman, Wattenhofer and Atasu, AAAI 2024, arXiv:2306.11586.** Table 2 on AML Small HI: Multi-PNA+EU $`68.16 \pm 2.65`$. This is the architecture of the registry's `finance_aml.gnn`, trained here and published since Round 86, card, whose official code is `IBM/Multi-GNN` (Apache-2.0).
 - **Bilgi, Mutluergil, Yildirim, Atasu and Savas, arXiv:2610.18054v2 (14 Oct 2026).** A GNN on IBM AML under CKKS, on HEonGPU with $`N = 65536`$ and bootstrapping: Table 2 plaintext minority-class F1 on Small-HI $`63.72 \pm 1.86`$, hidden dimension 16, 64 and 128 at 57.20, 63.72 and 65.09 (Table 4); 5.31 s per transaction on an RTX 5090, and the FHE and plaintext decisions agree on 99.25 percent of 2,000 seed edges. The nearest published work to private AML inference; it needs the graph and a GPU, and this page's model needs neither.
 - **Literature on the MLP's shape:** QUOTIENT (Agrawal et al., CCS 2019) 2 x 124 on tabular data; Wodzinski and Szczerbiak, arXiv:2611.02856, a pyramid $`[h, \lfloor h/2 \rfloor]`$ on clinical tabular data. **Search negative, 2026-11-09:** no paper found runs a trained MLP on finance tabular data under a CKKS and MPC hybrid.
@@ -2953,7 +2954,7 @@ The page's trained QCNN ran on plaintext features and said so. These are the sou
 
 What the search found and what it did not. No private GNN in a browser, none under garbled circuits, and no HE and garbled-circuit hybrid for a GNN were found in three searches to November 2026; that is a search result, not a claim of being first. The nearest work is server-side: Bilgi et al. and TGHE below.
 
-- **Bilgi, Mutluergil, Yildirim, Atasu and Savas, arXiv:2610.18054v2.** The server holds the global incidence matrices and the weights in plaintext and the banks' edge features are encrypted (Sec. 1, 4). CKKS with $`N = 65536`$ and bootstrapping on HEonGPU; 5.31 s per transaction on an RTX 5090 at batch 1 (Table 7), not counting key generation, encryption, decryption or the network (Sec. 6.2). No F1 is computed under FHE; the FHE and plaintext decisions agree on 99.25 percent of 2,000 seed edges. Table 5, the polynomial activation fine-tuned on Small-HI over 3 seeds: cross-entropy alone $`50.93 \pm 2.24`$, with distillation $`60.90 \pm 3.22`$. Table 6, one run per depth: 37.71, 53.73 and 64.70 at $`d = 1, 3, 5`$, against 63.72 for ReLU.
+- **Bilgi et al.** (arXiv:2610.18054v2; its entry is above, under the finance MLP): the server holds the global incidence matrices and the weights in plaintext and the banks' edge features are encrypted (Sec. 1, 4); the 5.31 s per transaction (Table 7) excludes key generation, encryption, decryption and the network (Sec. 6.2), and no F1 is computed under FHE. Table 5, the polynomial activation fine-tuned on Small-HI over 3 seeds: cross-entropy alone $`50.93 \pm 2.24`$, with distillation $`60.90 \pm 3.22`$. Table 6, one run per depth: 37.71, 53.73 and 64.70 at $`d = 1, 3, 5`$, against 63.72 for ReLU.
 - **TGHE, arXiv:2606.26664 (ICWS 2026).** An edge client holds the CKKS key and the features, the cloud the weights; ego trees capped at 10 hop-1 and 5 hop-2 neighbours, quadratic activations, SEAL $`N = 16384`$, and the server learns template signatures, degree counts and plaintext edge metadata (Sec. V-D). AUC 0.7959 against 0.8460 for the plaintext GEARSage backbone on DGraphFin (Table II); 115.9 s for 10,000 queries on 16 vCPUs (Table III).
 - **MEGA-GNN, arXiv:2412.00241v3 (31 Aug 2026).** Aggregating each account's parallel edges per counterparty before message passing, on AML Small HI: GIN $`46.50 \pm 4.11`$ to $`69.98 \pm 2.02`$ and PNA $`62.96 \pm 1.43`$ to $`73.65 \pm 0.36`$ (Table 7); grouping at random instead gives 61.21 and 66.89 (Table 6). Table 14: 72.92 percent of illicit edges sit on account pairs with exactly one edge, and 91.06 percent of all edges on pairs with two or more; this project reproduces 0.7292 and 0.0894 from the corpus. The split is 64/19/17 and the test graph holds every transaction (Appendix C.4).
 - **SALT-GNN, arXiv:2607.10131.** On HI-Small (Table 2, 5 seeds), overall F1: PNA $`0.629 \pm 0.032`$, FraudGT $`0.679 \pm 0.018`$, SALT-GAT $`0.694 \pm 0.007`$, SALT-Trans $`0.716 \pm 0.018`$. Table 6: aggregating by the mean only 0.690, by mean and standard deviation 0.712, the full model 0.716; without degree scalers the overall score is 0.713 and the 50-99 in-degree bin falls from 0.741 to 0.616. Strictly temporal splits.
@@ -2992,14 +2993,12 @@ The note is `references/evidence-plots.md`.
 The owner's fourth choice of 2026-11-14: the published chest X-ray model's backbone in the tab, its own last layer under
 CKKS. The note is `references/cxr-split-inference.md`.
 
-- **Kim, Jo, Ra and Park, MICCAI 2025**, LNCS 15973, pp. 485-495, doi:10.1007/978-3-032-05185-1_47; arXiv:2506.15258v2
-  (read: html). A VQGAN latent encrypted under CKKS (TenSEAL), a whole CNN with polynomial activations on the server,
+- **Kim, Jo, Ra and Park** (MICCAI 2025; its entry is above, arXiv:2506.15258v2 read in html): A VQGAN latent encrypted under CKKS (TenSEAL), a whole CNN with polynomial activations on the server,
   encrypted logits back; CheXpert ResNet20 micro AUROC 0.918 in the clear and 0.912 encrypted (Table 3).
-- **Li, Wu and Miao, arXiv:2605.22237v2, May 2026** (read: html). A frozen extractor on the client (DINOv2, Qwen3
+- **Li, Wu and Miao** (arXiv:2605.22237v2; its entry is above, read in html): A frozen extractor on the client (DINOv2, Qwen3
   embeddings), a one-hidden-layer MLP head under leveled CKKS (SEAL 4.1) with a quadratic in place of ReLU.
-- **Galanopoulos, Provatas and Georgakopoulos-Soares, arXiv:2609.16211v1, 14 September 2026** (read: html, the
-  abstract). The provider evaluates the linear algebra on ciphertexts and the key holder the nonlinear steps; 6,683 s
-  for one input on one accelerator.
+- **Galanopoulos, Provatas and Georgakopoulos-Soares** (arXiv:2609.16211; its entry is above, beside Safhire's): the
+  provider evaluates the linear algebra on ciphertexts and the key holder the nonlinear steps.
 - **Pereteanu, Alansary and Passerat-Palmbach, Split HE, PPAI'22, arXiv:2202.13351** (read: html, the abstract). Part of
   the weights in the clear on the client, as in SplitNN, the rest under HE.
 - **Lee, Lee, Kim, Shin and Lee, HETAL, ICML 2023, PMLR 202:19010-19035** (read: html, the abstract). Classification

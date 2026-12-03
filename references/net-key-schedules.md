@@ -7,7 +7,8 @@ list. Two of the layers below (RFC 9370 and RFC 8784) have no official vectors a
 transposition in either passes every check this repository runs. That is measured, not assumed; the
 table at the end shows it.
 
-Every file listed was downloaded on 2026-10-24 and hashed on arrival. The SHA-256 values are what make
+Every file listed was downloaded on 2026-10-24 and hashed on arrival, except the ML-DSA-65 ACVP and Wycheproof files,
+retrieved on 2026-11-28 (their sections say so). The SHA-256 values are what make
 "the upstream file changed" a question with an answer: re-fetch, hash, compare.
 
 ## Modules and how they are checked

@@ -51,7 +51,8 @@ recorded in [`docs/deliverable-verification.md`](deliverable-verification.md) an
 > **retired from every page of the demo** (2026-10-23): its inputs measured different things on the two
 > sides, and no run computes it any more: `advantage` is null in the browser and in the full deployment. For the QCNN specifically the evidence is sharper than "unproven": the trained QCNNs here are
 > classically simulable, nothing on their plaintext path is encrypted (the CKKS option evaluates only their readout, as a linear form), and logistic regression beats or ties
-> each of them on the same split ([what the trained QCNNs are](#what-the-trained-qcnns-are)).
+> each of them on the same split but one: finance's shipped seed leads both comparators, while over its twenty seeds the
+> circuit stays below logistic regression ([what the trained QCNNs are](#what-the-trained-qcnns-are)).
 >
 > The production-relevant output is the **security posture table** - per-row facts, each
 > traceable to FIPS 203/204 or to the run that produced it - which replaced a 0-100 composite score
@@ -89,25 +90,16 @@ a client that drops breaks the round: [what each step protects](threat-model.md#
 Federated Learning** option (a PennyLane hybrid quantum-classical VQC over this repo's own FedAvg; in the
 browser it runs on every finance run rather than behind a toggle, over the page's own
 bundled sample, as a logistic regression over a closed-form feature map with no circuit behind it; the medical page federates four real hospitals instead), **explainable AI**
-(exact linear-SHAP attributions for independent features, ML-DSA-signed under a per-run key - aimed at EU AI Act
+(exact SHAP attributions for independent features, linear on most pages and quadratic for finance's square network, ML-DSA-signed under a per-run key - aimed at EU AI Act
 Art. 13, which binds high-risk systems only: from 2 Dec 2027 for Annex III and 2 Aug 2028 for Annex I
 products after the AI Omnibus, and each use-case page states which, if either, would apply to it), an **E2E orchestration** engine with **Run / Pause / Resume / Step / Stop / Restart**
 controls, live WebSocket event streaming, config-driven parameters editable in the WebUI (a per-page
 **Parameters** panel - every QKD / QRNG / OptiQKD / IDS / data knob defaults from `config/defaults.py`
 and is editable per run, with reset-to-defaults; no hardcoded values), and
-high-DPI PNG / animated-GIF / WebM export of the run. An **Agentic AI, MCP** capability runs a small language
-model **entirely in the browser** (Transformers.js on WASM by default and WebGPU on request, or WebLLM
-on WebGPU; Apache-2.0) whose
-request/response is sealed + signed over a **client-side quantum-safe MCP** channel - agentic AI with a
-quantum-safe layer, zero server compute. It is **integrated into every use-case page** as a per-industry
-panel (its own MCP tool - `score_transaction` / `query_cohort` / `pool_allele_counts` /
-`inspect_qkd_telemetry` / `relay_mission_telemetry`, and on the lending page, in the browser only, `check_position_health` - fed by that run's live metrics), so MCP is the
-per-use-case **cross-cutting integration layer** (no standalone page - it lives inside each industry use
-case). The **full
-deployment** additionally runs a **real MCP server** (MCP Python SDK, `mcp>=2.2.0`; the class is `MCPServer`,
-and `server.py` still resolves the 1.x `FastMCP`) exposing those 5 tools, bound to the
-quantum-safe transport so a `tools/call` returns a **signed real result** (plus interop with the
-official filesystem MCP server); the public demo keeps the zero-server client mirror.
+high-DPI PNG / animated-GIF / WebM export of the run. An **Agentic AI, MCP** panel on every use-case page runs a
+small language model in the browser, sealed and signed over a client-side quantum-safe MCP channel with that
+industry's tool, and the full deployment adds a real MCP server
+([the panel, its tools and the server](architecture.md#spa-shape)).
 
 The **public demo computes real encrypted inference in the browser** on the finance, medical and
 genomics pages - node-seal **CKKS** (a genuine homomorphic linear layer) + a real **Polytune
@@ -115,7 +107,8 @@ garbled-circuit 2PC** for the non-linear argmax, so those FHE/MPC figures are **
 zero VPS compute** (the DeFi lending page computes a rule rather than a model the same way, each check's margin under
 CKKS and its sign in a garbled circuit; telecom's IDS stage does the same for one held-out row, CKKS and then the
 garbled-circuit argmax, and its 5G-NIDD path runs the square network end to end under CKKS on 2,048 test flows; and
-satellite runs a CKKS check of a published student and no 2PC:
+satellite runs a CKKS check of each of its two published students and the trained QCNN's tree network under CKKS,
+and no 2PC:
 [which pages encrypt](models-and-benchmarks.md#which-pages-encrypt)). The model and the data are
 public, the PSI's two banks are notional parties in one tab with generated account lists, and the secure-aggregation step keeps
 nothing private between the parties ([what each step protects](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)), so this demonstrates the
@@ -132,7 +125,7 @@ Each use case shows a figure of the kind a reviewer expects beside its model, co
 | `finance_aml` | PQC -> QKD -> **PSI** (cross-bank blacklists, and among 3 to 5 banks under MPC) -> FHE fraud inference, and the published MLP and the compact GNN on one held-out transaction each under CKKS and garbled circuits | finance / AML |
 | `medical_fl` | PQC -> QKD -> **federated training** + pairwise-masked aggregation -> private inference by a separate model, not a diagnosis | healthcare |
 | `genomics` | PQC -> QKD -> **QSMS secure summation** (pooled allele counts) -> FHE | genomics |
-| `telecom_ids` | PQC -> simulated QKD (optional eavesdropper) -> **QML-IDS** attack detection | telecom / defence |
+| `telecom_ids` | PQC -> simulated QKD (optional eavesdropper) -> attack detection (classical by default; the **QML-IDS** workstream compares quantum models) | telecom / defence |
 | `satellite_comms` | PQC -> simulated **free-space QKD** (BB84 downlink) -> two-way **QSDC** test with an inline eavesdrop check (it cannot close at the default link budget, and the run says why) -> one-way **quasi-QSDC** (STIKE) from a pre-shared key pool | satellite |
 | `defi_lending` | PQC -> simulated lending market -> **margin under CKKS, its sign in a garbled circuit** (threshold BGV in the committee mode). Browser demo only, no QKD; a pre-registered QCNN on Aave v3 liquidations on a card of its own, trained offline and not encrypted | DeFi |
 
@@ -160,15 +153,9 @@ could fly. CISA attributes the QKD caution to NSA's published position, which re
 five motivations to avoid: [`references/satellite-motivation-fact-check.md`](../references/satellite-motivation-fact-check.md).
 
 Each use case has its **own page** (`/usecase/:id`) - a **live architecture simulator** you Start /
-Pause / Step / Stop / Restart. A **single Run** drives both the animated E2E protocol **and** the
-benchmark: the benchmark is **assembled from that very run** (no separate "Run benchmark" button) -
-the MPC-FHE row is built from the run's **measured FHE-linear + MPC-non-linear cost** (scaled to a
-cost-model architecture except on genomics, which prices its own weighted sum at every model size), shown next to
-the QSMPC-FHE comparison, security posture, and (on the five industry pages) a signed
-SHAP explanation. The architecture canvas makes the **MPC-FHE secret-sharing over a LAN <-> WAN <-> LAN** link
-explicit - linear layers cross as a **CKKS ciphertext**, non-linear layers as **secret-shares**. The
-**E2E Orchestration** page draws the same canvas for any use case, and for its generic
-demo between Party A and Party B, in an Architecture tab beside the stage-order graph. In
+Pause / Step / Stop / Restart. A **single Run** drives both the animated protocol and the benchmark, which is
+assembled from that run, and the E2E Orchestration page draws the same canvas for any use case
+([how the run, the benchmark and the canvas fit](architecture.md#spa-shape)). In
 the **public demo** (a client-only build) every use case runs **entirely in the browser**, with **real,
 measured FHE/MPC** (node-seal CKKS + a Polytune garbled-circuit 2PC) on the pages whose flow has a
 private-inference stage, and an in-browser federated stage on every finance and medical run (the
@@ -217,7 +204,10 @@ surrogate's 0.943) and trails on ESA-ADB (0.656). The first run counted single-p
 encoding's product state read the bound; the pre-registration's addendum records it, and each card shows the corrected
 figures.
 
-**Logistic regression beats or ties every trained QCNN that decides a page's class, on the same split.** On the
+**Logistic regression beats or ties every trained QCNN that decides a page's class, on the same split, but one.**
+Finance's shipped circuit, seed 6 of twenty picked on validation, leads both comparators on minority-class F1 (0.5095
+against 0.4968 on the same inputs and 0.2628 on the circuit's products), while over the twenty seeds its test average
+precision averages 0.253 against logistic regression's 0.370. On the
 satellite card the order differs and the conclusion does not: there the circuit is ahead of logistic regression on its
 eight inputs (average precision 0.931 against 0.881 on OPS-SAT-AD, 0.864 against 0.857 on ESA-ADB) and behind the same
 estimator on the circuit's own 6,561 products (0.943 and 0.892), so a classical model with the circuit's hypothesis

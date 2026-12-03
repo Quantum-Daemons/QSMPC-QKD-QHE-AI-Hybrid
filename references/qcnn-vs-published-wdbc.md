@@ -23,9 +23,9 @@
 > Nothing below is deleted, for the reason `docs/deliverable-verification.md` gives: a conclusion that
 > moved is only checkable against the record that moved it.
 
-The browser verification checklist declined this check, with a reason: *"it is parity against an
-independent reimplementation, not against a paper's numbers, because no published QCNN reports this
-circuit on this data."*
+The project's private verification checklist had declined this check, on the ground that the parity was against
+an independent reimplementation rather than a paper's numbers, since no published QCNN reports this circuit on
+this data.
 
 **The reason is true of the circuit and false of the data.** The medical QCNN trains on
 `sklearn.load_breast_cancer` - WDBC, UCI dataset 17 - which is one of the most heavily benchmarked

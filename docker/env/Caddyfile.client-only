@@ -52,6 +52,30 @@
 	@wasm path *.wasm
 	header @wasm Content-Type application/wasm
 
+	# Page loads counted by route, keeping no visitor data (Round 86, the owner's choice of 2026-12-02; docs/deployment.md,
+	# "Counting page loads by route"). The filter deletes the client's address and port, every request header (the
+	# User-Agent, cookies and the front proxy's X-Forwarded-For included), the TLS details, the user ID and the response
+	# headers, and cuts the query string off the URI, before a line is written: each line keeps the time, method, host,
+	# path, protocol, status, size and duration. It goes to a file in the caddy-data volume, rolled at 10 MiB with two
+	# kept, never to stdout, so `docker logs` does not carry it; scripts/visits_weekly.sh counts it by route and keeps
+	# only the counts, on the host.
+	log access {
+		output file /data/access/qsh.log {
+			roll_size 10MiB
+			roll_keep 2
+		}
+		format filter {
+			request>remote_ip delete
+			request>remote_port delete
+			request>client_ip delete
+			request>headers delete
+			request>tls delete
+			request>uri regexp "\?.*$" ""
+			user_id delete
+			resp_headers delete
+		}
+	}
+
 	# Caching (Round 86, 2026-11-15). Vite names every file under /assets/ by its content hash, so a name never
 	# changes meaning and is kept for a year. Everything else, the app shell above all, is revalidated on each load
 	# (ETag, a 304 when unchanged). With no header Chrome kept a shell by its heuristic, a tenth of the time since

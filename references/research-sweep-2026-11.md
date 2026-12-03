@@ -133,7 +133,7 @@ three are changed where they stand:
 Checked and unchanged on 2026-11-29: node-seal 7.0.0, OpenFHE 1.6.1, Lattigo v6.2.0, @noble/post-quantum 0.7.1,
 @noble/curves 2.4.0, Pyodide 314.0.8, marimo 0.26.0, liboqs 0.16.0, CycloneDX 1.7.2 and scikit-learn 1.9.1 are the
 latest; no FIPS 206 draft is listed. Outside the window but relevant: Bossuat et al., "Security Guidelines for
-Implementing Homomorphic Encryption", IACR CiC 1(4), 2024, carries more recent security tables than the Standard
+Implementing Homomorphic Encryption", IACR CiC 1(4), 2025 (published 2025-01-13; ePrint 2024/463), carries more recent security tables than the Standard
 v1.1 the parameter check holds the sets to; checking the sets against it is a follow-up.
 
 ## Re-read on 2026-11-30 (a fourth pass over 24 works of the window)
@@ -219,7 +219,8 @@ one date was made precise (`docs/threat-model.md`, react-router).
 - **Software.** No release since the fifth pass of anything the page or the gate pins: liboqs 0.16.0 (no 0.17.0 tag;
   its RC1 notes, liboqs#2742, still open), liboqs-python 0.16.0.2, @noble/post-quantum 0.7.1, @noble/curves 2.4.0,
   node-seal 7.0.0, SEAL 4.7.3, Lattigo v6.2.0, OpenFHE 1.6.1, CycloneDX 1.7.2, cdxgen 13.9.0, sbomqs 2.1.4, OSV-Scanner
-  2.7.1, Polytune v0.2.0-alpha.4, MPyC 0.11, marimo 0.26.0 and Pyodide 314.0.8. OSV's batch query finds no advisory
+  2.7.1, Polytune v0.2.0-alpha.4, MPyC 0.11 and marimo 0.26.0; Pyodide's newest is 314.0.8, and the walkthrough
+  pins v314.0.0 (`scripts/build_walkthrough.py`). OSV's batch query finds no advisory
   against a pinned version. On cdxgen's main branch, cdxgen/cdxgen#4926 (merged 2026-11-30, unreleased) changes how the
   JavaScript CBOM reads Node.js RSA calls and WebCrypto arguments, so the report-only `cdxgen` job's view of `web/`
   changes at its next release.
@@ -252,3 +253,109 @@ one date was made precise (`docs/threat-model.md`, react-router).
   - ePrint 2026/3104, Stehle: ML-KEM's failure probabilities proved to within one bit of the values FIPS 203 states.
   - ePrint 2026/3052, *One-Bit-per-Gate Distributed Garbling and Constant-Round Malicious MPC*: theory only; it bears on
     Polytune's per-gate cost.
+
+### Additions of 2026-12-02 (a seventh pass)
+
+Read at each source on 2026-12-02, 08:46 to 09:43 JST, after the sixth pass of the evening before: GitHub's API and the
+projects' own security-advisory pages, npm, PyPI, OSV's API, arXiv's OAI-PMH interface and abstract pages (its export
+API answered 403), IACR ePrint's abstract pages and the IETF Datatracker. The facts the batch acted on were read again
+by hand the same morning (liboqs's and OpenSSL's releases, the TLS draft's history, the withdrawn paper's page, ePrint
+2026/1591 and 2026/1693).
+
+- **Advisories acted on.**
+  - minimatch 11.0.4, locked by `docker/mcp-fs` (the full deployment's filesystem MCP server): GHSA-cf2h-pxjq-68xw
+    (high), GHSA-hqmv-qgp3-jx75 and GHSA-c859-jr93-m5j4 entered GitHub's reviewed database on 2026-12-01, so npm audit
+    and OSV-Scanner fail on that lock. Moved to 11.0.10, with the server itself from 2.2.0 to 2.4.1, which also fixes
+    two advisories only its repository lists (GHSA-p9cv-8g75-4xcg and GHSA-rq2p-q7c4-6g27, a symlink swap after a path
+    is validated).
+  - Four more listed in their projects' repositories and not yet reviewed, so no scanner reports them today: fastapi
+    (GHSA-f56c-v883-vx8r, moved to 0.165.0; no route here met its conditions), uv in the walkthrough's lock
+    (GHSA-vjvj-3m3f-fgmm, moved to 0.13.12), DOMPurify among the development tools (GHSA-hrxw-jjj6-2g2j, moved to 3.5.0),
+    and anyio 4.16.0 (GHSA-g36m-r6gw-cj73), which has no fixed release and is accepted in `osv-scanner.toml` with its
+    reason (`docs/threat-model.md`).
+- **Releases, no action.** liboqs 0.17.0-rc1 (2026-12-01, a pre-release) fixes both liboqs advisories the threat model
+  lists, so their "fixed only in the unreleased 0.17.0" holds until the final release. OpenSSL 3.5.10, 4.0.4 and 4.1.1
+  (2026-12-01) fix 13 and 16 CVEs, the most severe Moderate; the `cryptography` functions this project imports (HKDF,
+  hashes, AES-GCM, X25519) are not among them. CycloneDX 2.0 is not released (the latest tag is 1.7.2; ECMA-424 is
+  still its second edition, and Ecma's General Assembly meets on 2026-12-08 and 09). web-llm 0.2.88 and 0.2.89 are bug
+  fixes; the pin stays 0.2.87. Everything else the sixth pass listed is unchanged.
+- **Taken on 2026-12-03.** cryptography 51.0.0, on PyPI from 2026-12-02 00:09 UTC (after this pass), builds its Linux,
+  macOS and Windows wheels with OpenSSL 4.1.1, where 50.0.2's carry 4.0.3. No advisory requires it, and none of 4.1.1's
+  fixes is in the functions imported here (above), but the wheels the image and CI install now carry them: moved on the
+  owner's choice of 2026-12-02, with the floor at 51.0.0 in `requirements-core.txt` and `pyproject.toml` and the lock
+  regenerated (only cryptography moved; its 62 hashes are PyPI's). Its other changes (stricter X.509 parsing, DSA
+  deprecated, the `*_into` methods refusing overlapping buffers, among others) touch no call here: the combiner, MCP and
+  QRNG vectors regenerate byte for byte, and the tests that import it pass.
+- **Standards.** draft-ietf-tls-mlkem left its Stream Hold on 2026-12-01 (the Datatracker's history), a day after
+  re-entering it; nothing here cites the draft. RFC 10024 and RFC 10073 are as `docs/crypto-agility.md` names them;
+  draft-ietf-ipsecme-ikev2-mlkem-09 is still awaiting its first editor. NIST lists no FIPS 206 or 207. ETSI publishes
+  GS QKD 014 V1.1.1, 015 V1.1.1 and V2.1.1, and 020 V1.1.1; GS QKD 010 has no published edition.
+- **Works of 2026-11-25 to 12-01** (every arXiv record in the window in cs, quant-ph, eess, q-bio, q-fin and stat, and
+  186 ePrint records posted or revised). None changes a figure on the pages.
+  - Model extraction from labels alone, for ReLU CNNs and Transformers of known architecture (ePrint 2026/902, revised
+    11-26; 2026/3082, 3107, 3110): the threat model already disclaims protection against queries, and the weights are
+    published.
+  - FIPS 204-compatible threshold ML-DSA (ePrint 2026/3023, 3044, 3084), faster lattice-based PCFs for oblivious
+    transfer (2026/3065), and an audit naming non-exact lattice signatures (2026/3113; standard ML-DSA is not among
+    them): none touches a claim here.
+  - DataSeal's checksum-based verifiable HE forged (ePrint 2026/3047, 3092): nothing here claims verifiable FHE.
+  - HElix (ePrint 2026/3114), private genome similarity search: a different task from the polygenic score.
+  - arXiv:2611.38056 argues the GS QKD 014 interface is not quantum-safe on its own; arXiv:2611.41427 reports QKD over
+    deployed campus fibre with a one-time PQC KEM authenticating the first round; arXiv:2611.33942 and 2611.37051 find
+    no quantum advantage over classical controls. All agree with the documents as they stand.
+- **Cited works that changed.**
+  - arXiv:2604.23490 (Liu et al.) is withdrawn: its v3 of 2026-10-13 is a 1 KB withdrawal by its first author. The
+    note of 2026-10-23 had called it not withdrawn; `references/REFERENCES.md` and the register now say it is.
+  - ePrint 2026/1591 has seven revisions, the last on 2026-11-03, and ePrint 2026/1693 (Gupte, Ragavan and Zhandry,
+    with Lean 4 code) argues its algorithm does not solve the problem; the watch entry records both.
+  - arXiv:2605.17061's v2 (2026-10-06) has nine dimensions where v1 had eight (`references/security-scoring-fact-check.md`).
+  - TiRex-2 (arXiv:2607.01204) v2 is a NeurIPS 2026 oral, and ePrint 2026/2655 (OblivDGL) is at NDSS 2027 with a minor
+    revision; neither changes how they are used here.
+
+### Additions of 2026-12-03 (an eighth pass)
+
+Read on 2026-12-03, from 01:00 JST, after the seventh pass: GitHub's API and advisory database, PyPI, OSV-Scanner's offline
+databases, arXiv's OAI-PMH interface (listings of 2026-12-01 and 12-02) and abstract pages, IACR ePrint's recent pages, the
+programmes of ACM CCS 2026 and NeurIPS 2026, the IETF Datatracker, ETSI's and ITU-T's publication pages, IANA's registries,
+Crossref and Europe PMC. The facts the batch acted on were read again by hand the same morning.
+
+- **An advisory in a lockfile no scan read.** The walkthrough's Pyodide lock (`walkthroughs/pyodide-lock.json`, the
+  packages it runs in the visitor's browser, trimmed from marimo's own lock for marimo 0.26.0 and Pyodide v314.0.0) was not
+  in `scripts/scan_lockfiles.sh`, and it locked pymdown-extensions 10.21.3: GHSA-9xwg-3r6f-jcx2 (medium, a path traversal in
+  the b64 extension, fixed in 11.0.0, published 2026-07-24) and GHSA-gm37-52c6-37mw (high, a ReDoS in caret, tilde,
+  betterem and magiclink, fixed in 11.0.1, published 2026-08-07). It moves to 11.0.2, inside marimo-base 0.26.0's own range
+  (`>=10.21.2,<12`), through an override `scripts/build_walkthrough.py` applies and checks; the built walkthrough renders its
+  Markdown with it. The scan now reads the file, written out as a Pipfile.lock so that it is read as locked (as a requirements
+  list it is resolved, and marimo's lock pairs marimo-base 0.26.0 with msgspec 0.20.0, below what PyPI's marimo asks for, so
+  the resolution failed and nothing was scanned); with 10.21.3 it reports the two advisories, with 11.0.2 none. Neither
+  advisory was reachable outside the visitor's own tab.
+- **Releases and advisories, no other action.** GitHub's reviewed database holds 80 advisories published or updated since
+  2026-12-01 in npm, pip, crates.io and Go; the three that name a locked package (react-router, minimatch, vite) do not
+  reach the locked versions. liboqs 0.17.0 is still a release candidate; cryptography 51.0.0 (taken above) has no successor.
+- **Standards.** NIST lists no new post-quantum publication since 2026-11-25, and no RFC appeared in LAMPS, TLS, IPSECME,
+  CFRG, PQUIP, MLS or PLANTS. ITU-T posted Y.3840 (11/26), *QKD networks - Quantitative objectives for delay-related QoS
+  parameters*, to be published (`references/REFERENCES.md` now runs the series to it; still no QSDC recommendation). ETSI
+  TS 104 146 V1.1.1 (2026-08), *Authenticated Quantum Safe Hybrid Key Establishment*, specifies establishing shared key
+  material from several sources, traditional, post-quantum, symmetric and quantum ones, under a post-quantum authentication
+  mechanism; only its scope was read, so nothing here claims to follow it. IANA's DNSSEC algorithm registry assigned 18,
+  ML-DSA-44 (`MLDSA44`), on 2026-08-10 (draft-westerbaan-dnssec-mldsa-03).
+- **Cited works that changed.** CROSS's code moved from `EfficientHE/CROSS` (now 404) to `EfficientPPML/CROSS` (MIT,
+  v3.0.0 of 2026-09-18); `docs/findings.md` and `references/REFERENCES.md` follow it. Nikitin and Gursoy's polygenic-score
+  reconstruction appeared in *Genome Research* on 2026-08-17 (DOI 10.1101/gr.282202.126); its abstract reports recovery on
+  panels of up to 50 variants and does not repeat the preprint's 447-of-4,723 and 27-locus figures, which
+  `docs/threat-model.md` now attributes to the preprint.
+- **Data licences.** `DATA_LICENSES.md` corrects two excluded datasets (NSL-KDD's licence allows redistribution with a
+  citation; Bank Account Fraud's authors list CC BY-NC-SA 4.0, still non-commercial), names the aave-address-book's new home
+  (`aave-dao`, the same MIT and commit), and gives PGS000001's paper licence (CC BY on Europe PMC). Every other dataset's
+  source agrees with the file; TCIA's pages, NIH's Box folder, the BUSI authors' page and IEEE-CIS's rules could not be read
+  from here (each already recorded).
+- **Works of 2026-12-01 and 12-02** (arXiv's listings in cs, quant-ph, q-bio, q-fin, eess and stat, 26 ePrint records, and
+  the CCS 2026 and NeurIPS 2026 programmes). None changes a figure on the pages, and no new work combines a QCNN with HE or
+  MPC, keeps polygenic scores private, or encrypts GNN inference. Read at their abstracts: *Prior Shift in Disguise*
+  (arXiv:2612.00810, 12-01) finds 13 to 44% of test flows copying training flows in CSE-CIC-IDS2018, NF-UNSW-NB15-v3 and
+  CIC-IDS2017 unless duplicates are removed; whether any 5G-NIDD test flow repeats a training input is a cheap check not yet
+  run here (a candidate, pre-registered first); *BlockGuard* (arXiv:2612.00377, 11-30) shows partial encryption of model
+  updates leaving them reconstructible, in line with the masked aggregation's masking every coordinate; *PAPER*
+  (arXiv:2509.22857, v3 of 2026-09-09, CCS 2026) trains low-degree polynomial activations close to ReLU, a candidate method
+  for the finance square network (a pre-registration first); and *CipherFlow* (arXiv:2611.01450, NeurIPS 2026) places HE and
+  MPC jointly by compiler, against the fixed split this project uses (linear layers under FHE, non-linear under MPC).

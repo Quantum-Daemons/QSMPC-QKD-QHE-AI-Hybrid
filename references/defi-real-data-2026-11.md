@@ -18,6 +18,11 @@ re-read, it says so. None of this is investment advice; it is data provenance an
   (or a 2-of-3 threshold-BGV committee). No chain is involved.
 - The FHEVM view: modelled from Zama's documentation (read 2026-11-21); nothing of Zama's runs.
 
+[Since this note: a run may pick Aave V3 Ethereum Core's own parameters for WETH and WBTC as collateral and USDC as
+debt, read on chain at one pinned block, beside the illustrative ones (the Parameters panel), and since 2026-11-28 the
+page's liquidation rule applies Aave's protocol fee and e-mode bonus as `LiquidationLogic.sol` at aave-v3-origin v3.7.0
+does (`web/src/lib/lending/aaveRule.ts`).]
+
 ## Real Aave V3 facts, re-read
 
 | Fact | Where it was read | Value |
@@ -60,7 +65,7 @@ window and source stated.
 |---|---|---|
 | HCU limit per transaction, Ethereum mainnet | `getMaxHCUPerTx()` on HCULimit, block 26,492,404 | 20,000,000 |
 | HCU limit in sequence, Ethereum mainnet | `getMaxHCUDepthPerTx()` | 5,000,000 |
-| Releases | `gh api repos/zama-ai/fhevm/releases` | v0.13.9 (2026-11-20) carries GitHub's "latest" marker; v0.14.7 (2026-11-16) is a stable release of a higher line |
+| Releases | `gh api repos/zama-ai/fhevm/releases` (the repository is private by 2026-12-02, so the call now answers 404) | v0.13.9 (2026-11-20) carries GitHub's "latest" marker; v0.14.7 (2026-11-16) is a stable release of a higher line |
 
 The page takes these limits from Zama's documentation, which calls them the devnet's; the mainnet contract returns the
 same values. The survey also found Zama's published per-operation timings, which, summed (not measured), put the

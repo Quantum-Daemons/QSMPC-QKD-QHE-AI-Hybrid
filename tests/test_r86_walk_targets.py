@@ -1,0 +1,102 @@
+"""The browser walks' one list keeps up with the site (Round 86, the owner's choice of 2026-12-02).
+
+`web/scripts/walk_targets.mjs` names the use cases, pages and buttons that `web/scripts/check_csp.mjs` (every page under
+the Content-Security-Policy) and `web/scripts/live_walk.mjs` (every run and result read, in the gate's step 8b and after a
+deploy) visit and press. When a page gains a use case, a button or a trained circuit, or renames one, this fails until
+the list says so, so neither walk silently stops checking it:
+
+  * its use cases are the ones `web/src/lib/useCases.ts` routes, in that order;
+  * its QCNN pages are `QCNN_USECASES` in `web/src/lib/usePipelineRun.ts`;
+  * each label it presses is still printed by the source (a templated label by the source text it records);
+  * both walks read the list, and neither keeps a copy of its own;
+  * neither names a host (each takes the site to walk as its argument), so no public or private address is written in
+    (the deploy's own names are held out of every tracked file by scripts/check_secrets.sh, which reads them from the
+    git-ignored .env.demo, so this test names none of them either);
+  * the gate runs the live walk, and the deployment guide says to run it after a deploy.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+WEB = REPO / "web"
+TARGETS = (WEB / "scripts" / "walk_targets.mjs").read_text(encoding="utf-8")
+WALKS = {name: (WEB / "scripts" / name).read_text(encoding="utf-8") for name in ("check_csp.mjs", "live_walk.mjs")}
+
+
+def _block(name: str, opener: str, closer: str) -> str:
+    m = re.search(rf"export const {name} = {re.escape(opener)}(.*?){re.escape(closer)}", TARGETS, re.S)
+    assert m, f"walk_targets.mjs exports no {name}"
+    return m.group(1)
+
+
+def _strings(text: str) -> list[str]:
+    return re.findall(r'"((?:[^"\\]|\\.)*)"', text)
+
+
+USE_CASES = _strings(_block("USE_CASES", "[", "];"))
+VALIDATIONS = _strings(_block("VALIDATIONS", "[", "];"))
+QCNN_CKKS = _strings(_block("QCNN_CKKS", "[", "];"))
+MUST_PRESS = {k: _strings(v) for k, v in re.findall(r"^\s*(\w+): \[(.*?)\],?$", _block("MUST_PRESS", "{", "\n};"), re.M)}
+LABEL_SOURCES = dict(re.findall(r'^\s*"([^"]+)": "([^"]+)",?$', _block("LABEL_SOURCES", "{", "\n};"), re.M))
+ENCODER = dict(re.findall(r'(heading|load|run): "([^"]+)"', _block("ENCODER_CARD", "{", "};")))
+SOURCE = "\n".join(p.read_text(encoding="utf-8") for p in sorted((WEB / "src").rglob("*.ts*")))
+
+
+def test_the_use_cases_are_the_ones_the_app_routes() -> None:
+    routed = re.findall(r'^\s*id: "(\w+)"', (WEB / "src" / "lib" / "useCases.ts").read_text(encoding="utf-8"), re.M)
+    assert USE_CASES == routed, f"walk_targets.mjs USE_CASES {USE_CASES} != useCases.ts {routed}"
+    assert set(MUST_PRESS) == set(USE_CASES), "MUST_PRESS must name every use case (an empty list where none applies)"
+
+
+def test_the_qcnn_pages_are_the_ones_that_offer_it() -> None:
+    m = re.search(r"QCNN_USECASES = new Set\(\[(.*?)\]\)", (WEB / "src" / "lib" / "usePipelineRun.ts").read_text(encoding="utf-8"))
+    assert m and sorted(_strings(m.group(1))) == sorted(QCNN_CKKS)
+
+
+@pytest.mark.parametrize("label", sorted({lab for labs in MUST_PRESS.values() for lab in labs} | set(VALIDATIONS)
+                                         | set(ENCODER.values())))
+def test_each_label_is_still_printed_by_the_source(label: str) -> None:
+    wanted = LABEL_SOURCES.get(label, label)
+    assert wanted in SOURCE, f"no source in web/src prints {label!r} (looked for {wanted!r}); update walk_targets.mjs"
+
+
+def test_both_walks_read_the_list_and_keep_no_copy() -> None:
+    assert re.search(r'import \{[^}]*\bCSP_PAGES\b[^}]*\}\s*from "\./walk_targets\.mjs";', WALKS["check_csp.mjs"])
+    assert re.search(r'import \{[^}]*\bMUST_PRESS\b[^}]*\}\s*from "\./walk_targets\.mjs";', WALKS["live_walk.mjs"])
+    for name, src in WALKS.items():
+        for own in ("const USE_CASES", "const MUST_PRESS", "const VALIDATIONS"):
+            assert own not in src, f"{name} keeps its own {own.split()[1]}"
+        # The rule for which other buttons to press is shared too: both build it from ACTION_START and ACTION_SKIP.
+        assert re.search(r'import \{[^}]*\bACTION_START\b[^}]*\}\s*from "\./walk_targets\.mjs";', src), name
+        assert "new RegExp(${JSON.stringify(ACTION_START)}" in src, f"{name} does not build its button rule from ACTION_START"
+        assert "Compare encrypted aggregation|Sum under threshold BGV" not in src, f"{name} keeps its own copy of the rule"
+
+
+# A host written without a scheme, as a comment or a string might: third-party sites a comment may name are listed (the
+# walks reach none of them but the Hub, by ALLOWED_HOSTS); any other is a failure, reported by line, not by name.
+NAMED_THIRD_PARTIES = {"github.com", "huggingface.co", "hf.co"}
+BARE_HOST = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:jp|com|net|org|io|dev|app|ai|co|uk|de|eu|cloud|xyz|gov|edu)\b")
+
+
+@pytest.mark.parametrize("name", ["walk_targets.mjs", "check_csp.mjs", "live_walk.mjs", "check_links.mjs"])
+def test_no_walk_names_a_host(name: str) -> None:
+    src = (WEB / "scripts" / name).read_text(encoding="utf-8")
+    urls = re.findall(r"https?://[^\s\"'`<>)]+", src)
+    assert all(re.match(r"https?://(localhost|127\.0\.0\.1)([:/]|$)", u) for u in urls), f"{name} names a host: {urls}"
+    bare = [n for n, line in enumerate(src.splitlines(), 1)
+            if any(h not in NAMED_THIRD_PARTIES for h in BARE_HOST.findall(line))]
+    assert not bare, f"{name} names a host on line(s) {bare}"
+    ips = [ip for ip in re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", src) if ip != "127.0.0.1"]
+    assert not ips, f"{name} names an address: {ips}"
+
+
+def test_the_gate_runs_the_live_walk_and_the_guide_says_to_after_a_deploy() -> None:
+    gate = (REPO / "scripts" / "ci_local.sh").read_text(encoding="utf-8")
+    assert "node scripts/live_walk.mjs http://localhost:4183" in gate
+    guide = (REPO / "docs" / "deployment.md").read_text(encoding="utf-8")
+    assert "scripts/live_walk.mjs" in guide and "scripts/check_links.mjs" in guide

@@ -197,8 +197,9 @@ export default function AgenticAIPanel({
       )}
       {/* EU AI Act Art. 50(1). Applicable since 2 August 2026, and this panel is squarely in scope:
           a system "intended to interact directly with natural persons" must be designed so the
-          person is informed they are interacting with an AI. The Commission's final guidelines
-          landed 20 July 2026; the only grace period runs to 2 December 2026 and covers Art. 50(2)
+          person is informed they are interacting with an AI. The Commission approved its draft
+          guidelines on 20 July 2026 and adopted them on 5 November 2026 (C(2026) 7702 final); the only
+          grace period ran to 2 December 2026 and covered Art. 50(2)
           synthetic-content marking for systems placed on the market before 2 August, which is a
           different obligation from this one.
 

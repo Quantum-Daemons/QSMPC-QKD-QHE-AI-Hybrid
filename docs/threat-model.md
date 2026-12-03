@@ -93,7 +93,7 @@
   included) and the arguments, unauthenticated, with CORS open to every origin and the port published
   on every interface; this sentence said the server was sandboxed. CORS is now off unless the operator
   names origins. Since 2026-11-22 every port the full deployment publishes binds to `127.0.0.1` unless
-  `QSH_BIND_ADDRESS` says otherwise (the web service forwards `/api/*` and `/metrics` to the API without
+  `QSH_BIND_ADDRESS` says otherwise, and the API's own port stays on loopback either way (the web service forwards `/api/*` and `/metrics` to the API without
   authentication), and the API refuses a request whose `Host` is not one of `QSH_ALLOWED_HOSTS` (400) or whose
   `Origin` names another site (403): the defence the MCP specification requires against DNS rebinding (revision
   2026-07-28, Streamable HTTP; `api/host_guard.py`). Grafana and Prometheus check neither header, so a deployment
@@ -357,7 +357,7 @@ do not address timing, which stays out of scope here.
 - ePrint 2026/2524 (GCKKS) and 2026/2675 (noise cleaning, threshold CKKS): keeping precision after flooding.
 
 **No standard requires testing for this.** The HomomorphicEncryption.org standard contains no
-testing or conformance clause and names CKKS with others as schemes that "are not described in this standard"; ISO/IEC 28033 is not published, and the part that matters here is **Part 3** - mechanisms for arithmetic on approximate numbers, i.e. CKKS - which has passed its FDIS ballot and is **under publication, stage 60.00** (read at iso.org on 2026-11-22; on 2026-11-03 it was at the ballot, stage 50.20). The other parts, read the same day: Part 1 general, its FDIS registered for formal approval, 50.00; Part 2 DIS 40.60; Part 4 under publication, 60.00; Part 5 WD 20.60. Part 1 scopes correctness out. Naming "Parts 1-4 at DIS" was imprecise in both directions: Part 3 is further along than DIS and is the CKKS part, so this claim has a shelf life of months and carries a date for that reason. Checked 2026-08-10. So this section is a
+testing or conformance clause and names CKKS with others as schemes that "are not described in this standard"; ISO/IEC 28033 is not published, and the part that matters here is **Part 3** - mechanisms for arithmetic on approximate numbers, i.e. CKKS - which has passed its FDIS ballot and is **under publication, stage 60.00** (read at iso.org on 2026-11-22; on 2026-11-03 it was at the ballot, stage 50.20). The other parts, read the same day: Part 1 general, its FDIS registered for formal approval, 50.00; Part 2 DIS 40.60; Part 4 under publication, 60.00; Part 5 WD 20.60. Part 1 scopes correctness out. Naming "Parts 1-4 at DIS" was imprecise in both directions: Part 3 is further along than DIS and is the CKKS part, so this claim has a shelf life of months and carries a date for that reason. First checked 2026-08-10; the stages above are those of 2026-11-22. So this section is a
 statement of known limitations, not a conformance gap against any published requirement.
 
 ## The medical page's federation, aggregated five ways, and its DP arm under threshold BGV
@@ -585,14 +585,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   security-patch path. That does not make the protocol wrong or the measurements false, and nothing
   here is being withdrawn; it means the tier carried an unmaintained-upstream risk. The CKKS tier
   carries a related one: `node-seal` 7.0.0, still its newest release, is aligned with Microsoft SEAL
-  4.1.2 (2024), and upstream SEAL is at 4.7.3 (2026-11-28; its one change is a BGV fix, issue #768, and this project
-  runs SEAL's CKKS and BFV only), past 4.4.0's critical security update
-  (`docs/development.md`). **The residual risk, with versions (Round 86, review PI-2).** The browser
-  runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL 0.3.18, the version `requirements.lock` names,
-  which bundles SEAL 4.3.3, and a development environment may still hold TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL
-  release bundles 4.4.0 or later. node-seal's main branch moved to SEAL 4.7.2 on 2026-10-31 (PR #168;
-  its `CHANGES.md` calls the release 7.1.0, and that release also rejects NaN and infinities at CKKS
-  encode), and npm's newest node-seal was still 7.0.0 on 2026-11-24 (`npm view node-seal`). What bounds the exposure until
+  4.1.2 (2024), while upstream SEAL is past 4.4.0's critical security update; the upstream history (SEAL's releases,
+  node-seal's unreleased 7.1.0 on SEAL 4.7.2) is told once, in `docs/development.md`. **The residual risk, with
+  versions (Round 86, review PI-2).** The browser runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL
+  0.3.18, the version `requirements.lock` names, which bundles SEAL 4.3.3, and a development environment may still hold
+  TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL release bundles 4.4.0 or later, and no node-seal
+  release on npm bundles a newer SEAL. What bounds the exposure until
   then: neither tier deserializes a SEAL object it did not create: the MPC and lending paths pass keys and
   ciphertexts as bytes between their notional parties and workers, but the same tab created every one of them, so 4.4.0's hardened deserialization guards an input this project never takes,
   while 4.4.0's fixes to ciphertext evaluation and 4.7.2's sampler fix are missing from every build either tier can run.
@@ -691,7 +689,9 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   than closed by changing the metric.
 
 - **No operator visibility into the public demo.** The client-only build serves no `/metrics` (404 by
-  `Caddyfile.client-only`) and logs nothing server-side, so a demo that breaks in a visitor's browser is
+  `Caddyfile.client-only`), and since 2026-12-02 its only server-side log is a filtered access log that keeps the time,
+  method, host, path, status, size and duration of each request and nothing about the visitor, counted by route
+  ([deployment.md](deployment.md#counting-page-loads-by-route)). A demo that breaks in a visitor's browser is still
   undetectable by the operator. Accepted for now; recorded here so it is a choice rather than an omission.
 - **The demo's own attack surface belongs in this document.** Until Round 17 the demo stack ran an API
   container that left `/api/run/*` writable by anonymous visitors while the page displayed "No computation
@@ -731,8 +731,16 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   either algorithm, and the MCP channel verifies only with the sender's own algorithm (the dependency table in
   [`development.md`](development.md)). `osv-scanner.toml` accepts two more, each until a date after which it stops
   being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
-  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; zod is in `prototypes/net-bench/bench` only, a measurement
-  harness outside the demo, through mpc-framework 0.3.0.
+  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; that zod is in `prototypes/net-bench/bench` only, a measurement
+  harness outside the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7,
+  past the fix). **Since 2026-12-02** (the seventh research pass) it also
+  accepts GHSA-g36m-r6gw-cj73 in anyio 4.16.0, the newest release, with no fixed one, until 2027-03-02:
+  `run_process()` and `open_process()` hand a single path-like command to the shell, and nothing here calls either
+  (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an argument list). It was listed in
+  anyio's repository on 2026-11-19 and not yet in the reviewed database, so it is accepted before the scanner meets it.
+  The same pass moved, each by its own advisory, the full deployment's filesystem MCP server to 2.4.1 and its
+  minimatch to 11.0.10, fastapi to 0.165.0, the walkthrough's uv to 0.13.12 and, among the development tools,
+  DOMPurify to 3.5.0; none of the five was reachable from the demo, and the first was failing the audits.
 - **The headline comparison row is simulated.** The QSMPC-FHE row is a state-vector simulation
   (8 qubits by default) of an untrained QOTP + Clifford+T circuit, and the simulated-vs-hardware caveat above
   covers it. The quantum-advantage score once derived from it is retired (no run computes it, in
@@ -774,11 +782,13 @@ a mixture from roughly 50,000 SNPs.
 frequencies against 53.4% using binary yes/no responses** - so publishing the counts this pipeline
 computes raises reconstruction risk by about 17 points over publishing mere presence.
 
-**A single released score can be enough, for a small score.** A Feb 2026 preprint (Nikitin and
-Gursoy, DOI 10.64898/2026.02.16.706191) reconstructs genotypes from polygenic risk scores by solving
-a subset-sum problem: of 4,723 PGS Catalog models, at least 447 would be vulnerable if patient-level
-scores were shared, and a typical 27-locus PRS uniquely identifies 95% of individuals in a
-450,000-participant cohort. The recovery covers scores of up to about 50 variants and the
+**A single released score can be enough, for a small score.** Nikitin and Gursoy (*Genome Research*,
+published 2026-08-17, DOI 10.1101/gr.282202.126; preprint DOI 10.64898/2026.02.16.706191) reconstruct part
+of a genome from a single polygenic risk score with dynamic programming and population-based likelihood
+estimation, shown on panels of up to 50 variants. Their February preprint also reported that, of 4,723 PGS
+Catalog models, at least 447 would be vulnerable if patient-level scores were shared, and that a typical
+27-locus PRS uniquely identifies 95% of individuals in a 450,000-participant cohort; the published abstract
+does not repeat those two figures (read 2026-12-03). The recovery covers scores of up to about 50 variants and the
 vulnerability assessment about 80, so PGS000783's 158 scored variants sit outside the recovery regime,
 though a high-precision individual score still carries uniqueness and linkage risk. Non-European
 ancestries are at greater risk, because GWAS panels are less diverse.
@@ -821,7 +831,7 @@ it carries none.
 
 | page | released | unit | mechanism | parameters |
 |---|---|---|---|---|
-| medical | the model of the record-level arm, beside FedAvg's | one patient, added or removed | full-batch gradient descent; each patient's gradient clipped to $`L_2`$ norm 1, each hospital's sum rounded to $`2^{-16}`$ with its share of discrete Gaussian noise added, inside fresh pairwise masks | 50 steps; $`\epsilon`$ = 8, 4, 2, 1; $`\delta = 10^{-6}`$ |
+| medical | the model of the record-level arm, beside FedAvg's | one patient, added or removed | full-batch gradient descent; each patient's gradient clipped to $`L_2`$ norm 1, each hospital's sum rounded to $`2^{-16}`$ with its share of discrete Gaussian noise added, inside fresh pairwise masks | 50 steps; $`\epsilon = 8, 4, 2, 1`$; $`\delta = 10^{-6}`$ |
 | genomics | the pooled allele count at one variant | one person, who moves it by at most 2 | each cohort's count in the fixed point $`1/16`$ plus its share of the noise, inside the secure sum | $`\epsilon`$ chosen on the page from 0.5 to 8; $`\delta = 10^{-5}`$ |
 | finance | the count of accounts the two banks share, as it would be published | one account, which moves it by at most 1 | one party adds $`\mathcal{N}_{\mathbb{Z}}(0, V)`$ to the count once, clamped at 0 | $`\epsilon = 1`$; $`\delta = 10^{-8}`$; $`V = 30`$ |
 

@@ -15,7 +15,7 @@ from scratch are in [heart-sound-and-ecg-prior-work.md](heart-sound-and-ecg-prio
 |---|---|---|
 | browser, medical page (since 2026-11-13) | FLamby's Fed-Heart-Disease on four real hospitals: each alone, FedAvg under the pairwise masks, all four pooled (`web/src/lib/clientFedHeart.ts`, twin `qsh.ai.fed_heart`) | five seeds: alone 0.735, 0.636, 0.601, 0.644; federated $`0.712 \pm 0.017`$; pooled 0.715 (FLamby's metric, sample standard deviation); on its own test rows a hospital's own model is above the federated one at three or four of the four hospitals in every seed |
 | full deployment, `{"dataset": "medmnist", "model": "cnn"}` | FedAvg of a 3,226-parameter CNN over 409 BreastMNIST images of 14x14 in four label-skewed hospitals | until 2026-11-13 one class for every image (0.7282, the majority); class-weighted Adam now, seed 0: balanced accuracy 0.619, AUC 0.685 |
-| published models | ResNet-18, ResNet-50, the CKKS student and the square student on BreastMNIST; a ResNet-18 on NIH ChestX-ray14 | trained centrally; the chest X-ray model by FedAvg (2026-11-15) |
+| published models | ResNet-18, ResNet-50, the CKKS student and the square student on BreastMNIST; a ResNet-18 on NIH ChestX-ray14; since then the 3D nodule square student on LIDC-IDRI (2026-11-24) and the client encoder with a square head (2026-11-30) | trained centrally; the chest X-ray model by FedAvg (2026-11-15) |
 
 Built since: CKKS-encrypted aggregation and threshold CKKS and BGV beside the masks, run on request (2026-11-13).
 Built since: record-level differential privacy beside the federation (2026-11-13; `references/differential-privacy.md`).
@@ -58,9 +58,9 @@ EfficientNet-B0, DeiT-Tiny and VGG-11 trained federated offline; a 2D U-Net on b
   the agent recommended (13,317 positives, the best label precision of the common findings in Oakden-Rayner's visual
   check; agent-read).
 - **View position.** About 40 percent of NIH's images are AP (agent-read); models learn AP, portable markers and site
-  as shortcuts (Zech et al., 2018; DeGrave et al., 2021; agent-read). The page will report AUROC by view, sensitivity
+  as shortcuts (Zech et al., 2018; DeGrave et al., 2021; agent-read). The plan was to report AUROC by view, sensitivity
   and specificity by view at one threshold, a probe that predicts the view from the model's features, and a PA-only
-  model beside the mixed one (since 2026-11-15 the card reports AUROC by view and a PA-only arm).
+  model beside the mixed one; since 2026-11-15 the chest X-ray card reports AUROC by view and a PA-only arm.
 - **CAM.** For a backbone ending in global average pooling and a linear head, Grad-CAM reduces to CAM (Selvaraju et
   al., ICCV 2017, section 3.1; agent-read), so the page can draw exact maps from a forward graph that also returns the
   last feature maps; ONNX Runtime Web 1.31.1 runs no gradient graph. Saporta et al. (Nature Machine Intelligence,

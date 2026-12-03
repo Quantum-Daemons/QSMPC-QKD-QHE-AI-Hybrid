@@ -206,6 +206,15 @@ elif cp -r "$SCAN_OUT" "$CSP_DIR/srv" && cp docker/env/Caddyfile.client-only "$C
     && { ok "no CSP violation on any page, worker, run or action, under the image's Caddy and its Caddyfile"
          grep -E '^the Report-Only candidate' /tmp/ci_csp.log | sed 's/^/        note: /'; true; } \
     || { bad "CSP (web/scripts/check_csp.mjs)"; grep -E "FAIL|^ {7}|problem" /tmp/ci_csp.log | head -20; }
+  # Round 86 (2026-12-02, the owner's choice): the live walk on the same site, the one run on the deployed site after a
+  # deploy (web/scripts/live_walk.mjs; its pages and buttons in web/scripts/walk_targets.mjs): every run to its last
+  # stage, the event log and metrics, every re-score, each card that appears after a run pressed and its result read,
+  # the QCNN under CKKS and the encoder card against the clear, then each tab, collapsible section, scroll step, chart
+  # readout and table read for a value gone wrong, and every request held to GET and to the site and the Hub. The
+  # published models come from the Hub, so it needs the network, as the runs above do. About twenty minutes.
+  ( cd web && CDP_PORT=9358 timeout 2700 node scripts/live_walk.mjs http://localhost:4183 >/tmp/ci_walk.log 2>&1 ) \
+    && ok "the live walk: every run, re-score, encrypted path, after-run card, tab, section, chart readout and request read clean" \
+    || { bad "the live walk (web/scripts/live_walk.mjs)"; grep -E "FAIL|^ {7}|problem" /tmp/ci_walk.log | head -24; }
   # Where the walkthrough is: on its own origin the app's /walkthrough/ moves there, that origin answers no app page,
   # and it sends the walkthrough's policy and not the app's Report-Only candidate.
   moved=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost:4183/walkthrough/)

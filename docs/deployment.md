@@ -24,7 +24,7 @@ from the box itself, and `--return-to-main` re-reads the branch afterwards rathe
 checkout. The box is read through a resolve pinned to its own address (the one ssh connects to, or
 `QSH_DEMO_ADDRESS`), and the name as DNS resolves it is reported beside it, as a note when another
 machine answers it: during a move between hosts the name can reach a different machine, and a pass
-read through DNS alone would describe that machine (checklist DP18, 2026-11-19). Connection details
+read through DNS alone would describe that machine (found during the move of 2026-11-19). Connection details
 come from `QSH_DEMO_SSH`, `QSH_DEMO_DIR`, `QSH_DEMO_URL`, `PROXY_NETWORK` and, optionally, `QSH_DEMO_KEY`,
 `QSH_DEMO_ADDRESS` and `QSH_WALKTHROUGH_ORIGIN` in the environment - the script is tracked, so it carries none of them.
 
@@ -150,13 +150,37 @@ second name for the same box, not recorded here), and the container splits the t
 - unset (the default), nothing changes: the walkthrough is at `/walkthrough/` on the app's origin.
 
 The name must reach the same container before the setting is useful: DNS for it, and on a box behind a front proxy, a
-site for it that proxies to the container like the app's name (on the demo, the host's `deploy/caddy.d/` holds one,
-added 2026-11-20, with the same treatment as the app's: no `Server` header, the isolation headers). `scripts/deploy_demo.sh`
+site for it that proxies to the container like the app's name (the demo's front proxy has one, added 2026-11-20, with
+the same treatment as the app's: no `Server` header, the isolation headers). `scripts/deploy_demo.sh`
 passes the setting to compose and, when it is set, reads the walkthrough's name through the same pinned resolve: its root
 under the walkthrough's policy with no Report-Only candidate, an app page there a 404, and the app's `/walkthrough/` a 301
 to it. GitHub CI and `scripts/ci_local.sh` step 8b walk the site with the walkthrough on `http://127.0.0.1:4183`, a second
 origin on the same port, reached through the app's 301, and also check that without the setting it stays at
 `/walkthrough/`.
+
+## Counting page loads by route
+
+Since 2026-12-02 (the owner's choice) the demo's Caddy writes an access log so that the pages people arrive at can be
+counted, and keeps no visitor data in it: the filter in `docker/env/Caddyfile.client-only` deletes the client's address
+and port, every request header (the User-Agent, cookies and the front proxy's `X-Forwarded-For` included), the TLS
+details, the user ID and the response headers, and cuts the query string off the URI, before a line is written. Each
+line keeps the time, method, host, path, protocol, status, size and duration. The log is a file in the `caddy_data`
+volume (`/data/access/qsh.log`, rolled at 10 MiB, two kept), never stdout, so `docker logs` does not carry it.
+
+`scripts/count_route_visits.py` counts it by host and route: GETs answered 200 or 304 for an app route (no file
+extension, outside `/assets/`, `/api/` and `/data/`) within a window, printing counts only, and it stops with status 2 on
+a line that still carries an address, a header, TLS details or a query string. These are page loads, not visitors:
+moving between pages inside the app does not reach the server, and nothing tells two loads by one person, or a crawler,
+apart. To count weekly on the host, as the deploying user, add one cron line (the counts go to `~/qsh-visits/`, mode
+700, and are not published):
+
+```bash
+( crontab -l; echo '20 3 * * 1 /path/to/checkout/scripts/visits_weekly.sh' ) | crontab -
+```
+
+To stop counting, remove the `log access` block from the Caddyfile and redeploy, then delete the log from the volume;
+remove the cron line with `crontab -e`. `tests/test_r86_demo_visit_counts.py` holds the filter, the counter and the
+weekly script.
 
 ## Verify the deploy, in this order
 
@@ -179,6 +203,27 @@ Grep for a **string literal**. Function names are minified, so only literals sur
 
     # 4. the site under its Content-Security-Policy (Round 86): every page, tab, run and action, every worker attached
     cd web && npm run check:csp -- https://your-domain.example
+
+    # 5. the walk (Round 86, 2026-12-02): every run and result read, every tab, section, scroll step and chart readout
+    cd web && npm run walk -- https://your-domain.example
+
+    # 6. the links: every external link the pages carry, and whether it answers
+    cd web && npm run links -- https://your-domain.example
+
+Step 5 (`web/scripts/live_walk.mjs`) reads what step 4 only presses. Each use case is run to its last stage; the event
+log, the metrics table and every published model's re-score are read; each card that appears only after a run (the
+medical aggregation, the genomics threshold sum) is pressed after it and its added lines read, and so is every other button that runs or loads something, on every tab; the QCNN under CKKS must
+give the circuit's class in the clear and the medical encoder card must keep all six choices within its bound with no
+decision changed. Then every page has each tab clicked and read, every collapsible section opened and read, the page
+scrolled from top to bottom, every chart that offers a keyboard readout moved with the arrow keys and its readout read,
+and every table cell read; a value reading NaN, undefined, Infinity or `[object Object]`, a console error or uncaught
+exception, a CSP report, a request other than GET or HEAD, or a run reaching a host other than the site, the Hub and its
+CDN fails it. The gate runs it on the client-only build (step 8b, after the CSP walk). Its first run found a real
+defect: a chart in a model tab that the Models panel keeps mounted while hidden threw on the arrow keys, which
+`ChartReadout` now prevents by mounting the chart again once its box has a width. Step 6 (`web/scripts/check_links.mjs`)
+is read, not enforced: other sites go down and some refuse a script, so a refused link is opened by hand.
+`web/scripts/walk_targets.mjs` holds the pages and buttons both walks use: when a page gains a button or a use case, it
+is added there, and `tests/test_r86_walk_targets.py` fails until it is.
 
 Step 4 reads what the policy blocks, which the server's headers alone cannot say: a source the policy misses breaks a
 feature rather than logging a warning, since the policy is enforced. `scripts/ci_local.sh` runs the same check (step

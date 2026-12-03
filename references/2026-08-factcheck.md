@@ -13,7 +13,7 @@ transcribed instead of derived.
 
 **FIXED Round 51.** `health_suite` now takes `raw=` and runs the section 4.4 continuous tests and
 the min-entropy estimate on the pre-conditioning stream; SP 800-22 stays on the output, which is what
-it is for. Re-derived here rather than transcribed: a p(1)=0.90 source reported **0.9806** bit/bit
+it is for. Re-derived here rather than transcribed: a $`p(1) = 0.90`$ source reported **0.9806** bit/bit
 before and reports **0.1472** after, against **0.9892** for a fair source - so the figure now
 discriminates where it previously separated a badly biased source from a healthy one by 0.01 bit.
 `tests/test_health_tests_measure_the_noise_source.py` pins it, and the call site is checked by
@@ -115,7 +115,7 @@ introduced with **"where q = 1/2 with standard BB84"**.
 nowhere in its prose - searched. `tests/test_decoy_reference.py` passes `q_sift=1.0` to reach them,
 which doubles the rate; at the q the paper names for that figure this model gives 0.0568 and 0.0755.
 Three possibilities and the record does not pretend to know which: the values were read off the
-plotted curve and the curve is at q ~ 1 despite the caption; or they were read correctly and this
+plotted curve and the curve is at $`q \approx 1`$ despite the caption; or they were read correctly and this
 model is 2x low with `q_sift=1.0` closing the gap by coincidence; or they came from this model and
 were then attributed to the paper. **Not resolved in Round 53; resolved 2026-11-08 by reading the rendered figure.** Figure 2's
 asymptotic curve starts near $`2.5 \times 10^{-3}`$ per pulse at 0 km and its caption gives 142.05 km; this model gives $`2.56 \times 10^{-3}`$ and 142.19 km at $`q = 1/2`$ (and
@@ -141,7 +141,7 @@ round that was closing a fact-check about exactly this class of defect.
 
 **Re-derived exactly.** The composition was a units confusion between a
 VISIBILITY and an ERROR PROBABILITY: a channel flipping a bit with probability `e` has visibility
-`(1 - 2e)`, not `(1 - e)`. At the shipped 50 km channel with V = 0.97 and e = 0.015200 the old form
+`(1 - 2e)`, not `(1 - e)`. At the shipped 50 km channel with $`V = 0.97`$ and $`e = 0.015200`$ the old form
 gave **0.022372** and the corrected one gives **0.029744** - and composing the two error sources
 independently, `q_V + e - 2*q_V*e`, gives **0.029744** as well, agreeing to **0.000%**. Exact rather
 than first-order agreement is what makes this a correction and not a modelling preference. The
@@ -207,10 +207,10 @@ which the surrounding argument assumes cannot happen.
 (2019-02) is still the only edition; 015 V2.1.1 and 018 V1.1.1 both 2022-04; 020 V1.1.1 dated
 2026-06-29. NIST FIPS 203/204/205 remain the 2024-08-13 finals; SP 800-90B is still January 2018 with
 no revision in progress; SP 800-90C final 2025-09-25. **HQC has no published draft**, which
-strengthens rather than weakens `docs/pqc-roadmap.md:168`'s decision not to wire it.
+strengthens rather than weakens the decision not to wire it ([`docs/pqc-roadmap.md`, Algorithm backups worth tracking](../docs/pqc-roadmap.md#algorithm-backups-worth-tracking)).
 
 **Round 47's central correction is right at source.** The word "threshold" appears nowhere in Rusca
-et al.; `eps_sec=1e-9`, `eps_cor=1e-15`, a=6, b=19 and Table I all transcribe correctly.
+et al.; `eps_sec=1e-9`, `eps_cor=1e-15`, $`a = 6`$, $`b = 19`$ and Table I all transcribe correctly.
 
 **Ma et al. renumbering, GYS parameters, the QLHL `+2` term, and every internal re-derivation**
 checked exact: 0.002368 / 0.001977 bit/pulse, 38,410,230 -> 14,055,773, `s^l_{Z,1}` = -216.53 at $`2 \times 10^{6}`$,
@@ -237,7 +237,8 @@ published. A review published on 2026-09-08 (Tupkary et al., *Rev. Mod. Phys.* *
 arXiv:2502.10340v3, Sections 6.1.1 and 6.1.2) finds gaps in Lim et al. 2014, among them a phase-error estimate
 that is an approximation rather than a true bound, which Rusca et al. 2018 inherit, adding a need for the key
 rounds' error count that their protocol does not announce; `docs/models-and-benchmarks.md` (The QKD key blocks)
-states what the pages now say. Note that the two identifiers `README.md:550` names as the future replacement concern
+states what the pages now say. Note that the two proofs the deferred list names as the future replacement (Sixto et al., arXiv:2606.29943, and
+Navarrete et al., arXiv:2608.09674; `docs/deliverable-verification.md`) concern
 device IMPERFECTIONS and leaky receivers, not tighter statistics, so they will not do this job.
 
 ## Not accessible
@@ -246,8 +247,9 @@ Wu et al., *Quantum Engineering* **1**, e26 (2019) - the DL04 5.7% figure in `sr
 Publisher and mirror both returned 403. Metadata confirms the citation; the text was not opened, so
 the attribution is plausible and unrefuted rather than verified. CNSA 2.0 pages and the ITU AAP
 record for Y.3836 were likewise unreachable. (CNSA 2.0 resolved 2026-10-23: the CNSA 2.0 and Quantum
-Computing FAQ Ver. 2.2 was read from an archived copy of the PDF the NSA resource hub links, and
-CNSSP 15 from cnss.gov; see `docs/pqc-roadmap.md`.)
+Computing FAQ Ver. 2.2 was read from an archived copy of the PDF the NSA resource hub links, and it gives the
+CNSSP 15 dates; cnss.gov could not be reached by script or browser on 2026-11-05, so CNSSP 15 itself has not been
+read; see `docs/pqc-roadmap.md`.)
 
 ## Disposition
 

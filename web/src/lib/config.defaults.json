@@ -3511,7 +3511,7 @@
             },
             "paired_delong_p_one_sided": 0.003493912968737467
           },
-          "hf_revision": "70fde7ca8e1fab9a58803a0261ffe90bce15c765",
+          "hf_revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b",
           "majority_class_rate": 0.730769,
           "metric_name": "accuracy",
           "metric_note": "`auc` is the exported seed's test AUC on all 156 images (the registry's headline) and `auc_judging` the same on the 104 without a near-duplicate, the pre-registration's judging set; `five_seeds_test_auc` is the pre-registered comparison. `student_metric`/`teacher_metric` are accuracy on all 156, because fidelity compares decisions.",
@@ -3572,7 +3572,7 @@
           "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-encoder-square-head",
-        "hf_revision": "70fde7ca8e1fab9a58803a0261ffe90bce15c765",
+        "hf_revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b",
         "hf_revision_stale": null,
         "int8_withheld_reason": "not produced: the encrypted path reads the float32 encoder and head",
         "key": "medical_fl.encoder_square_head",

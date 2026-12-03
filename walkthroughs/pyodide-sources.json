@@ -42,9 +42,9 @@
    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.0/full/pygments-2.20.0-py3-none-any.whl",
    "sha256": "f6a334f8a09102f73df39be89f58a0cb714e994f679ae7bc290ef5209b965ac6"
   },
-  "pymdown_extensions-10.21.3-py3-none-any.whl": {
-   "url": "https://files.pythonhosted.org/packages/7e/85/545a951eecc270fcd688288c600017e2050a1aacb56c711d208586d3e470/pymdown_extensions-10.21.3-py3-none-any.whl",
-   "sha256": "d7a5d08014fc571e80ca21dd6f854e31f94c489800350564d55d15b3c41e76b6"
+  "pymdown_extensions-11.0.2-py3-none-any.whl": {
+   "url": "https://files.pythonhosted.org/packages/a6/43/9f45ec4d14e596efc32c925a78104934790438b0c0628b70d741016734ad/pymdown_extensions-11.0.2-py3-none-any.whl",
+   "sha256": "259910762019732caa1dfd76f3faa62c59f191d46573e80bcb1d13c0f675bbe5"
   },
   "pyodide.asm.mjs": {
    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.0/full/pyodide.asm.mjs",

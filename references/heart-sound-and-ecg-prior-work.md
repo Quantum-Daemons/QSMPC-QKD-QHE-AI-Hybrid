@@ -45,7 +45,7 @@ individual contents, a gap recorded in `DATA_LICENSES.md` since, in both sets' r
 
 Federated ECG across US and Japanese centres (Goto et al., Circulation 2022): AUC 0.90 to 0.96 at every site, where
 single-site models transferred poorly. Federated ECG with DP-SGD over 1.57 million ECGs (Agrawal et al., arXiv
-2405.00725): AUROC near 0.5 below epsilon 1. CKKS inference of a 1D CNN on ECG (UniHENN, arXiv 2402.03060): seven
+2405.00725): AUROC near 0.5 below $`\epsilon = 1`$. CKKS inference of a 1D CNN on ECG (UniHENN, arXiv 2402.03060): seven
 multiplicative levels, 96.87 against 98.90 percent, 5.1 s an inference, beyond the page's two levels. No MPC work on
 ECG from 2022 to 2026 was found.
 
@@ -66,7 +66,8 @@ ECG from 2022 to 2026 was found.
 - Heart sounds: a federation across the PhysioNet 2016 sources with each source held out in turn, and CirCor's murmur
   label with per-patient DP, are the variants public data support; the HFrEF set would follow the NEJM AI design and
   could never be compared with 0.904. All after the chest X-ray work, in the owner's order, and each download needs
-  the owner's approval first.
+  the owner's approval first. [The CirCor murmur study with per-patient DP ran on 2026-11-14:
+  `docs/measurements/murmur-dp-2026-11-14.json`.]
 
 ## The federation on the Challenge 2016 data (2026-11-14)
 

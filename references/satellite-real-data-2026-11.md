@@ -86,6 +86,11 @@ Not recommended: Mission2 as the anomaly-only test; Mission3; the non-commercial
 for published weights (CC BY-SA, unlabelled); SMAP/MSL (still no grant); swapping OPS-SAT-AD to version 2 (different
 files, nothing gained).
 
+[What ran of these options: option 1's thresholds were pre-registered and scored (an extreme-value and a weighted
+conformal one beside the page's, on the 29 test anomalies), and option 2's Jinan-1 pass of 2022-09-25 was compared
+second by second with the page's simulated downlink, post hoc and in plaintext; `docs/models-and-benchmarks.md` has
+the figures.]
+
 ## Open questions
 
 - What changed in ESA-ADB version 2's `channels.csv`.

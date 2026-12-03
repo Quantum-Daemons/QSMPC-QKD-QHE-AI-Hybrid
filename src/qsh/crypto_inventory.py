@@ -132,10 +132,14 @@ ASSETS: tuple[CryptoAsset, ...] = (
                 parameter_set="N = 8192, Q 40+40+40+41+41 bits (inside the HE standard's post-quantum 202 at N = 8192), a 20-bit batching plaintext prime", classical_bits=128),
     CryptoAsset("wrk17b", "WRK17b authenticated garbling", "other", None, ("other",),
                 "The argmax, the CNN's ReLUs, the PSI among banks and the sign of the lending committee's margin modulo t, on Polytune. Its oblivious transfers rest on a discrete-log assumption", "Wang, Ranellucci and Katz, CCS 2017", (BROWSER,),
-                (("web/src/lib/clientMPC.ts", "WRK17b"), ("wasm/qsh-mpc/Cargo.toml", "polytune")), nist_quantum_level=0),
+                (("web/src/lib/clientMPC.ts", "WRK17b"), ("wasm/qsh-mpc/Cargo.toml", "polytune")), nist_quantum_level=0,
+                parameter_set="two parties; 128-bit wire labels; statistical security parameter 40 (Polytune at the pinned "
+                              "commit 47dc378: src/block.rs, src/mpc/faand.rs RHO)"),
     CryptoAsset("shamir", "Shamir secret sharing", "other", None, ("other",),
                 "The non-linear layers in the full deployment, on MPyC", "Shamir, CACM 1979", (FULL,),
-                (("src/qsh/benchmark/classical_mpc_fhe.py", "mpyc-shamir"),)),
+                (("src/qsh/benchmark/classical_mpc_fhe.py", "mpyc-shamir"),),
+                parameter_set="3 parties, threshold 1 (an honest majority), statistical security parameter 40, MPyC's "
+                              "secure fixed point (config benchmark.mpc_parties, mpc_threshold, mpc_sec_param)"),
     CryptoAsset("csprng", "Platform CSPRNG", "drbg", None, ("generate",),
                 "Masks, shuffles and nonces: Web Crypto getRandomValues in the browser", "W3C Web Cryptography API", (BROWSER,),
                 (("web/src/lib/csprng.ts", "getRandomValues"),)),

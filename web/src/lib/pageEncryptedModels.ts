@@ -24,17 +24,19 @@ export interface PageEncryptedModel {
   where: string;
   /** The model it replaced on this path, if it replaced one. */
   replaced?: string;
+  /** The day it replaced that model on the public page. */
+  replacedOn?: string;
 }
 
 /** Site-file networks, which the registry does not hold; their parameter counts are held to the files by the test. */
 const SITE_FILE_MODELS: Record<string, PageEncryptedModel[]> = {
   finance_aml: [{
     key: "finance_aml.square_network", label: "F7b's square network", params: 14978, kind: "square network",
-    where: "the private-inference figure and the one-row CKKS step", replaced: "finance_aml.student",
+    where: "the private-inference figure and the one-row CKKS step", replaced: "finance_aml.student", replacedOn: "2026-11-25",
   }],
   telecom_ids: [{
     key: "telecom_ids.square_network", label: "the 5G-NIDD square network", params: 2569, kind: "square network",
-    where: "the 5G-NIDD figure", replaced: "telecom_ids.nidd_student",
+    where: "the 5G-NIDD figure", replaced: "telecom_ids.nidd_student", replacedOn: "2026-11-28",
   }],
 };
 
@@ -58,3 +60,8 @@ export function pageEncryptedModels(usecase: string): PageEncryptedModel[] {
 
 /** The page's primary encrypted model, or null. */
 export const primaryEncryptedModel = (usecase: string): PageEncryptedModel | null => pageEncryptedModels(usecase)[0] ?? null;
+
+/** The model that replaced `key` on this page's encrypted paths, or null: a registry model the page still shows (in its
+ *  Published model select and its Models panel) but no longer encrypts, such as finance's linear student since F7b. */
+export const replacementOf = (usecase: string, key: string): PageEncryptedModel | null =>
+  pageEncryptedModels(usecase).find((m) => m.replaced === key) ?? null;

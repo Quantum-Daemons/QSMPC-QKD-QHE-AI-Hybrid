@@ -4,7 +4,8 @@
 #
 # Local by default (Round 86, the owner's choice of 2026-11-22). Docker publishes a port on every interface unless told
 # otherwise ("Publishing container ports is insecure by default", Docker's port-publishing docs), and nothing here asks
-# for a password, so every published port binds to QSH_BIND_ADDRESS, 127.0.0.1 unless you set it. To reach the stack
+# for a password, so every published port binds to QSH_BIND_ADDRESS, 127.0.0.1 unless you set it, except the API's,
+# which stays on loopback either way (the SPA reaches it over the internal network). To reach the stack
 # from another machine, set QSH_BIND_ADDRESS and add the name or address you will use to QSH_ALLOWED_HOSTS, which the
 # API checks against each request's Host (api/host_guard.py, the DNS-rebinding defence); put it on a trusted network.
 services:

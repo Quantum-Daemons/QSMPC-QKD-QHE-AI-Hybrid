@@ -35,7 +35,7 @@ and is not new, the positioning (quantum-safe, not quantum-advantage) and the fo
 | Private inference | CKKS linear layers (node-seal) and a garbled-circuit 2PC for the argmax (Polytune); on the medical CNN's layer-by-layer path ReLU and pooling run in plaintext between its encrypted layers, and a separate run puts one held-out image through the same CNN with its ReLUs and argmax in garbled circuits; the published chest X-ray model runs split, its network up to the 512 pooled features in the clear and its own last layer under CKKS; and a square-activation student runs end to end under CKKS with no layer decrypted, in its own context ($`N = 8{,}192`$ or $`16{,}384`$) | real protocols, notional parties | plaintext against CKKS on the same inputs |
 | QSMPC | a semi-honest set intersection on RFC 9497's OPRF over ristretto255 (not post-quantum) and secure summation; quantum forms in the full deployment | computed in the browser with both parties in one tab (notional parties), simulated quantum forms | the plaintext result; the RFC 9496 and RFC 9497 test vectors, in Python and in the browser |
 | QHE and QML | quantum one-time pad, an untrained Clifford+T comparison circuit, trained QCNNs (run in the clear, or with their input under CKKS as a linear form), a QML intrusion detector | simulated circuits | the QCNNs against a logistic-regression baseline on the same split |
-| Models | twenty-one published models: nineteen run with ONNX Runtime in the browser, two only from their weights files (the compact GNN under CKKS and garbled circuits, the 3D nodule student under CKKS from the site's copy), and three of the nineteen from their weights files as well (the satellite student under CKKS, the finance MLP under CKKS and garbled circuits, the medical client encoder's head under CKKS on its encoder's latents); each page with a published ONNX graph (all but genomics and DeFi) also runs its fp32 graphs on WebGPU beside WASM on request, value by value ([measured](docs/models-and-benchmarks.md#the-published-graphs-on-webgpu-beside-wasm-measured)) | real inference | per-model metrics and model cards |
+| Models | twenty-one published models: nineteen run with ONNX Runtime in the browser, two only from their weights files (the compact GNN under CKKS and garbled circuits, the 3D nodule student under CKKS from the site's copy), and eight of the nineteen from their weights files as well (under CKKS: the medical CNN student and square student and the satellite forecaster student from the Hub, the OPS-SAT student, the telecom student and the federated 5G-NIDD detector from the site's copies, and the medical client encoder's head on its encoder's latents; under CKKS and garbled circuits: the finance MLP); each page with a published ONNX graph (all but genomics and DeFi) also runs its fp32 graphs on WebGPU beside WASM on request, value by value ([measured](docs/models-and-benchmarks.md#the-published-graphs-on-webgpu-beside-wasm-measured)) | real inference | per-model metrics and model cards |
 | Agentic AI | a small language model in the browser over a quantum-safe MCP channel | real | a signed, sealed `tools/call` request in the browser (no tool runs); signed tool results in the full deployment |
 
 What each step hides, in the browser and in the full deployment:
@@ -98,7 +98,7 @@ flowchart TB
 | `finance_aml` | finance, AML | PSI over cross-bank blacklists (the count of shared accounts, as it would be published, with differential privacy at $`\varepsilon = 1`$), federated training, FHE fraud inference |
 | `medical_fl` | healthcare | federated training across four real hospitals (UCI Heart Disease, FLamby's benchmark: each alone, federated, pooled) with pairwise masks whose seeds each pair of hospitals agrees by X25519 (no dropout recovery, no public-key authentication), and on request the same federation aggregated under CKKS with one shared key (NVIDIA FLARE's design) and under threshold CKKS and BGV (Lattigo, compiled to WebAssembly), side by side, and a record-level differential-privacy arm (distributed discrete Gaussian inside the masks, $`\varepsilon`$ from 8 to 1, and once more inside threshold BGV on request); private inference: the encrypted CNN reads a held-out BreastMNIST image in the browser, and the square student reads one with no layer decrypted in between, as a 3D student does with a 28 mm chest CT nodule from LIDC-IDRI (drawn as three planes with its exact contribution map) |
 | `genomics` | genomics | secure summation of pooled allele counts, released with differential privacy at an $`\varepsilon`$ chosen on the page (the cohorts' exact discrete Gaussian noise inside the sum, and on request the same contributions summed under threshold BGV), FHE |
-| `telecom_ids` | telecom, defence | simulated QKD with an optional eavesdropper, a QML intrusion detector |
+| `telecom_ids` | telecom, defence | simulated QKD with an optional eavesdropper, an intrusion detector (classical in the browser; the QML-IDS workstream's quantum models are recorded beside the published random forest) |
 | `satellite_comms` | satellite | simulated free-space QKD over a model of the Micius downlink, a two-way QSDC feasibility check with an inline eavesdrop check, and one-way quasi-QSDC under a pre-shared key where that check cannot close |
 | `defi_lending` | DeFi, lending | a simulated month of a lending pool with Aave V3's mechanics re-derived; at chosen hours the pool checks a borrower's margin under CKKS and takes its sign in a garbled circuit, with a separate key holder by default; and the same check on FHEVM, modelled from Zama's documentation (nothing of Zama's runs). Browser demo only, no QKD; beside the check, on a card of its own, a pre-registered QCNN on Aave v3 liquidations, trained offline and not encrypted |
 
@@ -232,9 +232,10 @@ flowchart TB
   Q{"Key possible? BB84 and E91: secure key bits above 0"}
   N["Eavesdropper or noise: no QKD key, the session rests on PQC"]
   L["Key length: BB84 finite key of a 1e7-bit block, E91 asymptotic; the full deployment mixes 256 bits or more into the session key"]
-  IDS["QML-IDS: 8-class detector trained in the browser, scored by macro-F1"]
+  IDS["IDS stage: an 8-class classical softmax detector trained in the browser, scored by macro-F1"]
   X["Explainability: exact linear SHAP, signed"]
-  M["Published model: telecom_ids.qml on ONNX Runtime Web, and a CKKS check of the student"]
+  I["Private inference: the published CKKS student on one held-out row, every score masked, its argmax in a garbled circuit (Polytune)"]
+  M["Published model: the random forest for QKD attacks, on ONNX Runtime Web"]
   C["QSMPC-FHE comparison: untrained QOTP and Clifford+T circuit, T-gates counted"]
   S["Result signed with ML-DSA-65"]
   D --> H
@@ -245,7 +246,8 @@ flowchart TB
   N --> IDS
   L --> IDS
   IDS --> X
-  X --> M
+  X --> I
+  I --> M
   M --> C
   C --> S
 ```
@@ -270,7 +272,7 @@ flowchart TB
   QT["Telemetry sent one way under the pre-shared key, simulated"]
   F["Nothing sent over the quantum channel: the telemetry falls back to the PQC session key"]
   T["Telemetry sent directly over the simulated quantum channel"]
-  A["Anomaly score, the published model satellite_comms.telemanom, and a CKKS check of the OPS-SAT student, in the browser; the full deployment also scores a bundled OPS-SAT-AD segment under CKKS, whatever QSDC did"]
+  A["Anomaly score, the published model satellite_comms.telemanom, CKKS checks of both published students and the trained QCNN's tree network under CKKS, in the browser; the full deployment also scores a bundled OPS-SAT-AD segment under CKKS, whatever QSDC did"]
   X["Explainability: exact linear SHAP, signed"]
   C["QSMPC-FHE comparison: untrained QOTP and Clifford+T circuit, T-gates counted"]
   S["Result signed with ML-DSA-65"]
@@ -329,6 +331,7 @@ flowchart LR
   U --- G["Genomics"]
   U --- T["Telecom / Defense"]
   U --- ST["Satellite: Downlink and Network tabs"]
+  U --- DL["DeFi lending"]
 ```
 
 | Page | Route | What it shows |
@@ -462,7 +465,7 @@ wasm/          compiled to WebAssembly for the SPA: qsh-mpc (Rust, the garbled-c
                and qsh-fedthresh (Go, threshold CKKS and BGV on Lattigo)
 walkthroughs/  the Python walkthrough (a marimo notebook) and the records its build checks
 models/        the model cards, metrics.json and the Hub file hashes
-data/          the bundled demo samples: finance, genomics, satellite
+data/          the bundled demo samples (finance, genomics, satellite) and Aave V3 on-chain reads (DeFi)
 docker/        Dockerfiles, compose (full and client-only builds), Caddyfile
 monitoring/    Prometheus config and Grafana notes
 native/        the HEonGPU Python binding (GPU CKKS, full deployment)
@@ -472,6 +475,7 @@ spaces/        a Hugging Face Space's card and app, kept but not deployed (docs/
 references/    primary-source notes and REFERENCES.md
 schemas/       the CycloneDX 1.7 JSON schema, vendored to validate the CBOM and SBOMs; sbom-utility's rules for the CBOM;
                cdx-validate's expected CISA scorecard of it
+actions/       cbom-check, a free GitHub Action that checks CycloneDX 1.7 documents against that schema, format only
 scripts/       bootstrap, benchmark, export_config.py, publish_hf.py, deploy_demo.sh, ci_local.sh,
                train/ (per-vertical training), data/ (dataset provenance)
 env/           the venv set-up and the OpenFHE build for EL9
@@ -499,6 +503,7 @@ tests/         pytest suite
 | [`docs/verification-log.md`](docs/verification-log.md) | the verification log |
 | [`references/REFERENCES.md`](references/REFERENCES.md) | the annotated primary sources |
 | [`DATA_LICENSES.md`](DATA_LICENSES.md) | the datasets and their licences, and the submodules |
+| [`actions/cbom-check/README.md`](actions/cbom-check/README.md) | the free CycloneDX 1.7 format check for other repositories' CI |
 
 ---
 

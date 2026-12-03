@@ -141,12 +141,12 @@
     "markdown",
     "pyyaml"
    ],
-   "file_name": "pymdown_extensions-10.21.3-py3-none-any.whl",
+   "file_name": "pymdown_extensions-11.0.2-py3-none-any.whl",
    "imports": [],
    "install_dir": "site",
    "name": "pymdown-extensions",
-   "sha256": "d7a5d08014fc571e80ca21dd6f854e31f94c489800350564d55d15b3c41e76b6",
-   "version": "10.21.3"
+   "sha256": "259910762019732caa1dfd76f3faa62c59f191d46573e80bcb1d13c0f675bbe5",
+   "version": "11.0.2"
   },
   "pyodide-http": {
    "depends": [],

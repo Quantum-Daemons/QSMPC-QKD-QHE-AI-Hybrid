@@ -11,6 +11,7 @@
 // Grounded in references/ (Li and Deng QHE-FL, Sutradhar QSMS, the linear-FHE / non-linear-MPC split).
 
 import { appConfig } from "./config";
+import { nameOfKey } from "./modelNames";
 
 export type Kind = "local-a" | "local-b" | "local-wide" | "q-arrow" | "c-arrow" | "c-bidir"
   | "fhe-arrow" | "mpc-bidir" | "compare";
@@ -333,16 +334,18 @@ const publishedStep = (stageId: string): Step => ({
     const status = m["published_model_status"];
     if (status === "none") return "published model · none registered for this use case";
     if (status === "withheld") return "published model · withheld until re-pinned on the Hub";
+    // The run's metrics carry the registry key; the step names the model (the owner's choice of 2026-12-02).
     const key = m["published_model"];
-    if (status === "failed") return `published model ${key} · DID NOT RUN (no substitute shown)`;
-    if (key == null) return "published model · —";
+    const name = key == null ? null : nameOfKey(String(key));
+    if (status === "failed") return `published model ${name} · DID NOT RUN (no substitute shown)`;
+    if (name == null) return "published model · —";
     // Forecasters report absolute error against the target their sample ships; classifiers a class.
     const mae = m["published_row_mae"];
     const cls = m["published_predicted_class"];
     const outcome = mae != null ? `abs err ${f(m, "published_row_mae")}`
       : cls != null ? `class ${cls}`
       : "";
-    return `published ${key} @ ${f(m, "published_model_revision")} · ${f(m, "published_model_backend")}`
+    return `published ${name} @ ${f(m, "published_model_revision")} · ${f(m, "published_model_backend")}`
       + ` · ${f(m, "published_input_shape")} · ${f(m, "published_inference_ms")} ms`
       + (outcome ? ` · ${outcome}` : "");
   },

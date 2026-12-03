@@ -140,11 +140,10 @@ in [the threat model's table](threat-model.md#what-each-step-protects-in-the-bro
 masks are real numbers, uniform on $`[-2^{30}, 2^{30})`$ from the OS CSPRNG, where Gazelle and Delphi
 mask exactly over a ring. Behind such a mask a value of size $`B`$ is $`B / 2^{30}`$ from any other
 in statistical distance, and every run reports two bounds. `mask_statistical_distance` covers the
-values that enter and leave the MPC through slot 0, the number of them times the largest over
-$`2^{30}`$ (about $`2 \times 10^{-7}`$ on the test CNNs and $`1.4 \times 10^{-6}`$ on the medical use case's $`14 \times 14`$ CNN, recorded
+values that enter and leave the MPC through slot 0, $`n \max_i |v_i| / 2^{30}`$ for the $`n`$ of them (about $`2 \times 10^{-7}`$ on the test CNNs and $`1.4 \times 10^{-6}`$ on the medical use case's $`14 \times 14`$ CNN, recorded
 before Round 84). `view_statistical_distance` covers the client's whole view, every real and
-imaginary part of every slot it decrypts plus each value the MPC opens, each one's content over
-$`2^{30}`$: about $`2 \times 10^{-7}`$ on an 8-4-2 MLP, measured 2026-10-30. The masks on the other slots double as
+imaginary part of every slot it decrypts plus each value the MPC opens, $`\sum_j |v_j| / 2^{30}`$ over those
+coordinates: about $`2 \times 10^{-7}`$ on an 8-4-2 MLP, measured 2026-10-30. The masks on the other slots double as
 the noise flood over the CKKS error, and each run reports the flood's margin over the error it measured
 (`flood_margin_bits`, about 50). Two further limits are part of the claim. It is
 semi-honest with an honest majority: a client and helper who pool their Shamir shares recover the
@@ -306,8 +305,9 @@ by `scripts/export_config.py`. So the demo's representative numbers can never dr
 
 ## Real client-side FHE/MPC, QFL, and a real MCP server
 The public demo's encrypted compute is **genuinely real and measured in the browser** (no server;
-the benchmark row scales a measured per-operation cost only where there is no encrypted student to
-cost - genomics and the generic demo - and labels it so):
+the benchmark row prices the model each page encrypts at its own size, scale 1, and scales a measured
+per-operation cost only on the generic demo, which has no model to cost, and on medical's CNN workload if its
+convolution did not run, and labels which it did):
 - **FHE** - `web/src/lib/clientFHE.ts` runs **node-seal** (Microsoft SEAL -> WASM, MIT) **CKKS**: the
   feature vector is encrypted, the linear layer $`Wx + b`$ is evaluated homomorphically (multiply-plain +
   rotate-and-add slot sum), and only the decrypted logits leave encryption. Reported FHE-linear ms,
@@ -330,11 +330,13 @@ cost - genomics and the generic demo - and labels it so):
   `ai.federated.federated_train(kind="qfl")` trains a hybrid **PennyLane VQC (`HybridQNN`) + classical**
   model with FedAvg under pairwise-mask secure aggregation, each pair of clients agreeing its mask
   seed by X25519 (CPU, since `default.qubit` simulates the VQC).
-  Demo: `clientQFL` (`web/src/lib/clientQFL.ts`, which `clientCompute` imports) is an in-browser
+  Demo, on finance: `clientQFL` (`web/src/lib/clientQFL.ts`, which `clientCompute` imports) is an in-browser
   FedAvg of a 4-weight logistic regression whose features come from `qcnnExpectation`, a closed-form
-  `tanh(mean(sin(x_i + 0.5 i)))` with no circuit or state vector behind it, so nothing quantum is
-  computed in the browser's QFL stage; round accuracy is genuinely computed, and its pairwise masks
-  come from seeds each pair of clients agrees by X25519, as in the full deployment
+  $`\tanh\big(\tfrac{1}{n}\sum_i \sin(x_i + 0.5\,i)\big)`$ with no circuit or state vector behind it, so nothing quantum is
+  computed in the browser's QFL stage; round accuracy is genuinely computed. On medical, `clientFedHeart`
+  (`web/src/lib/clientFedHeart.ts`) runs FLamby's Fed-Heart-Disease baseline instead, logistic regression on 13
+  features across the four hospitals, and `clientQFL` runs there only if the hospitals' file cannot be read. Both
+  aggregate through the same pairwise masks, from seeds each pair of clients agrees by X25519, as in the full deployment
   ([what that hides](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)).
 - **Real MCP server** (`src/qsh/mcp/server.py`, full deployment only) - an **`MCPServer`** server (MCP Python
   SDK, MIT) exposing the 5 per-industry tools; `pqc/mcp_bridge.secure_agent_call` now **dispatches the
@@ -358,7 +360,8 @@ cost - genomics and the generic demo - and labels it so):
   network on those inputs end to end, the finance QCNN reads eight of the same inputs (since Round 86's batch 6), and the
   PaySim demo sample feeds the federated step; medical: a MedMNIST CNN; **genomics: the PGS-Catalog polygenic risk score**
   PGS000783, whose full 158-variant dot product runs under CKKS in the browser and in the full
-  deployment, against a 90th-percentile cut over the bundled panel; telecom: synthetic QKD-attack data,
+  deployment, each person against their own super-population's 90th percentile over all 2,504 individuals of the
+  panel (since Round 86's batch 6; the pooled cut is shown beside it); telecom: synthetic QKD-attack data,
   whose published `telecom_ids.qml` is a random forest
   ([and why](findings.md#telecom-the-classical-forest-wins)); satellite: ESA-ADB telemetry for the
   forecaster and its student and OPS-SAT-AD for the segment classifier and its student, with CKKS checks of the students in the browser and a CKKS anomaly score of one segment in the full deployment
@@ -404,5 +407,5 @@ full-mode SPA uses the run controls (`/api/run`, `/api/stop`, `/api/pause`, `/ap
 ## GPU state-vector simulation
 CUDA-Q, PennyLane `lightning.gpu` and Qiskit Aer GPU 0.18.2 all run on this Blackwell `sm_120` GPU (measured 2026-11-06,
 [models-and-benchmarks.md](models-and-benchmarks.md#state-vector-simulators-measured)); earlier text here said Aer's wheels did not.
-The Python tiers choose by `quantum_sim.device`, `default.qubit` by default: at the 4 to 9 wires the shipped circuits use, every
+The Python tiers choose by `quantum_sim.device`, `default.qubit` by default: at the 4 to 8 wires the shipped circuits use, every
 backend answers in milliseconds, and the GPU pays from about 18 qubits. Qiskit (CPU/Aer-CPU) is still used for circuit authoring.

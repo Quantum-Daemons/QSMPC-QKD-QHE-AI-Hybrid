@@ -10,3 +10,8 @@ reason = "bincode 2.0.1 is unmaintained: an informational advisory naming no vul
 id = "GHSA-mrhx-c7xc-m3w5"
 ignoreUntil = 2027-02-23
 reason = "zod 3.25.76, memory exhaustion validating oversized constrained collections, fixed only in zod 4.6.6. It is in prototypes/net-bench/bench only, a measurement harness that is not part of the demo, through mpc-framework 0.3.0, which requires zod ^3.23.8."
+
+[[IgnoredVulns]]
+id = "GHSA-g36m-r6gw-cj73"
+ignoreUntil = 2027-03-02
+reason = "anyio 4.16.0, the newest release, with no fixed one: run_process() and open_process() hand a single os.PathLike command to the shell. Nothing in src/, api/ or scripts/ calls either; the one process this project spawns through anyio, the MCP SDK's stdio_client in src/qsh/mcp/fs_interop.py, passes an argument list, which on POSIX never reaches a shell. Listed in anyio's repository since 2026-11-19 and not yet in the reviewed database on 2026-12-02 (the seventh research pass), so it is accepted before the scanner meets it; look again when anyio releases a fix."

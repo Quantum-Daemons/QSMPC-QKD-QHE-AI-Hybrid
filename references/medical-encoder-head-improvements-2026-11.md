@@ -68,7 +68,7 @@ note, the figures quoted from them checked against the source's own table.
   - Google AutoML Vision: 0.919.
 - **More unlabelled ultrasound under CC BY 4.0.** BUS-UCLM (Vallez et al., Mendeley Data, version 3 of 2025-01-27,
   doi:10.17632/7fvgj4jsp7.3, CC BY 4.0 per its record in Mendeley's public API) (re-read): 683 images of 38 patients,
-  not held here. BUS-BRA and BrEaST-Lesions-USG (both CC BY 4.0) are held. BUSI stays excluded, having no licence.
+  not held here when this was written; fetched on the owner's approval of 2026-11-30. BUS-BRA and BrEaST-Lesions-USG (both CC BY 4.0) are held. BUSI stays excluded, having no licence.
 
 ## Proposals
 
@@ -186,3 +186,9 @@ go on the page if it passes, saying what it is; and the arms are judged on the 1
 (the owner chose this over the 156 recommended). Having read the draft, the owner had it frozen with criterion 1(b), the
 paired DeLong test under Holm, judged, and approved the GPU job:
 [`medical-encoder-head-second-preregistration.md`](medical-encoder-head-second-preregistration.md).
+
+**Outcome (2026-11-30).** R1b, the 4.7 MB encoder distilled from the teacher's features with the square head, met every
+criterion of the second pre-registration on the 104 judging images (AUC 0.9091, five seeds' mean, against the
+control's 0.8393), went to the Hub and to the medical page as a teacher-guided encoder; R1a is reported only. On two
+sites it was not trained on, pre-registered next, it holds at BUS-BRA's unseen patients and not at BrEaST
+(`docs/models-and-benchmarks.md`).

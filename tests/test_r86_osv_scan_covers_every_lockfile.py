@@ -26,13 +26,15 @@ import tomllib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-LOCKFILE = re.compile(r"(^|/)(package-lock\.json|Cargo\.lock|go\.mod|requirements[^/]*\.lock|poetry\.lock|uv\.lock|"
+LOCKFILE = re.compile(r"(^|/)(package-lock\.json|Cargo\.lock|go\.mod|requirements[^/]*\.lock|poetry\.lock|uv\.lock|pyodide-lock\.json|"
                       r"pnpm-lock\.yaml|yarn\.lock)$")
 
 
 def _entries() -> set[str]:
+    """Each lockfile the script scans: every `-L` path, and every Pyodide lock it writes out first (`from_pyodide_lock`)."""
     script = (REPO / "scripts" / "scan_lockfiles.sh").read_text(encoding="utf-8")
-    return {m.group(1).split(":", 1)[-1] for m in re.finditer(r"-L (\S+)", script)}
+    direct = {m.group(1).split(":", 1)[-1] for m in re.finditer(r"-L (\S+)", script) if "$" not in m.group(1)}
+    return direct | set(re.findall(r"\$\(from_pyodide_lock (\S+)\)", script))
 
 
 def test_every_tracked_lockfile_is_scanned() -> None:
@@ -63,3 +65,44 @@ def test_ci_and_the_local_gate_run_the_same_scan() -> None:
     local = (REPO / "scripts" / "ci_local.sh").read_text(encoding="utf-8")
     assert 'bash scripts/scan_lockfiles.sh "$QSH_OSV_SCANNER"' in local
     assert "SKIP  OSV-Scanner" in local and "QSH_REQUIRE_OSV" in local
+
+
+def test_the_daily_audit_runs_the_same_scan_and_watches_its_inputs() -> None:
+    """CI's osv job runs only on a push or a pull request, so an advisory published against a locked Go module or a
+    prototype's lock waited for the next change (the 2026-11-23 sweep). Since 2026-12-02 the daily audit runs the same
+    scan: the same pinned release and SHA-256 as CI's job, the same script, and it reruns when a scanned lockfile, the
+    exceptions or the script change."""
+    import yaml
+
+    ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    ci_job = ci[ci.index("\n  osv:\n"):ci.index("\n  web:\n")]
+    audit = yaml.safe_load((REPO / ".github" / "workflows" / "audit.yml").read_text(encoding="utf-8"))
+    steps = [s.get("run", "") for s in audit["jobs"]["osv"]["steps"]]
+    install = next(s for s in steps if "osv-scanner_linux_amd64" in s)
+    for line in install.strip().splitlines():
+        assert line.strip() in ci_job, f"the daily scan's install differs from CI's: {line.strip()}"
+    assert "bash scripts/scan_lockfiles.sh ./osv-scanner --download-offline-databases" in steps
+    scanned = _entries()
+    on = audit.get("on", audit.get(True))
+    assert on["schedule"], "the audit must run on a schedule"
+    for event in ("push", "pull_request"):
+        paths = set(on[event]["paths"])
+        missing = (scanned | {"osv-scanner.toml", "scripts/scan_lockfiles.sh"}) - paths
+        assert not missing, f"the audit's {event} trigger does not watch {sorted(missing)}"
+
+
+def test_the_pyodide_lock_is_scanned_package_by_package(tmp_path: Path) -> None:
+    """The walkthrough's Pyodide lock reaches the scanner as a Pipfile.lock holding every package at its locked version
+    (2026-12-03), so none is resolved away: a fake scanner prints the file it is handed, which must list exactly the lock
+    file's packages."""
+    import json
+    import subprocess
+
+    fake = tmp_path / "osv-scanner"
+    fake.write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in Pipfile.lock:*pyodide-lock.json/Pipfile.lock) '
+                    'cat "${a#Pipfile.lock:}";; esac; done\n', encoding="utf-8")
+    fake.chmod(0o755)
+    out = subprocess.run(["bash", "scripts/scan_lockfiles.sh", str(fake)], cwd=REPO, capture_output=True, text=True,
+                         check=True).stdout
+    lock = json.loads((REPO / "walkthroughs" / "pyodide-lock.json").read_text(encoding="utf-8"))
+    assert json.loads(out)["default"] == {p["name"]: {"version": "==" + p["version"]} for p in lock["packages"].values()}
