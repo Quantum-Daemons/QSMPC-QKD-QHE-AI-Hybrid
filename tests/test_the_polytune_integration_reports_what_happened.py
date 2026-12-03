@@ -52,8 +52,10 @@ WEB = REPO / "web"
 LIB = WEB / "src" / "lib"
 ESBUILD = WEB / "node_modules" / ".bin" / "esbuild"
 
-#: The Polytune commit Round 68 reviewed: preprocessor, randomness, RHO and the open upstream issues.
-REVIEWED_POLYTUNE_REV = "47dc37840a241ba0e27c1b2234059746a1ba05b7"
+#: The Polytune commit reviewed: preprocessor, randomness, RHO and the open upstream issues. Round 68 reviewed 47dc378;
+#: on 2026-12-03 (Round 86, batch 25) the pin moved to 0ceb86e, past upstream's fix for GHSA-49vp-5r6p-c323, and the
+#: same four points were read again there (docs/threat-model.md).
+REVIEWED_POLYTUNE_REV = "0ceb86e712b9818e4224d4c371b507cb09d3c5df"
 
 _BUILD = """
 const esbuild = require(%(esbuild)s);
