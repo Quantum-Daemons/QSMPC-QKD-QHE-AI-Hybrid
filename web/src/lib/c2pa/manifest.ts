@@ -20,7 +20,7 @@
  * otherwise); the certificate meets the signer profile (signingCredential.invalid otherwise) and is inside its validity
  * at the time given (claimSignature.insideValidity or .outsideValidity); the data hash covers the asset
  * (assertion.dataHash.match or .mismatch). It has no trust list, so a credential is always
- * signingCredential.untrusted: a manifest this reads can be valid, never trusted (section 13.3).
+ * signingCredential.untrusted: a manifest this reads can be valid here, never trusted here (section 13.3).
  */
 import { sha256 } from "@noble/hashes/sha2.js";
 import { CborError, CborTag, decode, encode, type CborKey, type CborValue } from "./cbor";

@@ -12,7 +12,8 @@
  * (section 13.5.1): v3, keyUsage present and critical with digitalSignature and without keyCertSign, basicConstraints
  * with cA not asserted, an extended key usage of c2pa-kp-claimSigning (1.3.6.1.4.1.62558.2.1) and id-kp-documentSigning
  * (which section 13.4.1 says older validators look for), never anyExtendedKeyUsage, and a subject key identifier. No
- * C2PA trust list holds it, so a validator can at best call a manifest it signs valid, never trusted.
+ * C2PA trust list holds it, so a validator that uses that list can call a manifest it signs valid at most, not trusted
+ * (a validator's own private credential store could still accept it: section 13.5.1.2).
  *
  * `web/scripts/check_c2pa_x509.mjs` holds this module to RFC 9881 Appendix C: each certificate's TBSCertificate is
  * re-encoded from the fields read out of it and must equal the original byte for byte, its public key must be the one

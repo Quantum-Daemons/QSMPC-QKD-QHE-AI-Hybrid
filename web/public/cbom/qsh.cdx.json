@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:020a5b96-f890-585c-b512-602fa8623a2a",
+ "serialNumber": "urn:uuid:9c8c1817-7036-55ab-bcf8-64612131d296",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -458,7 +458,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/ml-dsa-65",
    "name": "ML-DSA-65",
-   "description": "Signs each run's result, by default; the MCP channel",
+   "description": "Signs each run's result, by default; the MCP channel; the C2PA tool's claim signatures and its one-time signer certificates",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {
@@ -547,7 +547,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/sha-256",
    "name": "SHA-256",
-   "description": "Inside HKDF and HMAC; digests of published files, including the check of every model file fetched from the Hub against its recorded digest and WebLLM's check of each model library against its recorded SRI digest; the account hashes of the PSI among banks",
+   "description": "Inside HKDF and HMAC; digests of published files, including the check of every model file fetched from the Hub against its recorded digest and WebLLM's check of each model library against its recorded SRI digest; the account hashes of the PSI among banks; the C2PA tool's hashed URIs, data hashes and certificate key identifiers",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {

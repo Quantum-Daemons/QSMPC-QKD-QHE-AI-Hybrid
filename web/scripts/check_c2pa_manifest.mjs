@@ -53,6 +53,7 @@ function load() {
     `export * as x509 from ${JSON.stringify(join(LIB, "x509"))};`,
     `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
     `export * as png from ${JSON.stringify(join(LIB, "png"))};`,
+    `export * as tool from ${JSON.stringify(join(LIB, "tool"))};`,
   ].join("\n") + "\n");
   const out = join(dir, "bundle.mjs");
   execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node",
@@ -61,7 +62,7 @@ function load() {
 }
 
 const { out, dir } = load();
-const { man, jumbf, x509, cbor, png } = await import(`file://${out}`);
+const { man, jumbf, x509, cbor, png, tool } = await import(`file://${out}`);
 
 const AT = new Date("2026-12-04T00:00:00Z");
 const seed = Uint8Array.from({ length: 32 }, (_, i) => (i * 13 + 5) & 0xff);
@@ -190,6 +191,28 @@ section("png", () => {
   let crcMsg = "";
   try { png.readChunks(badCrc); } catch (err) { crcMsg = err.message; }
   check("a chunk whose CRC does not match is refused", /CRC/.test(crcMsg), crcMsg || "accepted");
+});
+
+// What the page's buttons run (web/src/lib/c2pa/tool.ts), with a fresh hedged key each time as the page signs.
+section("tool", () => {
+  const signedPng = tool.signFile(pngIn, "picture.png", "digitalCreation");
+  check("the page's signer embeds a PNG's manifest and validates it", signedPng.kind.startsWith("embedded") && signedPng.validation.valid
+        && signedPng.outputName === "picture.c2pa.png" && signedPng.validation.digitalSourceType.endsWith("/digitalCreation"), JSON.stringify(codes(signedPng.validation)));
+  const back = tool.checkFile(signedPng.output, null);
+  check("checking the signed PNG reads its caBX and validates", back.where === "the PNG's caBX chunk" && back.validation?.valid, JSON.stringify(back));
+  const text = new TextEncoder().encode("notes written by a model\n");
+  const signedText = tool.signFile(text, "notes.txt", "trainedAlgorithmicMedia");
+  check("the page's signer writes a sidecar for any other file", signedText.kind.startsWith("sidecar") && signedText.outputName === "notes.c2pa" && signedText.validation.valid,
+        JSON.stringify(codes(signedText.validation)));
+  const sideOk = tool.checkFile(text, signedText.output);
+  check("checking a file with its sidecar validates", sideOk.validation?.valid === true, JSON.stringify(sideOk));
+  const changedText = text.slice(); changedText[0] ^= 1;
+  const sideBad = tool.checkFile(changedText, signedText.output);
+  check("checking a changed file with its sidecar fails the data hash", sideBad.validation && codes(sideBad.validation).bad.includes("assertion.dataHash.mismatch"), JSON.stringify(sideBad));
+  check("a non-PNG with no sidecar is not checked, and says why", /not a PNG/.test(tool.checkFile(text, null).problem ?? ""), "no reason");
+  check("a PNG with no caBX is not checked, and says why", /no caBX/.test(tool.checkFile(pngIn, null).problem ?? ""), "no reason");
+  const manifestText = new TextDecoder("latin1").decode(signedText.store);
+  check("the file's name is not written into the manifest", !manifestText.includes("notes.txt") && !manifestText.includes("dc:title"), "it is");
 });
 
 const emitArg = process.argv.find((a) => a.startsWith("--emit="));

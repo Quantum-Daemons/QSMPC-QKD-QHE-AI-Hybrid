@@ -244,3 +244,17 @@ def test_the_png_carries_the_store_in_cabx_before_idat(emitted: dict) -> None:
     _, _, (protected, _, _, signature) = _one(sig_box["cbor"][0])
     cert = x509.load_der_x509_certificate(_one(protected)[33])
     cert.public_key().verify(signature, _sig_structure(protected, claim_box["cbor"][0]))
+
+
+def test_the_card_claims_no_conformance_no_compliance_and_no_trust() -> None:
+    """The plan's lines for AI5: not C2PA conformance, not a law's compliance, not "trusted", no signer identity."""
+    card = (WEB / "src" / "components" / "C2paTool.tsx").read_text(encoding="utf-8")
+    page = (WEB / "src" / "pages" / "Validations.tsx").read_text(encoding="utf-8")
+    assert "<C2paTool />" in page and 'from "../components/C2paTool"' in page
+    for must in ("not a statement of conformance to C2PA", "nor of compliance with any law", "not trusted",
+                 "has not been checked here yet", "names no person or organisation", "the file is not uploaded"):
+        assert must in " ".join(card.split()), f"the card no longer says: {must}"
+    low = card.lower()
+    for never in ("c2pa compliant", "c2pa-compliant", "conforms to c2pa", "c2pa certified", "article 50", "eu ai act",
+                  "is trusted", "verified signer", "post-quantum provenance end to end"):
+        assert never not in low, f"the card says {never!r}"
