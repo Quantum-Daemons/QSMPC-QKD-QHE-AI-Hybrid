@@ -59,7 +59,9 @@ const PAGES = [
   // The IBM tab once more after a run (Round 86): its sample views and the teacher-student plot draw only once the run has
   // re-scored the published models.
   { path: "/usecase/finance_aml", tab: "IBM Multi-PNA+EU", run: true },
-  ...[["finance_aml", ["IBM Multi-PNA+EU", "Gradient boosting", "CKKS student", "MLP (CKKS and MPC)", "Compact GNN (CKKS and MPC)"]],
+  // Each title is the model's short name from web/src/lib/modelNames.ts (finance's linear student is "Linear student
+  // (replaced)" since 2026-12-03); tests/test_r86_layout_scan_tabs.py holds every title here to the source.
+  ...[["finance_aml", ["IBM Multi-PNA+EU", "Gradient boosting", "Linear student (replaced)", "MLP (CKKS and MPC)", "Compact GNN (CKKS and MPC)"]],
       ["medical_fl", ["ResNet-18", "ResNet-50", "CKKS student"]], ["genomics", ["Polygenic risk score"]],
       ["telecom_ids", ["Transformer IDS", "Random forest (QKD attacks)", "5G-NIDD classifier", "CKKS student"]],
       ["satellite_comms", ["Telemanom LSTM", "Forecaster student", "OPS-SAT detector", "OPS-SAT student"]]]
