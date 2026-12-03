@@ -8,9 +8,11 @@
 //
 // Ed25519 is used here only, in a script the build's gate runs, never in the page: the site signs with ML-DSA alone.
 //
-// Writes into <out>: twin-ed25519.png and twin-mldsa65.png (a store in a caBX chunk), and twin-ed25519.txt with
-// twin-ed25519.c2pa and twin-mldsa65.txt with twin-mldsa65.c2pa (sidecars), and checks each with this repository's
-// own code first (the ML-DSA ones with the tool's validator; the Ed25519 ones with @noble/curves directly).
+// Writes into <out>: twin-ed25519.png and twin-mldsa65.png (a store in a caBX chunk), twin-ed25519.txt with
+// twin-ed25519.c2pa and twin-mldsa65.txt with twin-mldsa65.c2pa (sidecars), twin-ed25519-embedded.txt and
+// twin-mldsa65-embedded.txt (a store at the text's end, Appendix A.8), and with --jpeg three JPEGs (APP11), and checks
+// each with this repository's own code first (the ML-DSA ones with the tool's validator; the Ed25519 ones with
+// @noble/curves directly).
 //
 // Run: node web/scripts/c2pa_twin.mjs <out-dir>
 
@@ -38,6 +40,7 @@ writeFileSync(entry, [
   `export * as man from ${JSON.stringify(join(LIB, "manifest"))};`,
   `export * as png from ${JSON.stringify(join(LIB, "png"))};`,
   `export * as jpeg from ${JSON.stringify(join(LIB, "jpeg"))};`,
+  `export * as txt from ${JSON.stringify(join(LIB, "text"))};`,
   `export * as x509 from ${JSON.stringify(join(LIB, "x509"))};`,
   `export * as cose from ${JSON.stringify(join(LIB, "cose"))};`,
   `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
@@ -45,7 +48,7 @@ writeFileSync(entry, [
 ].join("\n") + "\n");
 const bundle = join(dir, "bundle.mjs");
 execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node", `--outfile=${bundle}`, "--log-level=error"], { cwd: WEB, stdio: "pipe" });
-const { man, png, jpeg, x509, cose, cbor, jumbf } = await import(`file://${bundle}`);
+const { man, png, jpeg, txt, x509, cose, cbor, jumbf } = await import(`file://${bundle}`);
 rmSync(dir, { recursive: true, force: true });
 
 const failures = [];
@@ -96,7 +99,8 @@ function checkEd25519(label, store, file) {
   const hashBox = manifest.children[0].children.find((c) => c.label === "c2pa.hash.data");
   const dh = cbor.decode(jumbf.cborContent(hashBox));
   const ex = (dh.get("exclusions") ?? []).map((e) => ({ start: e.get("start"), length: e.get("length") }));
-  check(`${label}: the data hash covers the file`, Buffer.compare(Buffer.from(man.dataHash(file, ex)), Buffer.from(dh.get("hash"))) === 0);
+  const covered = label.endsWith(".txt") ? man.dataHash(txt.normalisedRemainder(file, ex)) : man.dataHash(file, ex);
+  check(`${label}: the data hash covers the file`, Buffer.compare(Buffer.from(covered), Buffer.from(dh.get("hash"))) === 0);
 }
 
 const pngIn = tinyPng();
@@ -119,6 +123,15 @@ const mlSide = man.buildManifestStore({ ...common(), signer: mlSigner, asset: te
 check("twin-mldsa65.c2pa validates here", man.validateManifestStore(mlSide, text, now).valid);
 writeFileSync(join(outDir, "twin-mldsa65.txt"), text);
 writeFileSync(join(outDir, "twin-mldsa65.c2pa"), mlSide);
+// --- Text with the store at its end (Appendix A.8) ---------------------------------------------------------------------
+const words = new TextEncoder().encode("A paragraph written by a model, with the manifest at its end in variation selectors.\n");
+const edText = txt.embedInText(words, { ...common(), signer: edSigner });
+checkEd25519("twin-ed25519-embedded.txt", edText.store, edText.text);
+writeFileSync(join(outDir, "twin-ed25519-embedded.txt"), edText.text);
+const mlText = txt.embedInText(words, { ...common(), signer: mlSigner });
+check("twin-mldsa65-embedded.txt validates here", man.validateManifestStore(mlText.store, mlText.text, now, { covered: txt.normalisedRemainder }).valid);
+writeFileSync(join(outDir, "twin-mldsa65-embedded.txt"), mlText.text);
+
 // --- A JPEG, when one is given (APP11, Appendix A.3.1) ------------------------------------------------------------------
 if (jpegArg) {
   const jpegIn = new Uint8Array(readFileSync(jpegArg.slice("--jpeg=".length)));
@@ -148,4 +161,4 @@ if (failures.length) {
   console.error(`c2pa-twin FAILED:\n  ${failures.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`c2pa-twin OK: wrote twin-ed25519.png, twin-ed25519.txt/.c2pa, twin-mldsa65.png and twin-mldsa65.txt/.c2pa${jpegArg ? ", twin-ed25519.jpg, twin-mldsa65.jpg and twin-mldsa65-two-segments.jpg" : ""} to ${outDir}, each checked here first`);
+console.log(`c2pa-twin OK: wrote twin-ed25519.png, twin-ed25519.txt/.c2pa, twin-mldsa65.png, twin-mldsa65.txt/.c2pa and the two *-embedded.txt${jpegArg ? ", twin-ed25519.jpg, twin-mldsa65.jpg and twin-mldsa65-two-segments.jpg" : ""} to ${outDir}, each checked here first`);

@@ -54,6 +54,7 @@ function load() {
     `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
     `export * as png from ${JSON.stringify(join(LIB, "png"))};`,
     `export * as tool from ${JSON.stringify(join(LIB, "tool"))};`,
+    `export * as txt from ${JSON.stringify(join(LIB, "text"))};`,
   ].join("\n") + "\n");
   const out = join(dir, "bundle.mjs");
   execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node",
@@ -62,7 +63,7 @@ function load() {
 }
 
 const { out, dir } = load();
-const { man, jumbf, x509, cbor, png, tool } = await import(`file://${out}`);
+const { man, jumbf, x509, cbor, png, tool, txt } = await import(`file://${out}`);
 
 const AT = new Date("2026-12-04T00:00:00Z");
 const seed = Uint8Array.from({ length: 32 }, (_, i) => (i * 13 + 5) & 0xff);
@@ -193,6 +194,40 @@ section("png", () => {
   check("a chunk whose CRC does not match is refused", /CRC/.test(crcMsg), crcMsg || "accepted");
 });
 
+// Unstructured text (Appendix A.8): the appendix's own encoding examples, then a store at the end of a text.
+section("text", () => {
+  const u8 = (cp) => Buffer.from(String.fromCodePoint(cp), "utf8").toString("hex");
+  check("A.8.3.3 Table 13: 0x00, 0x0F, 0x10 and 0xFF as variation selectors and UTF-8",
+        [[0x00, 0xfe00, "efb880"], [0x0f, 0xfe0f, "efb88f"], [0x10, 0xe0100, "f3a08480"], [0xff, 0xe01ef, "f3a087af"]]
+          .every(([b, cp, h]) => txt.byteToSelector(b) === cp && u8(cp) === h && txt.selectorToByte(cp) === b), "a row differs");
+  const magic = Array.from(new TextEncoder().encode("C2PATXT\0"), txt.byteToSelector);
+  check("A.8.3.3: the magic C2PATXT\\0 encodes to U+E0133 U+E0122 U+E0140 U+E0131 U+E0144 U+E0148 U+E0144 U+FE00",
+        JSON.stringify(magic) === JSON.stringify([0xe0133, 0xe0122, 0xe0140, 0xe0131, 0xe0144, 0xe0148, 0xe0144, 0xfe00]), JSON.stringify(magic.map((x) => x.toString(16))));
+  const words = new TextEncoder().encode("A paragraph a model wrote. Cafe\u0301 is written here in its decomposed form.\n");
+  const { asset: _a, exclusions: _e, ...rest } = input;
+  const r = txt.embedInText(words, rest);
+  const found = txt.storeInText(r.text);
+  check("the wrapper is read back at the end of the text, with the recorded exclusion",
+        found && hex(found.store) === hex(r.store) && found.exclusion.start === words.length && found.exclusion.length === r.exclusion.length, JSON.stringify(found?.exclusion));
+  check("A.8.5: the wrapper's UTF-8 length is the deterministic target 3 + (13 + M) x 4 + 6",
+        r.exclusion.length === 3 + (13 + r.store.length) * 4 + 6 && r.text.length - words.length === r.exclusion.length, `${r.exclusion.length}`);
+  check("without the wrapper the text is the original, byte for byte", hex(r.text.subarray(0, words.length)) === hex(words), "differs");
+  const v = man.validateManifestStore(found.store, r.text, AT, { covered: txt.normalisedRemainder });
+  check("the embedded store validates against the text it is in", v.valid, JSON.stringify(codes(v).bad));
+  const nfc = new TextEncoder().encode(new TextDecoder().decode(words).normalize("NFC"));
+  check("the data hash is over the NFC form (A.8.6.2): the decomposed e and acute become one character",
+        hex(man.dataHash(nfc)) === hex(cbor.decode(jumbf.cborContent(jumbf.readSuperbox(r.store).children[0].children[0].children[1])).get("hash")) && nfc.length === words.length - 1,
+        "another hash");
+  const changed = r.text.slice(); changed[2] ^= 0x20;
+  const vb = man.validateManifestStore(txt.storeInText(changed).store, changed, AT, { covered: txt.normalisedRemainder });
+  check("a changed letter fails the data hash", codes(vb).bad.includes("assertion.dataHash.mismatch"), JSON.stringify(codes(vb).bad));
+  const twice = new Uint8Array([...r.text, ...r.text.subarray(words.length)]);
+  check("a text with two wrappers is treated as carrying none (A.8.4.1)", txt.findWrappers(twice).length === 2 && txt.storeInText(twice) === null, "read one");
+  let again = "";
+  try { txt.embedInText(r.text, rest); } catch (err) { again = err.message; }
+  check("a text that already carries a manifest is refused", /already carries/.test(again), again || "accepted");
+});
+
 // What the page's buttons run (web/src/lib/c2pa/tool.ts), with a fresh hedged key each time as the page signs.
 section("tool", () => {
   const signedPng = tool.signFile(pngIn, "picture.png", "digitalCreation");
@@ -201,15 +236,20 @@ section("tool", () => {
   const back = tool.checkFile(signedPng.output, null);
   check("checking the signed PNG reads its caBX and validates", back.where === "the PNG's caBX chunk" && back.validation?.valid, JSON.stringify(back));
   const text = new TextEncoder().encode("notes written by a model\n");
-  const signedText = tool.signFile(text, "notes.txt", "trainedAlgorithmicMedia");
-  check("the page's signer writes a sidecar for any other file", signedText.kind.startsWith("sidecar") && signedText.outputName === "notes.c2pa" && signedText.validation.valid,
+  const signedText = tool.signFile(text, "notes.md", "trainedAlgorithmicMedia");
+  check("the page's signer writes a sidecar for a file it does not embed in", signedText.kind.startsWith("sidecar") && signedText.outputName === "notes.c2pa" && signedText.validation.valid,
         JSON.stringify(codes(signedText.validation)));
+  const signedTxt = tool.signFile(text, "notes.txt", "trainedAlgorithmicMedia");
+  check("the page's signer embeds in a .txt at its end (A.8) and validates it", signedTxt.kind.startsWith("embedded at the end of the text") && signedTxt.outputName === "notes.c2pa.txt"
+        && signedTxt.validation.valid, JSON.stringify(codes(signedTxt.validation)));
+  const backTxt = tool.checkFile(signedTxt.output, null);
+  check("checking the signed text reads its wrapper and validates", backTxt.where === "the wrapper at the end of the text" && backTxt.validation?.valid === true, JSON.stringify(backTxt));
   const sideOk = tool.checkFile(text, signedText.output);
   check("checking a file with its sidecar validates", sideOk.validation?.valid === true, JSON.stringify(sideOk));
   const changedText = text.slice(); changedText[0] ^= 1;
   const sideBad = tool.checkFile(changedText, signedText.output);
   check("checking a changed file with its sidecar fails the data hash", sideBad.validation && codes(sideBad.validation).bad.includes("assertion.dataHash.mismatch"), JSON.stringify(sideBad));
-  check("a file that is neither PNG nor JPEG, with no sidecar, is not checked, and says why", /neither a PNG nor a JPEG/.test(tool.checkFile(text, null).problem ?? ""), "no reason");
+  check("a file with no manifest inside and no sidecar is not checked, and says why", /carries no manifest the tool can find inside it/.test(tool.checkFile(text, null).problem ?? ""), "no reason");
   check("a PNG with no caBX is not checked, and says why", /no caBX/.test(tool.checkFile(pngIn, null).problem ?? ""), "no reason");
   // A JPEG, when the caller hands one over (node writes none; tests/test_r86_c2pa_manifest.py passes one made by Pillow).
   const jpegArg = process.argv.find((a) => a.startsWith("--jpeg="));
@@ -223,7 +263,7 @@ section("tool", () => {
     check("a JPEG with no manifest is not checked, and says why", /no C2PA APP11/.test(tool.checkFile(j, null).problem ?? ""), "no reason");
   }
   const manifestText = new TextDecoder("latin1").decode(signedText.store);
-  check("the file's name is not written into the manifest", !manifestText.includes("notes.txt") && !manifestText.includes("dc:title"), "it is");
+  check("the file's name is not written into the manifest", !manifestText.includes("notes.md") && !manifestText.includes("dc:title"), "it is");
 });
 
 const emitArg = process.argv.find((a) => a.startsWith("--emit="));

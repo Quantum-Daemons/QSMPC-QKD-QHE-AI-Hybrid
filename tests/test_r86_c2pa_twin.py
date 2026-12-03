@@ -34,7 +34,29 @@ WEB = REPO / "web"
 ESBUILD = WEB / "node_modules" / ".bin" / "esbuild"
 SCRIPT = WEB / "scripts" / "c2pa_twin.mjs"
 FILES = ("twin-ed25519.png", "twin-ed25519.txt", "twin-ed25519.c2pa", "twin-mldsa65.png", "twin-mldsa65.txt", "twin-mldsa65.c2pa",
-         "twin-ed25519.jpg", "twin-mldsa65.jpg", "twin-mldsa65-two-segments.jpg")
+         "twin-ed25519.jpg", "twin-mldsa65.jpg", "twin-mldsa65-two-segments.jpg", "twin-ed25519-embedded.txt", "twin-mldsa65-embedded.txt")
+
+
+def _text_wrapper(data: bytes) -> tuple[int, int, bytes, bytes]:
+    """Appendix A.8, read here: (start, length) of U+FEFF and the variation-selector run in UTF-8 bytes, the wrapper's
+    bytes, and the store."""
+    text = data.decode("utf-8")
+    i = text.index("\ufeff")
+    vals = []
+    for ch in text[i + 1:]:
+        cp = ord(ch)
+        if 0xFE00 <= cp <= 0xFE0F:
+            vals.append(cp - 0xFE00)
+        elif 0xE0100 <= cp <= 0xE01EF:
+            vals.append(cp - 0xE0100 + 16)
+        else:
+            break
+    raw = bytes(vals)
+    start = len(text[:i].encode("utf-8"))
+    length = len(("\ufeff" + text[i + 1:i + 1 + len(vals)]).encode("utf-8"))
+    assert raw[:8] == b"C2PATXT\x00" and raw[8] == 1, "magic and version"
+    m = int.from_bytes(raw[9:13], "big")
+    return start, length, raw, raw[13:13 + m]
 
 
 def _require_browser_or_skip() -> None:
@@ -123,13 +145,36 @@ def test_the_jpegs_carry_the_store_in_contiguous_app11_segments(twin: Path, name
         assert len(segs) == 2
 
 
-@pytest.mark.parametrize("name", ["twin-ed25519.c2pa", "twin-ed25519.png", "twin-ed25519.jpg"])
+@pytest.mark.parametrize("name", ["twin-ed25519-embedded.txt", "twin-mldsa65-embedded.txt"])
+def test_the_texts_carry_the_store_as_a_deterministic_wrapper(twin: Path, name: str) -> None:
+    """Appendix A.8 read here: the wrapper at the end, its UTF-8 length 3 + (13 + M) x 4 + 6, the padding zeros then
+    0x10s, the exclusion its range, and the hash over the rest normalised to NFC with Python's unicodedata."""
+    import hashlib
+    import unicodedata
+
+    data = (twin / name).read_bytes()
+    start, length, raw, store = _text_wrapper(data)
+    assert start + length == len(data), "the wrapper is at the end"
+    assert length == 3 + (13 + len(store)) * 4 + 6, "A.8.5's deterministic length"
+    pad = raw[13 + len(store):]
+    zeros = len(pad) - len(pad.lstrip(b"\x00"))
+    assert pad == b"\x00" * zeros + b"\x10" * (len(pad) - zeros) and len(pad) - zeros < 3, "padding: zeros, then G mod 3 bytes of 0x10"
+    manifest = _superbox(store)["children"][-1]
+    data_hash = _one({a["label"]: a for a in manifest["children"][0]["children"]}["c2pa.hash.data"]["cbor"][0])
+    assert data_hash["exclusions"] == [{"start": start, "length": length}]
+    rest = unicodedata.normalize("NFC", (data[:start] + data[start + length:]).decode("utf-8")).encode("utf-8")
+    assert data_hash["hash"] == hashlib.sha256(rest).digest()
+
+
+@pytest.mark.parametrize("name", ["twin-ed25519.c2pa", "twin-ed25519.png", "twin-ed25519.jpg", "twin-ed25519-embedded.txt"])
 def test_openssl_accepts_the_ed25519_twin(twin: Path, name: str) -> None:
     pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
     from cryptography import x509
 
     data = (twin / name).read_bytes()
-    if name.endswith(".jpg"):
+    if name.endswith("-embedded.txt"):
+        data = _text_wrapper(data)[3]
+    elif name.endswith(".jpg"):
         segs = _app11(data)
         data = segs[0][2][8:] + b"".join(c[16:] for _, _, c in segs[1:])
     elif name.endswith(".png"):

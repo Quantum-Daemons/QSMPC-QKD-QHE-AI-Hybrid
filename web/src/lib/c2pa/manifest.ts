@@ -180,8 +180,16 @@ function fail(v: Validation, code: string, about: string, explanation: string): 
   return v;
 }
 
+export interface ValidateOptions {
+  /**
+   * What the data hash covers, from the asset and the recorded exclusions; by default the bytes without the excluded
+   * ranges. Unstructured text (Appendix A.8) normalises what remains to NFC first (web/src/lib/c2pa/text.ts).
+   */
+  covered?: (asset: Uint8Array, exclusions: Exclusion[]) => Uint8Array;
+}
+
 /** Validate a manifest store against the asset's bytes, at time `at` for the certificate's validity. */
-export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array, at: Date): Validation {
+export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array, at: Date, opts: ValidateOptions = {}): Validation {
   const v: Validation = { valid: true, success: [], informational: [], failure: [] };
   let store: Superbox;
   try {
@@ -299,7 +307,7 @@ export function validateManifestStore(storeBytes: Uint8Array, asset: Uint8Array,
   if (!(want instanceof Uint8Array)) return fail(v, "assertion.dataHash.malformed", LABELS.dataHash, "no hash");
   let got: Uint8Array;
   try {
-    got = dataHash(asset, exclusions);
+    got = opts.covered ? sha256(opts.covered(asset, exclusions)) : dataHash(asset, exclusions);
   } catch (e) {
     return fail(v, "assertion.dataHash.malformed", LABELS.dataHash, (e as Error).message);
   }
