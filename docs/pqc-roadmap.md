@@ -290,8 +290,8 @@ pointer and the dates.
   carries metadata, owes signed metadata: the `ai_provenance` record, explained in `ai_provenance_note`
   ([`ai-act-art50-gap-analysis.md`](ai-act-art50-gap-analysis.md)). This bullet called Art. 50(2) not
   applicable and named a `provenance_note` block until Round 86.
-- Systems placed on the market before 2 August 2026 have until 2 December 2026 for Art. 50(2) (new
-  Art. 111(4)). Certificate transparency shows the demo's public name reachable from 2026-06-27, before that
+- Systems placed on the market before 2 August 2026 had until 2 December 2026 for Art. 50(2) (new
+  Art. 111(4)); that transition has ended (re-read on 2026-12-03). Certificate transparency shows the demo's public name reachable from 2026-06-27, before that
   date (answered on 2026-11-24 in [`ai-act-art50-gap-analysis.md`](ai-act-art50-gap-analysis.md), which records
   reading "reachable" as "placed on the market or put into service" as the operator's working assumption, not as
   legal advice); it does not change the conclusion above.

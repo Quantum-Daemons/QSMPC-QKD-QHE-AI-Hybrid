@@ -8573,6 +8573,13 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
 - **BLOCKED UNTIL 2026-12-03.** The AI Act's Article 111(4) transition for systems placed on the market before 2 August
   2026 ends on 2 December 2026 (`docs/ai-act-art50-gap-analysis.md`, `docs/pqc-roadmap.md`). Re-read the Commission's
   Article 50 guidance and the Code of Practice for anything issued at the transition's end, and correct both documents.
+  **DEADLINE EXECUTED Round 86** (read at source on 2026-12-03, 09:30 to 09:50 JST). EUR-Lex's Regulation (EU) 2026/1744 adds
+  Art. 111(4) as recorded: providers of generative systems placed on the market before 2 August 2026 "shall take the
+  necessary steps in order to comply with Article 50(2) by 2 December 2026". Nothing was issued at the transition's end:
+  the Commission's Code of Practice page was last updated on 25 November 2026 and its Article 50 FAQ on 24 July 2026,
+  and no Commission news item dated 2 or 3 December names Article 50. Both documents, the regulatory clock and the
+  Agentic AI panel's comment now state the transition in the past tense; the comment also said the final guidelines
+  landed on 20 July 2026, the draft's approval date, and now gives the adoption, 5 November 2026 (C(2026) 7702 final).
 - **BLOCKED UNTIL 2026-12-03.** ETSI's TB approval of GS QKD 015 ed3 and GS QKD 014 ed2 was scheduled for 2026-12-02 (this register,
   above). Read their status at ETSI, update the QKD-SDN control plane's references and name the versions where the pages cite them.
   **DEADLINE EXECUTED Round 86** (read at ETSI on 2026-12-01). Neither approval is scheduled for 2026-12-02 any more: ETSI's work

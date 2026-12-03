@@ -129,12 +129,13 @@ checked by both in CI. The record carries no prompt and nothing about the visito
 
 ## When the demo was placed on the market (the operator's question, answered 2026-11-24)
 
-Article 111(4) grants until **2 December 2026** only to systems "placed on the market before
-2 August 2026". Whether this demo was placed on the market or put into service before that date is a
-factual question about when the public URL first became reachable. It does not change the conclusion above,
-since the download has been marked since Round 86 and the date of that is before the transition ends, but it
-determines whether the download was compliant from 2 August 2026 or only by 2 December, so it was established
-and is written down below.
+Article 111(4) granted until **2 December 2026** only to systems "placed on the market before
+2 August 2026"; that transition has ended (re-read at EUR-Lex on 2026-12-03, when nothing had been issued at its end:
+the Commission's Code of Practice page was last updated on 25 November 2026 and its Article 50 FAQ on 24 July 2026).
+Whether this demo was placed on the market or put into service before 2 August 2026 is a factual question about when
+the public URL first became reachable. It does not change the conclusion above, since the download had been marked
+since Round 86, before the transition ended, but it determines whether the download was compliant from 2 August 2026
+or only by 2 December, so it was established and is written down below.
 
 **Answered 2026-11-24, from certificate transparency.** The public logs, read through crt.sh on 2026-11-24, list the
 first certificate for the demo's name issued by Let's Encrypt (intermediate
@@ -143,7 +144,7 @@ name, 2026-10-24, about 60 days apart, as Caddy renews. Let's Encrypt validated 
 the HTTP-01 or TLS-ALPN-01 challenge that a Caddyfile without a DNS provider uses, as both of this repository's do, that
 means the host answered at its public name that day. The repository's own earliest record of a page on the public host
 is later, Round 21 (2026-08-06 to 08-08). So the demo was reachable at its public URL before 2 August 2026, and the
-transition to 2 December 2026 is the one this document assumes. Whether reachable means "placed on the market or put
+transition to 2 December 2026 was the one that applied. Whether reachable means "placed on the market or put
 into service" is a legal reading, recorded here as the operator's working assumption, not as legal advice.
 
 Scope is also worth stating plainly: the free and open-source exclusion in Art. 2(12) is expressly

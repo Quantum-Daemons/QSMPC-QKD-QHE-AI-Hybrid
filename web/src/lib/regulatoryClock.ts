@@ -77,7 +77,7 @@ export const CLOCK: ClockRow[] = [
   { lane: "NIST", short: "FIPS 203-205 final", when: "2024-08", t: 2024.6, instrument: "NIST FIPS 203 / 204 / 205", binds: "standards",
     what: "ML-KEM, ML-DSA and SLH-DSA published as final standards", firmness: "in force", sources: [SOURCES.fips] },
   { lane: "EU", short: "AI Act Art. 50", when: "2026-08-02", t: 2026.58, instrument: "EU AI Act, Art. 50", binds: "EU: chatbots, synthetic content and deep fakes, emotion-recognition and biometric-categorisation deployers",
-    what: "transparency obligations apply, the Act's general date of application; Art. 50(2) systems already on the market have until 2026-12-02 (Regulation (EU) 2026/1744); governance (Chapter VII) has applied since 2025-08-02", firmness: "in force", sources: [SOURCES.aiAct, SOURCES.omnibus] },
+    what: "transparency obligations apply, the Act's general date of application; Art. 50(2) systems already on the market had until 2026-12-02 (Regulation (EU) 2026/1744), a transition that has ended; governance (Chapter VII) has applied since 2025-08-02", firmness: "in force", sources: [SOURCES.aiAct, SOURCES.omnibus] },
   { lane: "NIST", short: "FIPS 140-2 historical", when: "2026-09-22", t: 2026.72, instrument: "NIST CMVP", binds: "US and Canadian federal agencies",
     what: "FIPS 140-2 certificates active until 2026-09-21 and on the CMVP Historical List from 2026-09-22: existing systems only; FIPS 140-3 for new systems that need validation", firmness: "passed", sources: [SOURCES.cmvp] },
   { lane: "US federal", short: "agency plans due", when: "~2026-10-22", t: 2026.81, instrument: "OMB M-26-15", binds: "US federal agencies",
