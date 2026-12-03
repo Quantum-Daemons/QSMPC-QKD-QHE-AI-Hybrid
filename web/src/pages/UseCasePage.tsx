@@ -23,6 +23,7 @@ import Nodule3dCard from "../components/Nodule3dCard";
 import PcgFlCard from "../components/PcgFlCard";
 import MurmurDpCard from "../components/MurmurDpCard";
 import SatBoundaryCard from "../components/SatBoundaryCard";
+import SatOpssatBenchmarkCard from "../components/SatOpssatBenchmarkCard";
 import SatelliteQcnnCard from "../components/SatelliteQcnnCard";
 import SatVusPrCard from "../components/SatVusPrCard";
 import SatThresholdsCard from "../components/SatThresholdsCard";
@@ -476,6 +477,8 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {/* Jinan-1's measured pass against the downlink model (Round 86, batch 6): a post-hoc comparison, and it says so. */}
       {usecase === "satellite_comms" && <SatJinanPassCard />}
       {usecase === "satellite_comms" && <SatBoundaryCard />}
+      {/* Round 86, batch 24: the OPS-SAT-AD paper's Table 3 beside this page's models, AUC PR against F1, no ranking. */}
+      {usecase === "satellite_comms" && <SatOpssatBenchmarkCard />}
       {usecase === "satellite_comms" && <SatelliteQcnnCard />}
       {usecase === "satellite_comms" && <SatqkdCheckCard />}
       {usecase === "satellite_comms" && artifacts?.forecast_residual ? <SatForecastResidual report={artifacts.forecast_residual as ForecastResidualReport} /> : null}
