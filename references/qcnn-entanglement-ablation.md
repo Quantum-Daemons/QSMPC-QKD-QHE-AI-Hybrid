@@ -139,7 +139,7 @@ spread. A single seeded number with a [0.6230, 0.9333] range behind it should ca
 
 **The medical card no longer publishes 0.6230.** After the Round 46 circuit replacement, Round 47's two
 corrections - the fully-connected-block rewrite and then the dead-parameter reordering - and Round 84's
-retrain at c = 0.5, the shipped medical artifact reports accuracy **0.953488** with minority-class F1
+retrain at $`c = 0.5`$, the shipped medical artifact reports accuracy **0.953488** with minority-class F1
 **0.939394** at seed 0, level with the same logistic regression's 0.953488 / 0.939394. On that circuit seed
 0 is a favourable draw, second highest of five (mean 0.9349, sd 0.0280), and over five seeds logistic
 regression is ahead: `models/qcnn_medical/README.md`. The seed sweep in this file was not re-run on these

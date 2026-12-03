@@ -75,7 +75,7 @@ a real QCNN) and corrected TWICE in Round 47 - once for the fully-connected bloc
 readout, and once for two classes of analytically dead parameter. That gave accuracy
 **0.883721** with minority-class F1 **0.84375** against the same logistic regression's **0.953488** /
 **0.939394**, so the direction of the comparison held and only its size moved. Round 84's retrain at
-c = 0.5 then brought seed 0 level, 0.953488 each, with logistic regression ahead over five seeds
+$`c = 0.5`$ then brought seed 0 level, 0.953488 each, with logistic regression ahead over five seeds
 (`models/qcnn_medical/README.md`). The
 intermediate figures from the first Round 47 retrain, accuracy 0.860465 with minority-class F1
 0.8125, are themselves SUPERSEDED and are recorded here only so the sequence is followable.
@@ -120,9 +120,9 @@ Published model running inside the orchestration, per use case:
 | Use case | Model | Adapter | Execution provider | Latency | Input |
 |---|---|---|---|---|---|
 | finance_aml | finance_aml.gbm | B | onnx-wasm | 1.42 ms | $`1 \times 32`$ |
-| medical_fl | medical_fl.resnet18 | A software | onnx-webgpu | 288 ms | 1x1x28x28 |
-| medical_fl | medical_fl.resnet50 | A software | onnx-webgpu | 12842 ms | 1x1x28x28 |
-| medical_fl | medical_fl.resnet50 | B none | onnx-wasm | **42 ms** | 1x1x28x28 |
+| medical_fl | medical_fl.resnet18 | A software | onnx-webgpu | 288 ms | $`1 \times 1 \times 28 \times 28`$ |
+| medical_fl | medical_fl.resnet50 | A software | onnx-webgpu | 12842 ms | $`1 \times 1 \times 28 \times 28`$ |
+| medical_fl | medical_fl.resnet50 | B none | onnx-wasm | **42 ms** | $`1 \times 1 \times 28 \times 28`$ |
 | genomics | none registered, and the run says so | | | | |
 | telecom_ids | telecom_ids.qml | B | onnx-wasm | 5.94 ms | $`1 \times 7`$ |
 | satellite_comms | satellite_comms.telemanom | A software | onnx-webgpu | 151 ms | $`1 \times 250 \times 6`$ |
@@ -4372,7 +4372,7 @@ five result files) and reproduced:
 | data | four UCI files, the MD5s FLamby's download script checks | the same MD5s; 303, 294, 123 and 200 raw rows |
 | preparation | slope, ca and thal dropped, missing rows removed, columns 2 and 6 dummy-coded with the first level dropped, the label binarised, a 66/34 split per centre at random_state 43 (stratified where each class has more than two rows), per-centre standardisation on training rows with the sample standard deviation | the same; 199/104, 172/89, 30/16 and 85/45 rows, FLamby's counts; 13 features |
 | training | `nn.Linear(13, 1)`; Adam at 0.001, batches of 4, 50 epochs for pooled; FedAvg with SGD at 0.001, 15 rounds of 100 local steps | the same; each hospital alone with the pooled settings |
-| metric | accuracy at 0.5, averaged over the four test sets; AUC is commented out, FLamby's comment says because centre 2 (Switzerland) has only y = 1 | the same; of the 46 complete Swiss rows one has no disease (raw file: 8 of 123), and it falls in the test split, so the 30 Swiss training rows hold one class |
+| metric | accuracy at 0.5, averaged over the four test sets; AUC is commented out, FLamby's comment says because centre 2 (Switzerland) has only $`y = 1`$ | the same; of the 46 complete Swiss rows one has no disease (raw file: 8 of 123), and it falls in the test split, so the 30 Swiss training rows hold one class |
 | results, five seeds (sample standard deviation) | FLamby, seeds 42 to 46, the four client test sets (each file also scores a pooled test set, left out): alone 0.722, 0.629, 0.567, 0.637; FedAvg $`0.685 \pm 0.028`$; FedYogi $`0.731 \pm 0.013`$; pooled 0.735 | seeds 0 to 4: alone 0.735, 0.636, 0.601, 0.644; FedAvg $`0.712 \pm 0.017`$; pooled 0.715 |
 
 The browser module and its Python twin agree on every figure of every arm for seeds 0 to 2, and on mulberry32's

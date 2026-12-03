@@ -218,7 +218,7 @@ two that pass are the point of the table, not a failure of it: they sit in the l
 | Seeded defect | Result | Caught by |
 |---|---|---|
 | Noise: drop the psk-mode MixKey(e.public_key) | caught | message 0 differs from byte 32 |
-| Noise: big-endian nonce | caught | message 4 (the first with n = 1; n = 0 encodes the same both ways) |
+| Noise: big-endian nonce | caught | message 4 (the first with $`n = 1`$; $`n = 0`$ encodes the same both ways) |
 | Noise: responder sends with c1 | caught | transport decrypt fails |
 | Noise: HKDF outputs swapped | caught | message 0 |
 | Noise: prologue not hashed | caught | message 0 differs from byte 64 |

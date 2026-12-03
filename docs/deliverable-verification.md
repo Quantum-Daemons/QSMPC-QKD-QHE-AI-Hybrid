@@ -4389,7 +4389,7 @@ none of which was confirmed here to run both parties in one tab without a server
 **Walked on the public demo with this branch deployed** (67394fa, serving `index-BnD6oAsI.js`, the file
 name the local build produced). All ten pages render their headings with no error boundary and zero
 horizontal overflow at 1280 px, and the pages carrying the new selects measure zero overflow at 390 px
-(both selects end at x=262). The Model backend select appears only where a published model exists.
+(both selects end at $`x = 262`$). The Model backend select appears only where a published model exists.
 The agent's first run on WASM answered in 11.0 s including the 237 MB download, which before this
 change timed out on every first visit, and a warm run took 1.4 s. The medical pipeline ran in 14 s
 with ResNet-18 on onnx-wasm in 38.17 ms, the satellite pipeline in 6 s with Telemanom on onnx-wasm in
@@ -5832,8 +5832,8 @@ in 2b70f2d and were re-walked.
   against the model's 0.0117; QSDC NOT AVAILABLE with $`C_s = -123.39`$ and no eavesdropper, the link budget
   named as the limit.
 - QRNG: "cutoffs at the assessed 0.9 bit/sample; this stream's estimate 0.97", repetition count 16 of
-  24 and adaptive proportion 545 of 625, the two cutoffs SP 800-90B gives at H = 0.9.
-- E91 on `/orchestration`: S = 2.66 at a model QBER of 0.0297, which is $`2\sqrt{2}\,(1 - 2Q)`$; 145,722
+  24 and adaptive proportion 545 of 625, the two cutoffs SP 800-90B gives at $`H = 0.9`$.
+- E91 on `/orchestration`: $`S = 2.66`$ at a model QBER of 0.0297, which is $`2\sqrt{2}\,(1 - 2Q)`$; 145,722
   secure bits.
 - Finance and medical: the measured branch ran (node-seal CKKS with Polytune), 922.48 KB at two
   classes as before, and the medical student's encrypted convolution ran on its published weights;
@@ -5869,7 +5869,7 @@ it against that paper's Table I: efficiency 0.5, $`10^{-8}`$ dark counts per gat
 `tests/test_the_fibre_set_is_rusca_2018.py` quotes the sentence beside each value.
 
 **The dead time is modelled, because at 1 GHz it is not a detail.** Their SNSPDs have a 100 ns dead
-time, corrected by their Eq. (B3), c = 1 / (1 + R P t_DT). `qkd/channel.py::dead_time_factor` and its
+time, corrected by their Eq. (B3), $`c = 1 / (1 + R P t_{\mathrm{DT}})`$. `qkd/channel.py::dead_time_factor` and its
 browser twin implement the non-paralysable form, with two departures stated in the code: P is taken
 before the correction (as printed, (B3) is implicit), and it counts every click rather than (B3)'s
 Z-basis sum, because a detector is dead after any click; at this project's symmetric bases that is the
@@ -5921,7 +5921,7 @@ round.**
 - The clock is part of the model now, and the page shows it: Source rate 100 MHz gives $`4.307 \times 10^{-3}`$
   bit/pulse, 430,676 bit/s and 86,135 secure bits, the factor going from 0.625 to 0.943 as predicted.
 - Satellite: unchanged at $`1.723 \times 10^{-5}`$ bit/pulse, 1,723 bit/s and 344 bits, its clock credited to Liao.
-- E91 on `/orchestration`: S = 2.69 at a model QBER of 0.0247, $`2\sqrt{2}\,(1 - 2Q)`$; 91,303 secure bits.
+- E91 on `/orchestration`: $`S = 2.69`$ at a model QBER of 0.0247, $`2\sqrt{2}\,(1 - 2Q)`$; 91,303 secure bits.
 - Cross-origin isolated; console: no errors, only "Failed to create WebGPU Context Provider".
 
 **A CI fragility removed.** `npm ci` failed twice on one commit in Round 75, a Python job and a web
@@ -7380,7 +7380,7 @@ next retrain.
 **Changed in the README and the report together.** The report's flowcharts are held equal to the
 README's by `tests/test_the_report_figures_match_the_readme.py`, so these nodes changed in both:
 - "Key possible? ... E91: CHSH S above 2" now ends "E91: key rate above 0" on the four use cases
-  with a fibre QKD stage: the device-dependent rate reaches zero at S = 2.27 at the shipped
+  with a fibre QKD stage: the device-dependent rate reaches zero at $`S = 2.27`$ at the shipped
   error-correction efficiency of 1.16, before S falls to 2, so the rate decides;
 - the satellite's QKD node now reads "Free-space QKD, simulated: a model of the Micius downlink", and
   its telemetry node "Telemetry sent directly over the simulated quantum channel";
@@ -7501,7 +7501,7 @@ GitHub Support can drop; the owner holds a drafted request. Commit ids cited in 
   both languages; the control plane's channel time is the key block's; the relay counts pass pairs at
   the page's own finite key; model cards carry measured baselines; the Validations download waits for
   a result; the sidebar's contrast and underlined links.
-- The medical QCNN reads its artefact's raw columns in its units at c = 0.5; the telecom circuit is
+- The medical QCNN reads its artefact's raw columns in its units at $`c = 0.5`$; the telecom circuit is
   Hur et al.'s SU(4) block over overlapping bonds; the two 9-wire artefacts are deleted.
 - Held-out encrypted figures: finance 8,192 rows, medical 171, telecom 600. The overlays carry a
   licence link and a change note.
@@ -7556,7 +7556,7 @@ against post-August-2026 primary sources; six implementation agents fixed what t
   verified.
 
 **The finance QCNN at four wires** (dfa93b1). Retrained on the four columns the linear model reads,
-under the protocol pre-registered on 2026-10-30, kept unchanged (c = 1, tree, 3 layers, 120 epochs,
+under the protocol pre-registered on 2026-10-30, kept unchanged ($`c = 1`$, tree, 3 layers, 120 epochs,
 validation-F1 checkpoint). Held-out minority-class F1 0.2286 against the logistic regression's
 0.4390; they disagree on 6 test rows, exact McNemar $`p = 0.21875`$. Over five seeds the QCNN's mean F1 is
 0.4218 and it leads on two; no winner.
@@ -8363,7 +8363,7 @@ decryption-results problem.
   says what holds: input privacy by the QOTP theorem, correctness tested at four depths, nothing checking a deviating server.
 - "The teachers already sit at or above their published baselines" holds for one of five, so the model-strategy note gives
   all five. Two references and a log note still called 0.883721 the shipped medical accuracy, two rounds after the
-  retrain at c = 0.5 moved it to 0.953488, level with logistic regression at seed 0 and behind it over five seeds.
+  retrain at $`c = 0.5`$ moved it to 0.953488, level with logistic regression at seed 0 and behind it over five seeds.
 - The Value page's headings said Q-Day "is being pulled forward" and resource estimates are "collapsing" over cards that say
   estimates are falling. They say that now.
 - The Space's README described a capability probe and a REMOTE label that do not exist; the Rhombus repository's name

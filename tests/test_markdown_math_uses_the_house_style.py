@@ -98,6 +98,8 @@ def test_github_markdown_has_no_plain_inline_math() -> None:
 #: quotes and blockquote lines are not read, nor are code, math spans and display blocks.
 #: Batch 25 (2026-12-03) added scientific notation typed as prose (5.96e-08 for $`5.96 \times 10^{-8}`$), 28 of
 #: them in the register; a short token with a digit both sides of an "e", such as a commit id (3393e48), is not one.
+#: It added, too, a product of numbers (28x28, 224 x 224) and a one-letter equality (S = 2.66, c = 0.5), which the
+#: batch wrote as $`28 \times 28`$ and $`S = 2.66`$; hex (0x00) and a letter inside a URL's query are not read.
 _PROSE_FORMULA = {
     "power": re.compile(r"(?<![\w/.-])(?:\d+|[A-Za-z]|\))\^[-+]?(?:\d+|[A-Za-z]\w*|\{[^}]*\}|\([^)]*\))"),
     "subscript": re.compile(r"(?<![\w/.`-])[A-Za-z]_(?:[a-z0-9]|\{[^}]*\})(?![\w/])"),
@@ -106,6 +108,8 @@ _PROSE_FORMULA = {
     "plus-minus": re.compile(r"(?<!\w)\+/?-\s?\d"),
     "absolute value": re.compile(r"(?<![|\w])\|[a-zA-Z][\w ]{0,12}\|(?![|\w])"),
     "scientific notation": re.compile(r"(?<![\w.$/-])(?:\d+\.\d+e[-+]?\d+|\d+e[-+]\d+|\d{1,2}e\d{1,2})(?![\w]|\.\d)"),
+    "product": re.compile(r"(?<![\w.#/,-])(?!0x)\d+(?:\.\d+)?(?:\s?x\s?\d+(?:\.\d+)?)+(?![\w])"),
+    "one-letter equality": re.compile(r"(?<![^\s(])[A-Za-z]\s?=\s?-?\d"),
 }
 _QUOTED = re.compile(r'"[^"]*"')
 
@@ -148,11 +152,13 @@ def _prose_formulas(text: str) -> list[str]:
 
 def test_the_prose_formula_detector_sees_one_and_skips_quotes_and_code() -> None:
     """Without this, a detector that matches nothing would pass the test below."""
-    sample = ("A mask of 2^30 hides x_k, and S = 2 sqrt(2) holds when p <= 1, within +/- 0.4 of |B|, to 1e-9.\n\n"
+    sample = ("A mask of 2^30 hides x_k, and S = 2 sqrt(2) holds when p <= 1, within +/- 0.4 of |B|, to 1e-9, at 1x1x28x28.\n\n"
               'Quoted: "rises with n >= 15" and "within 1e-9". Code: `2^30`, `1e-9` and $`2^{30}`$.\n\n'
-              "> A quote: 2^30.\n\nMerged as 3393e48, and 2818e31 too, at 1.5.\n\n$$\nC_s = 10^{-5}\n$$\n")
+              "> A quote: 2^30.\n\nMerged as 3393e48, and 2818e31 too, at 1.5, mode 0x00, see https://a.org/?q=1.\n\n"
+              "$$\nC_s = 10^{-5}\n$$\n")
     names = sorted({hit.split()[1] for hit in _prose_formulas(sample)})
-    assert names == ["absolute", "inequality", "plus-minus", "power", "root", "scientific", "subscript"], names
+    assert names == ["absolute", "inequality", "one-letter", "plus-minus", "power", "product", "root", "scientific",
+                     "subscript"], names
     assert all(hit.startswith("1:") for hit in _prose_formulas(sample)), _prose_formulas(sample)
 
 
@@ -249,6 +255,24 @@ FROZEN = {
         "14aa1a9817513e6302e0764b84ec2f15ffe18530e5895078c5a20ed54a68facb",
     "references/medical-encoder-head-second-preregistration.md":
         "c3ef98464e4507d2817b21bb4bdc2a48c88b266e0f3d7d2c0ee5448b6ef16692",
+    # And six that write a product of numbers (28x28) or a one-letter equality (C = 10) as prose: the medical square
+    # student (committed 2026-11-19, 2818e319, and corrected before any run, ab2a58f2), the 3D nodule square student
+    # (2026-11-24, 846bc841, before any label was counted), the BreastMNIST framing and second-site checks (2026-11-28,
+    # b0e2cdc5), the students on BUSI's crops (2026-11-29, aadfe50c), the four square networks' telecom QKD student
+    # (2026-11-29, 63004e74) and R1b on two unseen sites (2026-11-30, 0605f547), each before any of its runs and all but
+    # the first pinned by its script at the same hash.
+    "references/medical-square-student-preregistration.md":
+        "c8a8b5d5427b42e0fde137177872d525d9773fa780dd9248e802cbb6489667b5",
+    "references/medical-nodule3d-square-student-preregistration.md":
+        "9f6ec0871b5c3aa2c1d2064923c1f61fcf556d30485d0f35f6a01f1c97c8c7e5",
+    "references/medical-breast-framing-normalisation-second-site-preregistration.md":
+        "e986882ad2ff663711cd55321327b8e1812909613cf088c14f5feb337583c081",
+    "references/medical-busi-crop-students-preregistration.md":
+        "e167dbc0227404d5f0ba87fa34f8b960e5ab41f75159d11e17d9c1d3988e008c",
+    "references/telecom-qkd-square-student-preregistration.md":
+        "c3767540a5befb4ca24ac09008ceebb3e55b1dc53c2e6a6f4f2ace2c40e0f2fe",
+    "references/medical-r1b-external-sites-preregistration.md":
+        "081d41734fb9c38debccfb83bea1783c3cae8ce6826426db14f4ece8fe0b1567",
 }
 
 
