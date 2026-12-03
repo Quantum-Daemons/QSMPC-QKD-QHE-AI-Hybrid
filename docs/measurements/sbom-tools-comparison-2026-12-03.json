@@ -5,8 +5,8 @@
   "version": "0.4.0"
  },
  "as_of": "2026-12-03",
- "cbom_sha256": "135174d7d0222089e5a7b1be12335e500b096ba731d523a0b4287965b07bf758",
- "tool_read_sha256": "135174d7d0222089e5a7b1be12335e500b096ba731d523a0b4287965b07bf758",
+ "cbom_sha256": "ec2a0d87e751c3a35f4e086f14a744c0626167a3ecf1b3a7adb1b35656957023",
+ "tool_read_sha256": "ec2a0d87e751c3a35f4e086f14a744c0626167a3ecf1b3a7adb1b35656957023",
  "tool_summary": {
   "score": 25,
   "counts": {
