@@ -1,6 +1,6 @@
 > **Dated tool output, not a compliance statement.** This is the CBOM part of what sbom-tools 0.4.0 (MIT; release asset
 > `sbom-tools-linux-x86_64.tar.gz`, SHA-256 `94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8`) printed on
-> 2026-12-03 for `web/public/cbom/qsh.cdx.json` (SHA-256 `ec2a0d87e751c3a35f4e086f14a744c0626167a3ecf1b3a7adb1b35656957023`), offline:
+> 2026-12-03 for `web/public/cbom/qsh.cdx.json` (SHA-256 `e14f9728e82b1f6fed5c7e1c23d495a31db5032d85cb917823aacdd3665d2084`), offline:
 > `sbom-tools view qsh.cdx.json --bom-type cbom --as-of 2026-12-03 --offline -o markdown`. Below the line the text is the
 > tool's, unaltered, up to its CRA section, which is left out here: it scores product metadata (a PSIRT contact, a supplier,
 > a CE marking, a support period) that a cryptography inventory does not carry. CI keeps the whole view, unaltered, as an
