@@ -280,34 +280,33 @@ export function c2paProfileCertificate(o: ProfileCertificateOptions): Uint8Array
       ext.basicConstraints(false, true),
       ext.extKeyUsage([OID.c2paClaimSigning, OID.documentSigning]),
       ext.subjectKeyIdentifier(keyIdentifier(o.publicKey)),
+      // C2PA 2.5 section 13.5.1.1 lets a self-signed certificate leave this out, but the C2PA SDK (c2pa-rs's
+      // check_certificate_profile) requires it on every signer, and RFC 5280 section 4.2.1.1 allows it on a self-signed
+      // one; it names the same key as the subject key identifier.
+      ext.authorityKeyIdentifier(keyIdentifier(o.publicKey)),
     ],
   }, { oid: o.keyOid, sign: o.sign });
 }
 
-/** A self-signed end-entity certificate to C2PA 2.5's claim-signer profile (section 13.5.1). */
+/** A self-signed end-entity certificate to C2PA 2.5's claim-signer profile (section 13.5.1), for an ML-DSA key from its seed. */
 export function c2paSignerCertificate(o: SignerOptions): Uint8Array {
   const pub = ML_DSA[o.name].impl.keygen(o.seed).publicKey;
-  const serial = o.serial.slice();
-  if (serial.length < 1 || serial.length > 20) throw new DerError("a serial is 1 to 20 bytes");
-  serial[0] &= 0x7f;
-  if (serial.every((b) => b === 0)) serial[serial.length - 1] = 1;
-  const dn: Name = [{ oid: OID.commonName, type: "utf8", value: o.commonName }];
-  return signCertificate({
-    serial,
-    signatureAlgorithm: OID[o.name],
-    issuer: dn,
+  return c2paProfileCertificate({
+    keyOid: OID[o.name],
+    publicKey: pub,
+    sign: (tbs) => {
+      const { secretKey } = ML_DSA[o.name].impl.keygen(o.seed);
+      try {
+        return ML_DSA[o.name].impl.sign(tbs, secretKey, {});
+      } finally {
+        secretKey.fill(0);
+      }
+    },
+    commonName: o.commonName,
     notBefore: o.notBefore,
     notAfter: o.notAfter,
-    subject: dn,
-    publicKeyAlgorithm: OID[o.name],
-    publicKey: pub,
-    extensions: [
-      ext.keyUsage([KEY_USAGE.digitalSignature], true),
-      ext.basicConstraints(false, true),
-      ext.extKeyUsage([OID.c2paClaimSigning, OID.documentSigning]),
-      ext.subjectKeyIdentifier(keyIdentifier(pub)),
-    ],
-  }, o.name, o.seed);
+    serial: o.serial,
+  });
 }
 
 export interface ProfileFinding {
