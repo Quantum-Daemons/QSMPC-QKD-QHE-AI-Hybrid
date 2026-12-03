@@ -1,5 +1,8 @@
 {
  "what": "Minority-class F1 (%) on AMLworld HI-Small as two papers print it, mean and standard deviation over each paper's runs; each paper has its own split and protocol",
+ "licence": "CC-BY-4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Egressy et al., 'Provably Powerful Graph Neural Networks for Directed Multigraphs', AAAI 2024, https://arxiv.org/abs/2306.11586v3, Table 2; Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, https://arxiv.org/abs/2610.29667v1, Table 2",
  "papers": [
   {
    "id": "egressy2024",

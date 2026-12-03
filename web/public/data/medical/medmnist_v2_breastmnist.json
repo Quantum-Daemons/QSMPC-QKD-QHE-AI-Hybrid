@@ -1,5 +1,8 @@
 {
  "what": "BreastMNIST's results in MedMNIST v2 (Table 3) as printed, and the accuracy each of this page's students scores on the same 156-image test split",
+ "licence": "CC-BY-4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Yang, Shi, Wei, Liu, Zhao, Ke, Pfister and Ni, 'MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification', Scientific Data 10, 41 (2023), https://doi.org/10.1038/s41597-022-01721-8, Table 3",
  "source": {
   "citation": "Yang, Shi, Wei, Liu, Zhao, Ke, Pfister and Ni, 'MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification', Scientific Data 10, 41 (2023)",
   "doi": "https://doi.org/10.1038/s41597-022-01721-8",

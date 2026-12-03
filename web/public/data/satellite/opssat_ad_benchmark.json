@@ -1,5 +1,8 @@
 {
  "what": "Table 3 of the OPS-SAT-AD paper: thirty anomaly detectors, each one model for all channels, on the dataset's own test split, as the paper prints them",
+ "licence": "CC-BY-4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Ruszczak, Kotowski, Evans and Nalepa, 'The OPS-SAT benchmark for detecting anomalies in satellite telemetry', Scientific Data 12, 710 (2025), https://doi.org/10.1038/s41597-025-05035-3, Table 3",
  "source": {
   "citation": "Ruszczak, Kotowski, Evans and Nalepa, 'The OPS-SAT benchmark for detecting anomalies in satellite telemetry', Scientific Data 12, 710 (2025)",
   "doi": "https://doi.org/10.1038/s41597-025-05035-3",
