@@ -15,7 +15,7 @@
 // Run: node web/scripts/c2pa_twin.mjs <out-dir>
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,9 +26,10 @@ const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LIB = join(WEB, "src/lib/c2pa");
 const outDir = process.argv[2];
 if (!outDir) {
-  console.error("usage: node web/scripts/c2pa_twin.mjs <out-dir>");
+  console.error("usage: node web/scripts/c2pa_twin.mjs <out-dir> [--jpeg=<a JPEG to embed in, too>]");
   process.exit(2);
 }
+const jpegArg = process.argv.find((a) => a.startsWith("--jpeg="));
 mkdirSync(outDir, { recursive: true });
 
 const dir = mkdtempSync(join(tmpdir(), "qsh-c2pa-twin-"));
@@ -36,6 +37,7 @@ const entry = join(dir, "entry.ts");
 writeFileSync(entry, [
   `export * as man from ${JSON.stringify(join(LIB, "manifest"))};`,
   `export * as png from ${JSON.stringify(join(LIB, "png"))};`,
+  `export * as jpeg from ${JSON.stringify(join(LIB, "jpeg"))};`,
   `export * as x509 from ${JSON.stringify(join(LIB, "x509"))};`,
   `export * as cose from ${JSON.stringify(join(LIB, "cose"))};`,
   `export * as cbor from ${JSON.stringify(join(LIB, "cbor"))};`,
@@ -43,7 +45,7 @@ writeFileSync(entry, [
 ].join("\n") + "\n");
 const bundle = join(dir, "bundle.mjs");
 execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node", `--outfile=${bundle}`, "--log-level=error"], { cwd: WEB, stdio: "pipe" });
-const { man, png, x509, cose, cbor, jumbf } = await import(`file://${bundle}`);
+const { man, png, jpeg, x509, cose, cbor, jumbf } = await import(`file://${bundle}`);
 rmSync(dir, { recursive: true, force: true });
 
 const failures = [];
@@ -117,6 +119,28 @@ const mlSide = man.buildManifestStore({ ...common(), signer: mlSigner, asset: te
 check("twin-mldsa65.c2pa validates here", man.validateManifestStore(mlSide, text, now).valid);
 writeFileSync(join(outDir, "twin-mldsa65.txt"), text);
 writeFileSync(join(outDir, "twin-mldsa65.c2pa"), mlSide);
+// --- A JPEG, when one is given (APP11, Appendix A.3.1) ------------------------------------------------------------------
+if (jpegArg) {
+  const jpegIn = new Uint8Array(readFileSync(jpegArg.slice("--jpeg=".length)));
+  const edJpeg = jpeg.embedInJpeg(jpegIn, { ...common(), signer: edSigner });
+  const edBack = jpeg.storeInJpeg(edJpeg.jpeg);
+  check("twin-ed25519.jpg: the store reads back from APP11 with the recorded exclusion",
+        edBack && Buffer.compare(Buffer.from(edBack.store), Buffer.from(edJpeg.store)) === 0 && edBack.exclusion.start === edJpeg.exclusion.start && edBack.exclusion.length === edJpeg.exclusion.length);
+  checkEd25519("twin-ed25519.jpg", edJpeg.store, edJpeg.jpeg);
+  writeFileSync(join(outDir, "twin-ed25519.jpg"), edJpeg.jpeg);
+  const mlJpeg = jpeg.embedInJpeg(jpegIn, { ...common(), signer: mlSigner });
+  const mlBack = jpeg.storeInJpeg(mlJpeg.jpeg);
+  check("twin-mldsa65.jpg validates here", mlBack && man.validateManifestStore(mlBack.store, mlJpeg.jpeg, now).valid);
+  writeFileSync(join(outDir, "twin-mldsa65.jpg"), mlJpeg.jpeg);
+  // A store past one segment's 64,000 bytes (a 70,000-byte pad), so the continuation segments are exercised too.
+  const big = jpeg.embedInJpeg(jpegIn, { ...common(), signer: mlSigner, padBytes: 70000 });
+  const app11 = jpeg.readSegments(big.jpeg).filter((x) => x.marker === 0xeb);
+  const bigBack = jpeg.storeInJpeg(big.jpeg);
+  check("twin-mldsa65-two-segments.jpg: two APP11 segments, read back and validated",
+        app11.length === 2 && bigBack && Buffer.compare(Buffer.from(bigBack.store), Buffer.from(big.store)) === 0 && man.validateManifestStore(bigBack.store, big.jpeg, now).valid,
+        `${app11.length} segments`);
+  writeFileSync(join(outDir, "twin-mldsa65-two-segments.jpg"), big.jpeg);
+}
 edSecret.fill(0);
 seed.fill(0);
 
@@ -124,4 +148,4 @@ if (failures.length) {
   console.error(`c2pa-twin FAILED:\n  ${failures.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`c2pa-twin OK: wrote twin-ed25519.png, twin-ed25519.txt/.c2pa, twin-mldsa65.png and twin-mldsa65.txt/.c2pa to ${outDir}, each checked here first`);
+console.log(`c2pa-twin OK: wrote twin-ed25519.png, twin-ed25519.txt/.c2pa, twin-mldsa65.png and twin-mldsa65.txt/.c2pa${jpegArg ? ", twin-ed25519.jpg, twin-mldsa65.jpg and twin-mldsa65-two-segments.jpg" : ""} to ${outDir}, each checked here first`);

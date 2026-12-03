@@ -4,11 +4,13 @@
  *
  * Signing makes a new ML-DSA-65 key and a self-signed C2PA signer certificate for the one file, builds and signs the
  * manifest, validates the result straight away, and overwrites the key's seed (the expanded keys are overwritten where
- * they are made): the tool keeps no copy, so the manifest names no person or organisation. A PNG gets
- * the store inside it (caBX, Appendix A.3.2); any other file gets a sidecar manifest store, a .c2pa file beside it.
+ * they are made): the tool keeps no copy, so the manifest names no person or organisation. A PNG or a JPEG gets the
+ * store inside it (caBX, Appendix A.3.2; APP11, A.3.1); any other file gets a sidecar manifest store, a .c2pa file
+ * beside it.
  */
 import { buildManifestStore, newUuidV4, validateManifestStore, type DigitalSourceType, type Validation } from "./manifest";
 import { PngError, embedInPng, readChunks, storeInPng } from "./png";
+import { JpegError, embedInJpeg, storeInJpeg } from "./jpeg";
 import { c2paSignerCertificate } from "./x509";
 import { version } from "../../../package.json";
 
@@ -17,9 +19,10 @@ export const SIGNER_NAME = "QSH C2PA tool, one-time signer";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 export const isPng = (b: Uint8Array) => b.length >= 8 && PNG_SIGNATURE.every((x, i) => b[i] === x);
+export const isJpeg = (b: Uint8Array) => b.length >= 4 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
 
 export interface SignResult {
-  kind: "embedded in the PNG (caBX)" | "sidecar (.c2pa)";
+  kind: "embedded in the PNG (caBX)" | "embedded in the JPEG (APP11)" | "sidecar (.c2pa)";
   output: Uint8Array;
   outputName: string;
   store: Uint8Array;
@@ -59,6 +62,10 @@ export function signFile(bytes: Uint8Array, fileName: string, digitalSourceType:
       const r = embedInPng(bytes, input);
       out = { kind: "embedded in the PNG (caBX)", output: r.png, outputName: `${baseName(fileName)}.c2pa.png`, store: r.store, manifestLabel: "",
               validation: validateManifestStore(r.store, r.png, now), ms: 0 };
+    } else if (isJpeg(bytes)) {
+      const r = embedInJpeg(bytes, input);
+      out = { kind: "embedded in the JPEG (APP11)", output: r.jpeg, outputName: `${baseName(fileName)}.c2pa.jpg`, store: r.store, manifestLabel: "",
+              validation: validateManifestStore(r.store, r.jpeg, now), ms: 0 };
     } else {
       const store = buildManifestStore({ ...input, asset: bytes });
       out = { kind: "sidecar (.c2pa)", output: store, outputName: `${baseName(fileName)}.c2pa`, store, manifestLabel: "",
@@ -78,10 +85,19 @@ export interface CheckResult {
   problem?: string;
 }
 
-/** Check a file: the store inside a PNG, or a sidecar given beside any file. */
+/** Check a file: the store inside a PNG or a JPEG, or a sidecar given beside any file. */
 export function checkFile(bytes: Uint8Array, sidecar: Uint8Array | null, now = new Date()): CheckResult {
   if (sidecar) return { where: "the sidecar given", validation: validateManifestStore(sidecar, bytes, now) };
-  if (!isPng(bytes)) return { where: "", validation: null, problem: "this file is not a PNG, so its manifest would be in a sidecar (.c2pa); add one" };
+  if (isJpeg(bytes)) {
+    try {
+      const found = storeInJpeg(bytes);
+      if (!found) return { where: "", validation: null, problem: "this JPEG has no C2PA APP11 segments, so it carries no C2PA manifest store" };
+      return { where: "the JPEG's APP11 segments", validation: validateManifestStore(found.store, bytes, now) };
+    } catch (e) {
+      return { where: "", validation: null, problem: e instanceof JpegError ? e.message : String(e) };
+    }
+  }
+  if (!isPng(bytes)) return { where: "", validation: null, problem: "this file is neither a PNG nor a JPEG, so its manifest would be in a sidecar (.c2pa); add one" };
   try {
     readChunks(bytes);
     const store = storeInPng(bytes);

@@ -93,7 +93,8 @@ export default function C2paTool() {
         validator that uses the C2PA Trust List can call such a manifest valid at most, not trusted (C2PA 2.5 section 13.3).
       </p>
       <p className="small muted">
-        A PNG gets the manifest inside it (a caBX chunk, Appendix A.3.2); any other file gets it beside it, as a .c2pa file. The
+        A PNG or a JPEG gets the manifest inside it (a caBX chunk, Appendix A.3.2; APP11 segments, A.3.1); any other file gets it
+        beside it, as a .c2pa file. The
         manifest says what the file is in its c2pa.created action, as you choose below; it does not check that this is true. This is
         not a statement of conformance to C2PA, nor of compliance with any law, and whether other C2PA validators accept ML-DSA
         claims has not been checked here yet.
@@ -130,7 +131,7 @@ export default function C2paTool() {
           <Verdict v={signed.validation} />
           <Codes v={signed.validation} />
           <div className="btn-row" style={{ marginTop: 8 }}>
-            <button className="btn ghost" onClick={() => downloadBlob(new Blob([signed.output.slice()], { type: signed.kind.startsWith("embedded") ? "image/png" : "application/c2pa" }), signed.outputName)}>
+            <button className="btn ghost" onClick={() => downloadBlob(new Blob([signed.output.slice()], { type: signed.kind.includes("PNG") ? "image/png" : signed.kind.includes("JPEG") ? "image/jpeg" : "application/c2pa" }), signed.outputName)}>
               ⬇ {signed.outputName}
             </button>
           </div>
@@ -138,7 +139,7 @@ export default function C2paTool() {
       )}
 
       <h4 style={{ marginTop: 16 }}>Check a file</h4>
-      <p className="small">A PNG with a caBX chunk, or any file with its .c2pa beside it. The check is the one above: the claim&apos;s
+      <p className="small">A PNG or a JPEG with its manifest inside, or any file with its .c2pa beside it. The check is the one above: the claim&apos;s
         assertions, the claim signature, the signer certificate against C2PA&apos;s profile and its dates, and the data hash over the
         file, with the status codes section 15 names. It reads only ML-DSA claim signatures.</p>
       <div className="btn-row" style={{ flexWrap: "wrap", alignItems: "center" }}>

@@ -29,7 +29,7 @@
 
 import { execFileSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -209,8 +209,19 @@ section("tool", () => {
   const changedText = text.slice(); changedText[0] ^= 1;
   const sideBad = tool.checkFile(changedText, signedText.output);
   check("checking a changed file with its sidecar fails the data hash", sideBad.validation && codes(sideBad.validation).bad.includes("assertion.dataHash.mismatch"), JSON.stringify(sideBad));
-  check("a non-PNG with no sidecar is not checked, and says why", /not a PNG/.test(tool.checkFile(text, null).problem ?? ""), "no reason");
+  check("a file that is neither PNG nor JPEG, with no sidecar, is not checked, and says why", /neither a PNG nor a JPEG/.test(tool.checkFile(text, null).problem ?? ""), "no reason");
   check("a PNG with no caBX is not checked, and says why", /no caBX/.test(tool.checkFile(pngIn, null).problem ?? ""), "no reason");
+  // A JPEG, when the caller hands one over (node writes none; tests/test_r86_c2pa_manifest.py passes one made by Pillow).
+  const jpegArg = process.argv.find((a) => a.startsWith("--jpeg="));
+  if (jpegArg) {
+    const j = new Uint8Array(readFileSync(jpegArg.slice("--jpeg=".length)));
+    const sj = tool.signFile(j, "photo.jpg", "trainedAlgorithmicMedia");
+    check("the page's signer embeds a JPEG's manifest in APP11 and validates it", sj.kind.includes("JPEG") && sj.validation.valid && sj.outputName === "photo.c2pa.jpg",
+          JSON.stringify(codes(sj.validation)));
+    const backJ = tool.checkFile(sj.output, null);
+    check("checking the signed JPEG reads its APP11 and validates", backJ.where === "the JPEG's APP11 segments" && backJ.validation?.valid === true, JSON.stringify(backJ));
+    check("a JPEG with no manifest is not checked, and says why", /no C2PA APP11/.test(tool.checkFile(j, null).problem ?? ""), "no reason");
+  }
   const manifestText = new TextDecoder("latin1").decode(signedText.store);
   check("the file's name is not written into the manifest", !manifestText.includes("notes.txt") && !manifestText.includes("dc:title"), "it is");
 });

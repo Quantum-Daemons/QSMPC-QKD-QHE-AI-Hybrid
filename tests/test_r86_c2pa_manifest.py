@@ -150,10 +150,15 @@ def _sig_structure(protected: bytes, payload: bytes) -> bytes:
 @pytest.fixture(scope="module")
 def emitted(tmp_path_factory) -> dict:
     _require_browser_or_skip()
-    out = tmp_path_factory.mktemp("c2pa") / "store.json"
-    r = subprocess.run(["node", str(SCRIPT), f"--emit={out}"], cwd=WEB, capture_output=True, text=True, timeout=600)
+    folder = tmp_path_factory.mktemp("c2pa")
+    out = folder / "store.json"
+    from PIL import Image
+
+    Image.new("RGB", (12, 12), (40, 120, 200)).save(folder / "in.jpg", quality=85)
+    r = subprocess.run(["node", str(SCRIPT), f"--emit={out}", f"--jpeg={folder / 'in.jpg'}"], cwd=WEB, capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, f"check_c2pa_manifest.mjs failed:\n{r.stdout}\n{r.stderr}"
     assert "check:c2pa-manifest OK" in r.stdout, r.stdout
+    assert int(r.stdout.split("OK: ")[1].split(" ")[0]) >= 38, "the JPEG checks did not run"
     d = json.loads(out.read_text())
     return {k: bytes.fromhex(v) for k, v in d.items()}
 

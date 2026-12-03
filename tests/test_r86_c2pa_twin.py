@@ -33,7 +33,8 @@ REPO = Path(__file__).resolve().parents[1]
 WEB = REPO / "web"
 ESBUILD = WEB / "node_modules" / ".bin" / "esbuild"
 SCRIPT = WEB / "scripts" / "c2pa_twin.mjs"
-FILES = ("twin-ed25519.png", "twin-ed25519.txt", "twin-ed25519.c2pa", "twin-mldsa65.png", "twin-mldsa65.txt", "twin-mldsa65.c2pa")
+FILES = ("twin-ed25519.png", "twin-ed25519.txt", "twin-ed25519.c2pa", "twin-mldsa65.png", "twin-mldsa65.txt", "twin-mldsa65.c2pa",
+         "twin-ed25519.jpg", "twin-mldsa65.jpg", "twin-mldsa65-two-segments.jpg")
 
 
 def _require_browser_or_skip() -> None:
@@ -46,11 +47,24 @@ def _require_browser_or_skip() -> None:
     pytest.skip(msg)
 
 
+def _jpeg_in(path: Path) -> None:
+    """A 16 x 16 JPEG written by Pillow, for the twin to embed a store in."""
+    from PIL import Image
+
+    im = Image.new("RGB", (16, 16))
+    px = im.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = (x * 16, y * 16, 100)
+    im.save(path, quality=90)
+
+
 @pytest.fixture(scope="module")
 def twin(tmp_path_factory) -> Path:
     _require_browser_or_skip()
     out = tmp_path_factory.mktemp("c2pa-twin")
-    r = subprocess.run(["node", str(SCRIPT), str(out)], cwd=WEB, capture_output=True, text=True, timeout=600)
+    _jpeg_in(out / "in.jpg")
+    r = subprocess.run(["node", str(SCRIPT), str(out), f"--jpeg={out / 'in.jpg'}"], cwd=WEB, capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, f"c2pa_twin.mjs failed:\n{r.stdout}\n{r.stderr}"
     assert "c2pa-twin OK" in r.stdout, r.stdout
     return out
@@ -69,13 +83,56 @@ def test_pillow_decodes_both_pngs_to_the_same_pixels(twin: Path) -> None:
         assert a.size == b.size == (8, 8) and a.convert("RGB").tobytes() == b.convert("RGB").tobytes()
 
 
-@pytest.mark.parametrize("name", ["twin-ed25519.c2pa", "twin-ed25519.png"])
+def _app11(jpeg: bytes) -> list[tuple[int, int, bytes]]:
+    """(offset, size, contents) of each APP11 segment before SOS, read here."""
+    assert jpeg[:2] == b"\xff\xd8"
+    out, at = [], 2
+    while at < len(jpeg) and jpeg[at + 1] not in (0xDA, 0xD9):
+        n = int.from_bytes(jpeg[at + 2:at + 4], "big")
+        if jpeg[at + 1] == 0xEB:
+            out.append((at, 2 + n, jpeg[at + 4:at + 2 + n]))
+        at += 2 + n
+    return out
+
+
+@pytest.mark.parametrize("name", ["twin-ed25519.jpg", "twin-mldsa65.jpg", "twin-mldsa65-two-segments.jpg"])
+def test_the_jpegs_carry_the_store_in_contiguous_app11_segments(twin: Path, name: str) -> None:
+    """Appendix A.3.1 and section 16.3.1.3, read here: "JP", one Box Instance Number, Z from 1, the c2pa box type at
+    offset 24 of the first segment, LBox and TBox repeated in the others, one contiguous excluded range, and Pillow
+    decoding the image the same as the JPEG it came from."""
+    import hashlib
+
+    from PIL import Image
+
+    out, original = (twin / name).read_bytes(), (twin / "in.jpg").read_bytes()
+    segs = _app11(out)
+    assert segs and all(c[:2] == b"JP" and c[2:4] == segs[0][2][2:4] for _, _, c in segs)
+    assert [int.from_bytes(c[4:8], "big") for _, _, c in segs] == list(range(1, len(segs) + 1))
+    assert segs[0][2][24:28] == b"c2pa"
+    store = segs[0][2][8:] + b"".join(c[16:] for _, _, c in segs[1:])
+    assert all(c[8:16] == store[:8] for _, _, c in segs[1:]), "LBox and TBox repeated in each continuation"
+    assert int.from_bytes(store[:4], "big") == len(store)
+    start, end = segs[0][0], segs[-1][0] + segs[-1][1]
+    assert all(segs[i][0] + segs[i][1] == segs[i + 1][0] for i in range(len(segs) - 1)), "contiguous"
+    assert out[:start] + out[end:] == original
+    data_hash = _one({a["label"]: a for a in _superbox(store)["children"][-1]["children"][0]["children"]}["c2pa.hash.data"]["cbor"][0])
+    assert data_hash["exclusions"] == [{"start": start, "length": end - start}] and data_hash["hash"] == hashlib.sha256(original).digest()
+    with Image.open(io.BytesIO(out)) as a, Image.open(io.BytesIO(original)) as b:
+        assert a.size == b.size and a.convert("RGB").tobytes() == b.convert("RGB").tobytes()
+    if name.endswith("two-segments.jpg"):
+        assert len(segs) == 2
+
+
+@pytest.mark.parametrize("name", ["twin-ed25519.c2pa", "twin-ed25519.png", "twin-ed25519.jpg"])
 def test_openssl_accepts_the_ed25519_twin(twin: Path, name: str) -> None:
     pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
     from cryptography import x509
 
     data = (twin / name).read_bytes()
-    if name.endswith(".png"):
+    if name.endswith(".jpg"):
+        segs = _app11(data)
+        data = segs[0][2][8:] + b"".join(c[16:] for _, _, c in segs[1:])
+    elif name.endswith(".png"):
         at = 8
         while at < len(data):
             n = int.from_bytes(data[at:at + 4], "big")
