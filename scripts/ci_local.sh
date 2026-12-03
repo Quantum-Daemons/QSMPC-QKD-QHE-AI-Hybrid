@@ -114,6 +114,9 @@ step "8/18 web typecheck, build and text layout"
 # this seconds when wasm/qsh-mpc has not changed. Without it tsc cannot resolve clientMPC.ts's import.
 bash scripts/build_wasm.sh >/tmp/ci_wasm.log 2>&1 \
   && ok "MPC and threshold-aggregation wasm built; cargo and go tests passed; notices written" || { bad "wasm build (scripts/build_wasm.sh)"; tail -15 /tmp/ci_wasm.log; }
+# Without node_modules/.tmp, as on CI's clean checkout: a build's `tsc -b` leaves the config project's outputs there,
+# and with them a file in both TypeScript projects passed here and failed CI with TS6305 (2026-12-03).
+rm -rf web/node_modules/.tmp
 ( cd web && npx tsc --noEmit >/tmp/ci_tsc.log 2>&1 ) \
   && ok "tsc --noEmit" || { bad "tsc --noEmit"; tail -15 /tmp/ci_tsc.log; }
 # Round 74: JSX drops a line break where it meets a value, and a caption read "0.644against".

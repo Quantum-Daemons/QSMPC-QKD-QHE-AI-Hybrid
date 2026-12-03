@@ -9,5 +9,5 @@
     "emitDeclarationOnly": false,
     "outDir": "./node_modules/.tmp"
   },
-  "include": ["vite.config.ts", "src/lib/regulatoryFeed.ts", "src/lib/regulatoryClock.ts"]
+  "include": ["vite.config.ts"]
 }
