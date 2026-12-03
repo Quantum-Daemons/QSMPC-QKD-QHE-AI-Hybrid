@@ -21,13 +21,18 @@
  * 2025), sec. 2(d), rewrote EO 14144 sec. 4(f): its (ii) has the Director of NSA issue that
  * requirement for national security systems and the Director of OMB for the rest, and M-26-15
  * "does not apply to national security systems".
+ *
+ * RG30 (the owner's choice of 2026-12-03): the UK, Canada, Japan and G7 lanes, the EU's proposed NIS2 amendment and
+ * NSA's advisory of 2026-12-02, each read in a browser at its primary source on 2026-12-03, with whom it binds; the
+ * proposal, the G7 statement and the advisory bind no one, and their rows say so.
  */
 /** "announced" (Round 86): a schedule its issuer states it will follow, in a final document that does not itself bind anyone. NIST IR 8547
  *  says "NIST will deprecate ... after 2030 and disallow ... after 2035", and "deprecated" there still means "may be used, but there is some
  *  security risk". The status comes from SP 800-131A, whose Rev. 3 is still a draft. */
-export type Firmness = "in force" | "requirement" | "ordered" | "announced" | "draft" | "target" | "passed" | "deferred";
+/** "advice" (Round 86, RG30): guidance an authority issues that binds no one, such as NSA's advisory of 2026-12-02. */
+export type Firmness = "in force" | "requirement" | "ordered" | "announced" | "draft" | "target" | "passed" | "deferred" | "advice";
 
-export type Lane = "NIST" | "US federal" | "US NSS" | "EU" | "Companies";
+export type Lane = "NIST" | "US federal" | "US NSS" | "EU" | "UK" | "Canada" | "Japan" | "G7" | "Companies";
 
 /** A primary source for a row: what the link names, and where it goes. */
 export interface Source {
@@ -55,6 +60,15 @@ export const SOURCES = {
   ir8547: { label: "NIST IR 8547", url: "https://csrc.nist.gov/pubs/ir/8547/final" },
   cloudflare: { label: "Cloudflare", url: "https://blog.cloudflare.com/post-quantum-roadmap/" },
   google: { label: "Google", url: "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/" },
+  // RG30 (the owner's choice of 2026-12-03): each read in a browser on 2026-12-03.
+  com202613: { label: "COM(2026) 13, EUR-Lex", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0013" },
+  nsaAdvisory: { label: "NSA CSA PP-26-4956", url: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" },
+  ncscTimelines: { label: "NCSC timelines", url: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" },
+  ncscStatement: { label: "NCSC, 2 Dec 2026", url: "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" },
+  tbsSpin: { label: "TBS SPIN", url: "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html" },
+  cccsRoadmap: { label: "CCCS ITSM.40.001", url: "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001" },
+  japanInterim: { label: "Interim summary (Japanese)", url: "https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf" },
+  g7ceg: { label: "G7 CEG statement", url: "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf" },
 } as const satisfies Record<string, Source>;
 
 export interface ClockRow {
@@ -76,12 +90,21 @@ export interface ClockRow {
 export const CLOCK: ClockRow[] = [
   { lane: "NIST", short: "FIPS 203-205 final", when: "2024-08", t: 2024.6, instrument: "NIST FIPS 203 / 204 / 205", binds: "standards",
     what: "ML-KEM, ML-DSA and SLH-DSA published as final standards", firmness: "in force", sources: [SOURCES.fips] },
+  { lane: "EU", short: "NIS2 PQC", when: "2026-01-20", t: 2026.05, instrument: "COM(2026) 13, a proposal amending NIS2 (procedure 2026/0012/COD)",
+    binds: "no one: a Commission proposal still in the ordinary legislative procedure",
+    what: "would add Art. 7(2)(k): each national cybersecurity strategy to include a policy for the transition to post-quantum cryptography", firmness: "draft", sources: [SOURCES.com202613] },
+  { lane: "Canada", short: "PQC contract clauses", when: "2026-04-01", t: 2026.25, instrument: "TBS SPIN, Migrating the GC to PQC (effective 2025-10-09), 6.1 and 6.3.1",
+    binds: "Government of Canada organisations under the Policy on Government Security, systems up to Protected B",
+    what: "contracts with a digital component entered into after this date include PQC procurement clauses (ITSP.40.111 algorithms, CMVP-certified modules, cryptographic agility); a departmental migration plan by the same date", firmness: "in force", sources: [SOURCES.tbsSpin] },
   { lane: "EU", short: "AI Act Art. 50", when: "2026-08-02", t: 2026.58, instrument: "EU AI Act, Art. 50", binds: "EU: chatbots, synthetic content and deep fakes, emotion-recognition and biometric-categorisation deployers",
     what: "transparency obligations apply, the Act's general date of application; Art. 50(2) systems already on the market had until 2026-12-02 (Regulation (EU) 2026/1744), a transition that has ended; governance (Chapter VII) has applied since 2025-08-02", firmness: "in force", sources: [SOURCES.aiAct, SOURCES.omnibus] },
   { lane: "NIST", short: "FIPS 140-2 historical", when: "2026-09-22", t: 2026.72, instrument: "NIST CMVP", binds: "US and Canadian federal agencies",
     what: "FIPS 140-2 certificates active until 2026-09-21 and on the CMVP Historical List from 2026-09-22: existing systems only; FIPS 140-3 for new systems that need validation", firmness: "passed", sources: [SOURCES.cmvp] },
   { lane: "US federal", short: "agency plans due", when: "~2026-10-22", t: 2026.81, instrument: "OMB M-26-15", binds: "US federal agencies",
     what: "agency PQC migration plans due (120 days after 2026-06-24)", firmness: "passed", sources: [SOURCES.m2615] },
+  { lane: "US NSS", short: "NSA advisory", when: "2026-12-02", t: 2026.92, instrument: "NSA CSA PP-26-4956, Immediate Actions to Push Toward Post-Quantum",
+    binds: "no one: advice to national security system owners, operators and vendors",
+    what: "advises accelerating the transition with six actions, from an inventory of where cryptography is used to containing what cannot yet be remediated, in line with EO 14412", firmness: "advice", sources: [SOURCES.nsaAdvisory] },
   { lane: "US federal", short: "FAR proposal due", when: "~2026-12-19", t: 2026.97, instrument: "EO 14412, sec. 6(c)", binds: "US federal contractors",
     what: "FAR Council ordered to publish, within 180 days of the order, a proposed rule amending the FAR to require covered contractors to comply by 2030-12-31 with NIST's FIPS, including all applicable FIPS incorporating PQC algorithms; no such proposed rule in the Federal Register as of 2026-11-23", firmness: "ordered", sources: [SOURCES.eo14412] },
   { lane: "EU", short: "EU first steps", when: "2026-12-31", t: 2027.0, instrument: "EU NIS CG PQC roadmap v1.1", binds: "EU Member States, as a roadmap they issued under a non-binding Commission Recommendation (2024-04-11), not law",
@@ -90,6 +113,11 @@ export const CLOCK: ClockRow[] = [
     what: "CNSA 2.0 algorithms required in all new acquisitions", firmness: "requirement", sources: [SOURCES.cnsa] },
   { lane: "EU", short: "Art. 13 (deferred)", when: "2027-12-02", t: 2027.92, instrument: "EU AI Act, Art. 13 (Annex III)", binds: "EU high-risk AI systems",
     what: "transparency for high-risk systems - Chapter III Sections 1-3, which contain Art. 13, deferred by the AI Omnibus (Regulation (EU) 2026/1744, in force 27 Jul 2026)", firmness: "deferred", sources: [SOURCES.aiAct, SOURCES.omnibus] },
+  { lane: "Canada", short: "systems recorded", when: "2028-04-01", t: 2028.25, instrument: "TBS SPIN, 6.2.3 and 6.3.2 to 6.3.3",
+    binds: "Government of Canada organisations under the Policy on Government Security, systems up to Protected B",
+    what: "records of each IT system (TBS's APM tool or a comparable one) updated with its cryptographic details, algorithms and protocols; the plan updated and systems begin to migrate", firmness: "requirement", sources: [SOURCES.tbsSpin] },
+  { lane: "UK", short: "discovery done", when: "2028", t: 2028.5, instrument: "NCSC, Timelines for migration to PQC", binds: "UK organisations, as NCSC guidance, not law",
+    what: "discovery and assessment complete; an initial migration plan built", firmness: "target", sources: [SOURCES.ncscTimelines] },
   { lane: "EU", short: "Annex I (deferred)", when: "2028-08-02", t: 2028.58, instrument: "EU AI Act (Annex I products)", binds: "EU high-risk AI in regulated products",
     what: "high-risk obligations for AI embedded in regulated products (deferred)", firmness: "deferred", sources: [SOURCES.aiAct, SOURCES.omnibus] },
   { lane: "Companies", short: "2029 targets", when: "2029", t: 2029.5, instrument: "Cloudflare / Google", binds: "their own products",
@@ -104,12 +132,32 @@ export const CLOCK: ClockRow[] = [
     what: "equipment that cannot support CNSA 2.0 phased out", firmness: "requirement", sources: [SOURCES.cnsa] },
   { lane: "EU", short: "high-risk done", when: "2030-12-31", t: 2031.0, instrument: "EU NIS CG PQC roadmap v1.1", binds: "EU Member States, as a roadmap they issued under a non-binding Commission Recommendation (2024-04-11), not law",
     what: "transition completed for high-risk use cases", firmness: "target", sources: [SOURCES.nisRoadmap] },
+  { lane: "UK", short: "priority done", when: "by 2031-01-01", t: 2031.0, instrument: "NCSC, Timelines for migration to PQC; NCSC statement of 2026-12-02",
+    binds: "UK organisations, as NCSC guidance, not law; the statement addresses those with high-value data, critical systems or complex dependencies",
+    what: "highest-priority migration activities complete", firmness: "target", sources: [SOURCES.ncscTimelines, SOURCES.ncscStatement] },
+  { lane: "G7", short: "critical systems", when: "2030-2032", t: 2031.0, instrument: "G7 Cyber Expert Group statement (January 2026)",
+    binds: "no one: the statement says it does not set guidance or regulatory expectations (financial sector)",
+    what: "the most critical systems addressed, for example, in 2030-32", firmness: "target", sources: [SOURCES.g7ceg] },
   { lane: "US federal", short: "PQC signatures", when: "2031-12-31", t: 2032.0, instrument: "EO 14412, sec. 4(b), via OMB M-26-15 (Phase 4)", binds: "US federal high-value assets and high impact systems (not NSS); OMB M-26-15 adds systems with highly sensitive data and systems an agency finds likely to be particularly vulnerable",
     what: "PQC digital signatures", firmness: "requirement", sources: [SOURCES.eo14412, SOURCES.m2615] },
   { lane: "US NSS", short: "all NSS use", when: "2031-12-31", t: 2032.0, instrument: "CNSSP 15 (CNSA 2.0)", binds: "US national security systems ONLY",
     what: "CNSA 2.0 mandatory for all use", firmness: "requirement", sources: [SOURCES.cnsa] },
+  { lane: "Canada", short: "high priority done", when: "2031-12-31", t: 2032.0, instrument: "TBS SPIN, 6.3.6; CCCS ITSM.40.001",
+    binds: "Government of Canada organisations under the Policy on Government Security, systems up to Protected B",
+    what: "PQC migration of high-priority systems complete", firmness: "requirement", sources: [SOURCES.tbsSpin, SOURCES.cccsRoadmap] },
   { lane: "NIST", short: "disallow RSA/ECC", when: "after 2035", t: 2035.5, instrument: "NIST IR 8547 (final, Oct 2026), Tables 2 and 4", binds: "use under NIST standards and guidelines; NIST's announced schedule (SP 800-131A Rev. 3, which sets transition status, is still a draft), binding on federal migration plans through OMB M-26-15",
     what: "all quantum-vulnerable public-key algorithms, RSA-3072 and P-256 included, disallowed", firmness: "announced", sources: [SOURCES.ir8547] },
+  { lane: "UK", short: "migration done", when: "2035", t: 2035.5, instrument: "NCSC, Timelines for migration to PQC", binds: "UK organisations, as NCSC guidance, not law",
+    what: "migration to PQC complete for all systems, services and products", firmness: "target", sources: [SOURCES.ncscTimelines] },
+  { lane: "Japan", short: "2035 target", when: "2035", t: 2035.5, instrument: "Inter-ministerial liaison council on PQC, interim summary (November 2025)",
+    binds: "Japanese government agencies, as an interim summary; the roadmap is still being drawn up",
+    what: "says Japan could also aim at 2035 for its migration to PQC", firmness: "target", sources: [SOURCES.japanInterim] },
+  { lane: "G7", short: "overall 2035", when: "2035", t: 2035.5, instrument: "G7 Cyber Expert Group statement (January 2026)",
+    binds: "no one: the statement calls the range non-authoritative (financial sector)",
+    what: "2035 as an overall target date, as current guidance often points to", firmness: "target", sources: [SOURCES.g7ceg] },
   { lane: "EU", short: "medium-risk done", when: "2035-12-31", t: 2036.0, instrument: "EU NIS CG PQC roadmap v1.1", binds: "EU Member States, as a roadmap they issued under a non-binding Commission Recommendation (2024-04-11), not law",
     what: "medium-risk completed; low-risk \"completed as much as feasible\"", firmness: "target", sources: [SOURCES.nisRoadmap] },
+  { lane: "Canada", short: "all systems done", when: "2035-12-31", t: 2036.0, instrument: "TBS SPIN, 6.3.7; CCCS ITSM.40.001",
+    binds: "Government of Canada organisations under the Policy on Government Security, systems up to Protected B",
+    what: "PQC migration of the remaining systems complete", firmness: "requirement", sources: [SOURCES.tbsSpin, SOURCES.cccsRoadmap] },
 ];

@@ -123,7 +123,7 @@ repository with no licence file grants no right to copy or reuse it, so those en
 ## Timeline anchors
 
 **Scope of this list, stated because it is a limit rather than a judgement.** Every instrument below is
-a **US** one, apart from the Japanese and EU entries and the 2029 entry, which is two companies' targets. The EU entry was read in its primary
+a **US** one, apart from the Japanese, EU, UK, Canadian and G7 entries and the 2029 entry, which is two companies' targets. The EU entry was read in its primary
 document on 2026-08-15; `references/REFERENCES.md` records the two ways an earlier lead overstated it.
 
 - **2026-12-31 / 2030-12-31 / 2035-12-31** - **EU: the NIS Cooperation Group PQC transition
@@ -223,6 +223,36 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
   (2025-11-20) presents **2035** as the target for migrating government agencies' systems, with a roadmap to be
   drawn up in FY2026. The [Cabinet Secretariat page](https://www.cas.go.jp/jp/seisaku/pqc/index.html) listed no
   roadmap as of 2026-11-03.
+
+- **2028 / 2031 / 2035** - **UK: the NCSC's [migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)**
+  (guidance, not law): discovery, assessment and an initial plan by 2028, the highest-priority migration by 2031, and
+  every system, service and product by 2035. The NCSC's
+  [statement of 2026-12-02](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+  asks organisations with high-value data, critical systems or complex dependencies to complete the highest-priority
+  actions by 2031-01-01. Read 2026-12-03.
+- **2026-04-01 / 2028-04-01 / 2031-12-31 / 2035-12-31** - **Canada: the Treasury Board's
+  [SPIN on migrating to PQC](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html)**
+  (effective 2025-10-09; organisations under the Policy on Government Security, systems up to Protected B): contracts
+  with a digital component entered into after 2026-04-01 carry PQC procurement clauses (ITSP.40.111 algorithms,
+  CMVP-certified modules, cryptographic agility); by 2028-04-01 each IT system's record carries its cryptographic
+  details, algorithms and protocols; high-priority systems by the end of 2031 and the rest by the end of 2035, as the
+  Cyber Centre's [ITSM.40.001](https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001)
+  also recommends. Read 2026-12-03.
+- **2030-32 / 2035** - **G7 Cyber Expert Group, [statement of January 2026](https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf)**
+  (financial sector). It "does not set guidance or regulatory expectations" and calls its range non-authoritative; it
+  names 2035 as the overall target date current guidance often points to, and the most critical systems addressed,
+  for example, in 2030-32. Read 2026-12-03.
+- **2026-01-20** - **EU: [COM(2026) 13](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0013)**, a
+  Commission proposal amending NIS2 (procedure 2026/0012/COD, ongoing on EUR-Lex on 2026-12-03), would add
+  Art. 7(2)(k): each national cybersecurity strategy to include a policy for the transition to post-quantum
+  cryptography. A proposal binds no one.
+- **2026-12-02** - **US: NSA's advisory [CSA PP-26-4956](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)**,
+  *Immediate Actions to Push Toward Post-Quantum* (December 2026, version 1.0), advises national security system
+  owners, operators and vendors to accelerate the transition with six actions, from an inventory of where
+  cryptography is used to containing what cannot yet be remediated, in line with EO 14412. Advice; it binds no one.
+
+The regulatory clock on the Value page carries each of these as a row with whom it binds (`web/src/lib/regulatoryClock.ts`,
+RG30; `tests/test_r86_regulatory_clock_rg30.py`).
 
 ## Algorithm backups worth tracking
 

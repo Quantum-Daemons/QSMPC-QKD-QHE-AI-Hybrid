@@ -117,7 +117,10 @@ def test_the_loading_placeholder_needs_no_inline_style() -> None:
 
 #: The hosts a regulatory-clock source may live on: the issuing body's own site.
 OFFICIAL = {"www.nist.gov", "csrc.nist.gov", "eur-lex.europa.eu", "www.whitehouse.gov", "www.federalregister.gov",
-            "digital-strategy.ec.europa.eu", "media.defense.gov", "blog.cloudflare.com", "blog.google"}
+            "digital-strategy.ec.europa.eu", "media.defense.gov", "blog.cloudflare.com", "blog.google",
+            # RG30 (2026-12-03): the UK NCSC, the Government of Canada and its Cyber Centre, Japan's Cabinet Secretariat, and
+            # the US Treasury, which hosts the G7 Cyber Expert Group's statement.
+            "www.ncsc.gov.uk", "www.canada.ca", "www.cyber.gc.ca", "www.cas.go.jp", "home.treasury.gov"}
 
 
 def test_every_instrument_on_the_clock_links_its_primary_source() -> None:
