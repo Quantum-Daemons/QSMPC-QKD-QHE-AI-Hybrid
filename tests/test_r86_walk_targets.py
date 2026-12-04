@@ -121,3 +121,14 @@ def test_the_link_check_waits_long_enough_to_reach_a_distant_host() -> None:
     links = (REPO / "web" / "scripts" / "check_links.mjs").read_text()
     assert 'import net from "node:net";' in links
     assert "net.setDefaultAutoSelectFamilyAttemptTimeout(2000);" in links
+
+
+def test_the_live_walk_fails_on_a_published_model_that_did_not_run() -> None:
+    """2026-12-04: the deployed finance page logged "published model ... did NOT run here: the evaluation sample ...
+    could not be fetched", a line with no FAIL in it, and the walk printed "every run, result ... read clean"."""
+    walk = (WEB / "scripts" / "live_walk.mjs").read_text()
+    assert "notRun: lines.filter((l) => /did NOT run here/.test(l))" in walk
+    assert "for (const l of rec.log.notRun) rec.problems.push(`a published model did not run: ${l}`);" in walk
+    compute = (WEB / "src" / "lib" / "clientCompute.ts").read_text()
+    assert "did NOT run here: `" in compute, "the walk reads the page's own words for a model that did not run"
+

@@ -6,8 +6,10 @@
 //   node scripts/live_walk.mjs https://<public name>      the deployed site, after a deploy
 //
 // What it does, page by page (the pages, use cases and buttons come from scripts/walk_targets.mjs):
-//   * each use case: the run to its last stage, the event log (lines, PASS, any FAIL), the metrics table (no empty or
-//     not-a-number value), every published model's re-score, then each button that appears after a run, pressed and
+//   * each use case: the run to its last stage, the event log (lines, PASS, any FAIL, and any published model that did
+//     not run, which has no FAIL to read: on 2026-12-04 the finance sample's download broke off and the walk passed),
+//     the metrics table (no empty or not-a-number value), every published model's re-score, then each button that
+//     appears after a run, pressed and
 //     waited for until its label comes back, with the lines it added read for FAIL, NaN and alerts; then every other
 //     button that runs or loads something (the rule in walk_targets.mjs that the CSP walk uses), on every tab, the same way;
 //   * the trained QCNN under CKKS where the page offers it: the class from the decrypted readout must match the circuit
@@ -66,7 +68,8 @@ const HELPERS = `window.__walk = (() => {
   const log = () => {
     const lines = [...document.querySelectorAll(".log .log-line")].map((l) => l.textContent);
     return { lines: lines.length, pass: lines.filter((l) => /\\bPASS\\b/.test(l)).length,
-             fail: lines.filter((l) => /\\bFAIL\\b/.test(l)).map((l) => l.slice(0, 160)).slice(0, 4) };
+             fail: lines.filter((l) => /\\bFAIL\\b/.test(l)).map((l) => l.slice(0, 160)).slice(0, 4),
+             notRun: lines.filter((l) => /did NOT run here/.test(l)).map((l) => l.slice(0, 200)).slice(0, 4) };
   };
   const metrics = () => {
     const card = [...document.querySelectorAll(".card")].find((c) => c.querySelector("h3")?.textContent.trim() === "Metrics");
@@ -438,6 +441,7 @@ try {
     if (rec.run.error || !rec.run.done) rec.problems.push(`the run did not finish: ${rec.run.error ?? rec.run.stages}`);
     rec.log = await ev("window.__walk.log()");
     for (const l of rec.log.fail) rec.problems.push(`log: ${l}`);
+    for (const l of rec.log.notRun) rec.problems.push(`a published model did not run: ${l}`);
     if (!rec.log.lines) rec.problems.push("the event log is empty after the run");
     rec.metrics = await ev("window.__walk.metrics()");
     if (!rec.metrics?.rows) rec.problems.push("no metrics after the run");
