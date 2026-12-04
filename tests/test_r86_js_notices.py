@@ -23,8 +23,10 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 WEB = REPO / "web"
 GATE = WEB / "scripts" / "check_js_notices.mjs"
+#: The gate's own list (web/scripts/check_js_notices.mjs), the Agentic AI panel's two engines included since 2026-12-04.
 REQUIRED = ["react", "react-dom", "@noble/post-quantum", "@noble/curves", "@noble/hashes", "node-seal",
-            "onnxruntime-web", "recharts", "@xyflow/react", "three", "html-to-image", "gif.js", "react-router"]
+            "onnxruntime-web", "recharts", "@xyflow/react", "three", "html-to-image", "gif.js", "react-router",
+            "@huggingface/transformers", "@mlc-ai/web-llm"]
 BAR = "=" * 78
 
 
