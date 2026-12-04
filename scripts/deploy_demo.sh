@@ -55,6 +55,14 @@ SSH+=("$QSH_DEMO_SSH")
 COMPOSE="PROXY_NETWORK=$PROXY_NETWORK QSH_WALKTHROUGH_ORIGIN=$WALK_ORIGIN docker compose -p qsh-demo -f docker/docker-compose.demo.yml -f docker/docker-compose.demo.behind-proxy.yml"
 # `-p qsh-demo` AND the behind-proxy override, both. Without them the container lands on no shared
 # network and the site 502s while `docker ps` cheerfully reports Up.
+# The EU usage collector (docs/deployment.md, "Counting the Agentic AI panel's fetches by country"), only where the
+# deploy names its private directory on the host; the ids are the host user's, read there. Without it the overlay is
+# left out, so the web container's Caddy has no snippet to import and logs nothing more.
+EU_DIR="${QSH_EU_USAGE_OUT_DIR:-}"
+if [ -n "$EU_DIR" ]; then
+  [[ "$EU_DIR" =~ ^/[A-Za-z0-9_./-]+$ ]] || die "QSH_EU_USAGE_OUT_DIR must be an absolute plain path"
+  COMPOSE="EU_USAGE_OUT_DIR=$EU_DIR EU_USAGE_UID=\$(id -u) EU_USAGE_GID=\$(id -g) $COMPOSE -f docker/docker-compose.eu-usage.yml"
+fi
 
 remote() { "${SSH[@]}" "cd $DIR && $*"; }
 

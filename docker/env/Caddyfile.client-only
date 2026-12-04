@@ -8,6 +8,16 @@
 #
 # /api and /metrics therefore return 404 here rather than being routed anywhere. The full deployment
 # keeps docker/env/Caddyfile, which does proxy them.
+{
+	# The client's address as the front proxy saw it (Round 86, batch 27): the shared edge proxy on a private network
+	# appends it to X-Forwarded-For, and the strict mode reads it from the right, so a forged header cannot replace it.
+	# Only the EU usage logger below reads it; the access log deletes it, and no matcher here uses it.
+	servers {
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+	}
+}
+
 {$SITE_ADDRESS::80} {
 	encode gzip zstd
 
@@ -80,6 +90,13 @@
 			resp_headers delete
 		}
 	}
+
+	# Counts by country of the Agentic AI panel's fetches (Round 86, batch 27, the owner's choice of 2026-12-04;
+	# docs/deployment.md, "Counting the Agentic AI panel's fetches by country"). Only where
+	# docker/docker-compose.eu-usage.yml mounts its snippet here: a second logger sends each entry over UDP to the
+	# collector, which keeps per-day counts by country and writes no address. With no snippet the glob matches
+	# nothing and nothing changes.
+	import /etc/caddy/eu-usage/*.caddy
 
 	# Caching (Round 86, 2026-11-15). Vite names every file under /assets/ by its content hash, so a name never
 	# changes meaning and is kept for a year. Everything else, the app shell above all, is revalidated on each load
