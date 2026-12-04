@@ -219,6 +219,13 @@ EU_USAGE_OUT_DIR=~/qsh-eu-usage EU_USAGE_UID=$(id -u) EU_USAGE_GID=$(id -g) dock
   up -d --build
 ```
 
+To read the counts, copy the day files out of the private directory and run
+`python scripts/eu_usage_report.py <dir> [--from YYYY-MM-DD] [--to YYYY-MM-DD]`: it prints, per class, the fetches from
+the European Union and from elsewhere with the EU's share, the EU countries the panel's fetches came from, and the
+attribution; a count below 5, and a share computed from one, reads "fewer than 5" unless `--all` is given, for the
+owner's own reading. It stops on a row that is not the collector's shape or holds anything shaped like an address
+(`tests/test_eu_usage_report.py`).
+
 To stop, bring the stack up again without the overlay (the snippet is then not mounted and the logger is gone) and
 remove the `eu-usage` container; delete the counts directory. `tests/test_eu_usage_collector.py` holds the classification,
 the exclusions, the output (scanned for anything shaped like an address), the database's refresh and the deployment
