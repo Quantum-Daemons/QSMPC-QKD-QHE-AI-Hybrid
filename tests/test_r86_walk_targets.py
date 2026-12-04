@@ -112,3 +112,12 @@ def test_the_live_walk_can_write_each_pages_text_for_a_content_review() -> None:
     assert 'window.__walk.tabs(${TEXT_DIR ? "true" : "false"})' in walk
     assert "...(withText ? { text: panel.innerText } : {})" in walk
     assert "if (TEXT_DIR) {" in walk and "delete t.text;" in walk
+
+
+def test_the_link_check_waits_long_enough_to_reach_a_distant_host() -> None:
+    """2026-12-04: the post-deploy link check listed the dataset repository in Geneva unreachable twice from Japan while
+    curl -4 read it at 200. Node's fetch gives each address 250 ms by default (happy eyeballs), shorter than the round
+    trip, so every attempt timed out; the check now gives each attempt two seconds."""
+    links = (REPO / "web" / "scripts" / "check_links.mjs").read_text()
+    assert 'import net from "node:net";' in links
+    assert "net.setDefaultAutoSelectFamilyAttemptTimeout(2000);" in links
