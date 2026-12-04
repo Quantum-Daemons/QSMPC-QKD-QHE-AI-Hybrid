@@ -20,9 +20,11 @@
 //   * all along: console errors and uncaught exceptions of the page and its workers, CSP violations, and every request:
 //     a request other than GET or HEAD fails, as does a host other than the site, the Hub and its CDN during a run.
 // A value that reads NaN, undefined, Infinity or [object Object] anywhere fails. WALK_ONLY=finance_aml,/validations walks
-// only those; WALK_OUT=<file> writes the full report as JSON. It names no host: the site is its first argument.
+// only those; WALK_OUT=<file> writes the full report as JSON. WALK_TEXT_DIR=<dir> writes, for each page, the text a
+// reader sees once the walk has opened every section, then each tab's panel, to <dir>/<page>.txt: the copy a content
+// review reads (2026-12-04). It names no host: the site is its first argument.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ACTION_SKIP, ACTION_START, ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTHER_PAGES, QCNN_CKKS, USE_CASES, VALIDATIONS }
@@ -33,6 +35,7 @@ const SITE_HOST = new URL(BASE).host;
 const CHROME = process.env.CHROME ?? "google-chrome";
 const PORT = Number(process.env.CDP_PORT ?? 9358);
 const ONLY = process.env.WALK_ONLY ? process.env.WALK_ONLY.split(",") : null;
+const TEXT_DIR = process.env.WALK_TEXT_DIR || null;
 const wanted = (key) => !ONLY || ONLY.includes(key) || ONLY.includes(`/usecase/${key}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -151,14 +154,15 @@ const HELPERS = `window.__walk = (() => {
     return { steps, bad: [...bad].slice(0, 6), charts: charts(main()) };
   };
   // Each tab in turn: its own panel (aria-controls) read, its charts' readouts read.
-  const tabs = async () => {
+  const tabs = async (withText = false) => {
     const out = [];
     const n = document.querySelectorAll("[role=tab]").length;
     for (let i = 0; i < n; i++) {
       const t = document.querySelectorAll("[role=tab]")[i];
       t.click(); await sleep(1300);
       const panel = document.getElementById(t.getAttribute("aria-controls") || "") || main();
-      out.push({ tab: t.textContent.trim().slice(0, 48), ...scan(panel), readouts: await readouts(panel) });
+      out.push({ tab: t.textContent.trim().slice(0, 48), ...scan(panel), readouts: await readouts(panel),
+        ...(withText ? { text: panel.innerText } : {}) });
     }
     return out;
   };
@@ -377,7 +381,7 @@ try {
     const path = where.path;
     if (tabs) {
       at(path, "reading its tabs");
-      rec.tabs = await ev("window.__walk.tabs()");
+      rec.tabs = await ev(`window.__walk.tabs(${TEXT_DIR ? "true" : "false"})`);
       for (const t of rec.tabs) {
         for (const l of t.bad) rec.problems.push(`tab "${t.tab}": ${l}`);
         for (const l of [...t.charts.badTicks, ...t.tables.badCells, ...t.readouts.bad]) rec.problems.push(`tab "${t.tab}": a value reads ${l}`);
@@ -395,6 +399,14 @@ try {
     at(path, "scanning its text");
     rec.scan = await ev("window.__walk.scan()");
     for (const l of [...rec.scan.bad, ...rec.scan.charts.badTicks, ...rec.scan.tables.badCells]) rec.problems.push(`on the page: ${l}`);
+    if (TEXT_DIR) {
+      // The page with every section open, then each tab's panel: what a content review reads (2026-12-04).
+      const body = await ev("document.body.innerText");
+      const parts = [`# ${path}\n\n${body}`];
+      for (const t of rec.tabs ?? []) { parts.push(`\n\n## tab: ${t.tab}\n\n${t.text ?? ""}`); delete t.text; }
+      mkdirSync(TEXT_DIR, { recursive: true });
+      writeFileSync(join(TEXT_DIR, `${path.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "root"}.txt`), parts.join(""));
+    }
     const c = rec.scroll.charts;
     rec.notes.push(`${rec.tabs?.length ?? 0} tabs, ${rec.sections.details + rec.sections.toggles} sections opened, ${rec.scroll.steps} scroll steps, `
       + `${c.recharts} recharts (${c.emptyRecharts} on screen with nothing drawn), ${c.svg} svg, ${c.canvas} canvas, ${rec.scan.tables.tables} tables, `

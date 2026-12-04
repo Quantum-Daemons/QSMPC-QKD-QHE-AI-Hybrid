@@ -100,3 +100,15 @@ def test_the_gate_runs_the_live_walk_and_the_guide_says_to_after_a_deploy() -> N
     assert "node scripts/live_walk.mjs http://localhost:4183" in gate
     guide = (REPO / "docs" / "deployment.md").read_text(encoding="utf-8")
     assert "scripts/live_walk.mjs" in guide and "scripts/check_links.mjs" in guide
+
+
+def test_the_live_walk_can_write_each_pages_text_for_a_content_review() -> None:
+    """2026-12-04, the owner's choice of a page-by-page content review: the live walk already opens every section and
+    reads every tab's panel, so with WALK_TEXT_DIR set it writes what a reader sees there, one file per page, and keeps
+    the text out of its JSON report. Without the variable it writes nothing and its report is unchanged."""
+    walk = (REPO / "web" / "scripts" / "live_walk.mjs").read_text()
+    assert "WALK_TEXT_DIR=<dir>" in walk, "the header documents the variable"
+    assert 'const TEXT_DIR = process.env.WALK_TEXT_DIR || null;' in walk
+    assert 'window.__walk.tabs(${TEXT_DIR ? "true" : "false"})' in walk
+    assert "...(withText ? { text: panel.innerText } : {})" in walk
+    assert "if (TEXT_DIR) {" in walk and "delete t.text;" in walk
