@@ -1518,7 +1518,11 @@ al., *Quantum* **10**, 2037 (2026), arXiv:2405.16578v3; it is not implemented he
   1.50 (450,923 bits). Khmelev et al.'s final key is 310,400 bits (629,000 before their
   detector-mismatch analysis, at an error-correction efficiency of 1.44 against 1.16 here): on one
   basis the model gives 0.54 of the 629,000 under Hoeffding and 0.66 under Chernoff, 1.34 of the final
-  key, and on both bases 2.67 of it (829,658 bits). Their session is counted from the 28 deg where their
+  key, and on both bases 2.67 of it (829,658 bits). The same authors' later analysis of that session
+  (Ivchenko et al., Entropy 28(11), 1194, 2026, Section 6.2) gives 271,670 bits analytically and 277,100
+  numerically under collective attacks, the mismatch costing less than 9 percent, so the 2024 halving is not the
+  mismatch's cost and the 629,000 are that analysis's figure rather than a key without the mismatch (read in full
+  2026-12-04). Their session is counted from the 28 deg where their
   stable tracking started to 1,100 km on the way down (Round 86; it was 1,100 km on both sides, which
   gave 0.56, 0.69, 1.40 and 2.80). So the drop from the pass's asymptotic key
   (462,290 bits) to the one-basis finite key is mostly the basis convention, 95 percent of it under

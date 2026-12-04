@@ -97,7 +97,9 @@ export default function SatOpssatBenchmarkCard() {
         {" "}{s.correction}. Their metrics as the paper&apos;s code computes them: <span className="mono">{s.metrics_code.auc_pr}</span> and{" "}
         <span className="mono">{s.metrics_code.f1}</span> (<a href={s.metrics_code.repository} target="_blank" rel="noreferrer">kplabs-pl/OPS-SAT-AD</a>,
         {" "}{s.metrics_code.file} at <span className="mono">{s.metrics_code.commit.slice(0, 7)}</span>, {s.metrics_code.licence}). This page&apos;s figures are the
-        registry&apos;s and the QCNN record&apos;s, recorded offline, not run in this tab.
+        registry&apos;s and the QCNN record&apos;s, recorded offline, not run in this tab. A later paper reports more on the same
+        split by other metrics, OpsSatNet (Sensors 26(19):6126, 2026-09-27, CC BY 4.0) at F1 0.960 &plusmn; 0.009 over five runs and a
+        plain CNN on the raw signal at AUC-ROC 0.995, but no AUC PR, so neither is drawn here.
       </p>
       <Details summary="The same figures, as a table">
         <div style={{ overflowX: "auto" }}>

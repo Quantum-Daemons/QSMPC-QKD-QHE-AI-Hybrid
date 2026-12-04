@@ -1341,6 +1341,12 @@ belongs in this file rather than only in a comment.
   laundering); a point-in-time LightGBM reaches $`0.666 \pm 0.045`$ (Table 12). The same rule scores 0.382 on this
   project's test window (`docs/models-and-benchmarks.md`, the finance dataset's notes). Read at source: 2026-12-04.
   Added: 2026-12-04.
+- **OpsSatNet, "OpsSatNet: A Lightweight Sensor-Aware Attention Network for Satellite Telemetry Anomaly Detection",
+  *Sensors* 26(19):6126 (2026-09-27), doi:10.3390/s26196126, PMC13667470, CC BY 4.0.** On OPS-SAT-AD's official
+  529-segment test split: F1 $`0.960 \pm 0.009`$ over five runs for OpsSatNet-base (AUC-ROC $`0.989 \pm 0.004`$) and
+  AUC-ROC $`0.995 \pm 0.001`$ for a plain CNN on the raw signal, against the published FCNN's F1 0.946 and AUC-ROC 0.989;
+  no AUC PR is reported, so the satellite page's AUC PR ceiling (FCNN, 0.979) stands. Named under the page's OPS-SAT-AD
+  figure. Read at Europe PMC: 2026-12-04. Added: 2026-12-04.
 - **Michailidou K et al., "Association analysis identifies 65 new breast cancer risk loci", *Nature*
   551:92-94 (2017).** DOI 10.1038/nature24284, PMID 29059683, GWAS Catalog GCST004988. The Breast Cancer
   Association Consortium's meta-analysis whose estimates give PGS000783 its $`\beta / \mathrm{SE}`$
@@ -1666,7 +1672,11 @@ established is worth keeping, because otherwise it gets re-litigated every round
   and adds a finite-key analysis for collective attacks. Passive-basis-choice BB84 with mismatch across four threshold detectors plus a
   decoy-state adaptation, parameterised on the **Micius satellite to Zvenigorod ground station** link -
   a published real-satellite parameterisation rather than a simulation. The satellite page's free-space
-  link budget has no term for detection-efficiency mismatch.
+  link budget has no term for detection-efficiency mismatch. Its Section 6.2 analyses Khmelev et al.'s 2024 session
+  again (220 s, 2,491 kbit sifted): 271,670 bits by the analytical formula and 277,100 numerically, under collective
+  attacks at $`f_{\mathrm{ec}} = 1.44`$, and "less than 9%" between the no-mismatch and mismatch cases; it calls the
+  2024 formula preliminary. The Network tab names both beside the 2024 paper's 629,000 and 310,400 (read in full
+  2026-12-04).
 - **Hossain & Hossain, "SATLOCK: Handover-Coupled Scheduling for Weather-Resilient Quantum Key
   Distribution over LEO Constellations."** arXiv:2607.17076, v1 2026-07-19, v2 2026-07-27. Composite
   channel model with atmospheric loss, pointing jitter, **Markov cloud cover, decoy-state estimation

@@ -409,3 +409,64 @@ C2PA's specification repository. The facts the batch acted on were read again by
   views, which breast ultrasound does not have, and leaves ranking (the AUC the BUS-BRA and BrEaST checks measure)
   unchanged; and a study of cost-dependent thresholds on IEEE-CIS (arXiv:2612.04292) finds Platt calibration's
   validation gain not holding on its test period.
+
+### Additions of 2026-12-04 (a tenth pass: each use case, page by page)
+
+Read on 2026-12-04, from 09:30 JST, on the owner's choice to start batch 26 with a re-check of every use case: three
+readers took two use cases each (finance and DeFi, medical and genomics, telecom and satellite), read the pages' code,
+registry entries, documents and reference notes, and searched primary sources dated from 2026-08-01; every finding below
+was read again at its source before anything changed. What changed is in the files named; what did not is listed too.
+
+- **Finance.** IBM AML HI-Small has ten days of data, and from day 10 only laundering chains continue: Relvas and Bernardo
+  (arXiv:2611.18914v1, 2026-11-13) show that flagging every transfer from that day scores F1 0.482 on Multi-GNN's day
+  split, where a point-in-time LightGBM reaches $`0.666 \pm 0.045`$. On this project's test window the same rule scores
+  $`2 \times 655 / (1{,}108 + 2{,}321) = 0.382`$, above the linear student's 0.3088 and below the MLP, XGBoost and the
+  teacher; the dataset notes state it and `tests/test_r86_finance_tail.py` computes it from the record. Bilgi et al.'s
+  99.25% (arXiv:2610.18054v2) is the agreement between their encrypted network and the same network in plaintext with a
+  degree-5 polynomial in place of ReLU, over 2,000 test seed edges, and their 63.72 is the ReLU network's F1 (the one they
+  encrypt scores 64.70 in plaintext, Table 6); four surfaces said otherwise. ExSTraQt (arXiv:2604.02899v1, a preprint with
+  no venue stated) reports $`78.90 \pm 0.23`$ under GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, above the TCEE
+  ceiling, with features computed offline; it is named and not taken as the ceiling, which is the owner's choice of
+  2026-11-29. TabPFN-4 takes 10 million training rows but only through its hosted API at launch. Unchanged: TCEE (still
+  accepted at ICAIF '26), MEGA v3, no AML paper since 2026-08 above 77.88 on edge-level HI-Small F1, OblivDGL (function
+  secret sharing, not garbled circuits), and the licences of AMLworld (CDLA-Sharing-1.0) and PaySim (CC BY-SA 4.0).
+- **DeFi.** No liquidation classifier on the From Risk to Rescue tables since 2026-08; its licence (CC BY 4.0 on
+  DataCite), RED-LIQ v1.1, aave-v3-origin (BUSL-1.1 to MIT on 2027-03-06 or earlier) and Zama's HCU limits are as
+  recorded. Newer FHEVM SDK releases exist; the page dates its release line.
+- **Medical.** NoduleMNIST3D's split is now described as MedMNIST v2 states it (other nodules, 7:1:2, at the patient level
+  by its rule for datasets without an official split, labels by malignancy level) instead of "shares scans across its
+  parts", which nothing here measured; the frozen pre-registration keeps its original words. Baltruschat et al.'s
+  official-split figures are in Table 6 of the Sci Rep version and its random splits in Table 4 (the card said 5 and 3).
+  Gecko's breast task (arXiv:2608.02378v1) is BreastMNIST's own 156 test images, its reference [2] being MedMNIST v2, so
+  its 136 of 156 encrypted, at $`128 \times 128`$, is set beside R1b's 135 of 156 at $`28 \times 28`$, a difference of one
+  image and not a ranking. BUSI's 145 duplicate groups are those left after the 19 images in groups with conflicting
+  labels, at $`r \ge 0.98`$ on $`64 \times 64`$ thumbnails (Al Shafi et al. v3). Unchanged: MedMNIST v2's BreastMNIST
+  rows, Diniz et al.'s counts, the chest X-ray comparators' values, every dataset licence (BUSI's authors still publish
+  none; the 2026 Zenodo copies tagged CC BY 4.0 were uploaded by others).
+- **Genomics.** Chen et al. (J Epidemiol Glob Health, 2026-09-25, PMC13809524, CC BY-NC-ND) report an AUROC of 0.526
+  (0.514 to 0.539) for PGS000783 in 12,480 subjects at a Taiwanese hospital with 44 of its 162 SNPs, among the scores that
+  did not separate cases from controls significantly; it is named beside the Catalog's two European-ancestry records, not
+  as a ceiling. bioETH-PRS is now in *Briefings in Bioinformatics* 27(5), bbag503. Unchanged: the Catalog's records and
+  method, pgsc_calc 2.3.0, IGSR's terms, iDASH 2026 (no polygenic-score track).
+- **Telecom.** Isha et al. (arXiv:2608.04047v1) classify seven attacks and a normal channel, eight classes like this
+  model's but only three of the same attacks (intercept-resend, photon-number splitting, Trojan horse); the registry and
+  both cards said "this model's eight classes". Unchanged: Al-Kuwari et al.'s classes (the page's), ePrint 2026/1282, the
+  withdrawal of arXiv:2512.05069, no public capture of a real QKD attack (Q-TRACE releases emulated BB84 links), no
+  peer-reviewed 5G-NIDD federation by base station, the pinned 5G-Attacks commit, and every dataset licence.
+- **Satellite.** Khmelev et al.'s 2024 session was analysed again by Ivchenko, Khmelev, Kurochkin and Trushechkin (Entropy
+  28(11), 1194, arXiv:2608.09793v2): 271,670 bits analytically and 277,100 numerically under collective attacks with the
+  detectors' mismatch, which costs "less than 9%"; the 2024 formula is called preliminary. The Network tab and the
+  document now say so, and that the 629,000 bits the table compares with are the 2024 analysis's figure rather than a key
+  without the mismatch; the table itself is unchanged, pending the owner's view. OpsSatNet (Sensors 26(19):6126,
+  2026-09-27, CC BY 4.0) reports F1 $`0.960 \pm 0.009`$ on OPS-SAT-AD's 529 test segments and a plain CNN at AUC-ROC 0.995,
+  but no AUC PR, so the page's AUC PR ceiling stands and the figure's card names it. ESA-ADB's DMLR version is reported to
+  state where its 0.007 floor came from (the training data's smoothed errors, or the validation set on another page); that
+  PDF was not read here, so the registry is unchanged. A 2026 workshop paper questions the physical validity of OPS-SAT-AD's
+  nominal labels (doi:10.1109/MetroAeroSpace69299.2026.11646708, July 2026; only its title was read). Unchanged: OPS-SAT-AD
+  Table 3, ESA-ADB's Tables 4, 18 and 1, Sun et al.'s budget, Jinan-1's passes, SatQuMA at 04c205a, ETSI's latest QKD
+  deliverable (GS QKD 020 V1.1.1), and no satellite QSDC work since 2026-08.
+- **HE parameters.** Hou, Jiang and Ogilvie's merged CRYPTO 2026 paper (ePrint 2026/279 and 2026/366, read at their
+  abstracts; the full texts sit behind a bot check) find ring-structure hybrid attacks gaining up to 14.2 bits on
+  sparse-secret RLWE and about 1 bit on ML-KEM. This project's sets use uniform ternary secrets, so the sparse-secret gap
+  does not apply; whether a dense-secret gap of about a bit applies to the $`N = 8192`$ set at 202 bits, which sits at the
+  HE Standard's post-quantum limit with no margin, the abstracts do not say.

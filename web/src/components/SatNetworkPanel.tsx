@@ -221,7 +221,13 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
           Their final key is {fmt(KHMELEV_2024_SESSION.finalKeyBits)} bits, after an analysis of the detectors&apos;
           unequal efficiencies, which this model&apos;s detectors do not have; the table compares the key before it,
           {" "}{fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} bits. Both correct errors at f_EC {KHMELEV_2024_SESSION.fEC},
-          where this model uses {fmt(fkSrc.fEC, 2)}.
+          where this model uses {fmt(fkSrc.fEC, 2)}. The same session was analysed again in 2026 (Ivchenko, Khmelev,
+          Kurochkin and Trushechkin, Entropy 28(11), 1194), under collective attacks with the mismatch included:
+          {" "}{fmt(KHMELEV_2024_SESSION.reanalysis2026.analyticBits)} bits by their analytical formula and
+          {" "}{fmt(KHMELEV_2024_SESSION.reanalysis2026.numericBits)} numerically, the mismatch costing less than
+          {" "}{Math.round(100 * KHMELEV_2024_SESSION.reanalysis2026.mismatchCostBelow)}% of the key. By that analysis the 2024 halving is not
+          the mismatch&apos;s cost, so the {fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} bits are the 2024 analysis&apos;s
+          figure rather than a key without the mismatch; the table keeps them as the paper&apos;s own.
         </p>
       </div>
       <Details summary="How the pass is computed, and what it leaves out">
