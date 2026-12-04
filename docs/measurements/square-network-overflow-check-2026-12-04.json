@@ -1,0 +1,82 @@
+{
+ "_generated_by": "web/scripts/square_overflow_check.mjs; do not edit by hand",
+ "measured": "2026-12-04",
+ "node": "v22.23.2",
+ "node_seal": "7.0.0",
+ "module": "web/src/lib/clientFHESquareTabular.ts runSquareTabular, without refuseOverHeadroom",
+ "rows_from": "docs/measurements/square-network-logit-bounds-2026-12-04.json witness_row, and telecom's held_out.raw[87]",
+ "trials": [
+  {
+   "name": "finance: the clip box's largest logit, in every slot",
+   "set": "A2",
+   "rows": 4096,
+   "headroom": 8191.578133471243,
+   "rows_over_headroom": 0,
+   "largest_plain_logit": 6113.371589631453,
+   "largest_decryption_error": 0.00007372833442786941,
+   "errors_in_twice_the_headroom": 4.5002521630484945e-9,
+   "decisions_changed": 0,
+   "seconds": 17
+  },
+  {
+   "name": "finance with its last layer times 1.5: the same row (a check of the headroom)",
+   "set": "A2",
+   "rows": 4096,
+   "headroom": 8191.578133471243,
+   "rows_over_headroom": 4096,
+   "largest_plain_logit": 9170.057384447178,
+   "largest_decryption_error": 16383.156366976302,
+   "errors_in_twice_the_headroom": 1.000000006105894,
+   "decisions_changed": 4096,
+   "seconds": 17.1
+  },
+  {
+   "name": "telecom: the page's own 2,048 held-out flows, one a slot",
+   "set": "A2",
+   "rows": 2048,
+   "headroom": 8191.578133471243,
+   "rows_over_headroom": 14,
+   "largest_plain_logit": 37303.60725733159,
+   "largest_decryption_error": 0.00037910841274424456,
+   "errors_in_twice_the_headroom": 2.314013286372662e-8,
+   "decisions_changed": 0,
+   "seconds": 3.3
+  },
+  {
+   "name": "telecom: held-out flow 87, in every slot",
+   "set": "A2",
+   "rows": 4096,
+   "headroom": 8191.578133471243,
+   "rows_over_headroom": 4096,
+   "largest_plain_logit": 37303.60725733159,
+   "largest_decryption_error": 32766.314377014907,
+   "errors_in_twice_the_headroom": 2.000000112501517,
+   "decisions_changed": 0,
+   "seconds": 3.3
+  },
+  {
+   "name": "telecom: held-out flow 87, in every slot",
+   "set": "B",
+   "rows": 8192,
+   "headroom": 524282.9531440325,
+   "rows_over_headroom": 0,
+   "largest_plain_logit": 37303.60725733159,
+   "largest_decryption_error": 0.00010244445002172142,
+   "errors_in_twice_the_headroom": 9.769958131137023e-11,
+   "decisions_changed": 0,
+   "seconds": 6.8
+  },
+  {
+   "name": "telecom: the clip box's largest logit, in every slot",
+   "set": "B",
+   "rows": 8192,
+   "headroom": 524282.9531440325,
+   "rows_over_headroom": 8192,
+   "largest_plain_logit": 639591.2844886476,
+   "largest_decryption_error": 1048565.9065291521,
+   "errors_in_twice_the_headroom": 1.0000000002299207,
+   "decisions_changed": 8192,
+   "seconds": 6.8
+  }
+ ]
+}

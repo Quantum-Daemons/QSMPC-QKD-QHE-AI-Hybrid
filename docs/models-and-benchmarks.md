@@ -810,6 +810,57 @@ re-run's figures, as the pre-registration says. One thing found on the way: the 
 thread count (L-BFGS-B stops by its relative-reduction test on a nearly flat objective; under four OpenBLAS threads it
 scored 0.9665), so the linear student's figures carry that much of the machine.
 
+#### How large the square networks' logits can get under CKKS (Round 86, batch 27)
+
+On the owner's choices of 2026-12-04. A CKKS result is read modulo the primes left after the last rescale, so it
+decrypts correctly only while every coefficient of the encoded result, times its scale, stays below half of them. The
+square networks rescale three times, after which only the first data prime $`q_0`$ is left, at a final scale $`s_3`$
+that SEAL computes from the dropped primes; before that rescale the bound is the same. Every coefficient of an encoded
+vector is at most its largest slot value, so a bound on every slot bounds every batch: the headroom is
+$`q_0 / (2 s_3)`$, 8,191.58 under A2 and 524,282.95 under B for the chains node-seal 7.0.0 builds
+(`scripts/certify_square_logit_bound.py`, record `docs/measurements/square-network-logit-bounds-2026-12-04.json`).
+
+Each logit is a quadratic form in the clipped inputs, $`z^\top Q z + 2 p^\top z + s`$ with $`|z_i| \le c`$. For any
+diagonal $`D \succeq 0`$ with $`D - Q`$ positive definite it is at most $`s + c^2 \operatorname{tr} D + p^\top (D - Q)^{-1} p`$
+on the box (weak Lagrangian duality, whose best value is the Shor semidefinite bound); the script chooses the
+multipliers and stores them, and `tests/test_r86_square_logit_bound.py` checks each bound again from them, with each
+quadratic form against a forward pass of its network. The 3D student's 21,952 inputs are too many for that, so its bound
+is interval arithmetic, each squared convolution output bounded exactly from its 27 taps, and the sum of every term's
+absolute value bounds every partial sum the evaluator forms.
+
+| network | inputs | largest value any input can give | headroom used, A2 |
+|---|---|---|---|
+| finance's square network | 114, clipped at 10 | 6,215 (a search attains 6,113) | 76 percent |
+| the 2D BreastMNIST square student | 196 pixels in $`[-1, 1]`$ | 947 | 12 percent |
+| the 3D nodule student | 21,952 voxels in $`[-1, 1]`$ | 6,941 (interval arithmetic) | 85 percent |
+| telecom's 5G-NIDD square network | 30, clipped at 20 | not certified: rows in the box attain $`-639{,}591`$, past both sets | - |
+| the encoder's square head (R1b) | 128, not clipped | no box to bound over; 21.6 on the 156 test images | - |
+
+So finance, the 2D student and the 3D student cannot wrap for any input their pages can encrypt, under the sets their
+pages offer.
+Telecom's page runs B on its own 2,048 flows, whose largest logit is 37,304 (flow 87), inside B's headroom; the corners of
+its clip box are not. Since this batch the tabular module (`web/src/lib/clientFHESquareTabular.ts`) computes every
+row's plaintext logits and the set's headroom before it encrypts, counts the rows at or past 99 percent of it, and, on
+the page's path, refuses the batch before encrypting anything (`tests/test_r86_square_tabular_guard_in_node.py`). The
+check is per row, so it is sufficient and not necessary: under A2, 14 of telecom's 2,048 flows are past the headroom and
+the batch still decrypts within $`3.8 \times 10^{-4}`$, because the coefficients of a batch average its slots.
+
+Measured through the page's own module in node (`web/scripts/square_overflow_check.mjs`, record
+`docs/measurements/square-network-overflow-check-2026-12-04.json`), each batch one row copied into every slot, which puts
+its whole value in one coefficient, except the page's own flows, one a slot:
+
+| network, set | the row | largest logit | largest decryption error | decisions changed |
+|---|---|---|---|---|
+| finance, A2 | the clip box's largest | 6,113 | $`7.4 \times 10^{-5}`$ | 0 of 4,096 |
+| finance with its last layer times 1.5, A2 | the same | 9,170 | 16,383.16 | 4,096 of 4,096 |
+| telecom, A2 | the page's own 2,048 flows | 37,304 | $`3.8 \times 10^{-4}`$ | 0 of 2,048 |
+| telecom, A2 | flow 87 | 37,304 | 32,766.31 | 0 of 4,096 |
+| telecom, B | flow 87 | 37,304 | $`1.0 \times 10^{-4}`$ | 0 of 8,192 |
+| telecom, B | the clip box's largest | 639,591 | 1,048,565.91 | 8,192 of 8,192 |
+
+Each error past the headroom is a whole multiple of twice it, the wrap-around the bound predicts; flow 87's copies
+wrap without a changed decision by chance, its largest logit staying the largest.
+
 #### Four square networks against their pages' models, pre-registered (Round 86, batch 17)
 
 On the owner's choice of 2026-11-29 ("Freeze the four square-net drafts"), four drafts of 2026-11-28 were frozen
