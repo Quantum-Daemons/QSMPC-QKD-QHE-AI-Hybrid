@@ -120,8 +120,11 @@ ESA_PATIENCE = 20
 ESA_MIN_DELTA = 3e-4
 ESA_LR = 1e-3
 #: Telemanom-ESA-Pruned's error floor in raw units (ESA-ADB Supp. Table 8; `scripts/reevaluate.py`: 0.05/7). It lifts
-#: plain Telemanom-ESA from 0.090 to 0.968 on the same model, and the paper does not show it was chosen without the test
-#: half, so this project reports it as the replication and chooses its own floor on the validation months.
+#: plain Telemanom-ESA from 0.090 to 0.968 on the same model, and it was set by hand: the DMLR version (2026) calls the
+#: manual analysis behind it highly subjective and places it on the training data's smoothed errors on page 51 and on
+#: the validation set's reconstruction errors on page 55 (read 2026-12-04). Until then this comment said the paper did
+#: not show it was chosen without the test half. A choice by hand is not a rule this project can run again, so it
+#: reports the paper's floor as the replication and chooses its own floor on the validation months by a stated rule.
 PAPER_FLOOR = 0.007
 #: The floors tried on the validation months, in raw units.
 FLOOR_GRID = tuple(round(0.0005 * k, 4) for k in range(0, 41))
@@ -700,8 +703,9 @@ def main() -> int:
             f"{int(labels['ID'].nunique())} on these channels. This score is the plain zero-order hold at an error "
             f"floor of {floor} raw units, chosen on the validation months, which hold {n_val_anomalies} anomalies: "
             f"tp={esa['tp']} fp={esa['fp']} fn={esa['fn']}, {int(pred.sum()):,} of {len(pred):,} points flagged. "
-            "The published 0.968 is Telemanom-ESA-Pruned, whose floor of 0.05/7 the paper does not show was "
-            "chosen without the test half, and it is scored on ESA-ADB's prepared series, which writes annotated "
+            "The published 0.968 is Telemanom-ESA-Pruned, whose floor of 0.05/7 was set by hand (on the training "
+            "data's smoothed errors by the DMLR version's page 51, on the validation set's reconstruction errors by "
+            "its page 55), and it is scored on ESA-ADB's prepared series, which writes annotated "
             "samples the zero-order hold dropped back onto the grid - a step that reads the labels. Replicating "
             "both gives "
             f"{replication['f_0.50']:.3f} (tp={replication['tp']} fp={replication['fp']} fn={replication['fn']}), and "

@@ -20,7 +20,7 @@ const range = (vals: number[]) => {
 const PUBLISHED: [string, string, string][] = [
   ["Wang et al., CVPR 2017 (arXiv:1705.02315v5, Table 17)", "ResNet-50, ImageNet-pretrained, 1024 px", "0.759"],
   ["Tang et al., 2018 (arXiv:1807.07532, Table 1)", "baseline and attention-guided curriculum", "0.790, 0.819"],
-  ["Baltruschat et al., Sci Rep 2019 (Table 5)", "ResNet-38, -50, -101 from scratch at 448 px, with age, sex and view", "0.822, 0.818, 0.818"],
+  ["Baltruschat et al., Sci Rep 2019 (Table 6)", "ResNet-38, -50, -101 from scratch at 448 px, with age, sex and view", "0.822, 0.818, 0.818"],
   ["Tayebi Arasteh et al., Sci Rep 2023 (Table 2)", "ResNet-50, ImageNet-21K, five datasets as sites: alone, FedAvg", "0.815, 0.826"],
 ];
 

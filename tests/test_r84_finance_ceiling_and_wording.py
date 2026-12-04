@@ -33,15 +33,16 @@ FINANCE_KEYS = ("finance_aml.gnn", "finance_aml.gbm", "finance_aml.student")
 
 
 def test_the_ceiling_is_the_best_small_hi_row_of_the_published_table() -> None:
-    """Since 2026-11-29 (the owner's choice of that day) the ceiling is TCEE's Table 2 row, the best
-    credible published HI-Small figure, its different protocol stated beside it; MEGA's Table 16, the
-    ceiling before it, stays named in the source."""
+    """Since 2026-12-04 (the owner's choice of that day) the ceiling is ExSTraQt's Table 2 row under GFP's split, the
+    highest published HI-Small figure found, a preprint with features computed offline, both stated beside it; TCEE's
+    row (the ceiling from 2026-11-29) and MEGA's Table 16 (before it) stay named in the source."""
     m = registry.M_AML
-    assert m.ceiling == 0.7788
+    assert m.ceiling == 0.789
     src = m.ceiling_source
-    for frag in ("TCEE-PNA with Pair-PNA and Nbr-Attn", "Table 2", "ACM ICAIF '26", "arXiv:2610.29667v1",
-                 "77.88 +/- 1.34", "64/19/17", "Chronos-2", "49.28", "A different protocol",
-                 "Table 16", "arXiv:2412.00241v3", "75.81 +/- 0.75"):
+    for frag in ("ExSTraQt", "Table 2", "arXiv:2604.02899v1", "a preprint with no venue stated", "78.90 +/- 0.23",
+                 "GFP's split", "80.89 +/- 0.32", "batch (offline) mode", "2026-12-04",
+                 "TCEE-PNA with Pair-PNA and Nbr-Attn", "ACM ICAIF '26", "arXiv:2610.29667v1", "77.88 +/- 1.34",
+                 "64/19/17", "Chronos-2", "49.28", "Table 16", "arXiv:2412.00241v3", "75.81 +/- 0.75"):
         assert frag in src, (frag, src)
     for stale in ("v2", "74.88", "74.69", "MEGA(PNA)-GIN", "68.16", "accepted for publication"):
         assert stale not in src, (stale, src)
@@ -52,7 +53,7 @@ def test_the_ceiling_is_the_best_small_hi_row_of_the_published_table() -> None:
 def test_every_finance_model_exports_the_new_ceiling_and_the_gnn_note_agrees() -> None:
     models = {s["key"]: s for s in registry.frontend_models()["finance_aml"]}
     for key in FINANCE_KEYS:
-        assert models[key]["metric"]["ceiling"] == 0.7788, key
+        assert models[key]["metric"]["ceiling"] == 0.789, key
         assert models[key]["metric"]["ceiling_source"] == registry.M_AML.ceiling_source
     gnn = models["finance_aml.gnn"]["notes"]
     assert "67.35 +/- 2.89" in gnn and "the MEGA rows above it are" not in gnn

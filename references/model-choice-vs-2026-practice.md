@@ -113,12 +113,16 @@ with a leakage-aware split; the page's two cards state the limits meanwhile (the
 
 One model reached the Hub after the re-check above: the medical page's client encoder with an encrypted square head,
 R1b of `references/medical-encoder-head-second-preregistration.md`. Its nearest works were read at source on
-2026-11-30 for the search of `references/medical-encoder-head-improvements-2026-11.md`; none of their figures is
-compared with this project's, whose data, resolution and metric differ.
+2026-11-30 for the search of `references/medical-encoder-head-improvements-2026-11.md`. Re-read on 2026-12-04, Gecko's
+breast task is BreastMNIST's own test split (its reference [2] is MedMNIST v2, and it keeps each dataset's original
+train/test split), so its accuracy is set beside this project's in the table, with the resolution and encoder that
+differ; the other works' figures are not compared, their data, resolution and metric differing.
 
 | model | verdict | the nearest work |
 |---|---|---|
-| medical: the teacher-guided client encoder (six $`3 \times 3`$ convolutions, a global average pool and a dense layer to 128 values, 4.7 MB, run in the clear on the client and distilled from the teacher's 512 features on unlabelled CC BY 4.0 ultrasound) with a square head under CKKS (standardise, dense 128 to 16, a square, dense 16 to 2) | equivalent in method to the published split design, with one difference the window did not show: the client's encoder is distilled from the task's own teacher | Gecko (Wei et al., arXiv:2608.02378v1, 2026-08-03): a frozen ImageNet encoder in the clear on the client and one linear layer under CKKS (Lattigo, $`N = 8192`$), 87.18% accuracy on breast ultrasound at $`128 \times 128`$ against 87.82% in the clear, in 413 ms. PRICE (Nguyen et al., arXiv:2610.25286): the encoder on a trusted edge. Kim et al. (MICCAI 2025, arXiv:2506.15258): a whole CNN under HE on a VQGAN latent. No design was found that distils a task teacher into the client's encoder |
+| medical: the teacher-guided client encoder (six $`3 \times 3`$ convolutions, a global average pool and a dense layer to 128 values, 4.7 MB, run in the clear on the client and distilled from the teacher's 512 features on unlabelled CC BY 4.0 ultrasound) with a square head under CKKS (standardise, dense 128 to 16, a square, dense 16 to 2) | equivalent in method to the published split design, with one difference the window did not show: the client's encoder is distilled from the task's own teacher | Gecko (Wei et al., arXiv:2608.02378v1, 2026-08-03): a frozen ImageNet encoder in the clear on the client and one linear layer under CKKS (Lattigo, $`N = 8192`$), 87.18% accuracy on BreastMNIST's 156 test images at $`128 \times 128`$ (136 of 156) against 87.82% in the clear (137 of
+156), in 413 ms; R1b answers 135 of the same 156 at $`28 \times 28`$, one image fewer, with a 4.7 MB encoder distilled
+from the task's teacher rather than a frozen ImageNet ResNet50v2 - a difference of one image, not a ranking. PRICE (Nguyen et al., arXiv:2610.25286): the encoder on a trusted edge. Kim et al. (MICCAI 2025, arXiv:2506.15258): a whole CNN under HE on a VQGAN latent. No design was found that distils a task teacher into the client's encoder |
 
 **What follows for the page.** Under CKKS the evaluator never sees the client's latents. Both the encoder and the head
 are published, so a client could reach the same decision in the clear, which the page's card says. One square needs no
@@ -167,8 +171,10 @@ search behind it - the second time this round that reading has been forced.
    2025) is *"built for datasets with up to 50,000 data points and 2,000 features"*, and TabPFN-3
    (May 2026) for *"Up to 1M rows and 200 features"*; TabPFN-3.5 (Sep 2026) raises the feature limit
    to 20,000 (Prior Labs changelog, read 2026-10-31). This project's finance corpus, 5,078,345
-   transactions, is past even that, so the GBDT choice stands, while telecom (2,400 rows), OPS-SAT
-   (2,123 segments) and WDBC (569 rows) sit inside it. TabPFN-3's weights carry a non-commercial
+   transactions, is past that, while telecom (2,400 rows), OPS-SAT (2,123 segments) and WDBC (569 rows)
+   sit inside it. TabPFN-4 expands the training context to 10 million rows, which would hold the finance
+   corpus, but it is "API-exclusive at launch", its open weights still to come (Prior Labs changelog, read
+   2026-12-04): training data sent to a hosted API is not this project's design, so the GBDT choice stands. TabPFN-3's weights carry a non-commercial
    licence, `tabpfn-3-license-v1.0`: *"The model, its derivatives, and its outputs cannot be used for
    any commercial or production purpose."* Under this project's commercial-OK rule it could serve
    only as an offline research comparison, never as a shipped model.
@@ -305,7 +311,9 @@ encrypted GNN inference. Neither is end-to-end either - TGHE transmits edge attr
 its correction terms.
 
 **And on this corpus, since Round 86.** Bilgi et al. (arXiv:2610.18054v2, Oct 2026) run an edge-centric GNN
-under CKKS on IBM AML: minority-class F1 $`63.72 \pm 1.86`$ on Small-HI, 5.31 s per query and 1.65 s
+under CKKS on IBM AML: minority-class F1 $`63.72 \pm 1.86`$ on Small-HI for the ReLU network and 64.70 in plaintext
+for the degree-5 polynomial-activation version they encrypt (Table 6, one run; re-read 2026-12-04), its encrypted and
+plaintext predictions agreeing on 99.25% of 2,000 test seed edges, 5.31 s per query and 1.65 s
 amortised at a batch of 16 with HEonGPU on one RTX 5090, the server holding the graph and weights in
 plaintext, and the timings excluding the client's encryption, decryption, key generation and network (read
 at the source on 2026-11-11). This project's compact GNN runs in a browser tab under CKKS and garbled circuits

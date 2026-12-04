@@ -35,8 +35,8 @@ an abstract, a table, or the NIH files in the Box viewer (nothing downloaded fro
 
 - Baltruschat et al., Sci Rep 9:6381, 2019, doi:10.1038/s41598-019-42294-8 (arXiv:1803.02315v2): frozen features of a
   from-scratch ResNet-50 predict AP against PA with AUC 0.9983; on the official split, Effusion AUROC 0.822, 0.818 and 0.818
-  for ResNet-38, -50 and -101 at 448 px with age, sex and view (Table 5), about 0.05 below their random patient-level splits
-  (Table 3). (read: full text)
+  for ResNet-38, -50 and -101 at 448 px with age, sex and view (Table 6), about 0.05 below their random patient-level splits
+  (Table 4). (read: full text; the table numbers are the Sci Rep version's, re-read at Europe PMC on 2026-12-04)
 - Zech et al., PLOS Medicine 2018: a CNN tells the hospital system (99.95% on NIH) and portable from not (100% at Mount
   Sinai) from the image; it does not analyse AP against PA. (read: full text)
 - Farquhar, medRxiv 2026-01-27 (not peer reviewed): on NIH, sensitivity gaps between AP and PA of 22 to 50 points at Youden

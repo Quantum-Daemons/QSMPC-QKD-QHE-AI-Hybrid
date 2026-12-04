@@ -215,13 +215,24 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
                 correct, so set against their final key the difference counted an analysis it never runs. */}
             <tr><td>Secret key, finite, one basis (Z)</td><td className="num">{fmt(pos(khmelev.one))}</td><td className="num">{fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} (before the mismatch analysis)</td><td className="num">{pct(pos(khmelev.one), KHMELEV_2024_SESSION.beforeMismatchBits)}</td></tr>
             <tr><td>Secret key, finite, both bases</td><td className="num">{fmt(pos(khmelev.both))}</td><td className="num">{fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} (before the mismatch analysis)</td><td className="num">{pct(pos(khmelev.both), KHMELEV_2024_SESSION.beforeMismatchBits)}</td></tr>
+            {/* The same session's key as Ivchenko et al. derive it in 2026 (the owner's choice of 2026-12-04), numerically, under
+                collective attacks with the detectors' mismatch: a different analysis from this model's, so magnitudes only. */}
+            <tr><td>Secret key, finite, both bases, against the 2026 analysis</td><td className="num">{fmt(pos(khmelev.both))}</td><td className="num">{fmt(KHMELEV_2024_SESSION.reanalysis2026.numericBits)} (2026, collective attacks)</td><td className="num">{pct(pos(khmelev.both), KHMELEV_2024_SESSION.reanalysis2026.numericBits)}</td></tr>
           </tbody>
         </table>
         <p className="small muted" style={{ margin: "4px 0" }}>
           Their final key is {fmt(KHMELEV_2024_SESSION.finalKeyBits)} bits, after an analysis of the detectors&apos;
           unequal efficiencies, which this model&apos;s detectors do not have; the table compares the key before it,
           {" "}{fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} bits. Both correct errors at f_EC {KHMELEV_2024_SESSION.fEC},
-          where this model uses {fmt(fkSrc.fEC, 2)}.
+          where this model uses {fmt(fkSrc.fEC, 2)}. The same session was analysed again in 2026 (Ivchenko, Khmelev,
+          Kurochkin and Trushechkin, Entropy 28(11), 1194), under collective attacks with the mismatch included:
+          {" "}{fmt(KHMELEV_2024_SESSION.reanalysis2026.analyticBits)} bits by their analytical formula and
+          {" "}{fmt(KHMELEV_2024_SESSION.reanalysis2026.numericBits)} numerically, the mismatch costing less than
+          {" "}{Math.round(100 * KHMELEV_2024_SESSION.reanalysis2026.mismatchCostBelow)}% of the key. By that analysis the 2024 halving is not
+          the mismatch&apos;s cost, so the {fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} bits are the 2024 analysis&apos;s
+          figure rather than a key without the mismatch. The table keeps them as the paper&apos;s own and adds the 2026
+          numerical key as a third row, which assumes collective attacks and includes the mismatch, as this model&apos;s
+          formula does not: a comparison of magnitudes, not of one analysis.
         </p>
       </div>
       <Details summary="How the pass is computed, and what it leaves out">
@@ -256,7 +267,10 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
           is {ratio(pos(liaoFinite.both), LIAO_2017_PASS.finalKeyBits)} times Liao&apos;s, and on Khmelev et
           al.&apos;s session {ratio(pos(khmelev.both), KHMELEV_2024_SESSION.beforeMismatchBits)} times their key
           before the detector-mismatch correction ({fmt(KHMELEV_2024_SESSION.beforeMismatchBits)} bits), which this
-          model does not apply; their final key after it is {fmt(KHMELEV_2024_SESSION.finalKeyBits)} bits. Liao et al.
+          model does not apply; their final key after it is {fmt(KHMELEV_2024_SESSION.finalKeyBits)} bits. Against the
+          {" "}2026 analysis&apos;s numerical key ({fmt(KHMELEV_2024_SESSION.reanalysis2026.numericBits)} bits, collective
+          attacks, the mismatch included) it is {ratio(pos(khmelev.both), KHMELEV_2024_SESSION.reanalysis2026.numericBits)} times,
+          a comparison of magnitudes only. Liao et al.
           do not name their analysis; they allow for intensity fluctuations and correct errors with a Hamming code,
           neither modelled here, and Khmelev et al. correct errors at f_EC {KHMELEV_2024_SESSION.fEC}, so the rows
           differ by the analysis as well as the model. Vergoossen et al. (Acta

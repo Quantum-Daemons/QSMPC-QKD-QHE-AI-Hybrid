@@ -2,7 +2,7 @@
 
 Round 86, batch 24 (the owner's choice of 2026-12-03: 2D figures from published, licensed numbers). Held here: the
 data file carries the two papers (CC BY 4.0, by their arXiv records) with fourteen rows each and their protocols, and
-names Altman et al. only as a source the first paper repeats; the TCEE row is the ceiling the registry already cites;
+names Altman et al. only as a source the first paper repeats; the TCEE row was the ceiling until 2026-12-04, and the ExSTraQt ceiling since then is not drawn (its licence is arXiv's non-exclusive one);
 the card reads this page's figures from the registry, groups by source, and draws no ranking; Results (JSON) classifies
 its export.
 """
@@ -32,10 +32,14 @@ def test_the_two_papers_as_printed() -> None:
     assert "2306.16424" in a["note"] and "non-exclusive" in a["note"]
 
 
-def test_the_tcee_row_is_the_ceiling_the_registry_cites() -> None:
-    top = max(json.loads(DATA.read_text())["papers"][1]["rows"], key=lambda r: r["f1"])
+def test_the_tcee_row_is_the_previous_ceiling_and_the_new_one_is_not_drawn() -> None:
+    """TCEE's best row was the ceiling until 2026-12-04; the ceiling since then is ExSTraQt's 78.90, a preprint under
+    arXiv's non-exclusive licence, so its table is cited in the registry and not copied into this CC BY file."""
+    d = json.loads(DATA.read_text())
+    top = max(d["papers"][1]["rows"], key=lambda r: r["f1"])
     registry = (REPO / "web" / "src" / "lib" / "config.defaults.json").read_text()
-    assert top["f1"] == 77.88 and '"ceiling": 0.7788' in registry
+    assert top["f1"] == 77.88 and '"ceiling": 0.789' in registry
+    assert all("2604.02899" not in p["url"] for p in d["papers"])
 
 
 def test_the_card_reads_this_page_s_figures_and_ranks_nothing() -> None:

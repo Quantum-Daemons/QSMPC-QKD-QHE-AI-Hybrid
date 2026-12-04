@@ -185,8 +185,8 @@ def mlp_gap_note(record: dict, teacher_record: dict, reach: int) -> str:
     return (
         "On HI-Small the published figures are 63.23 for GFP + XGBoost, 62.86 for GFP + LightGBM and 56.77 for PNA (Altman et al., NeurIPS 2023, Table 2), "
         "the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). "
-        "Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024) and 63.72 for a GNN "
-        "also evaluated under CKKS (Bilgi et al., arXiv:2610.18054). The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. "
+        "Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) "
+        "report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. "
         f"These {N_FEATURES} features are the 32 per-account aggregates plus 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of {BATCH_WINDOW} reaching at most {reach} minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20. "
         f"The comparison that means most here is with the booster on the same features: AUPRC {record['auprc']:.4f} against {record['xgboost_same_features']['auprc']:.4f}. "
         f"This project's published teacher, XGBoost with its own settings on the same {N_FEATURES} inputs, has AUPRC {float(teacher_record['auprc']):.4f}. AMLworld is synthetic by IBM's own statement.")

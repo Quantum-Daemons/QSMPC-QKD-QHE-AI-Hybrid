@@ -38,7 +38,7 @@ pre-registered comparison and the parameter sets.
 ## Published baselines this is measured against
 
 - **Target metric**: AUC, malignant against benign nodules, on the 347 test nodules of 148 held-out patients
-- **Baseline**: none on this split. NoduleMNIST3D's official-split test AUCs (MedMNIST v2, Yang et al., Scientific Data 10:41, 2023: ResNet-18 3D 0.863, ResNet-50 3D 0.875, auto-sklearn 0.914) are cited for context and not compared: that split shares scans across its parts and labels differently
+- **Baseline**: none on this split. NoduleMNIST3D's official-split test AUCs (MedMNIST v2, Yang et al., Scientific Data 10:41, 2023: ResNet-18 3D 0.863, ResNet-50 3D 0.875, auto-sklearn 0.914) are cited for context and not compared: that split holds other nodules (1,633, split 7:1:2, at the patient level by MedMNIST v2's rule for datasets without an official split) and labels by a malignancy level (1 and 2 against 4 and 5, 3 left out) without saying how the readers' ratings are combined, where this model takes their median
 - **Companion metric shown alongside**: `balanced_accuracy` - reported together because the aggregate figure can look healthy while the class that matters is not.
 
 ## Training data

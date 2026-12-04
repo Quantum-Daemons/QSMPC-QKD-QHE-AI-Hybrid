@@ -250,7 +250,10 @@ DS_AMLWORLD = DatasetSpec(
         "Without them the window's rate is 0.109 percent rather than 0.152, the teacher's minority-class F1 "
         "0.5499 rather than 0.6161 and its AUPRC 0.5408 rather than 0.6428, and the CKKS student's F1 "
         "0.2083 rather than 0.3088. The published 60/20/20 split's test set carries the same 1,108 rows "
-        "(docs/measurements/finance-test-window-tail-2026-11-11.json)."
+        "(docs/measurements/finance-test-window-tail-2026-11-11.json). A rule with no learning in it, flagging every "
+        "transfer dated after September 10, has minority-class F1 0.382 on this window (655 of its 1,108 flags are "
+        "laundering); Relvas and Bernardo (arXiv:2611.18914v1, 2026-11-13) report 0.482 for the same rule on Multi-GNN's "
+        "day split, whose test starts on day 8."
     ),
 )
 DS_PAYSIM = DatasetSpec(
@@ -864,22 +867,23 @@ M_AML = MetricSpec(
         "project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the "
         "last 30 percent of transactions (fit 56, validation 14) with its own graph features, "
         "whose structural block is fitted on the training window."),
-    # The best credible published number, which is what `ceiling` means. Since 2026-11-29 (the owner's
-    # choice of that day) it is TCEE's (arXiv:2610.29667v1, 2026-10-21, accepted at ACM ICAIF '26), read
-    # in its HTML that day: Table 2 gives TCEE-PNA with Pair-PNA and Nbr-Attn a minority-class F1 of
-    # 77.88 +/- 1.34 on HI-Small over five seeds, on its own 64/19/17 split (Table 1). Before it the
-    # ceiling was MEGA v3's (arXiv:2412.00241v3, TMLR 08/2026) Table 16, where Multi-FraudGT leads Small
-    # HI at 75.81 +/- 0.75 (MEGA-PNA 74.01 +/- 1.55, Multi-PNA 67.35 +/- 2.89), and before that MEGA-PNA's
-    # 0.7401 under v2. The protocols differ from each other and from this project's.
-    ceiling=0.7788,
+    # The best published number, which is what `ceiling` means. Since 2026-12-04 (the owner's choice of that day) it is
+    # ExSTraQt's (arXiv:2604.02899v1, 2026-04-03, a preprint with no venue stated), read in its HTML that day: Table 2
+    # gives a minority-class F1 of 78.90 +/- 0.23 on HI-Small under GFP's split and 80.89 +/- 0.32 under FraudGT's,
+    # over five seeds, with features generated in batch (offline) mode. Before it the ceiling was TCEE's (arXiv:2610.29667v1,
+    # ACM ICAIF '26, the owner's choice of 2026-11-29), 77.88 +/- 1.34 on its own 64/19/17 split, and before that MEGA
+    # v3's (TMLR 08/2026) Multi-FraudGT at 75.81 +/- 0.75. The protocols differ from each other and from this project's.
+    ceiling=0.789,
     ceiling_source=(
-        "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van "
-        "Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF "
-        "'26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this "
-        "project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 "
-        "embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far "
-        "below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR "
-        "08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI."),
+        "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', "
+        "arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split "
+        "(60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under "
+        "FraudGT's, with its features generated in batch (offline) mode over the data. The owner's choice of 2026-12-04. "
+        "The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, "
+        "'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), "
+        "has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores "
+        "49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small "
+        "HI. A different protocol from this project's in each case."),
     companion="auprc",
 )
 M_BREASTMNIST_R50 = MetricSpec(
@@ -932,7 +936,9 @@ M_LIDC_NODULE3D = MetricSpec(
     baseline_source=(
         "none on this split. NoduleMNIST3D's official-split test AUCs (MedMNIST v2, Yang et al., Scientific Data 10:41, "
         "2023: ResNet-18 3D 0.863, ResNet-50 3D 0.875, auto-sklearn 0.914) are cited for context and not compared: that "
-        "split shares scans across its parts and labels differently"),
+        "split holds other nodules (1,633, split 7:1:2, at the patient level by the paper's rule for datasets without an "
+        "official split) and labels by a malignancy level (1 and 2 against 4 and 5, 3 left out) without saying how the "
+        "readers' ratings are combined, where this page takes their median"),
     companion="balanced_accuracy",
 )
 #: The chest X-ray model's metric (Round 86). The baseline was read in full (`references/chest-xray-fl-prior-work.md`).
@@ -975,7 +981,11 @@ M_PRS = MetricSpec(
         "The higher AUROC of PGS000783's two Catalog performance records: PPM002054, 0.637, with the risk-factor "
         "covariates the baseline source lists (read 2026-11-26). Both are in European-ancestry women in UK "
         "Biobank, so the Catalog holds no figure for this score in any other ancestry: the ancestry gap this page "
-        "shows is measured from genotypes, not read from a published AUROC."
+        "shows is measured from genotypes, not read from a published AUROC. Outside the Catalog, Chen et al. (J Epidemiol "
+        "Glob Health, 2026-09-25, doi:10.1007/s44197-026-00647-3) report an AUROC of 0.526 (95% CI 0.514-0.539) for it "
+        "among 12,480 subjects at a Taiwanese hospital with 44 of its 162 SNPs included, among the scores that did not "
+        "separate cases from controls significantly (read 2026-12-04); with a quarter of its variants, that is not this "
+        "score's figure in an East Asian population."
     ),
     companion="",
     # Any germline-SNP PRS claiming much above ~0.70 discrimination is measuring something else.
@@ -1012,8 +1022,10 @@ M_ESA = MetricSpec(
         "zero-order hold, its scaling and training windows, Telemanom's thresholding as ESA-ADB's "
         "TelemanomThresholding applies it, and a reimplementation of its ESAScores over the test half's 29 anomalies. "
         "Two choices behind the published figure are not copied into this project's own result, and the record "
-        "carries both: its floor of 0.05/7 is not shown to have been chosen without the test half, so the floor here "
-        "is chosen on the validation months; and ESA-ADB's prepared series reads the labels to write annotated "
+        "carries both: its floor of 0.05/7 was set by hand, by a manual analysis its DMLR version calls highly "
+        "subjective and places on the training data's smoothed errors (page 51) or on the validation set's "
+        "reconstruction errors (page 55; read 2026-12-04), so the floor here is chosen on the validation months by "
+        "a stated rule; and ESA-ADB's prepared series reads the labels to write annotated "
         "samples the zero-order hold dropped back onto the grid. Applying both reproduces the published figure "
         "(esa_scores.restored_annotated_samples in the record)."
     ),
@@ -1073,8 +1085,10 @@ M_QML_IDS = MetricSpec(
         "better-founded statement than 'worse than a random forest'. The Al-Kuwari paper is now "
         "peer-reviewed: IET Quantum Communication 7(1), DOI 10.1049/qtc2.70028 (2026-02-23). And the "
         "nearest 2026 results are CLASSICAL, which corroborates the framing here. The nearest in shape, "
-        "read at the abstract on 2026-11-21: Isha et al. (arXiv:2608.04047, 2026-08-04, a preprint) "
-        "classify seven BB84 eavesdropping attacks and a normal channel, this model's eight classes, "
+        "read at the abstract on 2026-11-21 and in full on 2026-12-04: Isha et al. (arXiv:2608.04047, 2026-08-04, a "
+        "preprint) classify seven BB84 eavesdropping attacks and a normal channel, eight classes like this model's but "
+        "only three of the same attacks (intercept-resend, photon-number splitting and Trojan horse; theirs add beam "
+        "splitting, time shift, quantum cloning and fake state), "
         "under noise and loss from 63 temporal QBER features, with XGBoost at macro F1 0.8803 over ten "
         "runs on their own simulator, where a fixed 11% QBER threshold reaches 25.82% accuracy as an "
         "attack-or-normal detector. Their simulator and features are not this project's, so the figures "
@@ -1340,8 +1354,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
-            "generation and network communication - and its encrypted and plaintext predictions agree on 99.25% of "
-            "transactions. It is not the best published figure on this split: the published version of MEGA (TMLR, "
+            "generation and network communication - and its encrypted predictions agree with those of the same network "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
             "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),
@@ -1386,8 +1400,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
-            "generation and network communication - and its encrypted and plaintext predictions agree on 99.25% of "
-            "transactions. It is not the best published figure on this split: the published version of MEGA (TMLR, "
+            "generation and network communication - and its encrypted predictions agree with those of the same network "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
             "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),

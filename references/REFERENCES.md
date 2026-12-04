@@ -1211,8 +1211,9 @@ belongs in this file rather than only in a comment.
   baseline and of the corpus's own synthetic-by-construction statement. Added: 2026-08-07.
 - **Egressy et al., "Provably Powerful Graph Neural Networks for Directed Multigraphs" (Multi-PNA+EU),
   AAAI-24, vol. 38 no. 10, pp. 11838-11846.** DOI 10.1609/aaai.v38i10.29069 (it read 29073, which does not resolve, until 2026-11-22). Source of the GNN cards' 0.6816
-  baseline (the finance ceiling is TCEE-PNA's 0.7788 since 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen,
-  ACM ICAIF '26, arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
+  baseline (the finance ceiling is ExSTraQt's 0.789 since 2026-12-04, arXiv:2604.02899v1, Table 2, a preprint, under GFP's
+  split; TCEE-PNA's 0.7788 from 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, ACM ICAIF '26,
+  arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
   Added: 2026-08-07.
 - **Liu, Qinghua and Paparrizos, John, "The Elephant in the Room: Towards A Reliable Time-Series
   Anomaly Detection Benchmark" (TSB-AD), NeurIPS 2024 Datasets and Benchmarks Track.** The
@@ -1324,6 +1325,30 @@ belongs in this file rather than only in a comment.
   (age, genotyping array and PCs 1-15 as covariates) and its ceiling **0.637** from **PPM002054** (the
   risk factors as well), both $`n = 216{,}273`$ UK Biobank women and AUC at 5 years, cited and explicitly not
   measured here. Added: 2026-11-26.
+- **Chen et al., "Comparative Analysis of Multiple Polygenic Risk Scores for Predicting Breast Cancer", *J Epidemiol
+  Glob Health* (2026).** DOI 10.1007/s44197-026-00647-3, PMC13809524, published 2026-09-25, CC BY-NC-ND. 64 Catalog
+  scores in 12,480 subjects at China Medical University Hospital, Taiwan; Table 1 gives PGS000783 an AUROC of 0.526
+  (95% CI 0.514 to 0.539) with 44 of its 162 SNPs included, among the eleven scores that did not separate cases from
+  controls significantly. Cited on the genomics page beside the Catalog's two European-ancestry records, not as a
+  ceiling. Read at Europe PMC: 2026-12-04. Added: 2026-12-04.
+- **ExSTraQt, "Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation", arXiv:2604.02899v1
+  (2026-04-03).** A preprint with no venue stated. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
+  GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, over five seeds, with features generated in batch (offline) mode.
+  The finance ceiling since 2026-12-04 (the owner's choice), above TCEE's $`77.88 \pm 1.34`$ (ACM ICAIF '26), which it
+  replaced; under arXiv's non-exclusive licence, so its table is cited and not copied into the page's CC BY figure.
+  Read at source: 2026-12-04. Added: 2026-12-04.
+- **Relvas and Bernardo, "How Much Do Foundation Models Add to Gradient Boosting on Financial Event Sequences?",
+  arXiv:2611.18914v1 (2026-11-13).** On IBM AML HI-Small under Multi-GNN's day split, the rule "flag every transfer
+  dated day 10 or later" has F1 0.482, because from day 10 only laundering chains continue (1,108 transfers, 59%
+  laundering); a point-in-time LightGBM reaches $`0.666 \pm 0.045`$ (Table 12). The same rule scores 0.382 on this
+  project's test window (`docs/models-and-benchmarks.md`, the finance dataset's notes). Read at source: 2026-12-04.
+  Added: 2026-12-04.
+- **OpsSatNet, "OpsSatNet: A Lightweight Sensor-Aware Attention Network for Satellite Telemetry Anomaly Detection",
+  *Sensors* 26(19):6126 (2026-09-27), doi:10.3390/s26196126, PMC13667470, CC BY 4.0.** On OPS-SAT-AD's official
+  529-segment test split: F1 $`0.960 \pm 0.009`$ over five runs for OpsSatNet-base (AUC-ROC $`0.989 \pm 0.004`$) and
+  AUC-ROC $`0.995 \pm 0.001`$ for a plain CNN on the raw signal, against the published FCNN's F1 0.946 and AUC-ROC 0.989;
+  no AUC PR is reported, so the satellite page's AUC PR ceiling (FCNN, 0.979) stands. Named under the page's OPS-SAT-AD
+  figure. Read at Europe PMC: 2026-12-04. Added: 2026-12-04.
 - **Michailidou K et al., "Association analysis identifies 65 new breast cancer risk loci", *Nature*
   551:92-94 (2017).** DOI 10.1038/nature24284, PMID 29059683, GWAS Catalog GCST004988. The Breast Cancer
   Association Consortium's meta-analysis whose estimates give PGS000783 its $`\beta / \mathrm{SE}`$
@@ -1649,7 +1674,11 @@ established is worth keeping, because otherwise it gets re-litigated every round
   and adds a finite-key analysis for collective attacks. Passive-basis-choice BB84 with mismatch across four threshold detectors plus a
   decoy-state adaptation, parameterised on the **Micius satellite to Zvenigorod ground station** link -
   a published real-satellite parameterisation rather than a simulation. The satellite page's free-space
-  link budget has no term for detection-efficiency mismatch.
+  link budget has no term for detection-efficiency mismatch. Its Section 6.2 analyses Khmelev et al.'s 2024 session
+  again (220 s, 2,491 kbit sifted): 271,670 bits by the analytical formula and 277,100 numerically, under collective
+  attacks at $`f_{\mathrm{ec}} = 1.44`$, and "less than 9%" between the no-mismatch and mismatch cases; it calls the
+  2024 formula preliminary. The Network tab names both beside the 2024 paper's 629,000 and 310,400 (read in full
+  2026-12-04).
 - **Hossain & Hossain, "SATLOCK: Handover-Coupled Scheduling for Weather-Resilient Quantum Key
   Distribution over LEO Constellations."** arXiv:2607.17076, v1 2026-07-19, v2 2026-07-27. Composite
   channel model with atmospheric loss, pointing jitter, **Markov cloud cover, decoy-state estimation
@@ -2070,6 +2099,9 @@ makes**, in the direction of understating what is possible.
   without a Trusted Evaluator via Fully Homomorphic Encryption on a Programmable Blockchain."**
   arXiv:2605.21634 [q-bio.GN], 2026-05-20 `[link]`
   URL: https://arxiv.org/abs/2605.21634
+  Peer-reviewed since: *Briefings in Bioinformatics* 27(5), bbag503, published online 2026-09-15 as "bioETH-PRS:
+  confidential polygenic risk scoring with smart contracts on an FHE-enabled blockchain", DOI 10.1093/bib/bbag503,
+  CC BY 4.0 (Crossref, read 2026-12-04).
   Integer-exact **TFHE** on an fhEVM, with a three-step fixed-point quantisation for representing signed
   GWAS weights as unsigned 64-bit integers at machine-epsilon reconstruction accuracy. A 2026 primary
   source for the signed-weight encoding problem `models/genomics_prs/weights.json` already solves, and an

@@ -187,6 +187,11 @@ export const KHMELEV_2024_SESSION = {
   /** "The stable bidirectional tracking started at an elevation angle of 28 deg" (arXiv v1, Section II B); the pass
    *  peaked at 54 deg. So the session rises from 28 deg and sets at 1,100 km (Round 86). */
   trackingStartDeg: 28,
+  /** The same session analysed again by Ivchenko, Khmelev, Kurochkin and Trushechkin, Entropy 28(11), 1194 (arXiv:2608.09793v2,
+   *  2026-11-05), Section 6.2, under collective attacks with the mismatch included: "271,670 bits" by their analytical
+   *  formula, "277,100 bits" numerically, and "The difference in secret key rates between the no-mismatch and mismatch
+   *  cases is less than 9%"; they call the 2024 formula preliminary. Read at source 2026-12-04 (batch 26). */
+  reanalysis2026: { analyticBits: 271_670, numericBits: 277_100, mismatchCostBelow: 0.09 },
 };
 
 /** That session through this model, on whatever link is given (the Network tab passes the session's
