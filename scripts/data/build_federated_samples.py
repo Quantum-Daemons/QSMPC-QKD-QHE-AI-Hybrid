@@ -407,9 +407,11 @@ def build_medical(n: int, seed: int) -> dict:
         "modifications": (f"Eight of the 30 columns, standardised with constants fitted on the first "
                           f"{cut} rows (scikit-learn order) and rounded to 5 decimals; class recoded "
                           f"to 1 = malignant (the source codes 0 = malignant); split into those {cut} "
-                          f"rows and the last {len(held_idx)}. samples_by_space.raw keeps the eight "
-                          "columns in source units, and heldout.plane mean radius and mean texture, "
-                          "rounded to 4 significant figures."),
+                          # In words, not the file's keys (`samples_by_space.raw`, `heldout.plane`), and with a verb:
+                          # the medical content review of 2026-12-05.
+                          f"rows and the last {len(held_idx)}. The file also keeps the eight columns in their "
+                          "source units, and the held-out rows' mean radius and mean texture for the plotted "
+                          "plane, each rounded to 4 significant figures."),
         "names": MED_NAMES,
         "class_names": ["benign", "malignant"],
         "samples": zs(fit_idx),

@@ -17,7 +17,7 @@ import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
 import { nameOnPage, shortTitle } from "../lib/modelNames";
 import { replacementOf } from "../lib/pageEncryptedModels";
-import { recordedMetric } from "../lib/publishedComparisons";
+import { MODEL_RELATION, recordedMetric } from "../lib/publishedComparisons";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
 import TeacherStudentPlot, { type DecryptedRows } from "./TeacherStudentPlot";
 import DegreeF1Table from "./DegreeF1Table";
@@ -57,9 +57,20 @@ const NOT_A_METRIC = new Set([
   "n_events_scored", "n_scoring_units", "n_anomaly_intervals",
 ]);
 
+/** What a record row counts over, where two rows of one card count over different sets: the chest X-ray card printed an
+ *  int8 agreement of 1 beside 134 differing decisions with neither's scope (the medical content review of 2026-12-05). The
+ *  sets are scripts/train/export_cxr_fedavg.py's: the export's 128 fixtures, and the official test split. */
+const ROW_SCOPE: Record<string, string> = {
+  "medical_fl.cxr_fedavg:export.int8_agreement": "over the export's 128 fixtures",
+  "medical_fl.cxr_fedavg:int8_decisions_differing_at_operating_point": "over the official test split, at the operating point",
+};
+
 function fmt(v: unknown): string {
   if (typeof v === "number") {
-    if (Number.isInteger(v)) return v.toLocaleString();
+    if (Number.isInteger(v)) return v.toLocaleString("en-US");
+    // A small magnitude in scientific notation: the loop below printed a CKKS error of 6.14e-5 as "0.0001", and 3.24e-5
+    // as "0.00003", beside cards printing the record's 6.14e-5 and 3.24e-5 (the medical content review of 2026-12-05).
+    if (v !== 0 && Math.abs(v) < 1e-3) return v.toExponential(2);
     // Don't let a near-miss print as a clean 1.0000. The satellite student's teacher-agreement is
     // 0.999987, which toFixed(4) rounds to "1.0000" — read as exact agreement when it is not.
     // toPrecision(3) is no better here ("1.00"), so widen the decimals until the value stops
@@ -248,8 +259,10 @@ function MetricRows({ spec }: { spec: ModelSpec }) {
           <tr key={k} className={k === declaredKey ? "metric-headline" : undefined}>
             {/* `student_metric` / `teacher_metric` are opaque names: they say which model, never
                 which quantity. The record knows, so print it. */}
+            {/* The key with its quantity: the record's own "Reading these metrics" note names these rows by their keys,
+                which the row hid behind "student accuracy" (the medical content review of 2026-12-05). */}
             <th scope="row"><code>{k === "student_metric" || k === "teacher_metric"
-              ? `${k.split("_")[0]} ${recordedMetric ?? "metric"}` : k}</code></th>
+              ? `${k} (${recordedMetric ?? "metric"})` : k}</code></th>
             <td className="num">{fmt(v)}</td>
             <td className="muted small">
               {k === declaredKey && spec.metric.baseline != null
@@ -263,6 +276,7 @@ function MetricRows({ spec }: { spec: ModelSpec }) {
                 <> · <strong>over {scoredOver} {scoredUnit}</strong>
                   {scoredOver < 10 && " — too few to compare with the baseline"}</>
               )}
+              {ROW_SCOPE[`${spec.key}:${k}`] ? <>{ROW_SCOPE[`${spec.key}:${k}`]}</> : null}
               {k === "auc" && aucCi && (
                 <> · 95% CI {aucCi.lo.toFixed(3)} to {aucCi.hi.toFixed(3)} ({aucCi.method}, {aucCi.n_pos} + {aucCi.n_neg} test images, this training run)</>
               )}
@@ -598,6 +612,13 @@ function AttributionRows({ achieved }: { achieved: Record<string, unknown> }) {
 /** Published models the pipeline runs from their weights file rather than from an ONNX graph, under MPC. */
 const RUNS_FROM_WEIGHTS = new Set(["finance_aml.gnn_compact"]);
 
+/** Published models that run in a card of their own on the page, from the site's copy of their weights, and where. The 3D
+ *  student's tab said it "cannot be run here" above the card that runs it (the medical content review of 2026-12-05). */
+const RUNS_IN_ITS_CARD: Record<string, string> = {
+  "medical_fl.nodule3d_square_student": "the 3D nodule card on this page runs it under CKKS from the site's own copy of "
+    + "these weights, on twelve test crops, and compares the decrypted logits with the plaintext ones",
+};
+
 /** Run one published model in the browser, or say precisely why it cannot be run.
  *
  * Every reason below is a different fact about the model and they must not be collapsed into a
@@ -626,10 +647,15 @@ function ModelRunner({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
     : spec.hf_revision_stale && spec.pin_withdrawn_reason ? `its pin is withdrawn: ${spec.pin_withdrawn_reason}`
     : spec.hf_revision_stale ? "retrained since it was last published, so the pinned artefact no longer matches the metrics above and the pin was retired rather than pointed at stale weights"
     : !spec.hf_revision ? "published but not pinned to a commit, and the browser will not fetch an unpinned model"
-    : !fetchable && !RUNS_FROM_WEIGHTS.has(spec.key) ? "published, but it ships no browser-runnable ONNX graph at that revision"
+    : !fetchable && !RUNS_FROM_WEIGHTS.has(spec.key) && !RUNS_IN_ITS_CARD[spec.key]
+      ? "published, but it ships no browser-runnable ONNX graph at that revision"
     : null;
 
   if (blocked) return <p className="muted small"><em>Cannot be run here: {blocked}.</em></p>;
+
+  if (RUNS_IN_ITS_CARD[spec.key]) {
+    return <p className="muted small">Not run from this panel: {RUNS_IN_ITS_CARD[spec.key]}.</p>;
+  }
 
   // The compact GNN (Round 86) has no graph a browser runtime loads: a GNN reads a transaction with its neighbourhood, and
   // the pipeline run fetches its pinned weights file and runs one of its held-out transactions under MPC. Until this
@@ -788,7 +814,7 @@ function ModelOverview({ usecase, specs }: { usecase: string; specs: ModelSpec[]
   return (
     <table className="mini-table">
       <caption className="small" style={{ captionSide: "top", textAlign: "left" }}>
-        Each model&apos;s own tab holds its full record, its notes and its Run button.
+        Each model&apos;s own tab holds its full record and its notes.
       </caption>
       <thead>
         <tr>
@@ -807,7 +833,10 @@ function ModelOverview({ usecase, specs }: { usecase: string; specs: ModelSpec[]
             <td>{tierOnPage(usecase, s)}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
             <td>{s.metric?.display ?? s.metric?.name ?? "-"}</td>
             <td>{measured(s)}</td>
-            <td>{s.metric?.baseline == null ? "none" : fmt(s.metric.baseline)}</td>
+            {/* With what the comparison card calls it: medical's students and encoder showed the ResNet-18's 0.9010 bare,
+                which the card calls not comparable or a reference for them (the medical content review of 2026-12-05). */}
+            <td>{s.metric?.baseline == null ? "none" : <>{fmt(s.metric.baseline)}{MODEL_RELATION[s.key]?.relation === "citation"
+              ? " (another model's, not comparable)" : MODEL_RELATION[s.key]?.relation === "reference" ? " (a reference)" : ""}</>}</td>
             <td>{s.hf_repo_id ? (s.hf_revision ? "on the Hub, pinned" : "on the Hub, not pinned") : "not on the Hub"}</td>
           </tr>
         ))}

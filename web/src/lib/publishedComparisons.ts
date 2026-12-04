@@ -46,11 +46,18 @@ export const MODEL_RELATION: Record<string, Relation> = {
   "finance_aml.mlp_large": { relation: "reference", why: "an MLP over this project's features, beside the published GFP+XGBoost" },
   "finance_aml.gnn_compact": { relation: "reference", why: "a compact message-passing model distilled from Multi-PNA+EU, beside Multi-PNA+EU itself" },
   "genomics.prs": { relation: "citation", why: "the published AUROC is for a model fitted with covariates (age, genotyping array and PCs) on UK Biobank women, at 5 years; this page scores 30 public individuals with no phenotype, so it is a citation and not a target" },
-  "medical_fl.resnet18": { relation: "same", why: "ResNet-18 at 28 px on BreastMNIST's official split, as in MedMNIST v2" },
+  // "reference" since 2026-12-05 (the medical content review): its registry note calls the regime "close, not like for
+  // like" (torchvision's 7x7 stride-2 stem with max-pool, 39 epochs at lr 3e-4, against MedMNIST v2's 3x3 stride-1 stem
+  // and 100 epochs at lr 1e-3), the card reserves reproduced and differs for the same method, and the ResNet-50 with the
+  // identical difference was already a reference.
+  "medical_fl.resnet18": { relation: "reference", why: "ResNet-18 at 28 px on BreastMNIST's official split, under a training regime that differs from MedMNIST v2's (the stem, the epochs and the learning rate)" },
   "medical_fl.resnet50": { relation: "reference", why: "ResNet-50 at 28 px under a training regime that differs from the benchmark table's" },
   "medical_fl.student": { relation: "citation", why: "a single-convolution CNN reading 14 x 14 images, distilled for CKKS, beside the benchmark's ResNet-18 at 28 x 28" },
   "medical_fl.square_student": { relation: "citation", why: "a single-convolution CNN with a square activation reading 14 x 14 images, run end to end under CKKS, beside the benchmark's ResNet-18 at 28 x 28" },
-  "medical_fl.encoder_square_head": { relation: "reference", why: "a teacher-guided CNN encoder at 28 px with a square head under CKKS, judged on the 104 test images without a near-duplicate, beside the benchmark's ResNet-18 at 28 px on all 156" },
+  // The figure the row prints is the record's `auc`, on all 156 test images like the benchmark's; the pre-registration
+  // judged it on the 104 without a near-duplicate (`auc_judging`, 0.9171). The row said "judged on the 104" beside the
+  // 156-image figure (the medical content review of 2026-12-05).
+  "medical_fl.encoder_square_head": { relation: "reference", why: "a teacher-guided CNN encoder at 28 px with a square head under CKKS, on all 156 test images as the benchmark's ResNet-18 at 28 px is (its pre-registration judged it on the 104 without a near-duplicate, at 0.9171)" },
   "medical_fl.cxr_fedavg": { relation: "reference", why: "a one-finding ResNet-18 from random initialisation, trained under FedAvg at 224 px, beside the dataset paper's 14-finding ResNet-50 from ImageNet with its last layers trained, on the same official test split" },
   "satellite_comms.telemanom": { relation: "same", why: "Telemanom on ESA-ADB's Mission1 lightweight channels 41 to 46, anomalies alone: the like-for-like row of the benchmark" },
   "satellite_comms.student": { relation: "reference", why: "a linear forecaster distilled from Telemanom, beside Telemanom's benchmark row" },

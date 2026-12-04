@@ -17,6 +17,8 @@
 //
 // recharts is already a dependency (BenchmarkPanel), so this costs no bundle growth.
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { nameOfKey } from "../lib/modelNames";
+import { licenceNamedIn } from "./DataCredit";
 import {
   Bar, BarChart, CartesianGrid, Cell, Customized, Legend, Line, LineChart, ReferenceLine,
   ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
@@ -197,12 +199,18 @@ export function MarksHidden({ children }: { children: ReactNode }) {
 function LicenceLine(
   { licence }: { licence: { name: string; url: string | null; attribution: string; modifications: string } },
 ) {
+  // Where the credit names the licence itself, the link goes on that name and the licence is not printed twice ("Rows:
+  // CC-BY-4.0 - Wolberg ..., CC BY 4.0."; the medical content review of 2026-12-05).
+  const cited = licence.attribution ? sentence(licence.attribution) : "";
+  const named = cited ? licenceNamedIn(cited, licence.name) : null;
+  const link = (text: string) => licence.url
+    ? <a href={licence.url} target="_blank" rel="noopener noreferrer">{text}</a>
+    : <em>{text}</em>;
   return (
     <>
-      {licence.url
-        ? <a href={licence.url} target="_blank" rel="noopener noreferrer">{licence.name}</a>
-        : <em>{licence.name}</em>}
-      {licence.attribution ? <> - {sentence(licence.attribution)}</> : null}
+      {named
+        ? <>{cited.slice(0, named.at)}{link(named.text)}{cited.slice(named.at + named.text.length)}</>
+        : <>{link(licence.name)}{cited ? <> - {cited}</> : null}</>}
       {licence.modifications ? <> Changes: {sentence(licence.modifications)}</> : null}
     </>
   );
@@ -1256,7 +1264,7 @@ export function MeasuredAgainstPublished(
   return (
     <figure className="chart-figure">
       <figcaption className="muted small">
-        <code>{metric}</code> for <code>{modelKey}</code>: this project&apos;s recorded figure, from
+        <code>{metric}</code> for {nameOfKey(modelKey)} (<code>{modelKey}</code>): this project&apos;s recorded figure, from
         training rather than from this tab, against the published one.
         {caveat
           ? <> The two bars share a metric <b>name</b> and are <b>not</b> the same measurement. Read
@@ -1366,7 +1374,7 @@ export function VerificationChart(
       <div className="chart-pair">
         <figure className="chart-figure">
           <figcaption className="muted small">
-            Precision-recall for <code>{modelKey}</code> over {res.n} rows of its published evaluation
+            Precision-recall for {nameOfKey(modelKey)} (<code>{modelKey}</code>) over {res.n} rows of its published evaluation
             sample ({res.split ?? "split not declared"}).
             {pos ? <> The positive class is class 1, <strong>{pos}</strong>{neg ? <>; class 0 is {neg}</> : null}.</>
               : null} The dashed line is what a

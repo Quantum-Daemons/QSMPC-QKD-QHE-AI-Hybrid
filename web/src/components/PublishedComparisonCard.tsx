@@ -27,8 +27,8 @@ export default function PublishedComparisonCard({ usecase, rows, note }: {
         and a verdict. <b>Reproduced</b> and <b>differs</b> are for the same method on the same data, judged by a
         published or measured spread; <b>no spread</b> shows the difference where neither side published one;{" "}
         <b>reference</b> is a different method or protocol on the same data, never a claim of reproduction; and{" "}
-        <b>not comparable</b> says why. A model&apos;s run in this tab re-scores its published evaluation sample, which is
-        not its whole test split.
+        <b>not comparable</b> says why. A model&apos;s run in this tab re-scores its published evaluation sample, which need
+        not be its whole test split (some samples are).
       </p>
       {note && <p className="small" style={{ marginTop: 6 }}>{note}</p>}
       {rows.length > 0 && (

@@ -37,7 +37,19 @@ export default function PcgFlCard() {
   const fedMean = mean((s) => c.summary[s].fedavg?.auroc.mean);
   const shares = held.map((s) => c.sources[s].abnormal / c.sources[s].recordings);
   const n = c.training_recording_counts;
-  const below = held.filter((s) => (c.summary[s].pooled?.auroc.mean ?? 1) < 0.5 || (c.summary[s].fedavg?.auroc.mean ?? 1) < 0.5);
+  // Below 0.5 in every seed, arm by arm: the sentence listed b, c, d and e "in every seed" from an OR of the two arms'
+  // means, while b and c fall below 0.5 under FedAvg alone and score about 0.62 pooled (the medical content review of
+  // 2026-12-05).
+  const everySeedBelow = (st?: { mean: number; per_seed?: number[] }) =>
+    st != null && (st.per_seed?.length ? st.per_seed.every((v) => v < 0.5) : st.mean < 0.5);
+  const bothBelow = held.filter((s) => everySeedBelow(c.summary[s].pooled?.auroc) && everySeedBelow(c.summary[s].fedavg?.auroc));
+  const fedOnlyBelow = held.filter((s) => !everySeedBelow(c.summary[s].pooled?.auroc) && everySeedBelow(c.summary[s].fedavg?.auroc));
+  const pooledOnlyBelow = held.filter((s) => everySeedBelow(c.summary[s].pooled?.auroc) && !everySeedBelow(c.summary[s].fedavg?.auroc));
+  const where = [
+    bothBelow.length ? `on ${bothBelow.join(" and ")} under both arms` : "",
+    fedOnlyBelow.length ? `on ${fedOnlyBelow.join(" and ")} under FedAvg alone` : "",
+    pooledOnlyBelow.length ? `on ${pooledOnlyBelow.join(" and ")} pooled alone` : "",
+  ].filter(Boolean).join(", and ");
   const worst = held.reduce((w, s) => ((c.summary[s].pooled?.auroc.mean ?? 1) < (c.summary[w].pooled?.auroc.mean ?? 1) ? s : w), held[0]);
   const band = c.band_mean?.summary;
   const bandPooled = band ? heldOutShift(c.summary, band, "pooled") : null;
@@ -76,7 +88,7 @@ export default function PcgFlCard() {
       </p>
       <KeyPoints title="What it shows" items={[
         <><b>A new source is hard.</b> Held out, the sources average {f3(pooledMean)} pooled and {f3(fedMean)} federated. With the recordings split at random instead, so that one patient&apos;s recordings can fall on both sides, the same network reaches {f3(random?.auroc.mean ?? NaN)}: most of that gap is the change of source, not the model.</>,
-        <><b>On some sources the score turns round.</b> Below 0.5, a held-out source&apos;s abnormal recordings score lower than its normal ones: so it went on {below.join(", ")}, in every seed. The lowest pooled figure is {worst}, {f3(c.summary[worst].pooled?.auroc.mean ?? NaN)}, on {c.sources[worst].recordings.toLocaleString("en-US")} recordings with {pct(c.sources[worst].abnormal / c.sources[worst].recordings)} abnormal.{" "}
+        <><b>On some sources the score turns round.</b> Below 0.5, a held-out source&apos;s abnormal recordings score lower than its normal ones: so it went {where || "nowhere"}, in every seed. The lowest pooled figure is {worst}, {f3(c.summary[worst].pooled?.auroc.mean ?? NaN)}, on {c.sources[worst].recordings.toLocaleString("en-US")} recordings with {pct(c.sources[worst].abnormal / c.sources[worst].recordings)} abnormal.{" "}
           {worst === "e"
             ? <>Its collectors recorded the healthy volunteers in a laboratory with a microphone or a piezoelectric sensor and the patients with coronary artery disease in hospital with a Littmann stethoscope (Liu et al., Physiological Measurement 2016), so inside e the recording setting goes with the label, and what separates the classes in the other sources does not carry over.</>
             : <>What the network took from the other sources does not carry over to it.</>}</>,

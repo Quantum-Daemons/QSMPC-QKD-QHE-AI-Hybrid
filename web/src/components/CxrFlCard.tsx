@@ -55,7 +55,9 @@ export default function CxrFlCard() {
         hospital, with AP shares from {pct(Math.min(...hospAp))} to {pct(Math.max(...hospAp))}, an outpatient clinic to an intensive-care unit; every model is tested on the
         official test split, {d.test.images.toLocaleString("en-US")} images of {d.test.patients.toLocaleString("en-US")} patients once {d.dropped_duplicates} pixel-identical
         duplicates are dropped. {c.recipe.epochs} epochs, or {c.recipe.epochs} FedAvg rounds of one local epoch, with {c.recipe.seeds.length} training seeds; ConvNeXt-atto once.
-        Trained on this project&apos;s GPU and recorded: nothing here ran in your tab, and the weights are not published.
+        Trained on this project&apos;s GPU and recorded: nothing in this card runs in your tab. The FedAvg model&apos;s first seed
+        is published (<code>medical_fl.cxr_fedavg</code>), and the split-inference card runs its last layer under CKKS; the
+        other seeds and arms are not published.
       </p>
       <div style={{ overflowX: "auto" }}>
         <table className="table small">

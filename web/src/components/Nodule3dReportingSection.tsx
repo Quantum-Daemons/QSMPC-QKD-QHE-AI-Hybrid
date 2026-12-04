@@ -63,7 +63,9 @@ export default function Nodule3dReportingSection() {
         </table>
       </div>
       <p className="small muted" style={{ marginTop: 4 }}>
-        {d.teacher.what}. Each CKKS row is one run, since the scheme&apos;s noise differs between runs. Computed on the{" "}
+        {/* "The teacher is": the record's phrase is a noun phrase, printed as a sentence of its own (the medical content
+            review of 2026-12-05). */}
+        The teacher is {d.teacher.what}. Each CKKS row is one run, since the scheme&apos;s noise differs between runs. Computed on the{" "}
         {d.device === "cpu" ? "CPU" : d.device}. Pre-registration: <code>{d.preregistration}</code>; record: <code>{d.record}</code>.
       </p>
     </div>

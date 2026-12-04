@@ -1,6 +1,7 @@
 // Every published model on the page, re-scored in this tab (Round 86, the owner's choice of 2026-11-13). The run has
 // verified all of them since Round 71, and only the selected one reached the page; the rest reached the log alone.
 import type { VerificationSummary } from "../lib/clientCompute";
+import { nameOfKey } from "../lib/modelNames";
 import { verificationRows } from "../lib/cardRows";
 import CardExport from "./CardExport";
 
@@ -17,7 +18,8 @@ export default function VerificationsCard({ usecase, list }: { usecase: string; 
       </div>
       <p className="muted small" style={{ marginTop: 4 }}>
         Each model&apos;s published evaluation sample, scored here and compared with the figure recorded with that sample;
-        row by row where the sample carries a per-row record. A sample is not the model&apos;s whole test split.
+        row by row where the sample carries a per-row record. A sample need not be the model&apos;s whole test split (some
+        are), and a model that runs in a card of its own is checked there instead.
       </p>
       <table className="table">
         <thead>
@@ -35,7 +37,7 @@ export default function VerificationsCard({ usecase, list }: { usecase: string; 
           {list.map((v) => (
             <tr key={v.modelKey}>
               <th scope="row" style={{ textAlign: "left", fontWeight: 500 }}>
-                {v.modelKey}{v.selected ? " (selected)" : ""}</th>
+                {nameOfKey(v.modelKey)} <code>({v.modelKey})</code>{v.selected ? " (selected)" : ""}</th>
               <td>{v.outcome}</td>
               <td>{v.metric ?? "-"}</td>
               <td>{f4(v.score)}</td>

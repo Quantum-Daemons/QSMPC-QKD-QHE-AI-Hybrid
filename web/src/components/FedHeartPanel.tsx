@@ -12,6 +12,7 @@
 // this run instead of asserting either.
 import { useState } from "react";
 import StageBadge from "./StageBadge";
+import DataCredit from "./DataCredit";
 import { type FedHeartDpResult, fedHeartComparisons, type FedHeartResult } from "../lib/clientFedHeart";
 import DpPrivacyUtility from "./DpPrivacyUtility";
 import DpLedgerPanel from "./DpLedgerPanel";
@@ -34,6 +35,10 @@ export default function FedHeartPanel({ result, sites, dp }: { result: FedHeartR
   const r = result;
   const K = r.centres.length;
   const c = fedHeartComparisons(r);
+  // The Swiss hospital's own model, counted from this run: it scored 14 of 16 under seed 1 while a fixed sentence said 15
+  // (the medical content review of 2026-12-05). Calling everyone diseased would score 15; the model need not do that.
+  const zk = r.centres.findIndex((n) => /Zurich/.test(n));
+  const zOwn = zk >= 0 ? Math.round(r.alone[zk][zk] * r.testRows[zk]) : null;
   const trainTotal = r.trainRows.reduce((a, b) => a + b, 0);
   const row = (label: string, accs: number[], mean: number, diagonal?: number) => (
     <tr key={label}>
@@ -89,16 +94,18 @@ export default function FedHeartPanel({ result, sites, dp }: { result: FedHeartR
         of its 710 models, above local training in 83 percent of accuracy comparisons, and centralised training above
         decentralised in 78 percent of them. FLamby&apos;s published results on these four hospitals have the same order by
         its metric: federated above three of the four hospitals alone, and below pooled. All 30 of the Swiss
-        hospital&apos;s training rows have disease and 15 of its 16 test rows do, so its own model scores 15 of 16 by
-        calling every patient diseased, and its column moves the most from run to run. {r.aggregation}; all four hospitals
+        hospital&apos;s training rows have disease and 15 of its 16 test rows do, so a model that calls every patient diseased
+        scores 15 of 16{zOwn != null ? <>; its own model scores {zOwn} of {r.testRows[zk]} in this run</> : null}, and its
+        column moves the most from run to run. Aggregation: {r.aggregation}; all four hospitals
         run in this tab, which holds every private key, so the separation is notional: the masks hide each
         hospital&apos;s update from an aggregator that holds only the masked shares, and nothing bounds what the model
         itself reveals. A research benchmark, not a clinical model.
       </p>
       {sites && (
         <p className="muted small" style={{ marginTop: 6 }}>
-          Data: {sites.attribution} Licence: <a href={sites.licence_url}>{sites.licence}</a>. Prepared as FLamby prepares
-          it: {sites.modifications}
+          Data:{" "}
+          <DataCredit citation={sites.attribution} licence={sites.licence} url={sites.licence_url}
+            changes={`Prepared as FLamby prepares it: ${sites.modifications}`} />
         </p>
       )}
       {dp && <DpTable dp={dp} patients={trainTotal} />}

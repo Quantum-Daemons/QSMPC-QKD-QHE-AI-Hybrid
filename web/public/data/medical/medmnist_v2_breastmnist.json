@@ -57,7 +57,7 @@
   }
  ],
  "this_page_accuracy": {
-  "note": "the accuracy each student's published evaluation sample records (expected.accuracy, the 156 rows of the official test split, the argmax of two logits, which for two classes is the evaluator's probability above 0.5); the students' AUCs and the ResNets' figures are the registry's",
+  "note": "the one each student's published evaluation sample records on the 156 rows of the official test split, the argmax of two logits, which for two classes is the evaluator's probability above 0.5",
   "models": {
    "medical_fl.student": {
     "accuracy": 0.769231,

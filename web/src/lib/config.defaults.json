@@ -2976,7 +2976,7 @@
         "label": "ResNet-18 on BreastMNIST",
         "metric": {
           "baseline": 0.901,
-          "baseline_source": "ResNet-18 @28px, MedMNIST v2, Yang et al., Scientific Data 10:41 (2023) (AUC 0.901 / ACC 0.863). That baseline is \"the mean value of at least 3 trials\" (Yang et al.); this card's 0.9147 is one run, at seed 42; over seven runs differing only in the seed, this one among them, the AUC averages 0.8761 +/- 0.0218 (0.8517 to 0.9147, the record's seed_spread), and only this run reaches 0.901",
+          "baseline_source": "ResNet-18 @28px, MedMNIST v2, Yang et al., Scientific Data 10:41 (2023) (AUC 0.901 / ACC 0.863). That baseline is \"the mean value of at least 3 trials\" (Yang et al.); this card's 0.9147 is one run, at seed 42; over seven runs differing only in the seed, this one among them, the AUC averages 0.8761 +/- 0.0218 (0.8517 to 0.9147, as the model's record keeps them), and only this run reaches 0.901",
           "ceiling": 0.919,
           "ceiling_source": "Google AutoML Vision, MedMNIST v2 (AUC 0.919)",
           "companion": "accuracy",
@@ -3608,7 +3608,7 @@
           },
           "auroc_int8": 0.8062635260132024,
           "auroc_pa": 0.8428006953243197,
-          "baseline_gap_note": "0.806 on the official split, above Wang et al.'s 0.7585 (a ResNet-50 from ImageNet with only its last layers trained, for all 14 findings at once) and below Baltruschat et al.'s 0.818 to 0.822 (ResNet-38 to -101 at 448 px with age, sex and view as inputs, Sci Rep 2019, Table 6). This model reads 224 px, one finding, from random initialisation, under FedAvg over four simulated hospitals: protocols differ, so the comparison places it, and does not rank methods.",
+          "baseline_gap_note": "0.806 on the official split, above Wang et al.'s 0.7585 (the baseline above) and below Baltruschat et al.'s 0.818 to 0.822 (ResNet-38 to -101 at 448 px with age, sex and view as inputs, Sci Rep 2019, Table 6). This model reads 224 px, one finding, from random initialisation, under FedAvg over four simulated hospitals: protocols differ, so the comparison places it, and does not rank methods.",
           "calibration": {
             "a": -0.915056249677083,
             "argument": "the graph's softmax probability of effusion, the sigmoid of z",
