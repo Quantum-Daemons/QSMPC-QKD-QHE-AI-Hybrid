@@ -2284,6 +2284,8 @@ an emscripten wheel, and no issue requesting one exists in `pyodide/pyodide` or
 implementable**, not merely inadvisable - it could only narrate the pipeline or re-implement it, and
 two implementations of one thing is this project's named defect class.
 
+**Re-verified 2026-12-04.** Against `pyodide-lock.json` for **314.0.8 (2026-11-13)**, the newest stable release: **357** packages (Python 3.14.2), and `tenseal`, `openfhe`, `seal`, `concrete*`, `onnxruntime` and `onnx` are still all absent, as are `pyvista` and `vtk`. At PyPI, no release of TenSEAL (now 0.3.18), openfhe (1.6.1.0.24.4), concrete-ml (1.9.0) or onnxruntime (1.32.0) has ever carried an emscripten, Pyodide or wasm32 wheel. `pyvista-wasm` is at 0.17.0 (2026-11-14), JupyterLite's 0.9.0 is in beta (b3, 2026-12-01) and marimo is at 0.26.1 (2026-12-03). The decision stands. The walkthrough pins Pyodide v314.0.0; the patch releases to 314.0.8 are a separate update.
+
 Two further blockers. Both tools fetch their runtime from the **jsDelivr CDN** by default, which
 breaks the no-third-party-origin claim the demo rests on - **but not equally, and lumping them
 together was imprecise.** JupyterLite supports self-hosting through `pyodideUrl` in
@@ -4052,7 +4054,7 @@ checklist; every "verified" line names how it was checked.
 | **WebGPU node placement** | **UNMEASURED.** The badge reports an accepted adapter, not per-node assignment; ORT 1.27.0's op registry is not enumerable from the shipped bundle | `endProfiling()` or `logSeverityLevel: 1`, plus a THIRD badge state - two cannot express a partial answer. `CS17` |
 | **Telecom's separability estimator** | **UNDETERMINED and recorded as such.** Its four readings are 0.9798 / 0.9915 / 0.9925 / 1.0000; every plausible estimator lands inside any usable band | Nothing can fix this by tolerance. Either state the estimator in the payload or accept it. `RD22` skips with the reason |
 | **QSDC finite-size certification** | Working as designed and the design is now honest: at the demo's 74-byte telemetry no block can be certified | Nothing to fix. `QS13` records the crossovers - 32 KB on fibre, 4 MB on the downlink |
-| **JupyterLite / marimo / pyvista-wasm** | DECLINED with reopening conditions, re-verified 2026-08-22 against the Pyodide 314.0.5 lockfile (356 packages, no CKKS/MPC/ONNX) | `DC8`; the `pyvista-wasm` "does not exist" reasoning was WITHDRAWN this round - it exists and is by a PyVista core maintainer |
+| **JupyterLite / marimo / pyvista-wasm** | DECLINED with reopening conditions, re-verified 2026-12-04 against the Pyodide 314.0.8 lockfile (357 packages, no CKKS/MPC/ONNX; first verified 2026-08-22 against 314.0.5) | `DC8`; the `pyvista-wasm` "does not exist" reasoning was WITHDRAWN this round - it exists and is by a PyVista core maintainer |
 
 ### The concern worth stating above the others
 
