@@ -65,6 +65,19 @@ def test_a_record_for_another_marimo_is_refused(record: Path) -> None:
     assert any("requirements.lock pins" in p for p in B.check())
 
 
+def test_a_pyodide_other_than_the_loader_marimo_bundles_is_refused(record: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """2026-12-04: Pyodide 314.0.8 was chosen for the walkthrough, and marimo 0.26.1 bundles Pyodide's 314.0.0 loader,
+    whose checkAPIVersion refuses another core: the pin moves only with marimo's."""
+    monkeypatch.setattr(B, "PYODIDE", "v314.0.8")
+    _edit(B.SOURCES, lambda d: d.__setitem__("pyodide", "v314.0.8"))
+    assert any("loader, which refuses another core" in p for p in B.check())
+
+
+def test_a_record_that_does_not_name_marimos_loader_is_refused(record: Path) -> None:
+    _edit(B.SOURCES, lambda d: d.pop("marimo_bundles_pyodide"))
+    assert any("which Pyodide loader marimo bundles" in p for p in B.check())
+
+
 def test_a_ruff_other_than_marimos_is_refused(record: Path) -> None:
     B.RUFF_LOCK.write_text(B.RUFF_LOCK.read_text().replace("ruff==0.15.18", "ruff==0.15.17"))
     # The pinned marimo, not a version typed here: the message names whichever marimo requirements.lock pins.
