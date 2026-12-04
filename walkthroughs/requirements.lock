@@ -28,9 +28,9 @@ jedi==0.20.1 \
     --hash=sha256:0fb16d86c4a4c73c37ba518c77419975e30fcc620658a8d14fbb5720cdd34142 \
     --hash=sha256:2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5
     # via marimo
-marimo==0.26.0 \
-    --hash=sha256:5b84aadab56724c4da86ec21f88e6fc7b5f40507ef486a1cac71d6518fca2e3c \
-    --hash=sha256:ae87e8c7ba7dfb36148f94bdaf2febf3e22816723d3cca97c3aa0e28b75450e3
+marimo==0.26.1 \
+    --hash=sha256:5c2401e473b8497579c1d4c8ff8f18db7cd0f0434f4d11e0df4c01f658779dd6 \
+    --hash=sha256:e68bd51badf06929d5810bfdde9847df27a2903e90943e666a4c2f8afc58d02f
     # via -r walkthroughs/requirements.in
 markdown==3.11.3 \
     --hash=sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e \

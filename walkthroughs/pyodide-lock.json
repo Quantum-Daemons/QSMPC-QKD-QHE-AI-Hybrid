@@ -42,12 +42,12 @@
     "pymdown-extensions",
     "msgspec"
    ],
-   "file_name": "marimo_base-0.26.0-py3-none-any.whl",
+   "file_name": "marimo_base-0.26.1-py3-none-any.whl",
    "imports": [],
    "install_dir": "site",
    "name": "marimo",
-   "sha256": "ed8c9e34464c6adc17ce50db5a3e8012038a75b3d38f231424cbf11533a8c3a4",
-   "version": "0.26.0"
+   "sha256": "17399dc0473330412c1a2688b4517de86b26bfcc3320a9605c813fe2efa633db",
+   "version": "0.26.1"
   },
   "markdown": {
    "depends": [],
