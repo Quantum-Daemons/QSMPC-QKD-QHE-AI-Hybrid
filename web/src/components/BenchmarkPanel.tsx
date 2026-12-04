@@ -158,11 +158,13 @@ export default function BenchmarkPanel(
               <div className="card">
                 <h3>CKKS ciphertext / plaintext size, this configuration (log)</h3>
                 {/* Only the CKKS row is plotted. Its ratio is ciphertext bytes / (inputs x 8 bytes), so it
-                    measures SLOT UTILISATION: the same N = 8192 ciphertext is about 12x against 4,096
-                    packed values and about 1,500x against 33 (Cheon, Kim, Kim, Song, ASIACRYPT 2017). The
+                    measures SLOT UTILISATION: an N = 8192 ciphertext is about 12x against 4,096 packed values
+                    with three data primes, 16x with four (A2), and about 1,500x against 33 (Cheon, Kim, Kim, Song,
+                    ASIACRYPT 2017); a model that sends one ciphertext a feature counts them all. The
                     quantum row is left out because a quantum ciphertext has no byte size. */}
                 <p className="muted" style={{ fontSize: 12, margin: "0 0 6px" }}>
-                  Depends on how many of the 4,096 slots are used (about 12x when all are filled). The quantum
+                  Depends on how many of the 4,096 slots are used (about 12x to 16x when all are filled, with three
+                  or four data primes). The quantum
                   row is not plotted: a quantum ciphertext has no size in bytes.
                 </p>
                 <ChartReadout hint={HINT_KEYBOARD}>

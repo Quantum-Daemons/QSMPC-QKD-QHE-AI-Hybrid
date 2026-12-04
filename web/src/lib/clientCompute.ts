@@ -1363,7 +1363,10 @@ export async function realClientHybrid(features: number[],
       ? await (async () => {
           const r = await squareOneRow(square.net, square.raw);
           return { logits: [r.logits[0], r.logits[1]], plainLogits: [r.plain[0], r.plain[1]], fheMs: r.totalMs,
-                   ctBytes: r.per_block.bytes.input / Math.max(1, square.net.n_in), maxAbsError: r.maxAbsError,
+                   // The row's whole input: one ciphertext a feature (114 at A2, 59.8 MB), not one of them, which
+                   // put 524 KB in the page's "its input, encrypted" line and 575x in ct/pt (the content review
+                   // of 2026-12-04; the record's per_block.bytes.input is 59,781,714 B).
+                   ctBytes: r.per_block.bytes.input, maxAbsError: r.maxAbsError,
                    rotations: 0, multiplies: 0, rotateMs: 0 };
         })()
       : addAfterDecryption(await encryptedLinear(W, bEval, features), biasAfter ? b : null);   // REAL CKKS, measured

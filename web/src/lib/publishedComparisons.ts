@@ -75,12 +75,23 @@ function thisRunOf(v: VerificationSummary | undefined, rowMetric: string): strin
   return `could not run: ${v.error ?? "unknown"}`;
 }
 
+/** A model's recorded figure on its own metric: the record's key for it, or, for a distilled student, `student_metric`
+ *  when the record names the same metric in `metric_name`. Reading only the first called finance's and satellite's
+ *  students "not measured here" beside a recorded 0.3088 and 0.9398 (the content review of 2026-12-04). */
+export function recordedMetric(m: Pick<ModelSpec, "achieved" | "metric">): number | null {
+  const a = (m.achieved ?? {}) as Record<string, unknown>;
+  const name = m.metric?.name ?? "";
+  if (typeof a[name] === "number") return a[name] as number;
+  if (name && a.metric_name === name && typeof a.student_metric === "number") return a.student_metric as number;
+  return null;
+}
+
 /** One row per registry model on the page. */
 export function modelRows(models: ModelSpec[], verifications: VerificationSummary[] | undefined): ComparisonRow[] {
   return models.map((m) => {
     const published = m.metric?.baseline;
     const name = m.metric?.name ?? "";
-    const offlineValue = typeof m.achieved?.[name] === "number" ? (m.achieved![name] as number) : null;
+    const offlineValue = recordedMetric(m);
     const rel = MODEL_RELATION[m.key];
     const v = verifications?.find((x) => x.modelKey === m.key);
     const base = {

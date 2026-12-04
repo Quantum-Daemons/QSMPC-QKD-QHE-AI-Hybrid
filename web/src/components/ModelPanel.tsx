@@ -17,6 +17,7 @@ import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
 import { shortTitle } from "../lib/modelNames";
 import { replacementOf } from "../lib/pageEncryptedModels";
+import { recordedMetric } from "../lib/publishedComparisons";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
 import TeacherStudentPlot, { type DecryptedRows } from "./TeacherStudentPlot";
 import DegreeF1Table from "./DegreeF1Table";
@@ -776,8 +777,8 @@ function EsaScoresRows({ spec }: { spec: ModelSpec }) {
 /** The Models section's first tab: every model on one row, so the page can be read before any tab is opened. */
 function ModelOverview({ specs }: { specs: ModelSpec[] }) {
   const measured = (s: ModelSpec) => {
-    const v = s.achieved?.[s.metric?.name ?? ""];
-    return typeof v === "number" ? fmt(v) : "not measured here";
+    const v = recordedMetric(s);
+    return v != null ? fmt(v) : "not measured here";
   };
   return (
     <table className="mini-table">
