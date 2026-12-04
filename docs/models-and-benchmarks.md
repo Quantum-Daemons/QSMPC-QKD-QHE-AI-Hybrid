@@ -70,6 +70,13 @@ Measured on the whole held-out window (1,523,504 rows, 2,321 of them laundering,
 | MLP (`finance_aml.mlp_large`), $`[114, 128, 64, 2]`$, 23,106 parameters, distilled | 114 | 0.6278 (seeds 0.594 to 0.637, median 0.624) | 0.6432 | the browser, CKKS and garbled circuits |
 | XGBoost on the same inputs | 114 | 0.6076 | 0.6368 | comparator |
 | Gradient-boosting teacher (`finance_aml.gbm`) | 114 | 0.6161 | 0.6428 | the browser (plaintext ONNX) and the full deployment |
+
+**A rule with no learning in it.** Every figure in this table includes the window's 1,108 rows dated after the data's
+ten days, 655 of them laundering (`docs/measurements/finance-test-window-tail-2026-11-11.json`). Flagging those rows
+and nothing else scores minority-class F1 $`2 \times 655 / (1{,}108 + 2{,}321) = 0.382`$ on this window: below the MLP,
+XGBoost and the teacher, above the linear student. Relvas and Bernardo (arXiv:2611.18914v1, 2026-11-13, read at source on
+2026-12-04) report 0.482 for the same rule on Multi-GNN's day split, whose test starts on day 8, and a point-in-time
+LightGBM at $`0.666 \pm 0.045`$ there.
 | **Compact GNN (`finance_aml.gnn_compact`)**, 34,962 parameters, distilled | 114, and 16 neighbouring edges | **0.6585** (seeds 0.642 to 0.659, median 0.651) | **0.6687** | the browser, CKKS and garbled circuits |
 | IBM's Multi-GIN+EU, official code, this split, five seeds | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6018 \pm 0.0260`$ | - | a server GPU |
 | IBM's Multi-PNA+EU (`finance_aml.gnn`), official code, this split, five seeds, 64,374 parameters | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6487 \pm 0.0208`$; the exported seed 4, 0.6822 at a threshold tuned on validation | 0.6318 (five seeds $`0.6197 \pm 0.0304`$) | trained on a GPU; in the browser in plaintext on 16 held-out transfers (the IBM tab) |
@@ -94,7 +101,8 @@ Measured on the whole held-out window (1,523,504 rows, 2,321 of them laundering,
 
 On these windows the dense-receiver drop does not appear under IBM's protocol: both networks score higher in the 50-99 bin than overall, where the paper's PNA scores lower (its GIN scores higher); only GIN under the causal protocol falls there. The 5-9 bin is the lowest for three of the four runs here, as for most models in the paper; for GIN under the causal protocol the 50-99 bin is lower still. The 50-99 bin holds 167 of the 2,321 laundering transfers in IBM's window and 69 in the causal one, and the 100+ bin a single one, so the intervals are wide. The paper's split is temporal with no ratios stated and its degree window is unstated, so the rows are set side by side, not ranked; its code is not released, so no SALT model is reproduced. Each run left 859 to 895 test transfers unscored, counted as not flagged.
 
-Against the published figures on this corpus: on HI-Small the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, Table 5) reports 19.75 percent for XGBoost on basic features, 56.88 to 59.71 with fan-in and fan-out, and 63.23 to 64.77 with its other features; Altman et al. (NeurIPS 2023) report 63.23 for GFP + XGBoost and 56.77 for PNA; Egressy et al. (AAAI 2024) 68.16 for Multi-PNA+EU; and Bilgi et al. 63.72 in plaintext for a GNN they also run under CKKS, at 5.31 s per transaction on a consumer GPU with bootstrapping at $`N = 65536`$. Their splits are 60/20/20 or 64/19/17 and their neighbourhoods include later transactions, so none of the rows above is a reproduction of those figures.
+Against the published figures on this corpus: on HI-Small the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, Table 5) reports 19.75 percent for XGBoost on basic features, 56.88 to 59.71 with fan-in and fan-out, and 63.23 to 64.77 with its other features; Altman et al. (NeurIPS 2023) report 63.23 for GFP + XGBoost and 56.77 for PNA; Egressy et al. (AAAI 2024) 68.16 for Multi-PNA+EU; and Bilgi et al. 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run
+under CKKS (Table 6), at 5.31 s per transaction on a consumer GPU with bootstrapping at $`N = 65536`$. Their splits are 60/20/20 or 64/19/17 and their neighbourhoods include later transactions, so none of the rows above is a reproduction of those figures. The ceiling the cards state is TCEE's $`77.88 \pm 1.34`$ (accepted at ACM ICAIF '26; the owner's choice of 2026-11-29); a preprint reports more, ExSTraQt (arXiv:2604.02899v1, 2026-04-03, no venue stated) at $`78.90 \pm 0.23`$ under GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, with its features computed in batch (offline) mode over the data, and is not taken as the ceiling (read at source on 2026-12-04).
 
 The pages show each network's logits and its decision, not a probability. Trained with class weights towards soft targets, the networks' raw probabilities are not risks: their Brier scores on test, 0.00177 for the MLP and 0.00181 for the GNN, are worse than giving every row the window's rate (0.00152). Each record carries a Platt map fitted on validation, as the teacher's and the student's do, and on the two networks it brings CORP's miscalibration term down 13- and 20-fold, to $`7.4 \times 10^{-5}`$ for the MLP and $`5.3 \times 10^{-5}`$ for the GNN. By CORP's discrimination term the GNN (0.000783) leads the teacher (0.000763) and the MLP (0.000741).
 
@@ -514,7 +522,9 @@ cube, of which the nodule is a small part, and the pre-registered probe was not 
 medical page (`Nodule3dCard.tsx`) draws one of twelve test crops as three planes with the exact contribution map and
 runs it under CKKS in a Web Worker; in the preview a crop took 1.9 s under A2 and 2.4 s under B, keys included.
 NoduleMNIST3D's official-split figures (ResNet-18 3D 0.863, ResNet-50 3D 0.875, auto-sklearn 0.914) are cited for
-context and not compared: that split shares scans across its parts and labels differently. Membership inference
+context and not compared: that split holds other nodules (1,633, split 7:1:2, at the patient level by MedMNIST v2's
+rule for datasets without an official split) and labels by a malignancy level (1 and 2 against 4 and 5, 3 left out)
+without saying how the readers' ratings are combined, where this page takes their median. Membership inference
 against these students is in `docs/measurements/mia-nodule3d-*.json`.
 
 **At each step, as Lee et al. report theirs (Round 86, batch 8).** Pre-registered on the owner's choice of 2026-11-27
@@ -977,11 +987,13 @@ the file the pre-registration names.
 
 #### BreastMNIST's test images with a near-duplicate among the seen images (Round 86, batch 19)
 
-BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list forms 145 groups (Al Shafi et
+BreastMNIST is built from BUSI, split image by image, and BUSI's published duplicate list, less the 19 images in groups
+whose labels conflict, forms 145 groups (Al Shafi et
 al., arXiv:2603.01295v3, 2026-10-30, read at source; under image-level splits 32.5% of BUSI's test images have a
 duplicate or a same-patient image in training). Measured at $`28 \times 28`$ (`scripts/check_breastmnist_near_duplicates.py`;
 `docs/measurements/breastmnist-near-duplicates-2026-11-30.json`), with the training and validation images as the seen
-ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use:
+ones and Pearson $`r \ge 0.98`$ as the threshold Al Shafi et al. use (on $`64 \times 64`$ thumbnails there, at
+$`28 \times 28`$ here):
 
 - 52 of the 156 test images have a near-duplicate (48 against the training images alone), 6 of them malignant; 16 differ
   from their closest seen image by under 2 grey levels on average, and 92% share its label. 145 training images have

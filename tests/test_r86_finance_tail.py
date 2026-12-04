@@ -60,6 +60,9 @@ def test_the_dataset_notes_state_the_measured_tail() -> None:
         f"{fw['student']['minority_class_f1']:.4f}",
         f"carries the same {t['published_602020_test_split']['tail_rows']:,} rows",
         f"finance-test-window-tail-{t['measured']}.json",
+        # A rule with no learning in it: flag every tail row and nothing else (Relvas and Bernardo, arXiv:2611.18914v1).
+        f"has minority-class F1 {2 * tl['positives'] / (tl['rows'] + fw['positives']):.3f} on this window "
+        f"({tl['positives']:,} of its {tl['rows']:,} flags are",
     ):
         assert needle in notes, needle
 

@@ -2,7 +2,8 @@
 """BreastMNIST's test images that have a near-duplicate among the images a model trains or validates on (Round 86,
 batch 19).
 
-BreastMNIST (MedMNIST v2) is built from BUSI, whose published duplicate list forms 145 groups (Al Shafi et al.,
+BreastMNIST (MedMNIST v2) is built from BUSI, whose published duplicate list, less 19 images in groups with conflicting
+labels, forms 145 groups (Al Shafi et al.,
 arXiv:2603.01295v3), and MedMNIST splits it image by image. This finds, for each of the 156 test images at 28 x 28, the
 training or validation image with the largest Pearson correlation over the 784 grey levels, and its mean absolute
 grey-level difference. A test image is a near-duplicate when that correlation is at least 0.98, the threshold Al Shafi

@@ -51,7 +51,7 @@ export default function MpcMlpPanel({ report }: { report: MpcMlpReport }) {
       </table>
       <p className="muted small" style={{ marginTop: 10 }}>
         Both parties run in this tab, so the separation is notional, and only that lets the page compare the result with the clear network. The protocol is semi-honest, and the masks are
-        bounded reals, which hide a value only statistically; the bound above is this project&apos;s own, for this run. AMLworld is synthetic by IBM&apos;s own statement. The published figures on this corpus reach higher (63.23 for GFP + XGBoost, 68.16 for Multi-PNA+EU, 63.72 for a GNN also evaluated under CKKS); this model has no cycle enumeration or message passing.
+        bounded reals, which hide a value only statistically; the bound above is this project&apos;s own, for this run. AMLworld is synthetic by IBM&apos;s own statement. The published figures on this corpus reach higher (63.23 for GFP + XGBoost, 68.16 for Multi-PNA+EU, 64.70 in plaintext for the polynomial-activation GNN Bilgi et al. run under CKKS); this model has no cycle enumeration or message passing.
       </p>
     </div>
   );

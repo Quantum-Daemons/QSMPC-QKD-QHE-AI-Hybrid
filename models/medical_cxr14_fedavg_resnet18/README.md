@@ -51,7 +51,7 @@ encryption; what each use case encrypts, if anything, is stated in the notes bel
 
 ### Gap to the published baseline
 
-0.806 on the official split, above Wang et al.'s 0.7585 (a ResNet-50 from ImageNet with only its last layers trained, for all 14 findings at once) and below Baltruschat et al.'s 0.818 to 0.822 (ResNet-38 to -101 at 448 px with age, sex and view as inputs, Sci Rep 2019, Table 5). This model reads 224 px, one finding, from random initialisation, under FedAvg over four simulated hospitals: protocols differ, so the comparison places it, and does not rank methods.
+0.806 on the official split, above Wang et al.'s 0.7585 (a ResNet-50 from ImageNet with only its last layers trained, for all 14 findings at once) and below Baltruschat et al.'s 0.818 to 0.822 (ResNet-38 to -101 at 448 px with age, sex and view as inputs, Sci Rep 2019, Table 6). This model reads 224 px, one finding, from random initialisation, under FedAvg over four simulated hospitals: protocols differ, so the comparison places it, and does not rank methods.
 
 ## Calibration map
 

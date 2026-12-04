@@ -131,7 +131,9 @@ def figures(record: dict) -> dict:
         "split_counts": record["split"]["counts"], "malignant_share": record["malignant_share"],
         "majority_class_rate_test": record["majority_class_rate_test"],
         "context_not_compared": "NoduleMNIST3D's official split (test AUC: ResNet-18 3D 0.863, ResNet-50 3D 0.875, "
-                                "auto-sklearn 0.914) shares scans across its parts and labels differently",
+                                "auto-sklearn 0.914) holds other nodules, 1,633 split 7:1:2, and labels by a "
+                                "malignancy level (1 and 2 against 4 and 5, 3 left out) without saying how the readers' "
+                                "ratings are combined, where this page takes their median",
     }
 
 

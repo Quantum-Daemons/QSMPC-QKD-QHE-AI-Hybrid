@@ -58,8 +58,9 @@ note, the figures quoted from them checked against the source's own table.
 - **The split design is published, with general-purpose encoders.** Gecko (Wei et al., arXiv:2608.02378v1,
   2026-08-03) (re-read):
   - The client runs a frozen ImageNet encoder in the clear, and one linear layer runs under CKKS (Lattigo, $`N = 8192`$).
-  - On breast ultrasound at $`128 \times 128`$ it scores 87.18% accuracy, against 87.82% for its plaintext baseline, in
-    413 ms.
+  - On BreastMNIST's own test split at $`128 \times 128`$ (its reference [2] is MedMNIST v2, and it keeps the original
+    split) it scores 87.18% accuracy (136 of 156), against 87.82% (137 of 156) for its plaintext baseline, in 413 ms;
+    re-read on 2026-12-04, when R1b, chosen later, answered 135 of the same 156 at $`28 \times 28`$.
   - Kim et al. (MICCAI 2025, arXiv:2506.15258) run a whole supervised CNN under HE on a VQGAN latent.
   - No design found distils a task teacher into the client's encoder.
 - **The BreastMNIST context.** The MedMNIST v2 benchmark's test AUCs:
@@ -144,7 +145,7 @@ Related fields and the latest unsupervised methods, read at source on 2026-11-30
   within 1.15 on all 7, while "Square remains much less stable".
 - **BreastMNIST's test split shares near-duplicates with its training split, and it barely moves the AUC.** BreastMNIST
   is built from BUSI (MedMNIST v2's reference), and Al Shafi et al. (arXiv:2603.01295v3, 2026-10-30) (re-read) find
-  BUSI's 327 listed duplicates form 145 groups, so that under image-level splits 32.5% of BUSI test images have a
+  the 327 listed duplicates left once the 19 in groups with conflicting labels are dropped form 145 groups, so that under image-level splits 32.5% of BUSI test images have a
   duplicate or a same-patient image in training. Measured here on 2026-11-30 at $`28 \times 28`$
   (`docs/measurements/breastmnist-near-duplicates-2026-11-30.json`): 52 of the 156 test images (33.3%) have a training
   or validation image at Pearson $`r \ge 0.98`$ (48 against the training images alone), and 16 differ from their

@@ -250,7 +250,10 @@ DS_AMLWORLD = DatasetSpec(
         "Without them the window's rate is 0.109 percent rather than 0.152, the teacher's minority-class F1 "
         "0.5499 rather than 0.6161 and its AUPRC 0.5408 rather than 0.6428, and the CKKS student's F1 "
         "0.2083 rather than 0.3088. The published 60/20/20 split's test set carries the same 1,108 rows "
-        "(docs/measurements/finance-test-window-tail-2026-11-11.json)."
+        "(docs/measurements/finance-test-window-tail-2026-11-11.json). A rule with no learning in it, flagging every "
+        "transfer dated after September 10, has minority-class F1 0.382 on this window (655 of its 1,108 flags are "
+        "laundering); Relvas and Bernardo (arXiv:2611.18914v1, 2026-11-13) report 0.482 for the same rule on Multi-GNN's "
+        "day split, whose test starts on day 8."
     ),
 )
 DS_PAYSIM = DatasetSpec(
@@ -932,7 +935,9 @@ M_LIDC_NODULE3D = MetricSpec(
     baseline_source=(
         "none on this split. NoduleMNIST3D's official-split test AUCs (MedMNIST v2, Yang et al., Scientific Data 10:41, "
         "2023: ResNet-18 3D 0.863, ResNet-50 3D 0.875, auto-sklearn 0.914) are cited for context and not compared: that "
-        "split shares scans across its parts and labels differently"),
+        "split holds other nodules (1,633, split 7:1:2, at the patient level by the paper's rule for datasets without an "
+        "official split) and labels by a malignancy level (1 and 2 against 4 and 5, 3 left out) without saying how the "
+        "readers' ratings are combined, where this page takes their median"),
     companion="balanced_accuracy",
 )
 #: The chest X-ray model's metric (Round 86). The baseline was read in full (`references/chest-xray-fl-prior-work.md`).
@@ -975,7 +980,11 @@ M_PRS = MetricSpec(
         "The higher AUROC of PGS000783's two Catalog performance records: PPM002054, 0.637, with the risk-factor "
         "covariates the baseline source lists (read 2026-11-26). Both are in European-ancestry women in UK "
         "Biobank, so the Catalog holds no figure for this score in any other ancestry: the ancestry gap this page "
-        "shows is measured from genotypes, not read from a published AUROC."
+        "shows is measured from genotypes, not read from a published AUROC. Outside the Catalog, Chen et al. (J Epidemiol "
+        "Glob Health, 2026-09-25, doi:10.1007/s44197-026-00647-3) report an AUROC of 0.526 (95% CI 0.514-0.539) for it "
+        "among 12,480 subjects at a Taiwanese hospital with 44 of its 162 SNPs included, among the scores that did not "
+        "separate cases from controls significantly (read 2026-12-04); with a quarter of its variants, that is not this "
+        "score's figure in an East Asian population."
     ),
     companion="",
     # Any germline-SNP PRS claiming much above ~0.70 discrimination is measuring something else.
@@ -1340,8 +1349,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
-            "generation and network communication - and its encrypted and plaintext predictions agree on 99.25% of "
-            "transactions. It is not the best published figure on this split: the published version of MEGA (TMLR, "
+            "generation and network communication - and its encrypted predictions agree with those of the same network "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
             "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),
@@ -1386,8 +1395,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
-            "generation and network communication - and its encrypted and plaintext predictions agree on 99.25% of "
-            "transactions. It is not the best published figure on this split: the published version of MEGA (TMLR, "
+            "generation and network communication - and its encrypted predictions agree with those of the same network "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
             "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),

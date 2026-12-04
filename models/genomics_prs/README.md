@@ -89,7 +89,11 @@ mean difference came from one variant, rs10979327, which is not among PGS000783'
 here, and the gap is in where the score sits, not in how well it ranks.
 
 The score's own published record cannot show this by another route: both of PGS000783's Catalog
-performance records are in European-ancestry women in UK Biobank (read 2026-11-26).
+performance records are in European-ancestry women in UK Biobank (read 2026-11-26). Outside the Catalog, Chen et al.
+(J Epidemiol Glob Health, 2026-09-25, doi:10.1007/s44197-026-00647-3) report an AUROC of 0.526 (95% CI 0.514 to 0.539)
+among 12,480 subjects at a Taiwanese hospital with 44 of the 162 variants included, among the scores that did not
+separate cases from controls significantly (read 2026-12-04); with a quarter of the variants, that is not this score's
+figure in an East Asian population.
 
 ## No AUROC is computed here, and none is invented
 
