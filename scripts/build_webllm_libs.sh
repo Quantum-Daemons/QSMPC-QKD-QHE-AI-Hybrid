@@ -14,6 +14,10 @@
 # commits. Emscripten is the version TVM's CI installs (docker/install/ubuntu_install_emscripten.sh). MLC-LLM's
 # docs still suggest 3.1.56, whose LLVM 19 cannot read the bitcode an LLVM 21 TVM writes.
 #
+# web-llm 0.2.88 and 0.2.89 keep `modelVersion = "v0_2_87/base"` in src/config.ts (read at both tags on
+# 2026-12-04): upstream serves the same libraries to those runtimes, so the libraries these pins build serve them
+# unchanged; the folder and the manifest name the runtime the page loads.
+#
 # Needs git, cmake >= 3.24, cargo, npm, python3.12 and llvm-config (LLVM >= 15 with the WebAssembly target), about
 # 15 GB and half an hour. Installs nothing outside the work directory. Run from anywhere:
 #

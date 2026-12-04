@@ -7,7 +7,7 @@
 //   - the file is missing or names fewer packages than a page this size bundles;
 //   - an entry has no licence text, or declares no licence;
 //   - a package the page plainly ships is not listed (React, the noble libraries, node-seal, ONNX Runtime Web, recharts,
-//     React Flow, three, html-to-image, gif.js, React Router).
+//     React Flow, three, html-to-image, gif.js, React Router, and the Agentic AI panel's two engines).
 //
 //   node scripts/check_js_notices.mjs [dist/licenses/js-bundle.txt]
 import { existsSync, readFileSync } from "node:fs";
@@ -17,7 +17,8 @@ import { fileURLToPath } from "node:url";
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const path = process.argv[2] ?? join(WEB, "dist", "licenses", "js-bundle.txt");
 const REQUIRED = ["react", "react-dom", "@noble/post-quantum", "@noble/curves", "@noble/hashes", "node-seal",
-  "onnxruntime-web", "recharts", "@xyflow/react", "three", "html-to-image", "gif.js", "react-router"];
+  "onnxruntime-web", "recharts", "@xyflow/react", "three", "html-to-image", "gif.js", "react-router",
+  "@huggingface/transformers", "@mlc-ai/web-llm"];
 const MIN_PACKAGES = 40;
 
 const findings = [];

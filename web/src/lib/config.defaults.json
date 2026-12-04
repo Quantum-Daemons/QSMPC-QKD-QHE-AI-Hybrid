@@ -6421,7 +6421,7 @@
       }
     ],
     "tfjs_no_repeat_ngram_size": 3,
-    "webllm_lib_dir": "webllm/0.2.87",
+    "webllm_lib_dir": "webllm/0.2.89",
     "webllm_load_attempts": 5,
     "webllm_max_tokens": 160,
     "webllm_models": [

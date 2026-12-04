@@ -814,7 +814,7 @@ class WebConfig:
     # mismatch. Its integrity option has no entry for the weight shards, which stay unchecked (docs/threat-model.md).
     # `context_window_size` is the value the WebLLM library's own record sets for each model.
     # Each model's licence is in DATA_LICENSES.md, section 5b. Llama-3.2-1B was removed by the owner's choice (Round 86).
-    webllm_lib_dir: str = "webllm/0.2.87"
+    webllm_lib_dir: str = "webllm/0.2.89"
     # How many times a WebLLM load runs before a lost request is reported. Finished shards stay cached, so each
     # attempt fetches only what is missing (clientAI.ts, `loadWebLlmResuming`).
     webllm_load_attempts: int = 5
