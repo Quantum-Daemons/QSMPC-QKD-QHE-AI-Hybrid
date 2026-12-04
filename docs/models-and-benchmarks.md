@@ -381,8 +381,8 @@ and its prevalence is not; $`\mu`$ is the window's own, 2,321 of 1,523,504 (0.15
 estimator of Pfeiffer and Gail (2020, eq. 11). The score passes through the record's Platt map first, and the
 threshold range, 0.002 to 0.05, is the use case's decision context in the config, shared with the BFV scorecard's
 fit. Measured on 2026-11-11 against the whole window with the published graph, and again on 2026-11-12 and on 2026-11-13 at the
-pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; three README-only republishes since
-then moved its pin, to `9660ce8` on 2026-11-29, with every file it reads unchanged. Per 10,000 transactions
+pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; four README-only republishes since
+then moved its pin, to `0c2b78e` on 2026-12-04, with every file it reads unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 
 | $`t`$ | whole window | the page's sample, pointwise 95% | weighted by the sample's 2.0% | treat-all |

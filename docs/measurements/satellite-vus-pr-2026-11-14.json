@@ -1,7 +1,7 @@
 {
  "_about": "VUS-PR of the published satellite forecaster on ESA-ADB Mission1 lightweight channels 41-46, test half, beside its event-wise F0.5 (Round 86). Written by scripts/measure_satellite_vus_pr.py; aggregate figures.",
  "model": "satellite_comms.telemanom",
- "hf_revision": "6fbeb2250f5ac3b65ce5a0af91022de4bd7d3537",
+ "hf_revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e",
  "graph_sha256": "09e3fa74c3cf38d58df07728a5ab3d3b7fd1a662d4127a76bd1a711233849045",
  "graph_vs_weights_max_abs": 1.43051e-06,
  "agreement_windows": 2048,
@@ -59,5 +59,13 @@
   "onnxruntime": "1.31.1",
   "torch": "2.13.0+cu130"
  },
- "wall_clock_s": 13993.6
+ "wall_clock_s": 13993.6,
+ "hf_revision_moved": [
+  {
+   "from": "6fbeb2250f5ac3b65ce5a0af91022de4bd7d3537",
+   "card_republished_on": "2026-12-04",
+   "pin_moved_on": "2026-12-04",
+   "why": "a README-only republish of the card after #7 merged (the card as the registry writes it after batches 26 and 27); every file the pin records (eval_sample.json, feature_spec.json, onnx/model.onnx, onnx/model_int8.onnx) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+  }
+ ]
 }

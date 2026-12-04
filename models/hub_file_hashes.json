@@ -5,28 +5,28 @@
    "feature_spec.json": "38deeb419fc9863735bdc68db1f6580f55c19347e606679cbade02fbb4ddd3e8",
    "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
   },
-  "revision": "9660ce8c3e7818dce63e3c64b2c1997c4aa1677d"
+  "revision": "0c2b78e29978305013d82bd90890bf861d80309f"
  },
  "finance_aml.gnn": {
   "files": {
    "eval_sample.json": "4e66c824e0b78f690c4c6bc4fe0397672af54f8ebe839800dfea27c38ada7bf7",
    "onnx/model.onnx": "c5bc68963c6deea0ad9ddf4e08f822faaf639eb8071ed47510de0e48840a51cd"
   },
-  "revision": "8f9a5f5587e9ccf695d67cde2f7ff26f87337de8"
+  "revision": "311e1ee0c6c3061982f1ff9e61b6d70d482cfe72"
  },
  "finance_aml.gnn_causal": {
   "files": {
    "eval_sample.json": "0c32a818927075dd83dc0f02f6715e976060498d24b1c9c8cbf3525f02748454",
    "onnx/model.onnx": "7afd7339ce9a79e6db38c11dcb46f6c83be0c0e2f9779dd265e414fdddc61afa"
   },
-  "revision": "09e7c6bed2d1a7690e505238e86d0b45f940e459"
+  "revision": "2c3926e11896c8a6cae3731a1002f45b52874e6a"
  },
  "finance_aml.gnn_compact": {
   "files": {
    "eval_sample.json": "e90f12f13f6224b7a7c2c9d6e8bd03f6e6d56dc2c390a08d00d25af0ca35e5e4",
    "weights.json": "fc086bd5269fde1db9c677c8fe558d312e61b0907ffe9f5ac355250491f894b3"
   },
-  "revision": "49c2e98baab3abd69344dab51a48d9a1659a9aac"
+  "revision": "b388893500bbd9ca892aea2100e969a88c68a806"
  },
  "finance_aml.mlp_large": {
   "files": {
@@ -34,7 +34,7 @@
    "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
    "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
   },
-  "revision": "ec43e51cf0c4a08d9b2beaa0f30347b62152043f"
+  "revision": "ba98949d121ecf26b69fb1b13e3d17ac3a88c0e7"
  },
  "finance_aml.student": {
   "files": {
@@ -42,7 +42,7 @@
    "onnx/model.onnx": "bb9216552451632aac9acf9e42cd38f16cc2583e23cd4afe411df86cbbca3fd7",
    "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
   },
-  "revision": "ab9f8de74816bff99a164f884d434ef6f9b28f38"
+  "revision": "82a22ed2dcc72353728c75d05cd70020d40eb31f"
  },
  "medical_fl.cxr_fedavg": {
   "files": {
@@ -54,7 +54,7 @@
    "onnx/model.onnx": "f7c410b0af54a7d5128beff1cc4d4558e0080c871fb270b8271d0c7cc06dd9de",
    "onnx/model_int8.onnx": "b20dad2c613facdda1b4b43c8e0115470c5ade6bc12f4d6dba531b2dc99b452e"
   },
-  "revision": "dff90e809f691ed2978953f5c16b279186ca02c7"
+  "revision": "37d70fef56831c06fe81e1b06f415ec36744f717"
  },
  "medical_fl.encoder_square_head": {
   "files": {
@@ -70,7 +70,7 @@
    "eval_sample.json": "47b94d562cba35a7f28bf7cb32988d57fa694947d2a34d7a796791efc61a854a",
    "weights.json": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f"
   },
-  "revision": "f44b3c6799fc4a39ee5e4ee31d6c614ab2aa2c40"
+  "revision": "a35fccd65fd523e5d018ae9efaf9c4650188f03d"
  },
  "medical_fl.resnet18": {
   "files": {
@@ -127,7 +127,7 @@
    "onnx/model.onnx": "7c27b9a7d115c2e06a0395433248bdcac7f37fc3eb9a4d80229c870d3939d071",
    "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
   },
-  "revision": "231db244a9fa218501846531ad103644d6c77612"
+  "revision": "be45c29036b2d063b1abf1dfe85bb1c3a16ca1a7"
  },
  "satellite_comms.telemanom": {
   "files": {
@@ -136,7 +136,7 @@
    "onnx/model.onnx": "09e3fa74c3cf38d58df07728a5ab3d3b7fd1a662d4127a76bd1a711233849045",
    "onnx/model_int8.onnx": "01ca9c6381fe0c49d5cdcdab11d0038279fb33b874165b7470b9d612125f1230"
   },
-  "revision": "6fbeb2250f5ac3b65ce5a0af91022de4bd7d3537"
+  "revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e"
  },
  "telecom_ids.nidd": {
   "files": {
@@ -160,7 +160,7 @@
    "feature_spec.json": "b82fbe1101293f6841f00dcfac7e1866e68d6a2511abbb0499149a6c49b2cdb8",
    "onnx/model.onnx": "505c91b833b850f5ac88a8531fc87cc923a7789faca2ad871ca3fdc1732b0834"
   },
-  "revision": "59bbb6ed14f877ee616519706014f64e84a6187a"
+  "revision": "ebb5fbcaca345082f9060423bec8313d92c9da85"
  },
  "telecom_ids.student": {
   "files": {
@@ -168,6 +168,6 @@
    "onnx/model.onnx": "416fb8420048ac6cb139bf2eb0be5f39fe6c38abed3ecb3ecd2ec7c8deb59891",
    "weights.json": "da3a4dae31afaf6d42057197befd843143d6c9a8ca59f022a31349c21020bacd"
   },
-  "revision": "276f3390de6acd931d7c9c119a9de526df656ade"
+  "revision": "18104a14bc8e72b83ce3761b9943538d7b933dab"
  }
 }
