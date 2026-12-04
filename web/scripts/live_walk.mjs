@@ -315,11 +315,19 @@ const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}
   "--window-size=1280,900", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
 const report = { site: BASE, pages: {} };
 let failures = 0;
+// Where the walk is (Round 86, batch 27). Two walks on 2026-12-04 stopped with "no answer in 1800 s" and nothing else:
+// no page, no step, and none of the pages already read, because the error left the loop before the report printed.
+// Every wait now names the page and the step, a renderer crash ends the wait at once, and the report prints whatever
+// was read, with the stop recorded against the page it happened on.
+let where = { path: "(start)", step: "starting Chrome" };
+const at = (path, step) => { where = { path, step }; };
 try {
   const b = await connect();
   const { targetId } = await b.send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await b.send("Target.attachToTarget", { targetId, flatten: true });
   const S = (m, p) => b.send(m, p, sessionId);
+  let crashedAt = null, onCrash;
+  const crashed = new Promise((r) => (onCrash = r));
   let errors = [], requests = [];
   const workers = new Set();
   b.on(async (msg) => {
@@ -332,6 +340,11 @@ try {
       await b.send("Runtime.runIfWaitingForDebugger", {}, p.sessionId).catch(() => {});
       return;
     }
+    if (msg.method === "Inspector.targetCrashed" && msg.sessionId === sessionId) {
+      crashedAt = `${where.path} (${where.step})`;
+      onCrash();
+      return;
+    }
     if (msg.sessionId !== sessionId && !workers.has(msg.sessionId)) return;
     if (msg.method === "Runtime.exceptionThrown") errors.push(`exception: ${(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text ?? "").slice(0, 200)}`);
     if (msg.method === "Runtime.consoleAPICalled" && p.type === "error") errors.push(`console.error: ${p.args.map((a) => a.value ?? a.description ?? "").join(" ").slice(0, 200)}`);
@@ -341,13 +354,15 @@ try {
       requests.push({ method: p.request.method, host });
     }
   });
-  await S("Page.enable"); await S("Runtime.enable"); await S("Network.enable");
+  await S("Page.enable"); await S("Runtime.enable"); await S("Network.enable"); await S("Inspector.enable");
   await S("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
   await S("Page.addScriptToEvaluateOnNewDocument", { source: `window.__csp = [];
     document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(e.violatedDirective + " blocked " + (e.blockedURI || "inline")));` });
-  const ev = async (expression, timeoutMs = 1_800_000) => {
+  // WALK_EVAL_TIMEOUT_MS shortens the wait, to test the stop path; the walk's own default is half an hour.
+  const ev = async (expression, timeoutMs = Number(process.env.WALK_EVAL_TIMEOUT_MS || 1_800_000)) => {
     const r = await Promise.race([S("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }),
-      sleep(timeoutMs).then(() => ({ exceptionDetails: { text: `no answer in ${timeoutMs / 1000} s` } }))]);
+      sleep(timeoutMs).then(() => ({ exceptionDetails: { text: `no answer in ${timeoutMs / 1000} s on ${where.path} (${where.step})` } })),
+      crashed.then(() => ({ exceptionDetails: { text: `the page's renderer crashed on ${crashedAt}` } }))]);
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
     return r.result.value;
   };
@@ -359,19 +374,25 @@ try {
   const page = (path) => (report.pages[path] = { problems: [], notes: [] });
   // What every page is read for, after its own work: tabs, sections, the scroll, the charts and tables, the log.
   const readPage = async (rec, { tabs = true } = {}) => {
+    const path = where.path;
     if (tabs) {
+      at(path, "reading its tabs");
       rec.tabs = await ev("window.__walk.tabs()");
       for (const t of rec.tabs) {
         for (const l of t.bad) rec.problems.push(`tab "${t.tab}": ${l}`);
         for (const l of [...t.charts.badTicks, ...t.tables.badCells, ...t.readouts.bad]) rec.problems.push(`tab "${t.tab}": a value reads ${l}`);
       }
     }
+    at(path, "opening its sections");
     rec.sections = await ev("window.__walk.openAll()");
     for (const l of [...rec.sections.bad, ...rec.sections.tables.badCells]) rec.problems.push(`opened section: ${l}`);
+    at(path, "scrolling through it");
     rec.scroll = await ev("window.__walk.scrollThrough()");
     for (const l of rec.scroll.bad) rec.problems.push(`while scrolling: ${l}`);
+    at(path, "reading its charts' readouts");
     rec.readouts = await ev("window.__walk.readouts()");
     for (const l of rec.readouts.bad) rec.problems.push(`a chart's readout reads ${l}`);
+    at(path, "scanning its text");
     rec.scan = await ev("window.__walk.scan()");
     for (const l of [...rec.scan.bad, ...rec.scan.charts.badTicks, ...rec.scan.tables.badCells]) rec.problems.push(`on the page: ${l}`);
     const c = rec.scroll.charts;
@@ -397,7 +418,10 @@ try {
   for (const uc of USE_CASES.filter(wanted)) {
     const path = `/usecase/${uc}`;
     const rec = page(path);
+    const started = performance.now();
+    at(path, "loading");
     await go(path);
+    at(path, "the run");
     rec.run = await ev("window.__walk.run(900000)");
     if (rec.run.error || !rec.run.done) rec.problems.push(`the run did not finish: ${rec.run.error ?? rec.run.stages}`);
     rec.log = await ev("window.__walk.log()");
@@ -408,12 +432,14 @@ try {
     for (const m of rec.metrics?.bad ?? []) rec.problems.push(`metric ${m}`);
     rec.actions = [];
     for (const label of MUST_PRESS[uc]) {
+      at(path, `pressing "${label}"`);
       const a = await ev(`window.__walk.press(${JSON.stringify(label)}, 900000)`);
       rec.actions.push(a);
       if (a.error) rec.problems.push(`"${label}": ${a.error}`);
       else if (!a.finished) rec.problems.push(`"${label}" did not finish`);
       for (const l of [...a.alerts, ...a.bad]) rec.problems.push(`"${label}": ${l}`);
     }
+    at(path, "pressing the other actions");
     rec.more = await ev(`window.__walk.pressAll(${JSON.stringify(MUST_PRESS[uc])}, 300000)`);
     for (const a of rec.more) {
       if (a.error) rec.problems.push(`"${a.label}": ${a.error}`);
@@ -426,7 +452,9 @@ try {
       + `${rec.actions.length} after-run actions, ${rec.more.length} other actions`
       + (rec.more.length ? ` (${rec.more.map((a) => a.label.slice(0, 28)).join("; ")})` : ""));
     if (QCNN_CKKS.includes(uc)) {
+      at(path, "reloading for the QCNN under CKKS");
       await go(path);
+      at(path, "the QCNN under CKKS");
       rec.qcnn = await ev("window.__walk.qcnn(900000)");
       if (rec.qcnn.error) rec.problems.push(`QCNN under CKKS: ${rec.qcnn.error}`);
       else if (!rec.qcnn.matches) rec.problems.push(`QCNN under CKKS: the decrypted class does not match the circuit in the clear (${rec.qcnn.line || "no class line"})`);
@@ -434,7 +462,9 @@ try {
       await closePage(rec);
     }
     if (uc === "medical_fl") {
+      at(path, "reloading for the encoder card");
       await go(path);
+      at(path, "the encoder card");
       rec.encoder = await ev(`window.__walk.encoder(${JSON.stringify(ENCODER_CARD)})`);
       if (!Array.isArray(rec.encoder)) rec.problems.push(`encoder card: ${rec.encoder.error}`);
       else {
@@ -443,10 +473,12 @@ try {
       }
       await closePage(rec);
     }
+    console.error(`progress: ${path} read in ${((performance.now() - started) / 1000).toFixed(0)} s`);
   }
 
   for (const spec of OTHER_PAGES.filter((p) => wanted(p.path))) {
     const rec = page(spec.path);
+    at(spec.path, "loading");
     await go(spec.path, spec.settle ?? 5000);
     const href = await ev("location.href");
     if (/^chrome-error:/.test(href)) { rec.problems.push(`the page did not load (${href})`); continue; }
@@ -464,6 +496,7 @@ try {
       }
     }
     if (spec.run) {
+      at(spec.path, "the run");
       rec.run = await ev("window.__walk.run(900000)");
       if (rec.run.error || !rec.run.done) rec.problems.push(`the run did not finish: ${rec.run.error ?? rec.run.stages}`);
     }
@@ -471,10 +504,13 @@ try {
     const own = spec.path === "/walkthrough/";
     await readPage(rec, { tabs: !!spec.tabs });
     await closePage(rec, { hosts: !own });
+    console.error(`progress: ${spec.path} read`);
   }
 
   await Promise.race([b.send("Browser.close").catch(() => {}), sleep(2000)]);
   b.close();
+} catch (e) {
+  (report.pages[where.path] ??= { problems: [], notes: [] }).problems.push(`the walk stopped: ${e?.message ?? e}`);
 } finally {
   const exited = new Promise((r) => (chrome.exitCode !== null || chrome.signalCode !== null ? r() : chrome.once("exit", r)));
   const within = (ms) => Promise.race([exited.then(() => true), sleep(ms).then(() => false)]);
