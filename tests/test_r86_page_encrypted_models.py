@@ -106,6 +106,11 @@ def test_a_replaced_model_the_page_still_shows_is_named_and_marked_as_replaced()
     names = (LIB / "modelNames.ts").read_text()
     panel = (WEB / "src" / "components" / "ModelPanel.tsx").read_text()
     assert "<ReplacedNote usecase={usecase} spec={spec} />" in panel and "replacementOf(usecase, spec.key)" in panel
+    # The Published model select names a replaced model by its short name as well: until 2026-12-04 its options read
+    # the registry label, so finance's select still offered "CKKS-linear fraud student" (the batch 28 preview).
+    controls = (WEB / "src" / "components" / "PipelineControls.tsx").read_text()
+    assert "replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label" in controls
+    assert "{optionName(c.spec)}" in controls and "{c.spec.label}" not in controls
     shown = 0
     for entry in _site_entries().values():
         key = entry["replaced"]

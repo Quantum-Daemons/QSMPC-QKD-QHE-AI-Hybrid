@@ -6,6 +6,8 @@ import { GENOMICS_DP } from "../lib/clientDp";
 import { browserModels, hasWebGPU } from "../lib/onnxInference";
 import { isClientDemo } from "../lib/demoMode";
 import ParameterPanel from "./ParameterPanel";
+import { shortTitle } from "../lib/modelNames";
+import { replacementOf } from "../lib/pageEncryptedModels";
 
 type Run = ReturnType<typeof usePipelineRun>;
 
@@ -34,6 +36,11 @@ export default function PipelineControls({ run }: { run: Run }) {
   // medical's ResNet-50 and CKKS student, and three of satellite's four models, were reachable only
   // from the Models panel's own buttons and never through the E2E simulator.
   const publishedCandidates = browserModels(usecase);
+  // A model this page no longer encrypts keeps its place in the select, under its short name, which says it was
+  // replaced: its registry label ("CKKS-linear fraud student") read as the page's CKKS model in this select after
+  // the owner's re-check of 2026-12-03 had renamed it in the Models panel (found on the batch 28 preview, 2026-12-04).
+  const optionName = (spec: (typeof publishedCandidates)[number]["spec"]): string =>
+    replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label;
 
   // Round 18: three controls were rendered on pages where they could not change anything a visitor
   // could see. plan18's own audit rule is that "a control that renders but changes nothing is a
@@ -146,12 +153,12 @@ export default function PipelineControls({ run }: { run: Run }) {
               // narrow viewport - the labels run to about 45 characters and the box is capped at the
               // card width. Hovering has to recover what was clipped, not repeat the generic help.
               title={`Runs on a row of this model's own corpus. Selected: ${
-                publishedCandidates.find((c) => c.spec.key === publishedModel)?.spec.label
-                ?? `auto (${publishedCandidates[0].spec.label})`}`}
+                (() => { const s = publishedCandidates.find((c) => c.spec.key === publishedModel)?.spec;
+                  return s ? optionName(s) : `auto (${optionName(publishedCandidates[0].spec)})`; })()}`}
               onChange={(e) => setPublishedModel(e.target.value)}>
               {/* Named, not blank. "" is the registry's first entry, and a bare empty option reads
                   as "none" next to a list of models. */}
-              <option value="">{`auto (${publishedCandidates[0].spec.label})`}</option>
+              <option value="">{`auto (${optionName(publishedCandidates[0].spec)})`}</option>
               {/* A model that publishes no evaluation sample by design has no row of its own to run
                   on, so selecting it could only end in "did NOT run" and a failed status (satellite's
                   CKKS student, Round 85). Offered disabled, with the reason the Models panel gives. */}
@@ -160,7 +167,7 @@ export default function PipelineControls({ run }: { run: Run }) {
                   title={c.spec.eval_sample_reason
                     ? `Cannot run here: it publishes no evaluation sample, by design - ${c.spec.eval_sample_reason}.`
                     : undefined}>
-                  {c.spec.label}{c.spec.eval_sample_reason ? " (no sample, by design)" : ""}
+                  {optionName(c.spec)}{c.spec.eval_sample_reason ? " (no sample, by design)" : ""}
                 </option>
               ))}
             </select>
