@@ -1,0 +1,9 @@
+# Mounted into the web container's Caddy by docker/docker-compose.eu-usage.yml (Round 86, batch 27). Every access-log
+# entry of the site, sent as one JSON datagram to the collector; soft_start lets Caddy start while the collector is
+# not up, and UDP never blocks a request on it.
+log eu_usage {
+	output net udp/eu-usage:5140 {
+		soft_start
+	}
+	format json
+}

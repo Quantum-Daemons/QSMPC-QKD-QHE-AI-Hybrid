@@ -1,0 +1,28 @@
+# Counts by country of the Agentic AI panel's fetches (Round 86, batch 27; the owner's choice of 2026-12-04).
+# docs/deployment.md, "Counting the Agentic AI panel's fetches by country". Added on top of the demo's files:
+#   docker compose -p qsh-demo -f docker-compose.demo.yml -f docker-compose.demo.behind-proxy.yml \
+#     -f docker-compose.eu-usage.yml up -d --build
+# The web container's Caddy gets the logger snippet; the collector shares only the project's default network, publishes
+# no port, and writes its daily counts and its country database to a directory on the host that EU_USAGE_OUT_DIR names
+# (kept private), running as the ids EU_USAGE_UID and EU_USAGE_GID give, the owner of that directory.
+services:
+  web:
+    volumes:
+      - ./eu-usage/eu-usage.caddy:/etc/caddy/eu-usage/eu-usage.caddy:ro
+  eu-usage:
+    build:
+      context: ./eu-usage
+    restart: unless-stopped
+    user: "${EU_USAGE_UID:?set EU_USAGE_UID}:${EU_USAGE_GID:?set EU_USAGE_GID}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      EU_USAGE_PORT: "5140"
+      EU_USAGE_OUT: /data
+      EU_USAGE_MMDB: /data/geo/dbip-country-lite.mmdb
+    volumes:
+      - ${EU_USAGE_OUT_DIR:?set EU_USAGE_OUT_DIR to a private directory on the host}:/data
+    networks: [default]
+    deploy: { resources: { limits: { memory: 128m, cpus: "0.25" } } }
+    logging: { driver: json-file, options: { max-size: "1m", max-file: "2" } }

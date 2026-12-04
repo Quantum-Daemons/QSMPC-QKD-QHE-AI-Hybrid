@@ -887,6 +887,13 @@ function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
           {spec.metric.baseline_source && (
             <RegistryNote label="Baseline" text={spec.metric.baseline_source} />
           )}
+          {/* The ceiling's source, which reached the browser in config.defaults.json and was rendered nowhere until
+              Round 86's batch 27: the panel printed "ceiling 0.789" without saying it is a preprint's figure under
+              another protocol, which only the Hub card and the documents said. The same defect class as
+              `metric_note` below; tests/test_every_registry_note_is_rendered.py now scans the metric's prose too. */}
+          {spec.metric.ceiling != null && spec.metric.ceiling_source && (
+            <RegistryNote label="Ceiling" text={spec.metric.ceiling_source} />
+          )}
           {typeof spec.achieved?.baseline_gap_note === "string" && (
             <RegistryNote label="Gap to baseline" text={spec.achieved.baseline_gap_note} />
           )}

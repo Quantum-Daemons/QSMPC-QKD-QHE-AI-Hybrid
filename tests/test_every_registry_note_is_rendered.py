@@ -113,6 +113,23 @@ def test_every_exported_note_field_is_read_by_some_component():
     )
 
 
+def test_every_metric_prose_field_is_read_by_some_component():
+    """The metric's own prose, scanned the same way (Round 86, batch 27). `ceiling_source` reached the browser on 14
+    models and was rendered nowhere: the finance panel printed "ceiling 0.789" without its source, a preprint's figure
+    under another protocol. Prose fields on `metric` are its `*_source`, `*_note` and `*_caveat` strings."""
+    cfg = json.loads(CONFIG.read_text())
+    fields: dict[str, list[str]] = {}
+    for specs in cfg.get("models", {}).values():
+        for spec in specs:
+            for key, value in (spec.get("metric") or {}).items():
+                if re.search(r"_(source|note|caveat)$", key) and isinstance(value, str) and value:
+                    fields.setdefault(key, []).append(spec["key"])
+    assert "ceiling_source" in fields and "baseline_source" in fields
+    src = _web_sources()
+    unread = {k: v for k, v in fields.items() if not re.search(r"\bmetric\??\.%s\b" % re.escape(k), src)}
+    assert not unread, f"metric prose exported and read by no component: {unread}"
+
+
 def test_the_satellite_comparison_is_like_for_like_and_its_replication_reaches_the_page():
     """The specific case the general gate above would not have caught on its own, as it stands since Round 86.
 

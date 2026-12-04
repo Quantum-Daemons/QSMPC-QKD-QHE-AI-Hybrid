@@ -28,6 +28,17 @@
  * a class in `classes`' order, the decision the first class with the largest logit (`argmaxAt`), which for two outputs is
  * the finance rule unchanged: class 1 only when its logit is larger. The same test holds a nine-class network of the
  * telecom shape (30 inputs, 64 units) to its NumPy reference.
+ *
+ * HOW LARGE A LOGIT MAY BE (Round 86, batch 27). After the third rescale only the first data prime is left, so a slot
+ * value decrypts without wrapping only while it stays below that prime over twice the final scale (`squareHeadroom`:
+ * 8,191.58 under A2, 524,282.95 under B); before that rescale the bound is the same. Every coefficient of an encoded
+ * vector is at most its largest slot value, so rows that each stay below it never wrap, whatever the batch.
+ * scripts/certify_square_logit_bound.py proves that bound for every row of finance's clip box; telecom's network
+ * reaches past it at the corners of its box and the encoder's head has no box. So the module computes every row's
+ * plaintext logits before it encrypts, counts the rows at or past HEADROOM_SHARE of the headroom (before and after the
+ * offset is added), returns the count, and with `refuseOverHeadroom`, which the page's path always sets, stops before
+ * encrypting anything. The check is per row, so it is sufficient, not necessary: a batch whose rows average out may
+ * decrypt correctly with a row past it, and the module refuses it rather than decide which.
  */
 import sealWasmUrl from "/node_modules/node-seal/dist/seal_throws.wasm?url";
 import { argmaxAt, plainLogits, scaleRow, type SquareTabParams, type SquareTabWeights } from "./squareTabularMath";
@@ -42,9 +53,37 @@ export interface SquareTabRun {
   plain: Float64Array;
   maxAbsError: number; decisionsDiffer: number;
   keyMs: number; keyBytes: number;
+  /** What the set's chain leaves after the third rescale over twice the final scale (`squareHeadroom`), and how many
+   *  rows' plaintext logits, before or after the offset, reach HEADROOM_SHARE of it. */
+  headroom: number; rowsOverHeadroom: number;
   /** Per full block: the median times, and what crossed. */
   per_block: { rows: number; encrypt_ms: number; evaluate_ms: number; decrypt_ms: number;
                ciphertexts: { input: number; output: number }; bytes: { input: number; output: number } };
+}
+
+export interface SquareTabOptions {
+  /** Stop before encrypting when a row's plaintext logits reach HEADROOM_SHARE of the headroom (the page sets it). */
+  refuseOverHeadroom?: boolean;
+}
+
+/** The share of the headroom a row may reach: CKKS's own error is far below the remaining 1 percent. */
+export const HEADROOM_SHARE = 0.99;
+
+/**
+ * The largest slot value a depth-three square network's result can hold without wrapping: the data primes the three
+ * rescales leave, over twice the final scale. `chain` is the coefficient modulus as SEAL builds it, the special prime
+ * last; the first product is at 2^scaleBits and rescaled by the last data prime, the square by the one before, the
+ * second product, at 2^scaleBits again, by the one before that. scripts/certify_square_logit_bound.py computes the same
+ * exactly, and tests/test_r86_square_logit_bound.py pins both sets' values.
+ */
+export function squareHeadroom(chain: number[], scaleBits: number): number {
+  const data = chain.slice(0, -1), L = data.length;
+  if (L < 4) throw new Error(`a depth-three network needs at least four data primes, not ${L}`);
+  const d = Math.pow(2, scaleBits);
+  const s1 = (d * d) / data[L - 1], s2 = (s1 * s1) / data[L - 2], s3 = (s2 * d) / data[L - 3];
+  let left = 1;
+  for (let i = 0; i < L - 3; i++) left *= data[i];
+  return left / (2 * s3);
 }
 
 function check(w: SquareTabWeights): void {
@@ -77,7 +116,8 @@ const median = (xs: number[]) => {
  * block. Returns the decrypted and the plaintext logits of every row and the cost of a full block.
  */
 export async function runSquareTabular(w: SquareTabWeights, z: ArrayLike<number>, rows: number, set: string,
-                                       progress?: (done: number, total: number) => void): Promise<SquareTabRun> {
+                                       progress?: (done: number, total: number) => void,
+                                       opts: SquareTabOptions = {}): Promise<SquareTabRun> {
   check(w);
   const nOut = w.b2.length;
   const p = w.ckks[set];
@@ -96,7 +136,8 @@ export async function runSquareTabular(w: SquareTabWeights, z: ArrayLike<number>
     const tk = performance.now();
     const parms = keep(new seal.EncryptionParameters(seal.SchemeType.ckks));
     parms.setPolyModulusDegree(p.N);
-    parms.setCoeffModulus(keep(seal.CoeffModulus.Create(p.N, Int32Array.from(p.coeff_mod_bits))));
+    const chain = keep(seal.CoeffModulus.Create(p.N, Int32Array.from(p.coeff_mod_bits)));
+    parms.setCoeffModulus(chain);
     const context = keep(new seal.SEALContext(parms, true, seal.SecLevelType.tc128));
     if (!context.parametersSet()) throw new Error(`SEAL rejected N = ${p.N} with ${p.coeff_mod_bits.join("+")} bits`);
     const keyGen = keep(new seal.KeyGenerator(context));
@@ -118,6 +159,27 @@ export async function runSquareTabular(w: SquareTabWeights, z: ArrayLike<number>
       return out;
     };
 
+    // The client's rows in the clear and what the chain leaves, before anything is encrypted.
+    const headroom = squareHeadroom(Array.from({ length: chain.size() }, (_, i) => Number(chain.get(i).value())), p.scale_bits);
+    const offset = Array.from({ length: nOut }, (_, c) => w.b2[c] + w.w1.reduce((a, row, k) => (row.every((v) => v === 0) ? a + w.w2[c][k] * w.b1[k] ** 2 : a), 0));
+    const plain = new Float64Array(rows * nOut);
+    let rowsOverHeadroom = 0, largest = 0;
+    for (let r = 0; r < rows; r++) {
+      const ref = plainLogits(w, z, r * w.n_in);
+      let over = false;
+      for (let c = 0; c < nOut; c++) {
+        plain[nOut * r + c] = ref[c];
+        const m = Math.max(Math.abs(ref[c]), Math.abs(ref[c] - offset[c]));
+        largest = Math.max(largest, m);
+        if (m >= HEADROOM_SHARE * headroom) over = true;
+      }
+      if (over) rowsOverHeadroom++;
+    }
+    if (rowsOverHeadroom > 0 && opts.refuseOverHeadroom) {
+      throw new Error(`${rowsOverHeadroom} of ${rows} rows reach ${HEADROOM_SHARE * 100} percent of what parameter set ${set} `
+        + `leaves after the last rescale (${headroom.toFixed(2)}; the largest value is ${largest.toFixed(1)}): CKKS would `
+        + "wrap their logits, so nothing was encrypted");
+    }
     const nBlocks = Math.ceil(rows / slots);
     const logits = new Float64Array(rows * nOut);
     const enc: number[] = [], evalMs: number[] = [], dec: number[] = [];
@@ -195,7 +257,6 @@ export async function runSquareTabular(w: SquareTabWeights, z: ArrayLike<number>
         for (const s of sq) free(s);
       }
       // A unit with no weights contributes w2[c][k] * b1[k]^2, a constant.
-      const offset = Array.from({ length: nOut }, (_, c) => w.b2[c] + w.w1.reduce((a, row, k) => (row.every((v) => v === 0) ? a + w.w2[c][k] * w.b1[k] ** 2 : a), 0));
       for (let g = 0; g < blocks.length; g++) {
         for (let c = 0; c < nOut; c++) {
           ev.rescaleToNextInplace(acc[g][c]);
@@ -226,18 +287,13 @@ export async function runSquareTabular(w: SquareTabWeights, z: ArrayLike<number>
       progress?.(blocksDone, nBlocks);
     }
 
-    const plain = new Float64Array(rows * nOut);
     let maxAbsError = 0, decisionsDiffer = 0;
     for (let r = 0; r < rows; r++) {
-      const ref = plainLogits(w, z, r * w.n_in);
-      for (let c = 0; c < nOut; c++) {
-        plain[nOut * r + c] = ref[c];
-        maxAbsError = Math.max(maxAbsError, Math.abs(logits[nOut * r + c] - ref[c]));
-      }
+      for (let c = 0; c < nOut; c++) maxAbsError = Math.max(maxAbsError, Math.abs(logits[nOut * r + c] - plain[nOut * r + c]));
       if (argmaxAt(logits, nOut * r, nOut) !== argmaxAt(plain, nOut * r, nOut)) decisionsDiffer++;
     }
     return {
-      set, rows, blocks: nBlocks, logits, plain, maxAbsError, decisionsDiffer, keyMs, keyBytes,
+      set, rows, blocks: nBlocks, logits, plain, maxAbsError, decisionsDiffer, keyMs, keyBytes, headroom, rowsOverHeadroom,
       per_block: { rows: slots, encrypt_ms: median(enc), evaluate_ms: median(evalMs), decrypt_ms: median(dec),
                    ciphertexts: { input: w.n_in, output: nOut }, bytes: { input: upBytes * w.n_in, output: downBytes } },
     };
@@ -260,6 +316,8 @@ export interface SquareTabBatch {
   per_block: SquareTabRun["per_block"];
   /** Where it ran, for the caption: "a Web Worker", "2 Web Workers at once", or "the calling thread". */
   ranIn: string;
+  /** The set's headroom (`squareHeadroom`); every row stayed below HEADROOM_SHARE of it, or the run would have stopped. */
+  headroom: number;
 }
 
 /** How many blocks run at once: half the logical cores, at most four, never more than the blocks; one below 8 GB. */
@@ -268,7 +326,8 @@ export function tabularPoolSize(blocks: number, logicalCores: number, deviceMemo
   return Math.max(1, Math.min(blocks, 4, Math.floor(logicalCores / 2)));
 }
 
-/** The raw rows under CKKS, a block of N / 2 rows to a Web Worker, as the finance page runs the square network. */
+/** The raw rows under CKKS, a block of N / 2 rows to a Web Worker, as the finance page runs the square network. Every
+ *  block refuses rows that would reach the set's headroom, so a page never shows a wrapped logit. */
 export async function runSquareTabularOffThread(w: SquareTabWeights, rows: number[][], set: string,
                                                 onBlock?: (done: number, total: number) => void): Promise<SquareTabBatch> {
   const p = w.ckks[set];
@@ -285,7 +344,8 @@ export async function runSquareTabularOffThread(w: SquareTabWeights, rows: numbe
       const z = new Float64Array(block.length * w.n_in);
       block.forEach((x, i) => z.set(scaleRow(w, x), i * w.n_in));
       const t0 = performance.now();
-      parts.push({ run: await runSquareTabular(w, z, block.length, set, () => {}), totalMs: performance.now() - t0 });
+      parts.push({ run: await runSquareTabular(w, z, block.length, set, () => {}, { refuseOverHeadroom: true }),
+                   totalMs: performance.now() - t0 });
       onBlock?.(parts.length, blocks.length);
     }
     ranIn = "the calling thread";
@@ -308,7 +368,7 @@ export async function runSquareTabularOffThread(w: SquareTabWeights, rows: numbe
             };
             worker.onerror = (e) => reject(new Error(`its worker failed: ${e.message || "the worker could not be loaded"}`));
             worker.onmessageerror = () => reject(new Error("its worker's result could not be read back"));
-            worker.postMessage({ id: k + 1, rows: blocks[k], weights: w, set });
+            worker.postMessage({ id: k + 1, rows: blocks[k], weights: w, set, refuseOverHeadroom: true });
           });
           onBlock?.(++finished, blocks.length);
         }
@@ -332,6 +392,6 @@ export async function runSquareTabularOffThread(w: SquareTabWeights, rows: numbe
     maxAbsError: Math.max(...parts.map((q) => q.run.maxAbsError)),
     decisionsDiffer: parts.reduce((a, q) => a + q.run.decisionsDiffer, 0),
     totalMs: Math.max(...parts.map((q) => q.totalMs)), keyMs: Math.max(...parts.map((q) => q.run.keyMs)),
-    keyBytes: first.keyBytes, per_block: first.per_block, ranIn,
+    keyBytes: first.keyBytes, per_block: first.per_block, ranIn, headroom: first.headroom,
   };
 }

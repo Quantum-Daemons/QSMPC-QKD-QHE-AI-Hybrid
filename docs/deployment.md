@@ -182,6 +182,48 @@ To stop counting, remove the `log access` block from the Caddyfile and redeploy,
 remove the cron line with `crontab -e`. `tests/test_r86_demo_visit_counts.py` holds the filter, the counter and the
 weekly script.
 
+## Counting the Agentic AI panel's fetches by country
+
+Since Round 86's batch 27 (the owner's choices of 2026-12-04) the demo can count, by day and by country, the requests
+that start the Agentic AI panel, so that the scale of its use from the European Union is known as a fact; it is not a
+statement of compliance with anything. What is counted is the site's own share of the panel: Transformers.js and WebLLM
+(`/assets/vendor-transformers-*.js`, `/assets/vendor-webllm-*.js`, which only the panel imports) and a WebLLM model
+library (`/webllm/<version>/*.wasm`), with page loads (HTML answered 200) as the denominator. The weights come from
+Hugging Face and do not reach this server. Only GETs answered 200 count; HEAD, other statuses, the uptime probe's
+user agent and any user agent calling itself a bot, crawler or spider do not. `/assets/` is served with an immutable
+cache, so a browser's second load fetches nothing: the counts are of fetches not served from a browser cache, a lower
+bound, and a fetch starts the panel without showing that a generation finished. Countries come from the client
+address's location in DB-IP's IP to Country Lite (CC BY 4.0), which VPNs and proxies move.
+
+How it keeps no visitor data: `docker/docker-compose.eu-usage.yml` mounts `docker/eu-usage/eu-usage.caddy` into the web
+container's Caddy, whose site imports it (`import /etc/caddy/eu-usage/*.caddy`, which matches nothing without the
+overlay). That snippet adds a second logger, sending each access-log entry as one JSON datagram over UDP to the
+collector (`docker/eu-usage/collector.py`); `soft_start` lets Caddy run while the collector is down, and UDP never holds
+a request. The collector classifies the entry, looks the address up in memory, adds one to (date, class, country) and
+drops the entry: it writes no address, header, path or user agent, only one tab-separated file a day
+(`date, class, country, eu, count`, the date in UTC). The Caddyfile trusts private addresses as proxies, strictly, so the
+client's address is the one the shared front proxy appended to `X-Forwarded-For` and a forged header cannot replace it
+(checked with the image's Caddy, 2.11.9, on 2026-12-04); the route log above deletes that address as before.
+
+The collector fetches the month's database itself, at start and when its copy is a month old, opens it once to prove it
+reads, swaps it in, and records where it came from, when and its SHA-256 beside the counts (`country-db.json`); a failed
+fetch keeps the copy it has. Every report from these counts carries the attribution: IP Geolocation by DB-IP
+(https://db-ip.com). Counts below 5 are not published. `scripts/deploy_demo.sh` adds the overlay when
+`QSH_EU_USAGE_OUT_DIR` names an absolute private directory on the host, and leaves it out otherwise. By hand, as the
+deploying user:
+
+```bash
+mkdir -m 700 -p ~/qsh-eu-usage
+EU_USAGE_OUT_DIR=~/qsh-eu-usage EU_USAGE_UID=$(id -u) EU_USAGE_GID=$(id -g) docker compose -p qsh-demo \
+  -f docker/docker-compose.demo.yml -f docker/docker-compose.demo.behind-proxy.yml -f docker/docker-compose.eu-usage.yml \
+  up -d --build
+```
+
+To stop, bring the stack up again without the overlay (the snippet is then not mounted and the logger is gone) and
+remove the `eu-usage` container; delete the counts directory. `tests/test_eu_usage_collector.py` holds the classification,
+the exclusions, the output (scanned for anything shaped like an address), the database's refresh and the deployment
+files.
+
 ## Verify the deploy, in this order
 
 Order matters. The first command says what the server sends; it says nothing about what a browser

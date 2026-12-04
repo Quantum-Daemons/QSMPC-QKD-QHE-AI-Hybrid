@@ -1,0 +1,4 @@
+# The collector's one dependency, pinned by hash (pip install --require-hashes): MaxMind's reader, Apache-2.0.
+maxminddb==3.3.0 \
+    --hash=sha256:467dbdc1057ef3654d67caf5786aefca06875601620d9b82b431863d95caf29b \
+    --hash=sha256:bf0d031ae8536c3f255db2677712f32802a3075e19c5638fb39868e439fd8dfd
