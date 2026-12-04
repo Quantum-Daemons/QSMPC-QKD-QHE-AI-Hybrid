@@ -751,7 +751,9 @@ function archDims(usecase: string | undefined, modelSize: string, workload: stri
     // metric says which model the timing is of. Round 86: it read "CKKS-linear fraud student (33 params, sizing this
     // row; ...)", which named the AMLworld student beside timings that are the PaySim surrogate's, and after F7b it named
     // the linear student (115 params) beside the square network's timing.
-    return { dims, label: `cost row sized by ${student?.label ?? "the encrypted model"} (${params.toLocaleString("en-US")} params); its CKKS timing is of the model named by fhe_model`, params };
+    // 2026-12-04: the panel prints the count after the label (" · 14,978 params"), so the label gives it only for the
+    // results table, which has no count column, and points at the Metrics table by the row a reader sees there.
+    return { dims, label: `cost row sized by ${student?.label ?? "the encrypted model"} (${params.toLocaleString("en-US")} params); its CKKS timing is of the model the Metrics table names under fhe_model`, params };
   }
   const a = usecase ? tierArchitectures()[usecase] : undefined;
   const base = a ? (a.hidden[modelSize] ?? [16]) : (genericArchitecture()[modelSize] ?? [16]);
@@ -2328,8 +2330,9 @@ export function runClientPipeline(
       // failure, not an occasion to quietly show a different model's number in its place.
       metric(stage, "published_model", pub.modelKey);
       metric(stage, "published_model_status", "failed");
-      emit("log", stage, `published model ${nameOfKey(pub.modelKey)} (${pub.modelKey}) did NOT run here: ${pub.error}. `
-        + `No substitute figure is shown for it.`);
+      // The reason may end its own sentence (a fetch's ends "...publishes one."): one full stop, not two.
+      emit("log", stage, `published model ${nameOfKey(pub.modelKey)} (${pub.modelKey}) did NOT run here: `
+        + `${pub.error.replace(/[.\s]+$/, "")}. No substitute figure is shown for it.`);
     } else {
       // Recorded as a metric, not only logged: the diagram has to tell "this use case has no
       // published model" apart from "the run has not reached this stage yet", and both otherwise
@@ -4577,7 +4580,8 @@ export function runClientPipeline(
         // SHAP is exact for the model it is given. With placeholder weights the attribution is
         // exact for weights that mean nothing, so say which case this is rather than let a reader
         // assume the explanation describes the industry model.
-        artifacts.explanation_provenance = realIn?.square ? "F7b's square network (site file)"
+        // Read after "Explains the" (ShapPanel): a possessive here printed "Explains the F7b's square network" (2026-12-04).
+        artifacts.explanation_provenance = realIn?.square ? "square network (site file) that replaced the linear student"
           : realIn?.model?.W ? "real bundled model" : "placeholder weights";
         // What each bar's feature is, when the payload says (PP14): the bars printed bare AML-style names for PaySim columns.
         artifacts.explanation_feature_definitions = realIn?.definitions ?? null;

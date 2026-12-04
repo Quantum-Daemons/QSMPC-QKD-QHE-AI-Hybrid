@@ -245,7 +245,11 @@ export default function BenchmarkPanel(
               {split.model_arch && (
                 <p style={{ fontSize: 12, margin: "4px 0 2px" }}>
                   Model: <b>{split.model_arch}</b>
-                  {split.model_params != null ? <span className="muted"> · {split.model_params.toLocaleString()} params</span> : null}
+                  {/* Not when the label already gives the count (the encrypted model's cost row does, for the results
+                      table): "(14,978 params); ... · 14,978 params" read on the finance page (2026-12-04). en-US, as the
+                      label is, so a German browser does not print "14.978". */}
+                  {split.model_params != null && !split.model_arch.includes(`${split.model_params.toLocaleString("en-US")} params`)
+                    ? <span className="muted"> · {split.model_params.toLocaleString("en-US")} params</span> : null}
                 </p>
               )}
               <p className="muted" style={{ fontSize: 12, margin: "2px 0 10px" }}>

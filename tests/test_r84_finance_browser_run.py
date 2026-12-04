@@ -167,7 +167,7 @@ def test_real_input_is_the_square_networks_row_and_the_qcnns_eight_inputs_of_it(
 def test_the_ckks_run_encrypts_and_explains_the_square_network(run) -> None:
     r = run["ckks"]
     pi = r["metrics"]["private_inference"]
-    assert pi["explanation_model"] == "F7b's square network (site file)"
+    assert pi["explanation_model"] == "square network (site file) that replaced the linear student"
     assert str(pi["fhe_model"]).startswith("F7b's square network")
     assert pi["primary_inference_backend"] == "ckks"
     assert pi["inference_model"] == "finance_aml.square_network" and pi["fhe_bench_scale"] == 1

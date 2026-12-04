@@ -52,7 +52,7 @@ export default function ShapPanel({ explanation, provenance, baseline, published
         Explains the <b>{provenance ?? "pipeline"}</b> on this page's own data
         {baseline ? <> · reference point: {baseline}</> : null}
         {publishedModel ? (
-          <> · <b>{publishedModel}</b> also ran this page, on its own corpus, and has <b>no</b> SHAP
+          <> · <b>{publishedModel}</b> also ran on this page, on its own corpus, and has <b>no</b> SHAP
           here: exact {quadratic ? "Shapley values are computed here for a quadratic network" : "linear SHAP applies only to a linear model"},
           not for a neural network of another form (a ResNet or an LSTM), a tree ensemble or a quantum circuit.</>
         ) : null}

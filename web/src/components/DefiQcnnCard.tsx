@@ -10,6 +10,7 @@
 // classifier, and nothing here runs under encryption.
 import { useEffect, useState } from "react";
 import StageBadge from "./StageBadge";
+import DataCredit from "./DataCredit";
 import { clearReadout, type TreeNetwork } from "../lib/clientQcnnTreeCkks";
 import { averagePrecision } from "../lib/averagePrecision";
 
@@ -145,8 +146,8 @@ export default function DefiQcnnCard() {
         </p>
       ) : null}
       <p className="muted small" style={{ margin: "8px 0 0" }}>
-        Record: <code>{d.record}</code>. Data: {d.attribution.citation} Licence{" "}
-        <a href={d.licence_url} target="_blank" rel="noreferrer">{d.licence}</a>; {d.modifications}
+        Record: <code>{d.record}</code>. Data:{" "}
+        <DataCredit citation={d.attribution.citation} licence={d.licence} url={d.licence_url} changes={d.modifications} />
       </p>
     </div>
   );
