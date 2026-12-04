@@ -34,6 +34,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+/** How long a page's run may take before the scan measures it as unfinished (seconds). */
+const RUN_WAIT_S = 300;
 const BASE = (process.argv[2] ?? "http://localhost:4181").replace(/\/$/, "");
 const WIDTH = Number(process.argv[3] ?? 1280), HEIGHT = Number(process.argv[4] ?? 720);
 const CHROME = process.env.CHROME ?? "google-chrome";
@@ -364,7 +366,11 @@ async function check(s, page) {
   let ended = null;
   if (page.run) {
     await ev(s, `[...document.querySelectorAll('button')].find(b => /^\\u25b6 Start$/.test(b.textContent.trim()))?.click()`);
-    for (let i = 0; i < 90; i++) {
+    // Five minutes, not ninety seconds (Round 86, batch 27). The finance page's run takes about 62 s alone; two gates
+    // on 2026-12-04 found a run still going at 90 s (/orchestration, then the finance page) while the test suite ran
+    // beside the scan and another session's tests shared the machine, and both passed the DejaVu pass and the live walk.
+    // The finding stays a finding: a run that has not finished in five minutes is measured as unfinished.
+    for (let i = 0; i < RUN_WAIT_S; i++) {
       await sleep(1000);
       // The run controls' state badge (PipelineControls, Orchestration), which keeps the finished run's state; the
       // sidebar's shows a run only while it is in flight. A result card's badges carry sentences, not one word.
