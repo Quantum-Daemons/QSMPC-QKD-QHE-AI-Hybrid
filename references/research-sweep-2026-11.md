@@ -459,9 +459,13 @@ was read again at its source before anything changed. What changed is in the fil
   document now say so, and that the 629,000 bits the table compares with are the 2024 analysis's figure rather than a key
   without the mismatch; the table itself is unchanged, pending the owner's view. OpsSatNet (Sensors 26(19):6126,
   2026-09-27, CC BY 4.0) reports F1 $`0.960 \pm 0.009`$ on OPS-SAT-AD's 529 test segments and a plain CNN at AUC-ROC 0.995,
-  but no AUC PR, so the page's AUC PR ceiling stands and the figure's card names it. ESA-ADB's DMLR version is reported to
-  state where its 0.007 floor came from (the training data's smoothed errors, or the validation set on another page); that
-  PDF was not read here, so the registry is unchanged. A 2026 workshop paper questions the physical validity of OPS-SAT-AD's
+  but no AUC PR, so the page's AUC PR ceiling stands and the figure's card names it. ESA-ADB's DMLR version (read in full
+  on 2026-12-04, on the owner's approval of the download) states where its 0.007 floor came from: set by hand, by a
+  manual analysis it calls highly subjective, of the training data's smoothed errors on page 51 and of the validation
+  set's reconstruction errors on page 55, with Table 15 listing the parameter. The registry, the trainer's note, the
+  record, both satellite cards and the event-count investigation said the paper did not show the floor was chosen
+  without the test half; they now say it was set by hand and where, and the floor here is still chosen on the validation
+  months by a stated rule (`tests/test_r86_esa_adb_floor_origin.py`). A 2026 workshop paper questions the physical validity of OPS-SAT-AD's
   nominal labels (doi:10.1109/MetroAeroSpace69299.2026.11646708, July 2026; only its title was read). Unchanged: OPS-SAT-AD
   Table 3, ESA-ADB's Tables 4, 18 and 1, Sun et al.'s budget, Jinan-1's passes, SatQuMA at 04c205a, ETSI's latest QKD
   deliverable (GS QKD 020 V1.1.1), and no satellite QSDC work since 2026-08.

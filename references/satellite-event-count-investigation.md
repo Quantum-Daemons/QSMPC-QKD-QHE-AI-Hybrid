@@ -47,6 +47,11 @@
 >   its floor on the validation months instead. Those months hold only 2 anomalies, so the choice is
 >   weakly determined: every floor from 0.0045 to 0.016 scores the same there. The paper's 0.007
 >   lies inside that range and gives the same detections on the test half.
+>   - *Corrected 2026-12-04.* ESA-ADB's DMLR version (2026) states where the floor came from: it
+>     was set by hand, by a manual analysis the paper calls highly subjective, of the training
+>     data's smoothed errors (page 51) or of the validation set's reconstruction errors (page 55).
+>     So the objection is to a choice by hand, which cannot be run again, not to one shown on the
+>     test half; the floor here is still chosen on the validation months by a stated rule.
 > - One seed.
 >
 > **The all-events reading** selects ESA-ADB's Table 2 events. The published recall 0.424 is no whole

@@ -1022,8 +1022,10 @@ M_ESA = MetricSpec(
         "zero-order hold, its scaling and training windows, Telemanom's thresholding as ESA-ADB's "
         "TelemanomThresholding applies it, and a reimplementation of its ESAScores over the test half's 29 anomalies. "
         "Two choices behind the published figure are not copied into this project's own result, and the record "
-        "carries both: its floor of 0.05/7 is not shown to have been chosen without the test half, so the floor here "
-        "is chosen on the validation months; and ESA-ADB's prepared series reads the labels to write annotated "
+        "carries both: its floor of 0.05/7 was set by hand, by a manual analysis its DMLR version calls highly "
+        "subjective and places on the training data's smoothed errors (page 51) or on the validation set's "
+        "reconstruction errors (page 55; read 2026-12-04), so the floor here is chosen on the validation months by "
+        "a stated rule; and ESA-ADB's prepared series reads the labels to write annotated "
         "samples the zero-order hold dropped back onto the grid. Applying both reproduces the published figure "
         "(esa_scores.restored_annotated_samples in the record)."
     ),
