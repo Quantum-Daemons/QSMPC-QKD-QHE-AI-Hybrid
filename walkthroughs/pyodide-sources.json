@@ -1,6 +1,7 @@
 {
  "marimo": "0.26.1",
  "pyodide": "v314.0.0",
+ "marimo_bundles_pyodide": "314.0.0",
  "files": {
   "docutils-0.22.4-py3-none-any.whl": {
    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.0/full/docutils-0.22.4-py3-none-any.whl",

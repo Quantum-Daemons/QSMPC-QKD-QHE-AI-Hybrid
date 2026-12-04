@@ -7,6 +7,7 @@
 // the records, the tests, the Hub repository and, beside the name, the run's log.
 
 import type { ModelSpec } from "./config";
+import { replacementOf } from "./pageEncryptedModels";
 
 export const SHORT_TITLE: Readonly<Record<string, string>> = {
   "finance_aml.gnn": "Multi-PNA+EU, IBM's protocol", "finance_aml.gnn_causal": "Multi-PNA+EU, causal protocol",
@@ -31,3 +32,10 @@ export const shortTitle = (spec: Pick<ModelSpec, "key" | "label">): string =>
 
 /** The short name for a registry key alone (a run's metrics carry the key, not the spec); the key when none is set. */
 export const nameOfKey = (key: string): string => SHORT_TITLE[key] ?? key;
+
+/** How a page names a registry model where it lists models by their labels (the Published model select, a model's
+ *  block, the WebGPU table): the registry label, or the short name when the page no longer encrypts the model, which says
+ *  it was replaced. Finance's linear student kept "CKKS-linear fraud student" in those places after the owner's re-check
+ *  of 2026-12-03 had renamed its tab (the batch 28 preview and the content review of 2026-12-04). */
+export const nameOnPage = (usecase: string, spec: Pick<ModelSpec, "key" | "label">): string =>
+  replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label;

@@ -100,3 +100,50 @@ def test_the_gate_runs_the_live_walk_and_the_guide_says_to_after_a_deploy() -> N
     assert "node scripts/live_walk.mjs http://localhost:4183" in gate
     guide = (REPO / "docs" / "deployment.md").read_text(encoding="utf-8")
     assert "scripts/live_walk.mjs" in guide and "scripts/check_links.mjs" in guide
+
+
+def test_the_live_walk_can_write_each_pages_text_for_a_content_review() -> None:
+    """2026-12-04, the owner's choice of a page-by-page content review: the live walk already opens every section and
+    reads every tab's panel, so with WALK_TEXT_DIR set it writes what a reader sees there, one file per page, and keeps
+    the text out of its JSON report. Without the variable it writes nothing and its report is unchanged."""
+    walk = (REPO / "web" / "scripts" / "live_walk.mjs").read_text()
+    assert "WALK_TEXT_DIR=<dir>" in walk, "the header documents the variable"
+    assert 'const TEXT_DIR = process.env.WALK_TEXT_DIR || null;' in walk
+    assert 'window.__walk.tabs(${TEXT_DIR ? "true" : "false"})' in walk
+    assert "...(withText ? { text: panel.innerText } : {})" in walk
+    assert "if (TEXT_DIR) {" in walk and "delete t.text;" in walk
+
+
+def test_the_link_check_waits_long_enough_to_reach_a_distant_host() -> None:
+    """2026-12-04: the post-deploy link check listed the dataset repository in Geneva unreachable twice from Japan while
+    curl -4 read it at 200. Node's fetch gives each address 250 ms by default (happy eyeballs), shorter than the round
+    trip, so every attempt timed out; the check now gives each attempt two seconds."""
+    links = (REPO / "web" / "scripts" / "check_links.mjs").read_text()
+    assert 'import net from "node:net";' in links
+    assert "net.setDefaultAutoSelectFamilyAttemptTimeout(2000);" in links
+
+
+def test_the_live_walk_fails_on_a_published_model_that_did_not_run() -> None:
+    """2026-12-04: the deployed finance page logged "published model ... did NOT run here: the evaluation sample ...
+    could not be fetched", a line with no FAIL in it, and the walk printed "every run, result ... read clean"."""
+    walk = (WEB / "scripts" / "live_walk.mjs").read_text()
+    assert "notRun: lines.filter((l) => /did NOT run here/.test(l))" in walk
+    assert "for (const l of rec.log.notRun) rec.problems.push(`a published model did not run: ${l}`);" in walk
+    compute = (WEB / "src" / "lib" / "clientCompute.ts").read_text()
+    assert "did NOT run here: `" in compute, "the walk reads the page's own words for a model that did not run"
+
+
+def test_the_live_walk_presses_the_qrng_stream_again_after_a_chance_trip_and_only_then() -> None:
+    """2026-12-05: the gate on 640b8c92 failed because the QRNG stream's repetition count tripped at sample 980,954 on a
+    working source, which its cutoffs allow about once in sixteen runs of the card's 2^20 samples (the card says so).
+    The walk presses "Start again" once after such a trip, and only when every flagged line is the trip itself or the
+    card's unfaulted summary; a second trip is a problem."""
+    walk = (WEB / "scripts" / "live_walk.mjs").read_text()
+    card = (WEB / "src" / "components" / "QrngHealthLive.tsx").read_text()
+    assert '"Start the stream"' in card and '"Start again"' in card
+    assert "Repetition count: the current run" in card and "A failed test takes the source offline" in card
+    assert 'const STREAM_START = "Start the stream", STREAM_AGAIN = "Start again";' in walk
+    assert "a.bad.every((l) => HEALTH_TRIP.test(l) || TRIPPED_UNFAULTED.test(l))" in walk
+    assert walk.count("window.__walk.press(${JSON.stringify(STREAM_AGAIN)}, 900000)") == 1, "pressed again once, not in a loop"
+    assert ", with the fault" in card, "an injected fault names itself in the line the walk must not excuse"
+

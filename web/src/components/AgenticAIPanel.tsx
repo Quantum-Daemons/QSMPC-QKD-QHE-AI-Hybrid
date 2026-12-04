@@ -35,7 +35,8 @@ function runContextLine(usecase: string | undefined, rc?: RunContext | null): st
   const bits: string[] = [];
   // `fhe_linear_ms` keeps its name; on finance since F7b it times the square network, so the words say layers, not linear.
   if (m.fhe_linear_ms != null) bits.push(`FHE layers ${m.fhe_linear_ms} ms`);
-  if (m.mpc_nonlinear_ms != null) bits.push(`MPC-non-linear ${m.mpc_nonlinear_ms} ms`);
+  // The browser's run records that its MPC half is the argmax alone (`mpc_part`), as the benchmark's bars now say.
+  if (m.mpc_nonlinear_ms != null) bits.push(`${m.mpc_part === "argmax" ? "MPC argmax" : "MPC-non-linear"} ${m.mpc_nonlinear_ms} ms`);
   if (m.qber != null) bits.push(`QBER ${m.qber}`);
   // Qualified, because this string is fed to a language model as run context. "federated accuracy
   // 0.74" invites it to describe the model as good or bad; the untrained score and the row count are

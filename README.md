@@ -127,7 +127,7 @@ flowchart TB
   P["PSI: OPRF (RFC 9497, ristretto255-SHA512) over two banks' generated account lists"]
   MP["PSI among 3 to 5 banks under MPC: one garbled circuit (Polytune), 8 generated accounts each"]
   FL["Federated training, in the browser: 4 clients, 6 rounds of FedAvg, pairwise masks"]
-  I["Private inference: F7b's square network end to end under CKKS (node-seal, A2, Web Workers), garbled-circuit argmax (Polytune)"]
+  I["Private inference: the square network end to end under CKKS (node-seal, A2, Web Workers), garbled-circuit argmax (Polytune)"]
   MM["The published MLP on one held-out row: CKKS layers, ReLUs and argmax in garbled circuits"]
   X["Explainability: exact quadratic SHAP of the square network, signed"]
   M["Published model: finance_aml.gbm on ONNX Runtime Web"]

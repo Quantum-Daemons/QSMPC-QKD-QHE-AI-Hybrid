@@ -15,8 +15,9 @@ import { modelsFor, recordHasTreeAttribution, type ModelSpec } from "../lib/conf
 import { type ReactNode, useEffect, useState } from "react";
 import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
-import { shortTitle } from "../lib/modelNames";
+import { nameOnPage, shortTitle } from "../lib/modelNames";
 import { replacementOf } from "../lib/pageEncryptedModels";
+import { recordedMetric } from "../lib/publishedComparisons";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
 import TeacherStudentPlot, { type DecryptedRows } from "./TeacherStudentPlot";
 import DegreeF1Table from "./DegreeF1Table";
@@ -29,6 +30,11 @@ const TIER_LABEL: Record<string, string> = {
   t2_industry: "industry model (plaintext)",
   t3_large: "large model (remote / WebGPU)",
 };
+
+/** The tier as the page states it: a model the page no longer encrypts does not carry "encrypted" (the owner's re-check
+ *  of 2026-12-03 named that tag beside finance's replaced linear student). */
+const tierOnPage = (usecase: string, spec: ModelSpec): string =>
+  replacementOf(usecase, spec.key) ? "FHE/MPC-feasible, no longer encrypted on this page" : TIER_LABEL[spec.tier] ?? spec.tier;
 
 /** Metrics that flatter and must never appear without their honest counterpart beside them. */
 // Exact names were not enough: the set matched only whole keys, so quantum_qnn_accuracy,
@@ -774,10 +780,10 @@ function EsaScoresRows({ spec }: { spec: ModelSpec }) {
 // Tab titles: `shortTitle` (lib/modelNames.ts), the names the page reads everywhere a model is named.
 
 /** The Models section's first tab: every model on one row, so the page can be read before any tab is opened. */
-function ModelOverview({ specs }: { specs: ModelSpec[] }) {
+function ModelOverview({ usecase, specs }: { usecase: string; specs: ModelSpec[] }) {
   const measured = (s: ModelSpec) => {
-    const v = s.achieved?.[s.metric?.name ?? ""];
-    return typeof v === "number" ? fmt(v) : "not measured here";
+    const v = recordedMetric(s);
+    return v != null ? fmt(v) : "not measured here";
   };
   return (
     <table className="mini-table">
@@ -798,7 +804,7 @@ function ModelOverview({ specs }: { specs: ModelSpec[] }) {
         {specs.map((s) => (
           <tr key={s.key}>
             <th scope="row" style={{ textAlign: "left", fontWeight: 500 }}>{shortTitle(s)}</th>
-            <td>{TIER_LABEL[s.tier] ?? s.tier}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
+            <td>{tierOnPage(usecase, s)}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
             <td>{s.metric?.display ?? s.metric?.name ?? "-"}</td>
             <td>{measured(s)}</td>
             <td>{s.metric?.baseline == null ? "none" : fmt(s.metric.baseline)}</td>
@@ -829,8 +835,8 @@ function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
   return (
         <div key={spec.key} className="model-block">
           <div className="model-head">
-            <strong>{spec.label}</strong>
-            <span className="tag">{TIER_LABEL[spec.tier] ?? spec.tier}</span>
+            <strong>{nameOnPage(usecase, spec)}</strong>
+            <span className="tag">{tierOnPage(usecase, spec)}</span>
             {/* "CKKS-evaluable", not "runs under CKKS": a page's CKKS check scores ONE student
                 (`heldOutCorpus` in realData.ts names it - on satellite the OPS-SAT student, not the
                 ESA-ADB one), so a tag saying every evaluable model runs under CKKS here would be
@@ -973,12 +979,15 @@ function IbmTab({ usecase, specs, verifications, decrypted }:
   const ibmRec = specs.find((x) => x.key === "finance_aml.gnn")?.achieved as
     { selected_seed?: number; seeds?: { seed: number; fit_window_probs_sha256?: string }[] } | undefined;
   const taughtBy: Record<string, string> = {};
+  // The teacher by its label, not "this model": the block sits under the causal protocol's card, whose selected seed is
+  // 1, so "distilled from seed 1 of this model; this tab runs seed 4" read as that card's model (2026-12-04).
+  const teacherLabel = specs.find((x) => x.key === "finance_aml.gnn")?.label ?? "IBM Multi-PNA+EU, IBM's protocol";
   for (const key of ["finance_aml.gnn_compact", "finance_aml.mlp_large"]) {
     const d = (modelsFor(usecase).find((x) => x.key === key)?.achieved as { distillation?: { teacher_probs_sha256?: string } } | undefined)?.distillation;
     const seed = ibmRec?.seeds?.find((x) => x.fit_window_probs_sha256 && x.fit_window_probs_sha256 === d?.teacher_probs_sha256)?.seed;
     taughtBy[key] = seed == null ? "distilled from a checkpoint this record does not list"
-      : seed === ibmRec?.selected_seed ? `distilled from seed ${seed}, the one this tab runs`
-      : `distilled from seed ${seed} of this model; this tab runs seed ${ibmRec?.selected_seed}, the best of five on validation`;
+      : seed === ibmRec?.selected_seed ? `distilled from seed ${seed} of ${teacherLabel}, the one this tab runs`
+      : `distilled from seed ${seed} of ${teacherLabel}; this tab runs its seed ${ibmRec?.selected_seed}, the best of five on validation`;
   }
   const teacher = t?.graphRows && t.decisionThreshold != null ? { ...t.graphRows, threshold: t.decisionThreshold } : null;
   return (
@@ -1009,7 +1018,7 @@ export function ModelPanel({ usecase, verifications, decrypted }:
   if (specs.length === 0) return null;
   const ibm = specs.filter((s) => IBM_KEYS.includes(s.key));
   const tabs: { id: string; title: string; content: () => ReactNode }[] = [
-    { id: "overview", title: "Overview", content: () => <ModelOverview specs={specs} /> }];
+    { id: "overview", title: "Overview", content: () => <ModelOverview usecase={usecase} specs={specs} /> }];
   specs.forEach((spec) => {
     if (!IBM_KEYS.includes(spec.key)) {
       tabs.push({ id: spec.key, title: shortTitle(spec), content: () => <ModelBlock usecase={usecase} spec={spec} /> });
@@ -1028,7 +1037,8 @@ export function ModelPanel({ usecase, verifications, decrypted }:
           and an 8B language model (Park et al., arXiv:2601.18511, CKKS on eight GPUs) run encrypted. */}
       <p className="muted small">
         The industry model runs in plaintext; the encrypted model is what this page&apos;s CKKS tier
-        (node-seal, SEAL compiled to WebAssembly, one thread in your tab) can evaluate. That is a
+        (node-seal, SEAL compiled to WebAssembly, single-threaded, in Web Workers in your tab, several at once for a large batch)
+        can evaluate. That is a
         limit of this operating point, not of homomorphic evaluation, which runs far larger models
         on servers and GPUs. Where a page has both models trained, the gap between them is measured
         here, not asserted.

@@ -27,8 +27,10 @@ function Mark({ line }: { line: Line }) {
   );
 }
 
+// The booster by its inputs: the QCNN comparison's "Gradient-boosted trees" (test AP 0.270) is another model, on the
+// circuit's eight inputs, and the two read as one (the content review of 2026-12-04).
 const THIS_PAGE: { key: string; name: string }[] = [
-  { key: "finance_aml.gbm", name: "gradient-boosted trees" },
+  { key: "finance_aml.gbm", name: "gradient-boosted trees, 114 inputs" },
   { key: "finance_aml.mlp_large", name: "MLP" },
   { key: "finance_aml.gnn_compact", name: "compact GNN" },
   { key: "finance_aml.gnn", name: "Multi-PNA+EU, IBM's code" },
@@ -57,9 +59,16 @@ export default function FinanceHiSmallForest() {
     const a = specs.find((s) => s.key === m.key)?.achieved as Record<string, unknown> | undefined;
     if (typeof a?.minority_class_f1 !== "number") continue;
     const f1 = a.minority_class_f1 * 100;
-    const seeded = typeof a.min_of_seeds_minority_f1 === "number" && typeof a.max_of_seeds_minority_f1 === "number";
-    ours.push({ group: "this page", name: m.name, f1, lo: seeded ? (a.min_of_seeds_minority_f1 as number) * 100 : f1, hi: seeded ? (a.max_of_seeds_minority_f1 as number) * 100 : f1,
-                spread: seeded ? `seeds ${((a.min_of_seeds_minority_f1 as number) * 100).toFixed(2)} to ${((a.max_of_seeds_minority_f1 as number) * 100).toFixed(2)}` : "one run" });
+    // A record names its seeds' range itself (the MLP), or lists the seeds (IBM's two models, `seeds[].test_minority_f1`):
+    // reading only the first showed IBM's five seeds as "one run" (the content review of 2026-12-04).
+    const listed = Array.isArray(a.seeds)
+      ? (a.seeds as Record<string, unknown>[]).map((s) => s?.test_minority_f1).filter((v): v is number => typeof v === "number")
+      : [];
+    const lo0 = typeof a.min_of_seeds_minority_f1 === "number" ? a.min_of_seeds_minority_f1 : listed.length > 1 ? Math.min(...listed) : null;
+    const hi0 = typeof a.max_of_seeds_minority_f1 === "number" ? a.max_of_seeds_minority_f1 : listed.length > 1 ? Math.max(...listed) : null;
+    const seeded = lo0 != null && hi0 != null;
+    ours.push({ group: "this page", name: m.name, f1, lo: seeded ? lo0 * 100 : f1, hi: seeded ? hi0 * 100 : f1,
+                spread: seeded ? `seeds ${(lo0 * 100).toFixed(2)} to ${(hi0 * 100).toFixed(2)}` : "one run" });
   }
   const groups: { title: string; detail: string; lines: Line[] }[] = [
     ...p.papers.map((paper) => ({

@@ -62,11 +62,13 @@ def test_the_caption_text_states_the_enrichment_before_the_figure() -> None:
     for frag in ("enriched about 13x", "2.0 percent (164 of 8,192)", "0.15 percent in that window",
                  "(2,321 of 1,523,504)", "AUC-PR, base rate and lift below are measured on the enriched rows"):
         assert frag in s, (frag, s)
-    # The note keeps the enriched-row lift and adds the window's, both computed from the payload.
+    # The note keeps the enriched-row lift and adds the window's, both computed from the payload, to two decimals as the
+    # chart's caption computes its own from the same two fields (the content review of 2026-12-04 read 6.34x in the
+    # caption and 6.3x here).
     n = d["note"]
-    assert f"lift of {d['separability_auc_pr'] / d['base_rate']:.1f}x on these enriched rows" in n
+    assert f"lift of {d['separability_auc_pr'] / d['base_rate']:.2f}x on these enriched rows" in n
     win = d["separability_auc_pr_at_window_rate"] / d["enrichment"]["window_rate"]
-    assert f"AUC-PR {d['separability_auc_pr_at_window_rate']}, a lift of {win:.1f}x" in n
+    assert f"AUC-PR {d['separability_auc_pr_at_window_rate']}, a lift of {win:.2f}x" in n
 
 
 def test_the_window_rate_figure_reproduces_from_the_shipped_points() -> None:

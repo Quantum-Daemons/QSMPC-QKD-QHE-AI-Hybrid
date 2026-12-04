@@ -878,7 +878,7 @@ M_AML = MetricSpec(
         "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', "
         "arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split "
         "(60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under "
-        "FraudGT's, with its features generated in batch (offline) mode over the data. The owner's choice of 2026-12-04. "
+        "FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. "
         "The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, "
         "'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), "
         "has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores "
@@ -1228,7 +1228,7 @@ _SPECS: tuple[ModelSpec, ...] = (
                "message passing at scoring time. That row is not stateless - its per-account and "
                "structural features are computed from the account's earlier transactions - so a "
                "deployment needs that history to score a new transaction. It is not evaluated under "
-               "encryption: since F7b (2026-11-25) the public page encrypts F7b's square network, trained on the "
+               "encryption: since 2026-11-25 the public page encrypts its AMLworld square network, trained on the "
                "labels rather than distilled, on the 8,192 test-window rows of this model's sample and on one of them "
                "for its one-row CKKS step; until then it encrypted finance_aml.student, distilled from this model, on "
                "those rows, and a four-feature PaySim surrogate for the one-row step."),
@@ -1252,12 +1252,12 @@ _SPECS: tuple[ModelSpec, ...] = (
         # `runs_encrypted=True` is true of the MODEL, which CKKS evaluates as its card says. The public page encrypted it
         # from Round 84, when its private-inference figure moved to this student on held-out rows, until F7b
         # (2026-11-25), when F7b's square network replaced it on both of the page's encrypted paths.
-        notes=("Encrypted on the public page from Round 84 until F7b (2026-11-25): its private-inference figure "
+        notes=("Encrypted on the public page until 2026-11-25: its private-inference figure "
                "scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of "
                "finance_aml.gbm's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since "
-               "F7b both of the page's encrypted paths run F7b's square network instead "
+               "then both of the page's encrypted paths run the AMLworld square network instead "
                "(references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row "
-               "CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until F7b the "
+               "CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the "
                "four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a "
                "night-hour flag and a first-seen-payee flag; no feature built from PaySim's balance columns). This "
                "student stays published, and the page re-scores it in plaintext with the other published models; the "
@@ -1282,7 +1282,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         hf_repo="qsh-finance-aml-mlp-large",
         eval_split=("the rows of finance_aml.gbm's sample, a draw from the held-out temporal test window, the last 30 percent of the "
                     "transactions in time order, enriched to 2 percent laundering, with the same 114 inputs"),
-        notes=("The finance page's non-linear model under encryption, the linear layers under CKKS and the ReLUs and argmax in garbled circuits. Trained on the fit window with class weights, "
+        notes=("A non-linear model the finance page runs under encryption beside its square network, the linear layers under CKKS and the ReLUs and argmax in garbled circuits. Trained on the fit window with class weights, "
                "distilled from IBM's Multi-PNA+EU run on the same windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation); "
                "scaling and seed chosen on the validation window, every seed's figure in the record. Its features see transactions up to the end of their batch of 2,048, as the Graph Feature Preprocessor paper processes them. "
                "Its teacher's family is `finance_aml.gnn`, IBM's Multi-PNA+EU trained here under IBM's protocol; the IBM tab runs that model's best seed on validation and draws this MLP against it."),
@@ -1343,8 +1343,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "scripts/train/ibm_multignn/project_split.patch for this project's windows) for IBM's 100 epochs, five seeds. "
             "The kept epoch is IBM's own rule and the exported seed is the one with the best logged validation F1. IBM's "
             "loop never calls model.eval(), so a checkpoint it saves carries BatchNorm statistics last set by the test "
-            "pass; the exported one has them recomputed on the fit window (precise_bn.py, the owner's choice of "
-            "2026-11-16), and its figures are scored in eval mode at the threshold tuned on validation. The page runs it "
+            "pass; the exported one has them recomputed on the fit window (precise_bn.py), and its figures are scored in "
+            "eval mode at the threshold tuned on validation. The page runs it "
             "in plaintext: onnxruntime-web scores its 16 held-out transfers with the neighbourhood IBM's loader sampled "
             "for them, and nothing of it runs under encryption. IBM's protocol reads each window's whole graph, so a "
             "transfer's neighbourhood can include later transfers, which the tab counts; its causal twin is "
@@ -1381,12 +1381,12 @@ _SPECS: tuple[ModelSpec, ...] = (
                     "split where it spans more than 17 minutes"),
         notes=(
             "IBM's Multi-PNA+EU under the causal protocol (scripts/train/ibm_multignn/causal.patch on top of the split "
-            "patch, the owner's choices of 2026-11-15): each mini-batch is one batch of 2,048 transfers in time order, split "
+            "patch): each mini-batch is one batch of 2,048 transfers in time order, split "
             "where it spans more than 17 minutes, sampled with IBM's shared sampler, with every sampled transfer later than "
             "that batch dropped, and every window scaled by the fit window's statistics. Scaled that way, IBM's absolute "
             "timestamp input lay outside every value training saw on the test window, so this model reads in its place "
             "each transfer's time before the end of its batch over the fit window's span, clipped to [-1, 0] "
-            "(QSH_CAUSAL_TIME=lag, the owner's choice of 2026-11-16); the input set to zero (drop) was trained the same "
+            "(QSH_CAUSAL_TIME=lag); the input set to zero (drop) was trained the same "
             "way, and lag has the better mean logged validation F1 over five seeds each. Trained with early stopping after "
             "20 epochs without a better validation F1 and four loader processes; the kept epoch is IBM's rule and the "
             "exported seed the best logged validation F1 of lag's five. Nothing it reads lies past the horizon the page's "

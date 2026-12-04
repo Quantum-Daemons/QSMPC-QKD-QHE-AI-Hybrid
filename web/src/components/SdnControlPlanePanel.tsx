@@ -165,7 +165,7 @@ export default function SdnControlPlanePanel({
               <tr><td>channel time of the key block</td><td>{topo.channel_seconds == null ? (topo.source_rate_hz == null ? "not yet run" : "n/a")
                 : topo.channel_seconds >= 1 ? `${topo.channel_seconds.toFixed(1)} s` : `${(topo.channel_seconds * 1e3).toFixed(3)} ms`}</td><td>{usecase === "satellite_comms"
                 ? <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate - one pass by default (Round 79), so the key budget below, the block&apos;s finite key, is spent over the pass&apos;s link time</>
-                : <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate (Round 80), so the key budget below, the block&apos;s finite key, is spent over the block&apos;s link time</>}.
+                : <>the run&apos;s <code>channel_time_s</code>: the key block&apos;s pulses divided by that rate, so the key budget below, the block&apos;s finite key, is spent over the block&apos;s link time</>}.
                 {" "}The sampled run&apos;s own pulses take <code>run_channel_time_s</code>, a different and shorter time</td></tr>
               <tr><td>the key block&apos;s average rate</td><td>{blockRate == null ? (topo.source_rate_hz == null ? "not yet run" : "n/a")
                 : <b>{Math.round(blockRate).toLocaleString()} bit/s</b>}</td><td>{decoyStates?.startsWith("none")

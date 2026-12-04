@@ -64,8 +64,11 @@ const signed = (x: number) => (x >= 0 ? `+${x.toFixed(4)}` : x.toFixed(4));
 /** This run's re-scoring of the model, NAMING its metric: a sample is scored on the metric it was published with, which
  *  need not be the row's (BreastMNIST's samples record accuracy beside an AUC row), and an unnamed 0.8590 beside a
  *  published AUC of 0.901 reads as the AUC (seen on the deployed medical page, 2026-11-13). */
-function thisRunOf(v: VerificationSummary | undefined, rowMetric: string): string {
-  if (!v) return "not run in this tab";
+function thisRunOf(v: VerificationSummary | undefined, rowMetric: string, graph = true): string {
+  // A model with no ONNX graph for the browser (its weights run in the page's own MPC or CKKS path, or it is not on the
+  // Hub) has nothing for this column to re-score: "not run in this tab" read as if finance's compact GNN had not run,
+  // while the MPC stage had just run it (the content review of 2026-12-04).
+  if (!v) return graph ? "not run in this tab" : "no ONNX graph to re-score here";
   if (v.outcome === "PASS" || v.outcome === "FAIL") {
     const other = v.metric && v.metric !== rowMetric ? ", not this row's metric" : "";
     return `${v.outcome}: ${v.metric ?? "metric"} ${f4(v.score!)} on ${v.n} rows of its sample (${v.split ?? "split not declared"}), `
@@ -75,12 +78,27 @@ function thisRunOf(v: VerificationSummary | undefined, rowMetric: string): strin
   return `could not run: ${v.error ?? "unknown"}`;
 }
 
+/** A model's recorded figure on its own metric: the record's key for it, or, for a distilled student, `student_metric`
+ *  when the record names the same metric in `metric_name`. Reading only the first called finance's and satellite's
+ *  students "not measured here" beside a recorded 0.3088 and 0.9398 (the content review of 2026-12-04). */
+export function recordedMetric(m: Pick<ModelSpec, "achieved" | "metric">): number | null {
+  const a = (m.achieved ?? {}) as Record<string, unknown>;
+  const name = m.metric?.name ?? "";
+  if (typeof a[name] === "number") return a[name] as number;
+  if (name && a.metric_name === name && typeof a.student_metric === "number") return a.student_metric as number;
+  return null;
+}
+
+/** Whether the browser re-scores this model from an ONNX graph: the condition `browserModels` (onnxInference.ts) uses. */
+const hasBrowserGraph = (m: ModelSpec): boolean => !!m.hf_repo_id && !!m.hf_revision
+  && (m.artifacts ?? []).some((a) => a.fmt === "onnx" && (a.serves === "browser" || a.serves === "both"));
+
 /** One row per registry model on the page. */
 export function modelRows(models: ModelSpec[], verifications: VerificationSummary[] | undefined): ComparisonRow[] {
   return models.map((m) => {
     const published = m.metric?.baseline;
     const name = m.metric?.name ?? "";
-    const offlineValue = typeof m.achieved?.[name] === "number" ? (m.achieved![name] as number) : null;
+    const offlineValue = recordedMetric(m);
     const rel = MODEL_RELATION[m.key];
     const v = verifications?.find((x) => x.modelKey === m.key);
     const base = {
@@ -89,7 +107,7 @@ export function modelRows(models: ModelSpec[], verifications: VerificationSummar
       source: m.metric?.baseline_source ? m.metric.baseline_source.split(". ")[0] : "-",
       published: published == null ? "none" : f4(published),
       offline: offlineValue == null ? "not measured here" : f4(offlineValue),
-      thisRun: thisRunOf(v, name),
+      thisRun: thisRunOf(v, name, hasBrowserGraph(m)),
     };
     if (published == null) {
       return { ...base, verdict: "not comparable" as Verdict, why: m.metric?.baseline_source || "no published figure" };
@@ -180,7 +198,7 @@ export const QCNN_REFERENCES: Record<string, { source: string; published: string
     why: "A hybrid network with a variational quantum layer, not a QCNN, trained federated: the F1 averaged over six "
       + "settings (its text beside Table I), with its classical baseline at 0.9170. The data are PaySim by the paper's "
       + "footnote link, with its split, fraud rate and any rebalancing not reported, and this page's circuit reads "
-      + "AMLworld since Round 86's batch 6, another corpus at another rate, so the figure cannot stand beside its held-out F1",
+      + "AMLworld since 2026-11-26, another corpus at another rate, so the figure cannot stand beside its held-out F1",
   }],
   medical_fl: [{
     source: "Xiang et al., Sci. Rep. 14:24699 (2024), doi:10.1038/s41598-024-74778-7",

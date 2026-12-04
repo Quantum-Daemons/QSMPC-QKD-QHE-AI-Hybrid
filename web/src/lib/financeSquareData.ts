@@ -50,6 +50,6 @@ export function squareSpec(net: FinanceSquare) {
 
 /** The label the figure and the logs use. */
 export function squareLabel(net: FinanceSquare): string {
-  return `F7b's ${SQUARE_PARAMS(net).toLocaleString("en-US")}-parameter square network (CKKS end to end)`;
+  return `the ${SQUARE_PARAMS(net).toLocaleString("en-US")}-parameter AMLworld square network (CKKS end to end)`;
 }
 

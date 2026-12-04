@@ -48,7 +48,8 @@ MARIMO_RUFF = {"0.25.2": "0.15.18", "0.26.0": "0.15.18", "0.26.1": "0.15.18"}  #
 #: The Pyodide core moves only with marimo's: marimo bundles Pyodide's loader (`"pyodide": "314.0.0"` in frontend/package.json,
 #: still at 0.26.1, read at its tag on 2026-12-04) and calls loadPyodide without turning off `checkAPIVersion`, which is on by
 #: default and throws "Pyodide version does not match" for any other core. Pyodide 314.0.8 (2026-11-13) waits for a marimo
-#: that pins it.
+#: that pins it. --refresh records the version marimo's frontend/package.json pins at its tag, and --check fails when
+#: this pin differs from it (2026-12-04, after a bump to 314.0.8 was chosen and could not have run).
 PYODIDE = "v314.0.0"
 BASE = f"https://cdn.jsdelivr.net/pyodide/{PYODIDE}/full/"
 CORE = ("pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip")
@@ -115,8 +116,13 @@ def refresh() -> int:
         local = origin.rsplit("/", 1)[-1]
         sources[local] = {"url": origin if origin.startswith("http") else BASE + origin, "sha256": package["sha256"]}
         package["file_name"] = local
+    frontend = json.loads(_fetch(f"https://raw.githubusercontent.com/marimo-team/marimo/{version}/frontend/package.json"))
+    bundled = re.sub(r"^[^0-9]*", "", frontend.get("dependencies", {}).get("pyodide", ""))
     LOCK.write_text(json.dumps({"info": full["info"], "packages": dict(sorted(keep.items()))}, indent=1, sort_keys=True) + "\n")
-    SOURCES.write_text(json.dumps({"marimo": version, "pyodide": PYODIDE, "files": dict(sorted(sources.items()))}, indent=1) + "\n")
+    SOURCES.write_text(json.dumps({"marimo": version, "pyodide": PYODIDE, "marimo_bundles_pyodide": bundled,
+                                   "files": dict(sorted(sources.items()))}, indent=1) + "\n")
+    if f"v{bundled}" != PYODIDE:
+        print(f"marimo {version} bundles Pyodide's {bundled} loader and this script asks for {PYODIDE}: --check will fail")
     print(f"recorded {len(sources)} files for marimo {version} and Pyodide {PYODIDE}")
     return 0
 
@@ -130,6 +136,12 @@ def check() -> list[str]:
         problems.append(f"the record is for marimo {sources['marimo']} and requirements.lock pins {_marimo_version()}")
     if sources["pyodide"] != PYODIDE:
         problems.append(f"the record is for Pyodide {sources['pyodide']} and this script asks for {PYODIDE}")
+    bundled = sources.get("marimo_bundles_pyodide")
+    if not bundled:
+        problems.append("the record does not say which Pyodide loader marimo bundles: run --refresh")
+    elif f"v{bundled}" != PYODIDE:
+        problems.append(f"marimo {sources['marimo']} bundles Pyodide's {bundled} loader, which refuses another core "
+                        f"(checkAPIVersion), and this script asks for {PYODIDE}")
     written = re.search(r'__generated_with = "([0-9.]+)"', NOTEBOOK.read_text())
     if not written or written.group(1) != _marimo_version():
         problems.append("the notebook's __generated_with does not match the pinned marimo")

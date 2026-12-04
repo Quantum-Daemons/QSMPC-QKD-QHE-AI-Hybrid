@@ -263,6 +263,9 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
   const noFlipPossible = plot.smallestMargin != null && typeof plot.maxAbsError === "number"
     && plot.smallestMargin > factor * plot.maxAbsError;
   const medianBits = bitsOf(plot.medianAbsError), worstBits = bitsOf(plot.maxAbsError ?? worst);
+  const scoresEncrypted = plot.noisyScores ?? plot.rows * plot.classes;
+  // The plotted points are differences of two encrypted class scores (see the caption's comment below).
+  const pointsAreDifferences = logit && typeof plot.maxAbsError === "number" && scoresEncrypted >= 2 * plot.rows;
   return (
     <figure className="chart-figure">
       {/* A strip of the numbers the caption below qualifies, for a reader scanning the page. The
@@ -313,7 +316,7 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
           : <>Both axes are the score of the class the encrypted model ranks first; the diagonal is
               exact agreement.</>}{" "}
         Top-1 mismatches: <strong>{mismatches}</strong> of {plot.rows}.{" "}
-        {plot.workNote != null ? <>{plot.workNote}</> : plot.ciphertexts != null && plot.ciphertexts > 1 ? (
+        {plot.workNote != null ? <>{sentence(plot.workNote)}</> : plot.ciphertexts != null && plot.ciphertexts > 1 ? (
           <>
             The rows travelled in <strong>{plot.ciphertexts} ciphertexts</strong> of up to{" "}
             {plot.rowsPerCiphertext ?? "?"} rows each{typeof plot.fheMs === "number"
@@ -373,13 +376,22 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
             read "across all 16384 class scores" on finance, whose one-logit student gets a zero class-0
             row that is returned as its bias and never encrypted (`realData.ts`, `clientFHE.ts`); so it
             doubled the count and promised unplotted scores that do not exist. */}
+        {/* NOT A SUPERSET WHEN THE POINTS ARE DIFFERENCES (2026-12-04). Where both class scores of a row went through CKKS
+            and the figure plots their difference (the square networks' logit, class 1 minus class 0), a plotted point
+            is made of two encrypted scores, not one of them, so its deviation can reach twice theirs: finance read
+            "among the 8192 plotted scores: 3.05e-6; across all 16384 ..., including the ones this figure does not
+            plot: 1.72e-6", a "superset" with the smaller maximum. */}
         {typeof plot.maxAbsError === "number" ? (
-          (plot.noisyScores ?? plot.rows * plot.classes) > plot.rows
-            ? <>; across all {plot.noisyScores ?? plot.rows * plot.classes} encrypted class scores, including the
-                ones this figure does not plot: {exp2(plot.maxAbsError)}</>
-            : <>; that is every score CKKS evaluated here</>
+          pointsAreDifferences
+            ? <>; each plotted point is the difference of two of the {scoresEncrypted} encrypted class scores, whose
+                worst deviation is {exp2(plot.maxAbsError)}{worstBits != null ? <> (about {worstBits} bits)</> : null},
+                so a point can deviate by up to twice that</>
+            : scoresEncrypted > plot.rows
+              ? <>; across all {scoresEncrypted} encrypted class scores, including the ones this figure does not plot:{" "}
+                  {exp2(plot.maxAbsError)}</>
+              : <>; that is every score CKKS evaluated here</>
         ) : null}
-        {worstBits != null ? <> (about {worstBits} bits)</> : null}.
+        {worstBits != null && !pointsAreDifferences ? <> (about {worstBits} bits)</> : null}.
         {plot.medianAbsError != null ? (
           <> Median over the {plot.noisyScores ?? "encrypted"} class scores that went through CKKS:{" "}
             {exp2(plot.medianAbsError)}{medianBits != null ? <> (about {medianBits} bits)</> : null}.</>
@@ -420,7 +432,7 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
         {" "}For scale only: a 20-layer ResNet under RNS-CKKS, with bootstrapping and approximated ReLU,
         reported 98.43% identical results to its plaintext model on CIFAR-10 (Lee et al., IEEE Access 10,
         30039-30054, 2022; the 2021 preprint, arXiv:2106.07229, reported 98.67%).{" "}
-        {plot.arithmeticNote != null ? <>{plot.arithmeticNote}</> : <>This model is one linear
+        {plot.arithmeticNote != null ? <>{sentence(plot.arithmeticNote)}</> : <>This model is one linear
         layer, two plaintext multiplications (the weights, then a 0/1 output mask) with no rescale, no
         bootstrapping and no approximated activation, so it does far less homomorphic arithmetic and should
         agree more often.</>} Neither figure ranks the other.

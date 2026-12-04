@@ -94,7 +94,7 @@ export default function MpcGnnPanel({ report }: { report: MpcGnnReport }) {
     <div className="card" style={{ marginTop: 14 }} id="mpc-gnn">
       <h3>The compact GNN under MPC <StageBadge kind="notional" /></h3>
       <p style={{ marginTop: 4 }}>
-        <code>{report.key}</code> on one held-out transaction of AMLworld&apos;s test window, index {report.rowIndex} of {report.rowCount}, labelled <b>{name(report.rowLabel)}</b>, and the {report.perDirection} most recent
+        <code>{report.key}</code> on one held-out transaction of AMLworld&apos;s test window, transfer {report.rowIndex + 1} of the {report.rowCount} (test-window row {report.testWindowRow.toLocaleString("en-US")}), labelled <b>{name(report.rowLabel)}</b>, and the {report.perDirection} most recent
         edges per direction at each of its two accounts. The client computes each slot from its own transactions and encrypts them. CKKS applies one shared map to every account at once and the server masks the result;
         garbled circuits apply the ReLUs; the sums over neighbours are done on shares, which costs no gates; and a 2PC argmax gives the class. No activation is in either party&apos;s hands.
       </p>

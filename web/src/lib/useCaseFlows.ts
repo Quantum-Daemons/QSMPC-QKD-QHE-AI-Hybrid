@@ -268,9 +268,9 @@ const HYBRID_INFERENCE: Step[] = [
   { stageId: "private_inference", kind: "mpc-bidir",
     // KiB: `mpc_comm_kb` is bytes / 1024.
     label: (m) => (Number(m["fhe_bench_scale"]) !== 1 && m["mpc_nonlinear_measured_ms"] != null
-      ? `MPC-non-linear · shares · ${f(m, "mpc_nonlinear_measured_ms")} ms · ${f(m, "mpc_comm_measured_kb")} KiB measured; `
+      ? `${mpcPart(m)} · shares · ${f(m, "mpc_nonlinear_measured_ms")} ms · ${f(m, "mpc_comm_measured_kb")} KiB measured; `
         + `${f(m, "mpc_nonlinear_ms")} ms · ${f(m, "mpc_comm_kb")} KiB at x${f(m, "fhe_bench_scale")} cost-model scale`
-      : `MPC-non-linear · shares · ${f(m, "mpc_nonlinear_ms")} ms · ${f(m, "mpc_comm_kb")} KiB`
+      : `${mpcPart(m)} · shares · ${f(m, "mpc_nonlinear_ms")} ms · ${f(m, "mpc_comm_kb")} KiB`
         + (Number(m["fhe_bench_scale"]) !== 1 ? `, both at x${f(m, "fhe_bench_scale")} cost-model scale` : ", measured"))
       + (m["fhe_encrypted_student_ms"] != null ? " · the Wisconsin regression's argmax" : "") },
 ];
@@ -395,6 +395,8 @@ const FEDERATED_STEP: Step = {
  *  OPRF and each pair of clients agrees its own mask seed by X25519. */
 // "over a network under the session key" until Round 86, which read as if every lane were sealed. Only
 // the PSI's messages are (PSI_HOLDS says so); the handshake, the federated updates and the signature are not.
+/** The MPC half's name: the browser's run records that only its argmax runs as MPC (`mpc_part`); the server's does not. */
+const mpcPart = (m: Record<string, unknown>) => (m["mpc_part"] === "argmax" ? "MPC argmax" : "MPC-non-linear");
 const overWan = (who: string, what: string) => () =>
   `${who} would meet over a network; here they are parts of this tab. ${what}`;
 // Side A is the OPRF client and side B the server in both specs that use it (oprfPsi.ts), so the

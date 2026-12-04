@@ -373,8 +373,8 @@ def finance() -> dict:
                       f"{factor:.0f}x, to {100 * s_pos / s_n:.1f} percent ({s_pos:,} of {s_n:,}), "
                       f"against {100 * win_rate:.2f} percent in that window ({win_pos:,} of "
                       f"{win_n:,}), so the AUC-PR, base rate and lift below are measured on the "
-                      "enriched rows. The private-inference card encrypts the student on exactly "
-                      "these rows. " + finance_tail_sentence(_finance_tail()),
+                      "enriched rows. The private-inference card encrypts the square network that "
+                      "replaced the linear student on exactly these rows. " + finance_tail_sentence(_finance_tail()),
         # The two prevalences behind that sentence, as numbers, with where the window's comes from.
         "enrichment": {
             "sample_positives": s_pos, "sample_rows": s_n, "sample_rate": _round(s_pos / s_n),
@@ -409,10 +409,13 @@ def finance() -> dict:
             "the same out-of-fold scores, with each laundering row weighted "
             f"{win_pos:,}/{s_pos:,} and each legitimate row {win_n - win_pos:,}/{s_n - s_pos:,} "
             "(the inverse of each class's sampling fraction), so the precision is the window's"),
+        # Both lifts from the rounded figures this payload ships and to two decimals, as the chart's caption computes
+        # its lift from `separability_auc_pr` and `base_rate`: the page read "a 6.34x lift" in the caption and "a lift
+        # of 6.3x" in this note (the content review of 2026-12-04).
         "note": f"AUC-PR {sep} ({SEPARABILITY_ESTIMATOR}) against a {base} base rate is a lift "
-                f"of {sep / max(base, 1e-12):.1f}x on these enriched rows, and still a LOW number. "
+                f"of {sep / max(base, 1e-12):.2f}x on these enriched rows, and still a LOW number. "
                 f"Re-weighted to the window's own {_round(win_rate)} rate, the same scores give "
-                f"AUC-PR {_round(sep_win)}, a lift of {sep_win / win_rate:.1f}x; AUC-PR and its "
+                f"AUC-PR {_round(sep_win)}, a lift of {_round(sep_win) / _round(win_rate):.2f}x; AUC-PR and its "
                 "lift both move with prevalence, so the two pairs are different figures, not one "
                 "corrected. "
                 "That is the honest picture - two features do not solve AML, and a projection that "

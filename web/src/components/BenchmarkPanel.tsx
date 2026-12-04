@@ -45,6 +45,8 @@ export default function BenchmarkPanel(
   const ratioData = rows.filter((r) => ctpt(r) != null)
     .map((r) => ({ name: r.path, ratio: ctpt(r), path: r.path }));
   const latData = rows.map((r) => ({ name: r.path, latency: r.latency_ms, path: r.path }));
+  // The browser's MPC-FHE row points at the private-inference figure, which counts the agreement over every held-out row
+  // the page encrypts (8,192 on finance); its bare dash read as "not measured" beside that figure (2026-12-04).
   // THE "accuracy" FIELD IS AGREEMENT, and the column says so. No browser row fills it (`accuracy:
   // null` on every row clientCompute.ts assembles). The full deployment's MPC-FHE row fills it in
   // `classical_mpc_fhe.run_hybrid` as `correct / n`, where `correct` counts
@@ -59,9 +61,12 @@ export default function BenchmarkPanel(
   };
   // hybrid split — the MPC-FHE row carries the linear-FHE vs non-linear-MPC breakdown
   const split = rows.find((r) => r.fhe_linear_ms != null && r.mpc_nonlinear_ms != null);
+  // In the browser (Polytune) only the argmax runs as MPC, and on finance the square runs under CKKS with the layers;
+  // the bars said "non-linear → MPC" there (2026-12-04). The server's split keeps its names.
+  const argmaxOnly = /Polytune/.test(split?.backend ?? "");
   const splitData = split
-    ? [{ name: "linear → FHE", ms: split.fhe_linear_ms, kind: "fhe" },
-       { name: "non-linear → MPC", ms: split.mpc_nonlinear_ms, kind: "mpc" }]
+    ? [{ name: argmaxOnly ? "layers → FHE" : "linear → FHE", ms: split.fhe_linear_ms, kind: "fhe" },
+       { name: argmaxOnly ? "argmax → MPC" : "non-linear → MPC", ms: split.mpc_nonlinear_ms, kind: "mpc" }]
     : [];
 
   return (
@@ -158,11 +163,13 @@ export default function BenchmarkPanel(
               <div className="card">
                 <h3>CKKS ciphertext / plaintext size, this configuration (log)</h3>
                 {/* Only the CKKS row is plotted. Its ratio is ciphertext bytes / (inputs x 8 bytes), so it
-                    measures SLOT UTILISATION: the same N = 8192 ciphertext is about 12x against 4,096
-                    packed values and about 1,500x against 33 (Cheon, Kim, Kim, Song, ASIACRYPT 2017). The
+                    measures SLOT UTILISATION: an N = 8192 ciphertext is about 12x against 4,096 packed values
+                    with three data primes, 16x with four (A2), and about 1,500x against 33 (Cheon, Kim, Kim, Song,
+                    ASIACRYPT 2017); a model that sends one ciphertext a feature counts them all. The
                     quantum row is left out because a quantum ciphertext has no byte size. */}
                 <p className="muted" style={{ fontSize: 12, margin: "0 0 6px" }}>
-                  Depends on how many of the 4,096 slots are used (about 12x when all are filled). The quantum
+                  Depends on how many of the 4,096 slots are used (about 12x to 16x when all are filled, with three
+                  or four data primes). The quantum
                   row is not plotted: a quantum ciphertext has no size in bytes.
                 </p>
                 <ChartReadout hint={HINT_KEYBOARD}>
@@ -243,16 +250,21 @@ export default function BenchmarkPanel(
               {split.model_arch && (
                 <p style={{ fontSize: 12, margin: "4px 0 2px" }}>
                   Model: <b>{split.model_arch}</b>
-                  {split.model_params != null ? <span className="muted"> · {split.model_params.toLocaleString()} params</span> : null}
+                  {/* Not when the label already gives the count (the encrypted model's cost row does, for the results
+                      table): "(14,978 params); ... · 14,978 params" read on the finance page (2026-12-04). en-US, as the
+                      label is, so a German browser does not print "14.978". */}
+                  {split.model_params != null && !split.model_arch.includes(`${split.model_params.toLocaleString("en-US")} params`)
+                    ? <span className="muted"> · {split.model_params.toLocaleString("en-US")} params</span> : null}
                 </p>
               )}
               <p className="muted" style={{ fontSize: 12, margin: "2px 0 10px" }}>
                 The model&apos;s layers run under CKKS/FHE{split.device === "gpu" ? " (GPU)" : ""}: linear layers (matmul/conv),
-                and on finance the square network&apos;s square as well, since F7b. On the
-                server, ReLU and argmax run under MPyC secret sharing; in the browser only the argmax runs as
+                and on finance the square network&apos;s square as well, since 2026-11-25. On the
+                server, ReLU and argmax run under MPyC secret sharing; in the browser this path sends only the argmax to
                 a <code>Polytune</code> garbled-circuit 2PC, and the medical student&apos;s ReLU and pooling run in the
                 clear in the client after each layer is decrypted (MPyC is pure Python and is not in the
-                bundle); the medical page's own card, &quot;The CNN student under MPC&quot;, runs them in garbled circuits on one held-out image. {split.backend}.
+                bundle). Cards of their own run ReLUs in garbled circuits too, on one held-out example each: finance&apos;s
+                MLP and compact GNN under MPC, and the medical page&apos;s &quot;The CNN student under MPC&quot;. {split.backend}.
               </p>
               <div className="grid cols-2">
                 <ChartReadout hint={HINT_KEYBOARD}>
@@ -273,7 +285,7 @@ export default function BenchmarkPanel(
                       ? <span className="small muted"> (the encrypted CNN student {split.fhe_student_ms} ms, the bundled Wisconsin
                           regression {Math.round((split.fhe_linear_ms - split.fhe_student_ms) * 100) / 100} ms)</span>
                       : null}</div>
-                  <div><span style={{ color: MPC_COLOR }}>■</span> MPC-non-linear: <b>{split.mpc_nonlinear_ms} ms</b></div>
+                  <div><span style={{ color: MPC_COLOR }}>■</span> {argmaxOnly ? "MPC, the argmax" : "MPC-non-linear"}: <b>{split.mpc_nonlinear_ms} ms</b></div>
                   <div className="muted">MPC communication: <b>{split.mpc_comm_kb ?? "-"} KiB</b></div>
                   <div className="muted">total: <b>{split.latency_ms} ms</b>{split.fhe_student_ms != null
                     ? <> for both encrypted models and the regression&apos;s 2PC argmax, not one inference</> : <> / inference</>}</div>
@@ -345,7 +357,8 @@ export default function BenchmarkPanel(
                       <td style={{ color: FHE_COLOR }}>{r.fhe_linear_ms ?? "—"}</td>
                       <td style={{ color: MPC_COLOR }}>{r.mpc_nonlinear_ms ?? "—"}</td>
                       <td>{r.mpc_comm_kb ?? "—"}</td>
-                      <td>{agreement(r) ?? "—"}</td><td>{ctpt(r) ?? "—"}</td>
+                      <td>{agreement(r) ?? (r.path === "MPC-FHE" && /Polytune/.test(r.backend ?? "")
+                        ? "in the private-inference figure" : "—")}</td><td>{ctpt(r) ?? "—"}</td>
                       <td style={{ fontSize: 12 }}>{r.security_model}</td>
                     </tr>
                   ))}

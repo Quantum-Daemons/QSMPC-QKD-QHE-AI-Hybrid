@@ -6,8 +6,10 @@
 //   node scripts/live_walk.mjs https://<public name>      the deployed site, after a deploy
 //
 // What it does, page by page (the pages, use cases and buttons come from scripts/walk_targets.mjs):
-//   * each use case: the run to its last stage, the event log (lines, PASS, any FAIL), the metrics table (no empty or
-//     not-a-number value), every published model's re-score, then each button that appears after a run, pressed and
+//   * each use case: the run to its last stage, the event log (lines, PASS, any FAIL, and any published model that did
+//     not run, which has no FAIL to read: on 2026-12-04 the finance sample's download broke off and the walk passed),
+//     the metrics table (no empty or not-a-number value), every published model's re-score, then each button that
+//     appears after a run, pressed and
 //     waited for until its label comes back, with the lines it added read for FAIL, NaN and alerts; then every other
 //     button that runs or loads something (the rule in walk_targets.mjs that the CSP walk uses), on every tab, the same way;
 //   * the trained QCNN under CKKS where the page offers it: the class from the decrypted readout must match the circuit
@@ -20,19 +22,27 @@
 //   * all along: console errors and uncaught exceptions of the page and its workers, CSP violations, and every request:
 //     a request other than GET or HEAD fails, as does a host other than the site, the Hub and its CDN during a run.
 // A value that reads NaN, undefined, Infinity or [object Object] anywhere fails. WALK_ONLY=finance_aml,/validations walks
-// only those; WALK_OUT=<file> writes the full report as JSON. It names no host: the site is its first argument.
+// only those; WALK_OUT=<file> writes the full report as JSON. WALK_TEXT_DIR=<dir> writes, for each page, the text a
+// reader sees once the walk has opened every section, then each tab's panel, to <dir>/<page>.txt: the copy a content
+// review reads (2026-12-04). It names no host: the site is its first argument.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ACTION_SKIP, ACTION_START, ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTHER_PAGES, QCNN_CKKS, USE_CASES, VALIDATIONS }
   from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
+// The QRNG stream's buttons, a health test's trip as its table prints it, and the card's line under the table once a
+// test has failed with no fault injected (components/QrngHealthLive.tsx: an injected fault adds ', with the fault').
+const STREAM_START = "Start the stream", STREAM_AGAIN = "Start again";
+const HEALTH_TRIP = /^(Repetition count|Adaptive proportion)\b.*\bFAILED at sample [\d,]+$/;
+const TRIPPED_UNFAULTED = /^[\d,]+ samples, [\d.]+% ones\. A failed test takes the source offline/;
 const SITE_HOST = new URL(BASE).host;
 const CHROME = process.env.CHROME ?? "google-chrome";
 const PORT = Number(process.env.CDP_PORT ?? 9358);
 const ONLY = process.env.WALK_ONLY ? process.env.WALK_ONLY.split(",") : null;
+const TEXT_DIR = process.env.WALK_TEXT_DIR || null;
 const wanted = (key) => !ONLY || ONLY.includes(key) || ONLY.includes(`/usecase/${key}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -63,7 +73,8 @@ const HELPERS = `window.__walk = (() => {
   const log = () => {
     const lines = [...document.querySelectorAll(".log .log-line")].map((l) => l.textContent);
     return { lines: lines.length, pass: lines.filter((l) => /\\bPASS\\b/.test(l)).length,
-             fail: lines.filter((l) => /\\bFAIL\\b/.test(l)).map((l) => l.slice(0, 160)).slice(0, 4) };
+             fail: lines.filter((l) => /\\bFAIL\\b/.test(l)).map((l) => l.slice(0, 160)).slice(0, 4),
+             notRun: lines.filter((l) => /did NOT run here/.test(l)).map((l) => l.slice(0, 200)).slice(0, 4) };
   };
   const metrics = () => {
     const card = [...document.querySelectorAll(".card")].find((c) => c.querySelector("h3")?.textContent.trim() === "Metrics");
@@ -151,14 +162,15 @@ const HELPERS = `window.__walk = (() => {
     return { steps, bad: [...bad].slice(0, 6), charts: charts(main()) };
   };
   // Each tab in turn: its own panel (aria-controls) read, its charts' readouts read.
-  const tabs = async () => {
+  const tabs = async (withText = false) => {
     const out = [];
     const n = document.querySelectorAll("[role=tab]").length;
     for (let i = 0; i < n; i++) {
       const t = document.querySelectorAll("[role=tab]")[i];
       t.click(); await sleep(1300);
       const panel = document.getElementById(t.getAttribute("aria-controls") || "") || main();
-      out.push({ tab: t.textContent.trim().slice(0, 48), ...scan(panel), readouts: await readouts(panel) });
+      out.push({ tab: t.textContent.trim().slice(0, 48), ...scan(panel), readouts: await readouts(panel),
+        ...(withText ? { text: panel.innerText } : {}) });
     }
     return out;
   };
@@ -377,7 +389,7 @@ try {
     const path = where.path;
     if (tabs) {
       at(path, "reading its tabs");
-      rec.tabs = await ev("window.__walk.tabs()");
+      rec.tabs = await ev(`window.__walk.tabs(${TEXT_DIR ? "true" : "false"})`);
       for (const t of rec.tabs) {
         for (const l of t.bad) rec.problems.push(`tab "${t.tab}": ${l}`);
         for (const l of [...t.charts.badTicks, ...t.tables.badCells, ...t.readouts.bad]) rec.problems.push(`tab "${t.tab}": a value reads ${l}`);
@@ -395,6 +407,14 @@ try {
     at(path, "scanning its text");
     rec.scan = await ev("window.__walk.scan()");
     for (const l of [...rec.scan.bad, ...rec.scan.charts.badTicks, ...rec.scan.tables.badCells]) rec.problems.push(`on the page: ${l}`);
+    if (TEXT_DIR) {
+      // The page with every section open, then each tab's panel: what a content review reads (2026-12-04).
+      const body = await ev("document.body.innerText");
+      const parts = [`# ${path}\n\n${body}`];
+      for (const t of rec.tabs ?? []) { parts.push(`\n\n## tab: ${t.tab}\n\n${t.text ?? ""}`); delete t.text; }
+      mkdirSync(TEXT_DIR, { recursive: true });
+      writeFileSync(join(TEXT_DIR, `${path.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "root"}.txt`), parts.join(""));
+    }
     const c = rec.scroll.charts;
     rec.notes.push(`${rec.tabs?.length ?? 0} tabs, ${rec.sections.details + rec.sections.toggles} sections opened, ${rec.scroll.steps} scroll steps, `
       + `${c.recharts} recharts (${c.emptyRecharts} on screen with nothing drawn), ${c.svg} svg, ${c.canvas} canvas, ${rec.scan.tables.tables} tables, `
@@ -426,6 +446,7 @@ try {
     if (rec.run.error || !rec.run.done) rec.problems.push(`the run did not finish: ${rec.run.error ?? rec.run.stages}`);
     rec.log = await ev("window.__walk.log()");
     for (const l of rec.log.fail) rec.problems.push(`log: ${l}`);
+    for (const l of rec.log.notRun) rec.problems.push(`a published model did not run: ${l}`);
     if (!rec.log.lines) rec.problems.push("the event log is empty after the run");
     rec.metrics = await ev("window.__walk.metrics()");
     if (!rec.metrics?.rows) rec.problems.push("no metrics after the run");
@@ -433,7 +454,18 @@ try {
     rec.actions = [];
     for (const label of MUST_PRESS[uc]) {
       at(path, `pressing "${label}"`);
-      const a = await ev(`window.__walk.press(${JSON.stringify(label)}, 900000)`);
+      let a = await ev(`window.__walk.press(${JSON.stringify(label)}, 900000)`);
+      // THE QRNG STREAM'S HEALTH TESTS ARE SET TO TRIP A WORKING SOURCE NOW AND THEN (2026-12-05). Their cutoffs give a
+      // false-alarm probability of 2^-20 a sample, so a fair coin run to the card's 2^20 samples trips the repetition
+      // count in roughly one run in sixteen, as the card itself says; the gate on 640b8c92 failed on one at sample
+      // 980,954. A trip on a fresh start, with no fault injected, is pressed once more ("Start again", a new working
+      // source) and is a problem only if it trips again, by chance about one walk in 250; the first trip is a note.
+      if (label === STREAM_START && !a.error && a.bad.some((l) => HEALTH_TRIP.test(l))
+          && a.bad.every((l) => HEALTH_TRIP.test(l) || TRIPPED_UNFAULTED.test(l))) {
+        rec.notes.push(`"${label}": a health test tripped on a working source (${a.bad[0].replace(/\s+/g, " ").slice(0, 120)}); `
+          + "pressed once more");
+        a = await ev(`window.__walk.press(${JSON.stringify(STREAM_AGAIN)}, 900000)`);
+      }
       rec.actions.push(a);
       if (a.error) rec.problems.push(`"${label}": ${a.error}`);
       else if (!a.finished) rec.problems.push(`"${label}" did not finish`);

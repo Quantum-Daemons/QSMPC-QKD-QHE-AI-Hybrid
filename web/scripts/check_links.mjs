@@ -15,6 +15,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { OTHER_PAGES, USE_CASES } from "./walk_targets.mjs";
+import net from "node:net";
+
+// Node tries each address of a host for 250 ms by default before the next (happy eyeballs), and a host that far away
+// fails them all: on 2026-12-04 the dataset repository in Geneva was listed unreachable from Japan twice while curl -4
+// read it at 200; with two seconds an attempt the same request connected. A slow first byte still has the 25 s below.
+net.setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
 const SITE_HOST = new URL(BASE).host;

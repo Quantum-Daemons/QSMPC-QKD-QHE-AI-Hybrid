@@ -74,10 +74,14 @@ export async function encryptedHeldOutAgreementSquare(held: HeldOutCorpus, net: 
     heldOut: true, fitNote: held.fitNote, split: held.split, corpus: held.corpus,
     modelKey: SQUARE_KEY, modelLabel: squareLabel(net), licence: held.licence,
     ciphertexts: r.blocks * net.n_in, rowsPerCiphertext: perCt, fheMs: r.totalMs, msPerCiphertext: null,
-    workNote: `${r.blocks} block(s) of up to ${perCt.toLocaleString("en-US")} rows, one row a slot: ${net.n_in} input `
-      + `ciphertexts and 2 output ciphertexts a block, in ${r.ranIn}, under ${SQUARE_SET} (N = ${p.N.toLocaleString("en-US")})`,
-    arithmeticNote: "a plaintext-weight product, a ciphertext square and a plaintext-weight product: depth 3, no rotation, "
-      + "no layer decrypted in between",
+    workNote: `The rows travelled in ${r.blocks} block(s) of up to ${perCt.toLocaleString("en-US")} rows, one row a slot: `
+      + `${net.n_in} input ciphertexts and 2 output ciphertexts a block, in ${r.ranIn}, under ${SQUARE_SET} (N = ${p.N.toLocaleString("en-US")}).`,
+    // Full sentences: the caption prints both as they are, between sentences (2026-12-04: "...(N = 8,192) None of these"
+    // and "...reported 98.67%). a plaintext-weight product, ... decrypted in between Neither figure ranks the other.").
+    arithmeticNote: "This model is a plaintext-weight product, a ciphertext square and a plaintext-weight product: depth 3, "
+      + "no rotation, no bootstrapping and no layer decrypted in between, with the square as the activation itself rather "
+      + "than an approximation of one, so it does far less homomorphic arithmetic than the ResNet and should agree more "
+      + "often.",
     medianAbsError, noisyScores: devs.length, smallestMargin, flipBoundFactor, scoreKind: "logit",
     classNames: held.classNames, plane: held.plane ? { x: held.plane.x, y: held.plane.y } : null,
     accuracy: { encrypted: acc(encCls), plaintext: acc(plainCls), majority: majorityBaseline },

@@ -12,6 +12,7 @@
 // cannot leave a sentence asserting the old order.
 import { useEffect, useState } from "react";
 import StageBadge from "./StageBadge";
+import DataCredit from "./DataCredit";
 
 interface Row {
   key: string; label: string; kind: string; test_ap: number; ap_ci95: [number, number];
@@ -111,7 +112,8 @@ export default function FinanceQcnnComparisonCard() {
         </table>
       </div>
       <p className="muted small" style={{ margin: "8px 0 0" }}>
-        Record: <code>{d.record}</code>. Data: {d.attribution} Licence <a href={d.licence_url} target="_blank" rel="noreferrer">{d.licence}</a>; {d.modifications}
+        Record: <code>{d.record}</code>. Data:{" "}
+        <DataCredit citation={d.attribution} licence={d.licence} url={d.licence_url} changes={d.modifications} />
       </p>
     </div>
   );

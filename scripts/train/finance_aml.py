@@ -725,8 +725,8 @@ def network_calibration(logits_val, y_val, logits_te, y_te, *, fitted_by: str, m
                   "tuned threshold is folded into the last layer's bias, so the operating point is $q = 0.5$"),
         raw_is=(f"the {model}'s own softmax probability. The folded threshold puts 0.5 at the operating point and the "
                 "class weights of its training raise it, so it is not a risk."),
-        why_tail=("and it is the method of the teacher's and the student's records, so the four finance records differ by "
-                  "the model and not by the map."), noun=model, platt=platt)}
+        why_tail=("and it is the method of the teacher's and the student's records, so the finance records that carry a "
+                  "Platt map differ by the model and not by the map."), noun=model, platt=platt)}
 
 
 def student_calibration(logit_val, y_val, logit_te, y_te, *, fitted_by: str, argument: str = _STUDENT_ARGUMENT,

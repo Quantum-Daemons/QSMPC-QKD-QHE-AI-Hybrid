@@ -94,3 +94,32 @@ def test_the_check_fails_on_the_conflation_it_exists_for() -> None:
     assert r.returncode == 1, f"the conflated fetch passed the check:\n{out}"
     for kind in ("a network error", "a timeout", "an HTTP 503", "a body altered in transit"):
         assert f"{kind}: the one-row run reported a failed request as the model shipping no sample" in out, out
+
+
+def test_the_check_fails_when_a_network_failure_is_not_asked_again() -> None:
+    """The seeded negative for the retry (Round 86, batch 29): the fetch with its second ask removed.
+
+    The walk of 2026-12-04 on the deployed site found the finance page's selected model not run because its sample's
+    download broke off part-way; the verification fetched the same file whole 2.6 s later. The fetch now asks once more
+    after a network failure. Without the second ask the check must fail on both network kinds, and only on those.
+    """
+    _require_browser_or_skip()
+    src = MODULE.read_text()
+    retry = ("      if (first.kind !== \"network\") return first;\n"
+             "      await new Promise((r) => setTimeout(r, SAMPLE_RETRY_PAUSE_MS));\n"
+             "      const second = await sampleOnce(url, expectedSha256);\n")
+    assert retry in src, "the second ask is not where this test removes it"
+    no_retry = "      const second = first;\n"
+    seeded = MODULE.with_name("zz_seeded_no_retry_onnxInference.ts")
+    try:
+        seeded.write_text(src.replace(retry, no_retry))
+        r = _run(seeded)
+    finally:
+        seeded.unlink(missing_ok=True)
+    out = r.stdout + r.stderr
+    assert r.returncode == 1, f"the fetch without its second ask passed the check:\n{out}"
+    for kind in ("a network error", "a download that breaks off"):
+        assert f"{kind}: 2 requests for two readers, where 4 were due" in out, out
+    assert "a break, then an answer" in out, out
+    for kind in ("a timeout", "an HTTP 503", "a body altered in transit"):
+        assert f"{kind}:" not in out, out
