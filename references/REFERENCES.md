@@ -1412,6 +1412,16 @@ standard prescribes adversarial stress testing of an integrated PQC+QKD+FHE+MPC 
 Four axes are defensible with published reference values; detector blinding as a QBER anomaly, the
 optical evaluation activities, and any aggregate stress score are declined with reasons.
 
+## CKKS ranges and overflow: a sampled maximum is not a bound (Round 86, batch 27)
+
+- Kern, Rovida, Teuber, Manino, Sinz, Leporati, "Encrypted Neural Networks without Overflows", arXiv:2605.23096 (v1
+  2026-05-21, revised 2026-12-04; read at its abstract that day). Shows that design ranges estimated by sampling leave a
+  CKKS network open to legitimate inputs crafted to exceed them (around 47 percent of benign inputs corrupted in its
+  CIFAR-10 example), and builds CKKS circuits that are overflow-free by formal verification, with certified bounds on
+  the output's difference from the network. Its overflow is an input leaving a polynomial approximation's range; the
+  one `scripts/certify_square_logit_bound.py` bounds is a value leaving what the modulus leaves after the last rescale,
+  and this project's square networks approximate nothing. Both are reasons to certify a range rather than sample it.
+
 ## CKKS / FHE security under decryption queries (IND-CPA-D / CPAD)
 
 Added Round 23, because the product returns decrypted inference results and the threat model was

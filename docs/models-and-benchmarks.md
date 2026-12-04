@@ -826,7 +826,9 @@ on the box (weak Lagrangian duality, whose best value is the Shor semidefinite b
 multipliers and stores them, and `tests/test_r86_square_logit_bound.py` checks each bound again from them, with each
 quadratic form against a forward pass of its network. The 3D student's 21,952 inputs are too many for that, so its bound
 is interval arithmetic, each squared convolution output bounded exactly from its 27 taps, and the sum of every term's
-absolute value bounds every partial sum the evaluator forms.
+absolute value bounds every partial sum the evaluator forms. A sampled maximum would not do: Kern et al.
+(arXiv:2605.23096, 2026) craft legitimate inputs that exceed a CKKS network's sampled ranges and verify ranges
+formally instead; their ranges are a polynomial approximation's, the one here the modulus's.
 
 | network | inputs | largest value any input can give | headroom used, A2 |
 |---|---|---|---|
