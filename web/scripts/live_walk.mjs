@@ -33,6 +33,11 @@ import { ACTION_SKIP, ACTION_START, ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTH
   from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
+// The QRNG stream's buttons, a health test's trip as its table prints it, and the card's line under the table once a
+// test has failed with no fault injected (components/QrngHealthLive.tsx: an injected fault adds ', with the fault').
+const STREAM_START = "Start the stream", STREAM_AGAIN = "Start again";
+const HEALTH_TRIP = /^(Repetition count|Adaptive proportion)\b.*\bFAILED at sample [\d,]+$/;
+const TRIPPED_UNFAULTED = /^[\d,]+ samples, [\d.]+% ones\. A failed test takes the source offline/;
 const SITE_HOST = new URL(BASE).host;
 const CHROME = process.env.CHROME ?? "google-chrome";
 const PORT = Number(process.env.CDP_PORT ?? 9358);
@@ -449,7 +454,18 @@ try {
     rec.actions = [];
     for (const label of MUST_PRESS[uc]) {
       at(path, `pressing "${label}"`);
-      const a = await ev(`window.__walk.press(${JSON.stringify(label)}, 900000)`);
+      let a = await ev(`window.__walk.press(${JSON.stringify(label)}, 900000)`);
+      // THE QRNG STREAM'S HEALTH TESTS ARE SET TO TRIP A WORKING SOURCE NOW AND THEN (2026-12-05). Their cutoffs give a
+      // false-alarm probability of 2^-20 a sample, so a fair coin run to the card's 2^20 samples trips the repetition
+      // count in roughly one run in sixteen, as the card itself says; the gate on 640b8c92 failed on one at sample
+      // 980,954. A trip on a fresh start, with no fault injected, is pressed once more ("Start again", a new working
+      // source) and is a problem only if it trips again, by chance about one walk in 250; the first trip is a note.
+      if (label === STREAM_START && !a.error && a.bad.some((l) => HEALTH_TRIP.test(l))
+          && a.bad.every((l) => HEALTH_TRIP.test(l) || TRIPPED_UNFAULTED.test(l))) {
+        rec.notes.push(`"${label}": a health test tripped on a working source (${a.bad[0].replace(/\s+/g, " ").slice(0, 120)}); `
+          + "pressed once more");
+        a = await ev(`window.__walk.press(${JSON.stringify(STREAM_AGAIN)}, 900000)`);
+      }
       rec.actions.push(a);
       if (a.error) rec.problems.push(`"${label}": ${a.error}`);
       else if (!a.finished) rec.problems.push(`"${label}" did not finish`);

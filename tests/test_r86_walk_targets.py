@@ -132,3 +132,18 @@ def test_the_live_walk_fails_on_a_published_model_that_did_not_run() -> None:
     compute = (WEB / "src" / "lib" / "clientCompute.ts").read_text()
     assert "did NOT run here: `" in compute, "the walk reads the page's own words for a model that did not run"
 
+
+def test_the_live_walk_presses_the_qrng_stream_again_after_a_chance_trip_and_only_then() -> None:
+    """2026-12-05: the gate on 640b8c92 failed because the QRNG stream's repetition count tripped at sample 980,954 on a
+    working source, which its cutoffs allow about once in sixteen runs of the card's 2^20 samples (the card says so).
+    The walk presses "Start again" once after such a trip, and only when every flagged line is the trip itself or the
+    card's unfaulted summary; a second trip is a problem."""
+    walk = (WEB / "scripts" / "live_walk.mjs").read_text()
+    card = (WEB / "src" / "components" / "QrngHealthLive.tsx").read_text()
+    assert '"Start the stream"' in card and '"Start again"' in card
+    assert "Repetition count: the current run" in card and "A failed test takes the source offline" in card
+    assert 'const STREAM_START = "Start the stream", STREAM_AGAIN = "Start again";' in walk
+    assert "a.bad.every((l) => HEALTH_TRIP.test(l) || TRIPPED_UNFAULTED.test(l))" in walk
+    assert walk.count("window.__walk.press(${JSON.stringify(STREAM_AGAIN)}, 900000)") == 1, "pressed again once, not in a loop"
+    assert ", with the fault" in card, "an injected fault names itself in the line the walk must not excuse"
+
