@@ -742,33 +742,62 @@ function sampleUrlFor(modelUrl: string): string {
   return modelUrl.replace(/\/onnx\/[^/]+$/, "/eval_sample.json");
 }
 
+/** One answer from the Hub, or a request or download that failed at the network: the kind that is asked once more. */
+type SampleAnswer = SampleFetch | { kind: "network"; reason: string };
+
+/** The pause before asking again after a network failure (Round 86, batch 29). */
+const SAMPLE_RETRY_PAUSE_MS = 1_000;
+
+async function sampleOnce(url: string, expectedSha256: string | undefined): Promise<SampleAnswer> {
+  const why = (e: unknown) => (e as Error)?.message ?? String(e);
+  const timedOut = (e: unknown) => (e as Error)?.name === "TimeoutError";
+  let res: Response;
+  try {
+    res = await fetch(url, { mode: "cors", signal: AbortSignal.timeout(HF_FETCH_TIMEOUT_MS) });
+  } catch (e) {
+    return timedOut(e)
+      ? { kind: "error", reason: `the Hugging Face Hub did not answer within ${HF_FETCH_TIMEOUT_MS / 1000} s` }
+      : { kind: "network", reason: `the request to the Hugging Face Hub failed: ${why(e)}` };
+  }
+  if (res.status === 404) return { kind: "absent" };   // the Hub's answer: none at this revision
+  if (!res.ok) return { kind: "error", reason: `the Hugging Face Hub answered HTTP ${res.status}` };
+  let bytes: ArrayBuffer;
+  try {
+    bytes = await res.arrayBuffer();
+  } catch (e) {
+    // The body, not the request: the Hub answered and the download stopped part-way (the walk of 2026-12-04 found the
+    // finance page's 11 MB sample cut off this way; the same file arrived whole 2.6 s later).
+    return timedOut(e)
+      ? { kind: "error", reason: `the download from the Hugging Face Hub did not finish within ${HF_FETCH_TIMEOUT_MS / 1000} s` }
+      : { kind: "network", reason: `the download from the Hugging Face Hub broke off: ${why(e)}` };
+  }
+  try {
+    await checkPinned(bytes, expectedSha256, "eval_sample.json");
+  } catch (e) {
+    return { kind: "error", reason: why(e) };
+  }
+  try {
+    return { kind: "ok", file: asJson<ModelInputFile>(bytes) };
+  } catch (e) {
+    return { kind: "error", reason: `the sample did not parse: ${why(e)}` };
+  }
+}
+
+/** The sample, asked once more after a pause when the request or its download failed at the network (Round 86, batch
+ *  29). Not after a timeout, which would double a 30 s wait, nor after an HTTP status or a body that fails its digest:
+ *  those are answers, and asking again would only repeat them. */
 function evalSample(modelUrl: string, expectedSha256: string | undefined): Promise<SampleFetch> {
   const url = sampleUrlFor(modelUrl);
   let hit = _sampleCache.get(url);
   if (!hit) {
     hit = (async (): Promise<SampleFetch> => {
-      let res: Response;
-      try {
-        res = await fetch(url, { mode: "cors", signal: AbortSignal.timeout(HF_FETCH_TIMEOUT_MS) });
-      } catch (e) {
-        return { kind: "error", reason: (e as Error)?.name === "TimeoutError"
-          ? `the Hugging Face Hub did not answer within ${HF_FETCH_TIMEOUT_MS / 1000} s`
-          : `the request to the Hugging Face Hub failed: ${(e as Error)?.message ?? String(e)}` };
-      }
-      if (res.status === 404) return { kind: "absent" };   // the Hub's answer: none at this revision
-      if (!res.ok) return { kind: "error", reason: `the Hugging Face Hub answered HTTP ${res.status}` };
-      let bytes: ArrayBuffer;
-      try {
-        bytes = await res.arrayBuffer();
-        await checkPinned(bytes, expectedSha256, "eval_sample.json");
-      } catch (e) {
-        return { kind: "error", reason: (e as Error)?.message ?? String(e) };
-      }
-      try {
-        return { kind: "ok", file: asJson<ModelInputFile>(bytes) };
-      } catch (e) {
-        return { kind: "error", reason: `the sample did not parse: ${(e as Error)?.message ?? String(e)}` };
-      }
+      const first = await sampleOnce(url, expectedSha256);
+      if (first.kind !== "network") return first;
+      await new Promise((r) => setTimeout(r, SAMPLE_RETRY_PAUSE_MS));
+      const second = await sampleOnce(url, expectedSha256);
+      return second.kind === "network"
+        ? { kind: "error", reason: `${second.reason} (asked twice, ${SAMPLE_RETRY_PAUSE_MS / 1000} s apart)` }
+        : second;
     })();
     _sampleCache.set(url, hit);
     void hit.then((r) => { if (r.kind === "error") _sampleCache.delete(url); });

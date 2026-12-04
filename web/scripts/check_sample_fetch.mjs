@@ -11,12 +11,16 @@
  * cut (web/scripts/check_text_overlap.mjs, SCAN_OFFLINE=1).
  *
  * What this asserts, with `fetch` replaced, through the real module bundled by esbuild:
- *   1. a network error, a timeout, an HTTP 503 and a body that fails its digest are each reported as a
- *      fetch that failed, with the reason, by both readers (the one-row run and the verification),
- *      and never as a sample the model lacks;
+ *   1. a network error, a download that breaks off, a timeout, an HTTP 503 and a body that fails its
+ *      digest are each reported as a fetch that failed, with the reason, by both readers (the one-row
+ *      run and the verification), and never as a sample the model lacks;
  *   2. a failed fetch is asked again on the next run;
  *   3. a 404 is still the Hub's answer: "ships no eval_sample.json", no verification error, and it
- *      is not asked again.
+ *      is not asked again;
+ *   4. a failure at the network (the request, or its download part-way) is asked once more after a
+ *      pause, and only that kind: a timeout, a status and a digest are answers (Round 86, batch 29,
+ *      after the walk of 2026-12-04 found the finance sample's download cut off). When the second
+ *      ask gets an answer, the answer is what the page reports.
  *
  * Run: npm run check:sample-fetch   (CHECK_MODULE=<path> checks another copy of the module)
  */
@@ -64,17 +68,22 @@ let instance = 0;
 const fresh = () => import(`${pathToFileURL(out).href}?case=${++instance}`);
 
 const timeout = () => { const e = new Error("signal timed out"); e.name = "TimeoutError"; return e; };
+// A 200 whose body stream errors part-way: what Chrome's arrayBuffer() rejects with when a download is cut off.
+const brokenBody = () => new Response(new ReadableStream({ start(c) { c.error(new TypeError("Failed to fetch")); } }),
+                                      { status: 200 });
+// `asks`: requests per reader. A failure at the network is asked once more; every other kind is an answer.
 const FAILURES = {
-  "a network error": { fetch: async () => { throw new TypeError("fetch failed"); }, says: "failed" },
-  "a timeout": { fetch: async () => { throw timeout(); }, says: "did not answer within" },
-  "an HTTP 503": { fetch: async () => new Response("busy", { status: 503 }), says: "HTTP 503" },
+  "a network error": { fetch: async () => { throw new TypeError("fetch failed"); }, says: "failed", asks: 2 },
+  "a download that breaks off": { fetch: async () => brokenBody(), says: "broke off", asks: 2 },
+  "a timeout": { fetch: async () => { throw timeout(); }, says: "did not answer within", asks: 1 },
+  "an HTTP 503": { fetch: async () => new Response("busy", { status: 503 }), says: "HTTP 503", asks: 1 },
   // Since Round 86 a body is checked against its recorded SHA-256 before it is parsed.
-  "a body altered in transit": { fetch: async () => new Response("<html>", { status: 200 }), says: "hashes to" },
+  "a body altered in transit": { fetch: async () => new Response("<html>", { status: 200 }), says: "hashes to", asks: 1 },
 };
 const ABSENT = "ships no eval_sample.json";
 
 try {
-  for (const [what, { fetch: impl, says }] of Object.entries(FAILURES)) {
+  for (const [what, { fetch: impl, says, asks }] of Object.entries(FAILURES)) {
     const m = await fresh();
     let calls = 0;
     globalThis.fetch = async (...a) => { calls++; return impl(...a); };
@@ -86,7 +95,24 @@ try {
     const v = await m.evaluatePublishedModel(USECASE);
     check(what, v !== null && String(v.error).includes("could not be fetched"),
       `the verification read it as ${v === null ? "no sample published" : JSON.stringify(v.error)}`);
-    check(what, calls === 2, `${calls} requests for two readers: a failed fetch was cached`);
+    check(what, calls === 2 * asks, `${calls} requests for two readers, where ${2 * asks} were due: `
+      + (calls < 2 * asks ? "a failed fetch was cached, or a network failure not asked again" : "an answer was asked again"));
+  }
+
+  {
+    // The second ask gets the Hub's answer, and that answer is what both readers report.
+    const m = await fresh();
+    let calls = 0;
+    globalThis.fetch = async () => {
+      if (++calls === 1) return brokenBody();
+      return new Response("Entry not found", { status: 404 });
+    };
+    const run = await m.runPublishedModel(USECASE);
+    check("a break, then an answer", run.kind === "failed" && String(run.error).includes(ABSENT),
+      `the second ask's answer was reported as ${JSON.stringify(run.error ?? run.kind)}`);
+    const v = await m.evaluatePublishedModel(USECASE);
+    check("a break, then an answer", v === null, `the verification reported ${JSON.stringify(v?.error)}`);
+    check("a break, then an answer", calls === 2, `${calls} requests, where 2 were due`);
   }
 
   {
@@ -110,4 +136,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`check:sample-fetch OK  ${Object.keys(FAILURES).length} kinds of failed request reported as `
-  + "failed requests by both readers and asked again; a 404 still reads as no sample, and is kept");
+  + "failed requests by both readers and asked again; a failure at the network asked once more, and the second "
+  + "ask's answer reported; a 404 still reads as no sample, and is kept");
