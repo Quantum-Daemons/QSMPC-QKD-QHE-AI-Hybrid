@@ -48,8 +48,8 @@ and with pooling, which it does not win, is in the notes below.
 ## Published baselines this is measured against
 
 - **Target metric**: macro F1 across 9 network-attack classes, the mean of the two base stations' test flows (FLamby's metric)
-- **Baseline**: No published figure on this split: no peer-reviewed federation of 5G-NIDD by base station was found (2026-11-26). The comparison is the pre-registered one in references/telecom-nidd-federated-preregistration.md, on the same rows and by the same metric: station 1's own model 0.985, pooling every flow in one place (the page's CKKS student) 0.974, station 2's own model 0.959 (docs/measurements/telecom-nidd-federated-2026-11-26.json).
-- **Companion metric shown alongside**: `pooled_flamby_macro_f1` - the same procedure on every flow in one place, the page's CKKS student, scored by the same metric.
+- **Baseline**: No published figure on this split: no peer-reviewed federation of 5G-NIDD by base station was found (2026-11-26). The comparison is the pre-registered one in references/telecom-nidd-federated-preregistration.md, on the same rows and by the same metric: station 1's own model 0.985, pooling every flow in one place (the linear CKKS student of batch 6, which the page ran until its square network replaced it in batch 12) 0.974, station 2's own model 0.959 (docs/measurements/telecom-nidd-federated-2026-11-26.json).
+- **Companion metric shown alongside**: `pooled_flamby_macro_f1` - the same procedure on every flow in one place, batch 6's linear CKKS student, scored by the same metric.
 
 ## Training data
 
