@@ -45,6 +45,8 @@ export default function BenchmarkPanel(
   const ratioData = rows.filter((r) => ctpt(r) != null)
     .map((r) => ({ name: r.path, ratio: ctpt(r), path: r.path }));
   const latData = rows.map((r) => ({ name: r.path, latency: r.latency_ms, path: r.path }));
+  // The browser's MPC-FHE row points at the private-inference figure, which counts the agreement over every held-out row
+  // the page encrypts (8,192 on finance); its bare dash read as "not measured" beside that figure (2026-12-04).
   // THE "accuracy" FIELD IS AGREEMENT, and the column says so. No browser row fills it (`accuracy:
   // null` on every row clientCompute.ts assembles). The full deployment's MPC-FHE row fills it in
   // `classical_mpc_fhe.run_hybrid` as `correct / n`, where `correct` counts
@@ -59,9 +61,12 @@ export default function BenchmarkPanel(
   };
   // hybrid split — the MPC-FHE row carries the linear-FHE vs non-linear-MPC breakdown
   const split = rows.find((r) => r.fhe_linear_ms != null && r.mpc_nonlinear_ms != null);
+  // In the browser (Polytune) only the argmax runs as MPC, and on finance the square runs under CKKS with the layers;
+  // the bars said "non-linear → MPC" there (2026-12-04). The server's split keeps its names.
+  const argmaxOnly = /Polytune/.test(split?.backend ?? "");
   const splitData = split
-    ? [{ name: "linear → FHE", ms: split.fhe_linear_ms, kind: "fhe" },
-       { name: "non-linear → MPC", ms: split.mpc_nonlinear_ms, kind: "mpc" }]
+    ? [{ name: argmaxOnly ? "layers → FHE" : "linear → FHE", ms: split.fhe_linear_ms, kind: "fhe" },
+       { name: argmaxOnly ? "argmax → MPC" : "non-linear → MPC", ms: split.mpc_nonlinear_ms, kind: "mpc" }]
     : [];
 
   return (
@@ -254,7 +259,7 @@ export default function BenchmarkPanel(
               )}
               <p className="muted" style={{ fontSize: 12, margin: "2px 0 10px" }}>
                 The model&apos;s layers run under CKKS/FHE{split.device === "gpu" ? " (GPU)" : ""}: linear layers (matmul/conv),
-                and on finance the square network&apos;s square as well, since F7b. On the
+                and on finance the square network&apos;s square as well, since 2026-11-25. On the
                 server, ReLU and argmax run under MPyC secret sharing; in the browser this path sends only the argmax to
                 a <code>Polytune</code> garbled-circuit 2PC, and the medical student&apos;s ReLU and pooling run in the
                 clear in the client after each layer is decrypted (MPyC is pure Python and is not in the
@@ -280,7 +285,7 @@ export default function BenchmarkPanel(
                       ? <span className="small muted"> (the encrypted CNN student {split.fhe_student_ms} ms, the bundled Wisconsin
                           regression {Math.round((split.fhe_linear_ms - split.fhe_student_ms) * 100) / 100} ms)</span>
                       : null}</div>
-                  <div><span style={{ color: MPC_COLOR }}>■</span> MPC-non-linear: <b>{split.mpc_nonlinear_ms} ms</b></div>
+                  <div><span style={{ color: MPC_COLOR }}>■</span> {argmaxOnly ? "MPC, the argmax" : "MPC-non-linear"}: <b>{split.mpc_nonlinear_ms} ms</b></div>
                   <div className="muted">MPC communication: <b>{split.mpc_comm_kb ?? "-"} KiB</b></div>
                   <div className="muted">total: <b>{split.latency_ms} ms</b>{split.fhe_student_ms != null
                     ? <> for both encrypted models and the regression&apos;s 2PC argmax, not one inference</> : <> / inference</>}</div>
@@ -352,7 +357,8 @@ export default function BenchmarkPanel(
                       <td style={{ color: FHE_COLOR }}>{r.fhe_linear_ms ?? "—"}</td>
                       <td style={{ color: MPC_COLOR }}>{r.mpc_nonlinear_ms ?? "—"}</td>
                       <td>{r.mpc_comm_kb ?? "—"}</td>
-                      <td>{agreement(r) ?? "—"}</td><td>{ctpt(r) ?? "—"}</td>
+                      <td>{agreement(r) ?? (r.path === "MPC-FHE" && /Polytune/.test(r.backend ?? "")
+                        ? "in the private-inference figure" : "—")}</td><td>{ctpt(r) ?? "—"}</td>
                       <td style={{ fontSize: 12 }}>{r.security_model}</td>
                     </tr>
                   ))}

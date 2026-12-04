@@ -30,13 +30,15 @@ export default function MpcMlpPanel({ report }: { report: MpcMlpReport }) {
     ["Statistical distance of everything masked, this run", `at most 2^${r.statisticalDistanceLog2.toFixed(1)}`],
     ["Largest error against the clear network's logits", r.logitMaxAbsError.toExponential(2)],
     ["Logits the trainer recorded for this row", `${report.expectedLogits.map((v) => v.toFixed(3)).join(", ")}; reconstructed here ${r.logits.map((v) => v.toFixed(3)).join(", ")}`],
-    ["Minority-class F1 over the whole held-out window", `this model ${f1(report.key)}; the same features through XGBoost ${f1b(report.key)}; on the same 114 inputs, the CKKS linear student ${f1("finance_aml.student")} and the gradient-boosting teacher ${f1("finance_aml.gbm")}`],
+    // Both boosters are XGBoost on the same 114 inputs, so each is named by who fitted it; and neither is this MLP's
+    // teacher (IBM's Multi-PNA+EU is): the row read "the gradient-boosting teacher" (the content review of 2026-12-04).
+    ["Minority-class F1 over the whole held-out window", `this model ${f1(report.key)}; on the same 114 inputs, XGBoost fitted by this MLP's trainer ${f1b(report.key)}, the published gradient boosting model (XGBoost with its own settings) ${f1("finance_aml.gbm")} and the linear student ${f1("finance_aml.student")}`],
   ];
   return (
     <div className="card" style={{ marginTop: 14 }} id="mpc-mlp">
       <h3>The published MLP under MPC <StageBadge kind="notional" /></h3>
       <p style={{ marginTop: 4 }}>
-        <code>{report.key}</code> on one held-out row of AMLworld&apos;s test window, index {report.rowIndex} of {report.rowCount}, labelled <b>{name(report.rowLabel)}</b>, with no
+        <code>{report.key}</code> on one held-out row of AMLworld&apos;s test window, row {report.rowIndex + 1} of the {report.rowCount}{report.testWindowRow != null ? <> (test-window row {report.testWindowRow.toLocaleString("en-US")})</> : null}, labelled <b>{name(report.rowLabel)}</b>, with no
         activation in either party&apos;s hands. The client scales the row in the clear and encrypts it. CKKS evaluates each dense layer and the server masks every slot before the client
         decrypts; garbled circuits apply the ReLUs and the argmax on additive shares. The row&apos;s {r.reluCount ? report.nFeatures : ""} features include per-transaction windows that see transactions up to the end of its batch of 2,048, at most {reach} minutes past the transaction, as the Graph Feature Preprocessor paper processes them.
       </p>

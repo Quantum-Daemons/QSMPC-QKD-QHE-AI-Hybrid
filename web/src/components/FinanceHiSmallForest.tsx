@@ -27,8 +27,10 @@ function Mark({ line }: { line: Line }) {
   );
 }
 
+// The booster by its inputs: the QCNN comparison's "Gradient-boosted trees" (test AP 0.270) is another model, on the
+// circuit's eight inputs, and the two read as one (the content review of 2026-12-04).
 const THIS_PAGE: { key: string; name: string }[] = [
-  { key: "finance_aml.gbm", name: "gradient-boosted trees" },
+  { key: "finance_aml.gbm", name: "gradient-boosted trees, 114 inputs" },
   { key: "finance_aml.mlp_large", name: "MLP" },
   { key: "finance_aml.gnn_compact", name: "compact GNN" },
   { key: "finance_aml.gnn", name: "Multi-PNA+EU, IBM's code" },

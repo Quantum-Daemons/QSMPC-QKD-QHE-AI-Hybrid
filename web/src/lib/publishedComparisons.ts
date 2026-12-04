@@ -198,7 +198,7 @@ export const QCNN_REFERENCES: Record<string, { source: string; published: string
     why: "A hybrid network with a variational quantum layer, not a QCNN, trained federated: the F1 averaged over six "
       + "settings (its text beside Table I), with its classical baseline at 0.9170. The data are PaySim by the paper's "
       + "footnote link, with its split, fraud rate and any rebalancing not reported, and this page's circuit reads "
-      + "AMLworld since Round 86's batch 6, another corpus at another rate, so the figure cannot stand beside its held-out F1",
+      + "AMLworld since 2026-11-26, another corpus at another rate, so the figure cannot stand beside its held-out F1",
   }],
   medical_fl: [{
     source: "Xiang et al., Sci. Rep. 14:24699 (2024), doi:10.1038/s41598-024-74778-7",

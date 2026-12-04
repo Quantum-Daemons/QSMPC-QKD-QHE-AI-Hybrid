@@ -728,7 +728,7 @@ async function squareHeldOut(usecase: string, path: string, net: FinanceSquare):
     labels: (ds.labels as number[]).map((v) => Number(v) | 0), classNames: (ds.class_names as string[]) ?? net.classes,
     plane: ds.plane ? planeFromColumns(raw, names, ds.plane) : null,
     corpus: String(ds.corpus ?? ""), split: String(ds.split ?? ""),
-    fitNote: "F7b's square network was fitted on the earlier fit window, its threshold folded in and its probability map "
+    fitNote: "The AMLworld square network was fitted on the earlier fit window, its threshold folded in and its probability map "
       + "fitted on the validation window; it was not fitted, tuned or calibrated on these test-window rows",
     licence: licenceOf(ds), expected: null, square: net,
   };

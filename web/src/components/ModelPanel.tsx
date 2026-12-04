@@ -979,12 +979,15 @@ function IbmTab({ usecase, specs, verifications, decrypted }:
   const ibmRec = specs.find((x) => x.key === "finance_aml.gnn")?.achieved as
     { selected_seed?: number; seeds?: { seed: number; fit_window_probs_sha256?: string }[] } | undefined;
   const taughtBy: Record<string, string> = {};
+  // The teacher by its label, not "this model": the block sits under the causal protocol's card, whose selected seed is
+  // 1, so "distilled from seed 1 of this model; this tab runs seed 4" read as that card's model (2026-12-04).
+  const teacherLabel = specs.find((x) => x.key === "finance_aml.gnn")?.label ?? "IBM Multi-PNA+EU, IBM's protocol";
   for (const key of ["finance_aml.gnn_compact", "finance_aml.mlp_large"]) {
     const d = (modelsFor(usecase).find((x) => x.key === key)?.achieved as { distillation?: { teacher_probs_sha256?: string } } | undefined)?.distillation;
     const seed = ibmRec?.seeds?.find((x) => x.fit_window_probs_sha256 && x.fit_window_probs_sha256 === d?.teacher_probs_sha256)?.seed;
     taughtBy[key] = seed == null ? "distilled from a checkpoint this record does not list"
-      : seed === ibmRec?.selected_seed ? `distilled from seed ${seed}, the one this tab runs`
-      : `distilled from seed ${seed} of this model; this tab runs seed ${ibmRec?.selected_seed}, the best of five on validation`;
+      : seed === ibmRec?.selected_seed ? `distilled from seed ${seed} of ${teacherLabel}, the one this tab runs`
+      : `distilled from seed ${seed} of ${teacherLabel}; this tab runs its seed ${ibmRec?.selected_seed}, the best of five on validation`;
   }
   const teacher = t?.graphRows && t.decisionThreshold != null ? { ...t.graphRows, threshold: t.decisionThreshold } : null;
   return (

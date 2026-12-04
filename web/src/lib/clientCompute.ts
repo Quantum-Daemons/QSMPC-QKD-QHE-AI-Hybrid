@@ -1112,6 +1112,8 @@ export interface ForecastResidualReport {
 /** What a published MLP's run under MPC reports (Round 86): the card reads this. */
 export interface MpcMlpReport {
   key: string; nFeatures: number; result: HybridCnnResult; ranIn: string; rowIndex: number; rowCount: number; rowLabel: number; expectedLogits: number[]; classes: Record<string, string>;
+  /** The fixture's row in the test window, as the distillation table numbers it; absent when the weights file lists none. */
+  testWindowRow?: number;
 }
 
 /** One held-out row through a published MLP under CKKS and garbled circuits, off the page's thread, reported whichever way it ends. */
@@ -1134,11 +1136,13 @@ async function runMlpUnderMpc(stage: string, seed: number, emit: (t: "log", s: s
   }
   const n = weights.fixtures.rows.length, index = ((seed % n) + n) % n;
   const { hybridMlpInferenceOffThread } = await import("./clientHybridMlp");
-  emit("log", stage, `The MLP under MPC: ${key}, held-out row ${index} of ${n}, in a Web Worker. CKKS for the linear layers, garbled circuits for the ReLUs and the argmax.`);
+  // Counted from one, as the page's tables count the 16 transfers (2026-12-04: "held-out row 1 of 16" was the second).
+  const twr = weights.fixtures.row_index_in_test_window?.[index];
+  emit("log", stage, `The MLP under MPC: ${key}, held-out row ${index + 1} of ${n}${twr != null ? ` (test-window row ${twr.toLocaleString("en-US")})` : ""}, in a Web Worker. CKKS for the linear layers, garbled circuits for the ReLUs and the argmax.`);
   try {
     const r = await hybridMlpInferenceOffThread(weights, weights.fixtures.rows[index]);
     const expected = weights.fixtures.logits[index];
-    artifacts.mpc_mlp = { key, nFeatures: weights.n_features, result: r, ranIn: r.ranIn, rowIndex: index, rowCount: n, rowLabel: weights.fixtures.labels[index], expectedLogits: expected, classes: weights.classes } satisfies MpcMlpReport;
+    artifacts.mpc_mlp = { key, nFeatures: weights.n_features, result: r, ranIn: r.ranIn, rowIndex: index, rowCount: n, rowLabel: weights.fixtures.labels[index], expectedLogits: expected, testWindowRow: twr, classes: weights.classes } satisfies MpcMlpReport;
     metric(stage, "mpc_mlp_ran", 1);
     metric(stage, "mpc_mlp_model", key);
     metric(stage, "mpc_mlp_class", r.prediction);
@@ -1158,7 +1162,7 @@ async function runMlpUnderMpc(stage: string, seed: number, emit: (t: "log", s: s
 }
 
 export interface MpcGnnReport {
-  key: string; result: HybridGnnResult & { ranIn: string }; ranIn: string; rowIndex: number; rowCount: number; rowLabel: number; expectedLogits: number[]; classes: Record<string, string>;
+  key: string; result: HybridGnnResult & { ranIn: string }; ranIn: string; rowIndex: number; rowCount: number; rowLabel: number; expectedLogits: number[]; classes: Record<string, string>; testWindowRow: number;
   neighbourhood: GnnNeighbourEdge[]; perDirection: number; order: string[];
 }
 
@@ -1182,11 +1186,12 @@ async function runGnnUnderMpc(stage: string, seed: number, emit: (t: "log", s: s
   }
   const n = weights.fixtures.labels.length, index = ((seed % n) + n) % n;
   const { hybridGnnInferenceOffThread } = await import("./clientHybridGnn");
-  emit("log", stage, `The GNN under MPC: ${key}, held-out transaction ${index} of ${n}, in a Web Worker. CKKS for the linear maps, garbled circuits for the ReLUs and the argmax.`);
+  const twr = weights.fixtures.row_index_in_test_window[index];
+  emit("log", stage, `The GNN under MPC: ${key}, held-out transaction ${index + 1} of ${n} (test-window row ${twr.toLocaleString("en-US")}), in a Web Worker. CKKS for the linear maps, garbled circuits for the ReLUs and the argmax.`);
   try {
     const r = await hybridGnnInferenceOffThread(weights, index);
     const expected = weights.fixtures.logits[index];
-    artifacts.mpc_gnn = { key, result: r, ranIn: r.ranIn, rowIndex: index, rowCount: n, rowLabel: weights.fixtures.labels[index], expectedLogits: expected, classes: weights.classes,
+    artifacts.mpc_gnn = { key, result: r, ranIn: r.ranIn, rowIndex: index, rowCount: n, rowLabel: weights.fixtures.labels[index], expectedLogits: expected, classes: weights.classes, testWindowRow: twr,
       neighbourhood: weights.fixtures.neighbourhoods[index], perDirection: weights.slots.per_direction, order: weights.slots.order } satisfies MpcGnnReport;
     metric(stage, "mpc_gnn_ran", 1);
     metric(stage, "mpc_gnn_model", key);
@@ -2527,7 +2532,7 @@ export function runClientPipeline(
         // licence audit of 2026-11-26.
         if (usecase === "finance_aml") {
           const aml = await heldOutCorpus("finance_aml");
-          if (aml) emit("log", stage, `dataset (the rows the encrypted steps score, since F7b): ${aml.corpus}, ${aml.split}. `
+          if (aml) emit("log", stage, `dataset (the rows the encrypted steps score): ${aml.corpus}, ${aml.split}. `
             + `Credit: ${aml.licence.attribution} The PaySim sample above feeds the federated step; the QCNN reads the scored `
             + `AMLworld transaction itself, at eight of its inputs.`);
         }
@@ -3875,9 +3880,9 @@ export function runClientPipeline(
         const inf: InferenceResult = realIn?.square
           ? (() => {
               const logits = plainLogits(realIn.square, realIn.values);
-              return { logits, prediction: argmax(logits), backend: "js-square-network (F7b, site file)",
+              return { logits, prediction: argmax(logits), backend: "js-square-network (site file)",
                        provenance: "measured-js" as const, modelKey: SQUARE_KEY,
-                       note: "F7b's square network in plain JS float64, the reference its CKKS run is compared with" };
+                       note: "the AMLworld square network in plain JS float64, the reference its CKKS run is compared with" };
             })()
           : await privateInference(usecase, feats, realIn?.model ?? null);
         if (realIn?.qcnnRowNote) emit("log", stage, `rows: ${realIn.qcnnRowNote}`);
@@ -3942,7 +3947,7 @@ export function runClientPipeline(
           // while the class and the SHAP bars came from the bundled model, so every `fhe_*` figure
           // on finance and genomics described a weight vector that appeared nowhere else on the page.
           metric(stage, "fhe_model", realIn?.square
-            ? "F7b's square network (site file) - the same one the reported class and its explanation come from"
+            ? "AMLworld square network (site file) - the same one the reported class and its explanation come from"
             : real.encryptedRealModel
               ? "bundled real model - the same one the reported class and its explanation come from"
               : "demo pattern (no bundled model ships for this use case)");
@@ -4220,6 +4225,9 @@ export function runClientPipeline(
           }
           metric(stage, "mpc_nonlinear_ms", r2(real.mpcMs * bscale));
           metric(stage, "mpc_comm_kb", r2((real.commBytes * bscale) / 1024));
+          // What the MPC half is in the browser: the argmax alone (Polytune), on every page; the server runs ReLU and the
+          // argmax under MPyC. The labels read "MPC-non-linear" on finance, whose square runs under CKKS (2026-12-04).
+          metric(stage, "mpc_part", "argmax");
           // The measured halves of those two, under their own names, as `fhe_linear_measured_ms` already is (PF3, Round 86).
           if (bscale !== 1) {
             metric(stage, "mpc_nonlinear_measured_ms", r2(real.mpcMs));

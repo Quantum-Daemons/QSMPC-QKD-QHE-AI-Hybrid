@@ -19,8 +19,11 @@ interface DegreeRecord { test_rows: number; test_positives: number; method: { wi
 
 const PATH = `${import.meta.env.BASE_URL}data/finance/degree-f1.json`;
 const ORDER = ["pna_ibm", "pna_causal", "gin_ibm", "gin_causal"];
+// The record's model names, shortened only by the protocol: plain "PNA" and "GIN" are other models on this page (the
+// SALT-GNN and Egressy rows), so the columns read as those (the content review of 2026-12-04).
 const SHORT: Record<string, string> = {
-  pna_ibm: "PNA, IBM's protocol", pna_causal: "PNA, causal", gin_ibm: "GIN, IBM's protocol", gin_causal: "GIN, causal",
+  pna_ibm: "Multi-PNA+EU, IBM's protocol", pna_causal: "Multi-PNA+EU, causal",
+  gin_ibm: "Multi-GIN+EU, IBM's protocol", gin_causal: "Multi-GIN+EU, causal",
 };
 const f3 = (x: number) => x.toFixed(3);
 const pm = (m: number, s: number | null | undefined) => (s == null ? f3(m) : `${f3(m)} ± ${f3(s)}`);

@@ -31,7 +31,8 @@ export interface PageEncryptedModel {
 /** Site-file networks, which the registry does not hold; their parameter counts are held to the files by the test. */
 const SITE_FILE_MODELS: Record<string, PageEncryptedModel[]> = {
   finance_aml: [{
-    key: "finance_aml.square_network", label: "F7b's square network", params: 14978, kind: "square network",
+    // Named by its corpus, as telecom's is: "F7b", the pre-registration's label, meant nothing to a reader (2026-12-04).
+    key: "finance_aml.square_network", label: "the AMLworld square network", params: 14978, kind: "square network",
     where: "the private-inference figure and the one-row CKKS step", replaced: "finance_aml.student", replacedOn: "2026-11-25",
   }],
   telecom_ids: [{

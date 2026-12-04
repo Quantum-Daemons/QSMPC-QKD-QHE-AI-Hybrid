@@ -72,7 +72,9 @@ def test_a_replaced_model_runs_on_no_path_the_declaration_replaced() -> None:
 def test_no_note_says_a_replaced_model_is_encrypted_on_the_page() -> None:
     student, gbm = registry.get("finance_aml.student"), registry.get("finance_aml.gbm")
     assert "Encrypted on the public page since" not in student.notes
-    assert "until F7b (2026-11-25)" in student.notes and "square network" in student.notes
+    assert "until 2026-11-25" in student.notes and "square network" in student.notes
+    # No pre-registration label a reader cannot decode (the content review of 2026-12-04).
+    assert "F7b" not in student.notes and "F7b" not in gbm.notes
     assert "the public page encrypts finance_aml.student" not in gbm.notes and "square network" in gbm.notes
     nidd = registry.get("telecom_ids.nidd")
     assert "with a linear model trained on the labels" not in nidd.notes and "square network" in nidd.notes
@@ -89,7 +91,7 @@ def test_the_kind_dependent_words_follow_the_kind() -> None:
     bench = (WEB / "src" / "components" / "BenchmarkPanel.tsx").read_text()
     assert "Hybrid split - linear layers to FHE" not in bench and "FHE-linear:" not in bench
     real = (LIB / "realData.ts").read_text()
-    assert "F7b's square network was fitted on the earlier fit window" in real
+    assert "The AMLworld square network was fitted on the earlier fit window" in real
     # The card and the cost row read the declaration, not the registry's first encrypted student.
     cards = (WEB / "src" / "pages" / "UseCases.tsx").read_text()
     # Every model the page encrypts (batch 13: telecom's card named its QKD-layer student only, after its 5G-NIDD figure
