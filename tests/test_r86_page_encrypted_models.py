@@ -106,11 +106,18 @@ def test_a_replaced_model_the_page_still_shows_is_named_and_marked_as_replaced()
     names = (LIB / "modelNames.ts").read_text()
     panel = (WEB / "src" / "components" / "ModelPanel.tsx").read_text()
     assert "<ReplacedNote usecase={usecase} spec={spec} />" in panel and "replacementOf(usecase, spec.key)" in panel
-    # The Published model select names a replaced model by its short name as well: until 2026-12-04 its options read
-    # the registry label, so finance's select still offered "CKKS-linear fraud student" (the batch 28 preview).
+    # Everywhere the page lists models by label, a replaced one is named by its short name and not tagged "encrypted":
+    # until 2026-12-04 the Published model select, the model's block head and the WebGPU table read the registry label
+    # "CKKS-linear fraud student", the block beside the tag "encrypted (FHE/MPC-feasible)" (the batch 28 preview and
+    # the content review of that day).
+    assert "replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label" in names and "export const nameOnPage" in names
     controls = (WEB / "src" / "components" / "PipelineControls.tsx").read_text()
-    assert "replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label" in controls
-    assert "{optionName(c.spec)}" in controls and "{c.spec.label}" not in controls
+    assert "nameOnPage(usecase, spec)" in controls and "{optionName(c.spec)}" in controls and "{c.spec.label}" not in controls
+    assert "<strong>{nameOnPage(usecase, spec)}</strong>" in panel and "<strong>{spec.label}</strong>" not in panel
+    assert "{tierOnPage(usecase, spec)}" in panel and "{tierOnPage(usecase, s)}" in panel
+    assert "no longer encrypted on this page" in panel
+    webgpu = (WEB / "src" / "components" / "BackendCompareCard.tsx").read_text()
+    assert "label: nameOnPage(usecase, spec)" in webgpu
     shown = 0
     for entry in _site_entries().values():
         key = entry["replaced"]

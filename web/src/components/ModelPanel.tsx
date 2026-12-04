@@ -15,7 +15,7 @@ import { modelsFor, recordHasTreeAttribution, type ModelSpec } from "../lib/conf
 import { type ReactNode, useEffect, useState } from "react";
 import type { VerificationSummary } from "../lib/clientCompute";
 import { browserModels, evaluatePublishedModel, type ModelEvalResult, publishedSampleOf } from "../lib/onnxInference";
-import { shortTitle } from "../lib/modelNames";
+import { nameOnPage, shortTitle } from "../lib/modelNames";
 import { replacementOf } from "../lib/pageEncryptedModels";
 import { recordedMetric } from "../lib/publishedComparisons";
 import IbmNeighbourhood, { type NeighbourhoodSample } from "./IbmNeighbourhood";
@@ -30,6 +30,11 @@ const TIER_LABEL: Record<string, string> = {
   t2_industry: "industry model (plaintext)",
   t3_large: "large model (remote / WebGPU)",
 };
+
+/** The tier as the page states it: a model the page no longer encrypts does not carry "encrypted" (the owner's re-check
+ *  of 2026-12-03 named that tag beside finance's replaced linear student). */
+const tierOnPage = (usecase: string, spec: ModelSpec): string =>
+  replacementOf(usecase, spec.key) ? "FHE/MPC-feasible, no longer encrypted on this page" : TIER_LABEL[spec.tier] ?? spec.tier;
 
 /** Metrics that flatter and must never appear without their honest counterpart beside them. */
 // Exact names were not enough: the set matched only whole keys, so quantum_qnn_accuracy,
@@ -775,7 +780,7 @@ function EsaScoresRows({ spec }: { spec: ModelSpec }) {
 // Tab titles: `shortTitle` (lib/modelNames.ts), the names the page reads everywhere a model is named.
 
 /** The Models section's first tab: every model on one row, so the page can be read before any tab is opened. */
-function ModelOverview({ specs }: { specs: ModelSpec[] }) {
+function ModelOverview({ usecase, specs }: { usecase: string; specs: ModelSpec[] }) {
   const measured = (s: ModelSpec) => {
     const v = recordedMetric(s);
     return v != null ? fmt(v) : "not measured here";
@@ -799,7 +804,7 @@ function ModelOverview({ specs }: { specs: ModelSpec[] }) {
         {specs.map((s) => (
           <tr key={s.key}>
             <th scope="row" style={{ textAlign: "left", fontWeight: 500 }}>{shortTitle(s)}</th>
-            <td>{TIER_LABEL[s.tier] ?? s.tier}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
+            <td>{tierOnPage(usecase, s)}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
             <td>{s.metric?.display ?? s.metric?.name ?? "-"}</td>
             <td>{measured(s)}</td>
             <td>{s.metric?.baseline == null ? "none" : fmt(s.metric.baseline)}</td>
@@ -830,8 +835,8 @@ function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
   return (
         <div key={spec.key} className="model-block">
           <div className="model-head">
-            <strong>{spec.label}</strong>
-            <span className="tag">{TIER_LABEL[spec.tier] ?? spec.tier}</span>
+            <strong>{nameOnPage(usecase, spec)}</strong>
+            <span className="tag">{tierOnPage(usecase, spec)}</span>
             {/* "CKKS-evaluable", not "runs under CKKS": a page's CKKS check scores ONE student
                 (`heldOutCorpus` in realData.ts names it - on satellite the OPS-SAT student, not the
                 ESA-ADB one), so a tag saying every evaluable model runs under CKKS here would be
@@ -1010,7 +1015,7 @@ export function ModelPanel({ usecase, verifications, decrypted }:
   if (specs.length === 0) return null;
   const ibm = specs.filter((s) => IBM_KEYS.includes(s.key));
   const tabs: { id: string; title: string; content: () => ReactNode }[] = [
-    { id: "overview", title: "Overview", content: () => <ModelOverview specs={specs} /> }];
+    { id: "overview", title: "Overview", content: () => <ModelOverview usecase={usecase} specs={specs} /> }];
   specs.forEach((spec) => {
     if (!IBM_KEYS.includes(spec.key)) {
       tabs.push({ id: spec.key, title: shortTitle(spec), content: () => <ModelBlock usecase={usecase} spec={spec} /> });

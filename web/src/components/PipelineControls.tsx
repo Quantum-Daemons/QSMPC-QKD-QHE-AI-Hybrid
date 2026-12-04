@@ -6,8 +6,7 @@ import { GENOMICS_DP } from "../lib/clientDp";
 import { browserModels, hasWebGPU } from "../lib/onnxInference";
 import { isClientDemo } from "../lib/demoMode";
 import ParameterPanel from "./ParameterPanel";
-import { shortTitle } from "../lib/modelNames";
-import { replacementOf } from "../lib/pageEncryptedModels";
+import { nameOnPage } from "../lib/modelNames";
 
 type Run = ReturnType<typeof usePipelineRun>;
 
@@ -39,8 +38,7 @@ export default function PipelineControls({ run }: { run: Run }) {
   // A model this page no longer encrypts keeps its place in the select, under its short name, which says it was
   // replaced: its registry label ("CKKS-linear fraud student") read as the page's CKKS model in this select after
   // the owner's re-check of 2026-12-03 had renamed it in the Models panel (found on the batch 28 preview, 2026-12-04).
-  const optionName = (spec: (typeof publishedCandidates)[number]["spec"]): string =>
-    replacementOf(usecase, spec.key) ? shortTitle(spec) : spec.label;
+  const optionName = (spec: (typeof publishedCandidates)[number]["spec"]): string => nameOnPage(usecase, spec);
 
   // Round 18: three controls were rendered on pages where they could not change anything a visitor
   // could see. plan18's own audit rule is that "a control that renders but changes nothing is a

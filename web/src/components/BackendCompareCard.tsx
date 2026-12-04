@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { BACKEND_TOLERANCE, BATCH_REPEATS, ROW_REPEATS, fp32GraphFor, pageGraphOf, webgpuInapplicable } from "../lib/backendCompare";
 import { type BackendComparison, browserModels, compareBackends } from "../lib/onnxInference";
 import CardExport from "./CardExport";
+import { nameOnPage } from "../lib/modelNames";
 
 const ms = (v: number | null | undefined) =>
   v == null || !Number.isFinite(v) ? "n/a"
@@ -21,7 +22,7 @@ export default function BackendCompareCard({ usecase }: { usecase: string }) {
   const models = useMemo(() => browserModels(usecase).map(({ spec }) => {
     const graph = fp32GraphFor(spec.artifacts);
     const page = pageGraphOf(spec.artifacts)?.path ?? null;
-    return { key: spec.key, label: spec.label, graph, page: page && page !== graph ? page : null,
+    return { key: spec.key, label: nameOnPage(usecase, spec), graph, page: page && page !== graph ? page : null,
              why: webgpuInapplicable((spec as { onnx_domains?: string[] }).onnx_domains, graph) };
   }), [usecase]);
   const [results, setResults] = useState<Record<string, BackendComparison>>({});
