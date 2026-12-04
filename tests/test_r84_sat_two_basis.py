@@ -205,6 +205,9 @@ def test_the_tab_prints_both_conventions_beside_the_published_keys(pages) -> Non
     # Against their key before the detector-mismatch analysis, which this model has no mismatch to need (Round 86).
     assert "Secret key, finite, one basis (Z) 415,669 629,000 (before the mismatch analysis) -33.9%" in t
     assert "Secret key, finite, both bases 829,658 629,000 (before the mismatch analysis) +31.9%" in t
+    # The 2026 re-analysis of the same session, as a third row (the owner's choice of 2026-12-04).
+    assert ("Secret key, finite, both bases, against the 2026 analysis 829,658 277,100 (2026, collective attacks) "
+            "+199.4%") in t
     assert "Their final key is 310,400 bits" in t and "f_EC 1.44, where this model uses 1.16" in t
     # The run's own pass gives both too.
     assert re.search(r"keyed on the Z basis as the run keys it; on both bases, [\d.,]+ kbit", t)
@@ -217,6 +220,8 @@ def test_the_gap_paragraph_is_computed_and_tells_the_basis_story(pages) -> None:
     assert "so 95% of the step from the asymptotic row to the one-basis row is the basis convention" in t
     assert ("the model's key is 1.50 times Liao's, and on Khmelev et al.'s session 1.32 times their key before the "
             "detector-mismatch correction") in t
+    assert ("Against the 2026 analysis's numerical key (277,100 bits, collective attacks, the mismatch included) "
+            "it is 2.99 times, a comparison of magnitudes only.") in t
     # On another profile the same sentence carries that profile's figures, not the default's.
     u = pages["upper"]
     one = re.search(r"Secret key, finite, one basis \(Z\) ([\d,]+) 300,939", u).group(1)

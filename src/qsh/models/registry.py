@@ -867,22 +867,23 @@ M_AML = MetricSpec(
         "project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the "
         "last 30 percent of transactions (fit 56, validation 14) with its own graph features, "
         "whose structural block is fitted on the training window."),
-    # The best credible published number, which is what `ceiling` means. Since 2026-11-29 (the owner's
-    # choice of that day) it is TCEE's (arXiv:2610.29667v1, 2026-10-21, accepted at ACM ICAIF '26), read
-    # in its HTML that day: Table 2 gives TCEE-PNA with Pair-PNA and Nbr-Attn a minority-class F1 of
-    # 77.88 +/- 1.34 on HI-Small over five seeds, on its own 64/19/17 split (Table 1). Before it the
-    # ceiling was MEGA v3's (arXiv:2412.00241v3, TMLR 08/2026) Table 16, where Multi-FraudGT leads Small
-    # HI at 75.81 +/- 0.75 (MEGA-PNA 74.01 +/- 1.55, Multi-PNA 67.35 +/- 2.89), and before that MEGA-PNA's
-    # 0.7401 under v2. The protocols differ from each other and from this project's.
-    ceiling=0.7788,
+    # The best published number, which is what `ceiling` means. Since 2026-12-04 (the owner's choice of that day) it is
+    # ExSTraQt's (arXiv:2604.02899v1, 2026-04-03, a preprint with no venue stated), read in its HTML that day: Table 2
+    # gives a minority-class F1 of 78.90 +/- 0.23 on HI-Small under GFP's split and 80.89 +/- 0.32 under FraudGT's,
+    # over five seeds, with features generated in batch (offline) mode. Before it the ceiling was TCEE's (arXiv:2610.29667v1,
+    # ACM ICAIF '26, the owner's choice of 2026-11-29), 77.88 +/- 1.34 on its own 64/19/17 split, and before that MEGA
+    # v3's (TMLR 08/2026) Multi-FraudGT at 75.81 +/- 0.75. The protocols differ from each other and from this project's.
+    ceiling=0.789,
     ceiling_source=(
-        "TCEE-PNA with Pair-PNA and Nbr-Attn, HI-Small, Table 2 of Savvidi, Bilgi, Atasu and van "
-        "Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF "
-        "'26, arXiv:2610.29667v1: 77.88 +/- 1.34 over five seeds. A different protocol from this "
-        "project's and from MEGA's: its own 64/19/17 split of HI-Small, and frozen Chronos-2 "
-        "embeddings of each account's history on the edges; its Multi-GNN row scores 49.28, far "
-        "below that model's own published figures. The previous ceiling, MEGA's Table 16 (TMLR "
-        "08/2026, arXiv:2412.00241v3), has Multi-FraudGT at 75.81 +/- 0.75 on Small HI."),
+        "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', "
+        "arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split "
+        "(60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under "
+        "FraudGT's, with its features generated in batch (offline) mode over the data. The owner's choice of 2026-12-04. "
+        "The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, "
+        "'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), "
+        "has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores "
+        "49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small "
+        "HI. A different protocol from this project's in each case."),
     companion="auprc",
 )
 M_BREASTMNIST_R50 = MetricSpec(

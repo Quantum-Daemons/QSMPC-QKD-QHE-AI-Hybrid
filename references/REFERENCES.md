@@ -1211,8 +1211,9 @@ belongs in this file rather than only in a comment.
   baseline and of the corpus's own synthetic-by-construction statement. Added: 2026-08-07.
 - **Egressy et al., "Provably Powerful Graph Neural Networks for Directed Multigraphs" (Multi-PNA+EU),
   AAAI-24, vol. 38 no. 10, pp. 11838-11846.** DOI 10.1609/aaai.v38i10.29069 (it read 29073, which does not resolve, until 2026-11-22). Source of the GNN cards' 0.6816
-  baseline (the finance ceiling is TCEE-PNA's 0.7788 since 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen,
-  ACM ICAIF '26, arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
+  baseline (the finance ceiling is ExSTraQt's 0.789 since 2026-12-04, arXiv:2604.02899v1, Table 2, a preprint, under GFP's
+  split; TCEE-PNA's 0.7788 from 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, ACM ICAIF '26,
+  arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
   Added: 2026-08-07.
 - **Liu, Qinghua and Paparrizos, John, "The Elephant in the Room: Towards A Reliable Time-Series
   Anomaly Detection Benchmark" (TSB-AD), NeurIPS 2024 Datasets and Benchmarks Track.** The
@@ -1333,8 +1334,9 @@ belongs in this file rather than only in a comment.
 - **ExSTraQt, "Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation", arXiv:2604.02899v1
   (2026-04-03).** A preprint with no venue stated. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
   GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, over five seeds, with features generated in batch (offline) mode.
-  Above the finance ceiling (TCEE, $`77.88 \pm 1.34`$, accepted at ACM ICAIF '26) and named beside it in
-  `docs/models-and-benchmarks.md`, not taken as the ceiling. Read at source: 2026-12-04. Added: 2026-12-04.
+  The finance ceiling since 2026-12-04 (the owner's choice), above TCEE's $`77.88 \pm 1.34`$ (ACM ICAIF '26), which it
+  replaced; under arXiv's non-exclusive licence, so its table is cited and not copied into the page's CC BY figure.
+  Read at source: 2026-12-04. Added: 2026-12-04.
 - **Relvas and Bernardo, "How Much Do Foundation Models Add to Gradient Boosting on Financial Event Sequences?",
   arXiv:2611.18914v1 (2026-11-13).** On IBM AML HI-Small under Multi-GNN's day split, the rule "flag every transfer
   dated day 10 or later" has F1 0.482, because from day 10 only laundering chains continue (1,108 transfers, 59%

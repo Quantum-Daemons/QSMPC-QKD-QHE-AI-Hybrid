@@ -426,8 +426,8 @@ was read again at its source before anything changed. What changed is in the fil
   degree-5 polynomial in place of ReLU, over 2,000 test seed edges, and their 63.72 is the ReLU network's F1 (the one they
   encrypt scores 64.70 in plaintext, Table 6); four surfaces said otherwise. ExSTraQt (arXiv:2604.02899v1, a preprint with
   no venue stated) reports $`78.90 \pm 0.23`$ under GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, above the TCEE
-  ceiling, with features computed offline; it is named and not taken as the ceiling, which is the owner's choice of
-  2026-11-29. TabPFN-4 takes 10 million training rows but only through its hosted API at launch. Unchanged: TCEE (still
+  ceiling, with features computed offline; on the owner's choice the same day it became the ceiling (0.789), TCEE's
+  77.88 named before it, and its table is cited, not copied, its licence being arXiv's non-exclusive one. TabPFN-4 takes 10 million training rows but only through its hosted API at launch. Unchanged: TCEE (still
   accepted at ICAIF '26), MEGA v3, no AML paper since 2026-08 above 77.88 on edge-level HI-Small F1, OblivDGL (function
   secret sharing, not garbled circuits), and the licences of AMLworld (CDLA-Sharing-1.0) and PaySim (CC BY-SA 4.0).
 - **DeFi.** No liquidation classifier on the From Risk to Rescue tables since 2026-08; its licence (CC BY 4.0 on
