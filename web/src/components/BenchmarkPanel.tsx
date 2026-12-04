@@ -251,10 +251,11 @@ export default function BenchmarkPanel(
               <p className="muted" style={{ fontSize: 12, margin: "2px 0 10px" }}>
                 The model&apos;s layers run under CKKS/FHE{split.device === "gpu" ? " (GPU)" : ""}: linear layers (matmul/conv),
                 and on finance the square network&apos;s square as well, since F7b. On the
-                server, ReLU and argmax run under MPyC secret sharing; in the browser only the argmax runs as
+                server, ReLU and argmax run under MPyC secret sharing; in the browser this path sends only the argmax to
                 a <code>Polytune</code> garbled-circuit 2PC, and the medical student&apos;s ReLU and pooling run in the
                 clear in the client after each layer is decrypted (MPyC is pure Python and is not in the
-                bundle); the medical page's own card, &quot;The CNN student under MPC&quot;, runs them in garbled circuits on one held-out image. {split.backend}.
+                bundle). Cards of their own run ReLUs in garbled circuits too, on one held-out example each: finance&apos;s
+                MLP and compact GNN under MPC, and the medical page&apos;s &quot;The CNN student under MPC&quot;. {split.backend}.
               </p>
               <div className="grid cols-2">
                 <ChartReadout hint={HINT_KEYBOARD}>

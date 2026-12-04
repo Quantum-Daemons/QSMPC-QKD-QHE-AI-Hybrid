@@ -64,8 +64,11 @@ const signed = (x: number) => (x >= 0 ? `+${x.toFixed(4)}` : x.toFixed(4));
 /** This run's re-scoring of the model, NAMING its metric: a sample is scored on the metric it was published with, which
  *  need not be the row's (BreastMNIST's samples record accuracy beside an AUC row), and an unnamed 0.8590 beside a
  *  published AUC of 0.901 reads as the AUC (seen on the deployed medical page, 2026-11-13). */
-function thisRunOf(v: VerificationSummary | undefined, rowMetric: string): string {
-  if (!v) return "not run in this tab";
+function thisRunOf(v: VerificationSummary | undefined, rowMetric: string, graph = true): string {
+  // A model with no ONNX graph for the browser (its weights run in the page's own MPC or CKKS path, or it is not on the
+  // Hub) has nothing for this column to re-score: "not run in this tab" read as if finance's compact GNN had not run,
+  // while the MPC stage had just run it (the content review of 2026-12-04).
+  if (!v) return graph ? "not run in this tab" : "no ONNX graph to re-score here";
   if (v.outcome === "PASS" || v.outcome === "FAIL") {
     const other = v.metric && v.metric !== rowMetric ? ", not this row's metric" : "";
     return `${v.outcome}: ${v.metric ?? "metric"} ${f4(v.score!)} on ${v.n} rows of its sample (${v.split ?? "split not declared"}), `
@@ -86,6 +89,10 @@ export function recordedMetric(m: Pick<ModelSpec, "achieved" | "metric">): numbe
   return null;
 }
 
+/** Whether the browser re-scores this model from an ONNX graph: the condition `browserModels` (onnxInference.ts) uses. */
+const hasBrowserGraph = (m: ModelSpec): boolean => !!m.hf_repo_id && !!m.hf_revision
+  && (m.artifacts ?? []).some((a) => a.fmt === "onnx" && (a.serves === "browser" || a.serves === "both"));
+
 /** One row per registry model on the page. */
 export function modelRows(models: ModelSpec[], verifications: VerificationSummary[] | undefined): ComparisonRow[] {
   return models.map((m) => {
@@ -100,7 +107,7 @@ export function modelRows(models: ModelSpec[], verifications: VerificationSummar
       source: m.metric?.baseline_source ? m.metric.baseline_source.split(". ")[0] : "-",
       published: published == null ? "none" : f4(published),
       offline: offlineValue == null ? "not measured here" : f4(offlineValue),
-      thisRun: thisRunOf(v, name),
+      thisRun: thisRunOf(v, name, hasBrowserGraph(m)),
     };
     if (published == null) {
       return { ...base, verdict: "not comparable" as Verdict, why: m.metric?.baseline_source || "no published figure" };

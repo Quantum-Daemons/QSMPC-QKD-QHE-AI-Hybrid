@@ -455,7 +455,10 @@ function UseCaseView({ usecase }: { usecase: string }) {
           explanation={artifacts?.explanation}
           provenance={artifacts?.explanation_provenance ?? null}
           baseline={artifacts?.explanation_baseline ?? null}
-          publishedModel={metrics?.published_model ? String(metrics.published_model) : null}
+          // Only a published model that ran: a failed one is recorded under the same key, and the card said it "also ran
+          // this page" (the content review of 2026-12-04, a run whose re-scoring failed to fetch its sample).
+          publishedModel={metrics?.published_model && metrics?.published_model_status !== "failed"
+            ? String(metrics.published_model) : null}
           surfacedBackend={artifacts?.primary_inference?.backend ?? null}
           isOfReportedClass={artifacts?.explanation_is_of_reported_class ?? null}
           hasTreeAttribution={hasTreeAttribution(usecase)}

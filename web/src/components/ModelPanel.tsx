@@ -1029,7 +1029,8 @@ export function ModelPanel({ usecase, verifications, decrypted }:
           and an 8B language model (Park et al., arXiv:2601.18511, CKKS on eight GPUs) run encrypted. */}
       <p className="muted small">
         The industry model runs in plaintext; the encrypted model is what this page&apos;s CKKS tier
-        (node-seal, SEAL compiled to WebAssembly, one thread in your tab) can evaluate. That is a
+        (node-seal, SEAL compiled to WebAssembly, single-threaded, in Web Workers in your tab, several at once for a large batch)
+        can evaluate. That is a
         limit of this operating point, not of homomorphic evaluation, which runs far larger models
         on servers and GPUs. Where a page has both models trained, the gap between them is measured
         here, not asserted.

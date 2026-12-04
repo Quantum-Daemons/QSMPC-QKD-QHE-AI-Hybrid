@@ -373,8 +373,8 @@ def finance() -> dict:
                       f"{factor:.0f}x, to {100 * s_pos / s_n:.1f} percent ({s_pos:,} of {s_n:,}), "
                       f"against {100 * win_rate:.2f} percent in that window ({win_pos:,} of "
                       f"{win_n:,}), so the AUC-PR, base rate and lift below are measured on the "
-                      "enriched rows. The private-inference card encrypts the student on exactly "
-                      "these rows. " + finance_tail_sentence(_finance_tail()),
+                      "enriched rows. The private-inference card encrypts the square network that "
+                      "replaced the linear student on exactly these rows. " + finance_tail_sentence(_finance_tail()),
         # The two prevalences behind that sentence, as numbers, with where the window's comes from.
         "enrichment": {
             "sample_positives": s_pos, "sample_rows": s_n, "sample_rate": _round(s_pos / s_n),
