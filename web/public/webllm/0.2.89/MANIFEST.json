@@ -1,5 +1,5 @@
 {
-  "runtime": "@mlc-ai/web-llm@0.2.87",
+  "runtime": "@mlc-ai/web-llm@0.2.89",
   "built_with": {
     "mlc-llm": "44fd06d04f22c87820e205b0f2b2e5e6a1f6ca85",
     "tvm (mlc-ai/relax)": "629cc65820b8699db4d777f5749bb9d3b7444be0",

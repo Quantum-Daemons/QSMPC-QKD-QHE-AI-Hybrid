@@ -86,7 +86,7 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "9660ce8c3e7818dce63e3c64b2c1997c4aa1677d",
+    "hf_revision": "0c2b78e29978305013d82bd90890bf861d80309f",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
@@ -221,7 +221,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "8f9a5f5587e9ccf695d67cde2f7ff26f87337de8",
+    "hf_revision": "311e1ee0c6c3061982f1ff9e61b6d70d482cfe72",
     "kept_epoch": 33,
     "logged_test_f1": 0.6751,
     "logged_validation_f1": 0.6208,
@@ -582,7 +582,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "09e7c6bed2d1a7690e505238e86d0b45f940e459",
+    "hf_revision": "2c3926e11896c8a6cae3731a1002f45b52874e6a",
     "kept_epoch": 16,
     "logged_test_f1": 0.5474,
     "logged_validation_f1": 0.6258,
@@ -1044,7 +1044,7 @@
     },
     "endpoint_scaling": "standard",
     "git_sha": "b77996d-dirty",
-    "hf_revision": "49c2e98baab3abd69344dab51a48d9a1659a9aac",
+    "hf_revision": "b388893500bbd9ca892aea2100e969a88c68a806",
     "max_of_seeds_minority_f1": 0.658602,
     "median_of_seeds_minority_f1": 0.651029,
     "min_of_seeds_minority_f1": 0.64177,
@@ -1226,7 +1226,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "ec43e51cf0c4a08d9b2beaa0f30347b62152043f",
+    "hf_revision": "ba98949d121ecf26b69fb1b13e3d17ac3a88c0e7",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1413,7 +1413,7 @@
       "student_flagged": 5497,
       "teacher_flagged": 1117
     },
-    "hf_revision": "ab9f8de74816bff99a164f884d434ef6f9b28f38",
+    "hf_revision": "82a22ed2dcc72353728c75d05cd70020d40eb31f",
     "metric_delta": 0.307281,
     "metric_delta_pp": 30.7281,
     "metric_name": "minority_class_f1",
@@ -1571,7 +1571,7 @@
     },
     "features_int8_head_auroc": 0.8062589191862829,
     "git_sha": "e81d17b-dirty",
-    "hf_revision": "dff90e809f691ed2978953f5c16b279186ca02c7",
+    "hf_revision": "37d70fef56831c06fe81e1b06f415ec36744f717",
     "int8_decisions_differing_at_operating_point": 134,
     "n_parameters": 11170753,
     "n_test_images": 25589,
@@ -1720,7 +1720,7 @@
         "5": 0.892568
       }
     },
-    "hf_revision": "f44b3c6799fc4a39ee5e4ee31d6c614ab2aa2c40",
+    "hf_revision": "a35fccd65fd523e5d018ae9efaf9c4650188f03d",
     "majority_class_rate": 0.685879,
     "metric_name": "auc",
     "metric_note": "`auc` is the exported seed's test AUC on all 347 test nodules, chosen by validation AUC as pre-registered; `five_seeds_test_auc` is the pre-registered comparison with the same network with a ReLU, and `ckks` the record's run of the page's module on every test crop.",
@@ -2027,7 +2027,7 @@
       "teacher": 0.304488
     },
     "git_sha": "365785e-dirty",
-    "hf_revision": "231db244a9fa218501846531ad103644d6c77612",
+    "hf_revision": "be45c29036b2d063b1abf1dfe85bb1c3a16ca1a7",
     "k_rows": 8,
     "metric_delta": 0.010171,
     "metric_delta_pp": 1.0171,
@@ -2989,7 +2989,7 @@
       "opset": 17
     },
     "git_sha": "02e05ff-dirty",
-    "hf_revision": "6fbeb2250f5ac3b65ce5a0af91022de4bd7d3537",
+    "hf_revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e",
     "metric_note": "ESA-ADB's event-wise F0.5 for anomalies alone, scored by a reimplementation of its ESAScores: an anomaly is detected when any flagged event intersects it, and a flagged event is a false positive only when it intersects no annotated event of any category. corrected_event_wise_f0_5 multiplies event precision by the time-level true-negative rate, as ESA-ADB reports it; event_wise_f0_5 does not. Telemanom's paper prints 0.71 under F0.5 in its Table 2, though its own precision and recall there (87.5% and 80.0% overall) give 0.86. point_adjusted_f1 is shown only to expose how much point adjustment inflates: Kim et al. (AAAI 2022) show that under point adjustment even a random anomaly score can reach state-of-the-art. Only labels whose ESA-ADB Category is 'Anomaly' count as positives; the 63 rare nominal events annotated on these six channels do not.",
     "n_anomaly_events_timeline": 51,
     "n_anomaly_intervals": 320,
@@ -3592,7 +3592,7 @@
     },
     "framing": "Architecture comparison, not a performance claim. The published model is the random forest; the quantum-kernel SVC and the variational QNN are recorded beside it and not published. The data is synthetic because no public real QKD-attack capture was found. Published QML-IDS results are mixed rather than uniformly below a random forest: Al-Kuwari et al. (arXiv:2509.14282) report a hybrid QLSTM at 94.7% against their own random forest, while arXiv:2512.05069 was withdrawn by its own authors for insufficient evaluation. Per-class F1 is the headline; aggregate accuracy is shown beside it because Engelen et al. (WTMC 2021) demonstrated it stays at 0.99 across a label correction that moved Bot F1 from 0.60 to 0.99.",
     "git_sha": "67dcd50-dirty",
-    "hf_revision": "59bbb6ed14f877ee616519706014f64e84a6187a",
+    "hf_revision": "ebb5fbcaca345082f9060423bec8313d92c9da85",
     "n_classes": 8,
     "n_samples": 2400,
     "quantum_beats_classical": false,
@@ -3626,7 +3626,7 @@
     "agreement": 0.995,
     "argmax_location": "a garbled circuit, on additive shares of the 8 masked class scores (the page, since 2026-11-23)",
     "distilled_on": "teacher predict_proba (soft targets), weighted one-copy-per-class",
-    "hf_revision": "276f3390de6acd931d7c9c119a9de526df656ade",
+    "hf_revision": "18104a14bc8e72b83ce3761b9943538d7b933dab",
     "macro_f1": 0.988329,
     "metric_note": "Read `n_classes_predicted` before `macro_f1`. A linear student that stops predicting a class scores 0 on it by construction, and macro F1 then averages in a zero that looks like poor discrimination rather than an absent output - this repo's own QNN carries exactly that defect and is documented as doing so, so the check is not hypothetical. `agreement` is recorded but is NOT evidence the minority classes survived: agreement on the finance student rose from 0.884 to 0.947 across a change that left minority-class F1 unmoved, which is why per-class F1 is the headline here and the aggregate is a companion.",
     "n_classes": 8,

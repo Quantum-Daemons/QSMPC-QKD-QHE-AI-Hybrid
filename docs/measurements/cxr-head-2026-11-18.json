@@ -1,7 +1,7 @@
 {
  "_about": "The chest X-ray model's last layer for the medical page's split inference; written by scripts/export_cxr_head.py from the published model.safetensors and checked against the published graphs.",
  "model": "medical_fl.cxr_fedavg",
- "hf_revision": "dff90e809f691ed2978953f5c16b279186ca02c7",
+ "hf_revision": "37d70fef56831c06fe81e1b06f415ec36744f717",
  "check": {
   "films": 16,
   "max_abs_logit_difference_float32": 1.2305400947099088e-06,
@@ -9,5 +9,13 @@
   "decisions_agreeing_int8": 16,
   "operating_point_logit": -2.2849953174591064,
   "decision_threshold": 0.09237328972186301
- }
+ },
+ "hf_revision_moved": [
+  {
+   "from": "dff90e809f691ed2978953f5c16b279186ca02c7",
+   "card_republished_on": "2026-12-04",
+   "pin_moved_on": "2026-12-04",
+   "why": "a README-only republish of the card after #7 merged (the card as the registry writes it after batches 26 and 27); every file the pin records (eval_sample.json, feature_spec.json, features_report.json, onnx/features.onnx, onnx/features_int8.onnx, onnx/model.onnx, onnx/model_int8.onnx) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+  }
+ ]
 }

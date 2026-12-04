@@ -505,7 +505,11 @@ and notices of what they link.
   still served 1.31.1; the notice now cites the Internet Archive's copy of the LICENSE of 2026-10-18, which reads
   MIT, "Copyright (c) Microsoft Corporation". The cause of the 404 was not established.
 - **@huggingface/transformers** and **@mlc-ai/web-llm** (both Apache-2.0) - the Agentic AI panel's two engines. Their
-  models and the libraries this project builds for one of them: section 5b.
+  models and the libraries this project builds for one of them: section 5b. Since 0.2.88 web-llm declares its runtime,
+  tokenizers and grammar engine as dependencies of their own (**@mlc-ai/web-runtime**, **@mlc-ai/web-tokenizers**,
+  **@mlc-ai/web-xgrammar**, all Apache-2.0) with **loglevel** (MIT), so the lockfile installs them; its bundle
+  (`lib/index.js`, read at 0.2.89 on 2026-12-04) still carries that code inline under its own notice and imports none
+  of them, so the page ships none of the four and the build's notices list web-llm alone, as before.
 - **MCP Python SDK** (`mcp`, MIT) - the quantum-safe MCP server; the official
   **@modelcontextprotocol/server-filesystem** for external-MCP interop, MIT and Apache-2.0 while its
   project moves from one to the other (its repository's LICENSE explains which contributions are under

@@ -7,8 +7,8 @@
 #
 # Pyodide's lock file (walkthroughs/pyodide-lock.json, the packages the walkthrough runs in the visitor's browser) is no
 # format OSV-Scanner reads. Its packages are written out as a Pipfile.lock, which the scanner reads as locked: as a
-# requirements list they would be resolved transitively, and marimo's own Pyodide lock pairs marimo-base 0.26.0 with
-# msgspec 0.20.0, below what PyPI's marimo asks for, so resolution fails and nothing is scanned (2026-12-03, research
+# requirements list they would be resolved transitively, and marimo's own Pyodide lock pairs marimo-base (0.26.1 since
+# 2026-12-04, 0.26.0 before) with msgspec 0.20.0, below the 0.22.0 PyPI's marimo asks for, so resolution fails and nothing is scanned (2026-12-03, research
 # pass 8: the file had never been scanned, and the pymdown-extensions it locked was inside two advisories).
 #
 # Usage: bash scripts/scan_lockfiles.sh <osv-scanner binary> [extra osv-scanner flags]

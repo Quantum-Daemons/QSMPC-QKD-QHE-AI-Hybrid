@@ -43,8 +43,12 @@ REQUIREMENTS = HERE / "requirements.lock"
 RUFF_LOCK = HERE / "ruff.lock"
 #: The ruff each pinned marimo asks uv for (`_RUFF_REQUIREMENT` in marimo/_export/local_modules.py, read at its tag). A marimo
 #: bump fails --check until this is re-read, and the build compares it with the installed marimo as well.
-MARIMO_RUFF = {"0.25.2": "0.15.18", "0.26.0": "0.15.18"}  # 0.26.0 read at its tag on 2026-11-27
+MARIMO_RUFF = {"0.25.2": "0.15.18", "0.26.0": "0.15.18", "0.26.1": "0.15.18"}  # 0.26.1 read at its tag on 2026-12-04
 
+#: The Pyodide core moves only with marimo's: marimo bundles Pyodide's loader (`"pyodide": "314.0.0"` in frontend/package.json,
+#: still at 0.26.1, read at its tag on 2026-12-04) and calls loadPyodide without turning off `checkAPIVersion`, which is on by
+#: default and throws "Pyodide version does not match" for any other core. Pyodide 314.0.8 (2026-11-13) waits for a marimo
+#: that pins it.
 PYODIDE = "v314.0.0"
 BASE = f"https://cdn.jsdelivr.net/pyodide/{PYODIDE}/full/"
 CORE = ("pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip")
@@ -53,7 +57,8 @@ ROOTS = ("micropip", "msgspec", "marimo-base", "markdown", "pymdown-extensions",
 #: Wheels taken past marimo's own lock file, each for a published advisory (Round 86, research pass 8, 2026-12-03, on the
 #: owner's choice). marimo 0.26.0's lock for Pyodide v314.0.0 ships pymdown-extensions 10.21.3, inside GHSA-9xwg-3r6f-jcx2
 #: (path traversal in the b64 extension, fixed in 11.0.0) and GHSA-gm37-52c6-37mw (ReDoS in caret, tilde, betterem and
-#: magiclink, fixed in 11.0.1); marimo-base 0.26.0 itself asks for pymdown-extensions>=10.21.2,<12, and 11.0.2 needs only
+#: magiclink, fixed in 11.0.1), and 0.26.1's still does (2026-12-04); marimo-base 0.26.0 and 0.26.1 ask for
+#: pymdown-extensions>=10.21.2,<12, and 11.0.2 needs only
 #: markdown>=3.6 and pyyaml, both in the lock. --refresh applies each entry whose version is above marimo's, and --check fails
 #: when the lock file carries an older wheel than the entry. Drop an entry once marimo's own lock reaches its version.
 OVERRIDES = {

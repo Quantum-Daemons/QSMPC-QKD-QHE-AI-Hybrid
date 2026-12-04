@@ -32,7 +32,7 @@ def entry(uri: str, status: int = 200, method: str = "GET", ua: str = "Mozilla/5
 @pytest.mark.parametrize("uri,ctype,expected", [
     ("/assets/vendor-transformers-BxY1_2a.js", "text/javascript", "A1"),
     ("/assets/vendor-webllm-Q9z-x.js", "text/javascript", "A2"),
-    ("/webllm/0.2.87/Qwen2.5-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm", "application/wasm", "A3"),
+    ("/webllm/0.2.89/Qwen2.5-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm", "application/wasm", "A3"),
     ("/usecases?usecase=finance_aml", "text/html; charset=utf-8", "P"),
     ("/assets/index-CFZLXWrt.js", "text/javascript", None),
     ("/assets/ort-wasm-simd-threaded.jsep.wasm", "application/wasm", None),
