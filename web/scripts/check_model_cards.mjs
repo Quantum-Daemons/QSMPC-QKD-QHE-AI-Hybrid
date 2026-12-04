@@ -50,6 +50,7 @@ await esbuild.build({
       `export { ModelPanel } from ${src("src/components/ModelPanel")};`,
       `export * as page from ${src("src/pages/UseCasePage")};`,
       `export { modelsFor } from ${src("src/lib/config")};`,
+      `export { nameOnPage } from ${src("src/lib/modelNames")};`,
       `export { createElement } from "react";`,
       `export { renderToStaticMarkup } from "react-dom/server.browser";`,
     ].join("\n"),
@@ -75,7 +76,9 @@ const block = (html, label) => html.split('class="model-block"').slice(1).find((
 {
   const spec = m.modelsFor("finance_aml").find((s) => s.key === "finance_aml.student");
   const html = panel("finance_aml");
-  const b = text(block(html, spec.label));
+  // By the name the block prints: since batch 29 a model the page no longer encrypts is named as replaced in its block
+  // (`nameOnPage`), so its registry label no longer finds it and the check went inert (the gate of 2026-12-04).
+  const b = text(block(html, m.nameOnPage("finance_aml", spec)));
   check("baseline", b.length > 0, "the finance student's block was not rendered - this check is inert");
   check("baseline", !b.includes("NOT measured here"),
     "the finance student's card says its baseline is NOT measured here, beside the row that measures it");
