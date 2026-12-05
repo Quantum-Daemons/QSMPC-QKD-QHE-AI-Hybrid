@@ -26,6 +26,7 @@ matplotlib>=3.8           # benchmark/result plots
 # --- Model registry: train -> export -> publish (Round 17) -------------------
 # Artifact persistence + Hugging Face publishing for the per-industry T2 models.
 huggingface_hub>=1.26     # v1.0.0 removed the `huggingface-cli` entry point; the CLI is now `hf`.
+filelock>=4.3.0            # 2026-12-05: 30 GitHub advisories against 4.2.9 (published 2026-12-04, 5 medium, 25 low: lock-directory races and Windows oplocks), fixed in 4.3.0; transitive via huggingface-hub and torch, never in the browser bundle
                           # Xet is the default backend; use upload_folder (upload_large_folder is deprecated).
 safetensors>=0.4          # checkpoint format for the trained T2 models
 skl2onnx>=1.16            # sklearn -> ONNX (genomics PRS, the distilled CKKS-linear students)
