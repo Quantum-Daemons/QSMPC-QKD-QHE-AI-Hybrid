@@ -659,8 +659,12 @@ def main() -> int:
         "features": feature_names,
         "decision_threshold": float(thr),
         "batch_reach_minutes": reach,
-        "notes": ("The first 32 are per-account aggregates, fitted on the training window only, where unseen accounts score 0; the rest are per-transaction "
-                  "window features and pair counts up to the end of the transaction's batch of 2,048, at most batch_reach_minutes past it."),
+        # Which of the 32 are causal, which the note said none were (the Hub review of 2026-12-05).
+        "notes": ("The first 32 are the transaction's own attributes and its accounts' features: 11 per-account aggregates (degrees, "
+                  "unique counterparties, fan ratios and amount statistics) computed causally, each row from strictly earlier "
+                  "transactions only, and the structural features and the payment format's risk fitted on the training window "
+                  "only, where unseen accounts score 0; the rest are per-transaction window features and pair counts up to the "
+                  "end of the transaction's batch of 2,048, at most batch_reach_minutes past it."),
     }, indent=2) + "\n")
 
     train.record_metrics("finance_aml.gbm", {

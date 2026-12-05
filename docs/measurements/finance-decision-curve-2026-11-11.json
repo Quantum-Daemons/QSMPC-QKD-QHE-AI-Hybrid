@@ -11,7 +11,7 @@
  },
  "inputs": {
   "model_key": "finance_aml.gbm",
-  "hf_revision": "f8ed92aa587c087be1c0ec01e5e4c6f10fcdd3aa",
+  "hf_revision": "053568e59be81a8e572a6856f94af2de6522aef0",
   "graph_sha256": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5",
   "eval_sample_git_blob": "620e547ad6891b660df74f1494127dea6a666b75",
   "calibration": {
@@ -85,6 +85,12 @@
     "sample_republished_on": "2026-12-05",
     "pin_moved_on": "2026-12-05",
     "why": "a README-only republish of the card and a re-upload of the evaluation sample with its texts corrected after the Hub review of 2026-12-05 (the card as the registry writes it after batch 33); read from the Hub's file listing, every pinned file but README.md and eval_sample.json has the same SHA-256 at both revisions, and the sample differs in its texts alone (its samples, labels and expected figures are equal), so the figures stand"
+   },
+   {
+    "from": "f8ed92aa587c087be1c0ec01e5e4c6f10fcdd3aa",
+    "feature_spec_republished_on": "2026-12-05",
+    "pin_moved_on": "2026-12-05",
+    "why": "the feature spec re-uploaded with its notes corrected after the Hub review of 2026-12-05; read from the Hub's file listing, every pinned file but feature_spec.json has the same SHA-256 at both revisions, and the spec differs in its notes alone (its features and decision threshold are equal), so the figures stand"
    }
   ],
   "eval_sample_git_blob_moved": [
