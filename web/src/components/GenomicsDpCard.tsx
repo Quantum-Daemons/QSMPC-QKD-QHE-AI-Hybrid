@@ -23,8 +23,10 @@ export default function GenomicsDpCard({ dp }: { dp: GenomicsDpArtifact }) {
       <h3>The pooled count, released with differential privacy</h3>
       <p style={{ marginTop: 4 }}>
         Each of the {dp.cohorts} cohorts adds its share of exact discrete Gaussian noise to its count of the effect allele
-        at {dp.variant} before the secure sum, so the sum the cohorts recover is already noisy (the distributed discrete
-        Gaussian of Kairouz, Liu and Steinke, ICML 2021). The unit is one person, who moves the count by at most 2.
+        at {dp.variant}, in the fixed point 1/{dp.scale}, and the noisy counts are pooled by a second secure sum, over the
+        prime 2<sup>31</sup> &minus; 1, so the sum the cohorts recover is already noisy (the distributed discrete Gaussian of
+        Kairouz, Liu and Steinke, ICML 2021). The secure sum the diagram shows is the exact one, kept only to measure the
+        noise. The unit is one person, who moves the count by at most 2.
       </p>
       <table className="table">
         <tbody>
@@ -50,8 +52,7 @@ export default function GenomicsDpCard({ dp }: { dp: GenomicsDpArtifact }) {
         it goes back to that person, and DP protects people inside a released dataset. The noise is drawn from this
         tab&apos;s CSPRNG with an exact sampler (Canonne, Kamath and Steinke, 2020), whose Renyi conversion turns the
         concentrated DP into epsilon, and every 1000 Genomes individual
-        here is public. Each run draws fresh noise, so each run is its own release: k runs of the same count together
-        are k times the rho of one.
+        here is public.
       </p>
       <DpLedgerPanel population="genomics" thisRun={{ epsilon: dp.epsilonAchieved, delta: dp.delta }}
         thisRunLabel="This run's count" />
@@ -79,9 +80,10 @@ function ThresholdBgv({ dp }: { dp: GenomicsDpArtifact }) {
       <p className="small" style={{ marginTop: 4 }}>
         Each cohort encrypts its contribution - its count in the fixed point 1/16 plus its share of the noise - under the
         {" "}{dp.cohorts} cohorts&apos; collective key, the ciphertexts are added, and all {dp.cohorts} cohorts&apos;
-        decryption shares open the sum once (Lattigo v6.2.0, threshold BGV, 128-bit smudging, in a Web Worker; the 12.6 MB
-        module loads only when asked; <a href="/licenses/qsh-fedthresh.txt" target="_blank" rel="noopener noreferrer">its
-        notices</a>). BGV is exact, so it must give the masked secure sum&apos;s integer.
+        decryption shares open the sum once (Lattigo v6.2.0, threshold BGV, 128-bit smudging, in a Web Worker; the module,
+        about 13 MB, loads only when asked; <a href="/licenses/qsh-fedthresh.txt" target="_blank" rel="noopener noreferrer">its
+        notices</a>). BGV is exact, so it must give the integer of the second secure sum, the masked one over
+        2<sup>31</sup> &minus; 1.
       </p>
       <button className="btn" disabled={state.status === "running"} onClick={run}>
         {state.status === "running" ? "Running: loading the WebAssembly module and summing" : "Sum under threshold BGV"}
@@ -92,7 +94,7 @@ function ThresholdBgv({ dp }: { dp: GenomicsDpArtifact }) {
           <tbody>
             <tr><th scope="row" style={{ textAlign: "left" }}>Released count, decrypted from the BGV sum</th>
               <td><b>{(r.sum / dp.scale).toFixed(2)}</b></td></tr>
-            <tr><th scope="row" style={{ textAlign: "left" }}>The masked secure sum&apos;s integer, from the same contributions</th>
+            <tr><th scope="row" style={{ textAlign: "left" }}>The masked secure sum&apos;s integer, over 2<sup>31</sup> &minus; 1, from the same contributions</th>
               <td>{viaMasks} against {r.sum}: {r.sum === viaMasks ? "the same, to the bit" : "DIFFERENT"}</td></tr>
             <tr><th scope="row" style={{ textAlign: "left" }}>Statistical security of the decryption shares</th>
               <td>{r.statSecBits} bits over each whole share (one decryption under a fresh key); flooding uniform on
@@ -107,8 +109,8 @@ function ThresholdBgv({ dp }: { dp: GenomicsDpArtifact }) {
       <p className="muted small" style={{ marginTop: 8 }}>
         What this changes is who could read one cohort&apos;s contribution: under the masks nobody can until all are
         added, and under BGV nobody can without every cohort&apos;s decryption share. It costs each cohort a ciphertext and
-        a decryption share of hundreds of kilobytes (the table gives this run&apos;s), where its two additive shares are 8
-        bytes. It is the same release, not a second one: the contributions and so their noise
+        a decryption share of hundreds of kilobytes (the table gives this run&apos;s), where its two additive shares modulo
+        2<sup>31</sup> &minus; 1 are 8 bytes. It is the same release, not a second one: the contributions and so their noise
         are the masked run&apos;s. A fresh key is made for each press, so no cohort makes a second decryption share for a
         ciphertext, which Lattigo&apos;s security notes say must be considered insecure. Every cohort runs in this tab.
       </p>

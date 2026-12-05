@@ -147,10 +147,11 @@ def satellite() -> dict:
         "models": ["satellite_comms.opssat", "satellite_comms.opssat_student"],
         "provenance": "OPS-SAT-AD, real telemetry from ESA's OPS-SAT CubeSat: the benchmark's own "
                       "test partition, entire.",
-        "split_note": f"None of these {len(pts)} segments was used to fit satellite_comms.opssat or "
-                      "satellite_comms.opssat_student, which are fitted on the benchmark's train "
+        # Names for keys, and no "its payload says so" (the satellite content review of 2026-12-05).
+        "split_note": f"None of these {len(pts)} segments was used to fit the published OPS-SAT detector or "
+                      "its CKKS student, which are fitted on the benchmark's train "
                       "partition. (The page's plaintext anomaly demo is a different regression, "
-                      "fitted on 370 of these segments; its payload says so.)",
+                      "fitted on 370 of these segments, as the run's log says.)",
         "licence": "CC-BY-4.0",
         "licence_url": CC_BY_4,
         "attribution": f"{reg.DS_OPSSAT_AD.attribution} ESA OPS-SAT mission data.",
@@ -162,10 +163,11 @@ def satellite() -> dict:
         "separability_auc_pr": sep,
         "separability_method": SEPARABILITY_ESTIMATOR,
         "base_rate": base,
-        "note": "Chosen by scoring all 171 feature pairs on the benchmark split, not by eye. "
-                f"AUC-PR {sep} ({SEPARABILITY_ESTIMATOR}) against a base rate of {base}: the "
+        # The figures are the caption's own sentence, from separability_auc_pr and base_rate; this repeated them, and
+        # "true labels only" the caption's "coloured by TRUE class" (the satellite content review of 2026-12-05).
+        "note": "Chosen by scoring all 171 feature pairs on the benchmark split, not by eye: the "
                 "classes separate in this projection, which is why it is the plane a model's "
-                "decisions are worth reading on. This figure draws the true labels only.",
+                "decisions are worth reading on.",
         "points": pts,
     }
 
@@ -543,8 +545,9 @@ def genomics() -> dict:
                        f"gnomADg:{GNOMAD_X} and gnomADg:{GNOMAD_Y}; Ensembl does not name the gnomAD "
                        f"release), for the variants of {score_id} this page scores. The page's own "
                        f"genotypes are 30 1000 Genomes individuals; this draws population-scale "
-                       f"frequencies of the same alleles from a CC0 source (gnomAD's terms also have "
-                       f"every user agree not to attempt to reidentify participants). Each point is "
+                       # gnomAD's terms on re-identification are in the credit, which the same caption prints (the
+                       # genomics content review of 2026-12-05 read them twice, spelled two ways).
+                       f"frequencies of the same alleles from a CC0 source. Each point is "
                        f"one variant of the score itself, so this is the same modality from a "
                        f"different cohort, not a different measurement."),
         "models": [],
@@ -554,7 +557,7 @@ def genomics() -> dict:
         "licence_url": CC0_1,
         "attribution": (f"Genome Aggregation Database (gnomAD) genomes, Broad Institute "
                         f"(https://gnomad.broadinstitute.org/), read through Ensembl release {release}'s "
-                        f"REST variation endpoint. CC0 - no attribution is required; it is given because "
+                        f"REST variation endpoint. CC0 1.0: no attribution is required; it is given because "
                         f"gnomAD asks for it and a link back. gnomAD's terms bind users not to attempt "
                         f"to re-identify participants."),
         "modifications": (f"Effect-allele frequencies of {len(pts)} of the score's {n_score} scored "
@@ -568,9 +571,12 @@ def genomics() -> dict:
         "x": {"key": f"af_{GNOMAD_X}", "label": f"effect-allele frequency, gnomAD {GNOMAD_X}"},
         "y": {"key": f"af_{GNOMAD_Y}", "label": f"effect-allele frequency, gnomAD {GNOMAD_Y}"},
         "class_names": ["weight below the median", "weight at or above the median"],
+        # The caption said "coloured by TRUE class" over variants coloured by their weight's half (the same review).
+        "colour_by": "effect-weight half, not an outcome",
         "base_rate": _round(n_big / len(pts)),
+        # y against x, as the chart's title reads: nfe up, eas across (the same review found them reversed).
         "note": (f"{len(pts)} of the {n_score} variants this page scores, each placed by its effect "
-                 f"allele's frequency in gnomAD's {gx} against its {gy} genomes. The diagonal is "
+                 f"allele's frequency in gnomAD's {gy} against its {gx} genomes. The diagonal is "
                  f"ancestry-invariant; distance from it is the portability problem in its raw form. "
                  # Round 86: this said the larger-effect variants "are the weights that move a score across
                  # ancestries", while the smaller-effect ones diverge MORE often (26 of 69 against 31 of 108),
@@ -705,7 +711,8 @@ def telecom_nidd() -> dict:
         "models": ["telecom_ids.nidd"],
         "provenance": "5G-NIDD: real traffic from a 5G test network at the University of Oulu, as flow "
                       "statistics. This is the network layer, a different task from the QKD-layer "
-                      "attacks the other model on this page classifies, with no feature in common.",
+                      # Two QKD-layer models are published here, so not "the other model" (the telecom review).
+                      "attacks the page's QKD-attack models classify, with no feature in common.",
         "split_note": f"{len(pts):,} rows from the published evaluation sample, a per-class-floored draw "
                       "of the held-out quarter of the seed-42 stratified split: none was used to fit "
                       "telecom_ids.nidd. The floor over-represents the rare attacks, so the base rate "

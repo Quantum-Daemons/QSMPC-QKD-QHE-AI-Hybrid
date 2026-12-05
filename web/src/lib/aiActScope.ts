@@ -102,10 +102,11 @@ export const AI_ACT_SCOPE: Record<string, AiActScope> = {
     highRisk: "no",
     basis: "Annex III 2 (safety components of critical digital infrastructure) read with recital 55; Art. 2(3)",
     from: null,
-    text: "As a tool used solely for cybersecurity, not high-risk on the reading recital 55 gives, since "
-      + "Annex III 2 covers safety components of critical digital infrastructure, so Art. 13 does not bind "
-      + "it. Used exclusively for military, defence or national security purposes, it is outside the Act "
-      + "altogether (Art. 2(3)).",
+    // A main verb, and one "since ... so" (the telecom content review of 2026-12-05).
+    text: "Used solely for cybersecurity, it is not high-risk on the reading recital 55 gives: Annex III 2 "
+      + "covers safety components of critical digital infrastructure, and a component used solely for "
+      + "cybersecurity is not one, so Art. 13 does not bind it. Used exclusively for military, defence or "
+      + "national security purposes, it is outside the Act altogether (Art. 2(3)).",
   },
   satellite_comms: {
     highRisk: "depends",

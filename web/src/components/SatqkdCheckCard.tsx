@@ -37,12 +37,15 @@ export default function SatqkdCheckCard() {
   const rows = [...d.check_b_prime].sort((p, q) => p.half_window_s - q.half_window_s);
   return (
     <div className="card" id="sat-satqkd" style={{ marginTop: 14 }}>
-      <h3>SatQuMA&apos;s published key lengths, recomputed, and this page&apos;s bound on the same pass <StageBadge kind="offline" /></h3>
+      {/* "This project's", with the statistics named: checks B and B' ran the fibre page's "tighter" statistics, and this
+          page's own default is Chernoff (the satellite content review of 2026-12-05). */}
+      <h3>SatQuMA&apos;s published key lengths, recomputed, and this project&apos;s bound on the same pass <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
         Sidhu et al. computed their satellite finite-key figures with SatQuMA and published the terms behind them. Recomputed from
         each row&apos;s own terms by their Eq. (2), {a.keyed_equal} of the {a.rows_with_a_key} rows with a key give exactly the key
         length they record{a.rows_without_a_key ? <>, and the other {a.rows_without_a_key} rows have none</> : null}. This
-        page&apos;s three-intensity bound on the same zenith pass, with the same channel, counts close to SatQuMA (the ratio is
+        project&apos;s three-intensity bound, with the fibre page&apos;s &quot;tighter&quot; statistics, on the same zenith pass
+        and with the same channel, counts close to SatQuMA (the ratio is
         in the table) and keeps less key, because its phase-error bound is about three times SatQuMA&apos;s. The pre-registered
         comparison read the deposit&apos;s system loss as a loss to add and counted the zenith&apos;s loss
         twice{d.check_b_found_a_key ? null : <>, so it found no key</>}; the one below, chosen after that result and labelled
@@ -50,7 +53,7 @@ export default function SatqkdCheckCard() {
       </p>
       <div style={{ overflowX: "auto" }}>
         <table className="table small">
-          <thead><tr><th>Window: either side of the peak</th><th>SatQuMA&apos;s key (bits)</th><th>This page&apos;s bound (bits)</th>
+          <thead><tr><th>Window: either side of the peak</th><th>SatQuMA&apos;s key (bits)</th><th>This project&apos;s bound, the fibre page&apos;s statistics (bits)</th>
             <th>Ratio</th><th>Key-basis counts, ratio</th><th>Phase error: SatQuMA / here</th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -68,12 +71,12 @@ export default function SatqkdCheckCard() {
         as Lim et al. print it, so that it reproduces the published tables, which the cap would exceed. Taking SatQuMA&apos;s
         differences one at a time (a second addendum, written after these results and labelled so): its cap, then the
         satellite page&apos;s own statistics ({d.satellite_statistics.replace("free_space_finite_key_deviation = ", "").replace(/'/g, "")}, where the
-        comparison above ran the configured default), then SatQuMA&apos;s window of one-second slots at the whole seconds either
+        comparison above ran the fibre page&apos;s &quot;tighter&quot; ones), then SatQuMA&apos;s window of one-second slots at the whole seconds either
         side of the peak. Each column is this project&apos;s key as a share of SatQuMA&apos;s.
       </p>
       <div style={{ overflowX: "auto" }}>
         <table className="table small">
-          <thead><tr><th>Window: either side of the peak</th><th>This page&apos;s bound</th><th>With SatQuMA&apos;s cap</th>
+          <thead><tr><th>Window: either side of the peak</th><th>The fibre page&apos;s statistics</th><th>With SatQuMA&apos;s cap</th>
             <th>Also the satellite&apos;s statistics</th><th>Also SatQuMA&apos;s one-second slots</th>
             <th>Key-basis counts, ratio, with all three</th><th>Phase error: SatQuMA / with all three</th></tr></thead>
           <tbody>

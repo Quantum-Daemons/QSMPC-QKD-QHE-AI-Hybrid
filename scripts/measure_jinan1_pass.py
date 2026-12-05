@@ -375,9 +375,15 @@ def main() -> int:
                                                                                               "fall_last_minus_model_db"))}}
                        if robustness else {})},
         "licence": "CC-BY-4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/", "attribution": CITATION,
+        # The rule the seconds were chosen by, and how many carry a block QBER: "the 353 seconds with a QBER" was the
+        # pre-registered rule's wording, and post hoc only 283 of them do (the satellite content review of 2026-12-05).
         "modifications": (f"Counts and slant ranges per second from Fig. 4b and QBER from Fig. 4c, joined on the second "
-                          f"(the first row of a repeated second kept); the {len(used)} seconds with a QBER and counts above "
-                          f"the background; the background, {background:g} per second, subtracted; the model's figures "
+                          f"(the first row of a repeated second kept); the {len(used)} seconds "
+                          + (f"whose counts exceed {POST_HOC_LINK_MULTIPLE:g} times the background (the median of the "
+                             f"file's first and last {POST_HOC_END_SECONDS} seconds), of which "
+                             f"{sum(1 for x in used if qkd[x][0] > 0)} carry a block QBER" if args.post_hoc
+                             else "with a block QBER and counts above the background")
+                          + f"; the background, {background:g} per second, subtracted; the model's figures "
                           "beside them are this project's."),
     }, indent=1) + "\n")
     print(f"wrote the record and {site}")

@@ -109,7 +109,7 @@ export default function SatelliteQcnnCard() {
     <div className="card" id="sat-qcnn" style={{ marginTop: 14 }}>
       <h3>A QCNN on real telemetry, and its tree network under CKKS <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
-        An 8-wire tree QCNN, trained on real satellite telemetry as a pre-registration fixed before any run
+        An 8-wire tree QCNN, trained on real satellite telemetry as pre-registered before any run
         (<code>references/satellite-qcnn-tn-preregistration.md</code>). Its circuit is a tree tensor network, simulated
         here classically and exactly; it is not quantum hardware, and nothing here is a claim of quantum advantage.
       </p>
@@ -156,7 +156,10 @@ export default function SatelliteQcnnCard() {
         {fig.qcnn_seed0.average_precision >= fig.logistic_regression.average_precision ? " ahead of" : " behind"} plain logistic
         regression on the same inputs.
         {fig.reference_rows ? <> The shipped OPS-SAT models read all nineteen features (average precision {Object.values(fig.reference_rows).map((r) => (r.auc_pr ?? 0).toFixed(3)).join(" and ")}): not like for like.</> : null}
-        {fig.note ? <> {fig.note} At its own rule, a positive logit, seed 0 scores a minority F1 of {f3(fig.trainer_rule_minority_f1)}, reported, not chosen.</> : null}
+        {/* Every time, not only beside a note: the count sentence below is at this rule, and on OPS-SAT, with no note, nothing
+            reconciled its 0.860 with the table's 0.893 (the satellite content review of 2026-12-05). */}
+        {fig.note ? <> {fig.note}</> : null} At its own rule, a positive logit, seed 0 scores a minority F1 of{" "}
+        {f3(fig.trainer_rule_minority_f1)}, reported, not chosen; the table&apos;s column is at the threshold chosen on validation.
       </p>
       {tn ? (
         <p className="small" id="sat-qcnn-tn" style={{ margin: "6px 0 0" }}>
@@ -165,7 +168,8 @@ export default function SatelliteQcnnCard() {
         </p>) : null}
       <p className="small" style={{ margin: "8px 0 0" }}>
         In this tab, on {file.rows_about}: the tree contraction gives {counts.tp} true and {counts.fp} false alarms, {counts.fn} missed
-        and {counts.tn} correctly quiet, at the circuit&apos;s own threshold. On the first row it equals the state vector
+        and {counts.tn} correctly quiet, at the circuit&apos;s own rule, a positive logit (a minority F1 of{" "}
+        {f3((2 * counts.tp) / Math.max(1, 2 * counts.tp + counts.fp + counts.fn))}). On the first row it equals the state vector
         to {stateVectorCheck != null ? stateVectorCheck.toExponential(1) : "-"}.
       </p>
       <div className="btn-row" style={{ marginTop: 10 }}>

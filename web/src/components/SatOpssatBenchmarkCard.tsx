@@ -49,8 +49,8 @@ export default function SatOpssatBenchmarkCard() {
   const teacher = achieved("satellite_comms.opssat");
   const student = achieved("satellite_comms.opssat_student");
   const ours: Point[] = [];
-  if (typeof teacher?.auc_pr === "number" && typeof teacher?.f1 === "number") ours.push({ name: "this page: gradient-boosted trees", aucpr: teacher.auc_pr, f1: teacher.f1, kind: "this page" });
-  if (typeof student?.auc_pr === "number" && typeof student?.student_metric === "number") ours.push({ name: "this page: CKKS student", aucpr: student.auc_pr, f1: student.student_metric, kind: "this page" });
+  if (typeof teacher?.auc_pr === "number" && typeof teacher?.f1 === "number") ours.push({ name: "this page: OPS-SAT detector, gradient-boosted trees", aucpr: teacher.auc_pr, f1: teacher.f1, kind: "this page" });
+  if (typeof student?.auc_pr === "number" && typeof student?.student_metric === "number") ours.push({ name: "this page: OPS-SAT student, under CKKS", aucpr: student.auc_pr, f1: student.student_metric, kind: "this page" });
   ours.push({ name: "this page: QCNN (seed 0)", aucpr: q.figures.qcnn_seed0.average_precision, f1: q.figures.qcnn_seed0.minority_f1, kind: "this page" });
   const sup: Point[] = b.rows.filter((r) => r.supervised).map((r) => ({ name: r.model, aucpr: r.AUCPR, f1: r.F1, kind: "published, supervised" }));
   const unsup: Point[] = b.rows.filter((r) => !r.supervised).map((r) => ({ name: r.model, aucpr: r.AUCPR, f1: r.F1, kind: "published, unsupervised" }));

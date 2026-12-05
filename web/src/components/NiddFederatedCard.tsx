@@ -6,6 +6,7 @@
 // web/public/data/telecom_nidd/federated.json; the run's figures (the replayed last aggregation and the global model under
 // CKKS) come from `scoreNiddFederated` in clientCompute.ts as `artifacts.nidd_federated`.
 import { useEffect, useId, useState } from "react";
+import { CitedLicence } from "./DataCredit";
 import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
@@ -61,7 +62,7 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
     { label: "Station 1 alone", arm: c.alone[0] },
     { label: "Station 2 alone", arm: c.alone[1] },
     { label: "Federated: FedAvg under the page's pairwise masks", arm: c.federated, strong: true },
-    { label: "Pooled: every flow in one place (batch 6's linear student)", arm: c.pooled },
+    { label: "Pooled: every flow in one place (the 5G-NIDD linear student)", arm: c.pooled },
   ];
   // Why the comparison came out as it did, in the record's own figures, and only where they say it: when one station's
   // own model beats the federation by the mean, it is because that model carries to the other station's flows while
@@ -87,7 +88,7 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
       <h3>{title} <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
         A pre-registered comparison, run offline on every 5G-NIDD flow: the two base stations train one detector without
-        pooling their flows, by FedAvg for {fed.rounds} rounds of {fed.local_iterations} local L-BFGS iterations, each
+        pooling their flows, by FedAvg for {fed.rounds} rounds of {fed.local_iterations} local L-BFGS-B iterations, each
         round&apos;s two models weighted by their stations&apos; fit rows ({fed.weights.map((w) => w.toFixed(3)).join(" and ")})
         and summed under the page&apos;s pairwise masks; the penalty ({fed.l2.toExponential(0)}) and the temperature
         ({fed.temperature.toFixed(3)}) were chosen from masked sums of the stations&apos; validation losses. Each model is
@@ -157,7 +158,7 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
             <b style={{ color: live.replay.bitExact === live.replay.coordinates ? undefined : "var(--danger)" }}>
               {live.replay.bitExact} of {live.replay.coordinates} coordinates
             </b>{" "}equal the shipped global model bit for bit, in {live.replay.ms.toFixed(1)} ms.
-            {" "}The global model under CKKS over the student&apos;s {live.encrypted.rows.toLocaleString("en-US")} held-out flows,
+            {" "}The global model under CKKS over the 5G-NIDD linear student&apos;s {live.encrypted.rows.toLocaleString("en-US")} held-out flows,
             {" "}{live.encrypted.ciphertexts} ciphertexts, {live.encrypted.ms.toFixed(0)} ms: largest deviation
             {" "}{live.encrypted.maxAbsError.toExponential(2)}, {live.encrypted.decidedFlips} decision(s) flipped beyond twice
             that; criterion 3 <b>{live.encrypted.criterion3 ? "holds" : "fails"}</b>.
@@ -188,7 +189,7 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
         own, so the masks hide the updates from the aggregator only. The stations exchanged their row counts and each
         feature&apos;s mean and deviation in the clear, to standardise alike. The mask seeds come from X25519 alone, which is
         not post-quantum, and the masked updates are not sealed. One process played both stations and the aggregator,
-        offline and once; no differential privacy is applied. The split is the student&apos;s random one, so a
+        offline and once; no differential privacy is applied. The split is the 5G-NIDD linear student&apos;s random one, so a
         station&apos;s test flows share capture sessions with its training flows, and six inputs (sHops, dHops, sVid, dVid,
         SrcTCPBase, DstTCPBase) are columns Hameed and Ibrahim (2026) find stand in for the label; their re-run baselines
         lose 3.0 to 7.4 points of accuracy on their stricter protocol. Seq and Offset, which two other 2026 studies find
@@ -196,8 +197,8 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
         on the other station&apos;s flows, whose sessions it never saw, is the cross-station reading. The pre-registered
         re-run under stricter protocols is on the card below; the masks&apos; exactness does not depend on the split.
         Pre-registration: <code>{d.preregistration.file}</code>; record:{" "}
-        <code>{d.record}</code>. Data: {d.attribution.dataset},{" "}
-        <a href={d.attribution.licence_url} target="_blank" rel="noreferrer">{d.attribution.licence}</a>; {d.attribution.citation}
+        <code>{d.record}</code>. Data: {d.attribution.dataset}:{" "}
+        <CitedLicence citation={d.attribution.citation} licence={d.attribution.licence} url={d.attribution.licence_url} />
       </p>
     </div>
   );

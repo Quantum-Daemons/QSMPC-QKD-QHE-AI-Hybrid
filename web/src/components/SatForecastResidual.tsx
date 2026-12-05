@@ -4,6 +4,8 @@
 // the forecasts the plaintext flags and any flag encryption changed. 8,640 points, so they are drawn on one canvas
 // (CanvasMarks), as the project's other large scatters are.
 import { useId } from "react";
+import { nameOfKey } from "../lib/modelNames";
+import DataCredit from "./DataCredit";
 import { CartesianGrid, Customized, Legend, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
 import { CanvasMarks, type MarkSeries } from "./CanvasMarks";
 import { ChartReadout, HINT_POINTER } from "./ChartReadout";
@@ -75,7 +77,7 @@ export default function SatForecastResidual({ report }: { report: ForecastResidu
         <figcaption id={captionId} className="small muted">
           <b>Every forecast&apos;s largest difference, decrypted minus plaintext, over the six channels</b> (standardised
           units, log scale), against its time from the stretch&apos;s start, {start} UTC: {report.rows.toLocaleString("en-US")} forecasts
-          of {report.key}, every one under CKKS in this run ({report.ciphertexts} ciphertexts, {(report.fheMs / 1000).toFixed(1)} s{report.ranIn ? ` in ${report.ranIn}` : ""}).
+          of {nameOfKey(report.key)} (<code>{report.key}</code>), every one under CKKS in this run ({report.ciphertexts} ciphertexts, {(report.fheMs / 1000).toFixed(1)} s{report.ranIn ? ` in ${report.ranIn}` : ""}).
           The largest is {s.worst.toExponential(2)} and the median {s.median.toExponential(2)}. The red crosses are the{" "}
           {s.flagged.toLocaleString("en-US")} forecasts the plaintext forecast flags as anomalous; encryption changed{" "}
           {s.changed === 0 ? "none of the flags" : `${s.changed} of them, the amber diamonds`}.
@@ -108,10 +110,12 @@ export default function SatForecastResidual({ report }: { report: ForecastResidu
       {d ? (
         <p className="muted small" style={{ margin: "6px 0 0" }}>
           The forecasts are this project&apos;s, from the student&apos;s published stretch of {d.name}; no telemetry value is
-          drawn. {d.attribution}{" "}
-          <a href={d.url} target="_blank" rel="noreferrer">Dataset</a>, licence{" "}
-          <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noreferrer">CC BY 3.0 IGO</a>.
-          Changes: windows of the six channels, standardised, forecast by the student, and the forecasts&apos; differences.
+          drawn. Credit:{" "}
+          {/* The licence linked where the credit names it, once: "CC BY 3.0 IGO. Dataset, licence CC BY 3.0 IGO." (the
+              satellite content review of 2026-12-05). */}
+          <DataCredit citation={d.attribution} licence="CC BY 3.0 IGO" url="https://creativecommons.org/licenses/by/3.0/igo/"
+            changes="Changes: windows of the six channels, standardised, forecast by the student, and the forecasts' differences" />{" "}
+          <a href={d.url} target="_blank" rel="noreferrer">The dataset</a>.
         </p>
       ) : null}
     </div>

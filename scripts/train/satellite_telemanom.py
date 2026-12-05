@@ -695,7 +695,9 @@ def main() -> int:
         # labelled anomaly events", "flags 2 points out of 441,600"), true of the run that wrote
         # them and of no retrain after it, and this record is what the satellite page prints.
         "baseline_gap_note": (
-            "Read n_events_scored before comparing this to the baseline. Since Round 86 the forecaster follows "
+            # The event count is the sample-size note's to say, once, and in words (the satellite content review of
+            # 2026-12-05 read "Read n_events_scored" twice in one tab, pointing at a row the page hides).
+            "The forecaster follows "
             "ESA-ADB's Telemanom-ESA recipe on its own Mission1 split: a 30 s zero-order hold, training only on "
             f"unlabelled windows before {args.split_at} with early stopping on the months from "
             f"{args.validation_from}, a 10-step forecast scored on its first step, and Telemanom's thresholding per "
@@ -712,18 +714,17 @@ def main() -> int:
             f"{replication_all['f_0.50']:.3f} over all events but communication gaps, where Table 2 prints 0.786 "
             f"({replication_all['tp']} of {replication_all['n_selected_ids']} events here; the published recall "
             "0.424 is no whole number of events out of this count, so ESA-ADB's all-events set differs from this "
-            "selection by at least one event); esa_scores holds every arm and floor. Remaining differences: "
+            "selection by at least one event); the ESA-ADB score rows hold every arm and floor. Remaining differences: "
             "PyTorch where ESA-ADB uses Keras, from Keras's initialisers, one seed, and ESA-ADB's per-file "
-            "resampling at the split. Until Round 86 this model trained at 300 s on "
+            "resampling at the split. An earlier version of this model trained at 300 s on "
             "a 70/30 cut holding 3 events and flagged 2 of 441,600 points. Workings: "
             "references/satellite-event-count-investigation.md."
         ),
         "sample_size_note": (
-            "Read n_events_scored before comparing this to a published figure. The denominator of an "
+            "Read the event count, on the headline row, before comparing this to a published figure. The denominator of an "
             f"event-wise metric is EVENTS: {esa['n_selected_ids']} anomalies in this test half, so one event "
-            "either way moves the score by a visible step. n_anomaly_intervals counts label ROWS, one per "
-            f"channel an anomaly touches ({len(labels)}); n_anomaly_events_timeline counts the anomalies "
-            f"themselves ({int(labels['ID'].nunique())}). The number is reported as measured rather than "
+            "either way moves the score by a visible step. The label file has a ROW per channel an anomaly "
+            f"touches ({len(labels)}) for {int(labels['ID'].nunique())} anomalies. The number is reported as measured rather than "
             "reweighted, with the sample size beside it so the comparison is not made silently."
         ),
         "git_sha": train.git_sha(),

@@ -14,6 +14,7 @@
 // told the reader not to read it that way. It survived because the error points toward caution and so
 // reads as rigour. `clientCompute` sets the flag explicitly at each explanation site.
 import { AI_ACT_CAVEAT, AI_ACT_SCOPE } from "../lib/aiActScope";
+import { nameOfKey } from "../lib/modelNames";
 
 /** The label a bar shows where the column's name would mislead. `cross_border` is PaySim's transaction-type flag (TRANSFER or CASH_OUT), and PaySim
  *  records no geography, so a bar reading "cross_border +1.465" reads as a geography effect. The column keeps its name in the data and the models.
@@ -21,10 +22,13 @@ import { AI_ACT_CAVEAT, AI_ACT_SCOPE } from "../lib/aiActScope";
 const BAR_LABEL: Record<string, string> = { cross_border: "transfer_or_cash_out" };
 
 export default function ShapPanel({ explanation, provenance, baseline, publishedModel, surfacedBackend,
-  isOfReportedClass, hasTreeAttribution, usecase, definitions }: {
+  isOfReportedClass, hasTreeAttribution, usecase, definitions, otherModelNote }: {
   explanation: any; provenance?: string | null; baseline?: string | null;
   publishedModel?: string | null; surfacedBackend?: string | null;
   isOfReportedClass?: boolean | null;
+  /** What the bars explain when it is a different model from the one whose class the page reports, said by the run
+   *  that knows it: telecom's in-tab softmax beside the CKKS student's class. */
+  otherModelNote?: string | null;
   /** Whether THIS page's model panel renders tree-ensemble attribution. True on telecom only. */
   hasTreeAttribution?: boolean | null;
   /** The use case, for what the EU AI Act would ask of its model. */
@@ -52,9 +56,11 @@ export default function ShapPanel({ explanation, provenance, baseline, published
         Explains the <b>{provenance ?? "pipeline"}</b> on this page's own data
         {baseline ? <> · reference point: {baseline}</> : null}
         {publishedModel ? (
-          <> · <b>{publishedModel}</b> also ran on this page, on its own corpus, and has <b>no</b> SHAP
-          here: exact {quadratic ? "Shapley values are computed here for a quadratic network" : "linear SHAP applies only to a linear model"},
-          not for a neural network of another form (a ResNet or an LSTM), a tree ensemble or a quantum circuit.</>
+          // By name with the key beside it, and "not to" (the telecom content review of 2026-12-05: "telecom_ids.qml also
+          // ran", and "applies only to a linear model, not for ... (a ResNet or an LSTM)" on a page with neither).
+          <> · <b>{nameOfKey(publishedModel)}</b> <code>({publishedModel})</code> also ran on this page, on its own corpus, and
+          has <b>no</b> SHAP here: exact {quadratic ? "Shapley values are computed here for a quadratic network" : "linear SHAP applies only to a linear model"},
+          not to a neural network of another form, a tree ensemble or a quantum circuit.</>
         ) : null}
         {/* The tree-ensemble attribution exists on ONE page, and getting this gate right took two
             attempts worth recording.
@@ -68,7 +74,7 @@ export default function ShapPanel({ explanation, provenance, baseline, published
             useless. It belongs outside: whether this page's model panel shows tree attribution has
             nothing to do with whether a published model also ran. */}
         {hasTreeAttribution ? (
-          <> · The published <i>tree ensemble</i> on this page <b>does</b> carry attribution — impurity
+          <> · The published <i>random forest</i> on this page <b>does</b> carry attribution — impurity
           and permutation importance, in the model panel above, computed at training time because a
           forest has no closed-form Shapley value.</>
         ) : null}
@@ -89,6 +95,8 @@ export default function ShapPanel({ explanation, provenance, baseline, published
           These bars explain <b>the same model that produced the class reported above</b> — read them
           as an attribution of that decision.
         </p>
+      ) : otherModelNote ? (
+        <p className="muted small" style={{ marginTop: -2 }}>{otherModelNote}</p>
       ) : (
         <p className="muted small" style={{ marginTop: -2 }}>
           These bars explain the <b>bundled {quadratic ? "square network" : "linear model"}</b> on this input. On the default CKKS path the

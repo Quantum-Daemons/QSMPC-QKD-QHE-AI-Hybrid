@@ -18,18 +18,19 @@ export function licenceNamedIn(citation: string, licence: string): { at: number;
   return m ? { at: m.index, text: m[0] } : null;
 }
 
-export default function DataCredit({ citation, licence, url, changes }: {
-  citation: string; licence: string; url: string; changes: string;
-}) {
+/** The citation with the licence linked where it names it, or the licence after it: for a credit with no changes line
+ *  (the telecom content review of 2026-12-05 read "5G-NIDD, CC-BY-4.0; ..., CC BY 4.0." on two cards). */
+export function CitedLicence({ citation, licence, url }: { citation: string; licence: string; url: string }) {
   const cited = sentence(citation);
   const named = licenceNamedIn(cited, licence);
   const link = (text: string) => <a href={url} target="_blank" rel="noreferrer">{text}</a>;
-  return (
-    <>
-      {named
-        ? <>{cited.slice(0, named.at)}{link(named.text)}{cited.slice(named.at + named.text.length)}</>
-        : <>{cited} Licence {link(licence)}.</>}
-      {" "}{sentence(changes)}
-    </>
-  );
+  return named
+    ? <>{cited.slice(0, named.at)}{link(named.text)}{cited.slice(named.at + named.text.length)}</>
+    : <>{cited} Licence {link(licence)}.</>;
+}
+
+export default function DataCredit({ citation, licence, url, changes }: {
+  citation: string; licence: string; url: string; changes: string;
+}) {
+  return <><CitedLicence citation={citation} licence={licence} url={url} />{" "}{sentence(changes)}</>;
 }

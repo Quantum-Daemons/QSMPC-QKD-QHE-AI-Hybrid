@@ -54,8 +54,8 @@ def test_the_overlay_is_what_its_generator_writes(generated: dict) -> None:
 
 def test_the_overlay_carries_gnomads_terms_and_link() -> None:
     d = json.loads(OVERLAY.read_text())
-    assert "not to attempt to reidentify participants" in d["provenance"]
-    assert "re-identify participants" in d["attribution"]
+    # In the credit only since 2026-12-05: the caption printed the terms twice, spelled two ways (the genomics review).
+    assert "re-identify participants" in d["attribution"] and "reidentify" not in d["provenance"]
     assert "https://gnomad.broadinstitute.org/" in d["attribution"], "gnomAD asks for a link back"
     assert d["licence"] == "CC0-1.0" and "publicdomain/zero/1.0" in d["licence_url"]
 
@@ -113,7 +113,8 @@ def test_the_registry_says_the_full_score_runs() -> None:
 
     notes = get("genomics.prs").notes
     assert "sign test" not in notes and "75th-percentile" not in notes
-    assert "the full score, in both tiers" in notes and "90th percentile" in notes
+    # "In both tiers" until 2026-12-05, when "tier" had three senses on the page (the genomics content review).
+    assert "the full score, in the browser and in the Python backend" in notes and "90th percentile" in notes
 
 
 def _block(src: str, start: str) -> str:

@@ -235,7 +235,7 @@ def run_record() -> int:
     SITE.parent.mkdir(parents=True, exist_ok=True)
     SITE.write_text(json.dumps({
         "preregistration": record["preregistration"]["file"], "record": str(RECORD.relative_to(REPO)),
-        "task": "a borrow whose account is liquidated within 30 days, on Aave v3 (Polygon), windows by time",
+        "task": "a borrow whose account is liquidated within 30 days, on Aave V3 (Polygon); the windows are split by time",
         "features": d["meta"]["features"], "test_rows": int(len(yt)), "test_positive": int(yt.sum()),
         "prevalence": record["test_prevalence"], "twice_prevalence": record["twice_prevalence"],
         "validation_rows": int(len(yv)), "validation_positive": int(yv.sum()),
@@ -253,8 +253,12 @@ def run_record() -> int:
                         "citation": ("Spadea, F. and Seneviratne, O., From Risk to Rescue: An Agentic Survival Analysis "
                                      "Framework for Liquidation Prevention Dataset, Figshare, doi:10.6084/m9.figshare.31058368.v1, "
                                      "CC BY 4.0.")},
-        "modifications": ("Figures on the test window of a split by time of the archive's Borrow-to-Liquidated table, from "
-                          "models fitted here on eight of its 80 numeric inputs; no rows, accounts or identifiers are shipped."),
+        # Both windows the card shows, the reference row's inputs, and the rows the page does ship for the re-score (the
+        # DeFi content review of 2026-12-05: this said no rows ship beside the card's 4,096-row re-score).
+        "modifications": ("Figures on the validation and test windows of a split by time of the archive's Borrow-to-Liquidated "
+                          "table, from models fitted here on eight of its 80 numeric inputs (all 80 for the gradient-boosted "
+                          "reference row). The page ships 4,096 test-window borrows reduced to those eight inputs with a label "
+                          "computed here, for the circuit's re-score, and no account, transaction or identifier."),
     }, indent=1) + "\n")
     print(f"wrote {RECORD.relative_to(REPO)} and {SITE.relative_to(REPO)}")
     return 0

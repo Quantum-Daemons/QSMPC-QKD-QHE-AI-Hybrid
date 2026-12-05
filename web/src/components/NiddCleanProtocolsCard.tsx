@@ -3,6 +3,7 @@
 // scripts/train/telecom_nidd_clean_protocols.py; scripts/export_nidd_clean_protocols.py writes the file this reads.
 // Every comparison sentence is computed here from that file; nothing renders until it exists.
 import { useEffect, useState } from "react";
+import DataCredit from "./DataCredit";
 
 type Cell = { mean: number; sd: number | null; runs: number };
 type Grid = Record<string, Record<string, Cell>>;
@@ -17,23 +18,35 @@ interface Clean {
   ckks_recheck?: { rows: number; ciphertexts: number; decisions_differ: number; max_abs_logit_error: number;
     encrypted_accuracy: number; plaintext_accuracy: number };
   attribution: { dataset: string; licence: string; licence_url: string; citation: string };
+  modifications: string;
 }
 
 const f4 = (v: number) => v.toFixed(4);
 const show = (c?: Cell) => (!c ? "-" : c.sd == null ? f4(c.mean) : `${f4(c.mean)} (${f4(c.sd)})`);
 const signed = (v: number) => `${v >= 0 ? "+" : ""}${f4(v)}`;
+// The classifier by the name its tab has (no student is distilled from it), and the student as the refit it is here: its
+// shipped-split figure is not the shipped student's (the telecom content review of 2026-12-05).
 const ARMS: { key: keyof Clean["arms"]; label: string }[] = [
-  { key: "teacher", label: "Teacher (XGBoost)" }, { key: "student", label: "Linear student (batch 6)" },
+  { key: "teacher", label: "5G-NIDD classifier (XGBoost)" }, { key: "student", label: "5G-NIDD linear student, refitted" },
   { key: "mlp", label: "Square network" }, { key: "federation", label: "Two-station federation" },
 ];
 
 export default function NiddCleanProtocolsCard() {
   const [d, setD] = useState<Clean | null>(null);
+  // The shipped student's own figure on the shipped split, from the federated card's file, beside this table's refit.
+  const [shipped, setShipped] = useState<number | null>(null);
   useEffect(() => {
     let on = true;
     fetch(`${import.meta.env.BASE_URL}data/telecom_nidd/clean_protocols.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j: Clean | null) => { if (on && j?.arms) setD(j); })
+      .catch(() => undefined);
+    fetch(`${import.meta.env.BASE_URL}data/telecom_nidd/federated.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { comparison?: { pooled?: { flamby_metric?: number } } } | null) => {
+        const v = j?.comparison?.pooled?.flamby_metric;
+        if (on && typeof v === "number") setShipped(v);
+      })
       .catch(() => undefined);
     return () => { on = false; };
   }, []);
@@ -49,12 +62,14 @@ export default function NiddCleanProtocolsCard() {
     <div className="card">
       <h3 style={{ margin: "0 0 4px" }}>The 5G-NIDD models under leakage-aware protocols, pre-registered</h3>
       <p className="small" style={{ margin: 0 }}>
-        The figures above come from a random split of flows. A 2026 study (Hameed and Ibrahim, J. Cybersecur. Priv.
-        6(6):205) finds such splits and identifier-like columns inflate 5G-NIDD scores, so the shipped recipes were run
-        again, offline and as pre-registered, under three stricter splits: training on one base station and testing on
-        the other, a time split within each capture file, and LEAF&apos;s own rule; and with LEAF&apos;s six flagged
-        columns removed, then TTL as well. Each cell is FLamby&apos;s metric (or the macro-F1 where the test part is one
-        station), the mean over five seeds with the standard deviation in brackets where the arm has seeds.
+        The federated card&apos;s figures above, like the shipped models&apos; own, come from a random split of flows; the
+        square network&apos;s are on the time split, the second column below. A 2026 study (Hameed and Ibrahim, J. Cybersecur.
+        Priv. 6(6):205) finds such splits and identifier-like columns inflate 5G-NIDD scores and proposes LEAF, its
+        leakage-aware protocol, so the shipped recipes were run again, offline and as pre-registered, under three stricter
+        splits: training on one base station and testing on the other, a time split within each capture file, and
+        LEAF&apos;s own rule; and with the six of LEAF&apos;s eight flagged columns that are inputs here removed, then TTL as
+        well. Each cell is FLamby&apos;s metric (or the macro-F1 where the test part is one station), the mean over five
+        seeds with the standard deviation in brackets where the arm has seeds.
       </p>
       <div style={{ overflowX: "auto" }}>
         <table className="table small" style={{ marginTop: 6 }}>
@@ -75,6 +90,11 @@ export default function NiddCleanProtocolsCard() {
         </table>
       </div>
       <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+        {s?.F36?.P0 && shipped != null ? (
+          <li>The linear student is refitted for this table: on the shipped split it scores {f4(s.F36.P0.mean)}, where the
+            shipped student scores {f4(shipped)} ({signed(s.F36.P0.mean - shipped)}): a refit of the same recipe, whose
+            fitted temperature and stopping point differ from the shipped student&apos;s.</li>
+        ) : null}
         {t && s ? (
           <li>Against the shipped split, the stricter splits move the teacher by {signed(p1(t.T46) - t.T46.P0.mean)} (across
             stations, the mean of both directions) and {signed(t.T46.P2.mean - t.T46.P0.mean)} (the time split), and the
@@ -107,11 +127,12 @@ export default function NiddCleanProtocolsCard() {
       </ul>
       <p className="small muted" style={{ marginTop: 6 }}>
         Stated as measured; none decides what ships. The page&apos;s models and the published ones are unchanged by this
-        card: the square network the page has run for 5G-NIDD since batch 12, in place of the linear student, is this
-        recipe on new seeds, adopted by a pre-registration of its own
+        card: the square network the page has run for 5G-NIDD since 28 November 2026, in place of the linear student, is
+        this recipe on new seeds, adopted by a pre-registration of its own
         (<code>references/telecom-nidd-square-student-preregistration.md</code>). Pre-registration: <code>{d.preregistration.file}</code>; record: <code>{d.record}</code>. Data:{" "}
-        {d.attribution.dataset}, <a href={d.attribution.licence_url} target="_blank" rel="noreferrer">{d.attribution.licence}</a>;{" "}
-        {d.attribution.citation}{ct ? <> Across testbeds: <a href={ct.source} target="_blank" rel="noreferrer">{ct.citation}</a>.</> : null}
+        {d.attribution.dataset}:{" "}
+        <DataCredit citation={d.attribution.citation} licence={d.attribution.licence} url={d.attribution.licence_url}
+          changes={d.modifications} />{ct ? <> Across testbeds: <a href={ct.source} target="_blank" rel="noreferrer">{ct.citation}</a>.</> : null}
       </p>
     </div>
   );

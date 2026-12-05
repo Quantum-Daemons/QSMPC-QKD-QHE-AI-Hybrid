@@ -4,6 +4,7 @@
 // scripts/measure_satellite_thresholds.py. The page's rule does not change; every figure is read from
 // web/public/data/satellite/thresholds.json, which scripts/export_satellite_thresholds_card.py copies from the record.
 import { useEffect, useState } from "react";
+import { CitedLicence } from "./DataCredit";
 import StageBadge from "./StageBadge";
 
 interface Arm { key: string; label: string; f0_5: number; tp: number; fp: number; fn: number; share_flagged: number }
@@ -25,18 +26,21 @@ export default function SatThresholdsCard() {
     return () => { live = false; };
   }, []);
   if (failed) {
-    return <div className="card" id="sat-thresholds" style={{ marginTop: 14 }}><h3>The forecaster&apos;s threshold, against calibrated ones</h3>
+    return <div className="card" id="sat-thresholds" style={{ marginTop: 14 }}><h3>The forecaster student&apos;s threshold, against calibrated ones</h3>
       <p className="small" style={{ color: "var(--danger)" }}>The comparison&apos;s figures could not be read ({failed}).</p></div>;
   }
   if (!t) return null;
   const ndt = t.arms.find((a) => a.key === "ndt");
   return (
     <div className="card" id="sat-thresholds" style={{ marginTop: 14 }}>
-      <h3>The forecaster&apos;s threshold, against calibrated ones <StageBadge kind="offline" /></h3>
+      {/* The student by name: the card above calls Telemanom itself "the forecaster". And the rules differ in NDT's pruning
+          too, and nothing in this offline run was encrypted (the satellite content review of 2026-12-05). */}
+      <h3>The forecaster student&apos;s threshold, against calibrated ones <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
-        A pre-registered comparison, run offline: the CKKS student&apos;s forecasts, their errors smoothed as Telemanom smooths
-        them, and three rules that turn them into alarms, each fitted on the validation months alone and scored once on
-        {" "}{t.events}, by {t.metric}. Only the threshold differs; the encrypted forecasts are the same. The page keeps its rule,
+        A pre-registered comparison, run offline: the forecaster student&apos;s forecasts, their errors smoothed as Telemanom
+        smooths them, and three rules that turn them into alarms, each fitted on the validation months alone and scored once on
+        {" "}{t.events}, by {t.metric}. The forecasts are the same for every rule, the student&apos;s, computed in plaintext
+        offline; the rules differ in their threshold and in NDT&apos;s pruning. The page keeps its rule,
         Telemanom&apos;s non-parametric dynamic threshold{ndt ? <>, which scores {ndt.f0_5.toFixed(3)}</> : null}: a threshold fixed on
         three months does not carry across seven years of telemetry whose nominal level drifts.
       </p>
@@ -56,10 +60,11 @@ export default function SatThresholdsCard() {
         </table>
       </div>
       <p className="small muted" style={{ marginTop: 6 }}>
-        VUS-PR of the score the rules share, which no threshold changes: {t.vus_pr_of_the_shared_score.toFixed(3)}. The NDT row
+        VUS-PR of the student&apos;s score, which the rules share and no threshold changes: {t.vus_pr_of_the_shared_score.toFixed(3)}
+        (the card above gives Telemanom&apos;s own). The NDT row
         {t.ndt_matches_the_students_record ? " reproduces the student's own record" : " does not reproduce the student's record"}.
-        Pre-registration: <code>{t.preregistration.file}</code>; record: <code>{t.record}</code>. Data: {t.attribution.dataset},{" "}
-        <a href={t.attribution.licence_url} target="_blank" rel="noreferrer">{t.attribution.licence}</a>; {t.attribution.citation}
+        Pre-registration: <code>{t.preregistration.file}</code>; record: <code>{t.record}</code>. Dataset: {t.attribution.dataset}. Credit:{" "}
+        <CitedLicence citation={t.attribution.citation} licence={t.attribution.licence} url={t.attribution.licence_url} />
       </p>
     </div>
   );

@@ -108,6 +108,8 @@ export interface KeyholderSetup {
   keygenMs: number;
   encryptMs: number;
   linkAgreed: boolean;
+  /** The pool-Carol handshake's two messages: Carol's encapsulation and X25519 keys, the pool's ciphertext and key. */
+  linkBytes: { ek: number; ct: number };
 }
 
 /** What one committee check reports beyond the common outcome (lending/committee.ts). */
@@ -144,6 +146,8 @@ export interface CommitteeSummary {
   submissionBytes: number;
   encryptMs: number;
   linkAgreed: boolean;
+  /** The pool-Carol handshake's two messages, as the key-holder setup's. */
+  linkBytes: { ek: number; ct: number };
   balanceBits: number;
   weightBits: number;
 }
@@ -197,7 +201,7 @@ export function checkKeys(sessionKey: Uint8Array): { submission: Uint8Array; mas
 }
 
 /** The pool and Carol's own hybrid handshake, the same combiner as the run's: both sides are computed here and compared, because both are in this tab. */
-export function establishLink(kem: string): { key: Uint8Array; agreed: boolean } {
+export function establishLink(kem: string): { key: Uint8Array; agreed: boolean; ekBytes: number; ctBytes: number } {
   const scheme = kem.includes("1024") ? ml_kem1024 : ml_kem768;
   const carol = scheme.keygen();
   const e = scheme.encapsulate(carol.publicKey);
@@ -208,7 +212,10 @@ export function establishLink(kem: string): { key: Uint8Array; agreed: boolean }
   const name = kemNameFor(kem);
   const poolSide = hybridCombine(e.sharedSecret, x25519.getSharedSecret(poolX, carolXPub), tr, name, 32);
   const carolSide = hybridCombine(opened, x25519.getSharedSecret(carolX, poolXPub), tr, name, 32);
-  return { key: poolSide, agreed: poolSide.every((b, i) => b === carolSide[i]) };
+  // The two messages' sizes too, so the run's ledger can show this handshake as it shows the first (the DeFi content
+  // review of 2026-12-05: it named the first one as Carol's, and this one appeared only as a metric).
+  return { key: poolSide, agreed: poolSide.every((b, i) => b === carolSide[i]),
+           ekBytes: carol.publicKey.length + carolXPub.length, ctBytes: e.cipherText.length + poolXPub.length };
 }
 
 const submissionAad = (hour: number) => enc.encode(`qsh-lending/submission/${hour}`);
@@ -318,6 +325,7 @@ export async function setupKeyholder(o: { sessionKey: Uint8Array; sig: string; k
     return {
       publicKey: carol.publicKey, galoisKeys: carol.galoisKeys, secretKey: carol.exportSecretKey(), submission, submissionHour: first.hour,
       bobSignatureBytes: signature.length, bobPublicKey: bobDsa.publicKey, linkKey: link.key, linkAgreed: link.agreed,
+      linkBytes: { ek: link.ekBytes, ct: link.ctBytes },
       carolSignature: { secretKey: carolDsa.secretKey, publicKey: carolDsa.publicKey }, keygenMs, encryptMs,
     };
   } finally { carol.close(); }

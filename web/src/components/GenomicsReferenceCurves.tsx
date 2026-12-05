@@ -9,7 +9,7 @@ import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContai
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import { modelsFor } from "../lib/config";
-import { prsPanel, type PrsPanel } from "../lib/realData";
+import { percentileWithin, prsPanel, type PrsPanel } from "../lib/realData";
 
 type Metrics = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -57,8 +57,9 @@ export default function GenomicsReferenceCurves({ metrics }: { metrics: Metrics 
         <figcaption id={captionId} className="small muted">
           <b>Each curve is one 1000 Genomes super-population&apos;s share of individuals at or below a score</b>, from its 1st
           to 99th percentiles over all {panel.pooledAll.n.toLocaleString("en-US")} individuals, which the page ships as
-          aggregates. The person ({group}, the population they were sampled in) scored {fmt(score)} on {panel.scoreId}; the solid
-          line is that population&apos;s 90th percentile, {fmt(own)}, which decides the flag; the red line marks the person.
+          aggregates. The person, sampled in the {group} super-population, scored {fmt(score)} on {panel.scoreId}; the solid
+          line is that super-population&apos;s 90th percentile, {fmt(own)}, which decides the flag; the red line marks the person,
+          and the horizontal dotted line marks 90%.
           {pooledAll != null ? <> The dashed line is the pooled 90th percentile over every super-population, {fmt(pooledAll)}:
             the Models card measures that it is exceeded by {shares || "very different shares of each population"}, which is why
             the page does not use it.</> : null}
@@ -74,8 +75,21 @@ export default function GenomicsReferenceCurves({ metrics }: { metrics: Metrics 
                 <XAxis type="number" dataKey="x" domain={[lo, hi]} tick={tick} allowDataOverflow
                   label={{ value: `${panel.scoreId} score`, position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
                 <YAxis type="number" domain={[0, 1]} tick={tick} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} width={44} />
-                <Tooltip content={<ReadoutTooltip labelName="score" labelFormatter={(l) => `score ${fmt(Number(l))}`}
-                  formatter={(v) => `${Math.round(Number(v) * 100)}% of the population at or below`} />} />
+                {/* Each population's share AT the hovered score, read off its own percentiles: the readout used each line's
+                    point at the cursor's index, so every population showed one share beside one population's score, EUR
+                    "3%" where 18.3% of EUR is at or below (the genomics content review of 2026-12-05). */}
+                <Tooltip content={(props) => {
+                  const x = Number(props.label);
+                  return <ReadoutTooltip {...(props as object)} labelName="score" labelFormatter={(l) => `score ${fmt(Number(l))}`}
+                    formatter={(_v, name) => {
+                      const ref = panel.reference[String(name)];
+                      if (!ref || !Number.isFinite(x)) return "-";
+                      const w = percentileWithin(x, panel.referencePercentilesAt, ref.percentiles);
+                      return w.bound === "below" ? "under 1% of the super-population at or below"
+                        : w.bound === "above" ? "over 99% of the super-population at or below"
+                        : `${w.percentile.toFixed(1)}% of the super-population at or below`;
+                    }} />;
+                }} />
                 <Legend verticalAlign="bottom" wrapperStyle={{ fontSize: 11, paddingTop: 14 }} />
                 {ORDER.filter((g) => panel.reference[g]).map((g) => (
                   <Line key={g} data={rows.map((r) => ({ x: r[g], share: r.share }))} dataKey="share" name={g} type="monotone"

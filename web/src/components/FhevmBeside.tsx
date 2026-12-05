@@ -40,8 +40,8 @@ export default function FhevmBeside({ custody }: { custody: string }) {
     <div className="card">
       <h3>FHEVM beside this check <StageBadge kind="modelled" label="cited, not run" /></h3>
       <p className="muted small">
-        On Zama&apos;s FHEVM the same check would run on a public chain, with the borrower&apos;s balances encrypted on chain and a
-        threshold network releasing only the bit. This table sets its design, as its documentation states it on {FHEVM_READ}, beside what
+        On Zama&apos;s FHEVM the same check would run on a public chain, with the borrower&apos;s balances encrypted, the chain holding
+        handles to them, and a threshold network releasing only the bit. This table sets its design, as its documentation states it on {FHEVM_READ}, beside what
         this page runs; the canvas&apos;s <b>FHEVM, modelled</b> view draws the flow. The releases current that day were {FHEVM_RELEASES}; on 2026-11-25 a higher stable line, {FHEVM_NEWER_LINE}, had appeared beside the one GitHub marks latest. The repository those releases were listed in has since gone private.
       </p>
       <div style={{ overflowX: "auto" }}>
