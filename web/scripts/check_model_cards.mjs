@@ -82,7 +82,8 @@ const block = (html, label) => html.split('class="model-block"').slice(1).find((
   check("baseline", b.length > 0, "the finance student's block was not rendered - this check is inert");
   check("baseline", !b.includes("NOT measured here"),
     "the finance student's card says its baseline is NOT measured here, beside the row that measures it");
-  check("baseline", new RegExp(`student minority_class_f1 [0-9.]+ baseline ${spec.metric.baseline}\\b`).test(b),
+  // The row names its key with the quantity since 2026-12-05 ("student_metric (minority_class_f1)").
+  check("baseline", new RegExp(`student_metric \\(minority_class_f1\\) [0-9.]+ baseline ${spec.metric.baseline}\\b`).test(b),
     `the student's minority_class_f1 row does not carry the baseline ${spec.metric.baseline}`);
   const g = m.modelsFor("genomics").find((s) => s.key === "genomics.prs");
   check("baseline", text(block(panel("genomics"), g.label)).includes("NOT measured here"),

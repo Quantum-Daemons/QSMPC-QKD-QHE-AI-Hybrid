@@ -139,7 +139,10 @@ const run = (config) => new Promise((done) => {
   const verified = [];
   const timer = setTimeout(() => done({ verified }), 600_000);
   m.runClientPipeline("finance_aml", { seed: 0, ...config }, {
-    onEvent: (e) => { if (e.type === "log" && /^verification (PASS|FAIL) /.test(e.message)) verified.push(e.message.split(" ")[2].replace(/:$/, "")); },
+    // The line names the model, then its key in parentheses (2026-12-05): "verification PASS Gradient boosting
+    // (finance_aml.gbm) ...", and a name may hold a parenthesis of its own ("Linear student (replaced)"), so the key is the
+    // first parenthesised registry key in the line. The key is what this test counts.
+    onEvent: (e) => { if (e.type === "log" && /^verification (PASS|FAIL) /.test(e.message)) { const k = /\(([a-z_]+\.[a-z0-9_]+)\)/.exec(e.message); verified.push(k ? k[1] : e.message.split(" ")[2]); } },
     onEnd: () => { clearTimeout(timer); done({ verified }); },
   });
 });

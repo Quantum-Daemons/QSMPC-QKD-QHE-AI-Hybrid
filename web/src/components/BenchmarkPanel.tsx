@@ -64,6 +64,10 @@ export default function BenchmarkPanel(
   // In the browser (Polytune) only the argmax runs as MPC, and on finance the square runs under CKKS with the layers;
   // the bars said "non-linear → MPC" there (2026-12-04). The server's split keeps its names.
   const argmaxOnly = /Polytune/.test(split?.backend ?? "");
+  // The model size says something only where one varies: the browser runs the default "medium" on every row since its
+  // size selector went (Round 18), so its tag and column read "medium" with nothing to choose between (the medical
+  // content review of 2026-12-05). The server's pipeline still takes a size, and a projected row is marked by it.
+  const sizeMatters = rows.some((r) => r.projected || (r.model_size != null && r.model_size !== "medium"));
   const splitData = split
     ? [{ name: argmaxOnly ? "layers → FHE" : "linear → FHE", ms: split.fhe_linear_ms, kind: "fhe" },
        { name: argmaxOnly ? "argmax → MPC" : "non-linear → MPC", ms: split.mpc_nonlinear_ms, kind: "mpc" }]
@@ -243,7 +247,7 @@ export default function BenchmarkPanel(
                 <h3 style={{ margin: 0 }}>Hybrid split - layers to FHE, argmax to MPC</h3>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   <span className="tag">{(split.device || "cpu").toUpperCase()}</span>
-                  <span className="tag">{split.model_size}</span>
+                  {sizeMatters && <span className="tag">{split.model_size}</span>}
                   {split.projected && <span className="tag" style={{ borderColor: MPC_COLOR, color: MPC_COLOR }}>projected</span>}
                 </div>
               </div>
@@ -296,8 +300,11 @@ export default function BenchmarkPanel(
                       against - and a linear model over 8 features is genuinely sub-millisecond. */}
                   {clientComputeMs != null && (
                     <div className="muted">
-                      plaintext reference inference: <b>{clientComputeMs} ms</b>{" "}
-                      <span className="small">— the unencrypted comparison run, not the total above</span>
+                      {/* Not "plaintext reference" alone: the table's plaintext row is the PUBLISHED model in ONNX, a
+                          different computation (34.79 ms against 0.07 ms on medical; the content review of 2026-12-05). */}
+                      the encrypted step&apos;s plaintext reference (the bundled model, unencrypted): <b>{clientComputeMs} ms</b>{" "}
+                      <span className="small">— the unencrypted comparison run, not the total above, and not the table&apos;s
+                        plaintext row, which is the published model</span>
                     </div>
                   )}
                 </div>
@@ -345,14 +352,14 @@ export default function BenchmarkPanel(
                 {/* The last column was headed "model" and rendered `security_model`, so the table
                     had no model column at all while appearing to have one. Both are shown now, and
                     the model one matters here: these rows are not all the same model. */}
-                <thead><tr><th>path</th><th>model</th><th>backend</th><th>size</th><th>latency ms</th><th>FHE-lin ms</th><th>MPC-nl ms</th><th>comm KiB</th><th>matches plaintext</th><th>ct/pt</th><th>security model</th></tr></thead>
+                <thead><tr><th>path</th><th>model</th><th>backend</th>{sizeMatters && <th>size</th>}<th>latency ms</th><th>FHE-lin ms</th><th>MPC-nl ms</th><th>comm KiB</th><th>matches plaintext</th><th>ct/pt</th><th>security model</th></tr></thead>
                 <tbody>
                   {rows.map((r, i) => (
                     <tr key={i}>
                       <td style={{ color: colorFor(r.path) }}>{r.path}</td>
                       <td style={{ fontSize: 12 }}>{r.model_arch ?? "—"}</td>
                       <td>{r.backend}</td>
-                      <td>{r.model_size ?? "—"}{r.projected ? "*" : ""}</td>
+                      {sizeMatters && <td>{r.model_size ?? "—"}{r.projected ? "*" : ""}</td>}
                       <td>{r.latency_ms}</td>
                       <td style={{ color: FHE_COLOR }}>{r.fhe_linear_ms ?? "—"}</td>
                       <td style={{ color: MPC_COLOR }}>{r.mpc_nonlinear_ms ?? "—"}</td>

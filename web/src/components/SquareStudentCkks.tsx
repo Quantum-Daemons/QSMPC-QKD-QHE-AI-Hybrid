@@ -107,7 +107,9 @@ export default function SquareStudentCkks() {
     arithmeticNote: "This model is a convolution, a square and a dense layer: eleven plaintext multiplications (the nine "
       + "kernel taps, then each class's dense weights), one ciphertext multiplication with relinearisation, three levels of "
       + "rescaling and twenty rotations, with no bootstrapping and the square as the activation itself rather than an "
-      + "approximation of one, so it does more homomorphic arithmetic than this page's linear students and far less than "
+      // "a single linear layer", not "this page's linear students": the medical page has none (its CNN student's ReLU runs
+      // in the clear between layers; the medical content review of 2026-12-05).
+      + "approximation of one, so it does more homomorphic arithmetic than a single linear layer and far less than "
       + "that ResNet.",
     scoreKind: "logit", classNames: weights?.classes,
     accuracy: { encrypted: acc((r) => r.predicted), plaintext: acc(plainCls),

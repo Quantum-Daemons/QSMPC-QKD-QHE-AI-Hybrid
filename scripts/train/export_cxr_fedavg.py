@@ -342,8 +342,10 @@ def main() -> int:
         "onnx_vs_torch_max_abs_logit": float(np.abs(zt_onnx - zt).max()),
         "calibration": calibration_record(yv, zv, yt, zt_onnx),
         "baseline_gap_note": (
-            f"{roc_auc_score(yt, zt_onnx):.3f} on the official split, above Wang et al.'s 0.7585 (a ResNet-50 from ImageNet "
-            "with only its last layers trained, for all 14 findings at once) and below Baltruschat et al.'s 0.818 to 0.822 "
+            # "(the baseline above)": the card's baseline line, just above this note, already describes Wang et al.'s
+            # ResNet-50, and the two lines repeated it (the medical content review of 2026-12-05).
+            f"{roc_auc_score(yt, zt_onnx):.3f} on the official split, above Wang et al.'s 0.7585 (the baseline above) and "
+            "below Baltruschat et al.'s 0.818 to 0.822 "
             "(ResNet-38 to -101 at 448 px with age, sex and view as inputs, Sci Rep 2019, Table 6). This model reads 224 px, "
             "one finding, from random initialisation, under FedAvg over four simulated hospitals: protocols differ, so the "
             "comparison places it, and does not rank methods."),

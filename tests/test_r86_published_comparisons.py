@@ -99,9 +99,10 @@ def test_flamby_figures_are_the_logs(run) -> None:
 
 def test_the_verdicts_follow_their_rules(run) -> None:
     v = {uc: {k: verdict for k, verdict, *_ in rows} for uc, rows in run["rows"].items()}
-    # 0.901 lies 1.1 sd above the mean of seven from-scratch runs (docs/measurements/medical-resnet18-seeds-2026-11-22.json);
-    # it was "reproduced" while the record carried six runs of the ImageNet-pretrained variant.
-    assert v["medical_fl"]["medical_fl.resnet18"] == "differs"
+    # A reference since 2026-12-05: its own registry note calls the regime "close, not like for like" (the stem, the epochs
+    # and the learning rate differ from MedMNIST v2's), as the ResNet-50's does. It was "differs" against the spread of
+    # seven from-scratch runs (docs/measurements/medical-resnet18-seeds-2026-11-22.json), a verdict for the same method.
+    assert v["medical_fl"]["medical_fl.resnet18"] == "reference"
     assert v["medical_fl"]["medical_fl.resnet50"] == "reference"
     assert v["medical_fl"]["medical_fl.student"] == "not comparable"
     assert v["satellite_comms"]["satellite_comms.telemanom"] == "no spread"

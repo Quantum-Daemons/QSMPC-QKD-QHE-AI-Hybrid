@@ -537,7 +537,9 @@ function UseCaseView({ usecase }: { usecase: string }) {
             "Federated learning runs on every run here, with no toggle: FedAvg across four real hospitals (UCI Heart Disease, as FLamby's Fed-Heart-Disease prepares it), each alone and all pooled beside it. The private-inference models below read other corpora.",
             "Federated averaging is not a privacy guarantee by itself: the pairwise masks hide each hospital's update from the aggregator, but the trained model can still leak its training data (gradient inversion and similar attacks). The FedAvg model carries no differential-privacy budget; the record-level arm in the four-hospital card is the one that does (epsilon 8 down to 1, delta 1e-6; the rows together spend more than any one of them, as the card states).",
             <><b>The encrypted path evaluates the published student itself</b>: all 3,226 parameters, from its pinned Hugging Face revision. CKKS evaluates the convolution and both dense layers, each layer&apos;s bias added under encryption and every slot but its outputs masked and flooded, so the client decrypts each layer&apos;s outputs and nothing else; it decrypts after every layer, applies ReLU and average pooling in plaintext, and takes the CNN&apos;s argmax in the clear. The garbled-circuit argmax runs on the bundled Wisconsin logistic regression, not on the CNN, over logits the client has already decrypted, so in this tab it hides nothing from the key holder. &quot;The CNN student under MPC&quot;, below, is the path that does not decrypt an activation.</>,
-            "The run reports the total rotations it performed, because key-switching - one per rotation - is what dominates CKKS inference cost.",
+            // The student's: `fhe_total_rotations` counts the CNN student's (28), not the regression's few beside it (the
+            // medical content review of 2026-12-05).
+            "The run reports the rotations the encrypted student performed, because key-switching - one per rotation - is what dominates CKKS inference cost; the bundled regression beside it adds a few of its own.",
             "Nothing is multiplied by a cost model; if the weights cannot be fetched, the run says so rather than substituting invented ones.",
             "MedMNIST, the source of the published models' images, is not intended for clinical use, and nothing on this page is a diagnosis.",
           ]} />
@@ -640,7 +642,12 @@ export function ReproducedFigure({ usecase, verification }: { usecase: string; v
   const card = typeof rec[metric] === "number" ? (rec[metric] as number) : null;
   // Different only if they differ by at least half a row: rounding is not a second figure.
   if (!spec || expected == null || card == null || !(n > 0) || Math.abs(card - expected) < 0.5 / n) return null;
-  const cardRows = [rec.n_test_segments, rec.n_test, rec.n_eval].find((v): v is number => typeof v === "number") ?? null;
+  // The AUC interval's class counts as the last resort: they are the test split the record's figures were scored on, and
+  // without them the ResNet-18 read "the card does not record how many rows" beside "114 + 42 test images" (the medical
+  // content review of 2026-12-05).
+  const ci = rec.auc_ci_95 as { n_pos?: unknown; n_neg?: unknown } | undefined;
+  const ciRows = typeof ci?.n_pos === "number" && typeof ci?.n_neg === "number" ? ci.n_pos + ci.n_neg : null;
+  const cardRows = [rec.n_test_segments, rec.n_test, rec.n_eval].find((v): v is number => typeof v === "number") ?? ciRows;
   const netRows = metric === "accuracy" ? Math.round(Math.abs(card - expected) * n) : null;
   return (
     <p className="small" style={{ marginTop: 4 }}>

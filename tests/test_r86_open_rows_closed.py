@@ -64,7 +64,8 @@ def test_rd23_the_data_line_has_the_credit_and_the_notice(usecase: str):
 
 def test_rd23_the_line_prints_them():
     compute = _read("web/src/lib/clientCompute.ts")
-    assert "Credit: ${ds.attribution}" in compute and "fields of ${ds.file}" in compute
+    # The file is named in words since 2026-12-05 ("The licence's link and the changes made to the rows are in ...").
+    assert "Credit: ${ds.attribution}" in compute and "the changes made to the rows are in ${ds.file}" in compute
 
 
 def test_e14_nist_ir_8547_rows_are_a_schedule_not_a_requirement():

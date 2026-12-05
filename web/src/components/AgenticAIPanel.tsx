@@ -42,10 +42,18 @@ function runContextLine(usecase: string | undefined, rc?: RunContext | null): st
   // 0.74" invites it to describe the model as good or bad; the untrained score and the row count are
   // what make the number mean anything, and their absence here is what `test_federated_scope.py`'s
   // docstring calls out as the accuracy being handed over "with no qualifier".
+  // On medical the figure is FLamby's: the mean of the hospitals' accuracies, each on its own test rows, and its untrained
+  // score is `federated_initial_accuracy`; the line read "0.7005 on 254 held-out rows", an accuracy over the pooled rows it
+  // is not (178 of 254 is 0.7008), without the untrained score (the medical content review of 2026-12-05).
   if (m.federated_accuracy != null) {
+    const untrained = m.federated_baseline_accuracy ?? m.federated_initial_accuracy;
+    const perHospital = m.federated_hospitals != null;
     bits.push(`federated accuracy ${m.federated_accuracy}`
-      + (m.federated_baseline_accuracy != null ? ` vs ${m.federated_baseline_accuracy} untrained` : "")
-      + (m.federated_eval_rows != null ? ` on ${m.federated_eval_rows} held-out rows` : ""));
+      + (untrained != null ? ` vs ${untrained} untrained` : "")
+      + (perHospital
+        ? `, the mean of ${m.federated_hospitals} hospitals' accuracies on their own test rows`
+          + (m.federated_eval_rows != null ? ` (${m.federated_eval_rows} in all)` : "")
+        : m.federated_eval_rows != null ? ` on ${m.federated_eval_rows} held-out rows` : ""));
   }
   if (m.psi_intersection_size != null) bits.push(`PSI |A∩B| ${m.psi_intersection_size}`);
   if (m.secure_key_bits != null) bits.push(`${m.secure_key_bits} secure key bits`);

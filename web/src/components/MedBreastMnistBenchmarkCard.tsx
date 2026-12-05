@@ -67,7 +67,8 @@ export default function MedBreastMnistBenchmarkCard() {
         The {b.rows.length} methods MedMNIST v2 reports for BreastMNIST ({s.table}) beside this page&apos;s five models, all on the official
         test split of 156 images and with the same two metrics as MedMNIST&apos;s evaluator computes them: the area under the ROC curve, and
         accuracy with the benign probability above 0.5 (for two classes, the larger of the two outputs). The ResNets are the same
-        architectures at 28 pixels; the students and the encoder are other models, the students at 14 pixels. A reference beside published
+        architectures at 28 pixels under a different stem and training schedule, so close but not like for like; the students
+        and the encoder are other models, the students at 14 pixels. A reference beside published
         numbers, not a ranking.
       </p>
       <ChartReadout hint={HINT_POINTER}>
@@ -96,7 +97,7 @@ export default function MedBreastMnistBenchmarkCard() {
         Published: {s.citation}, {s.table}, read at <a href={s.read_at} target="_blank" rel="noreferrer">nature.com</a> on {s.read} ({s.licence}). The
         metrics as MedMNIST&apos;s code computes them: <span className="mono">{s.metrics_code.auc}</span> and <span className="mono">{s.metrics_code.acc}</span>
         {" "}(<a href={s.metrics_code.repository} target="_blank" rel="noreferrer">MedMNIST/MedMNIST</a>, {s.metrics_code.file} at{" "}
-        <span className="mono">{s.metrics_code.commit.slice(0, 7)}</span>, {s.metrics_code.licence}). This page&apos;s figures are the registry&apos;s, and {b.this_page_accuracy.note}.
+        <span className="mono">{s.metrics_code.commit.slice(0, 7)}</span>, {s.metrics_code.licence}). This page&apos;s figures are the registry&apos;s, except the students&apos; accuracy: {b.this_page_accuracy.note}.
       </p>
       <Details summary="The same figures, as a table">
         <div style={{ overflowX: "auto" }}>

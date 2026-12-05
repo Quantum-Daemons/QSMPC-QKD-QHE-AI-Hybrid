@@ -87,6 +87,10 @@ export default function SquareStudentSetsChart({ run }: { run: SquareTabPoint | 
         {" "}over it on every image, is drawn as a cross and not offered; the circles are the sets this card runs.
         {tab.length ? <> The diamond is this tab&apos;s latest run ({run?.images} images, node-seal in {run?.ranIn}): another
         library on another machine, so how far it sits from the circles along the time axis says nothing about the set.</> : null}
+        {/* The sizes too (the medical content review of 2026-12-05): the table's are TenSEAL's serialisation of the same A2
+            ciphertexts the run card below sizes as node-seal serialises them, 3.31 MB against 4.72 MB. */}
+        {" "}The sizes in the table are TenSEAL&apos;s serialisation; the run below reports node-seal&apos;s, which differs for the
+        same ciphertexts.
       </figcaption>
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
@@ -114,7 +118,7 @@ export default function SquareStudentSetsChart({ run }: { run: SquareTabPoint | 
       </ChartReadout>
       <div style={{ overflowX: "auto" }}>
         <table className="table small" style={{ marginTop: 6 }}>
-          <thead><tr><th>Set</th><th>N</th><th>Modulus (bits)</th><th>Scale</th><th>Largest error</th><th>Median error</th><th>ms per image</th><th>Sent, back</th><th>Offered</th></tr></thead>
+          <thead><tr><th>Set</th><th>N</th><th>Modulus (bits)</th><th>Scale</th><th>Largest error</th><th>Median error</th><th>ms per image</th><th>Sent, back (TenSEAL&apos;s serialisation)</th><th>Offered</th></tr></thead>
           <tbody>
             {names.map((n) => {
               const s = file.sets[n];

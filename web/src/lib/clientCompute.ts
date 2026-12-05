@@ -618,7 +618,7 @@ export async function privateInference(
     const logits = realModel.W.map((row, j) =>
       row.reduce((a, wij, i) => a + wij * (f[i] ?? 0), 0) + (realModel.b?.[j] ?? 0));
     return {
-      logits, prediction: argmax(logits), backend: "js-linear (bundled real model)",
+      logits, prediction: argmax(logits), backend: "js-linear (the page's bundled model)",
       // Not measured-wasm: this loop is plain JS numbers. Claiming WASM here made every pipeline run
       // on every page render "MEASURED (local WASM)" without a wasm module ever being instantiated.
       provenance: "measured-js", modelKey: null,
@@ -753,7 +753,9 @@ function archDims(usecase: string | undefined, modelSize: string, workload: stri
     // the linear student (115 params) beside the square network's timing.
     // 2026-12-04: the panel prints the count after the label (" · 14,978 params"), so the label gives it only for the
     // results table, which has no count column, and points at the Metrics table by the row a reader sees there.
-    return { dims, label: `cost row sized by ${student?.label ?? "the encrypted model"} (${params.toLocaleString("en-US")} params); its CKKS timing is of the model the Metrics table names under fhe_model`, params };
+    // The time is the run's whole encrypted step, which on medical is two models (the CNN student and the bundled
+    // regression, split in the panel below the bars) while `fhe_model` names one (the medical content review of 2026-12-05).
+    return { dims, label: `cost row sized by ${student?.label ?? "the encrypted model"} (${params.toLocaleString("en-US")} params); its CKKS time is the run's own encrypted step`, params };
   }
   const a = usecase ? tierArchitectures()[usecase] : undefined;
   const base = a ? (a.hidden[modelSize] ?? [16]) : (genericArchitecture()[modelSize] ?? [16]);
@@ -1738,7 +1740,8 @@ function publishedModelRow(m: any) {
     path: "plaintext",
     backend: m.published_model_backend ?? "onnx",
     workload: "published",
-    model_size: null, model_arch: m.published_model ?? null, model_params: null, projected: false,
+    model_size: null, model_arch: m.published_model ? `${nameOfKey(String(m.published_model))} (${m.published_model})` : null,
+    model_params: null, projected: false,
     latency_ms: r2(m.published_inference_ms),
     throughput_ips: r2(1000 / Math.max(Number(m.published_inference_ms), 1e-3)),
     accuracy: null, max_abs_error: null, ciphertext_plaintext_ratio: null,
@@ -2329,7 +2332,7 @@ export function runClientPipeline(
         `published model ${nameOfKey(p.modelKey)} (${p.modelKey}) ran here on ${p.backend}${fellBack}: row ${p.rowIndex} of its `
         + `published evaluation sample (${p.split ?? "split not declared"}), input `
         + `${p.inputShape.join("x")}, ${r2(p.latencyMs)} ms. ${outcome}`
-        + `. Weights from ${p.repoId} at ${p.revision.slice(0, 12)}${fileSha256 ? `, SHA-256 ${fileSha256.slice(0, 12)}... as recorded for that revision` : ""}, ${p.provenance}`);
+        + `. Weights from ${p.repoId} at ${p.revision.slice(0, 12)}${fileSha256 ? `, SHA-256 ${fileSha256.slice(0, 12)}... as recorded for that revision` : ""}. ${p.provenance}`);
     } else if (pub.kind === "failed") {
       // Deliberately NOT substituted. A published model that exists and did not run is a reportable
       // failure, not an occasion to quietly show a different model's number in its place.
@@ -2422,12 +2425,14 @@ export function runClientPipeline(
                 + `${pr.mismatches ? `, ${pr.mismatches} DIFFERENT` : ""}; the largest margin difference `
                 + `${pr.maxDiff.toExponential(2)} (tolerance ${pr.tolerance.toExponential(0)}).`;
           emit("log", stage, v.matchesExpected
-            ? `verification PASS ${key}${tag}: re-scored all ${where} in this `
+            // By its name with the key beside it, as the published-model lines above (modelNames.ts; the medical content
+            // review of 2026-12-05 read "verification PASS medical_fl.resnet50" with no name).
+            ? `verification PASS ${nameOfKey(key)} (${key})${tag}: re-scored all ${where} in this `
               + `tab and got ${v.metricName} ${r2(v.score)} against the ${r2(v.expected)} recorded with `
               + `that sample (|delta| ${delta.toExponential(2)}): the published graph's own figure, `
               + `reproduced here rather than asserted.${rowWise} A model card's headline computed on another form `
               + `of the model (for example before ONNX conversion) can differ from it.`
-            : `verification FAIL ${key}${tag}: re-scoring ${where} gave ${v.metricName} `
+            : `verification FAIL ${nameOfKey(key)} (${key})${tag}: re-scoring ${where} gave ${v.metricName} `
               + `${r2(v.score)} against the recorded ${r2(v.expected)} (|delta| ${delta.toExponential(2)}`
               + `${pr ? "" : ", tolerance 0.05"}).${rowWise} Treat every number on this page for `
               + `${key} as unverified until this is explained.`);
@@ -2521,9 +2526,12 @@ export function runClientPipeline(
         const ds = demoSample(usecase);
         // The credit, and where the licence link and the changes are (RD23, Round 86): an attribution or share-alike licence
         // binds wherever the rows are served, and this line is what the page prints about them.
-        if (ds) emit("log", stage, `dataset (bundled demo sample): ${ds.provenance}`
+        // A full stop before the credit, and the file's two fields named for a reader rather than by their keys (the medical
+        // content review of 2026-12-05 read "(UCI / scikit-learn, CC-BY-4.0) Credit:" and "the `licence_url` and
+        // `modifications` fields of ...").
+        if (ds) emit("log", stage, `dataset (bundled demo sample): ${String(ds.provenance).replace(/[.\s]+$/, "")}.`
           + (ds.attribution ? ` Credit: ${ds.attribution}` : "")
-          + (ds.file ? ` Licence link and changes made: the \`licence_url\` and \`modifications\` fields of ${ds.file}.` : ""));
+          + (ds.file ? ` The licence's link and the changes made to the rows are in ${ds.file}.` : ""));
         else emit("log", stage, "synthetic dataset prepared (client-side; no real sample is bundled for this use case's pipeline)");
         // Finance since F7b (Round 86): the encrypted steps score AMLworld test-window rows, and the PaySim sample the line
         // above names feeds the federated step. After F7b this stage named PaySim alone, on the line a visitor reads about
@@ -3949,7 +3957,9 @@ export function runClientPipeline(
           metric(stage, "fhe_model", realIn?.square
             ? "AMLworld square network (site file) - the same one the reported class and its explanation come from"
             : real.encryptedRealModel
-              ? "bundled real model - the same one the reported class and its explanation come from"
+              // One name for the page's bundled model across the log, the metrics and the bars (the medical content
+              // review of 2026-12-05 found five for the Wisconsin regression).
+              ? "the page's bundled model - the same one the reported class and its explanation come from"
               : "demo pattern (no bundled model ships for this use case)");
           if (real.batch) {
             const bt = real.batch;
@@ -4590,7 +4600,7 @@ export function runClientPipeline(
         // assume the explanation describes the industry model.
         // Read after "Explains the" (ShapPanel): a possessive here printed "Explains the F7b's square network" (2026-12-04).
         artifacts.explanation_provenance = realIn?.square ? "square network (site file) that replaced the linear student"
-          : realIn?.model?.W ? "real bundled model" : "placeholder weights";
+          : realIn?.model?.W ? "bundled model" : "placeholder weights";
         // What each bar's feature is, when the payload says (PP14): the bars printed bare AML-style names for PaySim columns.
         artifacts.explanation_feature_definitions = realIn?.definitions ?? null;
         // FROM THE BACKEND THAT SURFACED THE CLASS (Round 84). Round 83 left this `false` on every
