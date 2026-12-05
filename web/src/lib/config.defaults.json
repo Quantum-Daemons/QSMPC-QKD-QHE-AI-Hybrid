@@ -137,7 +137,7 @@
       "file": "/data/finance/paysim_sample.json",
       "licence": "CC-BY-SA-4.0",
       "licence_checked": "2026-08-03",
-      "provenance": "PaySim SIMULATOR output \u2014 synthetic transactions from aggregated real mobile-money logs (Kaggle ealaxi/paysim1, CC-BY-SA-4.0). ShareAlike applies to these bundled rows.",
+      "provenance": "PaySim SIMULATOR output \u2014 synthetic transactions from aggregated real mobile-money logs (CC-BY-SA-4.0). ShareAlike applies to these bundled rows.",
       "url": "https://www.kaggle.com/datasets/ealaxi/paysim1"
     },
     "genomics": {

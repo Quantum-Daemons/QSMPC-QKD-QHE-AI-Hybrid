@@ -47,7 +47,7 @@ export default function UseCases() {
             <tr key={u.id}>
               <td>{u.nav}</td>
               <td><code>{u.agenticTool}</code></td>
-              <td>{u.inference ? "CKKS + garbled-circuit 2PC" : u.id === "defi_lending" ? "no model: a margin under CKKS, its sign in 2PC" : u.id === "telecom_ids" ? "CKKS student, its argmax in 2PC" : u.id === "satellite_comms" ? "CKKS check of the student" : "-"}</td>
+              <td>{u.inference ? "CKKS + garbled-circuit 2PC" : u.id === "defi_lending" ? "no model: a margin under CKKS, its sign in 2PC" : u.id === "telecom_ids" ? "CKKS student, its argmax in 2PC; the 5G-NIDD square network under CKKS" : u.id === "satellite_comms" ? "CKKS check of the student" : "-"}</td>
               {/* The attack classifier is not a quantum channel, and by default it is not quantum
                   either (an in-tab softmax and the published random forest), so "+ QML-IDS" left
                   this column. Telecom's page names its classifier itself. */}
@@ -118,7 +118,7 @@ export default function UseCases() {
               {teacher && (
                 <p className="muted" style={{ fontSize: 12, marginBottom: 2 }}>
                   <b>Data</b> {teacher.dataset.name} · {teacher.dataset.licence}
-                  {encrypted.length > 0 && <> · encrypted {encrypted.map((e) => `${e.kind === "square network" ? "square network" : "student"} ${e.params.toLocaleString("en-US")} params`).join(" + ")}</>}
+                  {encrypted.length > 0 && <> · encrypted {encrypted.map((e) => `${e.kind === "square network" ? "square network" : "student"} ${e.params.toLocaleString("en-US")} params${e.data ? ` (${e.data})` : ""}`).join(" + ")}</>}
                 </p>
               )}
               {u.id !== "defi_lending" && <p className="muted" style={{ fontSize: 12 }}>

@@ -26,6 +26,9 @@ export interface PageEncryptedModel {
   replaced?: string;
   /** The day it replaced that model on the public page. */
   replacedOn?: string;
+  /** Its data and licence, where they are not its page's teacher's: telecom's square network reads 5G-NIDD, not the
+   *  synthetic telemetry (the content review of the other pages, 2026-12-05). */
+  data?: string;
 }
 
 /** Site-file networks, which the registry does not hold; their parameter counts are held to the files by the test. */
@@ -37,7 +40,7 @@ const SITE_FILE_MODELS: Record<string, PageEncryptedModel[]> = {
   }],
   telecom_ids: [{
     key: "telecom_ids.square_network", label: "the 5G-NIDD square network", params: 2569, kind: "square network",
-    where: "the 5G-NIDD figure", replaced: "telecom_ids.nidd_student", replacedOn: "2026-11-28",
+    where: "the 5G-NIDD figure", replaced: "telecom_ids.nidd_student", replacedOn: "2026-11-28", data: "5G-NIDD, CC BY 4.0",
   }],
 };
 

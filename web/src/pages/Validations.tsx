@@ -172,8 +172,10 @@ export default function Validations() {
       <div className="grid cols-1">
         <div className="card">
           <h3>BB84 QKD with eavesdropper</h3>
-          <p>Slide the intercept-resend fraction; watch the QBER rise and the finite key fall to zero, which
-            happens before the QBER reaches the {qkdCfg().pp_threshold} abort threshold that sets the &quot;eavesdropper?&quot; flag.</p>
+          {/* The order of the two (the key at zero first) is the chart caption's to say (the content review of the other
+              pages, 2026-12-05, read it twice in one card). */}
+          <p>Slide the intercept-resend fraction; watch the QBER rise and the finite key fall. The {qkdCfg().pp_threshold} abort
+            threshold sets the &quot;eavesdropper?&quot; flag.</p>
           <label className="muted" style={{ fontSize: 13 }} htmlFor="eve-range">Eve intercept fraction: {eve.toFixed(2)}</label>
           <input id="eve-range" name="eve" aria-label="Eve intercept fraction"
             type="range" min={0} max={1} step={0.1} value={eve}

@@ -58,6 +58,7 @@ export async function encryptedHeldOutAgreementSquare(held: HeldOutCorpus, net: 
   const bitsOf = (e: number | null) => (e != null && e > 0 && e < 1 ? Math.floor(-Math.log2(e)) : null);
   const batch: FHEBatchResult = {
     logits, plainLogits, rows, rowsOffered: held.raw.length, rowsPerCiphertext: perCt, ciphertexts: r.blocks * net.n_in,
+    blocks: r.blocks, inputsPerBlock: net.n_in,
     fheMs: r.totalMs, msPerCiphertext: null, ctBytes: r.per_block.bytes.input / Math.max(1, net.n_in),
     maxAbsError: r.maxAbsError, rotations: 0, multiplies: 0, rotateMs: 0,
   };

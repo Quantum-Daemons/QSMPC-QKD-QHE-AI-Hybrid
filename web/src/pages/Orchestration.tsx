@@ -75,7 +75,11 @@ export default function Orchestration() {
           the demo's FHE backend is fixed (node-seal), so FHE is swappable only in the full deployment. */}
       <KeyPoints items={[
         "Run the full quantum-safe pipeline live for any use case; pause, step one stage at a time, and export the animated run.",
-        "Swappable at run time: KEM, signature, key source and the QKD protocol (simulated). The FHE backend is selectable only in the full local deployment.",
+        // In the browser build the key-source control only turns the simulated channel on or off: the key comes from PQC
+        // either way (the content review of the other pages, 2026-12-05).
+        DEMO
+          ? "Swappable at run time: KEM, signature, whether the simulated quantum channel runs, and the QKD protocol (simulated). The FHE backend is selectable only in the full local deployment."
+          : "Swappable at run time: KEM, signature, key source and the QKD protocol (simulated). The FHE backend is selectable only in the full local deployment.",
         "Two views of the run: its architecture, each party's components and the lanes between them as the stages run, and its stage order, with the stages only the full deployment runs. The per-industry pages add the models and the benchmark.",
       ]} />
       {DEMO && <div className="note" style={{ marginBottom: 12 }}>🖥️ {DEMO_BANNER}</div>}
@@ -136,7 +140,7 @@ export default function Orchestration() {
               {/* metrics, so the inference node names the published model that ran. Without it this
                   graph described the same run differently from the diagram on the use-case pages. */}
               <OrchestrationGraph usecase={usecase} activeStage={run.view.active} doneStages={run.view.done}
-                metrics={run.view.metrics} config={run.diagramConfig} />
+                metrics={run.view.metrics} config={run.diagramConfig} finished={state === "done"} />
             </div>
           ) },
         ]} />

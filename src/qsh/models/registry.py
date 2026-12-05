@@ -786,8 +786,10 @@ DS_5G_NIDD = DatasetSpec(
 #: a test is the fix.
 BUNDLED_DEMO_SAMPLES: dict[str, tuple[str, DatasetSpec]] = {
     "finance_aml": (
+        # The source is the credit's ("Data: Kaggle ealaxi/paysim1."), which the same log line prints after this (the
+        # content review of the other pages, 2026-12-05, read it twice).
         "PaySim SIMULATOR output — synthetic transactions from aggregated real mobile-money logs "
-        "(Kaggle ealaxi/paysim1, CC-BY-SA-4.0). ShareAlike applies to these bundled rows.",
+        "(CC-BY-SA-4.0). ShareAlike applies to these bundled rows.",
         DS_PAYSIM,
     ),
     "medical_fl": (

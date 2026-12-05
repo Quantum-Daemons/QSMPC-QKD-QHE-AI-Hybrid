@@ -9,6 +9,7 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import { nameOfKey } from "../lib/modelNames";
 
 // Stage sequence per use case (keys match backend stage.name values).
 //
@@ -188,10 +189,14 @@ export default function OrchestrationGraph({
   doneStages,
   config = {},
   metrics = {},
+  finished = false,
 }: {
   usecase: string;
   activeStage: string | null;
   doneStages: Set<string>;
+  /** The run has ended: a stage it did not reach is one this build does not run, not one still to come (the content
+   *  review of the other pages, 2026-12-05, read "Explainability - not yet run" after the run). */
+  finished?: boolean;
   /** Crypto-agility selections plus the Parameters-panel protocol, so the node captions name what
    *  actually ran. `qkd` is the family (is there a channel); `qkdProtocol` is the protocol. */
   config?: { kem?: string; qkd?: string; sig?: string; qkdProtocol?: string; qsmpcOp?: string };
@@ -250,9 +255,11 @@ export default function OrchestrationGraph({
       // node read "QHE/FHE (finance_aml.gbm on wasm)" while CKKS evaluated a different model. Since Round 86
       // it also names the encrypted half where the stage ran one: it read "(finance_aml.gbm on wasm,
       // plaintext)" alone after a run whose primary backend was CKKS.
+      // Both models by name, the published one's key beside it (the content review of the other pages, 2026-12-05: the
+      // encrypted half had no name and the published one only its key).
       const enc = m.encrypted_model != null
-        ? (m.mpc_nonlinear_ms != null ? "CKKS + 2PC argmax;\n" : "CKKS check;\n") : "";
-      return `${head}\n(${enc}${model}${be ? ` on ${be}` : ""}, plaintext)`;
+        ? `${m.mpc_nonlinear_ms != null ? "CKKS + 2PC argmax" : "CKKS check"}: ${nameOfKey(String(m.encrypted_model))};\n` : "";
+      return `${head}\n(${enc}${nameOfKey(String(model))} (${model})${be ? ` on ${be}` : ""}, plaintext)`;
     }
     return label;
   };
@@ -268,7 +275,7 @@ export default function OrchestrationGraph({
    *  Used twice below, for the visible label and for the text equivalent, so the two cannot drift.
    */
   const stateOf = (id: string) =>
-    activeStage === id ? "running" : doneStages.has(id) ? "done" : "not yet run";
+    activeStage === id ? "running" : doneStages.has(id) ? "done" : finished ? "not run in this demo" : "not yet run";
 
   // The frame's width, measured, so the rows follow it - including when the sidebar collapses.
   const frameRef = useRef<HTMLDivElement | null>(null);
