@@ -6025,7 +6025,7 @@
           "url": "https://doi.org/10.23729/e80ac9df-d9fb-47e7-8d0d-01384a415361"
         },
         "eval_sample_reason": null,
-        "eval_split": "the CKKS student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station",
+        "eval_split": "the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station",
         "file_sha256": {
           "eval_sample.json": "30117a628c0687eec8469f9ced6f60c0c6b8d89ce8d4c3f6dae8be0724b08f93",
           "onnx/model.onnx": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df",

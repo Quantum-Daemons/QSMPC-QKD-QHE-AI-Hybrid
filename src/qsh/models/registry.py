@@ -2025,8 +2025,8 @@ _SPECS: tuple[ModelSpec, ...] = (
         runs_encrypted=True,
         artifacts=_STUDENT_ARTIFACTS,
         hf_repo="qsh-telecom-5g-nidd-federated-ckks",
-        eval_split=("the CKKS student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each "
-                    "named by its base station"),
+        eval_split=("the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, "
+                    "each named by its base station"),
         notes=(
             "FEDERATED, NOT DISTILLED. The corpus's two base-station files are two clients: each round, each runs 20 "
             "L-BFGS-B iterations on its own training flows from the global model, and the aggregator sums their "

@@ -1,8 +1,8 @@
 {
  "_generated_by": "scripts/export_nidd_federated.py; do not edit by hand",
  "task": "classification",
- "provenance": "5G-NIDD, real traffic from a 5G test network (University of Oulu): the CKKS student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station, the rows web/public/data/telecom_nidd/student_heldout.json ships standardised, here as raw values.",
- "split": "the CKKS student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station",
+ "provenance": "5G-NIDD, real traffic from a 5G test network (University of Oulu): the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station, the rows web/public/data/telecom_nidd/student_heldout.json ships standardised, here as raw values.",
+ "split": "the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station",
  "licence": "CC-BY-4.0",
  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Y. Siriwardhana et al., 'Descriptor: 5G Wireless Network Intrusion Detection Dataset (5G-NIDD)', in IEEE Data Descriptions, doi:10.1109/IEEEDATA.2025.3592888. Dataset: doi:10.23729/e80ac9df-d9fb-47e7-8d0d-01384a415361, CC BY 4.0.",

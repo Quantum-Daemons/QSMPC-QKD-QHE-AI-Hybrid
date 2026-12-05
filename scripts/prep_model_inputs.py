@@ -1082,11 +1082,13 @@ def build_telecom(rng: np.random.Generator) -> dict:
             "et al. (arXiv:2509.14282); no number from that paper is reproduced here, and the 7 "
             "features and their values are this project's own. It is synthetic because no public real "
             "QKD-attack capture was found. Network-layer IDS corpora are a "
-            "different problem: 5G-NIDD is CC BY 4.0 and trains this page's other model, "
+            # The page publishes more than one 5G-NIDD model, and nothing follows this text where it is shown (the telecom
+            # content review of 2026-12-05: "this page's other model", "the figure below").
+            "different problem: 5G-NIDD is CC BY 4.0 and trains the page's 5G-NIDD models, "
             "UNSW-NB15 needs the authors' agreement, and the CIC's institute FAQ and its "
             "CICIDS2017 dataset page state conflicting terms. These synthetic rows are released "
             "under this repository's licence, Apache-2.0. This is the whole held-out quarter of the same "
-            "seed-42 draw the published model was trained against, so the figure below is the "
+            "seed-42 draw the published model was trained against, so the figure recorded with this sample is the "
             "model's own test metric rather than a resample of it."
         ),
         "input": {"shape": [1, x.shape[1]], "dtype": "float32", "preprocessing": [],
@@ -1102,8 +1104,8 @@ def build_telecom(rng: np.random.Generator) -> dict:
             "note": ("Eight balanced classes, so the majority baseline is 1/8. The published "
                      "comparison is macro F1, and that is what the in-run verification checks: "
                      "aggregate accuracy is the metric that makes a broken detector look fine "
-                     "(Engelen et al., WTMC 2021), and it was what this sample published until "
-                     "Round 24i."),
+                     "(Engelen et al., WTMC 2021), and an earlier version of this sample published "
+                     "it."),
         },
         "class_names": list(ATTACKS),
     }

@@ -40,8 +40,10 @@ RECORD = REPO / "docs" / "measurements" / "telecom-nidd-federated-2026-11-26.jso
 CLIP = 20.0
 HELD_OUT_ROWS = 2048
 KEYS = ("station_1", "station_2")
-SPLIT = ("the CKKS student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by "
-         "its base station")
+# The 5G-NIDD linear student's rows: "the CKKS student" is the QKD-layer student's tab on the telecom page (the telecom
+# content review of 2026-12-05).
+SPLIT = ("the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each "
+         "named by its base station")
 
 
 def corpus_parts() -> dict:
