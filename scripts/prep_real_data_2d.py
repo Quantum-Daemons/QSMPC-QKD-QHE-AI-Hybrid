@@ -286,7 +286,7 @@ def finance_tail_sentence(t: dict) -> str:
             f"{fw['positives']:,} laundering rows, are laundering. Without them the window's rate is "
             f"{100 * wt['base_rate']:.3f} percent rather than {100 * fw['base_rate']:.3f}, the teacher's "
             f"minority-class F1 {wt['teacher']['minority_class_f1']:.4f} rather than "
-            f"{fw['teacher']['minority_class_f1']:.4f} and the student's "
+            f"{fw['teacher']['minority_class_f1']:.4f} and the replaced linear student's (finance_aml.student) "
             f"{wt['student']['minority_class_f1']:.4f} rather than {fw['student']['minority_class_f1']:.4f}; "
             "the published 60/20/20 split's test set carries the same tail.")
 
@@ -363,14 +363,16 @@ def finance() -> dict:
         "usecase": "finance_aml",
         "corpus_is_synthetic": True,
         "is_training_corpus": True,
-        "models": ["finance_aml.gbm", "finance_aml.student"],
+        # The square network, which the page encrypts on these rows, in place of the linear student it replaced (the
+        # content review of the other pages, 2026-12-05).
+        "models": ["finance_aml.gbm", "finance_aml.square_network"],
         "provenance": "IBM AMLworld HI-Small - the exact rows the browser scores, a draw from the "
                       "held-out temporal test window, plotted on two of the 32 per-account aggregates "
                       "among the 114 inputs the teacher consumes. Raw transaction fields are "
                       "deliberately not used: amount against time shows no separation and would "
                       "imply the task is impossible, when the signal is in the graph structure.",
         "split_note": f"None of these {len(pts):,} rows was used to fit, tune or calibrate "
-                      "finance_aml.gbm or finance_aml.student: they come from the last 30 percent "
+                      "finance_aml.gbm or the square network: they come from the last 30 percent "
                       "of the transactions in time order. Laundering is enriched about "
                       f"{factor:.0f}x, to {100 * s_pos / s_n:.1f} percent ({s_pos:,} of {s_n:,}), "
                       f"against {100 * win_rate:.2f} percent in that window ({win_pos:,} of "

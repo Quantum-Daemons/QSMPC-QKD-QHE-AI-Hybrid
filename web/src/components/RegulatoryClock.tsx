@@ -74,9 +74,11 @@ export default function RegulatoryClock() {
           })}
         </svg>
         <figcaption className="figure-note">
-          Filled = in force or a binding requirement for the stated scope; hollow = draft, target,
-          deferred, advice that binds no one, or a schedule its issuer has announced; grey = passed; blue = a rule ordered but not
-          yet proposed, or that schedule. Each marker is one row of the table below.
+          {/* Which marks blue covers, said plainly: the FAR row is drawn filled and binds no contractor yet, and "or that
+              schedule" had no clear referent (the content review of the other pages, 2026-12-05). */}
+          Filled = in force or binding for the stated scope, or a rule ordered and not yet proposed (blue); hollow = draft,
+          target, deferred, advice that binds no one, or a schedule its issuer has announced (blue); grey = passed. Each
+          marker is one row of the table below.
         </figcaption>
       </figure>
       <table className="facts-table small" style={{ marginTop: 10 }}>

@@ -14,6 +14,7 @@ import { type FinanceSquare, SQUARE_KEY, SQUARE_SET, squareLabel, squareSpec } f
 export { type FinanceSquare, loadFinanceSquare, SQUARE_KEY, SQUARE_PARAMS, SQUARE_SET, squareLabel, squareSpec } from "./financeSquareData";
 import type { EncryptedAgreementPlot } from "../components/VerificationChart";
 import type { FHEBatchResult, HeldOutAgreement } from "./clientFHE";
+import type { SquareBlocks } from "./clientSquareAgreement";
 import { publishedDecisionCurve } from "./decisionCurve";
 import type { HeldOutCorpus } from "./realData";
 
@@ -56,8 +57,9 @@ export async function encryptedHeldOutAgreementSquare(held: HeldOutCorpus, net: 
   const p = net.ckks[SQUARE_SET];
   const perCt = p.N / 2;
   const bitsOf = (e: number | null) => (e != null && e > 0 && e < 1 ? Math.floor(-Math.log2(e)) : null);
-  const batch: FHEBatchResult = {
+  const batch: FHEBatchResult & SquareBlocks = {
     logits, plainLogits, rows, rowsOffered: held.raw.length, rowsPerCiphertext: perCt, ciphertexts: r.blocks * net.n_in,
+    blocks: r.blocks, inputsPerBlock: net.n_in,
     fheMs: r.totalMs, msPerCiphertext: null, ctBytes: r.per_block.bytes.input / Math.max(1, net.n_in),
     maxAbsError: r.maxAbsError, rotations: 0, multiplies: 0, rotateMs: 0,
   };

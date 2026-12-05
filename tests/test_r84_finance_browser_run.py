@@ -167,8 +167,8 @@ def test_real_input_is_the_square_networks_row_and_the_qcnns_eight_inputs_of_it(
 def test_the_ckks_run_encrypts_and_explains_the_square_network(run) -> None:
     r = run["ckks"]
     pi = r["metrics"]["private_inference"]
-    assert pi["explanation_model"] == "square network (site file) that replaced the linear student"
-    assert str(pi["fhe_model"]).startswith("AMLworld square network (site file)")
+    assert pi["explanation_model"] == "square network (served with the page) that replaced the linear student"
+    assert str(pi["fhe_model"]).startswith("AMLworld square network (served with the page)")
     assert pi["primary_inference_backend"] == "ckks"
     assert pi["inference_model"] == "finance_aml.square_network" and pi["fhe_bench_scale"] == 1
     names = run["realInput"]["names"]
@@ -206,7 +206,7 @@ def test_the_explanation_flag_follows_the_backend_that_surfaced_the_class(run) -
     """
     ckks, qcnn = run["ckks"], run["qcnn"]
     assert ckks["primary"]["backend"] == "ckks"
-    assert ckks["metrics"]["private_inference"]["fhe_model"].startswith("AMLworld square network (site file)")
+    assert ckks["metrics"]["private_inference"]["fhe_model"].startswith("AMLworld square network (served with the page)")
     assert ckks["explainsClass"] is True
     assert qcnn["primary"]["backend"] == "qcnn-trained"
     assert qcnn["explainsClass"] is False

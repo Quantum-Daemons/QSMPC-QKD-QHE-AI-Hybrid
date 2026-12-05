@@ -474,13 +474,19 @@ export const USECASE_SPECS: Record<string, Spec> = {
           : Number(m["mpsi_ran"]) === 1
             ? `PSI among ${f(m, "mpsi_parties")} banks · ${f(m, "mpsi_intersection")} accounts held by all · ${f(m, "mpsi_mb")} MB`
             : "PSI among banks · did not finish" },
+      // Their own rows: these steps run CKKS layers and garbled-circuit ReLUs, not the argmax alone, and the default row's
+      // share letters read crossed against the banks' (the content review of the other pages, 2026-12-05).
       { stageId: "private_inference", kind: "mpc-bidir", hidden: (c) => !c.mpcMlp,
+        row: () => ({ a: "CKKS linear layers; a share of each garbled ReLU",
+                      b: "encrypts the row; decrypts masked layers; ReLU shares", flow: "both", channel: "mpc" }),
         label: (m) => m["mpc_mlp_ran"] == null
           ? "Published MLP under MPC · a held-out row, CKKS and garbled circuits"
           : Number(m["mpc_mlp_ran"]) === 1
             ? `MLP under MPC · ${f(m, "mpc_mlp_relu_count")} ReLUs in garbled circuits · ${f(m, "mpc_mlp_gc_mb")} MB · class ${f(m, "mpc_mlp_class")}`
             : "MLP under MPC · did not finish" },
       { stageId: "private_inference", kind: "mpc-bidir", hidden: (c) => !c.mpcGnn,
+        row: () => ({ a: "CKKS linear maps; a share of each garbled ReLU",
+                      b: "encrypts the neighbourhood; decrypts masked layers; ReLU shares", flow: "both", channel: "mpc" }),
         label: (m) => m["mpc_gnn_ran"] == null
           ? "Compact GNN under MPC · a held-out transaction and its capped neighbourhood"
           : Number(m["mpc_gnn_ran"]) === 1
@@ -779,7 +785,8 @@ export function canvasRow(usecase: string, step: Step, kind: Kind, m: M, c: Diag
         return { ...sides("CKKS: encrypts the input, decrypts the scores",
                           usecase === "finance_aml" ? "CKKS: evaluates the square network" : "CKKS: evaluates the linear layers"),
                  flow: "both", channel: "fhe" };
-      return { ...sides("MPC argmax: holds shares a", "MPC argmax: holds shares b"), flow: "both", channel: "mpc" };
+      // One share each, named by what it is rather than by a letter the banks also use (the same review).
+      return { a: "MPC argmax: holds one share of the scores", b: "MPC argmax: holds the other share", flow: "both", channel: "mpc" };
     case "private_liquidation":
       return kind === "fhe-arrow"
         ? (bilateral(c)

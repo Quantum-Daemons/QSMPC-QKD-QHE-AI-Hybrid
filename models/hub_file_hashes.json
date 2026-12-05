@@ -1,11 +1,11 @@
 {
  "finance_aml.gbm": {
   "files": {
-   "eval_sample.json": "45c0ae610de8f6920980687f36101a9cd22a089c6c547c6e4f1cda4292731b4b",
+   "eval_sample.json": "f01973c17c3823e82db12d9418f7e039936c7c95fa86da9a82e536c372e0f271",
    "feature_spec.json": "38deeb419fc9863735bdc68db1f6580f55c19347e606679cbade02fbb4ddd3e8",
    "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
   },
-  "revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63"
+  "revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8"
  },
  "finance_aml.gnn": {
   "files": {
@@ -30,19 +30,19 @@
  },
  "finance_aml.mlp_large": {
   "files": {
-   "eval_sample.json": "0c75c56c19687ba2d46752171ca232fc845a18b02232cd315f2851295743880e",
+   "eval_sample.json": "a6a3aa39d1ac38e318420858422520009cec23889989f075c1058c769673cf2c",
    "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
    "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
   },
-  "revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03"
+  "revision": "2574252a43c6d551f5dee9dfdce209e10dfb6348"
  },
  "finance_aml.student": {
   "files": {
-   "eval_sample.json": "51519076f2598890cf325a14ae17d5f8ea38a9685f50cc9599d3df7ac7e6604b",
+   "eval_sample.json": "2daab8dde44135d43c178d4f957aed06593e8e95ee151946152a15278a090bf4",
    "onnx/model.onnx": "bb9216552451632aac9acf9e42cd38f16cc2583e23cd4afe411df86cbbca3fd7",
    "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
   },
-  "revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff"
+  "revision": "d290c8f11dd0a7b0e7035fe38372b9a59b0d2641"
  },
  "medical_fl.cxr_fedavg": {
   "files": {
@@ -111,7 +111,7 @@
    "feature_spec.json": "c4a56d4151889c52d5892ee6e54d0201f3bf80bd35dfdc02a4f6404792ea8c37",
    "onnx/model.onnx": "3ddae79e9ac46a86a0b75dee3f819149127bd07792bf407a40fc4b64b5e561b4"
   },
-  "revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5"
+  "revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277"
  },
  "satellite_comms.opssat_student": {
   "files": {
@@ -119,7 +119,7 @@
    "onnx/model.onnx": "008ce438f1b9a9364c2e0b919f206ccb488bb5ee5b8b57540ad631896226454d",
    "weights.json": "970794d7066226866d7965fa4ab06bc09eea83a2224208c44ebe3e0cdb927d0a"
   },
-  "revision": "9175fa16575707dd3b70999e3c98da24d4ef3a38"
+  "revision": "802a60c1dd9f793ae3fe5ef0c02715e4586b2a01"
  },
  "satellite_comms.student": {
   "files": {
@@ -127,7 +127,7 @@
    "onnx/model.onnx": "7c27b9a7d115c2e06a0395433248bdcac7f37fc3eb9a4d80229c870d3939d071",
    "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
   },
-  "revision": "be45c29036b2d063b1abf1dfe85bb1c3a16ca1a7"
+  "revision": "88d6529084d9b36d123602e172b222c3c28b3065"
  },
  "satellite_comms.telemanom": {
   "files": {
@@ -136,7 +136,7 @@
    "onnx/model.onnx": "09e3fa74c3cf38d58df07728a5ab3d3b7fd1a662d4127a76bd1a711233849045",
    "onnx/model_int8.onnx": "01ca9c6381fe0c49d5cdcdab11d0038279fb33b874165b7470b9d612125f1230"
   },
-  "revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e"
+  "revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44"
  },
  "telecom_ids.nidd": {
   "files": {
@@ -144,23 +144,23 @@
    "feature_spec.json": "584a6dd4ce618af8adf2544de61f7f5a15017f7cc3cad02a7275b56e302d6831",
    "onnx/model.onnx": "de6444c2af766a45a354f0e839f64db904fcbc6eb854a585ce6685ab6ec51213"
   },
-  "revision": "a400d8522cb997fd27d5c4ee4fb8822fa4244c70"
+  "revision": "01a01305a1a882d94fcc42a74aac5eeb66940838"
  },
  "telecom_ids.nidd_federated": {
   "files": {
-   "eval_sample.json": "30117a628c0687eec8469f9ced6f60c0c6b8d89ce8d4c3f6dae8be0724b08f93",
+   "eval_sample.json": "de7155c5c04e149ed9475461d10d91a11629b00bc46a92a07e6c7b560dd35657",
    "onnx/model.onnx": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df",
    "weights.json": "f0f9a21d46c38bc510ffe86d16568e380e7ea26d3aa674f016db6611e2a8d3d2"
   },
-  "revision": "da5ac050f2489b81efdb50274f19e1026c244be9"
+  "revision": "821458799c720ef10f96ccdb1fc163c30a64427f"
  },
  "telecom_ids.qml": {
   "files": {
-   "eval_sample.json": "d95a442a144fed1e9a16ec9ded99fc60449260ebaeffcc70831318a021e6d39f",
+   "eval_sample.json": "ab13a1b828c143b36f25f48a8ff41e7e5301d88fba7b4cf47edceecf74bbbd3e",
    "feature_spec.json": "b82fbe1101293f6841f00dcfac7e1866e68d6a2511abbb0499149a6c49b2cdb8",
    "onnx/model.onnx": "505c91b833b850f5ac88a8531fc87cc923a7789faca2ad871ca3fdc1732b0834"
   },
-  "revision": "ebb5fbcaca345082f9060423bec8313d92c9da85"
+  "revision": "01ab39dc2b7dc184bf7ff92976139fecb7678607"
  },
  "telecom_ids.student": {
   "files": {
@@ -168,6 +168,6 @@
    "onnx/model.onnx": "416fb8420048ac6cb139bf2eb0be5f39fe6c38abed3ecb3ecd2ec7c8deb59891",
    "weights.json": "da3a4dae31afaf6d42057197befd843143d6c9a8ca59f022a31349c21020bacd"
   },
-  "revision": "18104a14bc8e72b83ce3761b9943538d7b933dab"
+  "revision": "5f4f96b35a70bd4cd3b9e5191f837972bb7a8839"
  }
 }

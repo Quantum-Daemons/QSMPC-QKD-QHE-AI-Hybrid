@@ -16,7 +16,7 @@ import {
 import { CKKS_FLOOD_BITS, encryptedConv2d, encryptedHeldOutAgreement, encryptedLinear, encryptedLinearBatch,
   encryptedStudentInference, warmFHE, type CnnStudentWeights, type FHEResult } from "./clientFHE";
 import { encryptedHeldOutAgreementSquare, type FinanceSquare, SQUARE_KEY, squareOneRow } from "./clientFinanceSquare";
-import { squareHeldOutAgreement } from "./clientSquareAgreement";
+import { squareHeldOutAgreement, type SquareBlocks } from "./clientSquareAgreement";
 import { primaryEncryptedModel } from "./pageEncryptedModels";
 import { nameOfKey } from "./modelNames";
 import { plainLogits } from "./clientFHESquareTabular";
@@ -966,7 +966,9 @@ export interface MultiPsiReport {
 
 /** The accounts each bank brings, from a generator keyed on the run's seed and separate from the run's own, so that ticking this changes no other stage's draw. */
 async function runMultiPartyPsi(stage: string, parties: number, seed: number, emit: (t: "log", s: string, m: string) => void,
-                                metric: (s: string, k: string, v: number | string) => void, artifacts: Record<string, unknown>): Promise<void> {
+                                metric: (s: string, k: string, v: number | string) => void, artifacts: Record<string, unknown>,
+                                message?: (stage: string, d: MessageData) => void,
+                                holds?: (stage: string, d: HoldsData) => void): Promise<void> {
   const cfg = multiPartyPsiCfg();
   if (!(parties >= 3 && parties <= cfg.max_parties)) throw new Error(`the PSI under MPC takes 3 to ${cfg.max_parties} banks, got ${parties}`);
   const u = rng(seed + 0x6d70);
@@ -988,6 +990,12 @@ async function runMultiPartyPsi(stage: string, parties: number, seed: number, em
     metric(stage, "mpsi_and_gates", r.andGates);
     metric(stage, "mpsi_mb", r2(r.bytes / 1e6));
     metric(stage, "mpsi_ms", r2(r.mpcMs));
+    // In the ledger, as the two-bank PSI is: the run's largest transfer was in neither (the content review of the other
+    // pages, 2026-12-05).
+    message?.(stage, { from: "each bank", to: "the other banks", what: `the garbled circuit's messages, one circuit among ${r.parties} banks`,
+      bytes: r.bytes, protection: "garbled circuit" });
+    holds?.(stage, { party: "each bank", what: "its own account list, which never leaves it", kept: true });
+    holds?.(stage, { party: "each bank", what: `the ${r.intersection} accounts all ${r.parties} banks hold, and no other bank's accounts`, kept: false });
     emit("log", stage, `PSI among ${r.parties} banks: ${r.intersection} accounts held by all of them, ${r.matchesClear ? "the same set as the intersection in the clear" : "DIFFERENT from the intersection in the clear"}; `
       + `${r.andGates} AND gates, ${r2(r.bytes / 1e6)} MB, ${r2(r.mpcMs / 1000)} s. The banks run in this tab (notional parties), and the protocol's oblivious transfers rest on a discrete-log assumption, so it is not post-quantum.`);
   } catch (e) {
@@ -1137,14 +1145,14 @@ async function runMlpUnderMpc(stage: string, seed: number, emit: (t: "log", s: s
     weights = asJson<MlpWeights>(bytes);
   } catch (e) {
     metric(stage, "mpc_mlp_ran", 0);
-    emit("log", stage, `The MLP under MPC did not run: ${key} could not be used (${(e as Error).message}).`);
+    emit("log", stage, `The MLP under MPC did not run: ${nameOfKey(key)} (${key}) could not be used (${(e as Error).message}).`);
     return;
   }
   const n = weights.fixtures.rows.length, index = ((seed % n) + n) % n;
   const { hybridMlpInferenceOffThread } = await import("./clientHybridMlp");
   // Counted from one, as the page's tables count the 16 transfers (2026-12-04: "held-out row 1 of 16" was the second).
   const twr = weights.fixtures.row_index_in_test_window?.[index];
-  emit("log", stage, `The MLP under MPC: ${key}, held-out row ${index + 1} of ${n}${twr != null ? ` (test-window row ${twr.toLocaleString("en-US")})` : ""}, in a Web Worker. CKKS for the linear layers, garbled circuits for the ReLUs and the argmax.`);
+  emit("log", stage, `The MLP under MPC: ${nameOfKey(key)} (${key}), held-out row ${index + 1} of ${n}${twr != null ? ` (test-window row ${twr.toLocaleString("en-US")})` : ""}, in a Web Worker. CKKS for the linear layers, garbled circuits for the ReLUs and the argmax.`);
   try {
     const r = await hybridMlpInferenceOffThread(weights, weights.fixtures.rows[index]);
     const expected = weights.fixtures.logits[index];
@@ -1187,13 +1195,13 @@ async function runGnnUnderMpc(stage: string, seed: number, emit: (t: "log", s: s
     weights = asJson<GnnWeights>(bytes);
   } catch (e) {
     metric(stage, "mpc_gnn_ran", 0);
-    emit("log", stage, `The GNN under MPC did not run: ${key} could not be used (${(e as Error).message}).`);
+    emit("log", stage, `The GNN under MPC did not run: ${nameOfKey(key)} (${key}) could not be used (${(e as Error).message}).`);
     return;
   }
   const n = weights.fixtures.labels.length, index = ((seed % n) + n) % n;
   const { hybridGnnInferenceOffThread } = await import("./clientHybridGnn");
   const twr = weights.fixtures.row_index_in_test_window[index];
-  emit("log", stage, `The GNN under MPC: ${key}, held-out transaction ${index + 1} of ${n} (test-window row ${twr.toLocaleString("en-US")}), in a Web Worker. CKKS for the linear maps, garbled circuits for the ReLUs and the argmax.`);
+  emit("log", stage, `The GNN under MPC: ${nameOfKey(key)} (${key}), held-out transaction ${index + 1} of ${n} (test-window row ${twr.toLocaleString("en-US")}), in a Web Worker. CKKS for the linear maps, garbled circuits for the ReLUs and the argmax.`);
   try {
     const r = await hybridGnnInferenceOffThread(weights, index);
     const expected = weights.fixtures.logits[index];
@@ -1552,7 +1560,9 @@ export async function realClientHybrid(features: number[],
       fheMs: fhe.fheMs + (conv?.convMs ?? 0), mpcMs: mpc.mpcMs,
       commBytes: mpc.commBytes, ctBytes: fhe.ctBytes, featDim: n,
       maxAbsError: fhe.maxAbsError, plainLogits: fhe.plainLogits, logits: fhe.logits, conv,
-      dense: { rotations: fhe.rotations, multiplies: fhe.multiplies, rotateMs: fhe.rotateMs },
+      // No dense counts for the square network: its path counts none, and "fhe_dense_multiplies 0" read as a network that
+      // multiplies nothing (the content review of the other pages, 2026-12-05).
+      dense: square ? undefined : { rotations: fhe.rotations, multiplies: fhe.multiplies, rotateMs: fhe.rotateMs },
       // The square network applies no `b` at all, so it reports no bias added after decryption.
       encryptedRealModel: usingRealModel || !!square, biasAfterDecryption: biasAfter && !square, batch, studentNotRun,
     };
@@ -2023,13 +2033,19 @@ export function runClientPipeline(
     // Its baseline, beside it: what always calling the most common label scores on the same rows.
     if (ho.majorityBaseline != null) metric(stage, "encrypted_accuracy_majority_baseline", r4(ho.majorityBaseline));
     artifacts.encrypted_agreement_plot = ho.plot;
+    // The model by name with its key, and a square network's ciphertexts as blocks of one input ciphertext a feature: "228
+    // ciphertext(s) of up to 4096 rows" read as 228 x 4,096 (the content review of the other pages, 2026-12-05).
     emit("log", stage, `encrypted tier over ${bt.rows} HELD-OUT rows of ${held.corpus}, none used to `
-      + `fit ${held.modelKey ?? held.modelLabel}: ${bt.ciphertexts} ciphertext(s) of up to `
-      + `${bt.rowsPerCiphertext} rows, ${r2(bt.fheMs)} ms`
+      + `fit ${held.modelKey ? `${nameOfKey(held.modelKey)} (${held.modelKey})` : held.modelLabel}: `
+      + ((bt as Partial<SquareBlocks>).blocks != null && (bt as Partial<SquareBlocks>).inputsPerBlock != null
+        ? `${(bt as Partial<SquareBlocks>).blocks} block(s) of up to ${bt.rowsPerCiphertext} rows, each `
+          + `${(bt as Partial<SquareBlocks>).inputsPerBlock} input ciphertexts, one a feature`
+        : `${bt.ciphertexts} ciphertext(s) of up to ${bt.rowsPerCiphertext} rows`)
+      + `, ${r2(bt.fheMs)} ms`
       + (bt.msPerCiphertext != null ? ` (${r2(bt.msPerCiphertext)} ms each)` : "")
       + `. Top-1 mismatches vs plaintext: ${ho.mismatches} of ${bt.rows}. Max abs error `
       + `${bt.maxAbsError.toExponential(3)}`
-      + (ho.precisionBits !== null ? ` (about ${ho.precisionBits} bits, MAX not mean)` : "")
+      + (ho.precisionBits !== null ? ` (at least ${ho.precisionBits} bits, from the MAX, not the mean)` : "")
       + (ho.medianAbsError != null ? `, median ${ho.medianAbsError.toExponential(3)}` : "")
       + `. ${ho.tieRows} of the ${bt.rows} rows are scored identically across classes by the `
       + `plaintext model itself; over the ${ho.decidable} it does decide, agreement is `
@@ -2257,7 +2273,7 @@ export function runClientPipeline(
         + `${hy.matchesClear ? ", as in the clear" : `, and the clear computation gives "${w.classes?.[plainCls] ?? plainCls}"`}, `
         + `CKKS ${r2(hy.ckksMs)} ms and the garbled circuit ${r2(hy.gcMs)} ms (${(hy.gcBytes / 1e6).toFixed(2)} MB) in ${hy.ranIn}. `
         + `Max abs error ${maxAbs.toExponential(3)}`
-        + (bits !== null ? ` (about ${bits} bits of precision, MAX not mean)` : "")
+        + (bits !== null ? ` (at least ${bits} bits of precision, from the MAX, not the mean)` : "")
         + (precisionFailed
           ? ` -- PRECISION FAILURE: the error is at or above 1, so there are no bits of precision to `
             + `report. The decrypted result is not a usable approximation of the plaintext one.`
@@ -2343,7 +2359,10 @@ export function runClientPipeline(
       const fellBack = onnxBackendChoice === "webgpu" && p.backend !== "onnx-webgpu"
         ? " (WebGPU was selected; this browser has no usable adapter)" : "";
       emit("log", stage,
-        `published model ${nameOfKey(p.modelKey)} (${p.modelKey}) ran here on ${p.backend}${fellBack}: row ${p.rowIndex} of its `
+        // Counted from 1, as the page's other rows are (the content review of the other pages, 2026-12-05: "row 476"). The
+        // split stays though the sample's provenance may describe the window again: the page says "held-out" through the
+        // declaration (tests/test_an_evaluation_sample_says_which_split_it_is.py).
+        `published model ${nameOfKey(p.modelKey)} (${p.modelKey}) ran here on ${p.backend}${fellBack}: row ${p.rowIndex + 1} of its `
         + `published evaluation sample (${p.split ?? "split not declared"}), input `
         + `${p.inputShape.join("x")}, ${r2(p.latencyMs)} ms. ${outcome}`
         + `. Weights from ${p.repoId} at ${p.revision.slice(0, 12)}${fileSha256 ? `, SHA-256 ${fileSha256.slice(0, 12)}... as recorded for that revision` : ""}. ${p.provenance}`);
@@ -2625,7 +2644,7 @@ export function runClientPipeline(
           // The info string is DECODED FROM THE COMBINER, not typed here. It used to be typed,
           // and it printed a separator the run had not used - it omitted the length tag the
           // backend applies. A run log that states what the run did has to read it.
-          + `ephemeral public key, combined with HKDF-SHA256(pq_ss || x25519_ss), info="${new TextDecoder().decode(hybridCombinerInfo(kemLabel, 32)).replace(/\|$/, "")}" then transcript c1||c2||ek1||ek2: in the form of NIST SP 800-227 s4.6.2's two-step combiner, over the s4.6.3 transcript; not validated — byte-identical to the backend, asserted by check:combiner`);
+          + `ephemeral public key, combined with HKDF-SHA256(pq_ss || x25519_ss), info="${new TextDecoder().decode(hybridCombinerInfo(kemLabel, 32)).replace(/\|$/, "")}" then transcript c1||c2||ek1||ek2: in the form of NIST SP 800-227 s4.6.2's two-step combiner, over the s4.6.3 transcript; not validated — byte-identical to the backend's, which a test of this repository checks`);
         // The handshake's two messages, both safe in the clear, and what each side keeps. The responder (side B) made
         // its key pairs in this tab for the run; the session key never leaves either side.
         // On the DeFi page with a key holder or a committee, this handshake is Bob's with the pool, and side B is the key
@@ -2744,7 +2763,9 @@ export function runClientPipeline(
         // Which decoy states the rate rests on, so a panel names the bound that RAN (Round 78).
         metric(stage, "qkd_decoy_states", eRes ? "none (entangled source)"
           : sourceOf(chan).vacuum ? "vacuum + one decoy" : "one decoy");
-        metric(stage, "qber", r2(res.qber));
+        // Four places, as the log's QBER: at two, the stage read 0.01 beside the log's 0.0098 (the content review of the
+        // other pages, 2026-12-05).
+        metric(stage, "qber", r4(res.qber));
         // RENAMED from `skr`. ETSI GS QKD 015's `skr` is bit/s and this number is bits per PULSE;
         // leaving one name on two dimensions inside the same signed payload is the defect this
         // round exists to remove, one namespace over.
@@ -2813,8 +2834,8 @@ export function runClientPipeline(
         // The MODEL error rate e0 = (1 - V)/2, to four places, beside the sampled `qber`. S is computed
         // from the same V, so S = 2 sqrt(2)(1 - 2 e0) holds EXACTLY - a self-consistency of the Werner
         // model, not an independent validation - and only approximately from the displayed `qber`,
-        // which is a shot-noise draw rounded to two places: at 1 km with no misalignment it shows
-        // 0.02 while e0 is 0.0150, so 2 sqrt(2)(1 - 2 x 0.02) = 2.72 against the S of 2.74 shown.
+        // which is a shot-noise draw (to four places since 2026-12-05; at two, 1 km with no misalignment
+        // showed 0.02 while e0 is 0.0150, so 2 sqrt(2)(1 - 2 x 0.02) = 2.72 against the S of 2.74 shown).
         if (eRes) metric(stage, "e91_model_qber", Math.round(eRes.e0 * 1e4) / 1e4);
         message(stage, { from: "a", to: "b", what: `${pulses.toLocaleString("en-US")} pulses, ${eRes ? "one photon of each entangled pair" : "BB84 states, signal and decoy"}`,
           bytes: null, protection: "photons (simulated)" });
@@ -2825,7 +2846,12 @@ export function runClientPipeline(
         message(stage, { from: "a", to: "b", what: `the bases that match (${res.siftedBits.toLocaleString("en-US")} detections kept), a sample for the error rate, error correction and privacy amplification`,
           bytes: null, protection: "classical (simulated)" });
         for (const side of ["a", "b"]) {
-          holds(stage, { party: side, what: `${res.secureKeyBits.toLocaleString("en-US")} secure key bits from the quantum channel`, kept: true });
+          // The block the key is the finite key of, as the satellite's holdings say: 5,214,327 bits after "52,926
+          // detections kept" read as a key from the sampled pulses (the content review of the other pages, 2026-12-05).
+          holds(stage, { party: side, what: `${res.secureKeyBits.toLocaleString("en-US")} secure key bits from the quantum channel`
+            + (eRes ? " (asymptotic: no finite-key bound is modelled for an entangled source)"
+              : ` (the finite key of a ${Number(blockPulses).toExponential(2)}-pulse block${fibreBlockS != null ? `, ${fibreBlockS} s of link time` : ""}, not of the sampled pulses)`),
+            kept: true });
         }
         emit("log", stage, eRes
           // "simulated" in the line itself: /orchestration shows these figures with no other label in
@@ -2936,7 +2962,9 @@ export function runClientPipeline(
         metric(stage, "qkd_eve_fraction", satChan.eveFraction);
         metric(stage, "qkd_decoy_states", satERes ? "none (entangled source)"
           : sourceOf(satChan).vacuum ? "vacuum + one decoy" : "one decoy");
-        metric(stage, "qber", r2(res.qber));
+        // Four places, as the log's QBER: at two, the stage read 0.01 beside the log's 0.0098 (the content review of the
+        // other pages, 2026-12-05).
+        metric(stage, "qber", r4(res.qber));
         metric(stage, "channel_loss_db", res.channelLossDb);
         // 1e9, matching `api.ts`. The pair split in Round 45: that file moved to six decimals with a
         // comment saying "the control-plane panel shows 0.002355", and these two sites stayed at
@@ -3528,6 +3556,8 @@ export function runClientPipeline(
             bytes: psi.transcript_bytes.bank_b_to_bank_a, count: 2, protection: "session key" });
           holds(stage, { party: "a", what: `the intersection: ${psi.intersection_size} shared IDs, and the size of the other set (${psi.size_b})`, kept: true });
           holds(stage, { party: "b", what: `the size of the other set (${psi.size_a}), from the blinded IDs it evaluated, and nothing else about them`, kept: true });
+          // Its OPRF key too, which the ledger left out (the content review of the other pages, 2026-12-05).
+          holds(stage, { party: "b", what: "its OPRF key, fresh to this run", kept: true });
           metric(stage, "psi_intersection_size", psi.intersection_size);
           metric(stage, "psi_set_size_a", psi.size_a);
           metric(stage, "psi_set_size_b", psi.size_b);
@@ -3555,7 +3585,7 @@ export function runClientPipeline(
               + "anything between them. The account IDs here are stand-ins drawn from the run's seed");
           }
           if (usecase === "finance_aml" && Number(config.multi_party_psi) >= 3) {
-            await runMultiPartyPsi(stage, Number(config.multi_party_psi), seed, emit, metric, artifacts);
+            await runMultiPartyPsi(stage, Number(config.multi_party_psi), seed, emit, metric, artifacts, message, holds);
           }
         }
         break;
@@ -3696,7 +3726,9 @@ export function runClientPipeline(
         emit("log", stage, `Federated learning (client; named "Quantum Federated Learning", but the feature map `
           + `is a closed-form function, not a circuit): ${q.clients} clients x ${q.rounds} `
           + `rounds (classical FedAvg; ${q.aggregation}) over `
-          + `${qflData ? `the bundled ${usecase} sample (${qflData.X.length} rows)` : "a synthetic toy"}`
+          // The sample by its name: "the bundled finance_aml sample" read as the gradient booster's AMLworld rows (the content
+          // review of the other pages, 2026-12-05).
+          + `${qflData ? `the bundled ${usecase === "finance_aml" ? "PaySim" : usecase} sample (${qflData.X.length} rows)` : "a synthetic toy"}`
           // Round 86 (fact-check C9): the "hospitals" are shards dealt round-robin from one shuffled pool
           // (clientQFL.ts), so every client's data share one distribution - the easy case for FedAvg.
           + `, dealt round-robin to the clients from one shuffled pool, so every client's rows share one `
@@ -3704,10 +3736,12 @@ export function runClientPipeline(
           + `distribution (IID), which real ${usecase === "finance_aml" ? "banks'" : usecase === "medical_fl" ? "hospitals'" : "institutions'"} `
           + `do not: on highly skewed non-IID shards, Zhao et al. `
           + `(arXiv:1806.00582) measured accuracy losses of up to 55% for neural networks`
-          + ` - held-out accuracy ${q.baselineAcc.toFixed(2)} untrained (every row class 0), `
-          + `${q.roundAcc[0].toFixed(2)} after round 1, ${q.finalAcc.toFixed(2)} after round ${q.rounds}`
-          + (balanced ? "; the rows are a class-balanced draw, half of them positive, so no accuracy here "
-            + "estimates performance at the corpus's own rate" : ""));
+          // The untrained figure is the held-out rows' own share of class 0, which a random fifth of a balanced sample need
+          // not split evenly: "every row class 0" beside "half of them positive" read as a contradiction (the same review).
+          + ` - held-out accuracy ${q.baselineAcc.toFixed(2)} untrained (every row called class 0, so the held-out `
+          + `rows' share of that class), ${q.roundAcc[0].toFixed(2)} after round 1, ${q.finalAcc.toFixed(2)} after round ${q.rounds}`
+          + (balanced ? "; the sample is a class-balanced draw, half of it positive, and its held-out part is drawn at random "
+            + "from it, so no accuracy here estimates performance at the corpus's own rate" : ""));
         holds(stage, { party: "many", what: "its rows, which never leave it", kept: true });
         if (q.pairs > 0) {
           message(stage, { from: "many", to: "b", what: "its X25519 public key, for the pairwise mask seeds",
@@ -3947,7 +3981,7 @@ export function runClientPipeline(
         const inf: InferenceResult = realIn?.square
           ? (() => {
               const logits = plainLogits(realIn.square, realIn.values);
-              return { logits, prediction: argmax(logits), backend: "js-square-network (site file)",
+              return { logits, prediction: argmax(logits), backend: "js-square-network (served with the page)",
                        provenance: "measured-js" as const, modelKey: SQUARE_KEY,
                        note: "the AMLworld square network in plain JS float64, the reference its CKKS run is compared with" };
             })()
@@ -4014,7 +4048,7 @@ export function runClientPipeline(
           // while the class and the SHAP bars came from the bundled model, so every `fhe_*` figure
           // on finance and genomics described a weight vector that appeared nowhere else on the page.
           metric(stage, "fhe_model", realIn?.square
-            ? "AMLworld square network (site file) - the same one the reported class and its explanation come from"
+            ? "AMLworld square network (served with the page) - the same one the reported class and its explanation come from"
             : real.encryptedRealModel
               // One name for the page's bundled model across the log, the metrics and the bars (the medical content
               // review of 2026-12-05 found five for the Wisconsin regression).
@@ -4151,7 +4185,14 @@ export function runClientPipeline(
             ctBytes: real.ctBytes, featDim: real.featDim, conv: real.conv, dense: real.dense };
           message(stage, { from: inferClient, to: inferServer, what: "its input, encrypted under its own CKKS key",
             bytes: real.ctBytes, protection: "CKKS" });
-          message(stage, { from: inferServer, to: inferClient, what: "the scores, still encrypted, every slot but the scores masked and flooded",
+          // The key itself, which stays with the side that encrypts (the same review: the ledger never said who held it).
+          holds(stage, { party: inferClient, what: "its CKKS secret key", kept: true });
+          // Only the linear path masks and floods the other slots (clientFHE.ts's decryptOutputs). Finance's square network
+          // decrypts its one ciphertext a class as returned, and the ledger said masked and flooded there too (the content
+          // review of the other pages, 2026-12-05); its other slots hold the public network's output for an empty slot.
+          message(stage, { from: inferServer, to: inferClient, what: realIn?.square
+            ? "the scores, still encrypted, one ciphertext a class, decrypted as returned: this path neither masks nor floods the other slots, which hold the public network's output for an empty slot"
+            : "the scores, still encrypted, every slot but the scores masked and flooded",
             bytes: null, protection: "CKKS" });
           // A garbled circuit is never zero bytes: 0 is a run that did not measure it, said as "not measured".
           message(stage, { from: inferClient, to: inferServer, what: "the argmax in a garbled circuit, both ways",
@@ -4210,7 +4251,7 @@ export function runClientPipeline(
             emit("log", stage, `encrypted-vs-plaintext verification: ${mism} of 1 top-1 mismatch`
               + `es over ${real.logits.length} class scores. Max abs error `
               + `${real.maxAbsError.toExponential(3)}`
-              + (bits !== null ? ` (about ${bits} bits of precision, MAX not mean)` : "")
+              + (bits !== null ? ` (at least ${bits} bits of precision, from the MAX, not the mean)` : "")
               + (!(real.maxAbsError < 1)
                 ? " -- PRECISION FAILURE: the error is at or above 1, so the decrypted result is not"
                   + " a usable approximation of the plaintext one."
@@ -4659,7 +4700,7 @@ export function runClientPipeline(
         // exact for weights that mean nothing, so say which case this is rather than let a reader
         // assume the explanation describes the industry model.
         // Read after "Explains the" (ShapPanel): a possessive here printed "Explains the F7b's square network" (2026-12-04).
-        artifacts.explanation_provenance = realIn?.square ? "square network (site file) that replaced the linear student"
+        artifacts.explanation_provenance = realIn?.square ? "square network (served with the page) that replaced the linear student"
           : realIn?.model?.W ? "bundled model" : "placeholder weights";
         // What each bar's feature is, when the payload says (PP14): the bars printed bare AML-style names for PaySim columns.
         artifacts.explanation_feature_definitions = realIn?.definitions ?? null;

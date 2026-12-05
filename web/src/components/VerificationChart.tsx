@@ -392,14 +392,14 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
         {typeof plot.maxAbsError === "number" ? (
           pointsAreDifferences
             ? <>; each plotted point is the difference of two of the {scoresEncrypted} encrypted class scores, whose
-                worst deviation is {exp2(plot.maxAbsError)}{worstBits != null ? <> (about {worstBits} bits)</> : null},
+                worst deviation is {exp2(plot.maxAbsError)}{worstBits != null ? <> (at least {worstBits} bits)</> : null},
                 so a point can deviate by up to twice that</>
             : scoresEncrypted > plot.rows
               ? <>; across all {scoresEncrypted} encrypted class scores, including the ones this figure does not plot:{" "}
                   {exp2(plot.maxAbsError)}</>
               : <>; that is every score CKKS evaluated here</>
         ) : null}
-        {worstBits != null && !pointsAreDifferences ? <> (about {worstBits} bits)</> : null}.
+        {worstBits != null && !pointsAreDifferences ? <> (at least {worstBits} bits)</> : null}.
         {plot.medianAbsError != null ? (
           <> Median over the {plot.noisyScores ?? "encrypted"} class scores that went through CKKS:{" "}
             {exp2(plot.medianAbsError)}{medianBits != null ? <> (about {medianBits} bits)</> : null}.</>
@@ -849,7 +849,7 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
   const offAxis = logY ? data.points.filter((p) => p[1] <= 0).length : 0;
   const kind = data.corpus_is_synthetic ? "simulated" : "real";
   const models = data.models?.length
-    ? <>{data.models.map((m, i) => <span key={m}>{i ? ", " : ""}<code>{m}</code></span>)}</>
+    ? <>{data.models.map((m, i) => <span key={m}>{i ? ", " : ""}{nameOfKey(m)} (<code>{m}</code>)</span>)}</>
     : null;
 
   // Built as a value and wrapped at the end, NOT with a wrapper component declared here: a component
@@ -887,7 +887,11 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
             its figure a LOW number, and finance's pair was chosen for readability among the
             separable ones. The estimator is named per payload, because telecom's figure once came
             from a different one under the same sentence. */}
-        {data.separability_auc_pr != null && (
+        {/* Not where the payload's note states the figure and its estimator itself: finance's note pairs this lift with
+            the window's, and the caption gave AUC-PR, the base rate (at two precisions) and the lift twice (the content
+            review of the other pages, 2026-12-05). A note that does not name the estimator keeps this sentence, which does. */}
+        {data.separability_auc_pr != null && !((data.note ?? "").includes(String(data.separability_auc_pr))
+          && (!data.separability_method || (data.note ?? "").includes(data.separability_method))) && (
           <>The two classes separate in this projection at AUC-PR {data.separability_auc_pr.toFixed(4)}
           {data.separability_method ? <> ({data.separability_method})</> : null} against a
           base rate of {data.base_rate.toFixed(4)} - a {(data.separability_auc_pr / data.base_rate).toFixed(2)}x

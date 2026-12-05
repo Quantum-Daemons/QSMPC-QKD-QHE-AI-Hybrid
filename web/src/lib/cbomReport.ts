@@ -91,7 +91,8 @@ function partRows(doc: CbomDoc, combiner: CbomComponent, isoDate: string): Repor
     rows.push({
       ref: `${combiner["bom-ref"]}#post-quantum-part`, name: `${names(pq)}, its post-quantum part`,
       primitive: pq[0].cryptoProperties?.algorithmProperties?.primitive ?? "", standard: prop(pq[0], "qsh:standard"),
-      usedFor: combiner.description, scope: prop(combiner, "qsh:scope"), cls: "post-quantum", basis: rules[0].basis,
+      // Its part of the combiner, not the combiner's purpose again (the content review of the other pages, 2026-12-05).
+      usedFor: "Its part of the hybrid combiner above", scope: prop(combiner, "qsh:scope"), cls: "post-quantum", basis: rules[0].basis,
       reading: `Security category ${cats}. Against a quantum attacker the combination rests on this part alone.`,
       standing: s.standing, standingLabel: s.label, partOf: combiner["bom-ref"],
     });
@@ -101,7 +102,7 @@ function partRows(doc: CbomDoc, combiner: CbomComponent, isoDate: string): Repor
     const s = standingOn(r, isoDate);
     rows.push({
       ref: `${combiner["bom-ref"]}#classical-part`, name: `${c.name}, its classical part`, primitive: c.cryptoProperties?.algorithmProperties?.primitive ?? "",
-      standard: prop(c, "qsh:standard"), usedFor: combiner.description, scope: prop(combiner, "qsh:scope"), cls: r.cls, basis: r.basis,
+      standard: prop(c, "qsh:standard"), usedFor: "Its part of the hybrid combiner above", scope: prop(combiner, "qsh:scope"), cls: r.cls, basis: r.basis,
       reading: `Quantum-vulnerable: deprecated after ${r.deprecatedAfter}, disallowed after ${r.disallowedAfter}. Section 3.2.1 allows the composite even when this part is disallowed, while the other input comes from an approved scheme.${kdf ? ` The two are combined by ${kdf}.` : ""}`,
       standing: s.standing, standingLabel: s.label, partOf: combiner["bom-ref"],
     });

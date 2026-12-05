@@ -272,7 +272,7 @@ MODIFICATIONS = {
         "before the window, 79 per-transaction window features and 3 pair features up to the end of "
         "the transaction's batch), each value written as the shortest decimal that reads back as the same float32."),
     "finance_aml.mlp_large": (
-        "The rows of finance_aml.gbm's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
+        "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
     "finance_aml.gnn_compact": (
         "Not the published transaction rows: the 16 rows of the held-out temporal test window that the published "
         "MLP's weights carry as fixtures, half of them laundering. Each is the transaction's 114 inputs, its 2 "
@@ -280,7 +280,7 @@ MODIFICATIONS = {
         "the training scripts and stored as float32, with its neighbourhood naming the accounts by a letter in order "
         "of appearance and giving each edge's amount, currency, format and minutes before the scored transaction."),
     "finance_aml.student": (
-        "The rows of finance_aml.gbm's sample (the 114 inputs computed from the published transactions, "
+        "The rows of the gradient-boosting teacher's sample (the 114 inputs computed from the published transactions, "
         "drawn from the held-out test window and enriched to 2 percent laundering), z-scored with the "
         "scaler published in this student's weights and rounded to 6 decimals."),
     "medical_fl.resnet18": (
@@ -670,8 +670,10 @@ def build_finance(rng: np.random.Generator) -> dict:
             "from the rows before the test window, and per-transaction windows and pair counts up to "
             "the end of the transaction's batch, at most a fixed number of minutes past it. Checked when this file was built: the published "
             f"graph scores AUPRC {window_auprc:.4f} over all {len(y_te):,} rows of that window, the "
-            "figure the registry records. Unlike the 8-feature PaySim sample this page uses for the "
-            "FHE/MPC pipeline."
+            # A last sentence, "Unlike the 8-feature PaySim sample this page uses for the FHE/MPC pipeline.", was a
+            # fragment and stale: since F7b (2026-11-25) the encrypted steps score these AMLworld rows, and the page's
+            # PaySim sample has four columns and feeds its federated step alone (the review of 2026-12-05).
+            "figure the registry records."
         ),
         "input": {"shape": [1, len(feature_names)], "dtype": "float32",
                   "preprocessing": [], "layout": f"samples[i] is one row of the {len(feature_names)} inputs below"},
@@ -1082,11 +1084,13 @@ def build_telecom(rng: np.random.Generator) -> dict:
             "et al. (arXiv:2509.14282); no number from that paper is reproduced here, and the 7 "
             "features and their values are this project's own. It is synthetic because no public real "
             "QKD-attack capture was found. Network-layer IDS corpora are a "
-            "different problem: 5G-NIDD is CC BY 4.0 and trains this page's other model, "
+            # The page publishes more than one 5G-NIDD model, and nothing follows this text where it is shown (the telecom
+            # content review of 2026-12-05: "this page's other model", "the figure below").
+            "different problem: 5G-NIDD is CC BY 4.0 and trains the page's 5G-NIDD models, "
             "UNSW-NB15 needs the authors' agreement, and the CIC's institute FAQ and its "
             "CICIDS2017 dataset page state conflicting terms. These synthetic rows are released "
             "under this repository's licence, Apache-2.0. This is the whole held-out quarter of the same "
-            "seed-42 draw the published model was trained against, so the figure below is the "
+            "seed-42 draw the published model was trained against, so the figure recorded with this sample is the "
             "model's own test metric rather than a resample of it."
         ),
         "input": {"shape": [1, x.shape[1]], "dtype": "float32", "preprocessing": [],
@@ -1102,8 +1106,8 @@ def build_telecom(rng: np.random.Generator) -> dict:
             "note": ("Eight balanced classes, so the majority baseline is 1/8. The published "
                      "comparison is macro F1, and that is what the in-run verification checks: "
                      "aggregate accuracy is the metric that makes a broken detector look fine "
-                     "(Engelen et al., WTMC 2021), and it was what this sample published until "
-                     "Round 24i."),
+                     "(Engelen et al., WTMC 2021), and an earlier version of this sample published "
+                     "it."),
         },
         "class_names": list(ATTACKS),
     }
@@ -1564,7 +1568,7 @@ def _build_finance_mlp(key: str) -> dict:
     window = float((registry.achieved(key) or {})["minority_class_f1"])
     return {
         "task": "classification",
-        "provenance": teacher["provenance"] + " The identical rows and inputs the gradient-boosting teacher's sample ships.",
+        "provenance": teacher["provenance"] + " These are the identical rows and inputs the gradient-boosting teacher's sample ships.",
         "input": {"shape": [1, x.shape[1]], "dtype": "float32", "preprocessing": [],
                   "layout": f"samples[i] is one transaction's {x.shape[1]} engineered features, raw: the graph scales them itself"},
         "feature_names": names,

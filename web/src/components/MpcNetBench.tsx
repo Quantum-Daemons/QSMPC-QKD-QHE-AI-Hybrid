@@ -69,7 +69,7 @@ export default function MpcNetBench() {
   return (
     <figure className="chart-figure" style={{ margin: 0 }}>
       <KeyPoints items={[
-        <>At 2 classes - what every inference page runs - Polytune finished first on all {two.length} links
+        <>At 2 classes - what the finance, medical and genomics pages run; telecom&apos;s 8-class argmax was not measured here - Polytune finished first on all {two.length} links
           measured, {lo.toFixed(2)} to {hi.toFixed(2)} times faster, despite sending about five times the bytes.</>,
         <>At 10 classes the order reverses: emp-wasm was {(1 / speed(ten[0])).toFixed(2)} and {(1 / speed(ten[1])).toFixed(2)} times
           faster, because Polytune's traffic grows with the circuit (7.2 MB against 1.2 MB).</>,
@@ -110,7 +110,7 @@ export default function MpcNetBench() {
           from Rust crates under permissive licences whose own notices must travel with it, so they
           are served beside it and linked here. */}
       <p className="small" style={{ marginTop: 10 }}>
-        Since Round 65 the demo's secure argmax runs on Polytune. Since Round 66 it shares each logit
+        Since 25 October 2026 the demo's secure argmax runs on Polytune, and it shares each logit
         modulo 2^32 with masks from the browser's CSPRNG, which also made the circuit smaller than the one
         measured here: 367 AND gates against 400, and 944,619 bytes per run against 1,018,898. Its
         WebAssembly module is compiled from
@@ -134,7 +134,8 @@ export default function MpcNetBench() {
         <p>
           Not covered: other machines, browsers and real wide-area paths; the demo as shipped, whose two
           parties share one tab and exchange messages in memory; and engines beyond these two. The 2-class
-          case is what the demo computes today on the finance, medical and genomics pages.
+          case is what the demo computes today on the finance, medical and genomics pages; telecom&apos;s IDS stage takes an
+          8-class argmax in the same circuit library, which this benchmark did not measure.
         </p>
       </Details>
     </figure>
