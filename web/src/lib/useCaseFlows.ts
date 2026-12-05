@@ -477,17 +477,16 @@ export const USECASE_SPECS: Record<string, Spec> = {
       // Their own rows: these steps run CKKS layers and garbled-circuit ReLUs, not the argmax alone, and the default row's
       // share letters read crossed against the banks' (the content review of the other pages, 2026-12-05).
       { stageId: "private_inference", kind: "mpc-bidir", hidden: (c) => !c.mpcMlp,
-        row: () => ({ a: "evaluates the linear layers under CKKS; its share of each ReLU in a garbled circuit",
-                      b: "encrypts the row, decrypts each masked layer; its share of each ReLU in a garbled circuit", flow: "both", channel: "mpc" }),
+        row: () => ({ a: "CKKS linear layers; a share of each garbled ReLU",
+                      b: "encrypts the row; decrypts masked layers; ReLU shares", flow: "both", channel: "mpc" }),
         label: (m) => m["mpc_mlp_ran"] == null
           ? "Published MLP under MPC · a held-out row, CKKS and garbled circuits"
           : Number(m["mpc_mlp_ran"]) === 1
             ? `MLP under MPC · ${f(m, "mpc_mlp_relu_count")} ReLUs in garbled circuits · ${f(m, "mpc_mlp_gc_mb")} MB · class ${f(m, "mpc_mlp_class")}`
             : "MLP under MPC · did not finish" },
       { stageId: "private_inference", kind: "mpc-bidir", hidden: (c) => !c.mpcGnn,
-        row: () => ({ a: "evaluates the linear maps under CKKS; its share of each ReLU in a garbled circuit",
-                      b: "encrypts the transaction and its neighbourhood, decrypts each masked layer; its share of each ReLU in a garbled circuit",
-                      flow: "both", channel: "mpc" }),
+        row: () => ({ a: "CKKS linear maps; a share of each garbled ReLU",
+                      b: "encrypts the neighbourhood; decrypts masked layers; ReLU shares", flow: "both", channel: "mpc" }),
         label: (m) => m["mpc_gnn_ran"] == null
           ? "Compact GNN under MPC · a held-out transaction and its capped neighbourhood"
           : Number(m["mpc_gnn_ran"]) === 1

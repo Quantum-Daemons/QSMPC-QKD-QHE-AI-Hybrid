@@ -16,7 +16,7 @@ import {
 import { CKKS_FLOOD_BITS, encryptedConv2d, encryptedHeldOutAgreement, encryptedLinear, encryptedLinearBatch,
   encryptedStudentInference, warmFHE, type CnnStudentWeights, type FHEResult } from "./clientFHE";
 import { encryptedHeldOutAgreementSquare, type FinanceSquare, SQUARE_KEY, squareOneRow } from "./clientFinanceSquare";
-import { squareHeldOutAgreement } from "./clientSquareAgreement";
+import { squareHeldOutAgreement, type SquareBlocks } from "./clientSquareAgreement";
 import { primaryEncryptedModel } from "./pageEncryptedModels";
 import { nameOfKey } from "./modelNames";
 import { plainLogits } from "./clientFHESquareTabular";
@@ -2037,8 +2037,9 @@ export function runClientPipeline(
     // ciphertext(s) of up to 4096 rows" read as 228 x 4,096 (the content review of the other pages, 2026-12-05).
     emit("log", stage, `encrypted tier over ${bt.rows} HELD-OUT rows of ${held.corpus}, none used to `
       + `fit ${held.modelKey ? `${nameOfKey(held.modelKey)} (${held.modelKey})` : held.modelLabel}: `
-      + (bt.blocks != null && bt.inputsPerBlock != null
-        ? `${bt.blocks} block(s) of up to ${bt.rowsPerCiphertext} rows, each ${bt.inputsPerBlock} input ciphertexts, one a feature`
+      + ((bt as Partial<SquareBlocks>).blocks != null && (bt as Partial<SquareBlocks>).inputsPerBlock != null
+        ? `${(bt as Partial<SquareBlocks>).blocks} block(s) of up to ${bt.rowsPerCiphertext} rows, each `
+          + `${(bt as Partial<SquareBlocks>).inputsPerBlock} input ciphertexts, one a feature`
         : `${bt.ciphertexts} ciphertext(s) of up to ${bt.rowsPerCiphertext} rows`)
       + `, ${r2(bt.fheMs)} ms`
       + (bt.msPerCiphertext != null ? ` (${r2(bt.msPerCiphertext)} ms each)` : "")

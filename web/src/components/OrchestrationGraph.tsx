@@ -255,11 +255,11 @@ export default function OrchestrationGraph({
       // node read "QHE/FHE (finance_aml.gbm on wasm)" while CKKS evaluated a different model. Since Round 86
       // it also names the encrypted half where the stage ran one: it read "(finance_aml.gbm on wasm,
       // plaintext)" alone after a run whose primary backend was CKKS.
-      // Both models by name, the published one's key beside it (the content review of the other pages, 2026-12-05: the
-      // encrypted half had no name and the published one only its key).
-      const enc = m.encrypted_model != null
-        ? `${m.mpc_nonlinear_ms != null ? "CKKS + 2PC argmax" : "CKKS check"}: ${nameOfKey(String(m.encrypted_model))};\n` : "";
-      return `${head}\n(${enc}${nameOfKey(String(model))} (${model})${be ? ` on ${be}` : ""}, plaintext)`;
+      // The published model by name, not its key (the content review of the other pages, 2026-12-05). The encrypted
+      // model's name and both keys did not fit this 176 x 100 node beside them (the gate's text-layout scan, the same
+      // day); the run log names both, each with its key.
+      const enc = m.encrypted_model != null ? (m.mpc_nonlinear_ms != null ? "CKKS + 2PC argmax;\n" : "CKKS check;\n") : "";
+      return `${head}\n(${enc}${nameOfKey(String(model))}${be ? ` on ${be}` : ""}, plaintext)`;
     }
     return label;
   };

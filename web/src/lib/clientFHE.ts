@@ -167,9 +167,6 @@ export interface FHEBatchResult {
   /** Rows that fit in one ciphertext at this feature width. The batch is capped at
    *  `rowsPerCiphertext * maxCiphertexts`. */
   rowsPerCiphertext: number;
-  /** A square network's blocks and its input ciphertexts per block (one a feature), when the rows travel that way. */
-  blocks?: number;
-  inputsPerBlock?: number;
   /** Ciphertexts actually filled: 1 unless the caller raised `maxCiphertexts`, 0 for no rows. */
   ciphertexts: number;
   /** Wall-clock of the encrypted work only, summed over the ciphertexts. The yields between
