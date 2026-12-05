@@ -474,3 +474,32 @@ was read again at its source before anything changed. What changed is in the fil
   sparse-secret RLWE and about 1 bit on ML-KEM. This project's sets use uniform ternary secrets, so the sparse-secret gap
   does not apply; whether a dense-secret gap of about a bit applies to the $`N = 8192`$ set at 202 bits, which sits at the
   HE Standard's post-quantum limit with no margin, the abstracts do not say.
+
+### Additions of 2026-12-05 (an eleventh pass: what changed since the ninth, 2026-12-03 21:30 JST)
+
+Read on 2026-12-05 between 00:28 and 00:45 UTC at primary sources (the package registries, GitHub releases and the
+advisory database, OSV, RustSec, NIST CSRC, the IETF Datatracker, the RFC Editor, ISO's committee pages, the C2PA
+specification site and arXiv's listings), for the pinned dependencies and the standards these pages cite.
+
+- **filelock.** GitHub's reviewed database published 30 advisories on 2026-12-04 (5 medium, 25 low: races on a shared
+  lock directory and Windows oplocks) that cover the 4.2.9 both Python locks held, transitively through huggingface-hub
+  and torch; all are fixed in 4.3.0 (one in 4.2.12). The locks now take 4.3.3 (`requirements-ai.txt` sets a floor,
+  `requirements-gpu.txt` pins it, as that tier pins every input), and nothing else moved. OSV held only the CVE aliases
+  that day, so the lockfile scan had not flagged them yet. The page's bundle has no Python.
+- **cryptography 51.0.1** (2026-12-04) fixes two regressions of 51.0.0 in Fernet and MultiFernet; nothing here uses
+  Fernet, so the locks keep 51.0.0, and the ninth pass's "no successor" is superseded by this line.
+- **Polytune.** GHSA-49vp-5r6p-c323 is still unpublished (the advisory API answers 404 and OSV has no record), and the
+  pin is still the fixed `0ceb86e7`; two open pull requests (sine-fdn/polytune#614 and #615) turn panics on a malformed
+  peer message into errors, so a deviating party could crash an honest one without reaching its inputs or the output.
+  In this tab both parties are one page, so that is a crash of the visitor's own tab.
+- **Unchanged.** onnxruntime-web 1.31.1, node-seal 7.0.0, the noble packages, Transformers.js 4.3.2, WebLLM 0.2.89,
+  React 18.3.1, react-router 7.18.7, Vite 6.4.6, marimo 0.26.1 and the walkthrough's Pyodide v314.0.0 are the pinned
+  versions with no advisory against them. ACVP-Server v1.1.0.44 (2026-12-01) lists no ML-KEM or ML-DSA change from the
+  v1.1.0.43 vectors the validations page runs.
+- **Standards, no change.** FIPS 206 and HQC have no draft at CSRC; SP 800-227 and IR 8547 are as recorded;
+  draft-ietf-tls-mlkem is with the RFC Editor (In Progress) and draft-ietf-ipsecme-ikev2-mlkem-09 has no RFC number yet;
+  ISO/IEC 28033-3 and -4 are at stage 60.00 (part 4's publication date reads 2026-12, not yet published); C2PA is at 2.5.
+  On 2026-12-04 draft-ietf-mls-pq-ciphersuites and draft-ietf-cose-sphincs-plus moved to "Waiting for AD Go-Ahead" with
+  IANA's review open, still on the 2026-12-17 telechat.
+- **No contradiction found** with the README or the models document: none of the sixteen arXiv works they cite was
+  revised after 2026-12-03, and the PGS Catalog (release 2026-11-24) still holds two performance records for PGS000783.
