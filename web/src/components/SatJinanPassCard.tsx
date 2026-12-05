@@ -4,6 +4,7 @@
 // seen (the pre-registration's addendum 2), and the card says so. Every figure is read from
 // web/public/data/satellite/jinan1_pass.json, which scripts/measure_jinan1_pass.py --post-hoc writes beside its record.
 import { useEffect, useId, useMemo, useState } from "react";
+import DataCredit from "./DataCredit";
 import SatJinanV2Section from "./SatJinanV2Section";
 import { CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
@@ -25,7 +26,7 @@ interface Pass {
     robustness?: { choices: number; mean_residual_db: [number, number]; largest_fall_difference_db: number };
   };
   preregistration: { file: string }; record: string;
-  licence: string; licence_url: string; attribution: string;
+  licence: string; licence_url: string; attribution: string; modifications: string;
 }
 
 const tick = { fill: "var(--muted)", fontSize: 11 };
@@ -97,7 +98,7 @@ export default function SatJinanPassCard() {
         </ChartReadout>
       </figure>
       <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
-        <li>The profile&apos;s one calibrated constant, the station efficiency {s.profile_efficiency} (fitted in Round 78 to a
+        <li>The profile&apos;s one calibrated constant, the station efficiency {s.profile_efficiency} (fitted earlier to a
           reading of the preprint&apos;s figure), against the source data&apos;s fit, {s.fitted_efficiency.toFixed(4)}:
           {" "}{sign(s.fit_minus_profile_db)} dB, so the constant stays.</li>
         <li>Per-second residuals after that fit: a deviation of {s.residuals_after.sd_db.toFixed(2)} dB, and a trend of
@@ -117,8 +118,10 @@ export default function SatJinanPassCard() {
       </ul>
       <SatJinanV2Section />
       <p className="small muted" style={{ marginTop: 6 }}>
-        Pre-registration and its addenda: <code>{d.preregistration.file}</code>; record: <code>{d.record}</code>. Data:{" "}
-        <a href={d.licence_url} target="_blank" rel="noreferrer">{d.licence}</a>; {d.attribution}
+        {/* The change notice rendered, and the licence linked once: "Data: CC-BY-4.0; ... Data: ..., CC BY 4.0." printed
+            both twice and no notice (the satellite content review of 2026-12-05). */}
+        Pre-registration and its addenda: <code>{d.preregistration.file}</code>; record: <code>{d.record}</code>. Credit:{" "}
+        <DataCredit citation={d.attribution} licence={d.licence} url={d.licence_url} changes={d.modifications} />
       </p>
     </div>
   );

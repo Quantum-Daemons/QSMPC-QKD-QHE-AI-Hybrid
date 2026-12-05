@@ -105,7 +105,9 @@ def test_the_verdicts_follow_their_rules(run) -> None:
     assert v["medical_fl"]["medical_fl.resnet18"] == "reference"
     assert v["medical_fl"]["medical_fl.resnet50"] == "reference"
     assert v["medical_fl"]["medical_fl.student"] == "not comparable"
-    assert v["satellite_comms"]["satellite_comms.telemanom"] == "no spread"
+    # A reference since 2026-12-05: the published 0.968 rests on a hand-set floor and a label-reading restoration that this
+    # project's arm does not take (the satellite content review); the replication arm, which does, gives 0.968.
+    assert v["satellite_comms"]["satellite_comms.telemanom"] == "reference"
     assert v["finance_aml"]["finance_aml.gbm"] == "reference"
     # Multi-PNA+EU itself, measured here since Round 86 on this project's windows, not the paper's split: a reference,
     # as the gradient booster is, under both protocols.

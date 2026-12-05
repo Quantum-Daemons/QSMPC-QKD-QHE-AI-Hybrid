@@ -1,6 +1,6 @@
 {
   "model": "medical_fl.resnet18",
-  "hf_revision": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+  "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
   "split": "BreastMNIST official test split",
   "n": 156,
   "preprocessing": "pixel/255 then (x-0.5)/0.5",
@@ -29,5 +29,13 @@
     "onnxruntime": "1.31.1",
     "provider": "CPUExecutionProvider",
     "date": "2026-12-02"
-  }
+  },
+  "hf_revision_moved": [
+    {
+      "from": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+      "card_republished_on": "2026-12-05",
+      "pin_moved_on": "2026-12-05",
+      "why": "a README-only republish of the card after #10 merged (the card as the registry writes it after batches 29 and 30), and the evaluation sample's provenance corrected; every file this measurement reads (onnx/model.onnx, onnx/model_int8.onnx) has the same SHA-256 at both revisions, and README.md and eval_sample.json differ, the sample in its provenance text alone, read from the Hub's file listing"
+    }
+  ]
 }

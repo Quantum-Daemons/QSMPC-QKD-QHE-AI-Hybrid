@@ -709,7 +709,8 @@ function archDims(usecase: string | undefined, modelSize: string, workload: stri
     return {
       dims: [n ?? demoFeatureDim(), 2],
       label: `polygenic score: ${n ? `a ${n}-variant` : "one"} weighted sum under CKKS, then the high-risk `
-        + "cut (not a neural network; every model size runs this)",
+        // No size clause: the page has no size to choose since its selector went (the genomics review of 2026-12-05).
+        + "cut (not a neural network)",
       params: n,
     };
   }
@@ -934,6 +935,8 @@ export interface VerificationSummary {
   decisionThreshold?: number | null; backend?: string;
   rows?: number; rowsAsRecorded?: number; nearTies?: number; mismatches?: number; maxMarginDifference?: number;
   tolerance?: number; perRowRefused?: string; error?: string; noSampleReason?: string;
+  /** What the figure is over, when not the record's population (ModelEvalResult.scope). */
+  scope?: string | null;
   /** A graph sample's seeds as the run scored them (IBM's Multi-GNN), for the IBM tab's teacher-student view. */
   graphRows?: { rows: number[]; labels: number[]; logits: number[][] };
 }
@@ -944,6 +947,7 @@ export function verificationSummary(key: string, selected: boolean, v: ModelEval
     return {
       modelKey: key, selected, outcome: v.matchesExpected ? "PASS" : "FAIL", metric: v.metricName, score: v.score,
       expected: v.expected, n: v.n, split: v.split ?? null, decisionThreshold: v.decisionThreshold ?? null, backend: v.backend,
+      ...(v.scope ? { scope: v.scope } : {}),
       ...(pr && !pr.refused ? { rows: pr.rows, rowsAsRecorded: pr.rows - pr.mismatches - pr.nearTies, nearTies: pr.nearTies,
                                mismatches: pr.mismatches, maxMarginDifference: pr.maxDiff, tolerance: pr.tolerance }
         : pr?.refused ? { perRowRefused: pr.refused } : {}),
@@ -2096,9 +2100,13 @@ export function runClientPipeline(
     metric(stage, "nidd_plaintext_accuracy", ho.plaintextAccuracy);
     metric(stage, "nidd_criterion_3", criterion3 ? 1 : 0);
     artifacts.encrypted_agreement_plot_nidd = ho.plot;
-    artifacts.nidd_square = { figures: net.figures, set: net.default_set, record: net.record, split: held.split };
-    emit("log", stage, `5G-NIDD detector under CKKS: ${held.modelLabel}, in place of the linear student since Round 86's batch 12, `
-      + `over ${bt.rows.toLocaleString("en-US")} test flows of real 5G traffic (${held.split.split(":")[0]}) under ${net.default_set}, `
+    // The set by its ring dimension beside its letter, and dates for "Round 86's batch 12" (the telecom content review of
+    // 2026-12-05: internal labels a reader cannot decode).
+    const setN = net.ckks?.[net.default_set]?.N;
+    const setName = setN ? `parameter set ${net.default_set} (N = ${setN.toLocaleString("en-US")})` : `parameter set ${net.default_set}`;
+    artifacts.nidd_square = { figures: net.figures, set: net.default_set, setName, record: net.record, split: held.split };
+    emit("log", stage, `5G-NIDD detector under CKKS: ${held.modelLabel}, in place of the linear student since 28 November 2026, `
+      + `over ${bt.rows.toLocaleString("en-US")} test flows of real 5G traffic (${held.split.split(":")[0]}) under ${setName}, `
       + `${bt.ciphertexts} input ciphertext(s), ${r2(bt.fheMs)} ms; max |decrypted - plaintext logit| ${bt.maxAbsError.toExponential(3)}; `
       + `${ho.mismatches} class(es) differ, ${decidedFlips} of them where the plaintext margin exceeds twice that error; `
       + `accuracy ${ho.encryptedAccuracy?.toFixed(4)} encrypted, ${ho.plaintextAccuracy?.toFixed(4)} in plaintext. `
@@ -2235,6 +2243,8 @@ export function runClientPipeline(
 
       metric(stage, "encrypted_student_params", Number(w.n_parameters) || null);
       metric(stage, "encrypted_student_class", w.classes?.[encCls] ?? encCls);
+      // The class the diagram reports on this page from here on (stage 5's argmax, stage 7's label), read by the SHAP card.
+      artifacts.telecom_student_class_reported = true;
       metric(stage, "encrypted_student_ms", r2(hy.ckksMs));
       metric(stage, "encrypted_max_abs_error", maxAbs);
       metric(stage, "encrypted_precision_bits", bits);
@@ -2266,14 +2276,16 @@ export function runClientPipeline(
       // student was evaluated on and never fitted on. Every row is scored (two ciphertexts at width
       // 8), so the 88-row cap disclosure no longer applies here.
       await scoreHeldOutStudent(stage, "telecom_ids", "data/telecom/student_heldout.json");
+      // Right after the QKD student's own lines, and naming it: after the 5G-NIDD checks, which decrypt 9 scores and use no
+      // garbled circuit, "the held-out check above" read as theirs (the telecom content review of 2026-12-05).
+      emit("log", stage, `the QKD-attack student's ARGMAX ran in a garbled circuit: the key holder decrypted only masked `
+        + `scores, and only the class left the circuit. Both parties are in this tab, so the separation is notional here. `
+        + `Its held-out check above decrypts every row's ${w.W.length} scores, because it measures the CKKS `
+        + `arithmetic against the plaintext one.`);
       // AND THE REAL-DATA DETECTOR'S STUDENT (Round 86, batch 6): 5G-NIDD's flows under CKKS, a figure of its own.
       await scoreNiddStudent(stage);
       // AND THE MODEL ITS TWO BASE STATIONS FEDERATED (Round 86, batch 6): the replayed last aggregation and CKKS over the same rows.
       await scoreNiddFederated(stage);
-      emit("log", stage, `the ARGMAX ran in a garbled circuit: the key holder decrypted only masked scores, and `
-        + `only the class left the circuit. Both parties are in this tab, so the separation is notional here. `
-        + `The held-out check above decrypts every row's ${w.W.length} scores, because it measures the CKKS `
-        + `arithmetic against the plaintext one.`);
     } catch (e) {
       // No invented numbers on failure. A skipped encrypted tier is reported as skipped.
       emit("log", stage, `encrypted tier skipped: ${e instanceof Error ? e.message : String(e)}`);
@@ -2318,6 +2330,8 @@ export function runClientPipeline(
           : `Forecast absolute error ${p.rowMae} on this row, over ${p.logits.length} channels`;
       } else {
         metric(stage, "published_predicted_class", p.predictedClass);
+        // By name for the diagram's step, which printed "class 7" where stages 5 and 7 name classes (the same review).
+        if (p.className != null) metric(stage, "published_predicted_class_name", p.className);
         if (p.trueClass != null) metric(stage, "published_true_class", p.trueClass);
         outcome = `Predicted ${p.className ?? p.predictedClass}`
           + (p.trueClass != null ? ` (true ${p.trueClassName ?? p.trueClass})` : "");
@@ -2428,12 +2442,14 @@ export function runClientPipeline(
             // By its name with the key beside it, as the published-model lines above (modelNames.ts; the medical content
             // review of 2026-12-05 read "verification PASS medical_fl.resnet50" with no name).
             ? `verification PASS ${nameOfKey(key)} (${key})${tag}: re-scored all ${where} in this `
-              + `tab and got ${v.metricName} ${r2(v.score)} against the ${r2(v.expected)} recorded with `
+              // Four places, as the re-scoring card: at two, 0.9976 printed as "1" and 0.9043 as "0.9" (the telecom and
+              // satellite content reviews of 2026-12-05).
+              + `tab and got ${v.metricName} ${r4(v.score)} against the ${r4(v.expected)} recorded with `
               + `that sample (|delta| ${delta.toExponential(2)}): the published graph's own figure, `
               + `reproduced here rather than asserted.${rowWise} A model card's headline computed on another form `
               + `of the model (for example before ONNX conversion) can differ from it.`
             : `verification FAIL ${nameOfKey(key)} (${key})${tag}: re-scoring ${where} gave ${v.metricName} `
-              + `${r2(v.score)} against the recorded ${r2(v.expected)} (|delta| ${delta.toExponential(2)}`
+              + `${r4(v.score)} against the recorded ${r4(v.expected)} (|delta| ${delta.toExponential(2)}`
               + `${pr ? "" : ", tolerance 0.05"}).${rowWise} Treat every number on this page for `
               + `${key} as unverified until this is explained.`);
           // The forecaster student (Round 86): what encryption did to its forecast and to the events it gives.
@@ -2529,9 +2545,18 @@ export function runClientPipeline(
         // A full stop before the credit, and the file's two fields named for a reader rather than by their keys (the medical
         // content review of 2026-12-05 read "(UCI / scikit-learn, CC-BY-4.0) Credit:" and "the `licence_url` and
         // `modifications` fields of ...").
+        // The file is named only when the credit does not already carry the licence's link and the changes (the genomics
+        // content review of 2026-12-05: the credit had printed both, then pointed at the file for them).
+        const creditCarriesBoth = !!ds?.attribution && /Changes:/.test(ds.attribution) && /https?:\/\//.test(ds.attribution);
         if (ds) emit("log", stage, `dataset (bundled demo sample): ${String(ds.provenance).replace(/[.\s]+$/, "")}.`
           + (ds.attribution ? ` Credit: ${ds.attribution}` : "")
-          + (ds.file ? ` The licence's link and the changes made to the rows are in ${ds.file}.` : ""));
+          + (ds.file && !creditCarriesBoth ? ` The licence's link and the changes made to the rows are in ${ds.file}.` : ""));
+        // Telecom's encrypted tier also scores real 5G-NIDD flows bundled with the page; this line said no real sample was
+        // bundled (the telecom content review of 2026-12-05).
+        else if (usecase === "telecom_ids") emit("log", stage, "dataset: synthetic QKD-attack telemetry, generated in this tab "
+          + "for the in-tab detector (the QKD-attack student's held-out rows are synthetic too, bundled from its trainer); the "
+          + "encrypted tier also scores real 5G-NIDD flows bundled with the page (University of Oulu, CC BY 4.0): held-out flows "
+          + "of the square network's time split and of the linear student's random test split.");
         else emit("log", stage, "synthetic dataset prepared (client-side; no real sample is bundled for this use case's pipeline)");
         // Finance since F7b (Round 86): the encrypted steps score AMLworld test-window rows, and the PaySim sample the line
         // above names feeds the federated step. After F7b this stage named PaySim alone, on the line a visitor reads about
@@ -2603,13 +2628,17 @@ export function runClientPipeline(
           + `ephemeral public key, combined with HKDF-SHA256(pq_ss || x25519_ss), info="${new TextDecoder().decode(hybridCombinerInfo(kemLabel, 32)).replace(/\|$/, "")}" then transcript c1||c2||ek1||ek2: in the form of NIST SP 800-227 s4.6.2's two-step combiner, over the s4.6.3 transcript; not validated — byte-identical to the backend, asserted by check:combiner`);
         // The handshake's two messages, both safe in the clear, and what each side keeps. The responder (side B) made
         // its key pairs in this tab for the run; the session key never leaves either side.
-        message(stage, { from: "b", to: "a", what: `its ${kemLabel} encapsulation key and an X25519 public key`,
+        // On the DeFi page with a key holder or a committee, this handshake is Bob's with the pool, and side B is the key
+        // holder, whose own session with the pool is a second handshake the private check logs (the DeFi content review of
+        // 2026-12-05: the ledger put this one between Carol and the pool, so Carol seemed to hold Bob's session key).
+        const hsB: Side = usecase === "defi_lending" && String(config.lending_custody ?? "") !== "borrower" ? "Bob: a borrower" : "b";
+        message(stage, { from: hsB, to: "a", what: `its ${kemLabel} encapsulation key and an X25519 public key`,
           bytes: bob.publicKey.length + bobXPub.length, protection: "public", hex: hexPrefix(bob.publicKey) });
-        message(stage, { from: "a", to: "b", what: `the ${kemLabel} ciphertext and its own X25519 public key`,
+        message(stage, { from: "a", to: hsB, what: `the ${kemLabel} ciphertext and its own X25519 public key`,
           bytes: e.cipherText.length + aliceXPub.length, protection: "public", hex: hexPrefix(e.cipherText) });
-        holds(stage, { party: "b", what: `its ${kemLabel} decapsulation key and X25519 secret`, kept: true });
+        holds(stage, { party: hsB, what: `its ${kemLabel} decapsulation key and X25519 secret`, kept: true });
         holds(stage, { party: "a", what: "its X25519 secret", kept: true });
-        for (const side of ["a", "b"]) {
+        for (const side of ["a", hsB]) {
           holds(stage, { party: side, what: `the ${sessA.length * 8}-bit session key${ok ? "" : ", which the other side did not derive"}`, kept: true });
         }
         // Quantum entropy source (simulated state-vector measurement, not hardware) — measured health + throughput.
@@ -2789,9 +2818,11 @@ export function runClientPipeline(
         if (eRes) metric(stage, "e91_model_qber", Math.round(eRes.e0 * 1e4) / 1e4);
         message(stage, { from: "a", to: "b", what: `${pulses.toLocaleString("en-US")} pulses, ${eRes ? "one photon of each entangled pair" : "BB84 states, signal and decoy"}`,
           bytes: null, protection: "photons (simulated)" });
-        message(stage, { from: "b", to: "a", what: `which ${res.siftedBits.toLocaleString("en-US")} detections to keep, and in which bases`,
+        // The count in the reply, not the announcement: the receiver cannot know how many detections survive sifting
+        // until the sender names the matching bases (the telecom content review of 2026-12-05).
+        message(stage, { from: "b", to: "a", what: "which detections it registered, and in which bases",
           bytes: null, protection: "classical (simulated)" });
-        message(stage, { from: "a", to: "b", what: "the bases that match, a sample for the error rate, error correction and privacy amplification",
+        message(stage, { from: "a", to: "b", what: `the bases that match (${res.siftedBits.toLocaleString("en-US")} detections kept), a sample for the error rate, error correction and privacy amplification`,
           bytes: null, protection: "classical (simulated)" });
         for (const side of ["a", "b"]) {
           holds(stage, { party: side, what: `${res.secureKeyBits.toLocaleString("en-US")} secure key bits from the quantum channel`, kept: true });
@@ -2979,12 +3010,14 @@ export function runClientPipeline(
         (config as any)._satQber = res.qber;
         message(stage, { from: "b", to: "a", what: `${satPulses.toLocaleString("en-US")} pulses down the free-space link, ${satERes ? "one photon of each entangled pair" : "BB84 states, signal and decoy"}`,
           bytes: null, protection: "photons (simulated)" });
-        message(stage, { from: "a", to: "b", what: `which ${res.siftedBits.toLocaleString("en-US")} detections to keep, and in which bases`,
+        message(stage, { from: "a", to: "b", what: "which detections it registered, and in which bases",
           bytes: null, protection: "classical (simulated)" });
-        message(stage, { from: "b", to: "a", what: "the bases that match, a sample for the error rate, error correction and privacy amplification",
+        message(stage, { from: "b", to: "a", what: `the bases that match (${res.siftedBits.toLocaleString("en-US")} of the sampled pulses' detections kept), a sample for the error rate, error correction and privacy amplification`,
           bytes: null, protection: "classical (simulated)" });
+        // The key is the modelled block's, not the sampled pulses': about 100 times the detections above, from the pass the
+        // note names (the satellite content review of 2026-12-05).
         for (const side of ["a", "b"]) {
-          holds(stage, { party: side, what: `${satKeyBits.toLocaleString("en-US")} secure key bits from the downlink`, kept: true });
+          holds(stage, { party: side, what: `${satKeyBits.toLocaleString("en-US")} secure key bits from the downlink ${satBlockNote}`, kept: true });
         }
         emit("log", stage, satERes
           ? `free-space E91 (simulated, CHSH S=${r2(satERes.chshS)}): ${res.channelLossDb}dB loss, QBER=${res.qber.toFixed(4)}, ${satKeyBits} bits ${satBlockNote}`
@@ -3047,6 +3080,9 @@ export function runClientPipeline(
           break qsdc;
         }
         metric(stage, "inference_provenance", "simulated");
+        // Its row's label: "Pipeline model, on this page's own data" read as the OPS-SAT regression, which did run on the
+        // page's data, beside a badge about the channel (the satellite content review of 2026-12-05).
+        metric(stage, "inference_provenance_label", "Quantum channel");
         // The badge this feeds names the QSDC channel model. The page's telemetry anomaly verdict
         // further down comes from a plaintext linear model over bundled OPS-SAT-AD segments, not from
         // this model and not under FHE or MPC.
@@ -3136,7 +3172,9 @@ export function runClientPipeline(
           return qsdcSecrecyCapacity(e0, g);
         })();
         const lossLimited = secrecyNoEve <= 0;
-        metric(stage, "qsdc_error_rate", r2(e));
+        // Four places: at two, 0.0111 read 0.01, at which the shown secrecy bound does not reproduce (the satellite content
+        // review of 2026-12-05: e = 0.01 gives about -74.4 against the -80.82 shown).
+        metric(stage, "qsdc_error_rate", r4(e));
         // SIGNED. `Math.max(0, secrecy)` stood here, so a link missing by 51 bit/carrier and one
         // missing by 0.001 both reported "0" - and 0 also reads as marginal-but-not-negative, the
         // one thing it is not. At 1 km with Eve at 1.0 (default budget) the value is -15.6045 by the
@@ -3258,7 +3296,9 @@ export function runClientPipeline(
             metric(stage, "telemetry_anomaly_score", anom.anomalyScore);
             // The verdict says which model and which row produced it: the segment is a held-out row
             // with a known label, and the regression is a demo model, not the published one.
-            emit("log", stage, `telemetry anomaly detection, in plaintext (${anom.provenance}): `
+            // The provenance is the data stage's line; here only the model note (the satellite content review of
+            // 2026-12-05 read the 370/159 split and "not the published model" twice in one line).
+            emit("log", stage, `telemetry anomaly detection, in plaintext: `
               + `${anom.isAnomaly ? "ANOMALY" : "nominal"} (score ${anom.anomalyScore})`
               + (anom.trueLabel != null ? `; the segment is labelled ${anom.trueLabel ? "anomalous" : "nominal"}` : "")
               + `. Model: ${anom.modelNote}`);
@@ -3414,9 +3454,16 @@ export function runClientPipeline(
                             delta: g.delta, epsilon: g.epsilonAchieved });
             artifacts.genomicsDp = { ...g, released, exact: total, variant: alleles.variant, individuals: alleles.individuals,
                                      cohorts: nParties };
+            // The second sum in the ledger too: the page placed the noise inside the exact sum over Z_p, which it shows
+            // held by the analysis site, and named no second sum (the genomics content review of 2026-12-05). Two shares
+            // below 2^31 a cohort, four bytes each.
+            message(stage, { from: "many", to: "b", what: `two shares of its noisy count, in the fixed point 1/${g.scale}, mod 2^31 - 1, ${nParties} parties in all`,
+              bytes: 8 * nParties, count: nParties, protection: "additive shares" });
+            holds(stage, { party: "b", what: `the noisy pooled count, released as ${r2(released)}, and no cohort's own count or noise`, kept: false });
             emit("log", stage, `differential privacy: the pooled count released as ${r2(released)} (epsilon ${r2(g.epsilonAchieved)}, `
               + `delta ${g.delta}, one person moving it by at most 2 alleles); the ${nParties} cohorts each added exact discrete `
-              + `Gaussian noise inside the secure sum, ${r2(g.sdTotal)} alleles of standard deviation in all. With one cohort `
+              + `Gaussian noise to their counts and pooled them by a second secure sum, over 2^31 - 1 in the fixed point `
+              + `1/${g.scale}, beside the exact one over Z_${p}, ${r2(g.sdTotal)} alleles of standard deviation in all. With one cohort `
               + `adding none, the same noise is epsilon ${r2(g.epsilonOneDishonest)}. With ${alleles.individuals} people, the `
               + "noise a strong guarantee needs is large next to a count of at most twice that.");
           }
@@ -3436,10 +3483,12 @@ export function runClientPipeline(
               : `${nParties} parties' stand-in values; this use case has no allele counts to pool`}; `
             + `two additive shares mod p per party, both summed in this one step, so this shows the `
             + `arithmetic and separates no share holders)`
+            // In words, and ending in a full stop: "d**t passes its statevector bound" (the genomics content review of
+            // 2026-12-05).
             + (alleles ? `. The Python backend runs Sutradhar's Shamir + d-level QFT construction over `
-              + `its own cohort, with the field the next prime above twice that cohort; there d**t `
-              + `passes its statevector bound, so it samples the protocol's measurement outcomes `
-              + `analytically and simulates no GHZ state` : ""));
+              + `its own cohort, with the field the next prime above twice that cohort; there the GHZ state over the threshold's `
+              + `share holders, the field size to the power of the threshold in amplitudes, exceeds the 2^22 its simulator holds, `
+              + `so it samples the protocol's measurement outcomes analytically and simulates no GHZ state.` : "."));
         } else {
           // THE OPRF PSI (oprfPsi.ts, RFC 9497 mode 0x00 over ristretto255): Bank A blinds its IDs,
           // Bank B evaluates them under a key fresh to this run and sends its own outputs shuffled,
@@ -3703,7 +3752,7 @@ export function runClientPipeline(
         // genuinely does run on the wasm runtime - the same convention the `private_inference` twin
         // follows when it publishes `measured-js` and then goes on to run node-seal CKKS.
         metric(stage, "inference_provenance", "measured-js");
-        metric(stage, "inference_backend", "in-browser softmax training (clientIDS), synthetic telemetry");
+        metric(stage, "inference_backend", "in-browser softmax training, synthetic telemetry");
         // genuine in-browser IDS: softmax logistic trained + scored on this project's synthetic attack
         // signatures for the 8 classes of Al-Kuwari et al. 2026 (the classes are the paper's; the 7
         // features and their values are this project's own, see clientIDS.ts).
@@ -3757,7 +3806,7 @@ export function runClientPipeline(
           // replaced the surfaced class without touching it.
         }
         // "QML-IDS (client, softmax ..." until Round 86 named a classical model after the workstream.
-        emit("log", stage, `IDS (client, classical softmax logistic regression, the QML-IDS workstream's baseline, on this project's synthetic `
+        emit("log", stage, `IDS (client, classical softmax logistic regression, the classical baseline beside the quantum classifiers, on this project's synthetic `
           + `signatures for the 8 classes of Al-Kuwari et al. 2026): `
           + `macro-F1=${r2(ids.macroF1)} over the ${ids.classesScored} classes present in the `
           + `held-out split`
@@ -3866,7 +3915,14 @@ export function runClientPipeline(
         // ONE assignment, after everything that can change what surfaced. Telecom's value is a
         // property of the RUN, not of the page: the in-tab softmax decides unless the visitor
         // selected QCNN, in which case the circuit does and these bars explain something else.
-        artifacts.explanation_is_of_reported_class = !qcnnSurfacedClass;
+        // And not when the CKKS student reported the class: the diagram names ITS class, a different model from the in-tab
+        // softmax the bars explain, and the card said they were the same model (the telecom content review of 2026-12-05).
+        const studentReported = artifacts.telecom_student_class_reported === true;
+        artifacts.explanation_is_of_reported_class = !qcnnSurfacedClass && !studentReported;
+        artifacts.explanation_other_model_note = !qcnnSurfacedClass && studentReported
+          ? "These bars explain the in-browser softmax IDS, trained in this tab, on its own predicted class (named above them). "
+            + "The class the diagram reports is the CKKS student's, a different model, which these bars do not attribute."
+          : null;
         break;
       }
       case "private_inference": {
@@ -3877,8 +3933,11 @@ export function runClientPipeline(
         // model). The other use cases ship no real sample for this stage: synthetic features, logged as such.
         const realIn: RealInput | null = await realInput(usecase, u);
         const feats = realIn ? realIn.values : Array.from({ length: 8 }, () => u() * 2 - 1);
+        // The data stage has already printed this sample's provenance and credit; the same text again here read as a
+        // second dataset (the genomics content review of 2026-12-05).
+        const sameAsDataStage = !!realIn && realIn.provenance === demoSample(usecase)?.provenance;
         emit("log", stage, realIn
-          ? `data: ${realIn.provenance}`
+          ? (sameAsDataStage ? "data: the bundled real sample the data stage credits" : `data: ${realIn.provenance}`)
           : "data: synthetic features (no real sample is bundled for this use case's pipeline)");
         if (realIn?.metrics) for (const [k, v] of Object.entries(realIn.metrics)) metric(stage, k, v);
         const t = performance.now();
@@ -4080,7 +4139,8 @@ export function runClientPipeline(
               + `individuals of every super-population, ${Number(realIn.metrics?.prs_pooled_cut).toFixed(4)}, would read `
               + `${realIn.metrics?.prs_pooled_flag === 1 ? "high risk" : "not high risk"}; a pooled cut is not a fair reference across `
               + `ancestries, which the PGS Catalog's calculator says (use ancestry-normalised outputs), and the Models card measures `
-              + `how unevenly it falls on each super-population.`
+              // The Models card's cut is over all 2,504, not the 30 bundled (the genomics content review of 2026-12-05).
+              + `how unevenly the pooled cut over all ${realIn.metrics?.prs_pooled_cut_all_population} falls on each super-population.`
               + (bt ? ` Over all ${bt.rows} bundled individuals, each against its own super-population's cut, in `
                 + `${bt.ciphertexts} ciphertext(s): the flag agrees on ${bt.rows - bt.mismatches} of ${bt.rows} (${flaggedEnc} above `
                 + `the cut encrypted, ${flaggedPlain} in plaintext), max |decrypted - plaintext score| `
@@ -4593,7 +4653,7 @@ export function runClientPipeline(
               realIn?.model?.W ?? PLACEHOLDER_W, realIn?.model?.b ?? PLACEHOLDER_B, feats, names, 5,
               realIn?.baseline);
         artifacts.explanation_baseline = realIn?.baseline
-          ? "sample mean E[x] over the shipped rows"
+          ? realIn.baselineNote ?? "sample mean E[x] over the shipped rows"
           : "zero vector (no sample mean available for this use case)";
         // SHAP is exact for the model it is given. With placeholder weights the attribution is
         // exact for weights that mean nothing, so say which case this is rather than let a reader
@@ -4651,11 +4711,11 @@ export function runClientPipeline(
           + `of ${(cfg.shock_fraction * 100).toFixed(0)}% at hour ${cfg.shock_hour}; ${run.events.length} liquidations, ${bobEvents} of them Bob's. `
           + (preset
             ? `Parameters: ${preset.label}: liquidation thresholds ${cfg.liquidation_thresholds.map((t) => (t * 100).toFixed(0) + "%").join(" and ")}, `
-              + `bonus ${(cfg.liquidation_bonus * 100).toFixed(1)}%, of whose part the protocol's treasury takes a fee of `
+              + `bonus ${(cfg.liquidation_bonus * 100).toFixed(1)}%, of which the protocol's treasury takes a fee of `
               + `${(cfg.liquidation_protocol_fee * 100).toFixed(0)}%, the debt asset's rate curve ${(cfg.optimal_utilisation * 100).toFixed(0)}% optimal, `
               + `slopes ${(cfg.slope1 * 100).toFixed(1)}% and ${(cfg.slope2 * 100).toFixed(1)}%, opening prices the oracle's at that block; the borrowers, `
               + `the price path and the fall are generated, so this is Aave's parameters on a simulated market, not Aave's market. `
-            : `Parameters: illustrative, no live market's (a liquidation's bonus ${(cfg.liquidation_bonus * 100).toFixed(1)}%, of whose part `
+            : `Parameters: illustrative, no live market's (a liquidation's bonus ${(cfg.liquidation_bonus * 100).toFixed(1)}%, of which `
               + `the protocol's treasury takes ${(cfg.liquidation_protocol_fee * 100).toFixed(0)}%). `)
           + "No chain is involved.");
         // The sweep moves only volatility, from the configured one, so this run's multiplier does not move the curve's axis.
@@ -4710,12 +4770,30 @@ export function runClientPipeline(
         {
           // The checks' messages, grouped by what they carry, as the lending panel's "Who sent what" groups them. The
           // pool is side A and the key holder (Bob when he holds it) side B; Bob, a member or "anyone" otherwise.
+          // Bob, when he is not side B, under the name the handshake stage gives him, so the ledger has one Bob.
           const sideOf = (party: string): Side => party === "the pool" ? "a"
             : party === (custody === "borrower" ? "Bob" : "Carol") ? "b"
+            : party === "Bob" ? "Bob: a borrower"
             : party.startsWith("member ") ? "each active member" : party;
           if (report.setup) {
             message(stage, { from: sideOf("Bob"), to: "a", what: report.committee ? "his ciphertexts, signed and sealed, once" : "his ciphertext, signed and sealed, once",
               bytes: report.setup.submissionBytes, protection: "session key" });
+            // The pool and the key holder's own handshake, which seals the masked margins (the DeFi content review of
+            // 2026-12-05: it showed only as `lending_link_agreed`, and the first handshake's key was put in Carol's hands).
+            const kem = kemNameFor(kemName(config));
+            message(stage, { from: "b", to: "a", what: `its ${kem} encapsulation key and an X25519 public key, for the pool's second handshake`,
+              bytes: report.setup.linkBytes.ek, protection: "public" });
+            message(stage, { from: "a", to: "b", what: `the ${kem} ciphertext and its own X25519 public key, for the same handshake`,
+              bytes: report.setup.linkBytes.ct, protection: "public" });
+            for (const side of ["a", "b"]) {
+              holds(stage, { party: side, what: `the second handshake's 256-bit session key${report.setup.linkAgreed ? "" : ", which the other side did not derive"}`, kept: true });
+            }
+          }
+          // The key holder's public and rotation keys, sent once: the run's largest transfer, in the panel and in neither table
+          // until the same review.
+          if (!report.committee && report.keyBytes > 0) {
+            message(stage, { from: "b", to: "a", what: custody === "borrower" ? "his CKKS public and rotation keys, once per key pair"
+                : "its CKKS public and rotation keys, once (Bob receives the public key to encrypt)", bytes: report.keyBytes, protection: "public" });
           }
           const grouped = new Map<string, { from: Side; to: Side; bytes: number; count: number }>();
           for (const o of report.outcomes) {
@@ -4733,6 +4811,15 @@ export function runClientPipeline(
           message(stage, { from: "a", to: "b", what: "the margin's sign in a garbled circuit, both ways, each check",
             bytes: report.gcBytes > 0 ? report.gcBytes : null, count: report.gcMessages, protection: "garbled circuit" });
           holds(stage, { party: "a", what: `whether the position can be liquidated, at each of ${report.outcomes.length} hours, and no balance`, kept: false });
+          // What the private check leaves with each side, as the threat model states it (the same review: the ledger gave
+          // the pool only the bits and Carol nothing of the check).
+          if (custody === "borrower") {
+            holds(stage, { party: "b", what: "the CKKS secret key", kept: true });
+          } else if (!report.committee) {
+            holds(stage, { party: "a", what: "Bob's ciphertext, which only it keeps", kept: false });
+            holds(stage, { party: "b", what: "the CKKS secret key", kept: true });
+            holds(stage, { party: "b", what: `the masked margin and the bit, at each of ${report.outcomes.length} hours`, kept: false });
+          }
         }
         if (report.committee) {
           const c = report.committee;

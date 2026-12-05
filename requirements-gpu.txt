@@ -14,6 +14,7 @@ torch==2.13.0+cu130
 torchvision==0.28.0+cu130
 xgboost==3.3.0
 pennylane-lightning-gpu==0.45.0
+filelock==4.3.3            # 2026-12-05: 30 GitHub advisories against 4.2.9 (published 2026-12-04, 5 medium, 25 low: lock-directory races and Windows oplocks), fixed in 4.3.0; transitive via huggingface-hub and torch, never in the browser bundle
 
 # LICENCE WARNING, because this file used to imply otherwise. CUDA-Q itself is Apache-2.0, but the
 # cuQuantum LIBRARIES it pulls in - custatevec-cu13, cutensornet-cu13, cudensitymat-cu13 - are

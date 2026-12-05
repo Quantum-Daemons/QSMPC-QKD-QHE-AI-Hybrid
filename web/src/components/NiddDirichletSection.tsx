@@ -77,8 +77,8 @@ export default function NiddDirichletSection() {
       <p className="small muted" style={{ marginTop: 4 }}>
         With {d.clients} clients a client learns from the sum only the sum of the other {d.clients - 1}, so the masks hide one
         client&apos;s update from each other client unless the {d.clients - 2} others collude; the 1D-CNN arms are baselines
-        in the clear, neither masked nor encrypted, and the page&apos;s encrypted model stays the two-station linear one.
-        Like the two stations&apos; figures, these come from the student&apos;s random split and its six flagged inputs
+        in the clear, neither masked nor encrypted, and the federated model the page encrypts stays the two-station linear one.
+        Like the two stations&apos; figures, these come from the 5G-NIDD linear student&apos;s random split and its six flagged inputs
         (the card&apos;s note below).
         The 1D-CNN ran on {d.device_cnn === "cpu" ? "the CPU" : "the GPU"}. Pre-registration:{" "}
         <code>{d.preregistration.file}</code>; record: <code>{d.record}</code>.

@@ -33,8 +33,12 @@ const TIER_LABEL: Record<string, string> = {
 
 /** The tier as the page states it: a model the page no longer encrypts does not carry "encrypted" (the owner's re-check
  *  of 2026-12-03 named that tag beside finance's replaced linear student). */
+// An industry model the page itself scores under CKKS is not "plaintext": genomics' polygenic score (the genomics content
+// review of 2026-12-05).
 const tierOnPage = (usecase: string, spec: ModelSpec): string =>
-  replacementOf(usecase, spec.key) ? "FHE/MPC-feasible, no longer encrypted on this page" : TIER_LABEL[spec.tier] ?? spec.tier;
+  replacementOf(usecase, spec.key) ? "FHE/MPC-feasible, no longer encrypted on this page"
+    : spec.tier === "t2_industry" && spec.runs_encrypted ? "industry model, scored under CKKS on this page"
+    : TIER_LABEL[spec.tier] ?? spec.tier;
 
 /** Metrics that flatter and must never appear without their honest counterpart beside them. */
 // Exact names were not enough: the set matched only whole keys, so quantum_qnn_accuracy,
@@ -63,6 +67,14 @@ const NOT_A_METRIC = new Set([
 const ROW_SCOPE: Record<string, string> = {
   "medical_fl.cxr_fedavg:export.int8_agreement": "over the export's 128 fixtures",
   "medical_fl.cxr_fedavg:int8_decisions_differing_at_operating_point": "over the official test split, at the operating point",
+  // Two figures copied from the paper sat in the measured table with no reading (the satellite content review of
+  // 2026-12-05). Both are ESA-ADB Table 2, all events but communication gaps; only the channel scope differs.
+  "satellite_comms.telemanom:published_lightweight_f0_5": "published, NOT measured here: ESA-ADB Table 2, the lightweight channels, all events but communication gaps",
+  "satellite_comms.telemanom:published_full_channel_f0_5": "published, NOT measured here: ESA-ADB Table 2, every channel, all events but communication gaps",
+  // The student's record carries no flag counts; its teacher's record does, on the same test half and floor
+  // (tests/test_r86_satellite_student_agreement_reading.py holds the two together). A student that never flags would agree
+  // 0.9989 (the satellite content review of 2026-12-05).
+  "satellite_comms.student:agreement": "the teacher flags 8,069 of these 7,364,160 steps at the same floor (its own record), so a student that never flags would agree 0.9989: agreement alone says little here, and the event-wise F0.5 rows are the comparison",
 };
 
 function fmt(v: unknown): string {
@@ -85,13 +97,19 @@ function fmt(v: unknown): string {
   return String(v);
 }
 
+/** A published figure as it was published: fmt padded genomics' 0.626 to "0.6260", beside the same row's "0.626" (the
+ * genomics content review of 2026-12-05). */
+const asPublished = (v: unknown) => (typeof v === "number" ? v.toLocaleString("en-US", { maximumFractionDigits: 12 }) : fmt(v));
+
 function MetricRows({ spec }: { spec: ModelSpec }) {
   const achieved = spec.achieved ?? null;
   if (!achieved) {
     return (
       <p className="muted small">
-        Not trained in this build — no measured metrics. The published baseline below is the target,
-        not a result.
+        {/* No target where the model has no published number: the Transformer IDS's note says there is no trustworthy
+            single one (the telecom content review of 2026-12-05). */}
+        Not trained in this build — no measured metrics.{spec.metric.baseline != null
+          ? " The published baseline below is the target, not a result." : " Nor is there a published number to aim at; the note below says why."}
       </p>
     );
   }
@@ -247,7 +265,7 @@ function MetricRows({ spec }: { spec: ModelSpec }) {
         {baselineOrphaned && (
           <tr className="metric-companion">
             <th scope="row"><code>{spec.metric.name}</code></th>
-            <td className="num">{fmt(spec.metric.baseline as number)}</td>
+            <td className="num">{asPublished(spec.metric.baseline)}</td>
             <td className="muted small">
               <strong>published baseline, NOT measured here</strong>
               {spec.metric.ceiling != null ? ` · ceiling ${spec.metric.ceiling}` : ""}
@@ -356,7 +374,9 @@ function MetricRows({ spec }: { spec: ModelSpec }) {
           // `metric_note`, which now has somewhere to appear.
           const relation = !known
             ? "the same run reported on a different metric"
-            : Math.abs(c - h) < 5e-5
+            // Equal at the precision both rows print: within 5e-5 called 0.9867 "equal to" a 0.9866 beside it (the telecom
+            // content review of 2026-12-05).
+            : fmt(c) === fmt(h)
               ? `equal to ${spec.metric.name} here`
               : c > h
                 ? `above ${spec.metric.name} here`
@@ -635,14 +655,16 @@ function ModelRunner({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
   // told the genomics page that the score it runs could not be run. Telecom's student is published
   // and pinned since 2026-11-13, so it takes the published path below.
   if (spec.achieved && !spec.hf_repo_id && spec.runs_encrypted) {
-    return <p className="muted small"><em>Not run from this panel: it ships with the page rather than
-      from Hugging Face, and the page&apos;s pipeline run scores it under CKKS.</em></p>;
+    // Where the weights live is the data line's, below (the genomics content review of 2026-12-05 read it twice).
+    return <p className="muted small"><em>Not run from this panel: the page&apos;s pipeline run scores it under CKKS.</em></p>;
   }
   const blocked =
     // "No trained artifact", not "never trained": IBM's Multi-PNA+EU was trained here as the finance networks' teacher
     // (its card's notes say so) and shipped nothing until #61 published it (2026-11-18), so "never trained"
     // contradicted the card it sat under (Round 86). The wording stays for any model trained here but not shipped.
-    !spec.achieved ? "no trained artifact in this build, so there is nothing to run - the baseline above is the target, not a result"
+    !spec.achieved ? (spec.metric.baseline != null
+      ? "no trained artifact in this build, so there is nothing to run - the baseline above is the target, not a result"
+      : "no trained artifact in this build, so there is nothing to run")
     : !spec.hf_repo_id ? "not published on Hugging Face, so this panel has no pinned artefact to fetch"
     : spec.hf_revision_stale && spec.pin_withdrawn_reason ? `its pin is withdrawn: ${spec.pin_withdrawn_reason}`
     : spec.hf_revision_stale ? "retrained since it was last published, so the pinned artefact no longer matches the metrics above and the pin was retired rather than pointed at stale weights"
@@ -830,12 +852,12 @@ function ModelOverview({ usecase, specs }: { usecase: string; specs: ModelSpec[]
         {specs.map((s) => (
           <tr key={s.key}>
             <th scope="row" style={{ textAlign: "left", fontWeight: 500 }}>{shortTitle(s)}</th>
-            <td>{tierOnPage(usecase, s)}{s.runs_encrypted ? ", CKKS-evaluable" : ""}</td>
+            <td>{tierOnPage(usecase, s)}{s.runs_encrypted && !tierOnPage(usecase, s).includes("CKKS") ? ", CKKS-evaluable" : ""}</td>
             <td>{s.metric?.display ?? s.metric?.name ?? "-"}</td>
             <td>{measured(s)}</td>
             {/* With what the comparison card calls it: medical's students and encoder showed the ResNet-18's 0.9010 bare,
                 which the card calls not comparable or a reference for them (the medical content review of 2026-12-05). */}
-            <td>{s.metric?.baseline == null ? "none" : <>{fmt(s.metric.baseline)}{MODEL_RELATION[s.key]?.relation === "citation"
+            <td>{s.metric?.baseline == null ? "none" : <>{asPublished(s.metric.baseline)}{MODEL_RELATION[s.key]?.relation === "citation"
               ? " (another model's, not comparable)" : MODEL_RELATION[s.key]?.relation === "reference" ? " (a reference)" : ""}</>}</td>
             <td>{s.hf_repo_id ? (s.hf_revision ? "on the Hub, pinned" : "on the Hub, not pinned") : "not on the Hub"}</td>
           </tr>
@@ -956,9 +978,8 @@ function ModelBlock({ usecase, spec }: { usecase: string; spec: ModelSpec }) {
           {typeof spec.achieved?.sample_size_note === "string" && (
             <RegistryNote label="Sample size" text={spec.achieved.sample_size_note} />
           )}
-          {typeof spec.achieved?.classical_rf_attribution_note === "string" && (
-            <RegistryNote label="Attributing the classical baseline" text={spec.achieved.classical_rf_attribution_note} />
-          )}
+          {/* `classical_rf_attribution_note` renders once, under the forest's importance table it qualifies; it was also
+              printed here, twice in one tab (the telecom content review of 2026-12-05). */}
           {spec.notes && <RegistryNote label="About this model" text={spec.notes} />}
           <ModelRunner usecase={usecase} spec={spec} />
           {spec.hf_repo_id && (
@@ -1065,12 +1086,14 @@ export function ModelPanel({ usecase, verifications, decrypted }:
           arXiv:2610.18054, CKKS on one GPU), gradient-boosted forests (SilentWood, arXiv:2411.15494)
           and an 8B language model (Park et al., arXiv:2601.18511, CKKS on eight GPUs) run encrypted. */}
       <p className="muted small">
-        The industry model runs in plaintext; the encrypted model is what this page&apos;s CKKS tier
-        (node-seal, SEAL compiled to WebAssembly, single-threaded, in Web Workers in your tab, several at once for a large batch)
-        can evaluate. That is a
-        limit of this operating point, not of homomorphic evaluation, which runs far larger models
-        on servers and GPUs. Where a page has both models trained, the gap between them is measured
-        here, not asserted.
+        {specs.some((s) => s.tier === "t2_industry" && s.runs_encrypted)
+          ? <>The industry model here is a weighted sum, which this page&apos;s CKKS evaluation (node-seal, SEAL compiled to
+            WebAssembly, single-threaded, in Web Workers in your tab) carries in full. A larger model would meet the limits of
+            this operating point, not of homomorphic evaluation, which runs far larger models on servers and GPUs.</>
+          : <>The industry model runs in plaintext; the encrypted model is what this page&apos;s CKKS evaluation
+            (node-seal, SEAL compiled to WebAssembly, single-threaded, in Web Workers in your tab, several at once for a large batch)
+            can evaluate. That is a limit of this operating point, not of homomorphic evaluation, which runs far larger models
+            on servers and GPUs. Where a page has both models trained, the gap between them is measured here, not asserted.</>}
       </p>
 
       {/* Tabs since Round 86 (the owner's choice of 2026-11-13): five models stacked made the finance section about 2,300

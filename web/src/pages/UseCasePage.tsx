@@ -276,7 +276,7 @@ function UseCaseView({ usecase }: { usecase: string }) {
           {metrics?.inference_provenance && (
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span className="muted" style={{ fontSize: 12, minWidth: 190 }}>
-                Pipeline model, on this page's own data
+                {String(metrics.inference_provenance_label ?? "Pipeline model, on this page's own data")}
               </span>
               <ProvenanceBadge
                 kind={String(metrics.inference_provenance) as Provenance}
@@ -464,6 +464,7 @@ function UseCaseView({ usecase }: { usecase: string }) {
           hasTreeAttribution={hasTreeAttribution(usecase)}
           usecase={usecase}
           definitions={artifacts?.explanation_feature_definitions ?? null}
+          otherModelNote={artifacts?.explanation_other_model_note ?? null}
         />
       ) : null}
 

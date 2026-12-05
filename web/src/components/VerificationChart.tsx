@@ -330,7 +330,7 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
             {plot.rowsPerCiphertext ?? "?"} rows each{typeof plot.fheMs === "number"
               ? <>, {plot.fheMs.toFixed(0)} ms of encrypted work in all</> : null}{plot.msPerCiphertext != null
               ? <> ({plot.msPerCiphertext.toFixed(1)} ms per ciphertext)</> : null}: scoring every row
-            of the split costs one ciphertext per {plot.rowsPerCiphertext ?? "?"} rows.
+            costs one ciphertext per {plot.rowsPerCiphertext ?? "?"} rows.
           </>
         ) : (
           <>All {plot.rows} rows travelled in a single ciphertext, so they cost the homomorphic work of one.</>
@@ -572,9 +572,13 @@ function AgreementEvidence({ plot }: { plot: EncryptedAgreementPlot }) {
         model in the clear and under CKKS, so the bias says whether the encryption shifts the scores and the limits how far a
         row&apos;s score moves. Right, each row&apos;s precision, -log2 |encrypted - plaintext|, as Lattigo&apos;s GetPrecisionStats
         counts it, in bins of whole bits{st.medianBits != null && st.minBits != null ? <>: median {st.medianBits.toFixed(1)} bits, lowest {st.minBits.toFixed(1)}</> : null}
-        {st.exact > 0 ? <>; {st.exact} {st.exact === 1 ? "row came" : "rows came"} back exactly equal and {st.exact === 1 ? "is" : "are"} not binned</> : null}.
-        One point per row, the class the scatter plots, so these are over {st.n} scores rather than every class score CKKS
-        evaluated.
+        {st.exact > 0 ? <>; {st.exact} {st.exact === 1 ? "row came" : "rows came"} back exactly equal and {st.exact === 1 ? "is" : "are"} not binned</> : null}.{" "}
+        {/* Only where CKKS evaluated more scores than the rows: on genomics and the OPS-SAT student every evaluated score
+            is plotted, as the scatter's caption says (the genomics and satellite content reviews of 2026-12-05). */}
+        {(plot.noisyScores ?? plot.rows * plot.classes) > st.n
+          ? <>One point per row, the class the scatter plots, so these are over {st.n} scores rather than every class score
+            CKKS evaluated.</>
+          : <>One point per row: these {st.n} scores are every score CKKS evaluated here.</>}
       </p>
     </div>
   );
@@ -772,6 +776,8 @@ type Real2D = {
   x: PlaneAxis;
   y: PlaneAxis;
   class_names: [string, string];
+  /** What the two colours are when they are not an outcome: genomics' variants by their weight's half. */
+  colour_by?: string;
   separability_auc_pr?: number;
   /** The estimator behind `separability_auc_pr`, named per payload. */
   separability_method?: string;
@@ -859,7 +865,7 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
                 drawn from that corpus and, where `split_note` says so, from rows no model was fitted on. */}
             <strong>From the corpus {models ?? "this page's published models"}{" "}
             {data.models && data.models.length > 1 ? "train" : "trains"} on</strong>:{" "}
-            {data.points.length} {kind} points, coloured by TRUE class - no model&apos;s decision is
+            {data.points.length} {kind} points, coloured by {data.colour_by ?? "TRUE class"} - no model&apos;s decision is
             drawn here{data.corpus_is_synthetic
               ? ", and the rows are simulator output, so nothing here is a claim about a live system"
               : ""}. {data.provenance}
@@ -871,7 +877,7 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
                 genomics' is the same modality from a different COHORT. Hardcoding one phrase here
                 made the genomics caption claim a modality difference that does not exist. */}
             <strong>NOT the published models&apos; training corpus</strong>: {data.points.length}{" "}
-            {kind} points, coloured by TRUE class. {data.provenance}
+            {kind} points, coloured by {data.colour_by ?? "TRUE class"}. {data.provenance}
           </>
         )}{" "}
         {data.split_note ? <>{data.split_note}{" "}</> : null}
@@ -980,7 +986,7 @@ export function AncestryStrataChart({ achieved }: { achieved: Record<string, unk
   return (
     <figure className="chart-figure">
       <figcaption className="muted small">
-        Share of each genetic-ancestry group flagged high-risk by <strong>one global cut</strong>
+        Share of each 1000 Genomes super-population flagged high-risk by <strong>one global cut</strong>
         {cut != null ? <> (PRS &ge; {cut.toFixed(3)})</> : null}, over {totalN} samples. The dashed
         line is what that cut flagged pooled ({(pooled * 100).toFixed(1)}%) - every bar above it is a
         group over-flagged relative to the threshold's own intent.{" "}
@@ -996,7 +1002,7 @@ export function AncestryStrataChart({ achieved }: { achieved: Record<string, unk
       </figcaption>
       <ChartReadout hint={HINT_KEYBOARD}>
         <ResponsiveContainer width="100%" height={190}>
-          <BarChart accessibilityLayer title="Share flagged high-risk, by genetic-ancestry group"
+          <BarChart accessibilityLayer title="Share flagged high-risk, by 1000 Genomes super-population"
             data={rows} margin={{ top: 4, right: 8, bottom: 4, left: -18 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis dataKey="label" tick={AXIS} interval={0} />
@@ -1042,7 +1048,7 @@ function ReliabilityChart(
   return (
     <figure className="chart-figure">
       <figcaption id={captionId} className="muted small">
-        Calibration of <code>{modelKey}</code>: mean {of} against the frequency actually observed in
+        Calibration of {nameOfKey(modelKey)} (<code>{modelKey}</code>): mean {of} against the frequency actually observed in
         the same bin, over {res_n(data)} rows. The grey diagonal is perfect calibration. Widest
         deviation {Math.abs(worst.observed - worst.p).toFixed(3)} at predicted {worst.p.toFixed(3)}{" "}
         {/* `{" "}` above: a line break after a value is dropped, and this read "0.644against" on the
@@ -1131,7 +1137,7 @@ function DecisionCurveChart({ curve, modelKey, n, scored = "graph" }: {
   return (
     <figure className="chart-figure">
       <figcaption id={captionId} className="muted small">
-        Decision curve for <code>{modelKey}</code> over the {count(n)}{" "}
+        Decision curve for {nameOfKey(modelKey)} (<code>{modelKey}</code>) over the {count(n)}{" "}
         {scored === "decrypted" ? "rows above, from their decrypted logits" : "rows of its evaluation sample"}: net
         benefit per 10,000 transactions of acting when the calibrated risk is at least t, each false alarm priced at
         t/(1 &minus; t) of a caught case (Vickers and Elkin 2006). The model is above treat-none, the zero
@@ -1145,7 +1151,7 @@ function DecisionCurveChart({ curve, modelKey, n, scored = "graph" }: {
       </figcaption>
       <ChartReadout hint={HINT_KEYBOARD}>
         <ResponsiveContainer width="100%" height={250}>
-          <LineChart accessibilityLayer title={`Decision curve for ${modelKey}`} aria-describedby={captionId}
+          <LineChart accessibilityLayer title={`Decision curve for ${nameOfKey(modelKey)}`} aria-describedby={captionId}
             data={data} margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis dataKey="t" type="number" scale="log" domain={[data[0].t, data[data.length - 1].t]}
@@ -1328,7 +1334,7 @@ export function VerificationChart(
       <div className="chart-pair">
       <figure className="chart-figure">
         <figcaption className="muted small">
-          Per-class F1 for <code>{modelKey}</code>, {res.n} rows of its published evaluation sample
+          Per-class F1 for {nameOfKey(modelKey)} (<code>{modelKey}</code>), {res.n} rows of its published evaluation sample
           ({res.split ?? "split not declared"}) scored in this tab.
           Weakest class: <strong>{worst.label}</strong> at {worst.f1.toFixed(3)} against an aggregate
           of {res.score?.toFixed(3)}. The aggregate is what would hide it.
@@ -1498,8 +1504,11 @@ export function VerificationChart(
     return (
       <figure className="chart-figure">
         <figcaption className="muted small">
-          Channel 0, predicted against actual over {plot.series.length} scored windows for{" "}
-          <code>{modelKey}</code>. MAE {res.score?.toFixed(4)} against a persistence baseline of{" "}
+          {plot.seriesChannel ? <>The channel <code>{plot.seriesChannel}</code></> : "The first channel"}
+          {plot.channelCount && plot.channelCount > 1 ? <> (the first of {plot.channelCount})</> : null}, predicted against actual
+          over {plot.series.length} scored windows for {nameOfKey(modelKey)} (<code>{modelKey}</code>). Over
+          {plot.channelCount && plot.channelCount > 1 ? <> all {plot.channelCount} channels</> : " the channel"}: MAE{" "}
+          {res.score?.toFixed(4)} against a persistence baseline of{" "}
           {res.baseline?.toFixed(4)}
           {res.forecastDetail
             ? <>; median absolute error {res.forecastDetail.medianAe.toFixed(4)} against{" "}

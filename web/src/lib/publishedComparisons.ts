@@ -16,6 +16,7 @@
  * `verifications`), whose outcome is against the figure recorded with that sample, and on the medical page the
  * four-hospital federation itself, which is FLamby's benchmark run here.
  */
+import { firstSentence } from "./firstSentence";
 import type { ModelSpec } from "./config";
 import type { VerificationSummary } from "./clientCompute";
 import type { FedHeartResult } from "./clientFedHeart";
@@ -59,7 +60,10 @@ export const MODEL_RELATION: Record<string, Relation> = {
   // 156-image figure (the medical content review of 2026-12-05).
   "medical_fl.encoder_square_head": { relation: "reference", why: "a teacher-guided CNN encoder at 28 px with a square head under CKKS, on all 156 test images as the benchmark's ResNet-18 at 28 px is (its pre-registration judged it on the 104 without a near-duplicate, at 0.9171)" },
   "medical_fl.cxr_fedavg": { relation: "reference", why: "a one-finding ResNet-18 from random initialisation, trained under FedAvg at 224 px, beside the dataset paper's 14-finding ResNet-50 from ImageNet with its last layers trained, on the same official test split" },
-  "satellite_comms.telemanom": { relation: "same", why: "Telemanom on ESA-ADB's Mission1 lightweight channels 41 to 46, anomalies alone: the like-for-like row of the benchmark" },
+  // A reference since 2026-12-05: the two protocol steps behind 0.968 (the hand-set floor and the label-reading restoration
+  // of annotated samples) are not this project's arm, whose registry note says so; its replication arm takes both and gives
+  // 0.968 (the satellite content review, as medical's ResNet-18 the same day).
+  "satellite_comms.telemanom": { relation: "reference", why: "Telemanom on ESA-ADB's Mission1 lightweight channels 41 to 46, anomalies alone, without the two steps behind the published figure: this project sets its error floor on the validation months and does not restore annotated samples from the labels; its replication arm, which takes both, gives 0.968" },
   "satellite_comms.student": { relation: "reference", why: "a linear forecaster distilled from Telemanom, beside Telemanom's benchmark row" },
   "satellite_comms.opssat": { relation: "reference", why: "gradient-boosted trees over the published features, beside the FCNN, the best of 30 algorithms benchmarked" },
   "satellite_comms.opssat_student": { relation: "reference", why: "a logistic regression over a quadratic expansion, beside the benchmark's FCNN" },
@@ -71,15 +75,18 @@ const signed = (x: number) => (x >= 0 ? `+${x.toFixed(4)}` : x.toFixed(4));
 /** This run's re-scoring of the model, NAMING its metric: a sample is scored on the metric it was published with, which
  *  need not be the row's (BreastMNIST's samples record accuracy beside an AUC row), and an unnamed 0.8590 beside a
  *  published AUC of 0.901 reads as the AUC (seen on the deployed medical page, 2026-11-13). */
-function thisRunOf(v: VerificationSummary | undefined, rowMetric: string, graph = true): string {
+function thisRunOf(v: VerificationSummary | undefined, rowMetric: string, graph = true, offline: number | null = null): string {
   // A model with no ONNX graph for the browser (its weights run in the page's own MPC or CKKS path, or it is not on the
   // Hub) has nothing for this column to re-score: "not run in this tab" read as if finance's compact GNN had not run,
   // while the MPC stage had just run it (the content review of 2026-12-04).
   if (!v) return graph ? "not run in this tab" : "no ONNX graph to re-score here";
   if (v.outcome === "PASS" || v.outcome === "FAIL") {
-    const other = v.metric && v.metric !== rowMetric ? ", not this row's metric" : "";
+    // A sample that records the row's own figure is on the row's metric, whatever its key: the forest's sample says
+    // macro_f1 0.98663 where its row says classical_rf_macro_f1 0.98663 (the telecom content review of 2026-12-05).
+    const sameFigure = offline != null && v.expected != null && Math.abs(v.expected - offline) < 1e-6;
+    const other = v.metric && v.metric !== rowMetric && !sameFigure ? ", not this row's metric" : "";
     return `${v.outcome}: ${v.metric ?? "metric"} ${f4(v.score!)} on ${v.n} rows of its sample (${v.split ?? "split not declared"}), `
-      + `recorded ${f4(v.expected!)}${other}`;
+      + `recorded ${f4(v.expected!)}${other}${v.scope ? `; ${v.scope}` : ""}`;
   }
   if (v.outcome === "no-sample") return `no evaluation sample${v.noSampleReason ? `: ${v.noSampleReason}` : ""}`;
   return `could not run: ${v.error ?? "unknown"}`;
@@ -111,10 +118,13 @@ export function modelRows(models: ModelSpec[], verifications: VerificationSummar
     const base = {
       // The model's name, not its registry key (the owner's choice of 2026-12-02; lib/modelNames.ts says why).
       figure: `${shortTitle(m)}: ${m.metric?.display ?? name}`,
-      source: m.metric?.baseline_source ? m.metric.baseline_source.split(". ")[0] : "-",
+      // No line under the figure when there is no published number: "Why" then gives the whole note, and its first
+      // sentence was printed twice in one row (the telecom content review of 2026-12-05).
+      source: published != null && m.metric?.baseline_source
+        ? (firstSentence(m.metric.baseline_source)?.head.replace(/\.$/, "") ?? m.metric.baseline_source) : "-",
       published: published == null ? "none" : f4(published),
       offline: offlineValue == null ? "not measured here" : f4(offlineValue),
-      thisRun: thisRunOf(v, name, hasBrowserGraph(m)),
+      thisRun: thisRunOf(v, name, hasBrowserGraph(m), offlineValue),
     };
     if (published == null) {
       return { ...base, verdict: "not comparable" as Verdict, why: m.metric?.baseline_source || "no published figure" };
@@ -252,6 +262,8 @@ export function qcnnRows(usecase: string, record: QcnnRecord | null, rescore: Qc
 
 /** What a page with no model and no benchmark says instead of an empty table. */
 export const PAGE_NOTES: Record<string, string> = {
-  defi_lending: "The lending page publishes no result to reproduce: its pool follows Aave V3's published parameters (a close factor of 0.5 above a health factor of 0.95, and of 1 at or below it), which are inputs here, labelled illustrative, and the private check is compared with the same check in the clear on the page itself.",
+  // The QCNN card came after this note, and the close factor is Aave's fixed rule, not an illustrative input (the DeFi
+  // content review of 2026-12-05).
+  defi_lending: "Neither the private check nor the QCNN's pre-registered task has a published figure to reproduce. The pool applies Aave V3's close-factor rule (0.5 above a health factor of 0.95, and 1 at or below it) with illustrative market parameters, the private check is compared with the same check in the clear on the page itself, and the QCNN card sets its circuit beside classical models on the same inputs.",
   telecom_ids: "No single published figure on these corpora is trustworthy enough to set beside the detectors: each model's row below says why, in the registry's own words, and the 5G-NIDD card shows the published row counts beside the cleaned ones.",
 };

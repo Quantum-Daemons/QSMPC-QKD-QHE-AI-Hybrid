@@ -42,7 +42,7 @@ const COMMON_LIMITS = [
 ];
 
 const KEYHOLDER_LIMITS = [
-  <><b>Why a separate key holder.</b> Liquidations are carried out by third parties, without the borrower taking part, so a check cannot wait on the borrower. Carol holds the key instead, and Bob is needed only for his one submission. Confidential-DeFi systems use a threshold network for this: Zama's KMS runs 13 MPC nodes and, in its documentation's example, needs 9 of them. node-seal has no threshold CKKS, so here Carol is one party standing in for such a committee.</>,
+  <><b>Why a separate key holder.</b> Liquidations are carried out by third parties, without the borrower taking part, so a check cannot wait on the borrower. Carol holds the key instead, and Bob is needed only for his one submission. Confidential-DeFi systems use a threshold network for this, such as Zama&apos;s KMS in the FHEVM table above. node-seal has no threshold CKKS, so here Carol is one party standing in for such a committee.</>,
   <><b>Two parties must not collude.</b> The pool holds Bob's ciphertext and Carol the key, so together they see everything. Carol must never hold his ciphertext unmasked: here only the pool keeps it, and a deployment would enforce that with access control.</>,
   <><b>Semi-honest.</b> Nothing proves that Bob encrypted his real balances, which takes commitments and zero-knowledge proofs.</>,
   ...COMMON_LIMITS,
@@ -50,7 +50,7 @@ const KEYHOLDER_LIMITS = [
 ];
 
 const COMMITTEE_LIMITS = [
-  <><b>Why a committee.</b> Liquidations are carried out by third parties, so a check cannot wait on the borrower, and here no single party holds the key either. Three members make a collective BGV key on Lattigo v6.2.0, each holding a Shamir share of its secret, and any two re-encrypt each masked margin to Carol with Lattigo&apos;s public-key switch. Zama&apos;s KMS runs 13 MPC nodes and, in its documentation&apos;s example, needs 9 of them; three and two keep this tab&apos;s run short.</>,
+  <><b>Why a committee.</b> Liquidations are carried out by third parties, so a check cannot wait on the borrower, and here no single party holds the key either. Three members make a collective BGV key on Lattigo v6.2.0, each holding a Shamir share of its secret, and any two re-encrypt each masked margin to Carol with Lattigo&apos;s public-key switch. Zama&apos;s KMS, in the FHEVM table above, uses more nodes; three and two keep this tab&apos;s run short.</>,
   <><b>Who must not collude.</b> The pool and any two members together could decrypt Bob&apos;s ciphertexts, and the pool and Carol together hold both shares of the margin. A deployment would keep them apart and enforce that only masked margins are re-encrypted.</>,
   <><b>Passive members, and no robustness.</b> Lattigo&apos;s multiparty protocols are secure against members who follow them: nothing proves a share was computed correctly, and a member who withholds its share stops the check. Each member shares once per ciphertext, as Lattigo&apos;s SECURITY.md requires after the attacks it cites on repeated shares: the pool adds a fresh encryption of zero to every margin, and the members refuse a ciphertext they have already shared for.</>,
   <><b>Semi-honest.</b> Nothing proves that Bob encrypted his real balances, which takes commitments and zero-knowledge proofs.</>,
@@ -110,7 +110,10 @@ function Market({ report, check }: { report: LendingMarketReport; check?: Lendin
   const bobEvents = run.events.filter((e) => e.borrower === 0).length;
   const shock = cfg.shock_fraction > 0 ? <ReferenceLine x={cfg.shock_hour} stroke="var(--danger)" strokeDasharray="4 3" /> : null;
   // Padded at both ends, so the first and last hour sit clear of the y axes' lowest ticks: "720" met the right axis's "0" in the corner.
-  const xAxis = <XAxis dataKey="hour" type="number" domain={[0, run.hours]} padding={{ left: 10, right: 10 }} tick={tick} label={axisLabel("hour")} />;
+  // allowDuplicatedCategory off: each series' readout is then looked up by its own hour, not by position. The checks are
+  // their own short arrays, and by position hour 2 read the check made at hour 206 (the DeFi content review of 2026-12-05).
+  const xAxis = <XAxis dataKey="hour" type="number" domain={[0, run.hours]} padding={{ left: 10, right: 10 }} tick={tick} label={axisLabel("hour")}
+    allowDuplicatedCategory={false} />;
   return (
     <div className="card" id="lending-market">
       <h3>The market, this run <StageBadge kind="simulated" /></h3>
@@ -215,7 +218,7 @@ function PrivateCheck({ report: r }: { report: LendingPrivateReport }) {
   const held = bilateral ? "Bob" : "Carol";
   const c = r.committee;
   const costs: [string, string][] = c ? committeeCosts(r, c) : [
-    ["Per check", `${mb(r.ckksBytes / n)} of sealed CKKS traffic${bilateral ? `, ${r.signatureBytes.toLocaleString("en-US")} B of it Bob's ${r.signature} signature` : ""}; ${(r.andGates / n).toLocaleString("en-US")} AND gates and ${mb(r.gcBytes / n)} of garbled-circuit traffic in ${Math.round(r.gcMessages / n).toLocaleString("en-US")} messages${bilateral ? "" : `; ${r.signatureBytes.toLocaleString("en-US")} B for Carol's ${r.signature} signature on the bit`}`],
+    ["Per check", `${mb(r.ckksBytes / n)} of sealed CKKS traffic${bilateral ? `, ${r.signatureBytes.toLocaleString("en-US")} B of it Bob's ${r.signature} signature` : ""}; ${(r.andGates / n).toLocaleString("en-US")} AND gates and ${mb(r.gcBytes / n)} of garbled-circuit traffic in ${Math.round(r.gcMessages / n).toLocaleString("en-US")} messages${bilateral ? "" : `; ${r.signatureBytes.toLocaleString("en-US")} B for Carol's ${r.signature} signature on the bit (${(r.signatureBytes + 1).toLocaleString("en-US")} B with the bit, as below)`}`],
     ["Keys", bilateral
       ? `${mb(r.keyBytes)} of public and rotation keys, once per key pair; ${r.pool.workers === 1 ? "one key pair" : `${r.pool.workers} key pairs here, one per worker`}, ${ms(r.keygenMs)} to set up the slowest`
       : `${mb(r.keyBytes)} of Carol's public and rotation keys, sent once. Her one key pair is loaded on ${r.pool.workers === 1 ? "the worker" : `each of the ${r.pool.workers} workers`}, ${ms(r.keygenMs)} for the slowest, which only a tab holding every party can do`],
@@ -232,7 +235,7 @@ function PrivateCheck({ report: r }: { report: LendingPrivateReport }) {
           <>Bob encrypted his two collateral amounts and his scaled debt once, each in its own ciphertext under the committee&apos;s collective BGV key, which no one holds, signed them and sent them to the pool over their sealed session. After that he took no part.
           At each checked hour the pool applied what had been settled in the open, multiplied by the public weights, each asset&apos;s price times its liquidation threshold and the interest index, and added a mask it kept and a fresh encryption of zero.
           Two of the {c.members} members, a different pair at each check, re-encrypted that ciphertext to Carol&apos;s own key, each flooding its share; the pool combined the shares and sealed the result to Carol.
-          Carol decrypted only the masked margin, the pool and Carol put their shares into a garbled circuit, which told both whether the margin is negative, a health factor below 1, and Carol signed that bit.</>
+          Carol decrypted only the masked margin; the pool and Carol put their shares into a garbled circuit, which told both whether the margin is negative, a health factor below 1, and Carol signed that bit.</>
         ) : bilateral ? (
           <>At each checked hour Bob encrypted his two collateral amounts and his scaled debt under his own CKKS key, signed the ciphertext and sent it over the session sealed under the PQC key.
           The pool applied its weights, each asset&apos;s public price times its private liquidation threshold and the public interest index, and added a mask it kept.
@@ -240,7 +243,7 @@ function PrivateCheck({ report: r }: { report: LendingPrivateReport }) {
         ) : (
           <>Bob encrypted his two collateral amounts and his scaled debt once, under Carol&apos;s public key, signed the ciphertext and sent it to the pool over their sealed session. After that he took no part.
           At each checked hour the pool applied what had been settled in the open, multiplied by the public weights, each asset&apos;s price times its liquidation threshold and the interest index, and added a mask it kept.
-          Carol decrypted only the masked margin, the pool and Carol put their shares into a garbled circuit, which told both whether the margin is negative, a health factor below 1, and Carol signed that bit.</>
+          Carol decrypted only the masked margin; the pool and Carol put their shares into a garbled circuit, which told both whether the margin is negative, a health factor below 1, and Carol signed that bit.</>
         )}
       </p>
       <p style={{ margin: "6px 0 10px" }}>
@@ -307,7 +310,7 @@ function committeeCosts(r: LendingPrivateReport, c: NonNullable<LendingPrivateRe
   const per = (f: (o: LendingPrivateReport["outcomes"][number]) => number) => r.outcomes.reduce((s, o) => s + f(o), 0) / n;
   const pairs = [...new Set(r.outcomes.map((o) => (o.committee?.active ?? []).join(" and ")))];
   return [
-    ["Per check", `${mb(r.ckksBytes / n)} of threshold-BGV traffic: the evaluated ciphertext's second half to each of the two members (${mb(per((o) => o.committee?.c1Bytes ?? 0))} each), their flooded shares back (${mb(per((o) => o.committee?.shareBytes ?? 0))} each) and the re-encrypted margin sealed to Carol; ${(r.andGates / n).toLocaleString("en-US")} AND gates and ${mb(r.gcBytes / n)} of garbled-circuit traffic in ${Math.round(r.gcMessages / n).toLocaleString("en-US")} messages; ${r.signatureBytes.toLocaleString("en-US")} B for Carol's ${r.signature} signature on the bit`],
+    ["Per check", `${mb(r.ckksBytes / n)} of threshold-BGV traffic: the evaluated ciphertext's second half to each of the two members (${mb(per((o) => o.committee?.c1Bytes ?? 0))} each), their flooded shares back (${mb(per((o) => o.committee?.shareBytes ?? 0))} each) and the re-encrypted margin sealed to Carol; ${(r.andGates / n).toLocaleString("en-US")} AND gates and ${mb(r.gcBytes / n)} of garbled-circuit traffic in ${Math.round(r.gcMessages / n).toLocaleString("en-US")} messages; ${r.signatureBytes.toLocaleString("en-US")} B for Carol's ${r.signature} signature on the bit (${(r.signatureBytes + 1).toLocaleString("en-US")} B with the bit, as below)`],
     ["The committee", `${c.members} members, any ${c.threshold} of whom re-encrypt; the pairs this run: ${pairs.join(", ")}. BGV at N = ${(2 ** c.logN).toLocaleString("en-US")}, a ${c.logQ.toFixed(0)}-bit Q and a ${Math.round(Math.log2(c.plainModulus))}-bit prime t`],
     ["The flooding", `each member adds ${c.floodBits}-bit uniform noise to its share, from the browser's CSPRNG: ${c.statSecBits} bits of statistical distance over the whole share, against the analytic worst case of the evaluated noise, 2^${c.noiseBoundLog2.toFixed(1)}`],
     ["Keys", `${mb(c.publicKeyBytes)} for the committee's collective public key and ${mb(c.carolPublicKeyBytes)} for Carol's, made in ${ms(c.keyGenMs + c.carolKeyGenMs)}; each member's Shamir share stays with it, which only a tab holding every party can show`],
@@ -322,7 +325,16 @@ function committeeCosts(r: LendingPrivateReport, c: NonNullable<LendingPrivateRe
 function whoSentWhat(r: LendingPrivateReport): [string, string, string, string][] {
   const n = r.outcomes.length;
   const rows: [string, string, string, string][] = [];
+  // The keys and the pool and Carol's own handshake too: the run's largest transfer was in neither table (the DeFi content
+  // review of 2026-12-05). A committee's keys are in its costs, made where its members are.
+  if (!r.committee && r.keyBytes > 0) {
+    rows.push(r.custody === "borrower"
+      ? ["Bob to the pool", "his CKKS public and rotation keys", "once per key pair", mb(r.keyBytes)]
+      : ["Carol to Bob and the pool", "her CKKS public key (Bob encrypts under it) and rotation keys", "once, at the start", mb(r.keyBytes)]);
+  }
   if (r.setup) rows.push(["Bob to the pool", r.committee ? "his ciphertexts, signed and sealed" : "his ciphertext, signed and sealed", "once, at the start", mb(r.setup.submissionBytes)]);
+  if (r.setup) rows.push(["the pool and Carol", "a second PQC handshake: her encapsulation and X25519 keys, the pool's ciphertext and X25519 key", "once, at the start",
+    `${(r.setup.linkBytes.ek + r.setup.linkBytes.ct).toLocaleString("en-US")} B`]);
   const party = (p: string) => (p.startsWith("member ") ? "each active member" : p);
   const order: string[] = [];
   const sized = new Map<string, { route: string; bytes: number; count: number }>();
@@ -352,7 +364,7 @@ function Sweep({ report }: { report: LendingSweepReport }) {
       <h3>Volatility against liquidations <StageBadge kind="simulated" /></h3>
       <figure className="chart-figure">
         <figcaption className="small muted">
-          <b>{seeds} generated price paths at each multiple of the configured volatility,</b> with no scripted fall, so that only volatility moves. Line: the mean share of opening debt repaid by liquidation, which can pass 100% because borrowers borrow again as their collateral rises. Bars: its 10th and 90th percentiles over the paths. This model&apos;s own behaviour at illustrative parameters, and a statement about no live market.
+          <b>{seeds} generated price paths at each multiple of the configured volatility,</b> with no scripted fall, so that only volatility moves. Line: the mean share of opening debt repaid by liquidation, which can pass 100% because borrowers borrow again as their collateral rises. Bars: its 10th and 90th percentiles over the paths. Second line: the share of the paths that end with bad debt, debt left after a borrower&apos;s collateral is used up. This model&apos;s own behaviour at illustrative parameters, and a statement about no live market.
         </figcaption>
         <ChartReadout hint={HINT_KEYBOARD}>
           <ResponsiveContainer width="100%" height={240}>
@@ -378,10 +390,10 @@ function WhereItRan({ market, sweep, check }: { market: LendingMarketReport; swe
   const p = sweep?.pool, c = check?.pool;
   const worker = (name: string, q: NonNullable<typeof p>) => `${name} in ${q.ranIn}: ${q.speedUp.toFixed(1)} cores' worth of work at once, ${(100 * q.utilisation).toFixed(0)}% busy, of ${q.logicalCores} logical cores`;
   const rows: [string, string][] = [
-    ["Web Workers", [c && worker("the private checks", c), p && worker("the sweep", p)].filter(Boolean).join("; ") + ". The pool takes at most half the logical cores"],
+    ["Web Workers", [c && worker("the private checks", c), p && worker("the sweep", p)].filter(Boolean).join("; ") + ". The worker pool takes at most half the logical cores"],
     ...(check?.committee
       ? [["WebAssembly, from Go", "Lattigo v6.2.0 for threshold BGV: the committee's keys, Bob's encryption, the pool's evaluation, the members' re-encryption and Carol's decryption, in one instance on one worker"] as [string, string]]
-      : [["WebAssembly, from C++", check ? "SEAL for CKKS (node-seal 7.0.0): one instance per worker. Its wasm build has one thread, so each check runs on one core and the speed-up comes from the pool" : "the private check did not run"] as [string, string]]),
+      : [["WebAssembly, from C++", check ? "SEAL for CKKS (node-seal 7.0.0): one instance per worker. Its wasm build has one thread, so each check runs on one core and the speed-up comes from the worker pool" : "the private check did not run"] as [string, string]]),
     ["WebAssembly, from Rust", check ? "Polytune for the garbled circuit: one instance per worker, with both parties on that worker's thread" : "the private check did not run"],
     ["WebGPU", `not used. Neither ${check?.committee ? "Lattigo's wasm build" : "SEAL"} nor Polytune has a GPU path, and the market is a few milliseconds of arithmetic`],
     ["The page's thread", `the market (${market.simulateMs.toFixed(1)} ms), the handshake, the signature on the record and the charts`],

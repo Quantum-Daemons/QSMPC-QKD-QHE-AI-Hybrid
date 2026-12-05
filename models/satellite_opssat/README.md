@@ -53,7 +53,7 @@ is stated in the notes below.
 
 ## Notes and limitations
 
-Segment CLASSIFICATION on real OPS-SAT telemetry, which is a different task from the Telemanom forecaster above: this one is scored against the 30 algorithms published with the dataset, not against persistence, and the two numbers must not be read as a comparison. Chosen because its corpus is CC BY 4.0 and small, so the whole test partition can be redistributed alongside the weights. The benchmark's split is stratified random, so these scores do not measure generalisation over time. The published ONNX graph reproduces the scikit-learn model on the test partition, so its accuracy there is the 0.9660 recorded here, and the browser's re-score reproduces it. Until Round 86 the evaluation sample rounded every feature to 6 decimals, which flipped 8 of the 529 decisions: the re-score read 0.9509, and this note blamed the export.
+Segment CLASSIFICATION on real OPS-SAT telemetry, which is a different task from the Telemanom forecaster above: this one is scored against the 30 algorithms published with the dataset, not against persistence, and the two numbers must not be read as a comparison. Chosen because its corpus is CC BY 4.0 and small, so the whole test partition can be redistributed alongside the weights. The benchmark's split is stratified random, so these scores do not measure generalisation over time. The published ONNX graph reproduces the scikit-learn model on the test partition, so its accuracy there is the 0.9660 recorded here, and the browser's re-score reproduces it. Earlier the evaluation sample rounded every feature to 6 decimals, which flipped 8 of the 529 decisions: the re-score read 0.9509, and an earlier version of this note blamed the export.
 
 ## Honest scope
 

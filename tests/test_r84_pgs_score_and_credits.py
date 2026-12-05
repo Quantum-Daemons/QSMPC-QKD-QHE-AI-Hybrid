@@ -127,8 +127,13 @@ def test_the_registry_payload_and_overlay_carry_the_credits() -> None:
     assert payload["licence_url"] == CC_BY_3_IGO and "CC-BY-3.0-IGO" in payload["licence"]
     assert "158 of PGS000783's 162" in payload["modifications"] and "left out" in payload["modifications"]
     assert payload["provenance"] == BUNDLED_DEMO_SAMPLES["genomics"][0]
-    for fact in ("CC BY 3.0 IGO", "Nature 526:68-74", "158", "162", "not filled in"):
+    for fact in ("CC BY 3.0 IGO", "Nature 526:68-74"):
         assert fact in payload["provenance"], fact
+    # The 158 of 162 and the 4 left out are the credit's "Changes:", which the same log line prints after the provenance;
+    # both said them until 2026-12-05 (the genomics content review read them twice in one line).
+    for fact in ("158", "162", "left out"):
+        assert fact in payload["attribution"], fact
+    assert "158 of its 162" not in payload["provenance"]
     overlay = json.loads(OVERLAY.read_text())
     for fact in ("Ensembl's REST variation endpoint", "gnomADg:eas", "gnomADg:nfe",
                  "Ensembl does not name the gnomAD release"):

@@ -614,6 +614,10 @@ export const perRowPasses = (c: PerRowComparison) => !c.refused && c.mismatches 
 
 export interface ModelEvalResult {
   ran: boolean;
+  /** What the figure is over when it is not the record's population: the forecaster student's sample is one stretch, whose
+   *  single event read as beating the published 0.968 under the same metric name (the satellite content review of
+   *  2026-12-05). */
+  scope?: string | null;
   /** Set, with `ran` false, when the model publishes no sample by design (`eval_sample_reason`). */
   noSampleReason?: string;
   /** Which split the sample was drawn from, as the registry declares it per model (`eval_split`).
@@ -673,6 +677,9 @@ export interface ModelEvalResult {
     perClass?: Array<{ label: string; f1: number }>;
     /** Predicted against actual for a forecast window. */
     series?: Array<{ i: number; actual: number; predicted: number }>;
+    /** The channel the series draws, by the sample's name for it, and how many channels the statistics are over. */
+    seriesChannel?: string | null;
+    channelCount?: number;
     /** Reliability: mean PREDICTED probability against OBSERVED frequency, per probability bin.
      *
      *  The one comparison of prediction against test data that is honest on the same axis. A
@@ -1004,6 +1011,8 @@ export async function evaluatePublishedModel(
         score: ev.plain.anomalies.f05, expected: f.expected.anomalies.f_0_5, baseline: null, beatsBaseline: true,
         matchesExpected: ev.flagsDigestMatches && ev.scoreMatches, backend: "cpu (float64) + CKKS (node-seal)",
         provenance: f.provenance, note: f.expected.note, error: null, studentDetail: ev,
+        scope: `over this sample's stretch alone, ${f.expected.anomalies.n_events} event${f.expected.anomalies.n_events === 1 ? "" : "s"}, `
+          + "not the test half's figure",
       };
     } catch (e) {
       return { ...base, provenance: (file as ModelInputFile).provenance,
@@ -1112,7 +1121,9 @@ export async function evaluatePublishedModel(
         backend: opened.status.backend, bytes: opened.status.bytes, provenance: file.provenance, split,
         decisionThreshold: thr,
         note: file.expected.note ?? null, error: null,
-        plot: { kind: "forecast", series },
+        // Which channel the chart draws, and over how many the MAE is: the caption said "Channel 0", a name nothing else
+        // on the page uses, beside statistics over all six (the satellite content review of 2026-12-05).
+        plot: { kind: "forecast", series, seriesChannel: file.channels?.[0] ?? null, channelCount: width },
       };
     }
 
@@ -1555,13 +1566,15 @@ export async function runPublishedModel(
         logits,
         predictedClass,
         rowMae,
+        // A sample may name its classes as a list (`class_names`, telecom's) rather than a map: the run printed
+        // "Predicted 7 (true 7)" beside a sample that calls class 7 "combined" (the telecom content review of 2026-12-05).
         className: predictedClass == null
           ? null
-          : file.classes?.[String(predictedClass)] ?? null,
+          : file.classes?.[String(predictedClass)] ?? file.class_names?.[predictedClass] ?? null,
         trueClass: task === "forecast" ? null : file.labels?.[rowIndex] ?? null,
         trueClassName: task === "forecast" || file.labels?.[rowIndex] == null
           ? null
-          : file.classes?.[String(file.labels[rowIndex])] ?? null,
+          : file.classes?.[String(file.labels[rowIndex])] ?? file.class_names?.[file.labels[rowIndex]] ?? null,
         latencyMs: Number(latencyMs.toFixed(2)),
         totalMs: Number((performance.now() - started).toFixed(2)),
         provenance: file.provenance,

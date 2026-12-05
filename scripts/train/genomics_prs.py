@@ -312,8 +312,9 @@ def main() -> int:
             # field name is accurate as well as consistent.
             "reason": ("1000 Genomes is a reference panel with no breast-cancer case/control status. "
                        "AUROC requires a phenotyped cohort, so the published figure is carried as a "
-                       f"citation, not as a measurement from this run: {spec.metric.baseline} "
-                       f"({spec.metric.display})."),
+                       # "0.626 (AUROC (European ancestry))" nested two brackets (the genomics content review of 2026-12-05).
+                       f"citation, not as a measurement from this run: an {spec.metric.display} of "
+                       f"{spec.metric.baseline}."),
             "published_auroc_eur": spec.metric.baseline,
             "published_source": spec.metric.baseline_source,
         },

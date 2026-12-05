@@ -85,7 +85,7 @@ export interface Step {
 const quasiTag = (m: M): string => {
   const status = String(m["stike_status"] ?? "");
   if (status === "delivered") {
-    return ` · sent by one-way quasi-QSDC (STIKE, pre-shared key): Eq. 3 bound ${f(m, "stike_secrecy_per_signal")} bit per signal pulse, `
+    return ` · one-way, by STIKE with a pre-shared key: Eq. 3 bound ${f(m, "stike_secrecy_per_signal")} bit per signal pulse, `
       + `${f(m, "stike_key_consumed_bits")} key bits spent, ${f(m, "stike_key_regenerated_bits")} regenerated`;
   }
   if (status === "no_secure_rate") return " · one-way quasi-QSDC refused: no positive key rate · telemetry falls back to the PQC session key";
@@ -299,7 +299,8 @@ const QSMPC_COMPARE: Step = {
       // Telecom's CKKS student does report a class (`encrypted_student_class`, Round 86), so "no CKKS class to
       // report" was false there.
       : ran == null ? (m["encrypted_student_class"] != null
-        ? `the CKKS student's class ${m["encrypted_student_class"]}, a check of the encrypted tier`
+        // "Not this circuit", as the QCNN branches say: the comparison circuit predicts nothing (the telecom review).
+        ? `the CKKS student's class ${m["encrypted_student_class"]} (not this circuit), a check of the encrypted tier`
         : "no CKKS or trained-QCNN class to report")
       : String(c.inference ?? "").startsWith("qcnn") ? "page class from CKKS (QCNN selected, no trained weights ship)"
       : String(c.inference ?? "") === "ckks" ? "page class from CKKS"
@@ -332,7 +333,9 @@ const publishedStep = (stageId: string): Step => ({
   kind: "local-wide",
   label: (m) => {
     const status = m["published_model_status"];
-    if (status === "none") return "published model · none registered for this use case";
+    // "Hub model": genomics registers a model, its published effect weights, served with the page and not on the Hub
+    // (the genomics content review of 2026-12-05).
+    if (status === "none") return "Hub model · none for this use case";
     if (status === "withheld") return "published model · withheld until re-pinned on the Hub";
     // The run's metrics carry the registry key; the step names the model (the owner's choice of 2026-12-02).
     const key = m["published_model"];
@@ -343,7 +346,7 @@ const publishedStep = (stageId: string): Step => ({
     const mae = m["published_row_mae"];
     const cls = m["published_predicted_class"];
     const outcome = mae != null ? `abs err ${f(m, "published_row_mae")}`
-      : cls != null ? `class ${cls}`
+      : cls != null ? `class ${m["published_predicted_class_name"] ?? cls}`
       : "";
     return `published ${name} @ ${f(m, "published_model_revision")} · ${f(m, "published_model_backend")}`
       + ` · ${f(m, "published_input_shape")} · ${f(m, "published_inference_ms")} ms`
@@ -668,6 +671,8 @@ export const USECASE_SPECS: Record<string, Spec> = {
             // Both now name the channel loss and say g carries the detector too. Round 58. Since
             // Round 75 g also leaves out the station's optics, as Qi et al.'s did, so the channel's
             // 32.2 dB and g = 532.66 (27.26 dB) differ by more than the detector: the label says both.
+            // The lane shows the first two parts, so delivery stays second; the suffix no longer repeats "sent by" (the
+            // satellite content review of 2026-12-05).
             ? `QSDC NOT AVAILABLE · ${Number(m["stike_delivered"]) === 1 ? "sent by quasi-QSDC · " : ""}link-budget limited · Eq. 8 bound ${f(m, "qsdc_eq8_bound")} `
               + `bit per received carrier at ${f(m, "channel_loss_db")} dB channel loss (g=${f(m, "qsdc_eve_gain_g")}: `
               + `the detector in, the station optics out)${quasiTag(m)}`
@@ -742,7 +747,9 @@ export function canvasRow(usecase: string, step: Step, kind: Kind, m: M, c: Diag
   const cfg = appConfig() as any;
   switch (step.stageId) {
     case "pqc_handshake":
-      return { a: "PQC: encapsulates (initiator)", b: "PQC: decapsulates (responder)", flow: "both", channel: "classical" };
+      // No initiator/responder words: B sends the first message, its encapsulation key, so "A (initiator)" was backwards
+      // (the satellite content review of 2026-12-05).
+      return { a: "PQC: encapsulates", b: "PQC: decapsulates", flow: "both", channel: "classical" };
     case "qkd_key_agreement":
       return { a: "QKD source: prepares the states", b: "QKD detectors: measure and sift", flow: "ab", channel: "quantum" };
     case "satellite_qkd":
@@ -845,7 +852,11 @@ export function captionOf(usecase: string, c: DiagramConfig = {}): string {
   const idsTier = visibleSteps(usecase, c).some((s) => s.stageId === "qml_ids" && kindOf(s, c) === "mpc-bidir");
   return [
     spec.meet(c),
-    infers ? (usecase === "finance_aml" ? "MPC-FHE hybrid: the square network under CKKS end to end, its square included, decrypted by the client" : "MPC-FHE hybrid: linear layers under CKKS, biases included, decrypted by the client")
+    // Genomics keeps its cut OUT of the ciphertext, so the evaluator never holds the cut or the super-population it names;
+    // "biases included" said the opposite (the genomics content review of 2026-12-05).
+    infers ? (usecase === "finance_aml" ? "MPC-FHE hybrid: the square network under CKKS end to end, its square included, decrypted by the client"
+      : usecase === "genomics" ? "MPC-FHE hybrid: the weighted sum under CKKS, decrypted by the client, which subtracts its super-population's cut only after decryption, so the evaluator never holds the cut"
+      : "MPC-FHE hybrid: linear layers under CKKS, biases included, decrypted by the client")
       + ", and the argmax as two-party MPC over the scores the client has decrypted, both parties in this tab, so the MPC measures the protocol's cost and hides nothing; the QSMPC-FHE bar is a simulated comparison circuit beside it, not a score." : "",
     idsTier ? "The IDS stage's encrypted tier: the published student's dot products under CKKS on one held-out row, every score masked before the key holder decrypts, and the argmax in a garbled circuit on the two shares, so only the class leaves it; both parties are in this tab, drawn as the carrier and the remote site." : "",
     pqcOnly(c) || !quantum ? "This profile has no quantum channel, and the proof of concept runs in this tab."

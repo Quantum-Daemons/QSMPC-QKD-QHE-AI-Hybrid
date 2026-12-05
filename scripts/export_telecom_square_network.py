@@ -91,10 +91,12 @@ def page_file(work: Path) -> dict:
         "fitNote": "fitted on P2's training part, the epoch kept by validation macro-F1",
         "licence": "CC-BY-4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "attribution": ATTRIBUTION,
+        # In words, not the re-run's set and split names ("F30", "P2"; the telecom content review of 2026-12-05).
         "modifications": ("The flows published twice under contradictory labels lose their Benign copy; the 30 numeric "
-                          "inputs without LEAF's six columns (the re-run's F30); 2,048 flows of P2's test part, each "
-                          "class in its share (numpy.random.default_rng(0)), raw, for the page to standardise by the "
-                          "training part's moments and clip at 20, as the network's client does."),
+                          "inputs left once the six of LEAF's flagged columns that are inputs here are removed; 2,048 flows "
+                          "of the test part of a time split within each capture file, each class in its share "
+                          "(numpy.random.default_rng(0)), raw, for the page to standardise by the training part's moments and "
+                          "clip at 20, as the network's client does."),
         "held_out": {"raw": raw.tolist(), "labels": labels.tolist(), "feature_names": w["inputs"],
                      "class_counts": {classes[k]: int(np.sum(labels == k)) for k in range(len(classes))}},
     }

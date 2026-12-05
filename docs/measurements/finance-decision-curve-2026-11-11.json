@@ -11,7 +11,7 @@
  },
  "inputs": {
   "model_key": "finance_aml.gbm",
-  "hf_revision": "0c2b78e29978305013d82bd90890bf861d80309f",
+  "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
   "graph_sha256": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5",
   "eval_sample_git_blob": "123ddba9d5fae5bcdb9992ee43caf54418abafae",
   "calibration": {
@@ -66,6 +66,12 @@
     "card_republished_on": "2026-12-04",
     "pin_moved_on": "2026-12-04",
     "why": "a README-only republish of the card after #7 merged (the card as the registry writes it after batches 26 and 27); every file this measurement reads (onnx/model.onnx, eval_sample.json) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+   },
+   {
+    "from": "0c2b78e29978305013d82bd90890bf861d80309f",
+    "card_republished_on": "2026-12-05",
+    "pin_moved_on": "2026-12-05",
+    "why": "a README-only republish of the card after #10 merged (the card as the registry writes it after batches 29 and 30); every file this measurement reads (onnx/model.onnx, eval_sample.json) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
    }
   ]
  },

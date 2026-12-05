@@ -134,4 +134,5 @@ def test_the_replacement_is_opssat_segments_the_demo_model_never_saw() -> None:
     lr = LogisticRegression(max_iter=5000, class_weight="balanced").fit((X[fit] - mu) / sd, y[fit])
     assert np.abs(lr.coef_[0] - np.array(d["model"]["W"][1])).max() < 1e-3, (
         "the demo regression does not refit on the fitting segments, so it was fitted on others")
-    assert "not satellite_comms.opssat" in d["real_model"].replace("NOT ", "not ")
+    # By name since 2026-12-05 (the satellite content review: keys printed as prose).
+    assert "not the published OPS-SAT detector" in d["real_model"]

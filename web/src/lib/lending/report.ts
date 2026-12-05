@@ -29,7 +29,8 @@ export interface LendingPrivateReport {
   /** How many times Bob had to send anything: once under Carol's or the committee's custody, once per check under his own. */
   bobSubmissions: number;
   /** Carol's and the committee's custody. */
-  setup: { submissionBytes: number; keygenMs: number; encryptMs: number; linkAgreed: boolean } | null;
+  setup: { submissionBytes: number; keygenMs: number; encryptMs: number; linkAgreed: boolean;
+           linkBytes: { ek: number; ct: number } } | null;
   /** Carol's and the committee's custody: every signed bit checked against her public key. */
   bitSignaturesVerified: boolean | null;
   /** The committee's custody only: its parameters, once. */
@@ -87,8 +88,10 @@ export function summariseChecks(pool: PoolRun, signature: string, maskBits: numb
   const once = custody === "keyholder" || custody === "committee";
   return {
     custody, bobSubmissions: once ? 1 : outcomes.length,
-    setup: setup ? { submissionBytes: setup.submission.length, keygenMs: setup.keygenMs, encryptMs: setup.encryptMs, linkAgreed: setup.linkAgreed }
-      : committee ? { submissionBytes: committee.submissionBytes, keygenMs: committee.keyGenMs, encryptMs: committee.encryptMs, linkAgreed: committee.linkAgreed } : null,
+    setup: setup ? { submissionBytes: setup.submission.length, keygenMs: setup.keygenMs, encryptMs: setup.encryptMs, linkAgreed: setup.linkAgreed,
+                     linkBytes: setup.linkBytes }
+      : committee ? { submissionBytes: committee.submissionBytes, keygenMs: committee.keyGenMs, encryptMs: committee.encryptMs, linkAgreed: committee.linkAgreed,
+                      linkBytes: committee.linkBytes } : null,
     bitSignaturesVerified: once ? outcomes.every((o) => o.bitSignatureVerified === true) : null,
     committee,
     outcomes, allAgree: outcomes.every((o) => o.agrees), flagged: outcomes.filter((o) => o.flag).length,

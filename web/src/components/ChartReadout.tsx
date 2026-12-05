@@ -71,7 +71,9 @@ export function useReadoutLine(): ReadoutContextValue | null {
 }
 
 type Entry = { name?: unknown; value?: unknown; unit?: unknown; dataKey?: unknown; payload?: unknown };
-type Formatter = (value: unknown, name: unknown, entry: Entry, index: number, payload: Entry[]) => unknown;
+/** `label` is the hovered category or x value: a formatter that reads every series at that value, not at the series'
+ *  own point, needs it (the genomics curves, whose lines each have their own x; the content review of 2026-12-05). */
+type Formatter = (value: unknown, name: unknown, entry: Entry, index: number, payload: Entry[], label?: unknown) => unknown;
 
 /** A number as the tooltip would have shown it, without sixteen digits of float. */
 function show(v: unknown): string {
@@ -92,7 +94,7 @@ export function ReadoutTooltip(props: {
   const { active, payload, label, formatter, labelFormatter, labelName } = props;
   if (active && payload?.length) {
     const items = payload.map((entry, i) => {
-      const out = formatter ? formatter(entry.value, entry.name, entry, i, payload) : entry.value;
+      const out = formatter ? formatter(entry.value, entry.name, entry, i, payload, label) : entry.value;
       const [value, name] = Array.isArray(out) ? out : [out, entry.name];
       return `${show(name)} ${show(value)}${entry.unit ? String(entry.unit) : ""}`;
     });

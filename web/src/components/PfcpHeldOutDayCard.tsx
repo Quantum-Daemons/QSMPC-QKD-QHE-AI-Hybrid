@@ -43,7 +43,7 @@ export default function PfcpHeldOutDayCard() {
       <p className="small" style={{ marginTop: 4 }}>
         The 5GC PFCP Intrusion Detection Dataset records four denial-of-service attacks on an emulated 5G core&apos;s PFCP
         sessions, each on its own day. A detector was fitted on three days&apos; flows at the user-plane function and scored on
-        the fourth, each day in turn: the 5G-NIDD teacher&apos;s recipe (five seeds) and the linear student&apos;s procedure, its
+        the fourth, each day in turn: the 5G-NIDD classifier&apos;s recipe, XGBoost (five seeds), and the linear student&apos;s procedure, its
         threshold set for 1% false positives on the training days&apos; last flows. This is a new detector on new inputs: the
         page&apos;s 5G-NIDD models read another testbed&apos;s flows and cannot score these.
         {missed.length ? <> Neither model recognises the {missed.map((x) => x.attack).join(" and ")} day&apos;s attack.</> : null}
@@ -59,9 +59,12 @@ export default function PfcpHeldOutDayCard() {
       ) : null}
       <div style={{ overflowX: "auto" }}>
         <table className="table small">
-          <thead><tr><th>Day held out</th><th>Flows (malicious)</th><th>Teacher AUC, 5 seeds</th><th>Student AUC (95%)</th>
+          {/* The last column is over the dataset's application-layer files, whose flows are not the CICFlowMeter flows
+              counted in the second column (DROP: 130 and 129 there against 129 malicious here; the telecom content review
+              of 2026-12-05). */}
+          <thead><tr><th>Day held out</th><th>Flows (malicious)</th><th>XGBoost AUC, 5 seeds</th><th>Student AUC (95%)</th>
             <th>Student: attack flows flagged / normal flows flagged</th>
-            <th>Flows carrying the attack message: malicious / normal</th></tr></thead>
+            <th>Application-layer flows (a separate file, counted apart) carrying the attack message: malicious / normal</th></tr></thead>
           <tbody>
             {d.days.map((x) => x.scorable ? (
               <tr key={x.date}>

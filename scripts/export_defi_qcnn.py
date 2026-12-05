@@ -67,7 +67,7 @@ def build() -> dict:
         "task": site_cmp["task"], "features": d["meta"]["features"], "seed": ship["seed"],
         "weights": w, "tree": {"maps": [m.tolist() for m in net["maps"]], "readout": net["readout"].tolist()},
         "rows_about": (f"{SAMPLE_ROWS:,} of the test window's {len(te):,} borrows, drawn uniformly at seed {SAMPLE_SEED}, "
-                       "each its eight standardised inputs and its label"),
+                       "each with its eight standardised inputs and its label"),
         "rows": [[float(v) for v in r] for r in rows], "labels": labels.tolist(),
         "sample": {"rows": SAMPLE_ROWS, "positive": int(labels.sum()),
                    # Unrounded: the tab's re-score is held to it within 1e-9.

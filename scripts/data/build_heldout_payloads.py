@@ -64,8 +64,8 @@ SATELLITE_PROVENANCE = (
     "real OPS-SAT-AD telemetry segments (ESA OPS-SAT CubeSat; Zenodo 10.5281/zenodo.12588359, version 1, "
     "CC-BY-4.0): 18 precomputed per-segment features plus each segment's sampling rate, from the "
     "benchmark's test partition. The demo's "
-    "anomaly regression is fitted offline, by this script, on 370 of those 529 segments and the verdict is drawn from "
-    "the other 159; it is not the published satellite_comms.opssat model.")
+    "anomaly regression is fitted offline on 370 of those 529 segments and the verdict is drawn from "
+    "the other 159; it is not the published OPS-SAT detector.")
 
 
 def _g7(v: float) -> float:
@@ -335,10 +335,12 @@ def satellite() -> None:
         "input": {"mean": [float(v) for v in scaler.mean_], "scale": [float(v) for v in scaler.scale_]},
         "model": {"W": [[0.0] * len(names), [float(v) for v in lr.coef_[0]]],
                   "b": [0.0, float(lr.intercept_[0])]},
-        "real_model": ("logistic regression over the 19 OPS-SAT-AD segment features, fitted here on "
+        # "Fitted offline", names for keys, and no "below" on a page that draws nothing below (the satellite content
+        # review of 2026-12-05).
+        "real_model": ("logistic regression over the 19 OPS-SAT-AD segment features, fitted offline on "
                        f"{len(fit)} of the 529 test-partition segments (stratified, seed 0); the "
-                       f"{len(held)} segments below were not used to fit it or its scaler. A demo "
-                       "model, NOT satellite_comms.opssat or satellite_comms.opssat_student, which "
+                       f"{len(held)} this page ships were not used to fit it or its scaler. A demo "
+                       "model, not the published OPS-SAT detector or its CKKS student, which "
                        "are fitted on the benchmark's train partition."),
         "segments": [[round(float(v), 5) for v in Z[i]] for i in held],
         "labels": [int(v) for v in y[held]],

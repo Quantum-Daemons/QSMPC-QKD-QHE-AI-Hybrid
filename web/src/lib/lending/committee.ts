@@ -101,6 +101,7 @@ export async function openCommitteeSession(o: CheckSessionOptions, mpc: Mpc, key
       maxWeights: setting.maxWeights, noiseBoundLog2: setting.noiseBoundLog2, floodBits: setting.floodBits, statSecBits: setting.statSecBits,
       publicKeyBytes: opened.publicKeyBytes ?? 0, carolPublicKeyBytes: opened.carolPublicKeyBytes ?? 0, keyGenMs: opened.keyGenMs ?? 0,
       carolKeyGenMs: opened.carolKeyGenMs ?? 0, submissionBytes: submission.length, encryptMs: enc.encryptMs ?? 0, linkAgreed: link.agreed,
+      linkBytes: { ek: link.ekBytes, ct: link.ctBytes },
       balanceBits: COMMITTEE_BALANCE_BITS, weightBits: COMMITTEE_WEIGHT_BITS,
     };
     let k = 0;

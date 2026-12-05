@@ -56,7 +56,9 @@ export default function DefiQcnnCard() {
   const rows = [...d.rows].sort((a, b) => b.test_ap - a.test_ap);
   const by = (k: string) => d.rows.find((r) => r.key === k);
   const ship = by("qcnn8_shipped"), ens = by("qcnn8_ensemble"), noent = by("noent_ensemble"), four = by("qcnn4_ensemble");
-  const spread = d.spreads.qcnn8;
+  // The seed counts named with each ensemble: the 5 seeds without entanglement against the 20 with read as a method's
+  // gain, and seed by seed the order reverses (the DeFi content review of 2026-12-05).
+  const spread = d.spreads.qcnn8, noSpread = d.spreads.noent, fourSpread = d.spreads.qcnn4;
   const lr = by("logistic_regression");
   const fell = d.rows.filter((r) => r.test_ap < r.validation_ap);
   const rose = d.rows.filter((r) => r.test_ap >= r.validation_ap);
@@ -74,7 +76,7 @@ export default function DefiQcnnCard() {
   const ex = c.export_check.page_vs_state_vector;
   return (
     <div className="card" id="defi-qcnn" style={{ marginTop: 14 }}>
-      <h3>A QCNN on Aave v3 liquidations, trained and not encrypted <StageBadge kind="offline" /></h3>
+      <h3>A QCNN on Aave V3 liquidations, trained and not encrypted <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
         This page&apos;s private check computes Aave V3&apos;s own rule, a health factor below 1, so it has no learned classifier
         for a QCNN to reproduce. This circuit is a separate classifier, pre-registered beside it
@@ -86,7 +88,7 @@ export default function DefiQcnnCard() {
       <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
         {ship && (
           <li>
-            The seed the rule ships, seed {d.shipped_seed.seed}, the best of {spread?.seeds ?? "the"} on validation, scores{" "}
+            The seed that ships, seed {d.shipped_seed.seed}, the best of {spread?.seeds ?? "the"} on validation, scores{" "}
             {f4(ship.test_ap)} ({ci(ship)}), above the {f4(d.twice_prevalence)} the pre-registration asked.{" "}
             {d.comparators_above_the_shipped_seed.length
               ? <>Comparators above it: {d.comparators_above_the_shipped_seed.join("; ")}.</>
@@ -107,14 +109,18 @@ export default function DefiQcnnCard() {
         {spread && ens && (
           <li>
             The seed is not the method: over {spread.seeds} seeds the circuit scores {f4(spread.mean_test_ap)} &plusmn;{" "}
-            {f4(spread.sd_test_ap)}, and their mean probability {f4(ens.test_ap)} ({ci(ens)}).
+            {f4(spread.sd_test_ap)}, and their ensemble, the mean of their probabilities, scores {f4(ens.test_ap)} ({ci(ens)}).
           </li>
         )}
         {noent && ens && (
           <li>
-            Without its entangling gates the circuit scores {f4(noent.test_ap)} ({ci(noent)}), {noent.ap_ci95[1] < ens.ap_ci95[0]
-              ? "below" : noent.ap_ci95[0] > ens.ap_ci95[1] ? "above" : "within the interval of"} the entangled circuit&apos;s{" "}
-            {f4(ens.test_ap)}{four ? <>; on the first four inputs alone, four wires, {f4(four.test_ap)} ({ci(four)})</> : null}.
+            Without its entangling gates, the ensemble of {noSpread?.seeds ?? "its"} seeds scores {f4(noent.test_ap)} ({ci(noent)}),{" "}
+            {noent.ap_ci95[1] < ens.ap_ci95[0] ? "below" : noent.ap_ci95[0] > ens.ap_ci95[1] ? "above" : "within the interval of"} the{" "}
+            {spread?.seeds ?? ""} seeds&apos; ensemble&apos;s {f4(ens.test_ap)}
+            {noSpread && spread ? <>; seed by seed{(noent.test_ap > ens.test_ap) !== (noSpread.mean_test_ap > spread.mean_test_ap)
+              ? ", the order reverses" : ""}: a mean of {f4(noSpread.mean_test_ap)} without against {f4(spread.mean_test_ap)} with</> : null}
+            {four ? <>; on the first four inputs alone, four wires, the {fourSpread?.seeds ?? ""} seeds&apos; ensemble scores{" "}
+              {f4(four.test_ap)} ({ci(four)})</> : null}.
           </li>
         )}
         <li>{d.statement}</li>
@@ -133,7 +139,7 @@ export default function DefiQcnnCard() {
       <p className="small" style={{ marginTop: 6 }}>
         The page&apos;s tree contraction of this seed equals the trainer&apos;s state vector on all{" "}
         {c.export_check.test_rows.toLocaleString("en-US")} test borrows within {ex.max_abs_readout_difference.toExponential(1)},
-        no decision differing (criterion 2). This tab can re-score {c.rows_about}.{" "}
+        no decision differing (the pre-registration&apos;s second criterion). This tab can re-score {c.rows_about}.{" "}
         <button type="button" className="btn ghost" onClick={run}>Re-score the sample here</button>
       </p>
       {rescore ? (

@@ -8,6 +8,7 @@ import { clientSecureWrap, type McpResult } from "../lib/clientMcp";
 import { isSoftwareAdapter, webgpuInfo } from "../lib/onnxInference";
 import { cryptoCfg } from "../lib/config";
 import { downloadJSON } from "../lib/export";
+import { USECASE_META } from "../lib/useCases";
 
 // Reusable in-browser agentic-AI + quantum-safe MCP panel. A small LLM runs entirely client-side
 // (Transformers.js on WASM by default or WebGPU on request; WebLLM on WebGPU) and its
@@ -57,12 +58,19 @@ function runContextLine(usecase: string | undefined, rc?: RunContext | null): st
   }
   if (m.psi_intersection_size != null) bits.push(`PSI |A∩B| ${m.psi_intersection_size}`);
   if (m.secure_key_bits != null) bits.push(`${m.secure_key_bits} secure key bits`);
+  // The lending page's own figures: it emitted none of the above, so the panel asked for a run after one (the DeFi content
+  // review of 2026-12-05). Its market is simulated, which the line says, since a language model reads it.
+  if (m.lending_checks != null) {
+    bits.push(`${m.lending_flagged ?? 0} of ${m.lending_checks} private liquidation checks could be liquidated on a simulated market`
+      + (m.lending_checks_agree != null ? `, ${m.lending_checks_agree ? "every" : "NOT every"} answer matching the check in the clear` : ""));
+  }
   // NO QUANTUM-ADVANTAGE SCORE IN THE CONTEXT. This line used to append "quantum advantage 10/10",
   // and because the string is handed to a language model as run context, the model was invited to
   // repeat a score whose inputs measured different things on the two sides. The score is retired
   // from display (see `quantumAdvantage` in clientCompute.ts); its absence here is deliberate.
   if (!bits.length) return "";
-  return `Context from this ${usecase ?? "pipeline"} run — ${bits.join(", ")}.`;
+  // The page's name, not its key ("this satellite_comms run"; the satellite content review of 2026-12-05).
+  return `Context from this ${(usecase && USECASE_META[usecase]?.nav) || "pipeline"} run — ${bits.join(", ")}.`;
 }
 
 export default function AgenticAIPanel({
@@ -198,9 +206,11 @@ export default function AgenticAIPanel({
           <p className="muted" style={{ fontSize: 12, marginTop: -4 }}>
             A small LLM runs <b>in your browser</b>; the prompt and the reply are sealed and signed over a
             client-side quantum-safe MCP channel, as the arguments of a <code>tools/call</code> request named
-            after this {usecase} use case&apos;s <code>{mcpToolName}</code> tool. No tool is executed, so no
+            after this {(usecase && USECASE_META[usecase]?.nav) || "page"} use case&apos;s <code>{mcpToolName}</code> tool. No tool is executed, so no
             MCP response follows.
-            {ctxLine ? " The live run's metrics are folded into the prompt." : " Run the simulator above to feed it live metrics."}
+            {ctxLine ? " The live run's metrics are folded into the prompt."
+              : Object.keys(runContext?.metrics ?? {}).length ? " This page's run has no metric the prompt reads."
+              : " Run the simulator above to feed it live metrics."}
           </p>
         </>
       )}

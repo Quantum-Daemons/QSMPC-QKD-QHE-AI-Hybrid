@@ -303,8 +303,8 @@ export default function BenchmarkPanel(
                       {/* Not "plaintext reference" alone: the table's plaintext row is the PUBLISHED model in ONNX, a
                           different computation (34.79 ms against 0.07 ms on medical; the content review of 2026-12-05). */}
                       the encrypted step&apos;s plaintext reference (the bundled model, unencrypted): <b>{clientComputeMs} ms</b>{" "}
-                      <span className="small">— the unencrypted comparison run, not the total above, and not the table&apos;s
-                        plaintext row, which is the published model</span>
+                      <span className="small">— the unencrypted comparison run, not the total above{rows.some((r) => r.path === "plaintext")
+                        ? <>, and not the table&apos;s plaintext row, which is the published model</> : null}</span>
                     </div>
                   )}
                 </div>

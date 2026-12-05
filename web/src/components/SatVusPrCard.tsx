@@ -55,13 +55,15 @@ export default function SatVusPrCard() {
   const gridStep = Math.round((s.steps - 1) / (v.thresholds - 1) / 100) * 100;
   return (
     <div className="card" id="sat-vus-pr" style={{ marginTop: 14 }}>
-      <h3>Threshold-free ranking of the forecaster&apos;s scores: VUS-PR <StageBadge kind="offline" /></h3>
+      {/* Telemanom by name: the card below is the forecaster STUDENT's threshold (the satellite content review of
+          2026-12-05 read two figures for "the forecaster"). */}
+      <h3>Threshold-free ranking of Telemanom&apos;s scores: VUS-PR <StageBadge kind="offline" /></h3>
       <p className="small" style={{ marginTop: 4 }}>
         The event-wise F0.5 on this page reads Telemanom&apos;s flags at its thresholds, a figure for the operating point. VUS-PR, which
         TSB-AD (Liu and Paparrizos, NeurIPS 2024) recommends for anomaly detection in time series, reads the continuous scores with no
         threshold: how well they rank the anomalous steps above the rest, with soft credit for scores just before or after an event
         (Paparrizos et al., PVLDB 2022). Here it is computed with TSB-AD {v.tsb_ad}&apos;s own code ({v.thresholds} thresholds, version
-        &apos;{v.version}&apos;) on the published forecaster&apos;s scores over the test half, {s.test_range[0].slice(0, 10)} to{" "}
+        &apos;{v.version}&apos;) on the published Telemanom forecaster&apos;s scores over the test half, {s.test_range[0].slice(0, 10)} to{" "}
         {s.test_range[1].slice(0, 10)} ({s.steps.toLocaleString("en-US")} steps of {s.grid}; {s.events} anomalies over{" "}
         {s.anomalous_steps.toLocaleString("en-US")} steps, {(100 * s.anomalous_share).toFixed(3)}% of them). Computed offline and
         recorded; nothing here ran in your tab.
@@ -107,7 +109,7 @@ export default function SatVusPrCard() {
         ]} />
       </div>
       <p className="muted small" style={{ marginTop: 6 }}>
-        Data: {ds ? <>{ds.name}, {ds.attribution}</> : "ESA-ADB, Mission1 lightweight channels 41-46"} Model: the published forecaster at
+        Dataset: {ds ? <>{ds.name}. Credit: {ds.attribution}</> : "ESA-ADB, Mission1 lightweight channels 41-46"} Model: the published Telemanom forecaster at
         revision {v.hf_revision.slice(0, 7)}. Code: TSB-AD {v.tsb_ad} (Apache-2.0), run offline.
       </p>
       <CardExport name="satellite_comms-vus-pr" label="the VUS-PR figures" rows={[

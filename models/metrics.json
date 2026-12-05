@@ -86,7 +86,7 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "0c2b78e29978305013d82bd90890bf861d80309f",
+    "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
@@ -221,7 +221,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "311e1ee0c6c3061982f1ff9e61b6d70d482cfe72",
+    "hf_revision": "15c6e6b95d1ed75e7a54e32bdab43adcedd7cfbe",
     "kept_epoch": 33,
     "logged_test_f1": 0.6751,
     "logged_validation_f1": 0.6208,
@@ -582,7 +582,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "2c3926e11896c8a6cae3731a1002f45b52874e6a",
+    "hf_revision": "ef1239eccc968231da7148d41ff7f51c32eaa68f",
     "kept_epoch": 16,
     "logged_test_f1": 0.5474,
     "logged_validation_f1": 0.6258,
@@ -1044,7 +1044,7 @@
     },
     "endpoint_scaling": "standard",
     "git_sha": "b77996d-dirty",
-    "hf_revision": "b388893500bbd9ca892aea2100e969a88c68a806",
+    "hf_revision": "a2ffd71a5ea792f01ec6959d11dc734f9c1d8180",
     "max_of_seeds_minority_f1": 0.658602,
     "median_of_seeds_minority_f1": 0.651029,
     "min_of_seeds_minority_f1": 0.64177,
@@ -1226,7 +1226,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "ba98949d121ecf26b69fb1b13e3d17ac3a88c0e7",
+    "hf_revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1413,7 +1413,7 @@
       "student_flagged": 5497,
       "teacher_flagged": 1117
     },
-    "hf_revision": "82a22ed2dcc72353728c75d05cd70020d40eb31f",
+    "hf_revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff",
     "metric_delta": 0.307281,
     "metric_delta_pp": 30.7281,
     "metric_name": "minority_class_f1",
@@ -1491,7 +1491,7 @@
       "auroc": null,
       "published_auroc_eur": 0.626,
       "published_source": "A citation and not a target: PGS Catalog PPM002070 gives PGS000783 an AUROC of 0.626 for a model fitted WITH COVARIATES, the fewer of its two records' sets: age, genotyping array and PCs 1-15. The record (no confidence interval recorded; C-index 0.62, SE 0.005) is incident breast cancer in n=216,273 European-ancestry women in UK Biobank - 4,760 cases and 211,513 controls - from Kachuri et al., Nat Commun 11:6084 (2020), doi:10.1038/s41467-020-19600-4. Two reasons, both from the record itself: the model is fitted WITH COVARIATES, which a bare weighted dot product does not have, and it is an AUC at 5 years. The score's other record, PPM002054, adds family history of breast cancer, parity, age at menarche, body mass index, menopausal status, hormone replacement therapy, oral contraceptive use, alcohol intake and body mass index by menopausal status, and reports an AUROC of 0.637 and a hazard ratio of 1.52 (95% CI 1.47-1.56) on the same cohort. PGS000072's record PPM002038, from the same article and cohort, carries the same two figures for 'only 162 of the original 187 SNPs', the variants of PGS000783; the records do not say whether they are one evaluation filed twice.",
-      "reason": "1000 Genomes is a reference panel with no breast-cancer case/control status. AUROC requires a phenotyped cohort, so the published figure is carried as a citation, not as a measurement from this run: 0.626 (AUROC (European ancestry))."
+      "reason": "1000 Genomes is a reference panel with no breast-cancer case/control status. AUROC requires a phenotyped cohort, so the published figure is carried as a citation, not as a measurement from this run: an AUROC (European ancestry) of 0.626."
     },
     "wall_clock_s": 0.4
   },
@@ -1571,7 +1571,7 @@
     },
     "features_int8_head_auroc": 0.8062589191862829,
     "git_sha": "e81d17b-dirty",
-    "hf_revision": "37d70fef56831c06fe81e1b06f415ec36744f717",
+    "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
     "int8_decisions_differing_at_operating_point": 134,
     "n_parameters": 11170753,
     "n_test_images": 25589,
@@ -1784,7 +1784,7 @@
       "opset": 18
     },
     "git_sha": "61b855e-dirty",
-    "hf_revision": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+    "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
     "macro_f1": 0.8249158249158248,
     "n_parameters": 11171266,
     "resolution": 28,
@@ -1838,7 +1838,7 @@
       "opset": 18
     },
     "git_sha": "85209a9-dirty",
-    "hf_revision": "0d682eda4fcd794537dbb27faa7e7e0a7acc0624",
+    "hf_revision": "899882e7e1c90b96ef45994bf44f5fc2b4384629",
     "macro_f1": 0.6492063492063492,
     "n_parameters": 23505858,
     "resolution": 28,
@@ -2103,7 +2103,7 @@
   },
   "satellite_comms.telemanom": {
     "anomaly_sample_rate": 0.00755741,
-    "baseline_gap_note": "Read n_events_scored before comparing this to the baseline. Since Round 86 the forecaster follows ESA-ADB's Telemanom-ESA recipe on its own Mission1 split: a 30 s zero-order hold, training only on unlabelled windows before 2007-01-01 with early stopping on the months from 2006-10-01, a 10-step forecast scored on its first step, and Telemanom's thresholding per channel. The half after the split holds 29 labelled anomalies of the 51 on these channels. This score is the plain zero-order hold at an error floor of 0.0105 raw units, chosen on the validation months, which hold 2 anomalies: tp=23 fp=0 fn=6, 8,069 of 7,364,160 points flagged. The published 0.968 is Telemanom-ESA-Pruned, whose floor of 0.05/7 was set by hand (on the training data's smoothed errors by the DMLR version's page 51, on the validation set's reconstruction errors by its page 55), and it is scored on ESA-ADB's prepared series, which writes annotated samples the zero-order hold dropped back onto the grid - a step that reads the labels. Replicating both gives 0.968 (tp=25 fp=0 fn=4), and 0.791 over all events but communication gaps, where Table 2 prints 0.786 (28 of 65 events here; the published recall 0.424 is no whole number of events out of this count, so ESA-ADB's all-events set differs from this selection by at least one event); esa_scores holds every arm and floor. Remaining differences: PyTorch where ESA-ADB uses Keras, from Keras's initialisers, one seed, and ESA-ADB's per-file resampling at the split. Until Round 86 this model trained at 300 s on a 70/30 cut holding 3 events and flagged 2 of 441,600 points. Workings: references/satellite-event-count-investigation.md.",
+    "baseline_gap_note": "The forecaster follows ESA-ADB's Telemanom-ESA recipe on its own Mission1 split: a 30 s zero-order hold, training only on unlabelled windows before 2007-01-01 with early stopping on the months from 2006-10-01, a 10-step forecast scored on its first step, and Telemanom's thresholding per channel. The half after the split holds 29 labelled anomalies of the 51 on these channels. This score is the plain zero-order hold at an error floor of 0.0105 raw units, chosen on the validation months, which hold 2 anomalies: tp=23 fp=0 fn=6, 8,069 of 7,364,160 points flagged. The published 0.968 is Telemanom-ESA-Pruned, whose floor of 0.05/7 was set by hand (on the training data's smoothed errors by the DMLR version's page 51, on the validation set's reconstruction errors by its page 55), and it is scored on ESA-ADB's prepared series, which writes annotated samples the zero-order hold dropped back onto the grid - a step that reads the labels. Replicating both gives 0.968 (tp=25 fp=0 fn=4), and 0.791 over all events but communication gaps, where Table 2 prints 0.786 (28 of 65 events here; the published recall 0.424 is no whole number of events out of this count, so ESA-ADB's all-events set differs from this selection by at least one event); the ESA-ADB score rows hold every arm and floor. Remaining differences: PyTorch where ESA-ADB uses Keras, from Keras's initialisers, one seed, and ESA-ADB's per-file resampling at the split. An earlier version of this model trained at 300 s on a 70/30 cut holding 3 events and flagged 2 of 441,600 points. Workings: references/satellite-event-count-investigation.md.",
     "corrected_event_wise_f0_5": 0.949941,
     "dataset": "ESA Anomaly Dataset (ESA-ADB), Mission1 lightweight channels 41-46",
     "esa_scores": {
@@ -2999,7 +2999,7 @@
     "published_full_channel_f0_5": 0.061,
     "published_lightweight_f0_5": 0.786,
     "resample": "30s",
-    "sample_size_note": "Read n_events_scored before comparing this to a published figure. The denominator of an event-wise metric is EVENTS: 29 anomalies in this test half, so one event either way moves the score by a visible step. n_anomaly_intervals counts label ROWS, one per channel an anomaly touches (320); n_anomaly_events_timeline counts the anomalies themselves (51). The number is reported as measured rather than reweighted, with the sample size beside it so the comparison is not made silently.",
+    "sample_size_note": "Read the event count, on the headline row, before comparing this to a published figure. The denominator of an event-wise metric is EVENTS: 29 anomalies in this test half, so one event either way moves the score by a visible step. The label file has a ROW per channel an anomaly touches (320) for 51 anomalies. The number is reported as measured rather than reweighted, with the sample size beside it so the comparison is not made silently.",
     "split": {
       "source": "ESA-ADB's own Mission1 split (84_months, kplabs-pl/ESA-ADB datasets.csv and mission1_experiments.py)",
       "test_from": "2007-01-01",
@@ -3027,7 +3027,7 @@
   },
   "telecom_ids.nidd": {
     "aggregate_accuracy": 0.997932,
-    "baseline_gap_note": "There is no baseline number to have a gap to, and that is a deliberate registry decision rather than a missing measurement: the two figures usually quoted for this corpus (99.61% for a classical CNN, 99.71% for a hybrid quantum-classical Quan-ConvCNN, Wang/Fok/Thing) are ACCURACIES on the BINARY benign-versus-malicious task, and this model is judged on 9-class macro F1, so putting them in `baseline` would render an accuracy beside a macro F1 as though the two were the same scale. WHAT THE COMPARISON CAN AND CANNOT SAY. The 9-class anchors are the dataset paper's random forest at 99.48% accuracy on its top-10 features (Samarakoon et al., arXiv:2212.01298) and BiTAD (Future Internet 17(11) 482) at 0.9047. This model's 0.9979 is on 934,361 rows and its own stratified random split, and those figures are on the rows as published, so each is an anchor and not a head-to-head. WHAT THE ROWS SAY ABOUT THOSE FIGURES. On the 1,215,890 rows as published, inputs equal on the two copies of the flood cannot pass 0.7685, binary or nine-class, so a score above that rests on a column that differs between the copies. Those are `Unnamed: 0`, `Rank`, `Seq`, `Offset` and `IdleTime`. The dataset paper's top-10 inputs include `Seq` and `Offset`. Of Wang/Fok/Thing's 28 inputs exactly one, `Offset`, differs between the copies, and `published_inputs_check` fits this project's booster to them: on the binary task accuracy 0.9599 with `Offset` and 0.7643 without it. That measures what those columns can do on these rows and does not rerun those papers' models. Wang/Fok/Thing's fall across base stations, from above 98% to 78.23% and 74.28% for the classical CNN, has the same shape here: with the copies in place this booster scores 0.4199 and 0.6059, and with them out 0.9973 and 0.9877.",
+    "baseline_gap_note": "There is no baseline number to have a gap to, and that is a deliberate registry decision rather than a missing measurement: the two figures usually quoted for this corpus (99.61% for a classical CNN, 99.71% for a hybrid quantum-classical Quan-ConvCNN, Wang/Fok/Thing) are ACCURACIES on the BINARY benign-versus-malicious task, and this model is judged on 9-class macro F1, so putting them in the baseline would render an accuracy beside a macro F1 as though the two were the same scale. WHAT THE COMPARISON CAN AND CANNOT SAY. The 9-class anchors are the dataset paper's random forest at 99.48% accuracy on its top-10 features (Samarakoon et al., arXiv:2212.01298) and BiTAD (Future Internet 17(11) 482) at 0.9047. This model's 0.9979 is on 934,361 rows and its own stratified random split, and those figures are on the rows as published, so each is an anchor and not a head-to-head. WHAT THE ROWS SAY ABOUT THOSE FIGURES. On the 1,215,890 rows as published, inputs equal on the two copies of the flood cannot pass 0.7685, binary or nine-class, so a score above that rests on a column that differs between the copies. Those are Unnamed: 0, Rank, Seq, Offset and IdleTime. The dataset paper's top-10 inputs include Seq and Offset. Of Wang/Fok/Thing's 28 inputs exactly one, Offset, differs between the copies, and a check fitting this project's booster to those 28 inputs (the published-inputs rows) scores, on the binary task, accuracy 0.9599 with Offset and 0.7643 without it. That measures what those columns can do on these rows and does not rerun those papers' models. Wang/Fok/Thing's fall across base stations, from above 98% to 78.23% and 74.28% for the classical CNN, has the same shape here: with the copies in place this booster scores 0.4199 and 0.6059, and with them out 0.9973 and 0.9877.",
     "class_counts": {
       "Benign": 196208,
       "HTTPFlood": 140812,
@@ -3099,7 +3099,7 @@
       "destination": "10.41.150.68",
       "rows_removed": 281529,
       "source": "10.155.15.7",
-      "what_this_means": "The published file holds the same 281,529 flows twice. The first base station's UDP-flood file also holds the traffic of the second base station's attacker towards the victim, labelled Benign; the second base station's file holds those flows labelled UDPFlood. The two copies agree on every column but the labels and the file-position columns, and in the two capture files the 421,471 packets behind them carry identical timestamps, which two separate capture points could not produce. In each attack file exactly one address pair carries the attack label, which is why the second attacker's flows came out Benign in the first file. On these rows no model reading flow statistics can pass 1 - 281,529 / 1,215,890 = 0.7685. The loader keeps the UDPFlood copy, which is what the traffic was, and removes the Benign one; `as_published` repeats the same fit without that removal."
+      "what_this_means": "The published file holds the same 281,529 flows twice. The first base station's UDP-flood file also holds the traffic of the second base station's attacker towards the victim, labelled Benign; the second base station's file holds those flows labelled UDPFlood. The two copies agree on every column but the labels and the file-position columns, and in the two capture files the 421,471 packets behind them carry identical timestamps, which two separate capture points could not produce. In each attack file exactly one address pair carries the attack label, which is why the second attacker's flows came out Benign in the first file. On these rows no model reading flow statistics can pass 1 - 281,529 / 1,215,890 = 0.7685. The loader keeps the UDPFlood copy, which is what the traffic was, and removes the Benign one; the as-published row repeats the same fit without that removal."
     },
     "cross_base_station": {
       "first_file_to_second": {
@@ -3239,7 +3239,7 @@
       "share_of_rows_in_those_vectors": 1e-05,
       "vectors_under_more_than_one_class": 4
     },
-    "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS MADE IN ROUND 86 EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads `IdleTime`, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (`contradictory_copies`). `file_label_counterfactual` and `leak_counterfactual_accuracy` restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. `cross_base_station` trains on one base station and tests on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (`without_ttl_and_hops`).",
+    "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads the IdleTime column, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (the contradictory-copies rows). The two counterfactual rows restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. The cross-base-station rows train on one base station and test on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (the without-TTL-and-hops rows).",
     "git_sha": "c0e4421-dirty",
     "hf_revision": "a400d8522cb997fd27d5c4ee4fb8822fa4244c70",
     "leak_counterfactual_accuracy": 0.999987,
@@ -3261,7 +3261,7 @@
     },
     "macro_f1": 0.997244,
     "majority_baseline": 0.489468,
-    "metric_note": "macro F1 and aggregate accuracy agree here, 0.9972 and 0.9979, and neither is the flattering one. They were far apart until the contradictory copies came out, 0.9275 against 0.7616, because the contradiction fell on the two largest classes. macro F1 stays the headline because the largest class is about 400 times the smallest. Read `per_class_f1` for what the two averages hide: SlowrateDoS is lowest at 0.9873, HTTPFlood is at 0.9934, and ICMPFlood, at 289 test rows, is at 0.9983. A linear model on the numeric columns reaches accuracy 0.9838 and macro F1 0.9691, so most of this is separable by a plane, which is what a corpus where each class came from its own tool against its own service should look like. The random split is the easier test: see `cross_base_station`.",
+    "metric_note": "macro F1 and aggregate accuracy agree here, 0.9972 and 0.9979, and neither is the flattering one. They were far apart until the contradictory copies came out, 0.9275 against 0.7616, because the contradiction fell on the two largest classes. macro F1 stays the headline because the largest class is about 400 times the smallest. Read the per-class F1 rows for what the two averages hide: SlowrateDoS is lowest at 0.9873, HTTPFlood is at 0.9934, and ICMPFlood, at 289 test rows, is at 0.9983. A linear model on the numeric columns reaches accuracy 0.9838 and macro F1 0.9691, so most of this is separable by a plane, which is what a corpus where each class came from its own tool against its own service should look like. The random split is the easier test: see the cross-base-station rows.",
     "n_classes": 9,
     "n_classes_predicted": 9,
     "n_eval": 233591,
@@ -3321,7 +3321,7 @@
         "ceiling_without_offset": 0.76845
       }
     },
-    "sample_size_note": "Trained and scored on 5G-NIDD BTS1_BTS2_fields_preserved.csv with the 281,529 Benign-labelled copies of one attacker's flood removed: 934,361 of its 1,215,890 flows, stratified 75/25 at seed 42, so the test split is 233,591 rows and every class keeps its proportion among the remaining rows. Row for row the file is the same corpus as Combined.csv, which this model used until Round 50; only the column count differs, 113 against 52. No subsampling and no class rebalancing: `ICMPFlood` is 1,155 rows in the corpus and 289 in the test split, which is small but is the real prevalence, and resampling it would report a per-class F1 for a distribution the deployed model never sees. The browser evaluation sample is a different matter and is NOT proportional - see the note in eval_sample.json, which states its per-class floor and why its macro F1 is not this one.",
+    "sample_size_note": "Trained and scored on 5G-NIDD BTS1_BTS2_fields_preserved.csv with the 281,529 Benign-labelled copies of one attacker's flood removed: 934,361 of its 1,215,890 flows, stratified 75/25 at seed 42, so the test split is 233,591 rows and every class keeps its proportion among the remaining rows. Row for row the file is the same corpus as Combined.csv, which an earlier fit of this model used; only the column count differs, 113 against 52. No subsampling and no class rebalancing: ICMPFlood is 1,155 rows in the corpus and 289 in the test split, which is small but is the real prevalence, and resampling it would report a per-class F1 for a distribution the deployed model never sees. The browser evaluation sample is a different matter and is NOT proportional - see the note in eval_sample.json, which states its per-class floor and why its macro F1 is not this one.",
     "single_feature_leak_check": {
       "flagged": [
         {

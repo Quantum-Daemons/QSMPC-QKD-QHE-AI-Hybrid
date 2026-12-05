@@ -80,6 +80,9 @@ export interface RealInput {
    *  transaction of log-amount zero" rather than against a typical one, inflating it relative to
    *  every other feature. The completeness self-check cannot catch this: it holds for ANY baseline. */
   baseline?: number[];
+  /** Where `baseline` is from, when it is not the shipped rows: genomics' mean is over every 1000 Genomes individual, and
+   *  the run called it "over the shipped rows" (the genomics content review of 2026-12-05). */
+  baselineNote?: string;
   /** What each feature IS, in the payload's words, when it says (PP14, Round 86): finance's four are AML-style names
    *  for PaySim quantities (`cross_border` is the TRANSFER/CASH_OUT type; PaySim records no geography). */
   definitions?: Record<string, string>;
@@ -187,6 +190,7 @@ export async function realInput(usecase: string, u: () => number): Promise<RealI
         // no effect allele anywhere", which is not a typical genome and at several of these loci is
         // not present in the sample at all.
         baseline: p.meanDosage,
+        baselineNote: `mean dosage over ${p.meanDosageOver === p.pooledAll.n ? "all " : ""}${p.meanDosageOver.toLocaleString("en-US")} 1000 Genomes individuals`,
       };
     }
     if (usecase === "finance_aml") {
