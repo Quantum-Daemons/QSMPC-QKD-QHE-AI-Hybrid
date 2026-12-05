@@ -1,6 +1,6 @@
 {
   "kind": "logistic-linear-multiclass",
-  "note": "The CKKS-linear student for telecom. What runs under homomorphic encryption is 8 dot products over 7 standardised features - W is 8x7 and b is 8. The ARGMAX IS NOT ENCRYPTED: the client decrypts all 8 class scores and takes the maximum in the clear, because CKKS has no native comparison. That is the standard construction and it is honest in a single-tab demo where the client is the user, but it must not be described as deciding the class under encryption. Distilled from the forest's PROBABILITIES, not its argmax - on 8 classes the argmax discards precisely the minority-class signal that macro F1 is computed from.",
+  "note": "The CKKS-linear student for telecom. What runs under homomorphic encryption is 8 dot products over 7 standardised features - W is 8x7 and b is 8. CKKS has no native comparison, so the page takes the class with a garbled-circuit argmax on additive shares of the masked scores (since 2026-11-23): the key holder decrypts only masked values. Its held-out check decrypts all 8 scores to compare them with plaintext; before 2026-11-23 the single-row inference did the same and took the maximum in the clear. Distilled from the forest's PROBABILITIES, not its argmax - on 8 classes the argmax discards precisely the minority-class signal that macro F1 is computed from.",
   "teacher_key": "telecom_ids.qml",
   "student_key": "telecom_ids.student",
   "n_features": 7,

@@ -339,7 +339,8 @@ def distil_linear_student(teacher, Xtr, ytr, Xte, yte, out: Path, *, seed: int) 
     probability for that class. Weighted cross-entropy over those copies IS cross-entropy against the
     soft target, exactly - no approximation, and it costs n_train x 8 rows, which is nothing here.
 
-    THE ARGMAX IS NOT ENCRYPTED, and the caller must say so. CKKS has no native comparison. What runs
+    THE ARGMAX WAS NOT ENCRYPTED when this was written (the page takes it in a garbled circuit since 2026-11-23,
+    as the weights file's note now says). CKKS has no native comparison. What runs
     under encryption is 8 dot products - 56 weights and 8 biases, 8 slots of a ring of 8192 - and the
     client decrypts all 8 class scores and takes the maximum in the clear. That is the mainstream
     construction (it is what Concrete-ML's deployment model does) and it is honest here because in a
@@ -395,11 +396,12 @@ def distil_linear_student(teacher, Xtr, ytr, Xte, yte, out: Path, *, seed: int) 
         "kind": "logistic-linear-multiclass",
         "note": (
             "The CKKS-linear student for telecom. What runs under homomorphic encryption is 8 dot "
-            "products over 7 standardised features - W is 8x7 and b is 8. The ARGMAX IS NOT "
-            "ENCRYPTED: the client decrypts all 8 class scores and takes the maximum in the clear, "
-            "because CKKS has no native comparison. That is the standard construction and it is "
-            "honest in a single-tab demo where the client is the user, but it must not be described "
-            "as deciding the class under encryption. Distilled from the forest's PROBABILITIES, not "
+            "products over 7 standardised features - W is 8x7 and b is 8. CKKS has no native "
+            "comparison, so the page takes the class with a garbled-circuit argmax on additive shares "
+            "of the masked scores (since 2026-11-23): the key holder decrypts only masked values. Its "
+            "held-out check decrypts all 8 scores to compare them with plaintext; before 2026-11-23 the "
+            "single-row inference did the same and took the maximum in the clear. Distilled from the "
+            "forest's PROBABILITIES, not "
             "its argmax - on 8 classes the argmax discards precisely the minority-class signal that "
             "macro F1 is computed from."),
         "teacher_key": "telecom_ids.qml",

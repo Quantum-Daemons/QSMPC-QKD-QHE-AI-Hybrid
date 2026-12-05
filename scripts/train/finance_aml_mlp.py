@@ -329,7 +329,10 @@ def main() -> int:
         "layers": layers_of(model), "n_parameters": int(n_params), "classes": {"0": "clean", "1": "laundering"},
         "fixtures": {"rows": [[float(v) for v in r] for r in rows_f], "labels": [int(v) for v in y_te[fixture_index]], "logits": [[float(v) for v in r] for r in logits_f], "row_index_in_test_window": [int(v) for v in fixture_index]},
         **fixture_notices(KEY),
-        "note": (f"Trained on labels with class weights, on the fit window; threshold tuned on the validation window and folded into the last bias, so argmax over the two logits is the decision. "
+        # The distillation named, which the note left out while the card described it (the Hub review of 2026-12-05).
+        "note": (("Trained with class weights on the fit window, towards "
+                  f"{1 - args.alpha:g} times the label plus {args.alpha:g} times IBM's Multi-PNA+EU probability for the transaction "
+                  "(generalised distillation)" if distillation else "Trained on labels with class weights on the fit window") + f"; threshold tuned on the validation window and folded into the last bias, so argmax over the two logits is the decision. "
                  f"Fixture rows are from the held-out test window, half of them laundering by construction. Features see transactions up to the end of their batch of {BATCH_WINDOW}, at most {reach} minutes past the transaction, as the Graph Feature Preprocessor paper processes them."),
     }, indent=None, separators=(",", ":")) + "\n")
     (out / "feature_spec.json").write_text(json.dumps({"features": features, "batch_window": BATCH_WINDOW, "batch_reach_minutes": reach, "notes": "The first 32 are the per-account aggregates of finance_aml.py, and the rest are per-transaction window features from finance_aml_fan.py, log-compressed as that file says. The graph scales them itself."}, indent=2) + "\n")

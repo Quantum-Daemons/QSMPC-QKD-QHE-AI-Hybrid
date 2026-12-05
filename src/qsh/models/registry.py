@@ -2026,7 +2026,7 @@ _SPECS: tuple[ModelSpec, ...] = (
             "construction, which reads as poor discrimination rather than an absent output. "
             "Under CKKS the page evaluates the 8 dot products on the encrypted row, masks the scores, and takes the "
             "argmax in a garbled circuit on additive shares of the masked scores (since 2026-11-23; until then all 8 "
-            "scores were decrypted and the argmax taken in the clear, as this model's weights file still says); its "
+            "scores were decrypted and the argmax taken in the clear); its "
             "held-out check on 600 rows decrypts all eight scores to compare them with plaintext. A "
             "linear model's raw scores would let a key holder recover it with about as many queries as it has "
             "parameters per class (Tramer et al., USENIX Security 2016), which the 2PC argmax releases less of. The ONNX "

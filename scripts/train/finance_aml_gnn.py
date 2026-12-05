@@ -321,7 +321,10 @@ def main() -> int:
         "licence": dataset.licence, "licence_url": CDLA_SHARING_1, "attribution": dataset.attribution,
         "modifications": (f"Not the published transaction rows: `fixtures` holds {N_FIXTURES} rows of the held-out temporal test window, the published MLP's fixture rows, half of them laundering. Each is {N_QUERY} features, 2 endpoint statistics vectors and "
                           f"{4 * D} neighbour-slot vectors computed from the transactions by the training scripts, stored as float32, and `neighbourhoods` names each row's accounts by a letter, in order of appearance, with the amount, currency and format of each edge. `logits` is what the network gives them."),
-        "note": (f"Trained on labels with class weights on the fit window; threshold tuned on the validation window and folded into the last bias, so argmax over the two logits is the decision. Neighbours and features see transactions up to the end of their batch of {BATCH_WINDOW}, at most {reach} minutes past the transaction, as the Graph Feature Preprocessor paper processes them."),
+        # The distillation named, which the note left out while the card described it (the Hub review of 2026-12-05).
+        "note": (("Trained with class weights on the fit window, towards "
+                  f"{1 - args.alpha:g} times the label plus {args.alpha:g} times IBM's Multi-PNA+EU probability for the transaction "
+                  "(generalised distillation)" if distillation else "Trained on labels with class weights on the fit window") + f"; threshold tuned on the validation window and folded into the last bias, so argmax over the two logits is the decision. Neighbours and features see transactions up to the end of their batch of {BATCH_WINDOW}, at most {reach} minutes past the transaction, as the Graph Feature Preprocessor paper processes them."),
     }, indent=None, separators=(",", ":")) + "\n")
     train.record_metrics(KEY, record)
     print(f"  {KEY}: F1 {record['minority_class_f1']} (median of seeds {record['median_of_seeds_minority_f1']}), AUPRC {record['auprc']}, AUROC {record['auroc']}, {CompactGnn.relu_count} ReLUs, {n_params} parameters, endpoint scaling {kind}")
