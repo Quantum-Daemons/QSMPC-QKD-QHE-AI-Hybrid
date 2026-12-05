@@ -1101,7 +1101,7 @@
             "opset": null
           },
           "git_sha": "0a5ed44-dirty",
-          "hf_revision": "0c2b78e29978305013d82bd90890bf861d80309f",
+          "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
           "minority_class_f1": 0.6160558464223386,
           "n_features": 114,
           "n_test": 1523504,
@@ -1150,7 +1150,7 @@
           "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gbm",
-        "hf_revision": "0c2b78e29978305013d82bd90890bf861d80309f",
+        "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.gbm",
@@ -1237,7 +1237,7 @@
             "student_flagged": 5497,
             "teacher_flagged": 1117
           },
-          "hf_revision": "82a22ed2dcc72353728c75d05cd70020d40eb31f",
+          "hf_revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff",
           "metric_delta": 0.307281,
           "metric_delta_pp": 30.7281,
           "metric_name": "minority_class_f1",
@@ -1285,7 +1285,7 @@
           "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-ckks-student",
-        "hf_revision": "82a22ed2dcc72353728c75d05cd70020d40eb31f",
+        "hf_revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.student",
@@ -1390,7 +1390,7 @@
             "opset": 17
           },
           "git_sha": "b77996d-dirty",
-          "hf_revision": "ba98949d121ecf26b69fb1b13e3d17ac3a88c0e7",
+          "hf_revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03",
           "max_of_seeds_minority_f1": 0.636814,
           "median_of_seeds_minority_f1": 0.623607,
           "min_of_seeds_minority_f1": 0.594431,
@@ -1530,7 +1530,7 @@
           "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-mlp-large",
-        "hf_revision": "ba98949d121ecf26b69fb1b13e3d17ac3a88c0e7",
+        "hf_revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.mlp_large",
@@ -1631,7 +1631,7 @@
           },
           "endpoint_scaling": "standard",
           "git_sha": "b77996d-dirty",
-          "hf_revision": "b388893500bbd9ca892aea2100e969a88c68a806",
+          "hf_revision": "a2ffd71a5ea792f01ec6959d11dc734f9c1d8180",
           "max_of_seeds_minority_f1": 0.658602,
           "median_of_seeds_minority_f1": 0.651029,
           "min_of_seeds_minority_f1": 0.64177,
@@ -1758,7 +1758,7 @@
           "weights.json": "fc086bd5269fde1db9c677c8fe558d312e61b0907ffe9f5ac355250491f894b3"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn-compact",
-        "hf_revision": "b388893500bbd9ca892aea2100e969a88c68a806",
+        "hf_revision": "a2ffd71a5ea792f01ec6959d11dc734f9c1d8180",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn_compact",
@@ -1907,7 +1907,7 @@
             }
           },
           "git_sha": "d4b41eb-dirty",
-          "hf_revision": "311e1ee0c6c3061982f1ff9e61b6d70d482cfe72",
+          "hf_revision": "15c6e6b95d1ed75e7a54e32bdab43adcedd7cfbe",
           "kept_epoch": 33,
           "logged_test_f1": 0.6751,
           "logged_validation_f1": 0.6208,
@@ -2092,7 +2092,7 @@
           "onnx/model.onnx": "c5bc68963c6deea0ad9ddf4e08f822faaf639eb8071ed47510de0e48840a51cd"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn",
-        "hf_revision": "311e1ee0c6c3061982f1ff9e61b6d70d482cfe72",
+        "hf_revision": "15c6e6b95d1ed75e7a54e32bdab43adcedd7cfbe",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn",
@@ -2316,7 +2316,7 @@
             }
           },
           "git_sha": "d4b41eb-dirty",
-          "hf_revision": "2c3926e11896c8a6cae3731a1002f45b52874e6a",
+          "hf_revision": "ef1239eccc968231da7148d41ff7f51c32eaa68f",
           "kept_epoch": 16,
           "logged_test_f1": 0.5474,
           "logged_validation_f1": 0.6258,
@@ -2727,7 +2727,7 @@
           "onnx/model.onnx": "7afd7339ce9a79e6db38c11dcb46f6c83be0c0e2f9779dd265e414fdddc61afa"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gnn-causal",
-        "hf_revision": "2c3926e11896c8a6cae3731a1002f45b52874e6a",
+        "hf_revision": "ef1239eccc968231da7148d41ff7f51c32eaa68f",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.gnn_causal",
@@ -2896,7 +2896,7 @@
             "opset": 18
           },
           "git_sha": "61b855e-dirty",
-          "hf_revision": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+          "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
           "macro_f1": 0.8249158249158248,
           "n_parameters": 11171266,
           "resolution": 28,
@@ -2963,13 +2963,13 @@
         "eval_sample_reason": null,
         "eval_split": "the official BreastMNIST test split, whole",
         "file_sha256": {
-          "eval_sample.json": "e9eaaef46f473ca632a49a5563ce3d662f1e5383ba45763aacf3cdc242d69e5c",
+          "eval_sample.json": "b65fff0b98c3e55924940af459794f18c5c14286bcf6f2c034725d151cbf4378",
           "feature_spec.json": "5c76de07d5f288193cdb887b802ae52c4a85ed213d466426829412490f95dca1",
           "onnx/model.onnx": "e25b8dc2cba9294e2adfa81358627b2239208a7cf890820a323c6c8447bd169f",
           "onnx/model_int8.onnx": "a1e5b6ce9cef59d06e3d6a48aa99444150523e8e4e00ac661a18348eb77de088"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-resnet18",
-        "hf_revision": "156aa7353495ea1b2c3be5a05580277942fbe73f",
+        "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "medical_fl.resnet18",
@@ -3023,7 +3023,7 @@
             "opset": 18
           },
           "git_sha": "85209a9-dirty",
-          "hf_revision": "0d682eda4fcd794537dbb27faa7e7e0a7acc0624",
+          "hf_revision": "899882e7e1c90b96ef45994bf44f5fc2b4384629",
           "macro_f1": 0.6492063492063492,
           "n_parameters": 23505858,
           "resolution": 28,
@@ -3065,12 +3065,12 @@
         "eval_sample_reason": null,
         "eval_split": "the official BreastMNIST test split, whole, the same rows as medical_fl.resnet18",
         "file_sha256": {
-          "eval_sample.json": "429a145f676138693a6c4e313fed3ea5254828d3e93512bf86f0b4c16f6f9d99",
+          "eval_sample.json": "c86b992d3e94f68656aacd7f3e80b7481b3078ef530dd3a1b54b0992915e25c5",
           "feature_spec.json": "5c76de07d5f288193cdb887b802ae52c4a85ed213d466426829412490f95dca1",
           "onnx/model.onnx": "44f10daaf4d24b8ed1130da25f5e033471bb35307328b91fdb99817907dab5bb"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-resnet50",
-        "hf_revision": "0d682eda4fcd794537dbb27faa7e7e0a7acc0624",
+        "hf_revision": "899882e7e1c90b96ef45994bf44f5fc2b4384629",
         "hf_revision_stale": null,
         "int8_withheld_reason": "int8 built and measured, then withheld: confident agreement 0.9865 is below the 0.99 gate (0.9615 over all fixtures). Serving fp32 only.",
         "key": "medical_fl.resnet50",
@@ -3673,7 +3673,7 @@
           },
           "features_int8_head_auroc": 0.8062589191862829,
           "git_sha": "e81d17b-dirty",
-          "hf_revision": "37d70fef56831c06fe81e1b06f415ec36744f717",
+          "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
           "int8_decisions_differing_at_operating_point": 134,
           "n_parameters": 11170753,
           "n_test_images": 25589,
@@ -3766,7 +3766,7 @@
           "onnx/model_int8.onnx": "b20dad2c613facdda1b4b43c8e0115470c5ade6bc12f4d6dba531b2dc99b452e"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-cxr14-fedavg-resnet18",
-        "hf_revision": "37d70fef56831c06fe81e1b06f415ec36744f717",
+        "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "medical_fl.cxr_fedavg",

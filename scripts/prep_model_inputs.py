@@ -508,13 +508,17 @@ def build_medical(rng: np.random.Generator) -> dict:
     pred = sess.run(None, {sess.get_inputs()[0].name: x})[0].argmax(1)
 
     return {
+        # The near-duplicates counted (docs/measurements/breastmnist-near-duplicates-2026-11-30.json), and a sentence for
+        # the last clause, which was a fragment ("Unlike the Wisconsin WDBC sample ..., which is a different corpus.").
+        # The medical content review of 2026-12-05; re-uploaded on the owner's approval of that day.
         "provenance": _breastmnist_provenance(
             "Real MedMNIST v2 BreastMNIST ultrasound images: the official test split, all 156, which "
-            "the BreastMNIST models here are evaluated on and never trained on, with one known "
-            "exception measured on the npz: test-split image 76 is a pixel-exact duplicate of "
-            "training image 115 under the opposite label.") + (
-            " Unlike the Wisconsin WDBC sample this page uses for the FHE/MPC pipeline, which is a "
-            "different corpus."),
+            "the BreastMNIST models here are evaluated on and never trained on. Test-split image 76 is a "
+            "pixel-exact duplicate of training image 115 under the opposite label, and 52 of the 156 have "
+            "a near-duplicate (Pearson r at least 0.98 at 28 x 28) among the 546 training and 78 "
+            "validation images, 48 among the training images alone "
+            "(docs/measurements/breastmnist-near-duplicates-2026-11-30.json).") + (
+            " The Wisconsin WDBC sample this page uses for the FHE/MPC pipeline is a different corpus."),
         "input": {
             "shape": [1, 1, 28, 28], "dtype": "float32",
             # Applied by the browser verbatim. Omitting the second step scores 0.4615 instead of
