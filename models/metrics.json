@@ -1839,7 +1839,7 @@
       "opset": 18
     },
     "git_sha": "85209a9-dirty",
-    "hf_revision": "bc3b58801b9490a6504a73db09ce58941692734a",
+    "hf_revision": "dd8f28d4306466b30524848dd5fa3713a0256a59",
     "macro_f1": 0.6492063492063492,
     "n_parameters": 23505858,
     "resolution": 28,

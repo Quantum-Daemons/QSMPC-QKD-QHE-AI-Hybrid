@@ -1468,7 +1468,9 @@ _SPECS: tuple[ModelSpec, ...] = (
             "ImageNet-pretrained (AlexNet, VGG16, DenseNet-121, EfficientNet-B4 in MedMNIST+) are "
             "deliberately absent: this project dropped ImageNet weights over redistribution terms, "
             "so their published numbers are not comparable to a from-scratch run. No student is "
-            "distilled from this model: the page's three encrypted BreastMNIST models learn from the ResNet-18 "
+            "distilled from this model: the page's three encrypted BreastMNIST models, the CKKS-evaluable CNN student "
+            "(medical_fl.student), the fully encrypted square-activation student (medical_fl.square_student) and the "
+            "encoder with an encrypted square head (medical_fl.encoder_square_head), learn from the ResNet-18 "
             "(medical_fl.resnet18). MedMNIST states that its dataset is NOT intended for clinical "
             "use, and neither is this model."
         ),
