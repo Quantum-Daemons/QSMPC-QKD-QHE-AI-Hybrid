@@ -1,6 +1,6 @@
 {
  "model": "satellite_comms.telemanom",
- "hf_revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44",
+ "hf_revision": "a343c59c64b6a57f415c80515850c7b26a5e1d46",
  "series": {
   "grid": "30 s, zero-order hold",
   "test_range": [

@@ -62,23 +62,23 @@
    "medical_fl.student": {
     "accuracy": 0.769231,
     "graph": "model.onnx",
-    "eval_sample_sha256": "3ede61f812699634845ce0496542f91a39823b16ef086d8d03347e471dbda5e1",
+    "eval_sample_sha256": "26044a21bf460e68ad665be7bc47fff32f1c34ff2df46c9189506a3143c27077",
     "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-student",
-    "hf_revision": "1de47e045918bdff706943a9d2ee26db788c48b9"
+    "hf_revision": "7c8004949f79f3e6351db985a992449e05a8b04f"
    },
    "medical_fl.square_student": {
     "accuracy": 0.705128,
     "graph": "model.onnx",
     "eval_sample_sha256": "c39992bbd44d8f4e3504fd12de70279e9a5d59efdf174412edde320ef9a9fbc6",
     "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-square-student",
-    "hf_revision": "04189759cef06ab9f159b26b45c05122ab54a699"
+    "hf_revision": "12dce183780ef66843054a8cef75a5c3bfa86273"
    },
    "medical_fl.encoder_square_head": {
     "accuracy": 0.865385,
     "graph": "model.onnx",
     "eval_sample_sha256": "5b64963deb04d9a261caa14edf352700582a6e9b157ae3d0716e1e0e5e17d0e8",
     "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-encoder-square-head",
-    "hf_revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b"
+    "hf_revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc"
    }
   }
  },

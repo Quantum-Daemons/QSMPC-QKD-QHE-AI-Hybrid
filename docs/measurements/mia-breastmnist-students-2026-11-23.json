@@ -4,7 +4,7 @@
  "data": "MedMNIST v2 BreastMNIST at 28 px, train and test splits (CC BY 4.0 as MedMNIST states it; the BUSI authors publish no licence; DATA_LICENSES.md), downsampled to 14 px as the students see them; the val split selects each student's epoch, as in training",
  "teacher": {
   "key": "medical_fl.resnet18",
-  "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
+  "hf_revision": "9d917264cdaebaba23ebdcff31b9828f87843173",
   "sha256": "e25b8dc2cba9294e2adfa81358627b2239208a7cf890820a323c6c8447bd169f",
   "held_fixed": "every shadow student is distilled from the published teacher, which was trained on the train split, so membership in the teacher's training set is not audited here",
   "hf_revision_moved": [
@@ -13,6 +13,13 @@
     "card_republished_on": "2026-12-05",
     "pin_moved_on": "2026-12-05",
     "why": "a README-only republish of the card after #10 merged (the card as the registry writes it after batches 29 and 30), and the evaluation sample's provenance corrected; every file this measurement reads (onnx/model.onnx) has the same SHA-256 at both revisions, and README.md and eval_sample.json differ, the sample in its provenance text alone, read from the Hub's file listing"
+   },
+   {
+    "from": "1f053080cdb3e09225fdc15938204b67c2b3b204",
+    "card_republished_on": "2026-12-05",
+    "sample_republished_on": "2026-12-05",
+    "pin_moved_on": "2026-12-05",
+    "why": "a README-only republish of the card and a re-upload of the evaluation sample with its texts corrected after the Hub review of 2026-12-05 (the card as the registry writes it after batch 33); read from the Hub's file listing, every pinned file but README.md and eval_sample.json has the same SHA-256 at both revisions, and the sample differs in its texts alone (its samples, labels and expected figures are equal)"
    }
   ]
  },

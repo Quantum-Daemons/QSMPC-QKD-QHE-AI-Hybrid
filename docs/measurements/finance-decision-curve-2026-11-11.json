@@ -11,9 +11,9 @@
  },
  "inputs": {
   "model_key": "finance_aml.gbm",
-  "hf_revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8",
+  "hf_revision": "f8ed92aa587c087be1c0ec01e5e4c6f10fcdd3aa",
   "graph_sha256": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5",
-  "eval_sample_git_blob": "6f63137d729287e2dd64c03b46c0685b5ed00773",
+  "eval_sample_git_blob": "620e547ad6891b660df74f1494127dea6a666b75",
   "calibration": {
    "method": "platt",
    "a": -0.650727139917704,
@@ -78,6 +78,13 @@
     "sample_republished_on": "2026-12-05",
     "pin_moved_on": "2026-12-05",
     "why": "the evaluation sample re-uploaded after #11 merged with its provenance text corrected (a stale last sentence on the page's PaySim sample removed); read from the Hub's file listing, onnx/model.onnx, which this measurement reads, has the same SHA-256 at both revisions, and eval_sample.json, which it also reads, is the only file that differs, in its provenance text alone (its samples, labels and expected figures are equal), so the figures stand"
+   },
+   {
+    "from": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8",
+    "card_republished_on": "2026-12-05",
+    "sample_republished_on": "2026-12-05",
+    "pin_moved_on": "2026-12-05",
+    "why": "a README-only republish of the card and a re-upload of the evaluation sample with its texts corrected after the Hub review of 2026-12-05 (the card as the registry writes it after batch 33); read from the Hub's file listing, every pinned file but README.md and eval_sample.json has the same SHA-256 at both revisions, and the sample differs in its texts alone (its samples, labels and expected figures are equal), so the figures stand"
    }
   ],
   "eval_sample_git_blob_moved": [
@@ -85,6 +92,11 @@
     "from": "123ddba9d5fae5bcdb9992ee43caf54418abafae",
     "on": "2026-12-05",
     "why": "the sample re-uploaded with its provenance text corrected; its samples, labels and expected figures are equal to the file this curve was measured on, so the figures stand"
+   },
+   {
+    "from": "6f63137d729287e2dd64c03b46c0685b5ed00773",
+    "on": "2026-12-05",
+    "why": "the sample re-uploaded with its texts corrected after the Hub review of 2026-12-05; its samples, labels and expected figures are equal to the file this curve was measured on, so the figures stand"
    }
   ]
  },
