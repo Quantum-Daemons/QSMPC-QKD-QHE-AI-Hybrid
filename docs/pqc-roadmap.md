@@ -251,8 +251,34 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
   owners, operators and vendors to accelerate the transition with six actions, from an inventory of where
   cryptography is used to containing what cannot yet be remediated, in line with EO 14412. Advice; it binds no one.
 
+- **2026-11-25** - **EU: [COM(2026) 965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM:2026:965:FIN)**, the
+  Commission's proposal for a Quantum Act (procedure 2026/0365(COD)). Its Art. 21 would have NIS2 public-administration
+  entities award contracts, in procurements from six months after the act enters into force, only for products and
+  services that support post-quantum cryptography and crypto-agility, with technical requirements set by implementing
+  acts that take account of the ECCG's Agreed Cryptographic Mechanisms. A proposal binds no one. Read 2026-12-06.
+- **2026-12-03** - **EU: the ECCG's [Agreed Cryptographic Mechanisms v3](https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en)**
+  (EUCC guidelines, published by ENISA), recommendations for ICT products submitted to EUCC certification. It recommends
+  ML-KEM, FrodoKEM, ML-DSA, SLH-DSA, LMS and XMSS. Its Note 62 says lattice-based KEMs shall be combined with a classical
+  mechanism, Note 52 that ML-DSA should be, and Note 63 recommends the highest possible ML-KEM parameter set, ML-KEM-1024
+  or ML-KEM-768; hash-based signatures may stand alone. Read 2026-12-06.
+- **after 2030** - **Australia: ASD's [Information Security Manual](https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography)**
+  (December 2026). DH, ECDH, ECDSA and RSA (ISM-0472, 0474, 0475 and 0476, for projected advances in quantum computing)
+  and ML-KEM-768 and ML-DSA-65 (ISM-1995 and 1991, for interoperability and maintainability) will not be approved beyond
+  2030, nor SHA-224 and SHA-256 (ISM-1766), AES-128 and AES-192 (ISM-1769) or HMAC-SHA256 (ISM-1772). Each of these
+  controls reads "Updated: Dec-24", so they date from the December 2024 edition. Guidance for systems assessed against
+  the ISM, not law. Read 2026-12-06.
+- **2027-12-31 / 2030-12-31 / 2034-12-31** - **Singapore: MAS
+  [consultation paper P019-2026](https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf)**
+  (November 2026), a proposed circular of supervisory expectations for financial institutions, which MAS says would not
+  impose legally binding obligations: a quantum-safe migration plan by 2027-12-31 (critical information infrastructure
+  owners, domestic systemically important banks and NETS to submit theirs to MAS by 2027-06-30), critical systems
+  migrated by 2030-12-31 (critical information infrastructure by 2029-12-31), and all remaining systems by 2034-12-31.
+  Read 2026-12-06.
+
 The regulatory clock on the Value page carries each of these as a row with whom it binds (`web/src/lib/regulatoryClock.ts`,
-RG30; `tests/test_r86_regulatory_clock_rg30.py`).
+RG30 and RG31; `tests/test_r86_regulatory_clock_rg30.py` and `tests/test_r86_regulatory_clock_rg31.py`). The CBOM panel
+on the Validations page notes the ISM's and ACM v3's reading of this application's own ML-KEM-768 and ML-DSA-65 beside
+its IR 8547 table.
 
 ## Algorithm backups worth tracking
 

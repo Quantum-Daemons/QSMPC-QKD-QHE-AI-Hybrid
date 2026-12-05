@@ -8,6 +8,7 @@ import { downloadCSV, downloadText } from "../lib/export";
 import { IR8547, localIsoDate, type Standing } from "../lib/ir8547";
 import { reportCounts, reportCsvRows, reportMarkdown, reportRows, sha256Hex, type CbomDoc } from "../lib/cbomReport";
 import { checkCbom, SCHEMA_CHECK, type SchemaCheck } from "../lib/cbomSchemaCheck";
+import { SOURCES } from "../lib/regulatoryClock";
 
 const URL_ = `${import.meta.env.BASE_URL}cbom/qsh.cdx.json`;
 const FILE = "qsh.cdx.json";
@@ -74,6 +75,15 @@ export default function CbomPanel() {
       <p>
         Each asset with the table or section of <a href={IR8547.url} target="_blank" rel="noreferrer">NIST IR 8547</a> (final, October 2026) it rests on, read on {IR8547.read}, and
         what IR 8547 says of it on the date below. This is a classification by IR 8547&apos;s tables, not a certification. An asset IR 8547 does not name is outside its tables, with what it is.
+      </p>
+      <p className="small" data-testid="cbom-other-schedules">
+        Other schedules read some of these assets differently; the table reads IR 8547 alone (RG31, read on 2026-12-06).
+        Australia&apos;s <a href={SOURCES.asdIsm.url} target="_blank" rel="noopener noreferrer">Information Security Manual</a> (December 2026) will not approve
+        ML-KEM-768 or ML-DSA-65 beyond 2030 (ISM-1995 and ISM-1991, for interoperability and maintainability), and they are this application&apos;s defaults
+        (ML-KEM-1024 and ML-DSA-87 can be selected); nor DH, ECDH, ECDSA and RSA, or SHA-256 and HMAC-SHA256. Those two controls date from its December 2024 edition.
+        The ECCG&apos;s <a href={SOURCES.eccgAcm.url} target="_blank" rel="noopener noreferrer">Agreed Cryptographic Mechanisms v3</a> (3 December 2026, EUCC
+        guidelines) recommends the highest ML-KEM parameter set possible and says lattice-based KEMs shall be combined with a classical mechanism, as every
+        ML-KEM session here is, with X25519. The regulatory clock on the Value page dates both; neither is a finding about this code.
       </p>
       <div className="btn-row" style={{ alignItems: "center", flexWrap: "wrap" }}>
         <label className="small" htmlFor="cbom-date">Standing on</label>

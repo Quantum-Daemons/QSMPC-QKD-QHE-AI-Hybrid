@@ -5,11 +5,34 @@ import { CLOCK, type Firmness, type Lane } from "../lib/regulatoryClock";
  * without who it binds and how firm it is. Colour carries firmness and the table repeats it in words,
  * so nothing depends on colour alone.
  */
-const LANES: Lane[] = ["NIST", "US federal", "US NSS", "EU", "UK", "Canada", "Japan", "G7", "Companies"];
+const LANES: Lane[] = ["NIST", "US federal", "US NSS", "EU", "UK", "Canada", "Australia", "Japan", "Singapore", "G7", "Companies"];
 const T0 = 2024, T1 = 2036.6, X0 = 120, X1 = 950;
 const x = (t: number) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
-const LANE_GAP = 54;   // labels alternate above/below; 40 stacked neighbouring lanes' labels
+const LANE_GAP = 70;   // two label tiers above and two below, 15 apart (a label's box is about 14 tall in Noto); 54 had room for one each
 const laneY = (l: Lane) => 34 + LANES.indexOf(l) * LANE_GAP;
+/** Label baselines relative to the lane: above, below, then a second tier above and below. RG31 (2026-12-06) put three EU
+ *  labels within ten units of each other at the end of 2026 (the Quantum Act proposal, ACM v3 and the EU's first steps),
+ *  which the old alternation drew on top of one another. */
+const TIERS = [-9, 17, -24, 32] as const;
+/** Width estimate at fontSize 10, wide enough for DejaVu Sans, the font CI and many Linux readers get. */
+const CHAR_W = 6.1;
+
+/** Each label's tier: the lane's alternation (above, below, above...) when that tier is free at the label's span, else the
+ *  other side, else the second tier on that side, else the other second tier; a label that fits nowhere keeps its
+ *  alternation. Rows are placed in table order, so a new row never moves an earlier row's label. */
+function labelTiers(rows: readonly { lane: Lane; t: number; short: string }[]): number[] {
+  const placed: Partial<Record<Lane, { tier: number; x0: number; x1: number }[]>> = {};
+  return rows.map((r) => {
+    const half = (r.short.length * CHAR_W) / 2 + 3;
+    const x0 = x(r.t) - half, x1 = x(r.t) + half;
+    const lane = (placed[r.lane] ??= []);
+    const order = lane.length % 2 === 0 ? [0, 1, 2, 3] : [1, 0, 3, 2];
+    const tier = order.find((t) => lane.every((p) => p.tier !== t || p.x1 < x0 || p.x0 > x1)) ?? order[0];
+    lane.push({ tier, x0, x1 });
+    return TIERS[tier];
+  });
+}
+const LABEL_DY = labelTiers(CLOCK);
 const AXIS_Y = laneY("Companies") + 34;
 
 /** A halo: the label's outline painted first, in the panel's colour, under its fill. The dashed
@@ -27,8 +50,6 @@ const COLOR: Record<Firmness, string> = {
 export default function RegulatoryClock() {
   const now = new Date();
   const tNow = now.getFullYear() + now.getMonth() / 12 + (now.getDate() - 1) / 365;
-  // Alternate labels above/below within a lane, so neighbours a few months apart do not collide.
-  const seen: Record<string, number> = {};
   return (
     <div>
       <figure className="chart-figure" style={{ margin: 0 }}>
@@ -55,15 +76,11 @@ export default function RegulatoryClock() {
             </g>
           )}
           {/* Labels first, then the markers over them, so a label's halo cannot clip a marker. */}
-          {CLOCK.map((r, i) => {
-            const k = r.lane;
-            const n = (seen[k] = (seen[k] ?? -1) + 1);
-            const above = n % 2 === 0;
-            return (
-              <text key={`l${i}`} x={x(r.t)} y={laneY(k) + (above ? -9 : 17)} fontSize={10} textAnchor="middle"
-                fill={COLOR[r.firmness]} style={HALO}>{r.short}</text>
-            );
-          })}
+          {/* Each label on its lane's tier (labelTiers): above and below in turn, moved to a free tier when it would overlap. */}
+          {CLOCK.map((r, i) => (
+            <text key={`l${i}`} x={x(r.t)} y={laneY(r.lane) + LABEL_DY[i]} fontSize={10} textAnchor="middle"
+              fill={COLOR[r.firmness]} style={HALO}>{r.short}</text>
+          ))}
           {CLOCK.map((r, i) => {
             const hollow = r.firmness === "draft" || r.firmness === "deferred" || r.firmness === "target" || r.firmness === "announced"
               || r.firmness === "advice";
