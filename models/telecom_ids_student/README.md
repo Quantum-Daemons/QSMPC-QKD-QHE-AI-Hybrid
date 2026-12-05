@@ -16,7 +16,7 @@ multinomial logistic regression, 8x7 + 8, distilled from the forest on soft targ
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is the **encrypted-tier** model for the `telecom_ids` use case: a
+This is an **encrypted-tier** model for the `telecom_ids` use case: a
 distilled student small enough to evaluate under CKKS. Whether the public demo
 encrypts THIS model differs by use case; the notes below say what actually runs.
 It is not the plaintext teacher, and its numbers should be read against that
@@ -50,7 +50,7 @@ teacher was measured offline, in plaintext.
 
 ## Notes and limitations
 
-Distilled from the random forest published as telecom_ids.qml, from its PROBABILITIES, not its argmax: on 8 classes the argmax discards exactly the minority-class signal macro F1 is computed from, and hard-label distillation is a defect this project has already made once. Read n_classes_predicted before macro_f1 - a linear student that stops emitting a class scores 0 on it by construction, which reads as poor discrimination rather than an absent output. Under CKKS the page evaluates the 8 dot products on the encrypted row, masks the scores, and takes the argmax in a garbled circuit on additive shares of the masked scores (since 2026-11-23; until then all 8 scores were decrypted and the argmax taken in the clear, as this model's weights file still says). A linear model's raw scores would let a key holder recover it with about as many queries as it has parameters per class (Tramer et al., USENIX Security 2016), which the 2PC argmax releases less of. The ONNX graph is built from weights.json (qsh.models.linear_onnx), not refitted, so the page's plaintext re-score and its encrypted tier evaluate the same model.
+Distilled from the random forest published as telecom_ids.qml, from its PROBABILITIES, not its argmax: on 8 classes the argmax discards exactly the minority-class signal macro F1 is computed from, and hard-label distillation is a defect this project has already made once. Read n_classes_predicted before macro_f1 - a linear student that stops emitting a class scores 0 on it by construction, which reads as poor discrimination rather than an absent output. Under CKKS the page evaluates the 8 dot products on the encrypted row, masks the scores, and takes the argmax in a garbled circuit on additive shares of the masked scores (since 2026-11-23; until then all 8 scores were decrypted and the argmax taken in the clear, as this model's weights file still says); its held-out check on 600 rows decrypts all eight scores to compare them with plaintext. A linear model's raw scores would let a key holder recover it with about as many queries as it has parameters per class (Tramer et al., USENIX Security 2016), which the 2PC argmax releases less of. The ONNX graph is built from weights.json (qsh.models.linear_onnx), not refitted, so the page's plaintext re-score and its encrypted tier evaluate the same model.
 
 ## Honest scope
 

@@ -18,7 +18,7 @@ ResNet-18 @224px, 1-channel stem, one logit, trained from random initialisation
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is the **plaintext** model for the `medical_fl` use case, and its page also runs it split: the
+This is a **plaintext** model for the `medical_fl` use case, and its page also runs it split: the
 network up to its 512 pooled features in the clear on the data owner's side (the visitor's tab), and
 its own last layer under CKKS on those features, encrypted. Nothing else of it is evaluated under
 encryption; what each use case encrypts, if anything, is stated in the notes below.
@@ -55,7 +55,7 @@ encryption; what each use case encrypts, if anything, is stated in the notes bel
 
 ## Calibration map
 
-The demo page shows this model's logits and its decision, not a probability, and reads no score through this map. It states what the score would mean as a risk, for a reader who needs one. Fitted on the four hospitals' validation images and scored on the official test split.
+The demo page reads no score through this map: it shows this model's logits and its decision, and where it prints a probability, that is the logit's uncalibrated sigmoid against the operating threshold, not a risk. The map states what the score would mean as a risk, for a reader who needs one. Fitted on the four hospitals' validation images and scored on the official test split.
 
 $$p = \frac{1}{1 + \exp\!\big(a\,\operatorname{logit}\big(\operatorname{clip}(q,\ \varepsilon,\ 1-\varepsilon)\big) + b\big)}$$
 
@@ -85,7 +85,7 @@ Raw is the sigmoid of z, from a network trained with an unweighted cross-entropy
 - **Source**: https://nihcc.app.box.com/v/ChestXray-NIHCC (licence read 2026-11-14)
 - **Attribution (NIH ChestX-ray14 terms; no restrictions on use, attribution requested)**: NIH Clinical Center, ChestX-ray14, https://nihcc.app.box.com/v/ChestXray-NIHCC. Wang X, Peng Y, Lu L, Lu Z, Bagheri M, Summers RM. ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases. CVPR 2017. The data is provided by the NIH Clinical Center.
 
-112,120 frontal chest radiographs of 30,805 patients from the NIH Clinical Center, as 1024 px PNGs, with 14 findings mined from the radiology reports by natural-language processing (Wang et al., CVPR 2017). NIH's FAQ, question 4, read in the Box viewer on 2026-11-14: the usage of the data set is unrestricted, and a link to the download site, an acknowledgement of the NIH Clinical Center and a citation of the CVPR 2017 paper are asked; the README asks for the citation. The optional MAPLEZ labels in the same folder are CC BY-NC 4.0 and are not used. LABELS: mined from the reports, not read from the images; a radiologist re-reading 50 images per finding put Effusion's positive predictive value at 70 to 74% (Oakden-Rayner, Academic Radiology 27:106, 2020). DUPLICATES: 25 groups of pixel-identical images, three of them across the official split, among them the ten pairs NIH's change log of 2026-10-09 lists; training drops 26 images. VIEW: AP films, typically taken at the bedside, carry more effusion than PA films, and the test split more than train_val (AP 20.0% and PA 15.8% against 12.6% and 8.6%).
+112,120 frontal chest radiographs of 30,805 patients from the NIH Clinical Center, as 1024 px PNGs, with 14 findings mined from the radiology reports by natural-language processing (Wang et al., CVPR 2017). NIH's FAQ, question 4, read in the Box viewer on 2026-11-14: the usage of the data set is unrestricted, and a link to the download site, an acknowledgement of the NIH Clinical Center and a citation of the CVPR 2017 paper are asked; the README asks for the citation. The optional MAPLEZ labels in the same folder are CC BY-NC 4.0 and are not used. LABELS: mined from the reports, not read from the images; a radiologist re-reading 50 images per finding put Effusion's positive predictive value at 70 to 74% (Oakden-Rayner, Academic Radiology 27:106, 2020). DUPLICATES: 25 groups of pixel-identical images, three of them across the official split, among them the ten pairs NIH's change log of 2026-10-09 lists; training drops 26 images, 19 from train_val and 7 from the test list, so the test figures are on 25,589 of its 25,596 images. VIEW: AP films, typically taken at the bedside, carry more effusion than PA films, and the test split more than train_val (AP 20.0% and PA 15.8% against 12.6% and 8.6%).
 
 ## Notes and limitations
 

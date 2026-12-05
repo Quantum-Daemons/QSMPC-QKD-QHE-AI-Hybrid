@@ -16,7 +16,7 @@ logistic regression over the quadratic expansion (209 terms) of the 18 published
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is the **encrypted-tier** model for the `satellite_comms` use case: a
+This is an **encrypted-tier** model for the `satellite_comms` use case: a
 distilled student small enough to evaluate under CKKS. Whether the public demo
 encrypts THIS model differs by use case; the notes below say what actually runs.
 It is not the plaintext teacher, and its numbers should be read against that

@@ -274,7 +274,7 @@ def main() -> int:
                           "transactions later than the one scored." if a.protocol == "ibm" else
                           "Neighbours only from the scored transaction's batch or earlier ones, in time order, a batch being "
                           f"2,048 rows split where it spans more than {reach // 60} minutes: nothing read lies past the "
-                          "horizon this page's own models give a transaction, the end of its batch of 2,048 and at most "
+                          "horizon the demo page's own models give a transaction, the end of its batch of 2,048 and at most "
                           f"{reach // 60} minutes after it."),
         **({"split": split} if split else {}),
         "inputs": {"x": x.numpy().ravel().tolist(), "x_shape": list(x.shape),
@@ -311,8 +311,9 @@ def main() -> int:
                "by the fit window's statistics" + TIME_NOTE[time_input])
             + ", stored as float32."),
         "time_input": time_input,
-        "attribution": ("IBM, Transactions for Anti Money Laundering (AML), HI-Small (Altman et al., NeurIPS 2023 Datasets "
-                        "and Benchmarks); model: IBM/Multi-GNN (Egressy et al., AAAI 2024), Apache-2.0"),
+        # The card's dataset credit, then the model's (the Hub review of 2026-12-05: the two credits differed).
+        "attribution": (registry.get({"ibm": "finance_aml.gnn", "causal": "finance_aml.gnn_causal"}[a.protocol]).dataset.attribution
+                        + " Model: IBM/Multi-GNN (Egressy et al., AAAI 2024), Apache-2.0."),
         "sample_seed": SAMPLE_SEED,
     }
     (out / "eval_sample.json").write_text(json.dumps(sample, separators=(",", ":")) + "\n")

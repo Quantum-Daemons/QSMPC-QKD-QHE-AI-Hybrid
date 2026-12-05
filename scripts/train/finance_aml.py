@@ -666,7 +666,9 @@ def main() -> int:
     train.record_metrics("finance_aml.gbm", {
         **teacher_metrics,
         "dataset": spec.dataset.name,
-        "n_train": int(len(tr)), "n_test": int(len(te)),
+        # The booster is fitted on the fit window; validation is watched, not fitted (the Hub review of 2026-12-05: this
+        # recorded the fit and validation windows together as n_train).
+        "n_train": int(len(fit)), "n_val": int(len(val)), "n_test": int(len(te)),
         "positive_rate": round(float(n_pos / len(df)), 8),
         "split": "temporal, inductive",
         "n_features": len(feature_names), "batch_reach_minutes": reach,
@@ -700,12 +702,13 @@ def _est(student):
 
 
 _STUDENT_ARGUMENT = (r"the student's P(laundering), $q = \sigma(w^\top z + c)$, where $w^\top z + c$ is the "
-                     "decision logit the encrypted path decrypts, $z$ the z-scored features and $c$ the student's "
+                     "decision logit the page's encrypted path decrypted until 2026-11-25, $z$ the z-scored features and "
+                     "$c$ the student's "
                      "intercept (`b` in its weights file). The tuned threshold is folded into $c$, so the operating "
                      "point is $q = 0.5$, a logit of 0")
 _STUDENT_RAW_IS = ("the student's own probability, sigmoid of the decision logit. The folded threshold puts 0.5 at the "
                    "operating point, so it is not a risk.")
-_STUDENT_WHY_TAIL = ("and it is the teacher's method, so the page's two decision curves differ by the "
+_STUDENT_WHY_TAIL = ("and it is the teacher's method, so the page's decision curves differ by the "
                      "model and not by the map. scripts/measure_decision_curve.py records the student's window curve under both "
                      "maps.")
 

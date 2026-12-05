@@ -12,11 +12,11 @@ tags:
 
 # Graph-feature gradient boosting
 
-per-account and structural graph features computed by this project (not IBM's Graph Feature Preprocessor) + XGBoost
+114 inputs computed by this project (not IBM's Graph Feature Preprocessor): per-account and structural graph features, per-transaction window features and pair counts + XGBoost
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is the **plaintext** model for the `finance_aml` use case. No code path
+This is a **plaintext** model for the `finance_aml` use case. No code path
 evaluates this model under encryption; what each use case encrypts, if anything,
 is stated in the notes below.
 
@@ -33,7 +33,8 @@ is stated in the notes below.
 | `minority_class_f1` | 0.6160558464223386 |
 | `n_features` | 114 |
 | `n_test` | 1523504 |
-| `n_train` | 3554841 |
+| `n_train` | 2843872 |
+| `n_val` | 710969 |
 | `positive_rate` | 0.00101943 |
 | `wall_clock_s` | 557.4 |
 
@@ -41,7 +42,7 @@ is stated in the notes below.
 
 - **Target metric**: minority-class F1 (laundering)
 - **Baseline to beat**: 0.6323 - GFP+XGBoost, IBM AMLworld HI-Small, NeurIPS 2023 D&B (63.23 +/- 0.17). Same metric and corpus, different protocol: that figure uses a 60/20/20 split by transaction order and IBM's Graph Feature Preprocessor updated over the test window in batches of 128 transactions, where the GFP paper reports 64.77 +/- 0.47 at the batches of 2,048 this project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the last 30 percent of transactions (fit 56, validation 14) with its own graph features, whose structural block is fitted on the training window.
-- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
+- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
 - **Companion metric shown alongside**: `auprc` - reported together because the aggregate figure can look healthy while the class that matters is not.
 
 ### Gap to the published baseline
@@ -84,7 +85,7 @@ Why Platt and not isotonic: Measured in the run that wrote this record, on the t
 
 ## Notes and limitations
 
-The browser-tier finance model: it scores one feature row per transaction with no message passing at scoring time. That row is not stateless - its per-account and structural features are computed from the account's earlier transactions - so a deployment needs that history to score a new transaction. It is not evaluated under encryption: since 2026-11-25 the public page encrypts its AMLworld square network, trained on the labels rather than distilled, on the 8,192 test-window rows of this model's sample and on one of them for its one-row CKKS step; until then it encrypted finance_aml.student, distilled from this model, on those rows, and a four-feature PaySim surrogate for the one-row step.
+The browser-tier finance model: it scores one feature row per transaction with no message passing at scoring time. That row is not stateless - its per-account and structural features are computed from the account's earlier transactions - so a deployment needs that history to score a new transaction. It is not evaluated under encryption: since 2026-11-25 the public page encrypts its AMLworld square network, trained on the labels rather than distilled, on the 8,192 test-window rows of this model's sample and on one of them for its one-row CKKS step; until then it encrypted the CKKS-linear student distilled from this model (finance_aml.student) on those rows, and a four-feature PaySim surrogate for the one-row step.
 
 ## Honest scope
 

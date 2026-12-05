@@ -216,7 +216,7 @@ def main() -> int:
     if causal:
         record["time_input_selection"] = {
             "rule": ("the time input whose five seeds have the best mean logged validation F1, then the seed with the best "
-                     "logged validation F1 among its five (the owner's choice of 2026-11-16)"),
+                     "logged validation F1 among its five (chosen on 2026-11-16)"),
             "mean_logged_validation_f1": means}
         record["other_time_inputs"] = {m: {"time_input_note": TIME_TEXT[m], "five_seeds": summary(rows, causal), "seeds": rows}
                                        for m, rows in others.items()}
@@ -225,8 +225,8 @@ def main() -> int:
             rows = runs(a.work, a.model, run("absolute"), abs_seeds, causal)
             record["absolute_time_input"] = {
                 "time_input_note": TIME_TEXT["absolute"],
-                "why_stopped": ("stopped after these seeds, its test inputs lying outside every value training saw (the owner's "
-                                "choice of 2026-11-16)"),
+                "why_stopped": ("stopped after these seeds, its test inputs lying outside every value training saw "
+                                "(chosen on 2026-11-16)"),
                 "seeds": rows}
     train.record_metrics(a.key, record)
     print(json.dumps({k: record[k] for k in ("minority_class_f1", "auprc", "auroc", "decision_threshold", "selected_seed",

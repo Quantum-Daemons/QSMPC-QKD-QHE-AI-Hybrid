@@ -1,6 +1,6 @@
 {
  "task": "classification",
- "provenance": "OPS-SAT-AD (Ruszczak et al., Scientific Data 12, 2025; Zenodo 10.5281/zenodo.12588359, CC BY 4.0). Real telemetry from ESA's OPS-SAT CubeSat. The benchmark's own test partition entire and unsampled, the published ONNX graph applies the quadratic expansion and the z-scoring itself, so these are raw feature values and the caller applies nothing.",
+ "provenance": "OPS-SAT-AD (Ruszczak et al., Scientific Data 12, 2025; Zenodo 10.5281/zenodo.12588359, CC BY 4.0). Real telemetry from ESA's OPS-SAT CubeSat. The rows are the benchmark's own test partition, entire and unsampled: the published ONNX graph applies the quadratic expansion and the z-scoring itself, so these are raw feature values and the caller applies nothing.",
  "split": "the benchmark's own test partition, whole: a stratified random split, not a temporal one",
  "licence": "CC-BY-4.0",
  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -11686,7 +11686,7 @@
   "graph": "model.onnx",
   "minority_class_f1": 0.9043478260869565,
   "all_positive_f1": 0.35202492211838005,
-  "note": "Scored on rare-class F1, which is the metric this student is published with; accuracy would read about 0.96 on a partition that is 21 percent anomalous and would say very little. 0.9043 against an all-positive baseline of 0.3520 is 2.6x. The whole published test partition, so this reproduces the registry's recorded student figure rather than resampling it.",
+  "note": "Scored on rare-class F1, the decision metric its fidelity to the teacher is recorded in (its headline, AUC PR, is on the card); accuracy would read about 0.96 on a partition that is 21 percent anomalous and would say very little. 0.9043 against an all-positive baseline of 0.3520 is 2.6x. The whole published test partition, so this reproduces the registry's recorded student figure rather than resampling it.",
   "per_row": {
    "rows": 529,
    "read_from": "probabilities",

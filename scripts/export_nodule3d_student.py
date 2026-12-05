@@ -178,7 +178,8 @@ def write(crops_dir: Path, work: Path) -> int:
 SAMPLE = MODEL_DIR / "eval_sample.json"
 #: The registry's `eval_split` for this model, which the sample states as its own `split`.
 SAMPLE_SPLIT = ("twelve of the 347 test nodules of the 148 held-out patients: the first six labelled malignant and the "
-                "first six benign in the records' order, fixed by the 3D addendum's section 4 before any model was trained")
+                "first six benign in the records' order, fixed by section 4 of "
+                "references/medical-nodule3d-square-student-preregistration-addendum.md before any model was trained")
 
 
 def eval_sample(shipped: dict) -> dict:

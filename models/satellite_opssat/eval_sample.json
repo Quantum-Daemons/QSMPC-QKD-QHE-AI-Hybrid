@@ -11682,7 +11682,7 @@
   "accuracy": 0.9659735349716446,
   "majority_baseline": 0.7863894139886578,
   "declared_metric_not_verifiable": "auc_pr",
-  "note": "The whole published test split, so this reproduces the benchmark's own partition rather than a resample of it. The accuracy above is the exported ONNX graph's own on these rows, which carry the partition's values to float32 precision, the precision the graph reads. Until Round 86 they were rounded to 6 decimals, which flipped 8 decisions, and this note blamed the export for the gap; the export reproduces the scikit-learn model on these rows.",
+  "note": "The whole published test split, so this reproduces the benchmark's own partition rather than a resample of it. The accuracy above is the exported ONNX graph's own on these rows, which carry the partition's values to float32 precision, the precision the graph reads. Until 7 November 2026 they were rounded to 6 decimals, which flipped 8 decisions, and this note blamed the export for the gap; the export reproduces the scikit-learn model on these rows.",
   "per_row": {
    "rows": 529,
    "read_from": "probabilities",

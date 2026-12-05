@@ -6031,7 +6031,7 @@
   "accuracy": 0.9883333333333333,
   "majority_baseline": 0.125,
   "macro_f1": 0.988329405968172,
-  "note": "Measured here with onnxruntime on exactly these rows, through the graph built from the student's weights.json. The page's encrypted tier evaluates the same weights under CKKS on the same rows and decrypts the eight scores before taking the argmax.",
+  "note": "Measured here with onnxruntime on exactly these rows, through the graph built from the student's weights.json. The page's held-out check evaluates the same weights under CKKS on the same rows and decrypts all eight scores to compare them with plaintext; its single-row inference takes the argmax in a garbled circuit instead.",
   "per_row": {
    "rows": 600,
    "read_from": "logits",

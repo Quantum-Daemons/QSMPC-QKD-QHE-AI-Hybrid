@@ -1,6 +1,6 @@
 {
  "task": "forecast",
- "provenance": "Real ESA Anomaly Dataset (ESA-ADB) telemetry, Mission1 lightweight channels 41-46. Kotowski et al., 'European Space Agency Dataset and Benchmark for Real-World Anomaly Detection in Spacecraft Time Series', Journal of Data-centric Machine Learning Research (DMLR), 2026 (earlier version: arXiv:2406.17826). Data: De Canio, Kotowski & Haskamp, 'ESA Anomaly Dataset', Zenodo record 12528696 (2024), CC BY 3.0 IGO. Missions are anonymised Mission1/2/3; they are not named Sentinel anything. Resampled to 30s, by ESA-ADB's zero-order hold, and z-scored with the mean and standard deviation of the unlabelled training rows, by the training script's own prepare(). These are 128 of the 7,363,910 windows in the held-out test window, the half of the 14,728,319-step timeline from 2007-01-01 in the corpus's anonymised calendar, ESA-ADB's own Mission1 split, drawn at random from the 7,208,289 that touch no label, inputs and target, and kept in time order; the model trained on none of them. The page's CKKS check scores the OPS-SAT student on 529 OPS-SAT-AD segments, not these windows.",
+ "provenance": "Real ESA Anomaly Dataset (ESA-ADB) telemetry, Mission1 lightweight channels 41-46. Kotowski et al., 'European Space Agency Dataset and Benchmark for Real-World Anomaly Detection in Spacecraft Time Series', Journal of Data-centric Machine Learning Research (DMLR), 2026 (earlier version: arXiv:2406.17826). Data: De Canio, Kotowski & Haskamp, 'ESA Anomaly Dataset', Zenodo record 12528696 (2024), CC BY 3.0 IGO. Missions are anonymised Mission1/2/3; they are not named Sentinel anything. Resampled to 30s, by ESA-ADB's zero-order hold, and z-scored with the mean and standard deviation of the unlabelled training rows, by the training script's own prepare(). These are 128 of the 7,363,910 windows in the held-out test window, the half of the 14,728,319-step timeline from 2007-01-01 in the corpus's anonymised calendar, ESA-ADB's own Mission1 split, drawn at random from the 7,208,289 that touch no label, inputs and target, and kept in time order; the model trained on none of them. The page's CKKS checks score the forecaster student on its own stretch and the OPS-SAT student on 529 OPS-SAT-AD segments; neither uses these windows.",
  "split": "windows drawn at random from the held-out test half's windows that touch no label, ESA-ADB's own Mission1 split from 2007-01-01",
  "licence": "CC-BY-3.0-IGO",
  "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
@@ -194347,7 +194347,7 @@
      -1.2981399
     ]
    ],
-   "note": "Each window's forecast, from this file's samples and graph by the page's rule; the page compares every value."
+   "note": "Each window's forecast, from this file's samples and graph by the page's rule; the page compares every value. The graph is int8 and quantises its activations over the windows it is given: these are all of this file's windows forecast together in one batch, and a window forecast alone can differ slightly."
   }
  }
 }
