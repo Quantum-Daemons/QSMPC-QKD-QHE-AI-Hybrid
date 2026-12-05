@@ -1101,7 +1101,7 @@
             "opset": null
           },
           "git_sha": "0a5ed44-dirty",
-          "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
+          "hf_revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8",
           "minority_class_f1": 0.6160558464223386,
           "n_features": 114,
           "n_test": 1523504,
@@ -1145,12 +1145,12 @@
         "eval_sample_reason": null,
         "eval_split": "a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering",
         "file_sha256": {
-          "eval_sample.json": "45c0ae610de8f6920980687f36101a9cd22a089c6c547c6e4f1cda4292731b4b",
+          "eval_sample.json": "f01973c17c3823e82db12d9418f7e039936c7c95fa86da9a82e536c372e0f271",
           "feature_spec.json": "38deeb419fc9863735bdc68db1f6580f55c19347e606679cbade02fbb4ddd3e8",
           "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gbm",
-        "hf_revision": "ce5f9a5fc4350dc03d83f3d284ee6c65aaf3ae63",
+        "hf_revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.gbm",
@@ -1237,7 +1237,7 @@
             "student_flagged": 5497,
             "teacher_flagged": 1117
           },
-          "hf_revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff",
+          "hf_revision": "d290c8f11dd0a7b0e7035fe38372b9a59b0d2641",
           "metric_delta": 0.307281,
           "metric_delta_pp": 30.7281,
           "metric_name": "minority_class_f1",
@@ -1280,12 +1280,12 @@
         "eval_sample_reason": null,
         "eval_split": "the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering",
         "file_sha256": {
-          "eval_sample.json": "51519076f2598890cf325a14ae17d5f8ea38a9685f50cc9599d3df7ac7e6604b",
+          "eval_sample.json": "2daab8dde44135d43c178d4f957aed06593e8e95ee151946152a15278a090bf4",
           "onnx/model.onnx": "bb9216552451632aac9acf9e42cd38f16cc2583e23cd4afe411df86cbbca3fd7",
           "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-ckks-student",
-        "hf_revision": "eb2361d96d94b35fbe48eb67084dd32e422b17ff",
+        "hf_revision": "d290c8f11dd0a7b0e7035fe38372b9a59b0d2641",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.student",
@@ -1390,7 +1390,7 @@
             "opset": 17
           },
           "git_sha": "b77996d-dirty",
-          "hf_revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03",
+          "hf_revision": "2574252a43c6d551f5dee9dfdce209e10dfb6348",
           "max_of_seeds_minority_f1": 0.636814,
           "median_of_seeds_minority_f1": 0.623607,
           "min_of_seeds_minority_f1": 0.594431,
@@ -1525,12 +1525,12 @@
         "eval_sample_reason": null,
         "eval_split": "the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering, with the same 114 inputs",
         "file_sha256": {
-          "eval_sample.json": "0c75c56c19687ba2d46752171ca232fc845a18b02232cd315f2851295743880e",
+          "eval_sample.json": "a6a3aa39d1ac38e318420858422520009cec23889989f075c1058c769673cf2c",
           "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
           "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-mlp-large",
-        "hf_revision": "b6c85eef626bf6c7420af48fc63186bb46e3bc03",
+        "hf_revision": "2574252a43c6d551f5dee9dfdce209e10dfb6348",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.mlp_large",
@@ -4681,7 +4681,7 @@
             "opset": 17
           },
           "git_sha": "02e05ff-dirty",
-          "hf_revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e",
+          "hf_revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44",
           "metric_note": "ESA-ADB's event-wise F0.5 for anomalies alone, scored by a reimplementation of its ESAScores: an anomaly is detected when any flagged event intersects it, and a flagged event is a false positive only when it intersects no annotated event of any category. corrected_event_wise_f0_5 multiplies event precision by the time-level true-negative rate, as ESA-ADB reports it; event_wise_f0_5 does not. Telemanom's paper prints 0.71 under F0.5 in its Table 2, though its own precision and recall there (87.5% and 80.0% overall) give 0.86. point_adjusted_f1 is shown only to expose how much point adjustment inflates: Kim et al. (AAAI 2022) show that under point adjustment even a random anomaly score can reach state-of-the-art. Only labels whose ESA-ADB Category is 'Anomaly' count as positives; the 63 rare nominal events annotated on these six channels do not.",
           "n_anomaly_events_timeline": 51,
           "n_anomaly_intervals": 320,
@@ -4765,7 +4765,7 @@
           "onnx/model_int8.onnx": "01ca9c6381fe0c49d5cdcdab11d0038279fb33b874165b7470b9d612125f1230"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-telemanom-esa",
-        "hf_revision": "e4098cd955f13fb8d6cd91694a05c797639daf3e",
+        "hf_revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "satellite_comms.telemanom",
@@ -4832,7 +4832,7 @@
             "teacher": 0.304488
           },
           "git_sha": "365785e-dirty",
-          "hf_revision": "be45c29036b2d063b1abf1dfe85bb1c3a16ca1a7",
+          "hf_revision": "88d6529084d9b36d123602e172b222c3c28b3065",
           "k_rows": 8,
           "metric_delta": 0.010171,
           "metric_delta_pp": 1.0171,
@@ -4939,7 +4939,7 @@
           "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-telemanom-ckks-student",
-        "hf_revision": "be45c29036b2d063b1abf1dfe85bb1c3a16ca1a7",
+        "hf_revision": "88d6529084d9b36d123602e172b222c3c28b3065",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "satellite_comms.student",
@@ -4979,7 +4979,7 @@
           },
           "f1": 0.918918918918919,
           "git_sha": "21e2e46-dirty",
-          "hf_revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
+          "hf_revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277",
           "n_features": 19,
           "n_test_segments": 529,
           "n_train_segments": 1594,
@@ -5026,7 +5026,7 @@
           "onnx/model.onnx": "3ddae79e9ac46a86a0b75dee3f819149127bd07792bf407a40fc4b64b5e561b4"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-opssat-ad",
-        "hf_revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
+        "hf_revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "satellite_comms.opssat",
@@ -5056,7 +5056,7 @@
           "auc_pr": 0.968055,
           "both_scored_zero": false,
           "disagreement_on_positives": 0.070796,
-          "hf_revision": "9175fa16575707dd3b70999e3c98da24d4ef3a38",
+          "hf_revision": "802a60c1dd9f793ae3fe5ef0c02715e4586b2a01",
           "metric_delta": 0.014571,
           "metric_delta_pp": 1.4571,
           "metric_name": "minority_class_f1",
@@ -5106,7 +5106,7 @@
           "weights.json": "970794d7066226866d7965fa4ab06bc09eea83a2224208c44ebe3e0cdb927d0a"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-opssat-ckks-student",
-        "hf_revision": "9175fa16575707dd3b70999e3c98da24d4ef3a38",
+        "hf_revision": "802a60c1dd9f793ae3fe5ef0c02715e4586b2a01",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "satellite_comms.opssat_student",
@@ -5251,7 +5251,7 @@
           },
           "framing": "Architecture comparison, not a performance claim. The published model is the random forest; the quantum-kernel SVC and the variational QNN are recorded beside it and not published. The data is synthetic because no public real QKD-attack capture was found. Published QML-IDS results are mixed rather than uniformly below a random forest: Al-Kuwari et al. (arXiv:2509.14282) report a hybrid QLSTM at 94.7% against their own random forest, while arXiv:2512.05069 was withdrawn by its own authors for insufficient evaluation. Per-class F1 is the headline; aggregate accuracy is shown beside it because Engelen et al. (WTMC 2021) demonstrated it stays at 0.99 across a label correction that moved Bot F1 from 0.60 to 0.99.",
           "git_sha": "67dcd50-dirty",
-          "hf_revision": "ebb5fbcaca345082f9060423bec8313d92c9da85",
+          "hf_revision": "01ab39dc2b7dc184bf7ff92976139fecb7678607",
           "n_classes": 8,
           "n_samples": 2400,
           "quantum_beats_classical": false,
@@ -5308,12 +5308,12 @@
         "eval_sample_reason": null,
         "eval_split": "the held-out quarter of the seed-42 stratified split, whole",
         "file_sha256": {
-          "eval_sample.json": "d95a442a144fed1e9a16ec9ded99fc60449260ebaeffcc70831318a021e6d39f",
+          "eval_sample.json": "ab13a1b828c143b36f25f48a8ff41e7e5301d88fba7b4cf47edceecf74bbbd3e",
           "feature_spec.json": "b82fbe1101293f6841f00dcfac7e1866e68d6a2511abbb0499149a6c49b2cdb8",
           "onnx/model.onnx": "505c91b833b850f5ac88a8531fc87cc923a7789faca2ad871ca3fdc1732b0834"
         },
         "hf_repo_id": "Daemons-Q/qsh-telecom-qml-ids",
-        "hf_revision": "ebb5fbcaca345082f9060423bec8313d92c9da85",
+        "hf_revision": "01ab39dc2b7dc184bf7ff92976139fecb7678607",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "telecom_ids.qml",
@@ -5554,7 +5554,7 @@
           },
           "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads the IdleTime column, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (the contradictory-copies rows). The two counterfactual rows restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. The cross-base-station rows train on one base station and test on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (the without-TTL-and-hops rows).",
           "git_sha": "c0e4421-dirty",
-          "hf_revision": "a400d8522cb997fd27d5c4ee4fb8822fa4244c70",
+          "hf_revision": "01a01305a1a882d94fcc42a74aac5eeb66940838",
           "leak_counterfactual_accuracy": 0.999987,
           "leak_counterfactual_accuracy_gain": 0.002055,
           "leak_counterfactual_features": [
@@ -5849,7 +5849,7 @@
           "onnx/model.onnx": "de6444c2af766a45a354f0e839f64db904fcbc6eb854a585ce6685ab6ec51213"
         },
         "hf_repo_id": "Daemons-Q/qsh-telecom-5g-nidd-gbm",
-        "hf_revision": "a400d8522cb997fd27d5c4ee4fb8822fa4244c70",
+        "hf_revision": "01a01305a1a882d94fcc42a74aac5eeb66940838",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "telecom_ids.nidd",
@@ -5879,7 +5879,7 @@
           "agreement": 0.995,
           "argmax_location": "a garbled circuit, on additive shares of the 8 masked class scores (the page, since 2026-11-23)",
           "distilled_on": "teacher predict_proba (soft targets), weighted one-copy-per-class",
-          "hf_revision": "18104a14bc8e72b83ce3761b9943538d7b933dab",
+          "hf_revision": "5f4f96b35a70bd4cd3b9e5191f837972bb7a8839",
           "macro_f1": 0.988329,
           "metric_note": "Read `n_classes_predicted` before `macro_f1`. A linear student that stops predicting a class scores 0 on it by construction, and macro F1 then averages in a zero that looks like poor discrimination rather than an absent output - this repo's own QNN carries exactly that defect and is documented as doing so, so the check is not hypothetical. `agreement` is recorded but is NOT evidence the minority classes survived: agreement on the finance student rose from 0.884 to 0.947 across a change that left minority-class F1 unmoved, which is why per-class F1 is the headline here and the aggregate is a companion.",
           "n_classes": 8,
@@ -5930,7 +5930,7 @@
           "weights.json": "da3a4dae31afaf6d42057197befd843143d6c9a8ca59f022a31349c21020bacd"
         },
         "hf_repo_id": "Daemons-Q/qsh-telecom-ids-ckks-student",
-        "hf_revision": "18104a14bc8e72b83ce3761b9943538d7b933dab",
+        "hf_revision": "5f4f96b35a70bd4cd3b9e5191f837972bb7a8839",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "telecom_ids.student",
@@ -5976,7 +5976,7 @@
             "same_class_as_the_page": 2048
           },
           "flamby_macro_f1": 0.970821,
-          "hf_revision": "da5ac050f2489b81efdb50274f19e1026c244be9",
+          "hf_revision": "821458799c720ef10f96ccdb1fc163c30a64427f",
           "l2": 1e-06,
           "local_iterations": 20,
           "masked_messages": 270,
@@ -6027,12 +6027,12 @@
         "eval_sample_reason": null,
         "eval_split": "the 5G-NIDD linear student's 2,048 held-out flows, a class-stratified draw from the seed-42 test split, each named by its base station",
         "file_sha256": {
-          "eval_sample.json": "30117a628c0687eec8469f9ced6f60c0c6b8d89ce8d4c3f6dae8be0724b08f93",
+          "eval_sample.json": "de7155c5c04e149ed9475461d10d91a11629b00bc46a92a07e6c7b560dd35657",
           "onnx/model.onnx": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df",
           "weights.json": "f0f9a21d46c38bc510ffe86d16568e380e7ea26d3aa674f016db6611e2a8d3d2"
         },
         "hf_repo_id": "Daemons-Q/qsh-telecom-5g-nidd-federated-ckks",
-        "hf_revision": "da5ac050f2489b81efdb50274f19e1026c244be9",
+        "hf_revision": "821458799c720ef10f96ccdb1fc163c30a64427f",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "telecom_ids.nidd_federated",

@@ -1,7 +1,7 @@
 {
 "_about": "The satellite overlay's boundary; written by scripts/measure_satellite_boundary.py.",
 "model": "satellite_comms.opssat",
-"hf_revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
+"hf_revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277",
 "kind": "slice",
 "plane": [
 "n_peaks",

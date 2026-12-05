@@ -1,7 +1,7 @@
 {
  "_about": "A decision boundary for the satellite segment classifier on the overlay's plane (Round 86): the slice through the medoid, the two-feature surrogate, and which one passed. Written by scripts/measure_satellite_boundary.py; aggregate figures only.",
  "model": "satellite_comms.opssat",
- "hf_revision": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
+ "hf_revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277",
  "graph_sha256": "3ddae79e9ac46a86a0b75dee3f819149127bd07792bf407a40fc4b64b5e561b4",
  "graph_outputs": [
   "label",
@@ -54,5 +54,13 @@
   "min_near": 20,
   "min_agreement": 0.9
  },
- "chosen": "slice"
+ "chosen": "slice",
+ "hf_revision_moved": [
+  {
+   "from": "95955c8d184e52ecabd5f3c468dc7e88c32fa1b5",
+   "card_republished_on": "2026-12-05",
+   "pin_moved_on": "2026-12-05",
+   "why": "a README-only republish of the card after #11 merged (the card as the registry writes it after batch 31); every file the pin records (eval_sample.json, feature_spec.json, onnx/model.onnx) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+  }
+ ]
 }
