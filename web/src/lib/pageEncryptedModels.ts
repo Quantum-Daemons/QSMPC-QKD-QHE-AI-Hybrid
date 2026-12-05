@@ -41,6 +41,15 @@ const SITE_FILE_MODELS: Record<string, PageEncryptedModel[]> = {
   }],
 };
 
+/** A site-file network's name, its label without the article ("AMLworld square network"), for `nameOfKey`. */
+export function siteFileModelName(key: string): string | null {
+  for (const models of Object.values(SITE_FILE_MODELS)) {
+    const m = models.find((x) => x.key === key);
+    if (m) return m.label.replace(/^the /, "");
+  }
+  return null;
+}
+
 /** Where each page encrypts its registry student (the first `t1_crypto` model), and what kind of model it is. */
 const REGISTRY_STUDENT: Record<string, { kind: EncryptedKind; where: string }> = {
   medical_fl: { kind: "convolutional", where: "the one-row CKKS step and the MPC panel" },

@@ -1151,7 +1151,7 @@ function DecisionCurveChart({ curve, modelKey, n, scored = "graph" }: {
       </figcaption>
       <ChartReadout hint={HINT_KEYBOARD}>
         <ResponsiveContainer width="100%" height={250}>
-          <LineChart accessibilityLayer title={`Decision curve for ${modelKey}`} aria-describedby={captionId}
+          <LineChart accessibilityLayer title={`Decision curve for ${nameOfKey(modelKey)}`} aria-describedby={captionId}
             data={data} margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis dataKey="t" type="number" scale="log" domain={[data[0].t, data[data.length - 1].t]}

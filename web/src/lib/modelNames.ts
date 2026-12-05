@@ -7,7 +7,7 @@
 // the records, the tests, the Hub repository and, beside the name, the run's log.
 
 import type { ModelSpec } from "./config";
-import { replacementOf } from "./pageEncryptedModels";
+import { replacementOf, siteFileModelName } from "./pageEncryptedModels";
 
 export const SHORT_TITLE: Readonly<Record<string, string>> = {
   "finance_aml.gnn": "Multi-PNA+EU, IBM's protocol", "finance_aml.gnn_causal": "Multi-PNA+EU, causal protocol",
@@ -30,8 +30,11 @@ export const SHORT_TITLE: Readonly<Record<string, string>> = {
 export const shortTitle = (spec: Pick<ModelSpec, "key" | "label">): string =>
   SHORT_TITLE[spec.key] ?? (spec.label.length > 32 ? `${spec.label.slice(0, 31)}...` : spec.label);
 
-/** The short name for a registry key alone (a run's metrics carry the key, not the spec); the key when none is set. */
-export const nameOfKey = (key: string): string => SHORT_TITLE[key] ?? key;
+/** The short name for a registry key alone (a run's metrics carry the key, not the spec); for a site-file network the
+ *  page encrypts, its declared label, since the registry does not hold it; the key when none is set. Without the second,
+ *  the captions that print a name and then the key read "finance_aml.square_network (finance_aml.square_network)" (the
+ *  content review of the other pages, 2026-12-05). */
+export const nameOfKey = (key: string): string => SHORT_TITLE[key] ?? siteFileModelName(key) ?? key;
 
 /** How a page names a registry model where it lists models by their labels (the Published model select, a model's
  *  block, the WebGPU table): the registry label, or the short name when the page no longer encrypts the model, which says
