@@ -60,7 +60,7 @@ export default function SatThresholdsCard() {
         </table>
       </div>
       <p className="small muted" style={{ marginTop: 6 }}>
-        VUS-PR of the student&apos;s score, which the rules share and no threshold changes: {t.vus_pr_of_the_shared_score.toFixed(3)}
+        VUS-PR of the student&apos;s score, which the rules share and no threshold changes: {t.vus_pr_of_the_shared_score.toFixed(3)}{" "}
         (the card above gives Telemanom&apos;s own). The NDT row
         {t.ndt_matches_the_students_record ? " reproduces the student's own record" : " does not reproduce the student's record"}.
         Pre-registration: <code>{t.preregistration.file}</code>; record: <code>{t.record}</code>. Dataset: {t.attribution.dataset}. Credit:{" "}

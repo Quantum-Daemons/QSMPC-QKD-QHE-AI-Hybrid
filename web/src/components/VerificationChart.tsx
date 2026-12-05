@@ -572,7 +572,7 @@ function AgreementEvidence({ plot }: { plot: EncryptedAgreementPlot }) {
         model in the clear and under CKKS, so the bias says whether the encryption shifts the scores and the limits how far a
         row&apos;s score moves. Right, each row&apos;s precision, -log2 |encrypted - plaintext|, as Lattigo&apos;s GetPrecisionStats
         counts it, in bins of whole bits{st.medianBits != null && st.minBits != null ? <>: median {st.medianBits.toFixed(1)} bits, lowest {st.minBits.toFixed(1)}</> : null}
-        {st.exact > 0 ? <>; {st.exact} {st.exact === 1 ? "row came" : "rows came"} back exactly equal and {st.exact === 1 ? "is" : "are"} not binned</> : null}.
+        {st.exact > 0 ? <>; {st.exact} {st.exact === 1 ? "row came" : "rows came"} back exactly equal and {st.exact === 1 ? "is" : "are"} not binned</> : null}.{" "}
         {/* Only where CKKS evaluated more scores than the rows: on genomics and the OPS-SAT student every evaluated score
             is plotted, as the scatter's caption says (the genomics and satellite content reviews of 2026-12-05). */}
         {(plot.noisyScores ?? plot.rows * plot.classes) > st.n

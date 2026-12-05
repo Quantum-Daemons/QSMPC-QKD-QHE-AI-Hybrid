@@ -78,18 +78,15 @@ export default function GenomicsReferenceCurves({ metrics }: { metrics: Metrics 
                 {/* Each population's share AT the hovered score, read off its own percentiles: the readout used each line's
                     point at the cursor's index, so every population showed one share beside one population's score, EUR
                     "3%" where 18.3% of EUR is at or below (the genomics content review of 2026-12-05). */}
-                <Tooltip content={(props) => {
-                  const x = Number(props.label);
-                  return <ReadoutTooltip {...(props as object)} labelName="score" labelFormatter={(l) => `score ${fmt(Number(l))}`}
-                    formatter={(_v, name) => {
-                      const ref = panel.reference[String(name)];
-                      if (!ref || !Number.isFinite(x)) return "-";
-                      const w = percentileWithin(x, panel.referencePercentilesAt, ref.percentiles);
-                      return w.bound === "below" ? "under 1% of the super-population at or below"
-                        : w.bound === "above" ? "over 99% of the super-population at or below"
-                        : `${w.percentile.toFixed(1)}% of the super-population at or below`;
-                    }} />;
-                }} />
+                <Tooltip content={<ReadoutTooltip labelName="score" labelFormatter={(l) => `score ${fmt(Number(l))}`}
+                  formatter={(_v, name, _e, _i, _p, label) => {
+                    const ref = panel.reference[String(name)], x = Number(label);
+                    if (!ref || !Number.isFinite(x)) return "-";
+                    const w = percentileWithin(x, panel.referencePercentilesAt, ref.percentiles);
+                    return w.bound === "below" ? "under 1% of the super-population at or below"
+                      : w.bound === "above" ? "over 99% of the super-population at or below"
+                      : `${w.percentile.toFixed(1)}% of the super-population at or below`;
+                  }} />} />
                 <Legend verticalAlign="bottom" wrapperStyle={{ fontSize: 11, paddingTop: 14 }} />
                 {ORDER.filter((g) => panel.reference[g]).map((g) => (
                   <Line key={g} data={rows.map((r) => ({ x: r[g], share: r.share }))} dataKey="share" name={g} type="monotone"

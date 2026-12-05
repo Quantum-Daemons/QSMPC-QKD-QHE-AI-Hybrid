@@ -279,7 +279,13 @@ def test_the_sizes_are_the_run_s_own(result) -> None:
     assert all(m["bytes"] and m["bytes"] > 0 for m in psi)
     gen = result["runs"]["genomics"]
     shares = [m for m in gen["messages"] if m["protection"] == "additive shares"]
-    assert len(shares) == 1 and shares[0]["from"] == "many" and shares[0]["count"] == gen["endMetrics"]["qsms_parties"], shares
+    # Two sums since 2026-12-05: the exact one over the run's prime, and the noisy one over 2^31 - 1 that the release takes
+    # (the genomics content review: the ledger named only the first, and the page put the noise inside it). Two shares
+    # below 2^31 are four bytes each.
+    parties = gen["endMetrics"]["qsms_parties"]
+    assert len(shares) == 2 and all(m["from"] == "many" and m["count"] == parties for m in shares), shares
+    assert f"mod {gen['endMetrics']['qsms_prime']}," in shares[0]["what"] and shares[0]["bytes"] is None, shares[0]
+    assert "mod 2^31 - 1" in shares[1]["what"] and shares[1]["bytes"] == 8 * parties, shares[1]
     fed = [m for m in fin["messages"] if m["stage"] == "federated_training"]
     assert fed and all(m["from"] in ("many", "b") for m in fed), fed
     sat = result["runs"]["satellite_comms"]

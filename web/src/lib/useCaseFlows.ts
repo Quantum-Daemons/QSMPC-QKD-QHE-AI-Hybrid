@@ -85,7 +85,7 @@ export interface Step {
 const quasiTag = (m: M): string => {
   const status = String(m["stike_status"] ?? "");
   if (status === "delivered") {
-    return ` · sent by one-way quasi-QSDC (STIKE, pre-shared key): Eq. 3 bound ${f(m, "stike_secrecy_per_signal")} bit per signal pulse, `
+    return ` · one-way, by STIKE with a pre-shared key: Eq. 3 bound ${f(m, "stike_secrecy_per_signal")} bit per signal pulse, `
       + `${f(m, "stike_key_consumed_bits")} key bits spent, ${f(m, "stike_key_regenerated_bits")} regenerated`;
   }
   if (status === "no_secure_rate") return " · one-way quasi-QSDC refused: no positive key rate · telemetry falls back to the PQC session key";
@@ -671,9 +671,9 @@ export const USECASE_SPECS: Record<string, Spec> = {
             // Both now name the channel loss and say g carries the detector too. Round 58. Since
             // Round 75 g also leaves out the station's optics, as Qi et al.'s did, so the channel's
             // 32.2 dB and g = 532.66 (27.26 dB) differ by more than the detector: the label says both.
-            // Delivery is said once, by the suffix: the prefix "sent by quasi-QSDC" repeated it (the satellite content
-            // review of 2026-12-05).
-            ? `QSDC NOT AVAILABLE · link-budget limited · Eq. 8 bound ${f(m, "qsdc_eq8_bound")} `
+            // The lane shows the first two parts, so delivery stays second; the suffix no longer repeats "sent by" (the
+            // satellite content review of 2026-12-05).
+            ? `QSDC NOT AVAILABLE · ${Number(m["stike_delivered"]) === 1 ? "sent by quasi-QSDC · " : ""}link-budget limited · Eq. 8 bound ${f(m, "qsdc_eq8_bound")} `
               + `bit per received carrier at ${f(m, "channel_loss_db")} dB channel loss (g=${f(m, "qsdc_eve_gain_g")}: `
               + `the detector in, the station optics out)${quasiTag(m)}`
             : `QSDC direct telemetry · Eq. 8 bound ${f(m, "qsdc_eq8_bound")} bit per received carrier`) },
