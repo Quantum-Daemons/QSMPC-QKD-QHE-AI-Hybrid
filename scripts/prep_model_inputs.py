@@ -284,11 +284,11 @@ MODIFICATIONS = {
         "drawn from the held-out test window and enriched to 2 percent laundering), z-scored with the "
         "scaler published in this student's weights and rounded to 6 decimals."),
     "medical_fl.resnet18": (
-        "The official BreastMNIST test split, all 156 images, unchanged: each 28x28 uint8 image is "
-        "written as a row-major list of integers, with its published label."),
+        "The official BreastMNIST test split, all 156 images, in a shuffled order and otherwise unchanged: each "
+        "28x28 uint8 image is written as a row-major list of integers, with its published label."),
     "medical_fl.resnet50": (
-        "The official BreastMNIST test split, all 156 images, unchanged: each 28x28 uint8 image is "
-        "written as a row-major list of integers, with its published label."),
+        "The official BreastMNIST test split, all 156 images, in a shuffled order and otherwise unchanged: each "
+        "28x28 uint8 image is written as a row-major list of integers, with its published label."),
     "medical_fl.student": (
         "The official BreastMNIST test split, all 156 images, normalised and area-resized from 28x28 "
         "to 14x14 and rounded to 6 decimals, with the published labels."),
@@ -445,6 +445,17 @@ _MODEL_KEY = {
 }
 
 
+def _teachers_provenance(text: str) -> str:
+    """The gradient-boosting teacher's provenance as another model's sample carries it: its check names the teacher's
+    graph and card, which in another model's repository "the published graph" and "this model's card" do not (the Hub
+    review of 2026-12-05: the student's and the MLP's samples read 0.6428 as their own AUPRC)."""
+    old_graph, old_card = "the published graph scores AUPRC", "the figure on this model's card."
+    if text.count(old_graph) != 1 or text.count(old_card) != 1:
+        raise SystemExit("the teacher's provenance no longer has the sentence its students rewrite")
+    return (text.replace(old_graph, "the gradient-boosting teacher's published graph scores AUPRC")
+                .replace(old_card, "the figure on that model's card."))
+
+
 def _breastmnist_provenance(what: str) -> str:
     """``what``, then the credit and the licence exactly as the registry states them.
 
@@ -501,6 +512,9 @@ def build_medical(rng: np.random.Generator) -> dict:
         ])
     rng.shuffle(idx)
     x_u8, y = imgs[idx], labels[idx]
+    # The rows are shuffled even for the whole split, so the duplicate the provenance names is given by its row here
+    # (the Hub review of 2026-12-05: "test-split image 76" read as row 76, which is another image).
+    row_76 = int(np.flatnonzero(idx == 76)[0]) if (idx == 76).any() else None
 
     x = x_u8.astype(np.float32)[:, None, :, :] / 255.0
     x = (x - 0.5) / 0.5                               # train/medical_breastmnist.py:64-65
@@ -513,12 +527,15 @@ def build_medical(rng: np.random.Generator) -> dict:
         # The medical content review of 2026-12-05; re-uploaded on the owner's approval of that day.
         "provenance": _breastmnist_provenance(
             "Real MedMNIST v2 BreastMNIST ultrasound images: the official test split, all 156, which "
-            "the BreastMNIST models here are evaluated on and never trained on. Test-split image 76 is a "
-            "pixel-exact duplicate of training image 115 under the opposite label, and 52 of the 156 have "
+            "the BreastMNIST models here are evaluated on and never trained on. "
+            + (f"Official test image 76 (row {row_76} of this file, whose rows are shuffled) is a " if row_76 is not None
+               else "Official test image 76 is a ")
+            + "pixel-exact duplicate of training image 115 under the opposite label, and 52 of the 156 have "
             "a near-duplicate (Pearson r at least 0.98 at 28 x 28) among the 546 training and 78 "
             "validation images, 48 among the training images alone "
             "(docs/measurements/breastmnist-near-duplicates-2026-11-30.json).") + (
-            " The Wisconsin WDBC sample this page uses for the FHE/MPC pipeline is a different corpus."),
+            " The Wisconsin WDBC sample the medical page uses for its pipeline's logistic-regression step and MPC "
+            "argmax is a different corpus."),
         "input": {
             "shape": [1, 1, 28, 28], "dtype": "float32",
             # Applied by the browser verbatim. Omitting the second step scores 0.4615 instead of
@@ -673,7 +690,7 @@ def build_finance(rng: np.random.Generator) -> dict:
             # A last sentence, "Unlike the 8-feature PaySim sample this page uses for the FHE/MPC pipeline.", was a
             # fragment and stale: since F7b (2026-11-25) the encrypted steps score these AMLworld rows, and the page's
             # PaySim sample has four columns and feeds its federated step alone (the review of 2026-12-05).
-            "figure the registry records."
+            "figure on this model's card."
         ),
         "input": {"shape": [1, len(feature_names)], "dtype": "float32",
                   "preprocessing": [], "layout": f"samples[i] is one row of the {len(feature_names)} inputs below"},
@@ -694,8 +711,8 @@ def build_finance(rng: np.random.Generator) -> dict:
                 f"test window's own rate is {rate:.2%}, about 1 in {1 / rate:.0f}, so an unenriched "
                 f"draw would hold about {want * rate:.0f} and accuracy would be vacuous. Classified "
                 f"at the decision threshold {thr:.4f} the trainer chose on the validation window, as "
-                "the browser does. The registry's minority-class F1 of "
-                f"{float(rec['minority_class_f1']):.4f} is the same threshold over all "
+                "the browser does. The minority-class F1 on this model's card, "
+                f"{float(rec['minority_class_f1']):.4f}, is the same threshold over all "
                 f"{len(y_te):,} test rows at their real prevalence." + order),
         },
     }
@@ -828,7 +845,8 @@ def build_satellite(rng: np.random.Generator) -> dict:
             + (f"drawn at random from the {len(pool):,} that touch no label, inputs and target, " if labelled is not None
                else "drawn at random ")
             + "and kept in time order; the model trained on none of them. The page's "
-            "CKKS check scores the OPS-SAT student on 529 OPS-SAT-AD segments, not these windows."
+            "CKKS checks score the forecaster student on its own stretch and the OPS-SAT student on 529 "
+            "OPS-SAT-AD segments; neither uses these windows."
         ),
         "input": {"shape": [1, SEQ_LEN, len(chans)], "dtype": "float32", "preprocessing": [],
                   "layout": f"samples[i] is {SEQ_LEN} timesteps x {len(chans)} channels at {resample} "
@@ -1037,7 +1055,7 @@ def build_satellite_opssat(rng: np.random.Generator) -> dict:
             "note": ("The whole published test split, so this reproduces the benchmark's own "
                      "partition rather than a resample of it. The accuracy above is the exported "
                      "ONNX graph's own on these rows, which carry the partition's values to float32 "
-                     "precision, the precision the graph reads. Until Round 86 they were rounded to "
+                     "precision, the precision the graph reads. Until 7 November 2026 they were rounded to "
                      "6 decimals, which flipped 8 decisions, and this note blamed the export for "
                      "the gap; the export reproduces the scikit-learn model on these rows."),
         },
@@ -1078,7 +1096,7 @@ def build_telecom(rng: np.random.Generator) -> dict:
 
     return {
         "provenance": (
-            "SEPARABLE BY CONSTRUCTION, and the accuracy on these rows should be read that way: single features reach one-vs-rest AUC 1.0000 for detector_blinding (sift_ratio, click_asymmetry), 0.9785 for intercept_resend (qber_mean) and 0.9703 for photon_number_splitting (multiphoton_rate), because the generator's _SIGNATURES table assigns each attack a distinctive value. This measures the simulator, not the world. "
+            "SEPARABLE BY CONSTRUCTION, and the accuracy on these rows should be read that way: single features reach one-vs-rest AUC 1.0000 for detector_blinding (sift_ratio, click_asymmetry), 0.9800 for photon_number_splitting (sift_ratio; multiphoton_rate 0.9703) and 0.9785 for intercept_resend (qber_mean), because the generator's _SIGNATURES table assigns each attack a distinctive value. This measures the simulator, not the world. "
             "SYNTHETIC QKD-attack telemetry generated by src/qsh/qml_ids/attacks.py. The eight "
             "classes are seven attack types plus normal traffic, a structure taken from Al-Kuwari "
             "et al. (arXiv:2509.14282); no number from that paper is reproduced here, and the 7 "
@@ -1143,8 +1161,9 @@ def build_telecom_student(rng: np.random.Generator) -> dict:
             "majority_baseline": float(max(np.bincount(y)) / len(y)),
             **declared_metric_expectation("telecom_ids.student", y, pred),
             "note": ("Measured here with onnxruntime on exactly these rows, through the graph built from the "
-                     "student's weights.json. The page's encrypted tier evaluates the same weights under CKKS on "
-                     "the same rows and decrypts the eight scores before taking the argmax."),
+                     "student's weights.json. The page's held-out check evaluates the same weights under CKKS on "
+                     "the same rows and decrypts all eight scores to compare them with plaintext; its single-row "
+                     "inference takes the argmax in a garbled circuit instead."),
         },
         "class_names": teacher["class_names"],
     }
@@ -1212,6 +1231,10 @@ def build_telecom_nidd(rng: np.random.Generator) -> dict:
     corpus = registry.achieved("telecom_ids.nidd") or {}
     spec = registry.get("telecom_ids.nidd")
     drawn = {class_names[c]: int(take[c]) for c in sorted(take)}
+    # The smallest class and what a strictly proportional draw of this size would give it, computed rather than typed
+    # ("about 15" was the rows as published; on the rows the model uses it is about 20: the Hub review of 2026-12-05).
+    smallest = min(by_class, key=lambda c: len(by_class[c]))
+    proportional = round(want * len(by_class[smallest]) / sizes.sum())
 
     return {
         "task": "classification",
@@ -1226,8 +1249,7 @@ def build_telecom_nidd(rng: np.random.Generator) -> dict:
             "qsh.models.datasets.NIDD_DROPPED), the ten categorical columns are ordinal-encoded "
             "against the published vocabulary (-1 for missing or out of vocabulary), every value is "
             "rounded to 6 decimals, and the rows are a per-class-floored random draw from the "
-            "held-out quarter, not the whole corpus. 5G-NIDD joins OPS-SAT-AD as the second corpus "
-            "in this project whose data may be shipped at all. "
+            "held-out quarter, not the whole corpus. "
             "NETWORK-LAYER flow statistics, which is a DIFFERENT TASK from the QKD-layer attack "
             "classifier on this same page: no shared labels and no shared features, so the two "
             "figures are not a comparison. "
@@ -1255,21 +1277,13 @@ def build_telecom_nidd(rng: np.random.Generator) -> dict:
             "rows_per_class": drawn,
             "note": (
                 f"NOT A PROPORTIONAL SAMPLE, so this macro F1 is not the "
-                f"{corpus.get('macro_f1', float('nan')):.4f} the registry records on the full "
+                f"{corpus.get('macro_f1', float('nan')):.4f} on this model's card, measured on the full "
                 f"{corpus.get('n_eval', 0):,}-row test split, and neither figure is wrong. Every "
                 f"class here is floored at {NIDD_MIN_PER_CLASS} rows because a strictly "
-                f"proportional draw of this size gives ICMPFlood about 15, at which point its "
-                f"per-class F1 moves in steps of 1/15 and verifying against it would be theatre. "
-                f"The floor over-represents the four smallest classes, and since those are the "
-                f"classes the model is BEST at - seven of nine score at or above 0.9999 while the "
-                f"two majority classes are the only pair that confuses - it moves both figures "
-                f"upward. Read rows_per_class beside them. "
-                f"One further inversion, which is the opposite of this project's usual warning: on "
-                f"this corpus macro F1 is the optimistic number and accuracy the pessimistic one, "
-                f"because the two majority classes are 39.3% and 37.6% of the corpus and the "
-                f"residual error is entirely between them. That inversion survived the Round 50 "
-                f"refit onto the wide export; it shrank from 0.1655 to about 0.0121 rather than "
-                f"reversing."),
+                f"proportional draw of this size gives {class_names[smallest]} about {proportional}, at "
+                f"which point its per-class F1 moves in steps of 1/{proportional} and verifying against it "
+                f"would be theatre. The floor over-represents the smallest classes: read rows_per_class "
+                f"beside the figures, and the card's per-class F1 for what the two averages hide."),
         },
     }
 
@@ -1302,16 +1316,16 @@ def build_medical_resnet50(rng: np.random.Generator) -> dict:
     payload["provenance"] = (
         payload["provenance"]
         + " Scored here by medical_fl.resnet50, on exactly the rows medical_fl.resnet18 is scored "
-          "on, because the published claim being tested is that the deeper network does WORSE: "
-          "MedMNIST v2 reports ResNet-50 at AUC 0.857 against ResNet-18's 0.901."
+          "on, because MedMNIST v2's table lists ResNet-50 at AUC 0.857 below ResNet-18's 0.901 on this "
+          "corpus, and this checks that ordering; the table draws no conclusion about depth."
     )
     payload["expected"] = {
         "graph": graph,
         "accuracy": float((pred == y).mean()),
         "majority_baseline": float(max(np.bincount(y)) / len(y)),
         **declared_metric_expectation("medical_fl.resnet50", y, pred),
-        "note": ("Same rows as the ResNet-18 sample. A lower number here is the reproduction, not "
-                 "a failure."),
+        "note": ("Same rows as the ResNet-18 sample. A figure below the ResNet-18's here matches the "
+                 "table's ordering; it is not a failure."),
     }
     return payload
 
@@ -1531,7 +1545,7 @@ def build_opssat_student(rng: np.random.Generator) -> dict:
         "provenance": (
             "OPS-SAT-AD (Ruszczak et al., Scientific Data 12, 2025; Zenodo "
             "10.5281/zenodo.12588359, CC BY 4.0). Real telemetry from ESA's OPS-SAT CubeSat. The "
-            "benchmark's own test partition entire and unsampled, " + prep_note + "."),
+            "rows are the benchmark's own test partition, entire and unsampled: " + prep_note + "."),
         "input": {"shape": [1, int(z.shape[1])], "dtype": "float32", "preprocessing": [],
                   "layout": layout},
         "feature_names": list(datasets.OPSSAT_FEATURES),
@@ -1542,7 +1556,8 @@ def build_opssat_student(rng: np.random.Generator) -> dict:
             "graph": "model.onnx",
             "minority_class_f1": f1,
             "all_positive_f1": all_pos,
-            "note": (f"Scored on rare-class F1, which is the metric this student is published with; "
+            "note": (f"Scored on rare-class F1, the decision metric its fidelity to the teacher is recorded in "
+                     f"(its headline, AUC PR, is on the card); "
                      f"accuracy would read about {float((pred == y).mean()):.2f} on a partition "
                      f"that is {float(np.mean(y == 1)) * 100:.0f} percent anomalous and would say "
                      f"very little. {f1:.4f} against an all-positive baseline of {all_pos:.4f} is "
@@ -1568,7 +1583,7 @@ def _build_finance_mlp(key: str) -> dict:
     window = float((registry.achieved(key) or {})["minority_class_f1"])
     return {
         "task": "classification",
-        "provenance": teacher["provenance"] + " These are the identical rows and inputs the gradient-boosting teacher's sample ships.",
+        "provenance": _teachers_provenance(teacher["provenance"]) + " These are the identical rows and inputs the gradient-boosting teacher's sample ships.",
         "input": {"shape": [1, x.shape[1]], "dtype": "float32", "preprocessing": [],
                   "layout": f"samples[i] is one transaction's {x.shape[1]} engineered features, raw: the graph scales them itself"},
         "feature_names": names,
@@ -1682,12 +1697,15 @@ def build_finance_student(rng: np.random.Generator) -> dict:
 
     return {
         "task": "classification",
-        "provenance": teacher["provenance"] + (
+        "provenance": _teachers_provenance(teacher["provenance"]) + (
             " Z-scored here by the StandardScaler published in the student's weights.json -- the "
             "same transform it was distilled under. These are the identical rows the gradient-"
-            "boosting teacher's sample ships, so the two numbers on this page describe one row set."),
+            "boosting teacher's sample ships, so the two models' figures on them describe one row set."),
+        # 114, not 32 (the Hub review of 2026-12-05): the layout kept the per-account count from before the window and
+        # pair features joined the inputs.
         "input": {"shape": [1, len(mean)], "dtype": "float32", "preprocessing": [],
-                  "layout": "samples[i] is one transaction's 32 engineered features, z-scored"},
+                  "layout": (f"samples[i] is one transaction's {len(mean)} inputs (32 per-account, 79 per-transaction "
+                             "window and 3 pair features), z-scored by the scaler in this student's weights.json")},
         "samples": z.tolist(),
         "labels": y.tolist(),
         "expected": {
@@ -1695,15 +1713,15 @@ def build_finance_student(rng: np.random.Generator) -> dict:
             "minority_class_f1": f1,
             "all_positive_f1": all_pos,
             "note": (
-                f"{f1:.4f} on THESE rows, which is not the {corpus:.4f} the registry records for "
-                f"this student. That figure is measured on all {corpus_n:,} rows of the test window "
+                f"{f1:.4f} on THESE rows, which is not the {corpus:.4f} on this student's card. "
+                f"That figure is measured on all {corpus_n:,} rows of the test window "
                 f"at its real prevalence of {rate:.2%}, about 1 in {1 / rate:.0f}; these {len(y):,} "
                 f"rows come from the same window but are enriched to {here:.1%} laundering, because "
                 f"an unenriched draw of this size would hold about {len(y) * rate:.0f} positives and "
                 f"every metric on it would be noise. Rare-class F1 rises with prevalence, so the two "
                 f"differ by {f1 / corpus:.1f}x and neither is wrong. " + tail + order
                 + f" Read this number against the {all_pos:.4f} baseline beside it, not against the "
-                "registry's."),
+                "card's."),
         },
     }
 

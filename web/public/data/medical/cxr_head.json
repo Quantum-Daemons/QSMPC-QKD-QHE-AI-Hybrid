@@ -2,7 +2,7 @@
  "_about": "The chest X-ray model's last layer for the medical page's split inference; written by scripts/export_cxr_head.py from the published model.safetensors and checked against the published graphs.",
  "model": "medical_fl.cxr_fedavg",
  "hf_repo": "Daemons-Q/qsh-medical-cxr14-fedavg-resnet18",
- "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
+ "hf_revision": "6836a18136c45b0e5513236d1888edfbfd6eaf3a",
  "features_graph": "onnx/features_int8.onnx",
  "features": 512,
  "weights": [

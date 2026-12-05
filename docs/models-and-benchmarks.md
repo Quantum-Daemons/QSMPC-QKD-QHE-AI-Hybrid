@@ -382,8 +382,8 @@ estimator of Pfeiffer and Gail (2020, eq. 11). The score passes through the reco
 threshold range, 0.002 to 0.05, is the use case's decision context in the config, shared with the BFV scorecard's
 fit. Measured on 2026-11-11 against the whole window with the published graph, and again on 2026-11-12 and on 2026-11-13 at the
 pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; five README-only republishes since
-then moved its pin, to `ce5f9a5` on 2026-12-05, with every file it reads unchanged, and a re-upload of the
-sample with its provenance text corrected moved it to `478de14` on 2026-12-05, the graph and the sample's rows
+then moved its pin, to `ce5f9a5` on 2026-12-05, with every file it reads unchanged, and three more that day (the
+card once, the sample twice with its texts corrected) moved it to `f8ed92a`, the graph and the sample's rows
 and labels unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 

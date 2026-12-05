@@ -1,52 +1,52 @@
 {
  "finance_aml.gbm": {
   "files": {
-   "eval_sample.json": "f01973c17c3823e82db12d9418f7e039936c7c95fa86da9a82e536c372e0f271",
+   "eval_sample.json": "159a32f5cc0a07368fcab0d9c3db2a2b39f52961937328ae5bae1a6402f00f17",
    "feature_spec.json": "38deeb419fc9863735bdc68db1f6580f55c19347e606679cbade02fbb4ddd3e8",
    "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
   },
-  "revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8"
+  "revision": "f8ed92aa587c087be1c0ec01e5e4c6f10fcdd3aa"
  },
  "finance_aml.gnn": {
   "files": {
-   "eval_sample.json": "4e66c824e0b78f690c4c6bc4fe0397672af54f8ebe839800dfea27c38ada7bf7",
+   "eval_sample.json": "9f2070536a1627b527122caa783a019e3e54f298679985ed9837a006288a3ff6",
    "onnx/model.onnx": "c5bc68963c6deea0ad9ddf4e08f822faaf639eb8071ed47510de0e48840a51cd"
   },
-  "revision": "15c6e6b95d1ed75e7a54e32bdab43adcedd7cfbe"
+  "revision": "06e61fdb85c71f08ef1ce189b8602a10e354eefa"
  },
  "finance_aml.gnn_causal": {
   "files": {
-   "eval_sample.json": "0c32a818927075dd83dc0f02f6715e976060498d24b1c9c8cbf3525f02748454",
+   "eval_sample.json": "5ae21812ba7a1191d4701cfd77d298ffaf16442eb49cb2b5f19af2987a0893d6",
    "onnx/model.onnx": "7afd7339ce9a79e6db38c11dcb46f6c83be0c0e2f9779dd265e414fdddc61afa"
   },
-  "revision": "ef1239eccc968231da7148d41ff7f51c32eaa68f"
+  "revision": "16b78858bac61651f063d4b4b5f3f8b5033c4c45"
  },
  "finance_aml.gnn_compact": {
   "files": {
    "eval_sample.json": "e90f12f13f6224b7a7c2c9d6e8bd03f6e6d56dc2c390a08d00d25af0ca35e5e4",
    "weights.json": "fc086bd5269fde1db9c677c8fe558d312e61b0907ffe9f5ac355250491f894b3"
   },
-  "revision": "a2ffd71a5ea792f01ec6959d11dc734f9c1d8180"
+  "revision": "10c1b43af75aa5f269948e6a1c013dce7bedd356"
  },
  "finance_aml.mlp_large": {
   "files": {
-   "eval_sample.json": "a6a3aa39d1ac38e318420858422520009cec23889989f075c1058c769673cf2c",
+   "eval_sample.json": "20357509a9c84ea84e959e020fffc13bc4d654a9394d8ea05d05ee3a0c24795d",
    "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
    "weights.json": "a6d71112897b947045630682533bccfe14a1ac761ca04a257b675015363ca5c2"
   },
-  "revision": "2574252a43c6d551f5dee9dfdce209e10dfb6348"
+  "revision": "cb777c6359ea7911976c6ff1023bff9043ae7ec8"
  },
  "finance_aml.student": {
   "files": {
-   "eval_sample.json": "2daab8dde44135d43c178d4f957aed06593e8e95ee151946152a15278a090bf4",
+   "eval_sample.json": "e980ab2248e0ed54fc74f0563687267825b4cbad98f9110ecfb98dccf53af061",
    "onnx/model.onnx": "bb9216552451632aac9acf9e42cd38f16cc2583e23cd4afe411df86cbbca3fd7",
    "weights.json": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
   },
-  "revision": "d290c8f11dd0a7b0e7035fe38372b9a59b0d2641"
+  "revision": "74ae1736fcce4b0cd04d77a10bd4cd2f4973860c"
  },
  "medical_fl.cxr_fedavg": {
   "files": {
-   "eval_sample.json": "be95f1932e591d6d49a6f2887c625d0b0b89df27a3bde78de746929b9574ce74",
+   "eval_sample.json": "f01e88de1fc4a26a84aa6ad61759a6babc27916befbaf7dd0ac428b5b4f86e1f",
    "feature_spec.json": "12c9fb24e32a86b3506e268fdb38d09771f192a426d7ef0a2e9c318d20d45b77",
    "features_report.json": "e1a91424141bba31fc19d3deb4c05db8595cc3187a6e0e5295ae3417df58167f",
    "onnx/features.onnx": "11eed50ed21ea0d1b858f7cba15e75b2e84112222afe3dc1e6fae41a1c9bae3c",
@@ -54,7 +54,7 @@
    "onnx/model.onnx": "f7c410b0af54a7d5128beff1cc4d4558e0080c871fb270b8271d0c7cc06dd9de",
    "onnx/model_int8.onnx": "b20dad2c613facdda1b4b43c8e0115470c5ade6bc12f4d6dba531b2dc99b452e"
   },
-  "revision": "3d108e7c61910c50b2a434c33f438fd32328c828"
+  "revision": "6836a18136c45b0e5513236d1888edfbfd6eaf3a"
  },
  "medical_fl.encoder_square_head": {
   "files": {
@@ -63,31 +63,31 @@
    "onnx/model.onnx": "493df74a44f7c3beecaab59b681eddc686b4889adc76923034523d1bdad80846",
    "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
   },
-  "revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b"
+  "revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc"
  },
  "medical_fl.nodule3d_square_student": {
   "files": {
-   "eval_sample.json": "47b94d562cba35a7f28bf7cb32988d57fa694947d2a34d7a796791efc61a854a",
+   "eval_sample.json": "4b7ef671d54e510b5997f0d0d6e79cc9cc74647499cf439a66655d4d5565ca95",
    "weights.json": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f"
   },
-  "revision": "a35fccd65fd523e5d018ae9efaf9c4650188f03d"
+  "revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06"
  },
  "medical_fl.resnet18": {
   "files": {
-   "eval_sample.json": "b65fff0b98c3e55924940af459794f18c5c14286bcf6f2c034725d151cbf4378",
+   "eval_sample.json": "de1e1c00a764507426f5522d16a1eb9cc2664cee74fb69bb99ebab33e2a60a74",
    "feature_spec.json": "5c76de07d5f288193cdb887b802ae52c4a85ed213d466426829412490f95dca1",
    "onnx/model.onnx": "e25b8dc2cba9294e2adfa81358627b2239208a7cf890820a323c6c8447bd169f",
    "onnx/model_int8.onnx": "a1e5b6ce9cef59d06e3d6a48aa99444150523e8e4e00ac661a18348eb77de088"
   },
-  "revision": "1f053080cdb3e09225fdc15938204b67c2b3b204"
+  "revision": "9d917264cdaebaba23ebdcff31b9828f87843173"
  },
  "medical_fl.resnet50": {
   "files": {
-   "eval_sample.json": "c86b992d3e94f68656aacd7f3e80b7481b3078ef530dd3a1b54b0992915e25c5",
+   "eval_sample.json": "7bd759dd36f86bddbd8158db10b52a482dba076346c492ab74960a77fdd39479",
    "feature_spec.json": "5c76de07d5f288193cdb887b802ae52c4a85ed213d466426829412490f95dca1",
    "onnx/model.onnx": "44f10daaf4d24b8ed1130da25f5e033471bb35307328b91fdb99817907dab5bb"
   },
-  "revision": "899882e7e1c90b96ef45994bf44f5fc2b4384629"
+  "revision": "dd8f28d4306466b30524848dd5fa3713a0256a59"
  },
  "medical_fl.square_student": {
   "files": {
@@ -95,31 +95,31 @@
    "onnx/model.onnx": "f41f50c6fc357859b037cf7298893fa12c69fa10a2876906b373938eeca61b88",
    "weights.json": "fc984ae400a09e55569d230c8c431f1ddaea487d8516facc625f1d4d270bc27b"
   },
-  "revision": "04189759cef06ab9f159b26b45c05122ab54a699"
+  "revision": "12dce183780ef66843054a8cef75a5c3bfa86273"
  },
  "medical_fl.student": {
   "files": {
-   "eval_sample.json": "3ede61f812699634845ce0496542f91a39823b16ef086d8d03347e471dbda5e1",
+   "eval_sample.json": "26044a21bf460e68ad665be7bc47fff32f1c34ff2df46c9189506a3143c27077",
    "onnx/model.onnx": "3550db7b5ff71393b7c0382224c42c8f9ad51ed8b5857603a3921c12f517ddbc",
    "weights.json": "7b4ab81a951cd65b10301d34badc73f3e641a06ab8e5ceec413c19bba3ec090f"
   },
-  "revision": "1de47e045918bdff706943a9d2ee26db788c48b9"
+  "revision": "7c8004949f79f3e6351db985a992449e05a8b04f"
  },
  "satellite_comms.opssat": {
   "files": {
-   "eval_sample.json": "3f95c5b70d95890c9506ce79a34b2c5a1a546a2f4776902cd01716e9b5b7664a",
+   "eval_sample.json": "5617599becf3df024f5d8ca61dcdccc8a851fd8bbfa5c78534b58640e4b5446f",
    "feature_spec.json": "c4a56d4151889c52d5892ee6e54d0201f3bf80bd35dfdc02a4f6404792ea8c37",
    "onnx/model.onnx": "3ddae79e9ac46a86a0b75dee3f819149127bd07792bf407a40fc4b64b5e561b4"
   },
-  "revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277"
+  "revision": "df264adc4d802c958ecc73d84924f8e790ccaf9d"
  },
  "satellite_comms.opssat_student": {
   "files": {
-   "eval_sample.json": "0a8cdfad8bf0a5dd01cfac50bc4820b188be8872eb6b3bdb8ffed6678ba260d4",
+   "eval_sample.json": "8445d30ad0abd63f0477fe71f4521c197cff465cd5a502ccf159c3fcd39fbd7f",
    "onnx/model.onnx": "008ce438f1b9a9364c2e0b919f206ccb488bb5ee5b8b57540ad631896226454d",
    "weights.json": "970794d7066226866d7965fa4ab06bc09eea83a2224208c44ebe3e0cdb927d0a"
   },
-  "revision": "802a60c1dd9f793ae3fe5ef0c02715e4586b2a01"
+  "revision": "874fcd6cdffbb4188779a39414adca3f483dcff5"
  },
  "satellite_comms.student": {
   "files": {
@@ -127,24 +127,24 @@
    "onnx/model.onnx": "7c27b9a7d115c2e06a0395433248bdcac7f37fc3eb9a4d80229c870d3939d071",
    "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
   },
-  "revision": "88d6529084d9b36d123602e172b222c3c28b3065"
+  "revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8"
  },
  "satellite_comms.telemanom": {
   "files": {
-   "eval_sample.json": "9eaab12a5bec72be6d6d8320eded23cc367639bbc1ea95f9fa015aff1b2ada4b",
+   "eval_sample.json": "0079edcc263caf4e550514eb0b2146af9d5bf4ebd99376a1c797a5cf6e32e7f7",
    "feature_spec.json": "fb3286fe42ac3c6f377658af9a801c9ca4b7730d505aa970644cfdee41e03040",
    "onnx/model.onnx": "09e3fa74c3cf38d58df07728a5ab3d3b7fd1a662d4127a76bd1a711233849045",
    "onnx/model_int8.onnx": "01ca9c6381fe0c49d5cdcdab11d0038279fb33b874165b7470b9d612125f1230"
   },
-  "revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44"
+  "revision": "a343c59c64b6a57f415c80515850c7b26a5e1d46"
  },
  "telecom_ids.nidd": {
   "files": {
-   "eval_sample.json": "85ee29d34a4f592d135457aba0785965b2d573bca4f102fb6c28d2abf49de305",
+   "eval_sample.json": "586a245cc8bc63f7ee1cd2bd2047520cf042260644627473f50bd0555f37a52b",
    "feature_spec.json": "584a6dd4ce618af8adf2544de61f7f5a15017f7cc3cad02a7275b56e302d6831",
    "onnx/model.onnx": "de6444c2af766a45a354f0e839f64db904fcbc6eb854a585ce6685ab6ec51213"
   },
-  "revision": "01a01305a1a882d94fcc42a74aac5eeb66940838"
+  "revision": "c41712c402035e0f66b3eaf9934b79d1472136de"
  },
  "telecom_ids.nidd_federated": {
   "files": {
@@ -152,22 +152,22 @@
    "onnx/model.onnx": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df",
    "weights.json": "f0f9a21d46c38bc510ffe86d16568e380e7ea26d3aa674f016db6611e2a8d3d2"
   },
-  "revision": "821458799c720ef10f96ccdb1fc163c30a64427f"
+  "revision": "0598b636718ff15afb78a4fc5df1dd435ae4e480"
  },
  "telecom_ids.qml": {
   "files": {
-   "eval_sample.json": "ab13a1b828c143b36f25f48a8ff41e7e5301d88fba7b4cf47edceecf74bbbd3e",
+   "eval_sample.json": "f8472f1d57a81ec7b1387cec125d10d14f38379fae8fec9d73c5b95ad597d4dd",
    "feature_spec.json": "b82fbe1101293f6841f00dcfac7e1866e68d6a2511abbb0499149a6c49b2cdb8",
    "onnx/model.onnx": "505c91b833b850f5ac88a8531fc87cc923a7789faca2ad871ca3fdc1732b0834"
   },
-  "revision": "01ab39dc2b7dc184bf7ff92976139fecb7678607"
+  "revision": "560032988b2db36676007d8506d27be4fb056142"
  },
  "telecom_ids.student": {
   "files": {
-   "eval_sample.json": "ecb7f98d2fe853c0dcbf3849a8d3db2aa3f325745187b45db8875bed8839446b",
+   "eval_sample.json": "3ccef31f627067da23038cc58948deddb3ff2e8dbc14399d48b94a4b3b57183d",
    "onnx/model.onnx": "416fb8420048ac6cb139bf2eb0be5f39fe6c38abed3ecb3ecd2ec7c8deb59891",
    "weights.json": "da3a4dae31afaf6d42057197befd843143d6c9a8ca59f022a31349c21020bacd"
   },
-  "revision": "5f4f96b35a70bd4cd3b9e5191f837972bb7a8839"
+  "revision": "fe5a188f7d4e3958875c5732898796c3c7d08ff8"
  }
 }

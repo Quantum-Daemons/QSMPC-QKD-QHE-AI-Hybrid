@@ -19,7 +19,7 @@ page's gradient-boosting teacher. Trained with class weights towards 0.7 times t
 Multi-PNA+EU (seed 1, its BatchNorm statistics recomputed on the fit window) gives the transaction on the same
 windows (generalised distillation, Lopez-Paz et al., ICLR 2016; the weight chosen on validation); PNA's neighbourhoods include later
 transactions of the training window, which reach this model only through its training targets. Its neighbours and features see transactions up to
-the end of their batch of 2,048. The endpoint scaling and seed were chosen on the validation window, and the record below carries every seed's figure.
+the end of their batch of 2,048. The endpoint scaling and seed were chosen on the validation window, and the project's models/metrics.json carries every seed's figure.
 `weights.json` also carries 16 held-out rows with their neighbourhoods for checks, and `eval_sample.json` the same rows in the layout
 of the other models' evaluation samples, with their split and the logits to reproduce, both under the data's licence.
 
@@ -54,12 +54,12 @@ of the other models' evaluation samples, with their split and the logits to repr
 
 - **Target metric**: minority-class F1 (laundering)
 - **Baseline to beat**: 0.6816 - Multi-PNA+EU on AML Small HI: 68.16 +/- 2.65 minority-class F1, five runs (Egressy et al., 'Provably Powerful Graph Neural Networks for Directed Multigraphs', AAAI 2024, arXiv:2306.11586, Table 2), the architecture this model is distilled from, run here from IBM's code on this project's windows over five seeds (finance_aml.gnn, scripts/train/ibm_multignn/). Different setting: this model reads a capped neighbourhood of 16 edges per transaction, where Multi-PNA+EU reads a sample of the whole test-window graph. GFP+XGBoost's 63.23 is the gradient booster's baseline, not a graph model's.
-- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
+- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
 - **Companion metric shown alongside**: `auprc` - reported together because the aggregate figure can look healthy while the class that matters is not.
 
 ## Calibration map
 
-The demo page shows this model's logits and its decision, not a probability, and reads no score through this map. It states what the score would mean as a risk, for a reader who needs one. Fitted on the validation split and scored on the held-out test split.
+The demo page reads no score through this map: it shows this model's logits and its decision, and where it prints a probability, that is the logit's uncalibrated sigmoid against the operating threshold, not a risk. The map states what the score would mean as a risk, for a reader who needs one. Fitted on the validation split and scored on the held-out test split.
 
 $$p = \frac{1}{1 + \exp\!\big(a\,\operatorname{logit}\big(\operatorname{clip}(q,\ \varepsilon,\ 1-\varepsilon)\big) + b\big)}$$
 
@@ -82,7 +82,7 @@ Brier skill against the base rate, \\(1 - \mathrm{BS}/\mathrm{UNC}\\), is 0.4800
 
 Raw is the GNN's own softmax probability. The folded threshold puts 0.5 at the operating point and the class weights of its training raise it, so it is not a risk.
 
-Why Platt and not isotonic: Measured on this GNN's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00078309 is below Platt's 0.00079092 and its log-loss 0.00395845 is above 0.00392862; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.66869868 against the raw 0.66869868, no row tied at the logit clip; isotonic's 0.64867001 comes from the test window's scores tied at 181 values, 1,300,859 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map.
+Why Platt and not isotonic: Measured on this GNN's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00078309 is below Platt's 0.00079092 and its log-loss 0.00395845 is above 0.00392862; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the GNN does (AUPRC 0.66869868 against the raw 0.66869868, no row tied at the logit clip; isotonic's 0.64867001 comes from the test window's scores tied at 181 values, 1,300,859 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map.
 
 ## Training data
 
@@ -95,7 +95,7 @@ Why Platt and not isotonic: Measured on this GNN's windows, not carried from the
 
 ## Notes and limitations
 
-The finance page's graph model under encryption. Trained on the same windows as the published MLP, with the shape, learning rate, endpoint scaling and seed chosen on validation, and distilled from IBM's Multi-PNA+EU run on those windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation; `scripts/train/ibm_multignn/` reproduces the teacher). Its neighbours and features see transactions up to the end of their batch of 2,048. It reads 16 edges per transaction, where the official Multi-GNN models read a sample of the whole test-window graph, so the two are different settings. Its teacher's family is `finance_aml.gnn`, which the IBM tab runs and draws this model against.
+The finance page's graph model under encryption. Trained on the same windows as the published MLP, with the shape, learning rate, endpoint scaling and seed chosen on validation, and distilled from IBM's Multi-PNA+EU run on those windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation; `scripts/train/ibm_multignn/` reproduces the teacher). Its neighbours and features see transactions up to the end of their batch of 2,048. It reads 16 edges per transaction, where the official Multi-GNN models read a sample of the whole graph IBM's loader builds for testing, every edge of the corpus, so the two are different settings. Its teacher's family is IBM's Multi-PNA+EU (finance_aml.gnn), which the finance page's IBM Multi-GNN tab runs and draws this model against.
 
 ## Honest scope
 

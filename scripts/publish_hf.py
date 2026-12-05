@@ -79,8 +79,9 @@ EXTRA_TRAINING_DATA = {
         "",
         "The encoder was fitted to the teacher's pooled features on these images as well as BreastMNIST's 546 training",
         "images; no label of theirs was read. Each image was converted to grey levels and resized whole to 28 x 28 (the",
-        "changes made), and any image within Pearson r = 0.98 of a BreastMNIST validation or test image would have been",
-        "removed (none was). None of their images is in this repository.",
+        "changes made), and any of these images within Pearson r = 0.98 of a BreastMNIST validation or test image would",
+        "have been removed (none was). BreastMNIST's own training images stayed, though 48 of its test images have a",
+        "near-duplicate among them. None of their images is in this repository.",
         "",
         "- **BUS-UCLM** v3 (Vallez, Bueno, Deniz, Rienda and Pastor; Mendeley Data, 2025, doi:10.17632/7fvgj4jsp7.3),",
         "  CC BY 4.0; its 37 Doppler images left out.",
@@ -128,7 +129,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
     if spec.key in TIER_MODELS:
         # Trained on the labels and IBM's Multi-PNA+EU, not distilled from this page's teacher, and costed as a CKKS and MPC hybrid: the
         # student's paragraph below says neither.
-        body += [f"This is the **published non-linear model** the `{spec.usecase}` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs, 32 per-account features,",
+        body += [f"This is a **published non-linear model** the `{spec.usecase}` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs, 32 per-account features,",
                  "79 per-transaction window features and 3 pair features, trained with class weights towards 0.7 times the label plus 0.3 times the probability IBM's",
                  f"Multi-PNA+EU{_teacher(achieved)} gives the transaction on the same windows (generalised distillation, Lopez-Paz et al., ICLR 2016;",
                  "the weight chosen on validation).",
@@ -142,7 +143,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
                  f"Multi-PNA+EU{_teacher(achieved)} gives the transaction on the same",
                  "windows (generalised distillation, Lopez-Paz et al., ICLR 2016; the weight chosen on validation); PNA's neighbourhoods include later",
                  "transactions of the training window, which reach this model only through its training targets. Its neighbours and features see transactions up to",
-                 "the end of their batch of 2,048. The endpoint scaling and seed were chosen on the validation window, and the record below carries every seed's figure.",
+                 "the end of their batch of 2,048. The endpoint scaling and seed were chosen on the validation window, and the project's models/metrics.json carries every seed's figure.",
                  "`weights.json` also carries 16 held-out rows with their neighbourhoods for checks, and `eval_sample.json` the same rows in the layout",
                  "of the other models' evaluation samples, with their split and the logits to reproduce, both under the data's licence."]
     elif spec.key in IBM_MODELS:
@@ -158,7 +159,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
                  "exported model's, in eval mode at the threshold tuned on validation; `logged_test_f1` is the figure IBM's own loop",
                  "logs at the epoch it keeps, in training mode, which is how the paper's figures are made."]
     elif spec.key in SPLIT_MODELS and not private:
-        body += [f"This is the **plaintext** model for the `{spec.usecase}` use case, and its page also runs it split: the",
+        body += [f"This is a **plaintext** model for the `{spec.usecase}` use case, and its page also runs it split: the",
                  f"network up to {SPLIT_MODELS[spec.key]} in the clear on the data owner's side (the visitor's tab), and",
                  "its own last layer under CKKS on those features, encrypted. Nothing else of it is evaluated under",
                  "encryption; what each use case encrypts, if anything, is stated in the notes below."]
@@ -188,7 +189,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
         # student and, on held-out rows, the finance, telecom and OPS-SAT students (finance since Round 84, when it
         # stopped encrypting a bundled PaySim model in its place), and the Telemanom student under CKKS nowhere.
         # The registry notes say what runs, per model, and the card points at them.
-        body += [f"This is the **encrypted-tier** model for the `{spec.usecase}` use case: a",
+        body += [f"This is an **encrypted-tier** model for the `{spec.usecase}` use case: a",
                  "distilled student small enough to evaluate under CKKS. Whether the public demo",
                  "encrypts THIS model differs by use case; the notes below say what actually runs.",
                  "It is not the plaintext teacher, and its numbers should be read against that",
@@ -198,7 +199,7 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
         # "the encrypted path runs a distilled student" was false for most teachers: nothing is
         # distilled from the ResNet-50 or the 5G-NIDD model, and on the satellite page the CKKS check
         # (Round 86) scores the OPS-SAT student, not the Telemanom teacher's own student.
-        body += [f"This is the **plaintext** model for the `{spec.usecase}` use case. No code path",
+        body += [f"This is a **plaintext** model for the `{spec.usecase}` use case. No code path",
                  "evaluates this model under encryption; what each use case encrypts, if anything,",
                  "is stated in the notes below."]
     body += [
@@ -469,8 +470,9 @@ def _calibration_section(cal: dict | None, *, on_page: bool = True, private: boo
           "The demo page reads this model's score $q$ as a risk through this map before it compares it with a "
           "threshold probability, as its decision curve does."
           if cal.get("page_reads_this_map", True) else
-          "The demo page shows this model's logits and its decision, not a probability, and reads no score through this "
-          "map. It states what the score would mean as a risk, for a reader who needs one."))
+          "The demo page reads no score through this map: it shows this model's logits and its decision, and where it "
+          "prints a probability, that is the logit's uncalibrated sigmoid against the operating threshold, not a risk. "
+          "The map states what the score would mean as a risk, for a reader who needs one."))
         + f" Fitted on the {cal['fitted_on'].replace('; ', ' and ')}.",
         "",
         # The map and its definitions in two blocks: on one line they set 736 px in the Hub's 589 px column, and the

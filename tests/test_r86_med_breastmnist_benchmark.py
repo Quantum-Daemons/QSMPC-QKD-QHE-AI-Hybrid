@@ -64,13 +64,16 @@ def test_each_student_accuracy_is_pinned_to_the_registry_s_evaluation_sample() -
     for key, m in models.items():
         assert m["eval_sample_sha256"] == reg[key]["file_sha256"]["eval_sample.json"], key
         assert m["hf_revision"] == reg[key]["hf_revision"] and m["hf_repo_id"] == reg[key]["hf_repo_id"], key
+    # The samples are tracked, so this tree's copy is read first: the published checkout holds main's, and a branch that
+    # corrects a sample's text (the Hub review of 2026-12-05) pins the new file before main has it.
     root = os.environ.get("QSH_PUBLISHED_GRAPHS")
-    if not root:
+    if not all((REPO / "models" / d / "eval_sample.json").exists() for d in LOCAL_DIRS.values()) and not root:
         if os.environ.get("QSH_REQUIRE_PUBLISHED_GRAPHS") == "1":
             pytest.fail("QSH_REQUIRE_PUBLISHED_GRAPHS=1 and QSH_PUBLISHED_GRAPHS is not set")
         pytest.skip("the published evaluation samples are not on this machine (QSH_PUBLISHED_GRAPHS); the pins were checked")
     for key, m in models.items():
-        raw = (Path(root) / "models" / LOCAL_DIRS[key] / "eval_sample.json").read_bytes()
+        here = REPO / "models" / LOCAL_DIRS[key] / "eval_sample.json"
+        raw = (here if here.exists() else Path(root) / "models" / LOCAL_DIRS[key] / "eval_sample.json").read_bytes()
         assert hashlib.sha256(raw).hexdigest() == m["eval_sample_sha256"], key
         assert round(json.loads(raw)["expected"]["accuracy"], 6) == m["accuracy"], key
 

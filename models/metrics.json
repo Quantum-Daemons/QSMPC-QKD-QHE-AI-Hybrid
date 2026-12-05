@@ -86,11 +86,12 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "478de14003d87c0ddeb22cf2407ed347d2c5bcb8",
+    "hf_revision": "f8ed92aa587c087be1c0ec01e5e4c6f10fcdd3aa",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
-    "n_train": 3554841,
+    "n_train": 2843872,
+    "n_val": 710969,
     "positive_rate": 0.00101943,
     "split": "temporal, inductive",
     "wall_clock_s": 557.4
@@ -221,7 +222,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "15c6e6b95d1ed75e7a54e32bdab43adcedd7cfbe",
+    "hf_revision": "06e61fdb85c71f08ef1ce189b8602a10e354eefa",
     "kept_epoch": 33,
     "logged_test_f1": 0.6751,
     "logged_validation_f1": 0.6208,
@@ -488,7 +489,7 @@
         }
       ],
       "time_input_note": "IBM's absolute timestamp, scaled by the fit window's statistics",
-      "why_stopped": "stopped after these seeds, its test inputs lying outside every value training saw (the owner's choice of 2026-11-16)"
+      "why_stopped": "stopped after these seeds, its test inputs lying outside every value training saw (chosen on 2026-11-16)"
     },
     "accuracy": 0.998943,
     "auprc": 0.578913,
@@ -582,7 +583,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "ef1239eccc968231da7148d41ff7f51c32eaa68f",
+    "hf_revision": "16b78858bac61651f063d4b4b5f3f8b5033c4c45",
     "kept_epoch": 16,
     "logged_test_f1": 0.5474,
     "logged_validation_f1": 0.6258,
@@ -965,7 +966,7 @@
         "drop": 0.5977,
         "lag": 0.61748
       },
-      "rule": "the time input whose five seeds have the best mean logged validation F1, then the seed with the best logged validation F1 among its five (the owner's choice of 2026-11-16)"
+      "rule": "the time input whose five seeds have the best mean logged validation F1, then the seed with the best logged validation F1 among its five (chosen on 2026-11-16)"
     }
   },
   "finance_aml.gnn_compact": {
@@ -1027,7 +1028,7 @@
       "positives_calibration": 801,
       "raw_is": "the GNN's own softmax probability. The folded threshold puts 0.5 at the operating point and the class weights of its training raise it, so it is not a risk.",
       "test_rows_clipped_by_logit": 0,
-      "why_not_isotonic": "Measured on this GNN's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00078309 is below Platt's 0.00079092 and its log-loss 0.00395845 is above 0.00392862; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.66869868 against the raw 0.66869868, no row tied at the logit clip; isotonic's 0.64867001 comes from the test window's scores tied at 181 values, 1,300,859 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map."
+      "why_not_isotonic": "Measured on this GNN's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00078309 is below Platt's 0.00079092 and its log-loss 0.00395845 is above 0.00392862; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the GNN does (AUPRC 0.66869868 against the raw 0.66869868, no row tied at the logit clip; isotonic's 0.64867001 comes from the test window's scores tied at 181 values, 1,300,859 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map."
     },
     "data_digest": "60192492ece6cbb6",
     "dataset": "IBM AMLworld HI-Small",
@@ -1044,7 +1045,7 @@
     },
     "endpoint_scaling": "standard",
     "git_sha": "b77996d-dirty",
-    "hf_revision": "a2ffd71a5ea792f01ec6959d11dc734f9c1d8180",
+    "hf_revision": "10c1b43af75aa5f269948e6a1c013dce7bedd356",
     "max_of_seeds_minority_f1": 0.658602,
     "median_of_seeds_minority_f1": 0.651029,
     "min_of_seeds_minority_f1": 0.64177,
@@ -1151,7 +1152,7 @@
     "auprc": 0.643212,
     "auprc_baseline": 0.00152346,
     "auroc": 0.988645,
-    "baseline_gap_note": "On HI-Small the published figures are 63.23 for GFP + XGBoost, 62.86 for GFP + LightGBM and 56.77 for PNA (Altman et al., NeurIPS 2023, Table 2), the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. These 114 features are the 32 per-account aggregates plus 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of 2048 reaching at most 17 minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20. The comparison that means most here is with the booster on the same features: AUPRC 0.6432 against 0.6368. This project's published teacher, XGBoost with its own settings on the same 114 inputs, has AUPRC 0.6428. AMLworld is synthetic by IBM's own statement.",
+    "baseline_gap_note": "On HI-Small the published figures are 63.23 for GFP + XGBoost, 62.86 for GFP + LightGBM and 56.77 for PNA (Altman et al., NeurIPS 2023, Table 2), the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. These 114 features are the 32 per-account aggregates plus 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of 2048 reaching at most 17 minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20 or 64/19/17. The comparison that means most here is with the booster on the same features: AUPRC 0.6432 against 0.6368. This project's published teacher, the same XGBoost settings with another random seed on the same 114 inputs, has AUPRC 0.6428. AMLworld is synthetic by IBM's own statement.",
     "batch_reach_minutes": 17,
     "batch_window": 2048,
     "calibration": {
@@ -1206,7 +1207,7 @@
       "positives_calibration": 801,
       "raw_is": "the MLP's own softmax probability. The folded threshold puts 0.5 at the operating point and the class weights of its training raise it, so it is not a risk.",
       "test_rows_clipped_by_logit": 3,
-      "why_not_isotonic": "Measured on this MLP's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00082561 is below Platt's 0.00085431 and its log-loss 0.00446098 is above 0.00418619; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.64321152 against the raw 0.64321152, with 3 test rows tied at the logit clip; isotonic's 0.62615420 comes from the test window's scores tied at 154 values, 1,227,270 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map."
+      "why_not_isotonic": "Measured on this MLP's windows, not carried from the gradient-boosting teacher's record. Isotonic's Brier 0.00082561 is below Platt's 0.00085431 and its log-loss 0.00446098 is above 0.00418619; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the MLP does (AUPRC 0.64321152 against the raw 0.64321152, with 3 test rows tied at the logit clip; isotonic's 0.62615420 comes from the test window's scores tied at 154 values, 1,227,270 of them exactly zero), and it is the method of the teacher's and the student's records, so the finance records that carry a Platt map differ by the model and not by the map."
     },
     "data_digest": "60192492ece6cbb6",
     "dataset": "IBM AMLworld HI-Small",
@@ -1226,7 +1227,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "2574252a43c6d551f5dee9dfdce209e10dfb6348",
+    "hf_revision": "cb777c6359ea7911976c6ff1023bff9043ae7ec8",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1356,7 +1357,7 @@
     "both_scored_zero": false,
     "calibration": {
       "a": -0.8987138518434814,
-      "argument": "the student's P(laundering), $q = \\sigma(w^\\top z + c)$, where $w^\\top z + c$ is the decision logit the encrypted path decrypts, $z$ the z-scored features and $c$ the student's intercept (`b` in its weights file). The tuned threshold is folded into $c$, so the operating point is $q = 0.5$, a logit of 0",
+      "argument": "the student's P(laundering), $q = \\sigma(w^\\top z + c)$, where $w^\\top z + c$ is the decision logit the page's encrypted path decrypted until 2026-11-25, $z$ the z-scored features and $c$ the student's intercept (`b` in its weights file). The tuned threshold is folded into $c$, so the operating point is $q = 0.5$, a logit of 0",
       "auprc_calibrated": 0.18400147,
       "auprc_raw": 0.18400147,
       "b": 2.451842975513334,
@@ -1405,7 +1406,7 @@
       "positives_calibration": 801,
       "raw_is": "the student's own probability, sigmoid of the decision logit. The folded threshold puts 0.5 at the operating point, so it is not a risk.",
       "test_rows_clipped_by_logit": 8,
-      "why_not_isotonic": "Measured on this student's windows, not carried from the teacher. Isotonic's Brier 0.00134853 is below Platt's 0.00138016 and its log-loss 0.00654373 is above 0.00620012; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.18400147 against the raw 0.18400147, with 8 test rows tied at the logit clip; isotonic's 0.15919617 comes from the test window's scores tied at 140 values, 1,217,115 of them exactly zero), and it is the teacher's method, so the page's two decision curves differ by the model and not by the map. scripts/measure_decision_curve.py records the student's window curve under both maps."
+      "why_not_isotonic": "Measured on this student's windows, not carried from the teacher. Isotonic's Brier 0.00134853 is below Platt's 0.00138016 and its log-loss 0.00654373 is above 0.00620012; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.18400147 against the raw 0.18400147, with 8 test rows tied at the logit clip; isotonic's 0.15919617 comes from the test window's scores tied at 140 values, 1,217,115 of them exactly zero), and it is the teacher's method, so the page's decision curves differ by the model and not by the map. scripts/measure_decision_curve.py records the student's window curve under both maps."
     },
     "disagreement_on_positives": 0.244722,
     "flag_counts": {
@@ -1413,7 +1414,7 @@
       "student_flagged": 5497,
       "teacher_flagged": 1117
     },
-    "hf_revision": "d290c8f11dd0a7b0e7035fe38372b9a59b0d2641",
+    "hf_revision": "74ae1736fcce4b0cd04d77a10bd4cd2f4973860c",
     "metric_delta": 0.307281,
     "metric_delta_pp": 30.7281,
     "metric_name": "minority_class_f1",
@@ -1571,7 +1572,7 @@
     },
     "features_int8_head_auroc": 0.8062589191862829,
     "git_sha": "e81d17b-dirty",
-    "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
+    "hf_revision": "6836a18136c45b0e5513236d1888edfbfd6eaf3a",
     "int8_decisions_differing_at_operating_point": 134,
     "n_parameters": 11170753,
     "n_test_images": 25589,
@@ -1646,7 +1647,7 @@
       },
       "paired_delong_p_one_sided": 0.003493912968737467
     },
-    "hf_revision": "e3ecfbe3dfd7eb88f88fc5bc6091980635b8111b",
+    "hf_revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc",
     "majority_class_rate": 0.730769,
     "metric_name": "accuracy",
     "metric_note": "`auc` is the exported seed's test AUC on all 156 images (the registry's headline) and `auc_judging` the same on the 104 without a near-duplicate, the pre-registration's judging set; `five_seeds_test_auc` is the pre-registered comparison. `student_metric`/`teacher_metric` are accuracy on all 156, because fidelity compares decisions.",
@@ -1720,7 +1721,7 @@
         "5": 0.892568
       }
     },
-    "hf_revision": "a35fccd65fd523e5d018ae9efaf9c4650188f03d",
+    "hf_revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06",
     "majority_class_rate": 0.685879,
     "metric_name": "auc",
     "metric_note": "`auc` is the exported seed's test AUC on all 347 test nodules, chosen by validation AUC as pre-registered; `five_seeds_test_auc` is the pre-registered comparison with the same network with a ReLU, and `ckks` the record's run of the page's module on every test crop.",
@@ -1784,7 +1785,7 @@
       "opset": 18
     },
     "git_sha": "61b855e-dirty",
-    "hf_revision": "1f053080cdb3e09225fdc15938204b67c2b3b204",
+    "hf_revision": "9d917264cdaebaba23ebdcff31b9828f87843173",
     "macro_f1": 0.8249158249158248,
     "n_parameters": 11171266,
     "resolution": 28,
@@ -1838,7 +1839,7 @@
       "opset": 18
     },
     "git_sha": "85209a9-dirty",
-    "hf_revision": "899882e7e1c90b96ef45994bf44f5fc2b4384629",
+    "hf_revision": "dd8f28d4306466b30524848dd5fa3713a0256a59",
     "macro_f1": 0.6492063492063492,
     "n_parameters": 23505858,
     "resolution": 28,
@@ -1887,7 +1888,7 @@
         "5": 0.83939
       }
     },
-    "hf_revision": "04189759cef06ab9f159b26b45c05122ab54a699",
+    "hf_revision": "12dce183780ef66843054a8cef75a5c3bfa86273",
     "majority_class_rate": 0.730769,
     "metric_delta": 0.160257,
     "metric_delta_pp": 16.0257,
@@ -1920,10 +1921,10 @@
       "n_pos": 114,
       "source": "scripts/measure_medical_auc_ci.py"
     },
-    "baseline_gap_note": "This scores far below the 0.901 ResNet-18 baseline. The reason is representational rather than cryptographic: 3,226 parameters over a 14x14 input is a REPRESENTATION choice, not a feasibility limit - and this note said 'a CKKS-feasibility budget' until Round 32, which overstated how forced it was. Kim et al. (arXiv:2506.15258) do HE chest-X-ray inference on a VQGAN latent at downsampling factor 8 rather than on pixels, so the alternative to downsampling 28->14 is re-representing the input. The browser already runs onnxruntime-web, so such an encoder would run locally in plaintext with no privacy loss. Recorded as the sixth falsifiable trigger in the additional-model decision in docs/deliverable-verification.md, not acted on - and note that f=8 on a 28x28 input gives 3.5x3.5, so the transfer is the open measurement rather than a citation. This sentence claimed the trigger existed for two rounds while the table held five rows and none of them was this one; the trigger was written, and the decision moved to a tracked file so the claim can be checked. Round 24 found it had been WORSE than that - a constant predictor, emitting one class for all 156 test images, with accuracy 0.730769 exactly equal to the majority-class rate and AUC 0.354, below random. It was invisible because the registry declared `auc` while the record stored `accuracy`, and because this student had neither protection its teacher already had: class-weighted loss and AUC-based model selection. Both were added. Read `n_classes_predicted` and `majority_class_rate` beside the score - an accuracy equal to the majority rate is the signature of a model that learned nothing. Workings: references/medical-student-collapse-investigation.md.",
+    "baseline_gap_note": "This scores far below the 0.901 ResNet-18 baseline. The reason is representational rather than cryptographic: 3,226 parameters over a 14x14 input is a REPRESENTATION choice, not a feasibility limit. Kim et al. (arXiv:2506.15258) do HE chest-X-ray inference on a VQGAN latent at downsampling factor 8 rather than on pixels, so the alternative to downsampling 28->14 is re-representing the input, and the browser already runs onnxruntime-web, so such an encoder runs locally in plaintext with no privacy loss. That was recorded as the sixth falsifiable trigger in the additional-model decision in docs/deliverable-verification.md, and it was met on 2026-11-30: medical_fl.encoder_square_head, an encoder fitted to the ResNet-18's features that runs in the browser in plaintext, with a square head under CKKS. Before class-weighted loss and AUC-based model selection were added, this student was a constant predictor, emitting one class for all 156 test images, with accuracy 0.730769 exactly equal to the majority-class rate and AUC 0.354, below random. Read `n_classes_predicted` and `majority_class_rate` beside the score - an accuracy equal to the majority rate is the signature of a model that learned nothing. Workings: references/medical-student-collapse-investigation.md.",
     "both_scored_zero": false,
     "disagreement_on_positives": 0.149123,
-    "hf_revision": "1de47e045918bdff706943a9d2ee26db788c48b9",
+    "hf_revision": "7c8004949f79f3e6351db985a992449e05a8b04f",
     "majority_class_rate": 0.730769,
     "metric_delta": 0.096154,
     "metric_delta_pp": 9.6154,
@@ -1956,7 +1957,7 @@
     },
     "f1": 0.918918918918919,
     "git_sha": "21e2e46-dirty",
-    "hf_revision": "45cf6b8808cd63b36660daa4f165ad9ccaf22277",
+    "hf_revision": "df264adc4d802c958ecc73d84924f8e790ccaf9d",
     "n_features": 19,
     "n_test_segments": 529,
     "n_train_segments": 1594,
@@ -1968,7 +1969,7 @@
     "auc_pr": 0.968055,
     "both_scored_zero": false,
     "disagreement_on_positives": 0.070796,
-    "hf_revision": "802a60c1dd9f793ae3fe5ef0c02715e4586b2a01",
+    "hf_revision": "874fcd6cdffbb4188779a39414adca3f483dcff5",
     "metric_delta": 0.014571,
     "metric_delta_pp": 1.4571,
     "metric_name": "minority_class_f1",
@@ -2027,7 +2028,7 @@
       "teacher": 0.304488
     },
     "git_sha": "365785e-dirty",
-    "hf_revision": "88d6529084d9b36d123602e172b222c3c28b3065",
+    "hf_revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8",
     "k_rows": 8,
     "metric_delta": 0.010171,
     "metric_delta_pp": 1.0171,
@@ -2989,7 +2990,7 @@
       "opset": 17
     },
     "git_sha": "02e05ff-dirty",
-    "hf_revision": "aeb0f5f37b411982ecac0d1110caacfbf0ac7d44",
+    "hf_revision": "a343c59c64b6a57f415c80515850c7b26a5e1d46",
     "metric_note": "ESA-ADB's event-wise F0.5 for anomalies alone, scored by a reimplementation of its ESAScores: an anomaly is detected when any flagged event intersects it, and a flagged event is a false positive only when it intersects no annotated event of any category. corrected_event_wise_f0_5 multiplies event precision by the time-level true-negative rate, as ESA-ADB reports it; event_wise_f0_5 does not. Telemanom's paper prints 0.71 under F0.5 in its Table 2, though its own precision and recall there (87.5% and 80.0% overall) give 0.86. point_adjusted_f1 is shown only to expose how much point adjustment inflates: Kim et al. (AAAI 2022) show that under point adjustment even a random anomaly score can reach state-of-the-art. Only labels whose ESA-ADB Category is 'Anomaly' count as positives; the 63 rare nominal events annotated on these six channels do not.",
     "n_anomaly_events_timeline": 51,
     "n_anomaly_intervals": 320,
@@ -3241,7 +3242,7 @@
     },
     "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads the IdleTime column, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (the contradictory-copies rows). The two counterfactual rows restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. The cross-base-station rows train on one base station and test on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (the without-TTL-and-hops rows).",
     "git_sha": "c0e4421-dirty",
-    "hf_revision": "01a01305a1a882d94fcc42a74aac5eeb66940838",
+    "hf_revision": "c41712c402035e0f66b3eaf9934b79d1472136de",
     "leak_counterfactual_accuracy": 0.999987,
     "leak_counterfactual_accuracy_gain": 0.002055,
     "leak_counterfactual_features": [
@@ -3519,7 +3520,7 @@
       "same_class_as_the_page": 2048
     },
     "flamby_macro_f1": 0.970821,
-    "hf_revision": "821458799c720ef10f96ccdb1fc163c30a64427f",
+    "hf_revision": "0598b636718ff15afb78a4fc5df1dd435ae4e480",
     "l2": 1e-06,
     "local_iterations": 20,
     "masked_messages": 270,
@@ -3592,7 +3593,7 @@
     },
     "framing": "Architecture comparison, not a performance claim. The published model is the random forest; the quantum-kernel SVC and the variational QNN are recorded beside it and not published. The data is synthetic because no public real QKD-attack capture was found. Published QML-IDS results are mixed rather than uniformly below a random forest: Al-Kuwari et al. (arXiv:2509.14282) report a hybrid QLSTM at 94.7% against their own random forest, while arXiv:2512.05069 was withdrawn by its own authors for insufficient evaluation. Per-class F1 is the headline; aggregate accuracy is shown beside it because Engelen et al. (WTMC 2021) demonstrated it stays at 0.99 across a label correction that moved Bot F1 from 0.60 to 0.99.",
     "git_sha": "67dcd50-dirty",
-    "hf_revision": "01ab39dc2b7dc184bf7ff92976139fecb7678607",
+    "hf_revision": "560032988b2db36676007d8506d27be4fb056142",
     "n_classes": 8,
     "n_samples": 2400,
     "quantum_beats_classical": false,
@@ -3626,7 +3627,7 @@
     "agreement": 0.995,
     "argmax_location": "a garbled circuit, on additive shares of the 8 masked class scores (the page, since 2026-11-23)",
     "distilled_on": "teacher predict_proba (soft targets), weighted one-copy-per-class",
-    "hf_revision": "5f4f96b35a70bd4cd3b9e5191f837972bb7a8839",
+    "hf_revision": "fe5a188f7d4e3958875c5732898796c3c7d08ff8",
     "macro_f1": 0.988329,
     "metric_note": "Read `n_classes_predicted` before `macro_f1`. A linear student that stops predicting a class scores 0 on it by construction, and macro F1 then averages in a zero that looks like poor discrimination rather than an absent output - this repo's own QNN carries exactly that defect and is documented as doing so, so the check is not hypothetical. `agreement` is recorded but is NOT evidence the minority classes survived: agreement on the finance student rose from 0.884 to 0.947 across a change that left minority-class F1 unmoved, which is why per-class F1 is the headline here and the aggregate is a companion.",
     "n_classes": 8,

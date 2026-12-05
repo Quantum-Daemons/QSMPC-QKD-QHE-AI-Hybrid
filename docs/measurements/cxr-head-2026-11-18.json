@@ -1,7 +1,7 @@
 {
  "_about": "The chest X-ray model's last layer for the medical page's split inference; written by scripts/export_cxr_head.py from the published model.safetensors and checked against the published graphs.",
  "model": "medical_fl.cxr_fedavg",
- "hf_revision": "3d108e7c61910c50b2a434c33f438fd32328c828",
+ "hf_revision": "6836a18136c45b0e5513236d1888edfbfd6eaf3a",
  "check": {
   "films": 16,
   "max_abs_logit_difference_float32": 1.2305400947099088e-06,
@@ -22,6 +22,13 @@
    "card_republished_on": "2026-12-05",
    "pin_moved_on": "2026-12-05",
    "why": "a README-only republish of the card after #10 merged (the card as the registry writes it after batches 29 and 30); every file the pin records (eval_sample.json, feature_spec.json, features_report.json, onnx/features.onnx, onnx/features_int8.onnx, onnx/model.onnx, onnx/model_int8.onnx) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
+  },
+  {
+   "from": "3d108e7c61910c50b2a434c33f438fd32328c828",
+   "card_republished_on": "2026-12-05",
+   "sample_republished_on": "2026-12-05",
+   "pin_moved_on": "2026-12-05",
+   "why": "a README-only republish of the card and a re-upload of the evaluation sample with its texts corrected after the Hub review of 2026-12-05 (the card as the registry writes it after batch 33); read from the Hub's file listing, every pinned file but README.md and eval_sample.json has the same SHA-256 at both revisions, and the sample differs in its texts alone (its samples, labels and expected figures are equal)"
   }
  ]
 }

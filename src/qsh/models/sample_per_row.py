@@ -85,10 +85,16 @@ def per_row_record(sample: dict, graph: Path) -> dict:
     width = max(1, data.size // n)
     flat = data.reshape(n, width)
     common = {"rows": n, "read_from": name, "tolerance": TOLERANCE, "graph": graph.name}
+    # An int8 graph quantises its activations over the rows it is given, so a record made from all rows in one batch
+    # is that batch's: the BreastMNIST ResNet-18's row 85 changes class scored alone (the Hub review of 2026-12-05).
+    int8 = "int8" in graph.name
     if task == "forecast":
         return {**common, "values": [[_short(v) for v in row] for row in flat],
                 "note": "Each window's forecast, from this file's samples and graph by the page's rule; the page "
-                        "compares every value."}
+                        "compares every value."
+                        + (" The graph is int8 and quantises its activations over the windows it is given: these are "
+                           "all of this file's windows forecast together in one batch, and a window forecast alone "
+                           "can differ slightly." if int8 else "")}
 
     thr = sample.get("expected", {}).get("decision_threshold")
     kind = output_kind(name)
@@ -120,7 +126,10 @@ def per_row_record(sample: dict, graph: Path) -> dict:
     return {**common, "predicted": predicted, "margin": margin, "margin_is": what,
             "note": "Each row's class by the page's rule and its margin to the decision boundary, from this file's "
                     "samples, preprocessing and graph with onnxruntime; the page compares every row, and a different "
-                    "class within the tolerance of the boundary is a near tie, reported rather than failed."}
+                    "class within the tolerance of the boundary is a near tie, reported rather than failed."
+                    + (" The graph is int8 and quantises its activations over the rows it is given: these are all of "
+                       "this file's rows scored together in one batch, and a row near the boundary can change class "
+                       "when scored alone." if int8 else "")}
 
 
 def implied_metrics(sample: dict, record: dict) -> dict[str, float]:

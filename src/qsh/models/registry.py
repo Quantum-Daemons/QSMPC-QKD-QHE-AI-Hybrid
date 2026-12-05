@@ -336,7 +336,8 @@ DS_BREASTMNIST = DatasetSpec(
     licence_checked="2026-10-26",
     publishable=True,
     notes=(
-        "780 images at 28x28. The tiny tier; also the source of the FHE-feasible T1 student. "
+        "780 images at 28x28, MedMNIST's smallest size; also the corpus of this project's three encrypted BreastMNIST "
+        "models. "
         "TWO problems, both upstream of MedMNIST, both checked 2026-08-10. "
         "LICENCE: MedMNIST licenses ITSELF CC BY 4.0, but BreastMNIST is a resize of BUSI "
         "(Al-Dhabyani et al., Data in Brief 28:104863, 2020) and the CC BY there attaches to the "
@@ -349,7 +350,7 @@ DS_BREASTMNIST = DatasetSpec(
         "licence; the authors made no repository deposit; and every Kaggle mirror carries a licence "
         "its uploader chose, none of them an author. So the BUSI authors publish no licence: the "
         "data was released publicly with no terms, and the only licence anyone states is "
-        "MedMNIST's CC BY 4.0 for its derived dataset. The three HF repos stay public on that "
+        "MedMNIST's CC BY 4.0 for its derived dataset. The five Hub repos trained on it stay public on that "
         "basis, by decision (2026-10-26). That differs from CIC-IDS2017, declined, and ImageNet, "
         "dropped: their providers state conflicting or restrictive terms, and BUSI's state none. "
         "CONTAMINATION: Pawlowska, Karwat & Zolek (Letter to the Editor, Data in Brief 48:109247, "
@@ -363,9 +364,11 @@ DS_BREASTMNIST = DatasetSpec(
         "trained as malignant and scored as benign. That is 1 of 156 test images, 0.64%, which the "
         "model cannot get right and which no amount of training fixes. Loosening to RMSE<=0.05 "
         "finds 216 near-duplicate pairs, 120 crossing a split boundary and 6 both crossing AND "
-        "contradicting - but those are threshold-dependent and the exact pair is the only hard "
-        "number. So the letter's 19% does NOT wholesale survive downsampling; a real floor on this "
-        "benchmark does."
+        "contradicting. Measured again on 2026-11-30 by Pearson correlation "
+        "(docs/measurements/breastmnist-near-duplicates-2026-11-30.json): 52 of the 156 test images have a "
+        "near-duplicate at r >= 0.98 among the training and validation images (48 among the training images alone), "
+        "and 145 of the 546 training images have another; without those 52 the two published models measured there "
+        "move by at most 0.0021 in AUC."
     ),
     # Both layers, because the corpus is a derivative and CC BY credit runs through to the source.
     # The second sentence is not decoration: the licence note above records that the upstream grant
@@ -429,7 +432,8 @@ DS_NIH_CXR14 = DatasetSpec(
         "reports, not read from the images; a radiologist re-reading 50 images per finding put Effusion's positive "
         "predictive value at 70 to 74% (Oakden-Rayner, Academic Radiology 27:106, 2020). DUPLICATES: 25 groups of "
         "pixel-identical images, three of them across the official split, among them the ten pairs NIH's change log of "
-        "2026-10-09 lists; training drops 26 images. VIEW: AP films, typically taken at the bedside, carry more effusion "
+        "2026-10-09 lists; training drops 26 images, 19 from train_val and 7 from the test list, so the test figures "
+        "are on 25,589 of its 25,596 images. VIEW: AP films, typically taken at the bedside, carry more effusion "
         "than PA films, and the test split more than train_val (AP 20.0% and PA 15.8% against 12.6% and 8.6%)."),
     attribution=(
         "NIH Clinical Center, ChestX-ray14, https://nihcc.app.box.com/v/ChestXray-NIHCC. Wang X, Peng Y, Lu L, Lu Z, "
@@ -735,7 +739,7 @@ DS_5G_NIDD = DatasetSpec(
         "authors' repository of record. "
         "ONE COLUMN MATTERS MORE THAN THE REST. This is "
         "`BTS1_BTS2_fields_preserved.csv`, 113 columns. The release also ships `Combined.csv` at 52 "
-        "columns, which is what this project trained on until Round 50. Same rows, same classes, "
+        "columns, which is what this project trained on until 17 August 2026. Same rows, same classes, "
         "same distribution - and all 52 of Combined's columns are informationally identical in the "
         "wide file, equal distinct-value counts on every one, so Combined is a strict column "
         "SUBSET. It omits `IdleTime`, a column worth 22 accuracy points on the rows as published "
@@ -746,7 +750,8 @@ DS_5G_NIDD = DatasetSpec(
         "dropped, as `StartTime` is. Five other columns Combined lacks (`Dir`, `Flgs`, `TcpOpt`, "
         "`sVlan`, `dVlan`) are worth 0.0006 accuracy between them - which is redundancy rather than "
         "emptiness, since `Dir` alone separates ICMPFlood at one-vs-rest AUC 0.9811 and `TcpOpt` "
-        "separates SlowrateDoS at 0.9433. The other 41 columns already carry what they carry. "
+        "separates SlowrateDoS at 0.9433 on the rows as published (0.9742 and 0.9246 on the rows the models now "
+        "use). The other 41 columns already carry what they carry. "
         "SIXTY-SEVEN OF THE 113 COLUMNS ARE UNUSABLE and the loader drops them with reasons attached "
         "(qsh.models.datasets.NIDD_DROPPED, republished in the model's feature_spec.json): 3 labels "
         "(`Attack Type`, its binary collapse `Label`, and `Attack Tool` which scores accuracy 0.9615 "
@@ -760,8 +765,9 @@ DS_5G_NIDD = DatasetSpec(
         "on the two copies cannot pass accuracy 0.7685, so a higher score rests on a column that "
         "differs between them: `Unnamed: 0`, `Rank`, `Seq`, `Offset` or `IdleTime`. The dataset "
         "paper's 9-class baselines (Samarakoon et al., arXiv:2212.01298) rank `Seq` and `Offset` "
-        "among their top-10 inputs, and Wang, Fok & Thing's 28 inputs include `Offset`. See "
-        "M_NIDD's baseline_source below."
+        "among their top-10 inputs, and Wang, Fok & Thing's 28 inputs include `Offset`. What that "
+        "means for the published 5G-NIDD figures is under \"Published baselines this is measured against\" on the "
+        "5G-NIDD classifier's card (telecom_ids.nidd)."
     ),
     # Taken VERBATIM from the Metax record's own `bibliographic_citation`, not assembled here. An
     # assembled credit line is a place to guess an author list; the depositors published the form
@@ -880,7 +886,7 @@ M_AML = MetricSpec(
     ceiling_source=(
         "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', "
         "arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split "
-        "(60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under "
+        "(60/20/20 by transaction time) over five seeds, and 80.89 +/- 0.32 under "
         "FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. "
         "The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, "
         "'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), "
@@ -1020,7 +1026,7 @@ M_ESA = MetricSpec(
         "Mission1 lightweight (ch. 41-46), Telemanom-ESA-Pruned: corrected event-wise F0.5 0.968 (precision 0.999, "
         "recall 0.862) for ANOMALIES ALONE, which is what this project scores, so it is the like-for-like row. Earlier "
         "versions of this note cited Table 2's 0.786 (Table 4 of the DMLR version), which scores all events but communication gaps, anomalies PLUS annotated rare "
-        "nominal events: a real number, and the lenient row. The model is now trained, thresholded and "
+        "nominal events: a real number, and the lenient row. The Telemanom forecaster is now trained, thresholded and "
         "scored by ESA-ADB's own recipe and rules (scripts/train/satellite_telemanom.py): its Mission1 split, the 30 s "
         "zero-order hold, its scaling and training windows, Telemanom's thresholding as ESA-ADB's "
         "TelemanomThresholding applies it, and a reimplementation of its ESAScores over the test half's 29 anomalies. "
@@ -1125,7 +1131,7 @@ M_NIDD = MetricSpec(
         "BOTH are accuracies on the BINARY benign-versus-malicious task, while this model is scored "
         "on 9 classes, which is why the row shows no published number. The 9-class anchors are the "
         "dataset paper's random forest at 99.48% accuracy on its top-10 features (Samarakoon et "
-        "al., arXiv:2212.01298) and BiTAD (Future Internet 17(11):482) at 90.47%. Caveats. (1) The Wang, Fok & Thing authors' own claim is about "
+        "al., arXiv:2212.01298) and BiTAD (Future Internet 17(11):482) at 90.47% accuracy on the multiclass task. Caveats. (1) The Wang, Fok & Thing authors' own claim is about "
         "generalisation to UNSEEN attacks rather than about the headline; "
         "`references/REFERENCES.md` WS2 records this. (2) THOSE FIGURES ARE ON THE ROWS AS PUBLISHED, "
         "WHERE ONE ATTACKER'S FLOOD IS PRESENT TWICE UNDER CONTRADICTORY LABELS, and this model's are "
@@ -1220,8 +1226,8 @@ _SPECS: tuple[ModelSpec, ...] = (
         label="Graph-feature gradient boosting",
         # NOT IBM's Graph Feature Preprocessor (GFP): that ships in `snapml` under a proprietary
         # licence and is excluded here. scripts/train/finance_aml.py reimplements graph features.
-        architecture=("per-account and structural graph features computed by this project "
-                      "(not IBM's Graph Feature Preprocessor) + XGBoost"),
+        architecture=("114 inputs computed by this project (not IBM's Graph Feature Preprocessor): per-account and "
+                      "structural graph features, per-transaction window features and pair counts + XGBoost"),
         params=None,
         dataset=DS_AMLWORLD,
         metric=M_AML,
@@ -1236,7 +1242,8 @@ _SPECS: tuple[ModelSpec, ...] = (
                "deployment needs that history to score a new transaction. It is not evaluated under "
                "encryption: since 2026-11-25 the public page encrypts its AMLworld square network, trained on the "
                "labels rather than distilled, on the 8,192 test-window rows of this model's sample and on one of them "
-               "for its one-row CKKS step; until then it encrypted finance_aml.student, distilled from this model, on "
+               "for its one-row CKKS step; until then it encrypted the CKKS-linear student distilled from this model "
+               "(finance_aml.student) on "
                "those rows, and a four-feature PaySim surrogate for the one-row step."),
     ),
     ModelSpec(
@@ -1261,7 +1268,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=("Encrypted on the public page until 2026-11-25: its private-inference figure "
                "scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of "
                "the gradient-boosting teacher's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since "
-               "then both of the page's encrypted paths run the AMLworld square network instead "
+               "then the two page paths that encrypted it run the AMLworld square network instead "
                "(references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row "
                "CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the "
                "four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a "
@@ -1291,7 +1298,8 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=("A non-linear model the finance page runs under encryption beside its square network, the linear layers under CKKS and the ReLUs and argmax in garbled circuits. Trained on the fit window with class weights, "
                "distilled from IBM's Multi-PNA+EU run on the same windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation); "
                "scaling and seed chosen on the validation window, every seed's figure in the record. Its features see transactions up to the end of their batch of 2,048, as the Graph Feature Preprocessor paper processes them. "
-               "Its teacher's family is `finance_aml.gnn`, IBM's Multi-PNA+EU trained here under IBM's protocol; the IBM tab runs that model's best seed on validation and draws this MLP against it."),
+               "Its teacher's family is IBM's Multi-PNA+EU (finance_aml.gnn), trained here under IBM's protocol; the finance page's IBM Multi-GNN tab runs that model's best seed on validation and draws this MLP against it. "
+               "Its record's teacher_agreement is agreement with the gradient-boosting teacher's decisions (finance_aml.gbm) at that model's threshold, not with Multi-PNA+EU."),
     ),
     ModelSpec(
         usecase="finance_aml",
@@ -1318,7 +1326,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=("The finance page's graph model under encryption. Trained on the same windows as the published MLP, with the shape, learning rate, endpoint scaling and seed chosen on validation, "
                "and distilled from IBM's Multi-PNA+EU run on those windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation; "
                "`scripts/train/ibm_multignn/` reproduces the teacher). Its neighbours and features see transactions up to the end of their batch of 2,048. It reads 16 edges per transaction, "
-               "where the official Multi-GNN models read a sample of the whole test-window graph, so the two are different settings. Its teacher's family is `finance_aml.gnn`, which the IBM tab runs and draws this model against."),
+               "where the official Multi-GNN models read a sample of the whole graph IBM's loader builds for testing, every edge of the corpus, so the two are different settings. Its teacher's family is IBM's Multi-PNA+EU (finance_aml.gnn), which the finance page's IBM Multi-GNN tab runs and draws this model against."),
     ),
     # IBM's two models after the page's own (Round 86, 2026-11-18): the browser takes the first published model as the
     # pipeline's default (browserModels) and the first industry model with a record as the page's headline
@@ -1343,7 +1351,8 @@ _SPECS: tuple[ModelSpec, ...] = (
         # Published on the owner's approval of its card, 2026-11-18 (Round 86).
         hf_repo="qsh-finance-aml-gnn",
         eval_split=("16 held-out transfers of the temporal test window, the published MLP's fixtures, half of them laundering, "
-                    "with the neighbourhood IBM's loader samples for them from the test window's whole graph"),
+                    "with the neighbourhood IBM's loader samples for them from the graph it builds for testing, every "
+                    "edge of the corpus"),
         notes=(
             "IBM's official Multi-PNA+EU, trained here from IBM's code (IBM/Multi-GNN at 252b025, Apache-2.0, with "
             "scripts/train/ibm_multignn/project_split.patch for this project's windows) for IBM's 100 epochs, five seeds. "
@@ -1352,17 +1361,18 @@ _SPECS: tuple[ModelSpec, ...] = (
             "pass; the exported one has them recomputed on the fit window (precise_bn.py), and its figures are scored in "
             "eval mode at the threshold tuned on validation. The page runs it "
             "in plaintext: onnxruntime-web scores its 16 held-out transfers with the neighbourhood IBM's loader sampled "
-            "for them, and nothing of it runs under encryption. IBM's protocol reads each window's whole graph, so a "
-            "transfer's neighbourhood can include later transfers, which the tab counts; its causal twin is "
-            "finance_aml.gnn_causal. The compact GNN and the MLP are distilled from this model, seed 1. "
+            "for them, and nothing of it runs under encryption. IBM's protocol samples neighbourhoods from a graph that, "
+            "for testing, holds every edge of the corpus, so a transfer's neighbourhood can include later transfers, "
+            "which the finance page's IBM Multi-GNN tab counts; its causal twin is the causal Multi-PNA+EU "
+            "(finance_aml.gnn_causal). The compact GNN and the MLP are distilled from this model, seed 1. "
             "Message passing over the whole graph needs every account's neighbourhood at scoring time, which the "
             "browser holds here only for these 16 transfers. Bilgi et al. (arXiv:2610.18054v2, preprint) run an "
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
             "generation and network communication - and its encrypted predictions agree with those of the same network "
-            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
-            "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. Nor is Multi-PNA the strongest published model on Egressy et al.'s split: the published version of MEGA (TMLR 08/2026) "
+            "re-runs it at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),
     ),
@@ -1400,15 +1410,15 @@ _SPECS: tuple[ModelSpec, ...] = (
             "statistics are recomputed on the fit window, so its normalisation does not read the test window either. The "
             "record also gives the same checkpoints' test F1 under the plain batches of 2,048, under which lag's input "
             "lies outside the range training saw for part of the test window, as the card states. It runs in plaintext "
-            "in this tab, beside its twin finance_aml.gnn. "
+            "in the finance page's IBM Multi-GNN tab, beside its twin, IBM's Multi-PNA+EU (finance_aml.gnn). "
             "Message passing over the whole graph needs every account's neighbourhood at scoring time, which the "
             "browser holds here only for these 16 transfers. Bilgi et al. (arXiv:2610.18054v2, preprint) run an "
             "edge-centric GNN under CKKS on the IBM AML benchmark at 5.31 s per queried transaction (1.65 s amortized "
             "over a batch of 16) with HEonGPU on one RTX 5090, with the graph held in plaintext by the server - "
             "server-side evaluation only, since those figures exclude the client's encryption and decryption, key "
             "generation and network communication - and its encrypted predictions agree with those of the same network "
-            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. It is not the best published figure on this split: the published version of MEGA (TMLR, "
-            "see the ceiling) re-runs Multi-PNA at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
+            "in plaintext, its ReLU replaced by a degree-5 polynomial, on 99.25% of 2,000 test seed edges. Nor is Multi-PNA the strongest published model on Egressy et al.'s split: the published version of MEGA (TMLR 08/2026) "
+            "re-runs it at 67.35 +/- 2.89 on Small HI, below FraudGT, Multi-FraudGT and every "
             "MEGA variant in its table."
         ),
     ),
@@ -1428,8 +1438,10 @@ _SPECS: tuple[ModelSpec, ...] = (
                "Its training regime is not the baseline's: torchvision's 7x7 stride-2 stem with "
                "max-pool, early-stopped at 39 of at most 60 epochs at lr 3e-4 (manifest.json), "
                "where MedMNIST v2's 28-px ResNets use a 3x3 stride-1 stem without max-pool and 100 "
-               "epochs at lr 1e-3. Close, not like for like. It is the teacher medical_fl.student "
-               "is distilled from. MedMNIST states that its dataset is NOT intended for clinical use, "
+               "epochs at lr 1e-3. Close, not like for like. It is the teacher of the page's three encrypted "
+               "BreastMNIST models: the CKKS-evaluable CNN student (medical_fl.student), the fully encrypted "
+               "square-activation student (medical_fl.square_student) and the encoder with an encrypted square head "
+               "(medical_fl.encoder_square_head). MedMNIST states that its dataset is NOT intended for clinical use, "
                "and neither is this model."),
     ),
     ModelSpec(
@@ -1456,8 +1468,10 @@ _SPECS: tuple[ModelSpec, ...] = (
             "ImageNet-pretrained (AlexNet, VGG16, DenseNet-121, EfficientNet-B4 in MedMNIST+) are "
             "deliberately absent: this project dropped ImageNet weights over redistribution terms, "
             "so their published numbers are not comparable to a from-scratch run. No student is "
-            "distilled from this model: the page's encrypted tier runs medical_fl.student, distilled "
-            "from medical_fl.resnet18. MedMNIST states that its dataset is NOT intended for clinical "
+            "distilled from this model: the page's three encrypted BreastMNIST models, the CKKS-evaluable CNN student "
+            "(medical_fl.student), the fully encrypted square-activation student (medical_fl.square_student) and the "
+            "encoder with an encrypted square head (medical_fl.encoder_square_head), learn from the ResNet-18 "
+            "(medical_fl.resnet18). MedMNIST states that its dataset is NOT intended for clinical "
             "use, and neither is this model."
         ),
     ),
@@ -1480,8 +1494,9 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=("Genuine encrypted convolution (im2col + CKKS dot_plain), but not end to end under "
                "CKKS. In the browser each layer's output is decrypted, ReLU and average pooling run "
                "in plaintext in the client, and the class is the argmax of decrypted logits; the "
-               "page's MPC argmax runs on the WDBC logistic regression, not on this CNN, and on "
-               "logits the client has already decrypted. The full "
+               "pipeline's MPC argmax step runs on the WDBC logistic regression's logits, which the client has "
+               "already decrypted, not on this CNN (the separate path below runs this CNN's ReLUs and argmax in "
+               "garbled circuits). The full "
                "deployment's hybrid path, which runs a federated CNN of this shape rather than these "
                "weights, keeps ReLU on secret shares (MPyC) and pools each share locally; its masked "
                "conversion masks every CKKS slot the client can decode, and each run bounds the "
@@ -1525,7 +1540,9 @@ _SPECS: tuple[ModelSpec, ...] = (
                "scale missed the 1e-3 limit on every image and is not offered. Its operating point is the argmax, as "
                "pre-registered: it flags 66 of the 156 test images as malignant and catches 31 of the 42 malignant "
                "ones (recall 0.738, specificity 0.693), so its accuracy, 0.705, is below the 0.731 of always "
-               "answering benign; the CKKS student's argmax flags 42 (recall 0.571, specificity 0.842). MedMNIST "
+               "answering benign; the CKKS-evaluable CNN student's (medical_fl.student) argmax flags 42 (recall 0.571, "
+               "specificity 0.842). The medical page runs this model end to end under CKKS in a Web Worker on the 156 "
+               "official test images, both pinned Hub files. MedMNIST "
                "states that its dataset is NOT intended for clinical use, and neither is this model."),
     ),
     # The 3D nodule student (Round 86, batch 4; the owner's choice of 2026-11-25 to stage it on the Hub, privately first).
@@ -1548,7 +1565,8 @@ _SPECS: tuple[ModelSpec, ...] = (
         hf_repo="qsh-medical-lidc-nodule3d-ckks-square-student",
         # `scripts/export_nodule3d_student.py` writes the sample and states this split in it (SAMPLE_SPLIT).
         eval_split=("twelve of the 347 test nodules of the 148 held-out patients: the first six labelled malignant and "
-                    "the first six benign in the records' order, fixed by the 3D addendum's section 4 before any model "
+                    "the first six benign in the records' order, fixed by section 4 of "
+                    "references/medical-nodule3d-square-student-preregistration-addendum.md before any model "
                     "was trained"),
         notes=("End to end under CKKS, with no layer decrypted in between: the client encrypts a crop's 27 convolution "
                "taps, the evaluator convolves, squares and applies the pooled dense layer on the ciphertexts, and the client "
@@ -1557,8 +1575,8 @@ _SPECS: tuple[ModelSpec, ...] = (
                "Distilled with soft labels from the best of three pre-registered teacher candidates, each scored out of fold "
                "over the training patients (a 3D ResNet-18 trained from scratch 0.874, TotalSegmentator's nodule size 0.786, "
                "CT-FM's linear probe 0.641; the ResNet-18 taught; no teacher is published). Pre-registered criteria, five "
-               "seeds: test AUC 0.907 (sd 0.009) against 0.882 (sd 0.027) for the same network with a ReLU, the margin of "
-               "criterion 1 being the control's mean minus 0.03. The exported seed, 5, chosen by validation AUC as "
+               "seeds: test AUC 0.907 (sd 0.009) against 0.882 (sd 0.027) for the same network with a ReLU; the first "
+               "pre-registered criterion asked for at least the control's mean minus 0.03. The exported seed, 5, chosen by validation AUC as "
                "pre-registered, scores 0.893 on test (95 % interval over test patients 0.848 to 0.933), the lowest of the "
                "five square seeds there. Under CKKS on all 347 test crops the decrypted logits are within 3.2e-5 (A2) and "
                "1.6e-5 (B) of the plaintext ones, with no decision changed. The labels are the readers' median malignancy "
@@ -1588,22 +1606,26 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=("Split inference: the client runs the encoder in the clear on its own image and encrypts the 128 latents; "
                "the square head runs on the ciphertexts under CKKS (N=8192 with 48+34+34+34+52 bits, A2, or N=16384 with "
                "60+40+40+40+60, B, both within the HomomorphicEncryption.org standard's 128-bit post-quantum bound and "
-               "the 2025 security guidelines' table), and the client decrypts two logits. The encoder is teacher-guided: "
+               "the classical estimates of Bossuat et al.'s 2025 guidelines, IACR CiC 1(4), Table 5.2), and the client "
+               "decrypts two logits. The encoder is teacher-guided: "
                "fitted to the pooled features of this page's ResNet-18 (medical_fl.resnet18) by function matching on "
                "unlabelled breast ultrasound (BreastMNIST's training images, BUS-UCLM, BUSI_WHU, Rodrigues 2017 and half "
-               "of BUS-BRA's patients, all CC BY 4.0), and the head on the teacher's soft labels, so this is the "
+               "of BUS-BRA's patients; the last four CC BY 4.0, BreastMNIST under the CC BY 4.0 MedMNIST asserts), and the head on the teacher's soft labels, so this is the "
                "teacher's representation in a 1.2 M-parameter network. Pre-registered (R1b of "
                "references/medical-encoder-head-second-preregistration.md), judged on the 104 test images without a "
                "near-duplicate: test AUC 0.9091 over five seeds against 0.8393 for the refitted fully encrypted square "
-               "student and 0.9134 for the teacher, a one-sided paired DeLong test surviving Holm's correction over four "
-               "arms; the exported seed, chosen by validation AUC, scores 0.9171 there and 0.9229 on all 156. Under CKKS "
-               "over 30 runs a set the decrypted logits are within 3.3e-6 (A2) and 1.2e-7 (B) of the plaintext ones, "
+               "student and 0.9134 for the teacher, and a one-sided paired DeLong test of the exported seeds (0.9171 "
+               "against 0.8219 on those 104) survives Holm's correction over four arms; the exported seed, chosen by "
+               "validation AUC, scores 0.9229 on all 156, where the five seeds average 0.9106, below the published "
+               "ceiling of 0.919 (Google AutoML Vision in MedMNIST v2). Under CKKS over 30 runs per parameter set on all "
+               "156 images the decrypted logits are within 3.3e-6 (A2) and 1.2e-7 (B) of the plaintext ones, "
                "with no decision changed. On two other sites, pre-registered "
                "(references/medical-r1b-external-sites-preregistration.md) and judged on whole images: on 935 images of "
                "BUS-BRA's patients outside the unlabelled pool, a site whose other patients' images the encoder had seen "
                "without labels, AUC 0.633 against 0.578 for the fully encrypted square student (one-sided paired DeLong "
                "p = 0.0024, Holm's correction over the two sites); on BrEaST-Lesions-USG's 256 images, a site it never "
-               "saw, 0.514 against 0.629, not better. Its BreastMNIST accuracy does not carry to a site it never saw. "
+               "saw, 0.514 against 0.629, not better. Its BreastMNIST AUC does not carry to a site it never saw, nor "
+               "fully to BUS-BRA. "
                "Its weights are public, so a client can also reach the same decision in the "
                "clear. MedMNIST states that its dataset is NOT intended for clinical use, and neither is this model."),
     ),
@@ -1798,7 +1820,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         eval_split="the benchmark's own test partition, whole: a stratified random split, not a temporal one",
         notes=(
             "Segment CLASSIFICATION on real OPS-SAT telemetry, which is a different task from the "
-            "Telemanom forecaster above: this one is scored against the 30 algorithms published "
+            "Telemanom forecaster (satellite_comms.telemanom): this one is scored against the 30 algorithms published "
             "with the dataset, not against persistence, and the two numbers must not be read as a "
             "comparison. Chosen because its corpus is CC BY 4.0 and small, so the whole test "
             "partition can be redistributed alongside the weights. The benchmark's split is "
@@ -1890,7 +1912,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         eval_split="the held-out quarter of the seed-42 stratified split, whole",
         # "on identical data" until Round 86: the quantum models are binary and each trains on its own
         # smaller draw (scripts/measure_telecom_quantum_like_for_like.py).
-        notes=("The published model and its headline accuracy are the random forest's. The "
+        notes=("The published model and its headline macro F1 are the random forest's. The "
                "quantum-kernel SVC and the variational QNN, recorded at training time and not run on "
                "the page, are BINARY attack-against-normal classifiers, each trained on its own smaller "
                "draw (60 and 120 rows per class), so their macro F1, 0.832 and 0.467, averages two "
@@ -1924,38 +1946,41 @@ _SPECS: tuple[ModelSpec, ...] = (
             "the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the "
             "other's, and the Benign copies are removed. An earlier fit also read the IdleTime "
             "column, which names the file a flow came from, not anything the flow did. "
-            "ACCURACY IS 0.9979 AND MACRO F1 0.9972 on 934,361 flows. On the rows as published the "
+            "ACCURACY IS 0.9979 AND MACRO F1 0.9972 on the 233,591-flow test quarter of 934,361 flows. On the rows "
+            "as published the "
             "same fit scores accuracy 0.7616, no model reading these 46 columns can pass 0.7685 "
             "there, and training on one base station and testing on the other gives 0.42 and 0.61. "
             "On the cleaned rows that test gives 0.9973 and 0.9877 (`cross_base_station`). "
             "A LINEAR MODEL ON THE NUMERIC COLUMNS REACHES ACCURACY 0.9838, because each attack class "
             "was produced by its own tool against its own service. Two weak spots remain: trained "
             "on the second base station, SYNFlood on the first scores F1 0.22, and without the TTL "
-            "and hop columns UDPScan across base stations falls to F1 0.05, since nmap's raw probes "
+            "and hop columns UDPScan across base stations falls to F1 0.04 to 0.05, since nmap's raw probes "
             "carry a TTL of their own. "
             "THE LEAK COUNTERFACTUALS ARE RECORDED EVERY RUN. Restoring the corpus's integer row "
             "identifiers or the file label takes accuracy to about 1.0000, a shortcut of the kind "
-            "Engelen et al. (WTMC 2021) found in CIC-IDS2017. See M_NIDD's baseline_source for what "
-            "that means for the published figures on these rows. "
+            "Engelen et al. (WTMC 2021) found in CIC-IDS2017. \"Published baselines this is measured against\", on "
+            "this card, says what that means for the published figures on these rows. "
             "NO STUDENT IS DISTILLED FROM THIS MODEL: the page's QKD-layer encrypted tier runs "
             "telecom_ids.student, distilled from the QKD-attack random forest (telecom_ids.qml). The "
-            "page also scores 5G-NIDD flows under CKKS: with a square network trained on the labels (since 28 November "
-            "2026, in place of the linear model it ran from 26 November, on a time split in each capture file without "
-            "the six of LEAF's flagged columns that are inputs here; "
-            "references/telecom-nidd-square-student-preregistration.md), and with the linear model the corpus's two "
+            "page also scores 5G-NIDD flows under CKKS: with a square network trained on the labels on a time split "
+            "in each capture file, without six identifier-like columns named below (since 28 November 2026, in place "
+            "of the linear model it ran from 26 November; references/telecom-nidd-square-student-preregistration.md), "
+            "and with the linear model the corpus's two "
             "base stations federated (telecom_ids.nidd_federated), none distilled from this model. "
             "UNDER LEAKAGE-AWARE PROTOCOLS (27 November 2026). Hameed and Ibrahim (J. Cybersecur. Priv. 6(6):205, 2026) "
-            "find that random splits of flows and six identifier-like columns inflate 5G-NIDD scores, so this recipe was "
+            "(their LEAF protocol) find that random splits of flows and eight identifier-like columns inflate 5G-NIDD "
+            "scores (Seq, sHops, dHops, sVid, dVid, SrcTCPBase, DstTCPBase and RunTime; the six from sHops to "
+            "DstTCPBase are inputs here), so this recipe was "
             "run again, as pre-registered before any fit (references/telecom-nidd-clean-protocols-preregistration.md), "
             "five seeds each. By the mean of the two stations' macro F1: 0.9972 on the random split, 0.9923 on a time "
             "split in each capture file, 0.9619 on their own Seq rule. Trained on station 1 and tested on station 2, "
             "macro F1 0.9957; trained on station 2 and tested on station 1, 0.903, the weak direction already seen above. "
-            "Their six columns change nothing here (within 0.0003 on every split). TTL is worth 0.11 to 0.12 on four of "
+            "Those six change nothing here (within 0.0003 on every split). TTL is worth 0.11 to 0.12 on four of "
             "the five splits; it may describe how this testbed's traffic was made rather than the attacks, which these "
             "splits cannot separate. On another 5G testbed, NetsLab-5GORAN-IDD (Zenodo 18923275, CC BY 4.0), scored "
             "without retraining through a fixed map of its Zeek fields to the Argus inputs, a model of this recipe "
-            "trained on the inputs both corpora share reaches a macro F1 of 0.18 on the classes they share (0.55 as "
-            "Benign against any attack): it does not carry to another network class by class."
+            "trained on the inputs both corpora share reaches a macro F1 of 0.18 on the classes they share (as Benign "
+            "against any attack, an attack-class F1 of 0.55 at accuracy 0.45): it does not carry to another network class by class."
         ),
     ),
     #: Telecom's T1 tier, added in Round 33. Until then `runs_encrypted=True` held on five specs and
@@ -2001,7 +2026,8 @@ _SPECS: tuple[ModelSpec, ...] = (
             "construction, which reads as poor discrimination rather than an absent output. "
             "Under CKKS the page evaluates the 8 dot products on the encrypted row, masks the scores, and takes the "
             "argmax in a garbled circuit on additive shares of the masked scores (since 2026-11-23; until then all 8 "
-            "scores were decrypted and the argmax taken in the clear, as this model's weights file still says). A "
+            "scores were decrypted and the argmax taken in the clear, as this model's weights file still says); its "
+            "held-out check on 600 rows decrypts all eight scores to compare them with plaintext. A "
             "linear model's raw scores would let a key holder recover it with about as many queries as it has "
             "parameters per class (Tramer et al., USENIX Security 2016), which the 2PC argmax releases less of. The ONNX "
             "graph is built from weights.json (qsh.models.linear_onnx), not refitted, so the page's plaintext "
@@ -2049,10 +2075,12 @@ _SPECS: tuple[ModelSpec, ...] = (
             "references/telecom-nidd-clean-protocols-preregistration.md). The same federation, each station on its own "
             "time-ordered parts (the first 70 percent of each capture file's rows of each class to train, the last 15 "
             "percent to test), scores 0.9860 by the mean of the stations' macro F1, within 0.007 of one linear model "
-            "trained on both (0.9867); without the six identifier-like columns 0.9698, and without TTL as well 0.8640; "
+            "trained on both (0.9867); without the six identifier-like columns Hameed and Ibrahim flag that are inputs "
+            "here (sHops, dHops, sVid, dVid, SrcTCPBase, DstTCPBase) 0.9698, and without TTL as well 0.8640; "
             "every masked message cancelled. The linear model refitted on that split, without the six columns, agrees "
             "with its plaintext under CKKS on 2,048 of its test flows (no decision changes; largest logit error 2.2e-7). "
-            "Trained on station 2 and tested on station 1, the linear model scores a macro F1 of 0.935; on "
+            "Trained on station 2 and tested on station 1, the linear model on all 36 inputs scores a macro F1 of 0.935 "
+            "(0.946 without the six); on "
             "NetsLab-5GORAN-IDD, scored without retraining on the classes both corpora share, 0.26."),
     ),
 )

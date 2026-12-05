@@ -16,7 +16,7 @@ logistic regression distilled from the gradient-boosting teacher
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is the **encrypted-tier** model for the `finance_aml` use case: a
+This is an **encrypted-tier** model for the `finance_aml` use case: a
 distilled student small enough to evaluate under CKKS. Whether the public demo
 encrypts THIS model differs by use case; the notes below say what actually runs.
 It is not the plaintext teacher, and its numbers should be read against that
@@ -41,7 +41,7 @@ teacher was measured offline, in plaintext.
 
 - **Target metric**: minority-class F1 (laundering)
 - **Baseline to beat**: 0.6323 - GFP+XGBoost, IBM AMLworld HI-Small, NeurIPS 2023 D&B (63.23 +/- 0.17). Same metric and corpus, different protocol: that figure uses a 60/20/20 split by transaction order and IBM's Graph Feature Preprocessor updated over the test window in batches of 128 transactions, where the GFP paper reports 64.77 +/- 0.47 at the batches of 2,048 this project's features use (Blanusa et al., arXiv:2402.08593, Table 4); this project tests on the last 30 percent of transactions (fit 56, validation 14) with its own graph features, whose structural block is fitted on the training window.
-- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time, the baseline's split above) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
+- **Published ceiling**: 0.789 - ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split (60/20/20 by transaction time) over five seeds, and 80.89 +/- 0.32 under FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, 'Leveraging Time-Series Foundation Models for Financial Crime Detection', ACM ICAIF '26, arXiv:2610.29667v1), has 77.88 +/- 1.34 on its own 64/19/17 split with frozen Chronos-2 embeddings, where its Multi-GNN row scores 49.28; before it, MEGA's Table 16 (TMLR 08/2026, arXiv:2412.00241v3) has Multi-FraudGT at 75.81 +/- 0.75 on Small HI. A different protocol from this project's in each case.
 
 ## Calibration map
 
@@ -51,7 +51,7 @@ $$p = \frac{1}{1 + \exp\!\big(a\,\operatorname{logit}\big(\operatorname{clip}(q,
 
 $$\operatorname{logit}(q) = \log\frac{q}{1-q},\qquad \varepsilon = 10^{-12}$$
 
-Here \\(q\\) is the student's P(laundering), \\(q = \sigma(w^\top z + c)\\), where \\(w^\top z + c\\) is the decision logit the encrypted path decrypts, \\(z\\) the z-scored features and \\(c\\) the student's intercept (`b` in its weights file). The tuned threshold is folded into \\(c\\), so the operating point is \\(q = 0.5\\), a logit of 0.
+Here \\(q\\) is the student's P(laundering), \\(q = \sigma(w^\top z + c)\\), where \\(w^\top z + c\\) is the decision logit the page's encrypted path decrypted until 2026-11-25, \\(z\\) the z-scored features and \\(c\\) the student's intercept (`b` in its weights file). The tuned threshold is folded into \\(c\\), so the operating point is \\(q = 0.5\\), a logit of 0.
 
 | quantity | value |
 |---|---|
@@ -68,7 +68,7 @@ Brier skill against the base rate, \\(1 - \mathrm{BS}/\mathrm{UNC}\\), is 0.0927
 
 Raw is the student's own probability, sigmoid of the decision logit. The folded threshold puts 0.5 at the operating point, so it is not a risk.
 
-Why Platt and not isotonic: Measured on this student's windows, not carried from the teacher. Isotonic's Brier 0.00134853 is below Platt's 0.00138016 and its log-loss 0.00654373 is above 0.00620012; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.18400147 against the raw 0.18400147, with 8 test rows tied at the logit clip; isotonic's 0.15919617 comes from the test window's scores tied at 140 values, 1,217,115 of them exactly zero), and it is the teacher's method, so the page's two decision curves differ by the model and not by the map. scripts/measure_decision_curve.py records the student's window curve under both maps.
+Why Platt and not isotonic: Measured on this student's windows, not carried from the teacher. Isotonic's Brier 0.00134853 is below Platt's 0.00138016 and its log-loss 0.00654373 is above 0.00620012; lower is better on both. Platt is kept as a choice, not as the better score: it is strictly monotone, so the curve ranks rows as the student does (AUPRC 0.18400147 against the raw 0.18400147, with 8 test rows tied at the logit clip; isotonic's 0.15919617 comes from the test window's scores tied at 140 values, 1,217,115 of them exactly zero), and it is the teacher's method, so the page's decision curves differ by the model and not by the map. scripts/measure_decision_curve.py records the student's window curve under both maps.
 
 ## Training data
 
@@ -81,7 +81,7 @@ Why Platt and not isotonic: Measured on this student's windows, not carried from
 
 ## Notes and limitations
 
-Encrypted on the public page until 2026-11-25: its private-inference figure scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of the gradient-boosting teacher's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since then both of the page's encrypted paths run the AMLworld square network instead (references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a night-hour flag and a first-seen-payee flag; no feature built from PaySim's balance columns). This student stays published, and the page re-scores it in plaintext with the other published models; the full deployment's finance pipeline encrypts its own PaySim-trained surrogate over those four. Its agreement with the teacher (`agreement`) is measured offline, at training time, in plaintext; each browser run measures `encrypted_agreement`, CKKS against plaintext for the model it encrypts.
+Encrypted on the public page until 2026-11-25: its private-inference figure scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of the gradient-boosting teacher's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since then the two page paths that encrypted it run the AMLworld square network instead (references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a night-hour flag and a first-seen-payee flag; no feature built from PaySim's balance columns). This student stays published, and the page re-scores it in plaintext with the other published models; the full deployment's finance pipeline encrypts its own PaySim-trained surrogate over those four. Its agreement with the teacher (`agreement`) is measured offline, at training time, in plaintext; each browser run measures `encrypted_agreement`, CKKS against plaintext for the model it encrypts.
 
 ## Honest scope
 

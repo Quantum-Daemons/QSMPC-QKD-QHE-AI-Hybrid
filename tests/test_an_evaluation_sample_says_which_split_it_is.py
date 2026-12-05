@@ -207,7 +207,7 @@ def test_the_finance_notes_quote_the_figures_beside_them() -> None:
     t_note, s_note = teacher["expected"]["note"], student["expected"]["note"]
     assert f"{rec['finance_aml.gbm']['minority_class_f1']:.4f}" in t_note
     assert f"{student['expected']['minority_class_f1']:.4f} on THESE rows" in s_note
-    assert f"not the {rec['finance_aml.student']['student_metric']:.4f} the registry records" in s_note
+    assert f"not the {rec['finance_aml.student']['student_metric']:.4f} on this student's card" in s_note
     ratio = student["expected"]["minority_class_f1"] / rec["finance_aml.student"]["student_metric"]
     assert f"differ by {ratio:.1f}x" in s_note
     for literal in ("about 19x", "roughly 8.7x", "0.0178"):
