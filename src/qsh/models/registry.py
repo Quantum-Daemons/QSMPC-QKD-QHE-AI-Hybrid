@@ -1252,7 +1252,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         artifacts=_STUDENT_ARTIFACTS,
         hf_repo="qsh-finance-aml-ckks-student",
         eval_split=(
-            "the rows of finance_aml.gbm's sample, a draw from the held-out temporal test window, "
+            "the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, "
             "the last 30 percent of the transactions in time order, enriched to 2 percent "
             "laundering"),
         # `runs_encrypted=True` is true of the MODEL, which CKKS evaluates as its card says. The public page encrypted it
@@ -1260,7 +1260,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         # (2026-11-25), when F7b's square network replaced it on both of the page's encrypted paths.
         notes=("Encrypted on the public page until 2026-11-25: its private-inference figure "
                "scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of "
-               "finance_aml.gbm's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since "
+               "the gradient-boosting teacher's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since "
                "then both of the page's encrypted paths run the AMLworld square network instead "
                "(references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row "
                "CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the "
@@ -1286,7 +1286,7 @@ _SPECS: tuple[ModelSpec, ...] = (
         runs_encrypted=True,
         artifacts=_STUDENT_ARTIFACTS,
         hf_repo="qsh-finance-aml-mlp-large",
-        eval_split=("the rows of finance_aml.gbm's sample, a draw from the held-out temporal test window, the last 30 percent of the "
+        eval_split=("the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, the last 30 percent of the "
                     "transactions in time order, enriched to 2 percent laundering, with the same 114 inputs"),
         notes=("A non-linear model the finance page runs under encryption beside its square network, the linear layers under CKKS and the ReLUs and argmax in garbled circuits. Trained on the fit window with class weights, "
                "distilled from IBM's Multi-PNA+EU run on the same windows, seed 1 with its BatchNorm statistics recomputed on the fit window (the target 0.7 times the label plus 0.3 times its probability, the weight chosen on validation); "

@@ -272,7 +272,7 @@ MODIFICATIONS = {
         "before the window, 79 per-transaction window features and 3 pair features up to the end of "
         "the transaction's batch), each value written as the shortest decimal that reads back as the same float32."),
     "finance_aml.mlp_large": (
-        "The rows of finance_aml.gbm's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
+        "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
     "finance_aml.gnn_compact": (
         "Not the published transaction rows: the 16 rows of the held-out temporal test window that the published "
         "MLP's weights carry as fixtures, half of them laundering. Each is the transaction's 114 inputs, its 2 "
@@ -280,7 +280,7 @@ MODIFICATIONS = {
         "the training scripts and stored as float32, with its neighbourhood naming the accounts by a letter in order "
         "of appearance and giving each edge's amount, currency, format and minutes before the scored transaction."),
     "finance_aml.student": (
-        "The rows of finance_aml.gbm's sample (the 114 inputs computed from the published transactions, "
+        "The rows of the gradient-boosting teacher's sample (the 114 inputs computed from the published transactions, "
         "drawn from the held-out test window and enriched to 2 percent laundering), z-scored with the "
         "scaler published in this student's weights and rounded to 6 decimals."),
     "medical_fl.resnet18": (
@@ -670,8 +670,10 @@ def build_finance(rng: np.random.Generator) -> dict:
             "from the rows before the test window, and per-transaction windows and pair counts up to "
             "the end of the transaction's batch, at most a fixed number of minutes past it. Checked when this file was built: the published "
             f"graph scores AUPRC {window_auprc:.4f} over all {len(y_te):,} rows of that window, the "
-            "figure the registry records. Unlike the 8-feature PaySim sample this page uses for the "
-            "FHE/MPC pipeline."
+            # A last sentence, "Unlike the 8-feature PaySim sample this page uses for the FHE/MPC pipeline.", was a
+            # fragment and stale: since F7b (2026-11-25) the encrypted steps score these AMLworld rows, and the page's
+            # PaySim sample has four columns and feeds its federated step alone (the review of 2026-12-05).
+            "figure the registry records."
         ),
         "input": {"shape": [1, len(feature_names)], "dtype": "float32",
                   "preprocessing": [], "layout": f"samples[i] is one row of the {len(feature_names)} inputs below"},
@@ -1566,7 +1568,7 @@ def _build_finance_mlp(key: str) -> dict:
     window = float((registry.achieved(key) or {})["minority_class_f1"])
     return {
         "task": "classification",
-        "provenance": teacher["provenance"] + " The identical rows and inputs the gradient-boosting teacher's sample ships.",
+        "provenance": teacher["provenance"] + " These are the identical rows and inputs the gradient-boosting teacher's sample ships.",
         "input": {"shape": [1, x.shape[1]], "dtype": "float32", "preprocessing": [],
                   "layout": f"samples[i] is one transaction's {x.shape[1]} engineered features, raw: the graph scales them itself"},
         "feature_names": names,

@@ -1278,7 +1278,7 @@
           "url": "https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml"
         },
         "eval_sample_reason": null,
-        "eval_split": "the rows of finance_aml.gbm's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering",
+        "eval_split": "the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering",
         "file_sha256": {
           "eval_sample.json": "51519076f2598890cf325a14ae17d5f8ea38a9685f50cc9599d3df7ac7e6604b",
           "onnx/model.onnx": "bb9216552451632aac9acf9e42cd38f16cc2583e23cd4afe411df86cbbca3fd7",
@@ -1300,7 +1300,7 @@
           "display": "minority-class F1 (laundering)",
           "name": "minority_class_f1"
         },
-        "notes": "Encrypted on the public page until 2026-11-25: its private-inference figure scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of finance_aml.gbm's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since then both of the page's encrypted paths run the AMLworld square network instead (references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a night-hour flag and a first-seen-payee flag; no feature built from PaySim's balance columns). This student stays published, and the page re-scores it in plaintext with the other published models; the full deployment's finance pipeline encrypts its own PaySim-trained surrogate over those four. Its agreement with the teacher (`agreement`) is measured offline, at training time, in plaintext; each browser run measures `encrypted_agreement`, CKKS against plaintext for the model it encrypts.",
+        "notes": "Encrypted on the public page until 2026-11-25: its private-inference figure scored this 115-parameter AMLworld student under CKKS on the 8,192 test-window rows of the gradient-boosting teacher's sample (256 ciphertexts, 32 rows each), against the same model in plaintext. Since then both of the page's encrypted paths run the AMLworld square network instead (references/finance-square-student-page-preregistration.md): the figure on those rows, and the one-row CKKS step, its MPC argmax, the reported class and the SHAP bars on one of them, where until then the four-feature linear model bundled with the PaySim sample ran (log amount, a TRANSFER or CASH_OUT flag, a night-hour flag and a first-seen-payee flag; no feature built from PaySim's balance columns). This student stays published, and the page re-scores it in plaintext with the other published models; the full deployment's finance pipeline encrypts its own PaySim-trained surrogate over those four. Its agreement with the teacher (`agreement`) is measured offline, at training time, in plaintext; each browser run measures `encrypted_agreement`, CKKS against plaintext for the model it encrypts.",
         "onnx_domains": [
           "ai.onnx.ml"
         ],
@@ -1523,7 +1523,7 @@
           "url": "https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml"
         },
         "eval_sample_reason": null,
-        "eval_split": "the rows of finance_aml.gbm's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering, with the same 114 inputs",
+        "eval_split": "the rows of the gradient-boosting teacher's sample, a draw from the held-out temporal test window, the last 30 percent of the transactions in time order, enriched to 2 percent laundering, with the same 114 inputs",
         "file_sha256": {
           "eval_sample.json": "0c75c56c19687ba2d46752171ca232fc845a18b02232cd315f2851295743880e",
           "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
