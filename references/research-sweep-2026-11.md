@@ -11,7 +11,7 @@ read at its origin (the arXiv API and abstract page, the IACR ePrint record, the
 |---|---|---|
 | Pappalardo, Goudarzi, Hertz, Jacinto et al., "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days", arXiv:2610.37839 (v1 2026-10-27, v2 2026-11-19), IACR ePrint 2026/2665 (CC BY) | RSA-2048 with about 23,000 cat qubits in 3.14 days, at a 1 us cycle, a 10 us reaction time, phase-flip noise $`p_Z = 5 \times 10^{-4}`$ and no bit flips; about 45,000 with a bit-flip time of about an hour; secp256k1 with at most 30,000 cat qubits in an hour; RSA-2048 in 1.25 hours on about 611,000 | Cited on `/value` |
 | Webster, Berent, Chandra, Hockings et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2 2026-05-05) | RSA-2048 with fewer than 100,000 physical qubits on quantum LDPC codes, at a $`10^{-3}`$ error rate, a 1 us cycle and a 10 us reaction time | Cited on `/value`: a 2026 estimate the card had left out while it said "Two 2026 preprints" |
-| Xue and Covey, arXiv:2605.03951 (2026-05-05) | RSA-2048 on a half-million-qubit modular atomic processor, in 16 percent more time than one module | Read, not cited: a distribution result, not a lower count |
+| Xue and Covey, arXiv:2605.03951 (2026-05-05) | RSA-2048 on a half-million-qubit modular atomic processor, in 16 percent more time than one module (v1; v2 of 2026-12-02 says about 10 percent) | Read, not cited: a distribution result, not a lower count |
 
 `/value`'s card now lists the four 2026 estimates, each under its own hardware assumptions, and says they are not on one
 scale.
@@ -503,3 +503,35 @@ specification site and arXiv's listings), for the pinned dependencies and the st
   IANA's review open, still on the 2026-12-17 telechat.
 - **No contradiction found** with the README or the models document: none of the sixteen arXiv works they cite was
   revised after 2026-12-03, and the PGS Catalog (release 2026-11-24) still holds two performance records for PGS000783.
+
+### Additions of 2026-12-06 (a twelfth pass: what changed since the eleventh, 2026-12-05 00:45 UTC)
+
+Read on 2026-12-06 at primary sources (npm and PyPI, GitHub releases and tags, the advisory databases and OSV, the
+arXiv API, the IETF Datatracker), for the pinned dependencies, the works the pages cite and the standards they name.
+
+- **node-seal 7.1.0** was released on 2026-12-05 (the GitHub release at 23:16 UTC, npm at 23:33 UTC with a provenance
+  attestation): SEAL 4.7.3 from s0l0ist's fork at `cff6afe`, both WASM builds needing SIMD128, CKKS encoding refusing
+  NaN and infinities, `jsArrayFromVecModulus()` and `vecFromArrayModulus()` renamed, and `Ciphertext.correctionFactor()`
+  returning BGV's correction factor as a `bigint` (its `CHANGES.md` at the tag). `clientFHE.ts` calls none of these.
+  The lock keeps 7.0.0 for now, so `scripts/audit_deps.sh seal` fails until it moves: the upgrade, and when it is made
+  beside the FHE.org poster's freeze until its notification, is the owner's to choose.
+- **huggingface-hub 2.5.0 (2026-11-26) and 2.6.0 (2026-12-04)**, missed by the eleventh pass; the locks hold 2.4.0.
+  2.6.0's #5403 refuses a commit hash or ETag from the server that would name a path outside the cache, which a broken
+  or malicious `HF_ENDPOINT` could otherwise cause (its release notes: no change for huggingface.co users). No advisory
+  names it. Only the Python side (publishing and training) uses it; the page has no Python.
+- **Pre-releases, not adopted:** Transformers.js 4.4.0-next.1 (2026-11-25) and scikit-learn 1.10.0rc1 (2026-12-01).
+- **Papers since 2026-11-20:** none changes a ceiling, baseline or claim the pages cite. DOiT (arXiv:2611.27809v1)
+  concerns account selection at equal review capacity, not transaction-level F1 on HI-Small, so finance's ceiling
+  stands; Xue and Covey's v2 (arXiv:2605.03951v2, 2026-12-02) gives about 10 percent more time than one module where
+  v1 gave 16 (the table above now says so; no page cites it).
+- **Standards:** CycloneDX 1.7.2 is still the latest release and 2.0 is untagged; master's cryptography registry gained
+  HQC, FrodoKEM, Falcon, Classic McEliece and BIKE on 2026-12-04 (#1264), and this repository's schemas stay pinned to
+  1.7.2. draft-ietf-mls-pq-ciphersuites-08: IANA's review moved to "Not OK" on 2026-12-03 and expert reviews were
+  assigned on 2026-12-04; still on the 2026-12-17 telechat. draft-ietf-tls-mldsa-06 has been held in the RFC Editor
+  queue since 2026-11-24 pending an IAB appeal.
+- **Unchanged:** onnxruntime-web 1.31.1, the noble packages, WebLLM 0.2.89, marimo 0.26.1, React 18.3.1,
+  react-router 7.18.7, Vite 6.4.6, the walkthrough's Pyodide v314.0.0, Polytune at `0ceb86e7` (GHSA-49vp-5r6p-c323
+  still unpublished), Lattigo v6.2.0, cryptography 51.0.1, torch 2.15.0 and filelock 4.3.3; OSV over the locked
+  packages finds only the three IDs `osv-scanner.toml` accepts.
+- **The same day, in a browser:** the regulatory clock's six new rows (ASD's ISM of December 2026, the ECCG's ACM v3,
+  COM(2026) 965 and MAS's P019-2026), recorded in `docs/pqc-roadmap.md`.

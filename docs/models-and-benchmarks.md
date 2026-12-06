@@ -60,7 +60,7 @@ QOT sketch.
 
 ### The finance models on 114 inputs, and the compact GNN
 
-The four finance models trained on this project's features read the same 114 inputs (IBM's two GNNs, further down, read the transaction graph itself), computed in the open by `model_inputs` in `scripts/train/finance_aml.py` and by `scripts/train/finance_aml_fan.py`: the 32 per-account aggregates, causal so that each row sees only earlier transactions; 79 per-transaction window features, fan-in and fan-out, the spread of amounts and the time since each account's last edge in windows of one hour to three days, and scatter-gather counts; and 3 pair features, the earlier transactions between the same two accounts in each direction and whether this is their first contact (motivated by MEGA-GNN's count of illicit edges on single-edge pairs, 0.7292 against 0.0894 overall, reproduced here from the corpus). Like the Graph Feature Preprocessor paper's pipeline, a transaction's window and pair features see the transactions up to the end of its batch of 2,048, so this is micro-batch scoring and not a per-transaction real-time decision. That horizon is capped at the furthest any batch of the fit window reaches, 17 minutes: in the sparse last days of the corpus a batch takes days to fill, and more than a quarter of the test window's laundering rows would otherwise see over a day ahead. No label is read.
+The four finance models trained on this project's features read the same 114 inputs (IBM's two GNNs, further down, read the transaction graph itself), computed in the open by `model_inputs` in `scripts/train/finance_aml.py` and by `scripts/train/finance_aml_fan.py`: the 32 inputs of `graph_features` (the transaction's own attributes, 11 per-account aggregates computed causally, each row from strictly earlier transactions only, and structural features and the payment format's risk fitted on the training window only); 79 per-transaction window features, fan-in and fan-out, the spread of amounts and the time since each account's last edge in windows of one hour to three days, and scatter-gather counts; and 3 pair features, the earlier transactions between the same two accounts in each direction and whether this is their first contact (motivated by MEGA-GNN's count of illicit edges on single-edge pairs, 0.7292 against 0.0894 overall, reproduced here from the corpus). Like the Graph Feature Preprocessor paper's pipeline, a transaction's window and pair features see the transactions up to the end of its batch of 2,048, so this is micro-batch scoring and not a per-transaction real-time decision. That horizon is capped at the furthest any batch of the fit window reaches, 17 minutes: in the sparse last days of the corpus a batch takes days to fill, and more than a quarter of the test window's laundering rows would otherwise see over a day ahead. No label is read.
 
 Measured on the whole held-out window (1,523,504 rows, 2,321 of them laundering, the last 30 percent in time order), with every threshold, scaling and seed chosen on the validation window:
 
@@ -70,6 +70,10 @@ Measured on the whole held-out window (1,523,504 rows, 2,321 of them laundering,
 | MLP (`finance_aml.mlp_large`), $`[114, 128, 64, 2]`$, 23,106 parameters, distilled | 114 | 0.6278 (seeds 0.594 to 0.637, median 0.624) | 0.6432 | the browser, CKKS and garbled circuits |
 | XGBoost on the same inputs | 114 | 0.6076 | 0.6368 | comparator |
 | Gradient-boosting teacher (`finance_aml.gbm`) | 114 | 0.6161 | 0.6428 | the browser (plaintext ONNX) and the full deployment |
+| **Compact GNN (`finance_aml.gnn_compact`)**, 34,962 parameters, distilled | 114, and 16 neighbouring edges | **0.6585** (seeds 0.642 to 0.659, median 0.651) | **0.6687** | the browser, CKKS and garbled circuits |
+| IBM's Multi-GIN+EU, official code, this split, five seeds | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6018 \pm 0.0260`$ | - | a server GPU |
+| IBM's Multi-PNA+EU (`finance_aml.gnn`), official code, this split, five seeds, 64,374 parameters | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6487 \pm 0.0208`$; the exported seed 4, 0.6822 at a threshold tuned on validation | 0.6318 (five seeds $`0.6197 \pm 0.0304`$) | trained on a GPU; in the browser in plaintext on 16 held-out transfers (the IBM tab) |
+| IBM's Multi-PNA+EU (`finance_aml.gnn_causal`), the same network under the causal protocol, five seeds of each time input | the raw edges with the time before the batch's end in place of the timestamp; neighbours from the transfer's batch of 2,048 or earlier ones, nothing past its horizon | logged by IBM's loop $`0.5628 \pm 0.0314`$; the exported seed 1, 0.6252 at a threshold tuned on validation | 0.5789 (five seeds $`0.5551 \pm 0.0416`$) | trained on a GPU; in the browser in plaintext on 16 held-out transfers (the IBM tab) |
 
 **A rule with no learning in it.** Every figure in this table includes the window's 1,108 rows dated after the data's
 ten days, 655 of them laundering (`docs/measurements/finance-test-window-tail-2026-11-11.json`). Flagging those rows
@@ -77,10 +81,6 @@ and nothing else scores minority-class F1 $`2 \times 655 / (1{,}108 + 2{,}321) =
 XGBoost and the teacher, above the linear student. Relvas and Bernardo (arXiv:2611.18914v1, 2026-11-13, read at source on
 2026-12-04) report 0.482 for the same rule on Multi-GNN's day split, whose test starts on day 8, and a point-in-time
 LightGBM at $`0.666 \pm 0.045`$ there.
-| **Compact GNN (`finance_aml.gnn_compact`)**, 34,962 parameters, distilled | 114, and 16 neighbouring edges | **0.6585** (seeds 0.642 to 0.659, median 0.651) | **0.6687** | the browser, CKKS and garbled circuits |
-| IBM's Multi-GIN+EU, official code, this split, five seeds | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6018 \pm 0.0260`$ | - | a server GPU |
-| IBM's Multi-PNA+EU (`finance_aml.gnn`), official code, this split, five seeds, 64,374 parameters | the raw edges; neighbours sampled from every edge of the test window | logged by IBM's loop $`0.6487 \pm 0.0208`$; the exported seed 4, 0.6822 at a threshold tuned on validation | 0.6318 (five seeds $`0.6197 \pm 0.0304`$) | trained on a GPU; in the browser in plaintext on 16 held-out transfers (the IBM tab) |
-| IBM's Multi-PNA+EU (`finance_aml.gnn_causal`), the same network under the causal protocol, five seeds of each time input | the raw edges with the time before the batch's end in place of the timestamp; neighbours from the transfer's batch of 2,048 or earlier ones, nothing past its horizon | logged by IBM's loop $`0.5628 \pm 0.0314`$; the exported seed 1, 0.6252 at a threshold tuned on validation | 0.5789 (five seeds $`0.5551 \pm 0.0416`$) | trained on a GPU; in the browser in plaintext on 16 held-out transfers (the IBM tab) |
 
 **The compact GNN.** For a transaction from account u to account v, each endpoint carries 16 statistics and 4 neighbouring edges in each direction, the most recent ones up to the transaction's horizon. Each slot and each endpoint is embedded by a shared linear map without bias, so an empty slot stays exactly zero, and a ReLU; the slot embeddings are summed per direction, and a second layer per endpoint mixes the endpoint with its two sums before a head joins them with the MLP channel over the 114 inputs. The shape is fixed and public, so the evaluator learns nothing from it. Under encryption, sums over additive shares cost no AND gates, so the price is the 608 ReLUs and not the edges: the first layer runs under CKKS with one evaluation per output dimension serving every account at once (39 ciphertexts), and the ReLUs run in garbled circuits (52,655 AND gates), batched across a pool of Web Workers. A search of the literature to November 2026 found no private GNN in a browser and none under garbled circuits; the nearest, Bilgi et al. (arXiv:2610.18054) under CKKS with bootstrapping on a GPU and TGHE (arXiv:2606.26664) on capped ego trees, run on servers. That is a search result, not a claim of being first.
 
@@ -128,15 +128,15 @@ Measured in Node on the shipped weights (`npm run check:qcnn-ckks`, the module t
 
 **Compared with classical models, on the circuit's own split** (`classical_surrogate` and `classical_lr_*` in each artifact; the surrogate refits the same estimator on the same Pauli products):
 
-| Page | Metric | Trained QCNN | LR on the same inputs | LR on the same $`3^n`$ products |
+| Page | Metric | Trained QCNN | LR on the same inputs | LR on the circuit's $`3^n`$ products, $`n`$ encoded features |
 |---|---|---|---|---|
 | Medical (8 wires) | accuracy | 0.9535 | 0.9535 | 0.9419 |
 | Finance (8 wires, AMLworld, since 2026-11-26) | minority-class F1 | 0.5095 | 0.4968 | 0.2628 |
-| Telecom (8 wires) | macro F1 | 0.9444 | 0.9764 | 0.9723 |
+| Telecom (8 wires, 7 encoded features, $`3^7 = 2{,}187`$ products) | macro F1 | 0.9444 | 0.9764 | 0.9723 |
 
 **The satellite circuits** (Round 86, pre-registered in `references/satellite-qcnn-tn-preregistration.md`; `docs/measurements/satellite-qcnn-2026-11-24.json`) are scored on the benchmarks' own splits by average precision, five seeds each. OPS-SAT-AD, eight of nineteen features: QCNN $`0.931 \pm 0.003`$, logistic regression on the same inputs 0.881, the same estimator on the circuit's 6,561 products 0.943. ESA-ADB Mission1, 64-step windows of channels 41-46: $`0.864 \pm 0.006`$, 0.857 and 0.892. The surrogate leads on both. Their tree network also runs under CKKS one row a slot (`clientQcnnTreeCkks.ts`; $`N = 16384`$, 360 bits): on all 115,064 ESA-ADB test windows the largest readout error was $`8.5 \times 10^{-8}`$ with no decision changed, at 0.28 ms and 3.8 kB a row on node, against 164 ms and 787 kB a row for the per-row form above (`docs/measurements/satellite-qcnn-tree-ckks-2026-11-24.json`).
 
-Logistic regression on the same inputs is level on medical and ahead on telecom, which matches Bowles, Ahmed and Schuld (arXiv:2403.07059); on the circuit's products it is ahead on telecom and behind on medical (0.9419 against 0.9535). On finance the shipped circuit is ahead of both, but it is seed 6 of twenty, the rule's pick on validation average precision: over its twenty seeds the circuit scores test average precision $`0.253 \pm 0.090`$, below logistic regression on the same encoded inputs at 0.370 ([the pre-registered comparison](#the-finance-qcnn-on-amlworld-pre-registered-and-on-the-page-since-round-86s-batch-6)). Nothing here claims a quantum advantage. The circuit diagram on each of those pages (`Quantum circuits on this page`) is drawn from a recording of the circuit function, and the gates it draws are replayed against the simulator in the same check.
+Logistic regression on the same inputs is level on medical and ahead on telecom, which matches Bowles, Ahmed and Schuld (arXiv:2403.07059); on the circuit's products it is ahead on telecom and behind on medical (0.9419 against 0.9535). On finance the shipped circuit is ahead of both, but it is seed 6 of twenty, the rule's pick on validation average precision: over its twenty seeds the circuit scores test average precision $`0.253 \pm 0.090`$, below logistic regression on the same encoded inputs at 0.370 ([the pre-registered comparison](#the-finance-qcnn-on-amlworld-pre-registered-and-on-the-page-since-round-86s-batch-6)). Nothing here claims a quantum advantage. The circuit diagram on each of those pages (`The quantum circuits on this page, drawn from the code that runs them`) is drawn from a recording of the circuit function, and the gates it draws are replayed against the simulator in the same check.
 
 **The QCNN column is re-scored in the tab** (Round 86). Until then the pages printed it from the weights file and said so. Each page now ships its circuit's test rows, `public/data/<dir>/qcnn_heldout.json`: the last 15 percent of the trainer's seed-0 shuffle, in raw units, written by `scripts/data/build_qcnn_heldout.py` only after the trainer's own circuit reproduces every recorded figure from them. Finance's, since 2026-11-26, are the 8,192 AMLworld test-window transactions `finance/student_heldout.json` ships, a draw enriched to 2 percent laundering on which the circuit never trained or chose a checkpoint or threshold, written with the trainer's figures on them by `scripts/export_finance_qcnn_amlworld.py`, since the whole test window (1,523,504 transactions) is too large to ship. A run with a QCNN selected, and the `Re-score on the held-out rows` button in the circuit card, run the page's circuit over every row and compute the same metric: medical 0.9535 over 86 rows, finance 0.5304 over 8,192, telecom 0.9444 over 480 (and 0.9679 at 7 wires), each equal to the record (medical and telecom in about 10 to 170 ms; finance's 600 PaySim rows took 7 ms before 2026-11-26, and no time is recorded for its 8,192). `npm run check:qcnn-rescore` asserts the equality for every served artifact and that one flipped label breaks it. The logistic-regression columns are still read from the weights files.
 
@@ -169,7 +169,7 @@ one browser tab running single-threaded WASM CKKS. It is not a limit of FHE itse
 run ResNet-20 and ResNet-50 and Llama-3-8B under CKKS ([`docs/findings.md`](findings.md)).
 
 For the other industries the encrypted hybrid preserves the plaintext decision regardless of weights, so
-the metric is FHE/MPC **cost + fidelity**, not task SOTA; lightweight === the trained linear model, so SHAP
+the metric is FHE/MPC **cost + fidelity**, not task SOTA; lightweight is the trained linear model, so SHAP
 stays exact. The benchmark shows the architecture label + parameter count.
 
 The pages have **no lightweight / medium / large** selector either; the CLI's `--model-size` and the
@@ -198,7 +198,7 @@ project's binding: 19.5 times faster than TenSEAL at both sizes (258 to 13.2 ms 
 whole inference 5.7 times at medium and 7.6 at lightweight. The MPC half is the same MPyC on the CPU,
 so it is now three quarters of a GPU row's latency, 39 of 52 ms at medium. A GPU row's ct/pt is not
 read: the binding returns no serialised ciphertext, and a size in GPU memory would match neither
-kind of bytes [the ct/pt section](#what-ctpt-measures) counts. The operations themselves are timed
+kind of bytes [the ct/pt section](#what-ctpt-measures) counts. The large CPU row is projected from the medium one (its record says so), and the 1392 its record carries for ct/pt is the medium's carried over, so the table leaves it out. The operations themselves are timed
 under [CKKS on each backend, measured](#ckks-on-each-backend-measured).
 
 **What the MPC columns measure.** The non-linear layers run under MPyC as three
@@ -251,7 +251,7 @@ communication).
   replaced a two-party sequence diagram in Round 80. Parties are use-case-specific and are the run's
   (Bank A <-> Bank B with four federated clients, four hospitals <-> the aggregator, four cohorts <->
   the analysis site, carrier <-> remote site with Eve on the link when the run sets her, ground station
-  <- LEO satellite on the downlink), grounded in `references/` (Zhang QOT npj 2026, Li&Deng
+  <- LEO satellite on the downlink, the lending pool <-> the key holder or a borrower), grounded in `references/` (Zhang QOT npj 2026, Li&Deng
   QHE-FL, Sutradhar QSMS). Labels fill from live metrics (QBER / PSI / federated acc / QSDC secrecy);
   exports a high-DPI PNG + a multi-second GIF. The legend lists only the lanes a canvas draws and the
   caption only what its run does (Round 81: telecom and satellite had listed CKKS, MPC and key lanes
@@ -326,9 +326,9 @@ visible number.
   is drawn off the key path, because nothing it produces reaches the browser's session key.
 - **Value** - the novelty sentence first, then a regulatory clock (a timeline by jurisdiction and a
   table) in which every date carries who it binds and how firm it is, in the page's labels: in force,
-  requirement, ordered, announced, draft, target, deferred, or passed.
+  requirement, ordered, announced, draft, target, deferred, advice, or passed.
 - **Validations** - the PQC primitives; the simulated BB84 channel with a sweep of QBER and secure bits
-  against the eavesdropper fraction; the MCP agent call; a secure argmax over a shaped network under two garbled-circuit engines, measured; the CBOM of the cryptography the project calls, read against NIST IR 8547 on a date the reader picks; and handshakes of the network layer's kinds,
+  against the eavesdropper fraction; the MCP agent call; C2PA 2.5 manifests signed with ML-DSA-65 in the tab; a secure argmax over a shaped network under two garbled-circuit engines, measured; the privacy audits of the models' outputs, recorded; the CBOM of the cryptography the project calls, read against NIST IR 8547 on a date the reader picks; and handshakes of the network layer's kinds,
   keyed with the page's own material and computed in the tab:
   - an ML-KEM-768 known-answer test against NIST ACVP cases (key generation, encapsulation, and
     decapsulation of valid and modified ciphertexts);
@@ -398,7 +398,7 @@ card once, the sample twice and the feature spec once, each with its texts corre
 The window lies inside the sample's interval at all 43 thresholds the page draws, at most 1.24 standard errors from
 it. The third column is the error the estimator avoids. A perfect model would score 15.23, the window's rate per
 10,000; the trainer's operating point, 0.7451 on the raw score, is a calibrated risk of 0.309, above the range. The
-teacher on the 32 aggregates that this one replaced scored 5.44 at $`t = 0.01`$
+teacher on the 32 inputs that this one replaced scored 5.44 at $`t = 0.01`$
 ([`measurements/finance-decision-curve-2026-11-06.json`](measurements/finance-decision-curve-2026-11-06.json)).
 The map lowers this teacher's Brier score on the validation rows it was fitted on, from 0.00070321 to 0.00061622,
 and raises it on the test window, from 0.00077072 to 0.00082539, where laundering is 0.152 percent of rows against
@@ -510,7 +510,7 @@ series against its image count (`docs/measurements/lidc-stream-2026-11-24.json`)
 
 | | test AUC, five seeds | exported seed |
 |---|---|---|
-| 3D square student | $`0.907 \pm 0.009`$ | 0.893 (95 % interval 0.848 to 0.933 over test patients) |
+| 3D square student | $`0.907 \pm 0.009`$ | 0.893 (95% interval 0.848 to 0.933 over test patients) |
 | the same network with ReLU (control) | $`0.882 \pm 0.027`$ | - |
 
 | parameter set | $`N`$ | modulus bits | largest logit error, 347 test crops | decisions changed | median time a crop | bytes up, back |
@@ -552,7 +552,7 @@ order (largest logit error $`3.9 \times 10^{-5}`$ under A2, $`1.5 \times 10^{-5}
 #### A fully encrypted finance student, not adopted (F7)
 
 Until F7b (below) the finance page ran two private paths: the linear student, which CKKS evaluated alone (test AUPRC
-0.184, minority-class F1 0.309), and the MLP, whose ReLUs run in garbled circuits (0.629 to 0.650 over its five seeds). Pre-registered before
+0.184, minority-class F1 0.309), and the MLP, whose ReLUs run in garbled circuits (test AUPRC 0.629 to 0.650 over its five seeds). Pre-registered before
 any training (`references/finance-square-student-preregistration.md`; the owner's choices of 2026-11-25: one hidden
 layer 128 wide, a ReLU control, every test row, the GPU), a network whose only non-linearity is a square, so that CKKS
 evaluates it end to end, was trained by the MLP's recipe on its windows and 114 inputs. Record:
@@ -564,7 +564,7 @@ evaluates it end to end, was trained by the MLP's recipe on its windows and 114 
 | control: the same network with a ReLU | $`0.549 \pm 0.017`$ | 2, no collapse: every square seed at least 0.15 and predicting both classes - met |
 
 So the candidate is not adopted and the page does not change. Reported as pre-registered: the exported square seed
-scores 0.521 (95 % interval 0.499 to 0.544 over test rows), and under CKKS, one row a slot, every one of the 1,523,504
+scores 0.521 (95% interval 0.499 to 0.544 over test rows), and under CKKS, one row a slot, every one of the 1,523,504
 test rows decrypts within $`3.1 \times 10^{-6}`$ of the plaintext logits under A2 and $`1.1 \times 10^{-7}`$ under B with
 no decision changed (criterion 3 met), the largest plaintext logit 27.4 against A2's bound of $`2^{13}`$. A block of
 4,096 rows took 0.6 s to encrypt and 9.9 s to evaluate under A2, with ten node processes running at once, since
@@ -588,7 +588,7 @@ margins were chosen after F7 and say so; the new criterion was the page's own bu
 | 3, fidelity under CKKS on every test row (1,523,504) | A2 within $`4.2 \times 10^{-6}`$, B within $`1.7 \times 10^{-7}`$, no decision changed: met |
 | 4, one block of the shipped rows in a Web Worker in headless Chrome, at most 30 s and 1.5 GB, three runs | A2 (4,096 rows) 17.0 to 17.4 s, 0.087 GB: met; B (8,192 rows) 35.5 to 35.6 s: not met |
 
-So the network is adopted under A2 and B is not offered. The exported seed, 9, scores 0.497 (95 % interval 0.476 to
+So the network is adopted under A2 and B is not offered. The exported seed, 9, scores 0.497 (95% interval 0.476 to
 0.519 over test rows). The browser harness (`web/scripts/measure_square_tabular_browser.mjs`) was smoke-tested once on
 F7's exported seed after the pre-registration was committed and before F7b's seeds were trained; its A2 and B times
 already sat on either side of the budget, which the record could not have changed, since time does not depend on the
@@ -659,7 +659,7 @@ model trained on both, federated or pooled, scores between the two on station 1'
 gradient-boosted teacher shows the same asymmetry across stations (0.995 one way, 0.902 the other). Criterion 2 holds:
 the federation is 0.003 below pooling, and its pooled training objective 0.004 above the pooled fit's. Criterion 3
 holds: under CKKS in the browser, on the student's 2,048 held-out flows (955 from station 1, 1,093 from station 2), 32
-ciphertexts in about 7.4 s, the largest logit error $`2.1 \times 10^{-7}`$, no decision changed, and the accuracy by
+ciphertexts in about 7.4 s, the largest logit error $`1.7 \times 10^{-7}`$ (`models/metrics.json`), no decision changed, and the accuracy by
 station is the plaintext one (98.74 and 98.44 percent). The page's card states the comparison and its reason in the
 record's figures, and after a run replays the last round's masked sum with fresh X25519 keys, 333 of 333 coordinates
 equal to the shipped global model bit for bit. What it does not show: with two stations each can compute the other's
@@ -1354,7 +1354,7 @@ The comparison on the test window (average precision with its 95 percent stratif
 `docs/measurements/finance-qcnn-amlworld-comparison-2026-11-26.json`, written by
 `scripts/train/finance_qcnn_comparison.py --record`):
 
-| Model | Kind | Test average precision (95 % interval) |
+| Model | Kind | Test average precision (95% interval) |
 |---|---|---|
 | QCNN-1, the seed best on validation (seed 6) | simulated quantum circuit | 0.442 (0.421 to 0.463) |
 | Logistic regression on the circuit's tanh-encoded inputs - not an arm | classical | 0.370 (0.347 to 0.392) |
@@ -1414,7 +1414,7 @@ The comparison, the validation window's average precision beside the test window
 bootstrap interval; 1.08 percent of the validation window's 182,350 borrows are liquidated within 30 days and 1.24
 percent of the test window's 182,351:
 
-| Model | Kind | Validation | Test (95 % interval) |
+| Model | Kind | Validation | Test (95% interval) |
 |---|---|---|---|
 | Gradient-boosted trees on all 80 inputs, the whole fit window (reference) | classical | 0.0885 | 0.1714 (0.1555 to 0.1879) |
 | QCNN, four wires: the 20 seeds' ensemble | quantum circuit, simulated classically | 0.1559 | 0.0812 (0.0749 to 0.0881) |
@@ -1459,9 +1459,9 @@ the test period's 29 anomalies (`scripts/measure_satellite_thresholds.py`,
 
 | Rule | Corrected event-wise $`F_{0.5}`$, anomalies | tp / fp / fn | Share of test steps flagged |
 |---|---|---|---|
-| Telemanom's NDT with ESA-ADB's pruning (the page's) | 0.940 | 22 / 0 / 7 | 0.09 % |
-| POT, $`\alpha = 10^{-4}`$ (primary) | 0.260 | 4 / 8 / 25 | 0.65 % |
-| Weighted conformal, $`\alpha = 10^{-4}`$ (primary) | 0.044 | 7 / 182 / 22 | 1.22 % |
+| Telemanom's NDT with ESA-ADB's pruning (the page's) | 0.940 | 22 / 0 / 7 | 0.09% |
+| POT, $`\alpha = 10^{-4}`$ (primary) | 0.260 | 4 / 8 / 25 | 0.65% |
+| Weighted conformal, $`\alpha = 10^{-4}`$ (primary) | 0.044 | 7 / 182 / 22 | 1.22% |
 
 At $`\alpha = 10^{-3}`$ and $`10^{-5}`$ the extreme-value rule scores 0.228 and 0.270 and the conformal one 0.001 and
 0.140. The NDT arm reproduces the student's record (0.93977). A threshold fixed on three months does not carry across
@@ -1705,9 +1705,9 @@ changed beyond a near tie; the tolerance was stated before any figure was measur
   a WASM session that would be timed as WebGPU. Nodes the WebGPU provider has no kernel for still run on the CPU, one by
   one, as ONNX Runtime places them; which nodes those are is not visible to the page.
 
-On a local client-only build of this branch in the owner's Chrome (NVIDIA RTX PRO 6000 Blackwell, as the browser names
+On a local client-only build of batch 8 (the previous numbering's PR #98, merged 2026-11-27) in the owner's Chrome (NVIDIA RTX PRO 6000 Blackwell, as the browser names
 the adapter; cross-origin isolated), 2026-11-27, one comparison per model; times are medians of three runs over every row
-and of five on one row, after a first run, in milliseconds:
+and of five on one row, after a first run, in milliseconds (the table predates the medical client encoder, published on 2026-11-30, which it does not list):
 
 | page | model (graph) | rows | largest difference (largest value) | decisions changed | all rows, WASM / WebGPU | one row, WASM / WebGPU |
 |---|---|---|---|---|---|---|

@@ -293,7 +293,7 @@ never made in place. It is sent first as the `Content-Security-Policy-Report-Onl
 force, in both Caddyfiles and `web/public/_headers` (`tests/test_r86_security_headers.py` holds them equal). Then
 it is deployed, and step 4 lists what the candidate would block without failing on it. The paths only a button
 press reaches, the agent's engines, are read by hand under it with the buffered `ReportingObserver`. Only when
-both are clean does the candidate replace the enforced policy. #71 is why: a `blob:` import that only the
+both are clean does the candidate replace the enforced policy. The previous numbering's PR #71 (2026-11-20) is why: a `blob:` import that only the
 agent's run button reaches broke under the enforced policy, and was found after the deploy.
 The first use: `style-src 'self'`, enforced on 2026-11-20 once the candidate reported nothing on the deployed
 site's walk and under both agent engines (after the loading placeholder's style attributes had moved to

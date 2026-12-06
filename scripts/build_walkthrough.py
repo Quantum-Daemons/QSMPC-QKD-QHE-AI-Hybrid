@@ -191,13 +191,20 @@ def check() -> list[str]:
 
 
 def _third_party(pyodide_dir: Path) -> str:
+    # The exact versions and where their source is (the licence review of 2026-12-06): MPL-2.0 asks that recipients of
+    # an executable form be told how to obtain its source, and Apache-2.0 that they receive the licence.
+    pyodide = json.loads(SOURCES.read_text())["pyodide"].lstrip("v")
+    marimo = _marimo_version()
     lines = [
         "The Python walkthrough serves these third-party works from this folder.",
         "",
-        "Pyodide (pyodide.asm.*, python_stdlib.zip), https://pyodide.org, MPL-2.0; it includes CPython, under the PSF License.",
-        "The marimo front end (assets/), https://marimo.io, Apache-2.0.",
+        f"Pyodide {pyodide} (pyodide.asm.*, python_stdlib.zip), https://pyodide.org, MPL-2.0 (https://www.mozilla.org/en-US/MPL/2.0/);",
+        f"  its source: https://github.com/pyodide/pyodide/tree/{pyodide}. It includes CPython, under the PSF License.",
+        f"The marimo front end (assets/), marimo {marimo}, https://marimo.io, Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0);",
+        f"  its source: https://github.com/marimo-team/marimo/tree/{marimo}.",
         "",
-        "Python packages, in pyodide/ as wheels, each with its licence text inside:",
+        "Python packages, in pyodide/ as wheels, each with its licence text inside; a pure-Python wheel holds its own source,",
+        "which is how an MPL-2.0 package among them (micropip) makes its source available:",
     ]
     for wheel in sorted(pyodide_dir.glob("*.whl")):
         with zipfile.ZipFile(wheel) as archive:

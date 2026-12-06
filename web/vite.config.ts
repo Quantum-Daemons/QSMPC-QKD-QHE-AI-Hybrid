@@ -119,6 +119,8 @@ function noticesText(): string {
   return [
     "Third-party notices for the npm packages bundled into this page's JavaScript.",
     "Generated at build time by web/vite.config.ts from the modules the bundle contains; one entry per package and version.",
+    // The schemas and RFC code components compiled or copied into the bundle are not npm packages (2026-12-06).
+    "The CycloneDX schemas compiled into the Validations page's schema check and the RFC 9964 and RFC 9881 code components its C2PA tool runs are not npm packages: their notices are in licenses/data-notices.txt.",
     `${unique.length} packages.`, "",
     ...unique.flatMap((e) => [
       "=".repeat(78), `${e.name} ${e.version}`, `Declared licence: ${e.licence || "none declared"}`,

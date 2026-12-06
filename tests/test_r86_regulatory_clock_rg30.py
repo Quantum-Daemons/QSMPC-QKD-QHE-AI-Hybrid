@@ -31,8 +31,9 @@ def _rows() -> dict[tuple[str, str], dict]:
 
 def test_the_new_lanes_are_drawn_between_the_eu_and_the_companies() -> None:
     lanes = re.search(r"const LANES: Lane\[\] = \[([^\]]+)\];", VIEW)[1]
+    # RG32 (2026-12-06) added Australia and Singapore beside them (tests/test_r86_regulatory_clock_rg32.py).
     assert [x.strip().strip('"') for x in lanes.split(",")] == [
-        "NIST", "US federal", "US NSS", "EU", "UK", "Canada", "Japan", "G7", "Companies"]
+        "NIST", "US federal", "US NSS", "EU", "UK", "Canada", "Australia", "Japan", "Singapore", "G7", "Companies"]
     assert 'advice: "var(--quantum)"' in VIEW and 'r.firmness === "advice"' in VIEW and "advice that binds no one" in VIEW
 
 

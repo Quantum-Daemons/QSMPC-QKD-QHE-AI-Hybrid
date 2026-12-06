@@ -164,7 +164,7 @@ negotiation in so many words.
 For protocol-level agility beyond this PoC, OpenSSL's own default provider is the reference from
 OpenSSL 3.5 on: it implements ML-KEM, ML-DSA and SLH-DSA, and the hybrid TLS 1.3 groups
 `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`, which RFC 10024 (August 2026)
-standardises. `oqs-provider` (Apache-2.0) is not a production counterpart: on OpenSSL 3.5 and later
+standardises. `oqs-provider` (MIT) is not a production counterpart: on OpenSSL 3.5 and later
 it disables every algorithm the default provider already implements, and its README calls it
 *"primarily meant as a vehicle to enable testing of experimental PQ crypto"* (0.12.0). It removed
 composite signatures in 0.10.0; composite ML-DSA for X.509 is RFC 10073 (Proposed Standard, November

@@ -814,7 +814,8 @@ def load(usecase: str):
         meta = json.loads(f.with_suffix(".json").read_text())
         d = np.load(f)
         return d["X"], d["y"].astype(int), list(meta["features"]), (
-            "ESA Anomalies Dataset, Mission1 (Kotowski et al., ESA-ADB; Zenodo 12528696, CC BY 3.0 IGO, "
+            "ESA Anomalies Dataset, Mission1 (Kotowski et al., ESA-ADB, DMLR 2026; data: De Canio, Kotowski and Haskamp, "
+            "Zenodo 12528696, CC BY 3.0 IGO, "
             "https://creativecommons.org/licenses/by/3.0/igo/), real telemetry of channels 41-46: 64-step windows of "
             "the 30 s grid, positive when an Anomaly interval overlaps; eight features a window.")
     if usecase in ("finance_amlworld", "finance_amlworld_k4"):

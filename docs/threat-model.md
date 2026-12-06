@@ -10,7 +10,7 @@
   neither BSI nor NSA recommends ([their positions, in the roadmap](pqc-roadmap.md#standards-alignment-done--in-progress)).
   Real QKD would add key material whose secrecy rests on physics rather than on a hardness
   assumption; here the quantum channel is simulated, so the add-on contributes none of that security.
-- **A substituted model file**: a Hub, its CDN or the network serves other bytes for a pinned revision. A pin names a commit and says nothing about what comes back for it. Mitigation: the browser checks every file of this project's twenty-one published models (graph, weights file and evaluation sample) against a SHA-256 that ships with this site, and refuses a file that does not match or has no entry (`web/src/lib/pinnedFetch.ts`; the record is `models/hub_file_hashes.json`, written by `scripts/pin_hub_hashes.py`). A refused file is reported as refused, and no other figure is put in its place. Not covered: the in-browser LLM's weight shards. The WebLLM engine (0.2.87) fetches its files itself and checks the chat configuration, the tokenizer and the model library against the SHA-384 and SHA-256 hashes this project pins (`web/src/lib/clientAI.ts`, throwing on a mismatch); its integrity option has no entry for the weight shards. The record is as trustworthy as the site that serves it.
+- **A substituted model file**: a Hub, its CDN or the network serves other bytes for a pinned revision. A pin names a commit and says nothing about what comes back for it. Mitigation: the browser checks every file of this project's twenty-one published models (graph, weights file and evaluation sample) against a SHA-256 that ships with this site, and refuses a file that does not match or has no entry (`web/src/lib/pinnedFetch.ts`; the record is `models/hub_file_hashes.json`, written by `scripts/pin_hub_hashes.py`). A refused file is reported as refused, and no other figure is put in its place. Not covered: the in-browser LLM's weight shards. The WebLLM engine (0.2.89, whose model libraries keep upstream's `v0_2_87` names) fetches its files itself and checks the chat configuration, the tokenizer and the model library against the SHA-384 and SHA-256 hashes this project pins (`web/src/lib/clientAI.ts`, throwing on a mismatch); its integrity option has no entry for the weight shards. The record is as trustworthy as the site that serves it.
 - **Honest-but-curious compute server** (delegated AI): would read inputs/model. Mitigation:
   QHE (QOTP, perfectly hiding as a scheme; the demo's pad is seeded) for the quantum path; CKKS for
   the classical path, with masked HE-to-MPC conversions in the full deployment; secure aggregation
@@ -32,7 +32,7 @@
   min-entropy -- and that claim needs a seed independent of the input. Here the extractor's seed is
   `SHAKE-256` over the same two keys it extracts from (`transport.py:64`), so as implemented it is a
   **computationally-seeded** extractor, not an information-theoretic or leakage-resilient one, and its
-  QKD input is a fixed constant on the MCP channel. The docstring says so; the label "ITS" does not; + QML-IDS (WS2), a demonstration classifying 7 attack types against normal traffic (8 classes) on synthetic signatures of this project's design.
+  QKD input is a fixed constant on the MCP channel. The docstring says so; the label "ITS" does not. QML-IDS (WS2) is a demonstration classifying 7 attack types against normal traffic (8 classes) on synthetic signatures of this project's design.
 - **Classical control-plane adversary against the QKD stack** - recorded 2026-08-12 as a **GAP**,
   because until then this document had no such adversary at all. Every QKD adversary above attacks the
   quantum channel or the network crypto; none attacks the **classical procedure text** that drives the
@@ -339,7 +339,7 @@ fourth revision 2026-09-19, retitled), treats adaptive corruption and leakage fr
 the random-oracle model with bounded queries, using polynomial noise flooding and a coupled refined leftover
 hash lemma. It matters here rather than in general
 because HEonGPU ships N-out-of-N collective bootstrapping, and threshold decryption already runs in the tab, on
-Lattigo, on the medical and lending pages (notional parties), so the threshold case is not hypothetical. Its collective path is correct only from v2.1.1 (2026-11-02), which fixes the round-2
+Lattigo, on the medical, genomics and lending pages (notional parties), so the threshold case is not hypothetical. Its collective path is correct only from v2.1.1 (2026-11-02), which fixes the round-2
 relinearization-key share reading error polynomials from uninitialized memory. Nothing here calls it.
 
 **What SEAL itself says it does not give.** The same SEAL commit as the IND-CPA-D note above (16cb511, 2026-07-25)
@@ -584,9 +584,10 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   `mpc-framework ^0.3.0`, `summon-ts ^0.6.2` - rested on code with no upstream maintainer and no
   security-patch path. That does not make the protocol wrong or the measurements false, and nothing
   here is being withdrawn; it means the tier carried an unmaintained-upstream risk. The CKKS tier
-  carries a related one: `node-seal` 7.0.0, still its newest release, is aligned with Microsoft SEAL
-  4.1.2 (2024), while upstream SEAL is past 4.4.0's critical security update; the upstream history (SEAL's releases,
-  node-seal's unreleased 7.1.0 on SEAL 4.7.2) is told once, in `docs/development.md`. **The residual risk, with
+  carries a related one: `node-seal` 7.0.0, which the lock still holds, is aligned with Microsoft SEAL
+  4.1.2 (2024), while upstream SEAL is past 4.4.0's critical security update; node-seal 7.1.0, on SEAL 4.7.3, was
+  released on 2026-12-05 and is not yet adopted, and the upstream history (SEAL's releases, node-seal's 7.1.0) is told
+  once, in `docs/development.md`. **The residual risk, with
   versions (Round 86, review PI-2).** The browser runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL
   0.3.18, the version `requirements.lock` names, which bundles SEAL 4.3.3, and a development environment may still hold
   TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL release bundles 4.4.0 or later, and no node-seal
@@ -702,9 +703,11 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   than closed by changing the metric.
 
 - **No operator visibility into the public demo.** The client-only build serves no `/metrics` (404 by
-  `Caddyfile.client-only`), and since 2026-12-02 its only server-side log is a filtered access log that keeps the time,
+  `Caddyfile.client-only`), and since 2026-12-02 its server-side log is a filtered access log that keeps the time,
   method, host, path, status, size and duration of each request and nothing about the visitor, counted by route
-  ([deployment.md](deployment.md#counting-page-loads-by-route)). A demo that breaks in a visitor's browser is still
+  ([deployment.md](deployment.md#counting-page-loads-by-route)); since 2026-12-04 an optional overlay also sends each
+  entry to a collector that counts the Agentic AI panel's fetches by day and country and keeps no address
+  ([deployment.md](deployment.md#counting-the-agentic-ai-panels-fetches-by-country)). A demo that breaks in a visitor's browser is still
   undetectable by the operator. Accepted for now; recorded here so it is a choice rather than an omission.
 - **The demo's own attack surface belongs in this document.** Until Round 17 the demo stack ran an API
   container that left `/api/run/*` writable by anonymous visitors while the page displayed "No computation

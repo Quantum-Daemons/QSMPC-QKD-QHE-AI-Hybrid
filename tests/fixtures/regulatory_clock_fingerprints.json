@@ -2,6 +2,11 @@
  "about": "regulatoryClock.ts rows: id, the day each last changed, and a SHA-256 of what it says. Written by scripts/regulatory_clock_fingerprints.py --write.",
  "rows": [
   {
+   "id": "australia-ism-limits",
+   "changed": "2026-12-06",
+   "sha256": "74d4be31f357ed58bcc68c1a71adaa6b35ea4fde5ea5a28618268a3b237bf77d"
+  },
+  {
    "id": "canada-all-systems-done",
    "changed": "2026-12-03",
    "sha256": "ff9be7aeb48ef45caf20d57079f5c2760f49eb4f14b5ea2895fbd0735413cc2c"
@@ -25,6 +30,11 @@
    "id": "companies-2029-targets",
    "changed": "2026-11-02",
    "sha256": "64523077b90e392215eeb294120f8246e04872cf9ac086b7081845ed87384c4e"
+  },
+  {
+   "id": "eu-acm-v3",
+   "changed": "2026-12-06",
+   "sha256": "c99f09926993c53109ca64d805be09e3c4fb79723fb8bbf47dfcd06a84279628"
   },
   {
    "id": "eu-ai-act-art-50",
@@ -62,6 +72,11 @@
    "sha256": "117998bb7642aece8edf2da7ef724bf2ea8c9e3bb36695198ecaba91ef2222c2"
   },
   {
+   "id": "eu-quantum-act-art-21",
+   "changed": "2026-12-06",
+   "sha256": "20f602aef50afe8db078530a458cc7111d1e6dbcf8df734fb5d7f11d0170e6b7"
+  },
+  {
    "id": "g7-critical-systems",
    "changed": "2026-12-03",
    "sha256": "ff4fde21680bddcb116d3c3e858bb62344b910825a4084098594bbf426c5cb4c"
@@ -95,6 +110,21 @@
    "id": "nist-fips-203-205-final",
    "changed": "2026-11-02",
    "sha256": "9f6f0c9b72b1810050d11a1752e538f313ce39bb077de6af4b40621666198495"
+  },
+  {
+   "id": "singapore-mas-all",
+   "changed": "2026-12-06",
+   "sha256": "024747c185f7d52424273794f2442b546db8a40f45db85867a48b1806c2d1960"
+  },
+  {
+   "id": "singapore-mas-critical",
+   "changed": "2026-12-06",
+   "sha256": "d662096bcd4c4c5e84bab5c627953d2a82d3d2581666f217cad3059e808ee728"
+  },
+  {
+   "id": "singapore-mas-plans",
+   "changed": "2026-12-06",
+   "sha256": "1b438cc34df98f19ea86229544212da14eaefba0f168636678745db2d8ffc557"
   },
   {
    "id": "uk-discovery-done",

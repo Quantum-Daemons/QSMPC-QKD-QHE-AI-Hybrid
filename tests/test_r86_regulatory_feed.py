@@ -70,7 +70,8 @@ def rows() -> list[dict]:
 
 def test_every_row_has_a_stable_id_and_a_changed_day(rows: list[dict]) -> None:
     ids = [r["id"] for r in rows]
-    assert len(ids) == len(set(ids)) == 31, ids
+    # 31 rows on 2026-12-03; RG32 added six on 2026-12-06 (tests/test_r86_regulatory_clock_rg32.py).
+    assert len(ids) == len(set(ids)) == 37, ids
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     for r in rows:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["id"]), r["id"]
