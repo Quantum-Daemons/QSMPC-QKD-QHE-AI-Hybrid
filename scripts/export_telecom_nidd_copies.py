@@ -18,6 +18,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 RECORD = REPO / "docs" / "measurements" / "telecom-nidd-copies-2026-12-06.json"
+#: C9c (Round 86, batch 38; on the owner's choice of 2026-12-06 its figures join the caption): the same recipe
+#: retrained after removing the copies before the split.
+RESPLIT = REPO / "docs" / "measurements" / "telecom-nidd-dedup-resplit-2026-12-06.json"
 PREREG = REPO / "references" / "telecom-nidd-copies-preregistration.md"
 PAGE_FILE = REPO / "web" / "public" / "data" / "telecom_nidd" / "copies.json"
 #: 5G-NIDD's credit, as the other 5G-NIDD figure files carry it (so it is not retyped here).
@@ -48,8 +51,18 @@ def page_file() -> dict:
         "control_copy_free_flamby": ctrl["copy_free"]["flamby_metric"],
         "too_small_to_read": {c: sq["copy_free"]["support"][c] for c in sq["copy_free"]["classes_below_support_30"]},
         "criteria": {"1_holds": r["criteria"]["1_holds"], "2_same_reading": r["criteria"]["2_same_reading"]},
+        "resplit": resplit(),
         "attribution": json.loads(CREDIT_FROM.read_text())["attribution"],
     }
+
+
+def resplit() -> dict:
+    r = json.loads(RESPLIT.read_text())
+    sq = [a["test"]["flamby_metric"] for a in r["arms"]["square"].values()]
+    return {"record": str(RESPLIT.relative_to(REPO)), "rows": r["data"]["removal"]["rows"],
+            "rows_kept": r["data"]["removal"]["after_step_2"], "test_flows": r["data"]["parts"]["test"]["rows"],
+            "seeds": len(sq), "square_min": min(sq), "square_max": max(sq), "square_mean": r["criteria"]["1_figures"]["square_mean"],
+            "control": r["control"]["test"]["flamby_metric"]}
 
 
 def main() -> int:

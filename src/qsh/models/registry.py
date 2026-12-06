@@ -1983,6 +1983,12 @@ _SPECS: tuple[ModelSpec, ...] = (
             "without retraining through a fixed map of its Zeek fields to the Argus inputs, a model of this recipe "
             "trained on the inputs both corpora share reaches a macro F1 of 0.18 on the classes they share (as Benign "
             "against any attack, an attack-class F1 of 0.55 at accuracy 0.45): it does not carry to another network class by class."
+            " COPIES ACROSS THE SPLIT (6 December 2026). A pre-registered count "
+            "(references/telecom-nidd-hub-copies-preregistration.md) finds that 150,505 of the 233,591 test rows "
+            "(64.4 percent) have an exact copy, inputs and label, among the rows this model was fitted on, nearly "
+            "every row of SYNScan, UDPFlood and UDPScan among them; on the 83,086 rows without one its macro-F1 is "
+            "0.9812 (95 percent interval 0.9727 to 0.9890) against 0.9972 on all of them "
+            "(docs/measurements/telecom-nidd-hub-copies-2026-12-06.json)."
         ),
     ),
     #: Telecom's T1 tier, added in Round 33. Until then `runs_encrypted=True` held on five specs and
@@ -2083,7 +2089,13 @@ _SPECS: tuple[ModelSpec, ...] = (
             "with its plaintext under CKKS on 2,048 of its test flows (no decision changes; largest logit error 2.2e-7). "
             "Trained on station 2 and tested on station 1, the linear model on all 36 inputs scores a macro F1 of 0.935 "
             "(0.946 without the six); on "
-            "NetsLab-5GORAN-IDD, scored without retraining on the classes both corpora share, 0.26."),
+            "NetsLab-5GORAN-IDD, scored without retraining on the classes both corpora share, 0.26."
+            " COPIES ACROSS THE SPLIT (6 December 2026). A pre-registered count "
+            "(references/telecom-nidd-hub-copies-preregistration.md) finds that 151,427 of the 233,591 test rows "
+            "(64.8 percent) have an exact copy, inputs and label, among the rows this model was fitted on, nearly "
+            "every row of SYNScan, UDPFlood and UDPScan among them; on the 82,164 rows without one its FLamby metric "
+            "is 0.9295 (95 percent interval 0.9157 to 0.9417) against 0.9708 on all of them "
+            "(docs/measurements/telecom-nidd-hub-copies-2026-12-06.json)."),
     ),
 )
 

@@ -70,3 +70,18 @@ def test_c9c_removes_copies_before_the_split_and_its_criteria_follow() -> None:
              for a in r["arms"]["square"].values())
     assert r["criteria"]["1_same_reading"] is c1 and r["criteria"]["2_no_collapse"] is c2
     assert r["classes_below_support_30"] == sorted(c for c, n in support.items() if 0 < n < 30)
+
+
+def test_the_registry_notes_state_c9b_s_figures() -> None:
+    """On the owner's choice of 2026-12-06 both models' notes (their Hub cards and the page's Models section) give the
+    share of copies and the copy-free figure; every number is the record's."""
+    import sys
+    sys.path.insert(0, str(REPO / "src"))
+    from qsh.models import registry
+    r = json.loads(HUB_RECORD.read_text())
+    for key, m in r["models"].items():
+        a = m["A_fit"]
+        notes = registry.get(key).notes
+        assert f"{a['test_with_copy']:,} of the {r['data']['test']:,} test rows ({100 * a['share']:.1f} percent)" in notes, key
+        assert (f"is {a['copy_free']['figure']:.4f} (95 percent interval {a['copy_free_bootstrap']['low']:.4f} to "
+                f"{a['copy_free_bootstrap']['high']:.4f}) against {a['all']['figure']:.4f}") in notes, key

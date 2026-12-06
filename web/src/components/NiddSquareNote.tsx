@@ -48,7 +48,20 @@ function CopiesSentence({ c }: { c: TelecomCopies }) {
       one, the exported network&apos;s FLamby metric is {f4(c.square_copy_free_flamby)} (95% interval{" "}
       {f4(c.square_copy_free_interval[0])} to {f4(c.square_copy_free_interval[1])}) against{" "}
       {f4(c.square_all_flamby)} on all of them, and the linear student&apos;s is {f4(c.control_copy_free_flamby)}
-      {small.length ? <>; {list(small)} keep too few flows to read</> : null} (<code>{c.record}</code>).
+      {small.length ? <>; {list(small)} keep too few flows to read</> : null} (<code>{c.record}</code>).{c.resplit
+        ? <ResplitSentence r={c.resplit} /> : null}
+    </>
+  );
+}
+
+/** C9c, as pre-registered and on the owner's choice of 2026-12-06: the recipe retrained once the copies are gone. */
+function ResplitSentence({ r }: { r: NonNullable<TelecomCopies["resplit"]> }) {
+  return (
+    <>
+      {" "}With the copies removed before the split instead ({r.rows_kept.toLocaleString("en-US")} of{" "}
+      {r.rows.toLocaleString("en-US")} rows kept), the same recipe trained on {r.seeds} new seeds scores{" "}
+      {f4(r.square_min)} to {f4(r.square_max)} (mean {f4(r.square_mean)}) on {r.test_flows.toLocaleString("en-US")} test
+      flows, against the linear student&apos;s {f4(r.control)} (<code>{r.record}</code>).
     </>
   );
 }

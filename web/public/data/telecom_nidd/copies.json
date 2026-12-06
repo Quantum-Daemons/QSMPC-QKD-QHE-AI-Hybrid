@@ -29,6 +29,17 @@
   "1_holds": false,
   "2_same_reading": true
  },
+ "resplit": {
+  "record": "docs/measurements/telecom-nidd-dedup-resplit-2026-12-06.json",
+  "rows": 934361,
+  "rows_kept": 335848,
+  "test_flows": 50395,
+  "seeds": 5,
+  "square_min": 0.90051,
+  "square_max": 0.957779,
+  "square_mean": 0.931235,
+  "control": 0.870859
+ },
  "attribution": {
   "dataset": "5G-NIDD",
   "licence": "CC-BY-4.0",
