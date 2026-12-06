@@ -203,6 +203,8 @@ def main() -> int:
                                                        for k in telemanom_threshold.TelemanomConfig.__dataclass_fields__
                                                        if k != "min_error_value"}},
         "ridge_alpha": alpha,
+        # Round 86, batch 36: the training data's licence, link and credit and what the file is.
+        **registry.weights_file_licence(STUDENT),
     }, indent=1) + "\n")
 
     fidelity = distil.measure_fidelity(

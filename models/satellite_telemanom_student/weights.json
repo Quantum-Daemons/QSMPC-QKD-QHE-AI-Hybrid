@@ -351,5 +351,9 @@
   "sd_lim": 12.0,
   "adjust_start": false
  },
- "ridge_alpha": 1000000.0
+ "ridge_alpha": 1000000.0,
+ "licence": "CC-BY-3.0-IGO",
+ "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+ "attribution": "Kotowski et al., 'European Space Agency Dataset and Benchmark for Real-World Anomaly Detection in Spacecraft Time Series', Journal of Data-centric Machine Learning Research (DMLR), 2026 (earlier version: arXiv:2406.17826). Data: De Canio, Kotowski & Haskamp, 'ESA Anomaly Dataset', Zenodo record 12528696 (2024), CC BY 3.0 IGO.",
+ "modifications": "Not data: a linear next-step forecaster this project fitted on ESA-ADB Mission1's lightweight channels 41 to 46, with the channels' standardisation statistics and Telemanom's thresholding settings (the model card says how). No telemetry ships in this file."
 }

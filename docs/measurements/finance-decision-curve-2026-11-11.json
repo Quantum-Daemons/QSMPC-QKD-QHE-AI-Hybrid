@@ -11,7 +11,7 @@
  },
  "inputs": {
   "model_key": "finance_aml.gbm",
-  "hf_revision": "053568e59be81a8e572a6856f94af2de6522aef0",
+  "hf_revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d",
   "graph_sha256": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5",
   "eval_sample_git_blob": "620e547ad6891b660df74f1494127dea6a666b75",
   "calibration": {
@@ -91,6 +91,12 @@
     "feature_spec_republished_on": "2026-12-05",
     "pin_moved_on": "2026-12-05",
     "why": "the feature spec re-uploaded with its notes corrected after the Hub review of 2026-12-05; read from the Hub's file listing, every pinned file but feature_spec.json has the same SHA-256 at both revisions, and the spec differs in its notes alone (its features and decision threshold are equal), so the figures stand"
+   },
+   {
+    "from": "053568e59be81a8e572a6856f94af2de6522aef0",
+    "card_republished_on": "2026-12-06",
+    "pin_moved_on": "2026-12-06",
+    "why": "a README-only republish of the card after batch 36 (the first 32 inputs named as the transaction's own attributes and its accounts' features, 11 of them causal per-account aggregates); every file the pin records (eval_sample.json, feature_spec.json, onnx/model.onnx) has the same SHA-256 at both revisions, and README.md is the only file that differs, read from the Hub's file listing"
    }
   ],
   "eval_sample_git_blob_moved": [

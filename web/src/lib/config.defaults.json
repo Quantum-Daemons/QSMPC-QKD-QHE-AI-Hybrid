@@ -1101,7 +1101,7 @@
             "opset": null
           },
           "git_sha": "0a5ed44-dirty",
-          "hf_revision": "053568e59be81a8e572a6856f94af2de6522aef0",
+          "hf_revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d",
           "minority_class_f1": 0.6160558464223386,
           "n_features": 114,
           "n_test": 1523504,
@@ -1151,7 +1151,7 @@
           "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-gbm",
-        "hf_revision": "053568e59be81a8e572a6856f94af2de6522aef0",
+        "hf_revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d",
         "hf_revision_stale": null,
         "int8_withheld_reason": "tree ensemble: parameters live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "finance_aml.gbm",
@@ -1391,7 +1391,7 @@
             "opset": 17
           },
           "git_sha": "b77996d-dirty",
-          "hf_revision": "90885429791a873b25c887151e9a3ec8a428c1ff",
+          "hf_revision": "0cbbc13d5baefc905e7ecf92b2f8b7ed9159652d",
           "max_of_seeds_minority_f1": 0.636814,
           "median_of_seeds_minority_f1": 0.623607,
           "min_of_seeds_minority_f1": 0.594431,
@@ -1531,7 +1531,7 @@
           "weights.json": "c8f72714c7f268bd5730983d6312135b180b82d4d2ada7d739f37f1ad113779a"
         },
         "hf_repo_id": "Daemons-Q/qsh-finance-aml-mlp-large",
-        "hf_revision": "90885429791a873b25c887151e9a3ec8a428c1ff",
+        "hf_revision": "0cbbc13d5baefc905e7ecf92b2f8b7ed9159652d",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "finance_aml.mlp_large",
@@ -3110,7 +3110,7 @@
           "baseline_gap_note": "This scores far below the 0.901 ResNet-18 baseline. The reason is representational rather than cryptographic: 3,226 parameters over a 14x14 input is a REPRESENTATION choice, not a feasibility limit. Kim et al. (arXiv:2506.15258) do HE chest-X-ray inference on a VQGAN latent at downsampling factor 8 rather than on pixels, so the alternative to downsampling 28->14 is re-representing the input, and the browser already runs onnxruntime-web, so such an encoder runs locally in plaintext with no privacy loss. That was recorded as the sixth falsifiable trigger in the additional-model decision in docs/deliverable-verification.md, and it was met on 2026-11-30: medical_fl.encoder_square_head, an encoder fitted to the ResNet-18's features that runs in the browser in plaintext, with a square head under CKKS. Before class-weighted loss and AUC-based model selection were added, this student was a constant predictor, emitting one class for all 156 test images, with accuracy 0.730769 exactly equal to the majority-class rate and AUC 0.354, below random. Read `n_classes_predicted` and `majority_class_rate` beside the score - an accuracy equal to the majority rate is the signature of a model that learned nothing. Workings: references/medical-student-collapse-investigation.md.",
           "both_scored_zero": false,
           "disagreement_on_positives": 0.149123,
-          "hf_revision": "7c8004949f79f3e6351db985a992449e05a8b04f",
+          "hf_revision": "3a37c19037c704f8e0b5694df5cb4540e3ae8cdf",
           "majority_class_rate": 0.730769,
           "metric_delta": 0.096154,
           "metric_delta_pp": 9.6154,
@@ -3165,10 +3165,10 @@
         "file_sha256": {
           "eval_sample.json": "26044a21bf460e68ad665be7bc47fff32f1c34ff2df46c9189506a3143c27077",
           "onnx/model.onnx": "3550db7b5ff71393b7c0382224c42c8f9ad51ed8b5857603a3921c12f517ddbc",
-          "weights.json": "7b4ab81a951cd65b10301d34badc73f3e641a06ab8e5ceec413c19bba3ec090f"
+          "weights.json": "01a028794c2e216d8a7527f7a03982b5e6ca513962e803671ca3e73f9cb5fe5e"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-student",
-        "hf_revision": "7c8004949f79f3e6351db985a992449e05a8b04f",
+        "hf_revision": "3a37c19037c704f8e0b5694df5cb4540e3ae8cdf",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "medical_fl.student",
@@ -3235,7 +3235,7 @@
               "5": 0.83939
             }
           },
-          "hf_revision": "12dce183780ef66843054a8cef75a5c3bfa86273",
+          "hf_revision": "109d6933bb237698d7d533f3ac6bf312ceecf09b",
           "majority_class_rate": 0.730769,
           "metric_delta": 0.160257,
           "metric_delta_pp": 16.0257,
@@ -3294,10 +3294,10 @@
         "file_sha256": {
           "eval_sample.json": "c39992bbd44d8f4e3504fd12de70279e9a5d59efdf174412edde320ef9a9fbc6",
           "onnx/model.onnx": "f41f50c6fc357859b037cf7298893fa12c69fa10a2876906b373938eeca61b88",
-          "weights.json": "fc984ae400a09e55569d230c8c431f1ddaea487d8516facc625f1d4d270bc27b"
+          "weights.json": "66a5454532d4baa14ec4688c8013c0d86e8b9848357cfff176b46f3079fcafc6"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-ckks-square-student",
-        "hf_revision": "12dce183780ef66843054a8cef75a5c3bfa86273",
+        "hf_revision": "109d6933bb237698d7d533f3ac6bf312ceecf09b",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "medical_fl.square_student",
@@ -3376,7 +3376,7 @@
               "5": 0.892568
             }
           },
-          "hf_revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06",
+          "hf_revision": "8b01a2584dcde58c35008faca8dea0a0f64b2c97",
           "majority_class_rate": 0.685879,
           "metric_name": "auc",
           "metric_note": "`auc` is the exported seed's test AUC on all 347 test nodules, chosen by validation AUC as pre-registered; `five_seeds_test_auc` is the pre-registered comparison with the same network with a ReLU, and `ckks` the record's run of the page's module on every test crop.",
@@ -3432,10 +3432,10 @@
         "eval_split": "twelve of the 347 test nodules of the 148 held-out patients: the first six labelled malignant and the first six benign in the records' order, fixed by section 4 of references/medical-nodule3d-square-student-preregistration-addendum.md before any model was trained",
         "file_sha256": {
           "eval_sample.json": "4b7ef671d54e510b5997f0d0d6e79cc9cc74647499cf439a66655d4d5565ca95",
-          "weights.json": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f"
+          "weights.json": "57a5e317e0eaea973a017f294ae7e58c58c7393c5766d6054e8c0270e64a4787"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-lidc-nodule3d-ckks-square-student",
-        "hf_revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06",
+        "hf_revision": "8b01a2584dcde58c35008faca8dea0a0f64b2c97",
         "hf_revision_stale": null,
         "int8_withheld_reason": null,
         "key": "medical_fl.nodule3d_square_student",
@@ -3512,7 +3512,7 @@
             },
             "paired_delong_p_one_sided": 0.003493912968737467
           },
-          "hf_revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc",
+          "hf_revision": "737c768d6f11f9bc273384ca87e47ff446af8ca4",
           "majority_class_rate": 0.730769,
           "metric_name": "accuracy",
           "metric_note": "`auc` is the exported seed's test AUC on all 156 images (the registry's headline) and `auc_judging` the same on the 104 without a near-duplicate, the pre-registration's judging set; `five_seeds_test_auc` is the pre-registered comparison. `student_metric`/`teacher_metric` are accuracy on all 156, because fidelity compares decisions.",
@@ -3570,10 +3570,10 @@
           "eval_sample.json": "5b64963deb04d9a261caa14edf352700582a6e9b157ae3d0716e1e0e5e17d0e8",
           "onnx/encoder.onnx": "31964cf7c8e96f1d293ea143a1d2154374e2bd8d4462a22a9ed4d94f8fb5103b",
           "onnx/model.onnx": "493df74a44f7c3beecaab59b681eddc686b4889adc76923034523d1bdad80846",
-          "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
+          "weights.json": "3c0a6689d60d661b15799f6e0d9d7ce7a0faa7a5a01b7a7d988ac6c54def2654"
         },
         "hf_repo_id": "Daemons-Q/qsh-medical-breastmnist-encoder-square-head",
-        "hf_revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc",
+        "hf_revision": "737c768d6f11f9bc273384ca87e47ff446af8ca4",
         "hf_revision_stale": null,
         "int8_withheld_reason": "not produced: the encrypted path reads the float32 encoder and head",
         "key": "medical_fl.encoder_square_head",
@@ -4833,7 +4833,7 @@
             "teacher": 0.304488
           },
           "git_sha": "365785e-dirty",
-          "hf_revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8",
+          "hf_revision": "e10bba5b383bf09d73c8639c3e02a36e5045c3ea",
           "k_rows": 8,
           "metric_delta": 0.010171,
           "metric_delta_pp": 1.0171,
@@ -4937,10 +4937,10 @@
         "file_sha256": {
           "eval_sample.json": "2b086cfc2387a2ba5877d8988a604b126b901000018fa84672ddbf64305e46e9",
           "onnx/model.onnx": "7c27b9a7d115c2e06a0395433248bdcac7f37fc3eb9a4d80229c870d3939d071",
-          "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
+          "weights.json": "39cd3c4e8a308549554a13748f24dab77c39347a9bdc8482c1201423556b1eac"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-telemanom-ckks-student",
-        "hf_revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8",
+        "hf_revision": "e10bba5b383bf09d73c8639c3e02a36e5045c3ea",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "satellite_comms.student",
@@ -5057,7 +5057,7 @@
           "auc_pr": 0.968055,
           "both_scored_zero": false,
           "disagreement_on_positives": 0.070796,
-          "hf_revision": "874fcd6cdffbb4188779a39414adca3f483dcff5",
+          "hf_revision": "cc55139d820ea58fee39731534d38166bfda8f09",
           "metric_delta": 0.014571,
           "metric_delta_pp": 1.4571,
           "metric_name": "minority_class_f1",
@@ -5104,10 +5104,10 @@
         "file_sha256": {
           "eval_sample.json": "8445d30ad0abd63f0477fe71f4521c197cff465cd5a502ccf159c3fcd39fbd7f",
           "onnx/model.onnx": "008ce438f1b9a9364c2e0b919f206ccb488bb5ee5b8b57540ad631896226454d",
-          "weights.json": "970794d7066226866d7965fa4ab06bc09eea83a2224208c44ebe3e0cdb927d0a"
+          "weights.json": "61b23170d17723179b96101de37c2f373e44d00eb15bb1aa229170005e2cb271"
         },
         "hf_repo_id": "Daemons-Q/qsh-satellite-opssat-ckks-student",
-        "hf_revision": "874fcd6cdffbb4188779a39414adca3f483dcff5",
+        "hf_revision": "cc55139d820ea58fee39731534d38166bfda8f09",
         "hf_revision_stale": null,
         "int8_withheld_reason": "ai.onnx.ml linear model: coefficients live in node attributes, not weight tensors, so dynamic int8 quantisation has nothing to quantise",
         "key": "satellite_comms.opssat_student",

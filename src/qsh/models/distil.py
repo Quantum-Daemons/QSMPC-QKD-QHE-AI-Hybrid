@@ -34,6 +34,8 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
+from qsh.models import registry
+
 
 @dataclass
 class FidelityReport:
@@ -343,6 +345,9 @@ def save_student(student, out_dir, *, n_features: int, teacher_key: str,
             "mean": [float(v) for v in fitted_scaler.mean_],
             "scale": [float(v) for v in fitted_scaler.scale_],
         }}),
+        # Round 86, batch 36: the training data's licence, link and credit and what the file is, for the students
+        # `registry.WEIGHTS_FILE_NOTES` covers.
+        **registry.weights_file_licence(student_key),
     }, indent=2) + "\n")
 
     # Same fixtures-and-verify path the teachers take, so the artefact set matches. `fixtures` is
@@ -473,6 +478,7 @@ def save_cnn_student_weights(model, out_dir, *, teacher_key: str, student_key: s
                   for d in denses[:2]],
         "classes": classes if classes is not None else [0, 1],
         "n_parameters": int(sum(p.numel() for p in model.parameters())),
+        **registry.weights_file_licence(student_key),
     }
     (out / "weights.json").write_text(json.dumps(payload, indent=1) + "\n")
     return {"n_parameters": payload["n_parameters"], "path": str(out / "weights.json")}

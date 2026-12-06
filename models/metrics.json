@@ -86,7 +86,7 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "053568e59be81a8e572a6856f94af2de6522aef0",
+    "hf_revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
@@ -1227,7 +1227,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "90885429791a873b25c887151e9a3ec8a428c1ff",
+    "hf_revision": "0cbbc13d5baefc905e7ecf92b2f8b7ed9159652d",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1647,7 +1647,7 @@
       },
       "paired_delong_p_one_sided": 0.003493912968737467
     },
-    "hf_revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc",
+    "hf_revision": "737c768d6f11f9bc273384ca87e47ff446af8ca4",
     "majority_class_rate": 0.730769,
     "metric_name": "accuracy",
     "metric_note": "`auc` is the exported seed's test AUC on all 156 images (the registry's headline) and `auc_judging` the same on the 104 without a near-duplicate, the pre-registration's judging set; `five_seeds_test_auc` is the pre-registered comparison. `student_metric`/`teacher_metric` are accuracy on all 156, because fidelity compares decisions.",
@@ -1721,7 +1721,7 @@
         "5": 0.892568
       }
     },
-    "hf_revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06",
+    "hf_revision": "8b01a2584dcde58c35008faca8dea0a0f64b2c97",
     "majority_class_rate": 0.685879,
     "metric_name": "auc",
     "metric_note": "`auc` is the exported seed's test AUC on all 347 test nodules, chosen by validation AUC as pre-registered; `five_seeds_test_auc` is the pre-registered comparison with the same network with a ReLU, and `ckks` the record's run of the page's module on every test crop.",
@@ -1888,7 +1888,7 @@
         "5": 0.83939
       }
     },
-    "hf_revision": "12dce183780ef66843054a8cef75a5c3bfa86273",
+    "hf_revision": "109d6933bb237698d7d533f3ac6bf312ceecf09b",
     "majority_class_rate": 0.730769,
     "metric_delta": 0.160257,
     "metric_delta_pp": 16.0257,
@@ -1924,7 +1924,7 @@
     "baseline_gap_note": "This scores far below the 0.901 ResNet-18 baseline. The reason is representational rather than cryptographic: 3,226 parameters over a 14x14 input is a REPRESENTATION choice, not a feasibility limit. Kim et al. (arXiv:2506.15258) do HE chest-X-ray inference on a VQGAN latent at downsampling factor 8 rather than on pixels, so the alternative to downsampling 28->14 is re-representing the input, and the browser already runs onnxruntime-web, so such an encoder runs locally in plaintext with no privacy loss. That was recorded as the sixth falsifiable trigger in the additional-model decision in docs/deliverable-verification.md, and it was met on 2026-11-30: medical_fl.encoder_square_head, an encoder fitted to the ResNet-18's features that runs in the browser in plaintext, with a square head under CKKS. Before class-weighted loss and AUC-based model selection were added, this student was a constant predictor, emitting one class for all 156 test images, with accuracy 0.730769 exactly equal to the majority-class rate and AUC 0.354, below random. Read `n_classes_predicted` and `majority_class_rate` beside the score - an accuracy equal to the majority rate is the signature of a model that learned nothing. Workings: references/medical-student-collapse-investigation.md.",
     "both_scored_zero": false,
     "disagreement_on_positives": 0.149123,
-    "hf_revision": "7c8004949f79f3e6351db985a992449e05a8b04f",
+    "hf_revision": "3a37c19037c704f8e0b5694df5cb4540e3ae8cdf",
     "majority_class_rate": 0.730769,
     "metric_delta": 0.096154,
     "metric_delta_pp": 9.6154,
@@ -1969,7 +1969,7 @@
     "auc_pr": 0.968055,
     "both_scored_zero": false,
     "disagreement_on_positives": 0.070796,
-    "hf_revision": "874fcd6cdffbb4188779a39414adca3f483dcff5",
+    "hf_revision": "cc55139d820ea58fee39731534d38166bfda8f09",
     "metric_delta": 0.014571,
     "metric_delta_pp": 1.4571,
     "metric_name": "minority_class_f1",
@@ -2028,7 +2028,7 @@
       "teacher": 0.304488
     },
     "git_sha": "365785e-dirty",
-    "hf_revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8",
+    "hf_revision": "e10bba5b383bf09d73c8639c3e02a36e5045c3ea",
     "k_rows": 8,
     "metric_delta": 0.010171,
     "metric_delta_pp": 1.0171,

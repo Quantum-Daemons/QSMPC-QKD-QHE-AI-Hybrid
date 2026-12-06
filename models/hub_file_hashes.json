@@ -5,7 +5,7 @@
    "feature_spec.json": "fae7d516eb85468ed7e6e1c82880e52de8733ff833f59ef3822bfae9b1026b31",
    "onnx/model.onnx": "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
   },
-  "revision": "053568e59be81a8e572a6856f94af2de6522aef0"
+  "revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d"
  },
  "finance_aml.gnn": {
   "files": {
@@ -34,7 +34,7 @@
    "onnx/model.onnx": "e645f43bfee1bc1a8111f783b474858810ee928caaa550642303fa160e4e542c",
    "weights.json": "c8f72714c7f268bd5730983d6312135b180b82d4d2ada7d739f37f1ad113779a"
   },
-  "revision": "90885429791a873b25c887151e9a3ec8a428c1ff"
+  "revision": "0cbbc13d5baefc905e7ecf92b2f8b7ed9159652d"
  },
  "finance_aml.student": {
   "files": {
@@ -61,16 +61,16 @@
    "eval_sample.json": "5b64963deb04d9a261caa14edf352700582a6e9b157ae3d0716e1e0e5e17d0e8",
    "onnx/encoder.onnx": "31964cf7c8e96f1d293ea143a1d2154374e2bd8d4462a22a9ed4d94f8fb5103b",
    "onnx/model.onnx": "493df74a44f7c3beecaab59b681eddc686b4889adc76923034523d1bdad80846",
-   "weights.json": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a"
+   "weights.json": "3c0a6689d60d661b15799f6e0d9d7ce7a0faa7a5a01b7a7d988ac6c54def2654"
   },
-  "revision": "3c1b75f3de90c30c706fca62c9c798445d9457cc"
+  "revision": "737c768d6f11f9bc273384ca87e47ff446af8ca4"
  },
  "medical_fl.nodule3d_square_student": {
   "files": {
    "eval_sample.json": "4b7ef671d54e510b5997f0d0d6e79cc9cc74647499cf439a66655d4d5565ca95",
-   "weights.json": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f"
+   "weights.json": "57a5e317e0eaea973a017f294ae7e58c58c7393c5766d6054e8c0270e64a4787"
   },
-  "revision": "441cc3b4650c3b4afb2e2a3bee6207cb837dac06"
+  "revision": "8b01a2584dcde58c35008faca8dea0a0f64b2c97"
  },
  "medical_fl.resnet18": {
   "files": {
@@ -93,17 +93,17 @@
   "files": {
    "eval_sample.json": "c39992bbd44d8f4e3504fd12de70279e9a5d59efdf174412edde320ef9a9fbc6",
    "onnx/model.onnx": "f41f50c6fc357859b037cf7298893fa12c69fa10a2876906b373938eeca61b88",
-   "weights.json": "fc984ae400a09e55569d230c8c431f1ddaea487d8516facc625f1d4d270bc27b"
+   "weights.json": "66a5454532d4baa14ec4688c8013c0d86e8b9848357cfff176b46f3079fcafc6"
   },
-  "revision": "12dce183780ef66843054a8cef75a5c3bfa86273"
+  "revision": "109d6933bb237698d7d533f3ac6bf312ceecf09b"
  },
  "medical_fl.student": {
   "files": {
    "eval_sample.json": "26044a21bf460e68ad665be7bc47fff32f1c34ff2df46c9189506a3143c27077",
    "onnx/model.onnx": "3550db7b5ff71393b7c0382224c42c8f9ad51ed8b5857603a3921c12f517ddbc",
-   "weights.json": "7b4ab81a951cd65b10301d34badc73f3e641a06ab8e5ceec413c19bba3ec090f"
+   "weights.json": "01a028794c2e216d8a7527f7a03982b5e6ca513962e803671ca3e73f9cb5fe5e"
   },
-  "revision": "7c8004949f79f3e6351db985a992449e05a8b04f"
+  "revision": "3a37c19037c704f8e0b5694df5cb4540e3ae8cdf"
  },
  "satellite_comms.opssat": {
   "files": {
@@ -117,17 +117,17 @@
   "files": {
    "eval_sample.json": "8445d30ad0abd63f0477fe71f4521c197cff465cd5a502ccf159c3fcd39fbd7f",
    "onnx/model.onnx": "008ce438f1b9a9364c2e0b919f206ccb488bb5ee5b8b57540ad631896226454d",
-   "weights.json": "970794d7066226866d7965fa4ab06bc09eea83a2224208c44ebe3e0cdb927d0a"
+   "weights.json": "61b23170d17723179b96101de37c2f373e44d00eb15bb1aa229170005e2cb271"
   },
-  "revision": "874fcd6cdffbb4188779a39414adca3f483dcff5"
+  "revision": "cc55139d820ea58fee39731534d38166bfda8f09"
  },
  "satellite_comms.student": {
   "files": {
    "eval_sample.json": "2b086cfc2387a2ba5877d8988a604b126b901000018fa84672ddbf64305e46e9",
    "onnx/model.onnx": "7c27b9a7d115c2e06a0395433248bdcac7f37fc3eb9a4d80229c870d3939d071",
-   "weights.json": "33f2ea603d3af7e87234decd160441ee9ce617866c68d48943462a9417f70895"
+   "weights.json": "39cd3c4e8a308549554a13748f24dab77c39347a9bdc8482c1201423556b1eac"
   },
-  "revision": "eb9da1dcb2adbeea6d82b3d9af1192276c75a0d8"
+  "revision": "e10bba5b383bf09d73c8639c3e02a36e5045c3ea"
  },
  "satellite_comms.telemanom": {
   "files": {

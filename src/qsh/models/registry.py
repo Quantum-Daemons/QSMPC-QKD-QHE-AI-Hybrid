@@ -2164,6 +2164,57 @@ ARTIFACT_DIRS: dict[str, str] = {
     "telecom_ids.nidd_federated": "models/telecom_nidd_federated",
 }
 
+
+#: What each of six published students' weights.json is, in the words a licence's change notice asks for (Round 86, batch
+#: 36; the owner's choice of 2026-12-06, after the Hub review of 2026-12-05). The large MLP's, the compact GNN's and the
+#: federated model's files carried their training data's licence, link and credit, and these six carried none, although each
+#: travels alone, to the Hub and out of it. `weights_file_licence` draws the rest from the model's DatasetSpec, so the file
+#: and its card cannot disagree on the credit; every writer of one of these files adds it, and a test holds the shipped six.
+WEIGHTS_FILE_NOTES: dict[str, str] = {
+    "medical_fl.student": (
+        "Not data: the weights of a CNN student this project distilled from its ResNet-18 teacher on BreastMNIST's training "
+        "images (the model card says how). No image ships in this file."),
+    "medical_fl.square_student": (
+        "Not data: the weights of a square-activation CNN student this project distilled from its ResNet-18 teacher on "
+        "BreastMNIST's training images, its batch normalisation folded into the convolution (the model card says how). No "
+        "image ships in this file."),
+    "medical_fl.encoder_square_head": (
+        "Not data: a square head's weights and the centre and scale of its 128 inputs, which this project fitted on the "
+        "latents its encoder (onnx/encoder.onnx, not in this file) gives BreastMNIST's training images. That encoder was also "
+        "fitted, without labels, on images of BUS-UCLM, BUSI_WHU, Breast Ultrasound Image (Rodrigues) and BUS-BRA, all "
+        "under CC BY 4.0 and credited in the model card. No image ships in this file."),
+    "medical_fl.nodule3d_square_student": (
+        "Not data: the weights of a square-activation 3D CNN student this project distilled from an unpublished teacher on "
+        "28 x 28 x 28 nodule crops from LIDC-IDRI's training patients, with its Platt scaling and threshold (the model card "
+        "says how). No crop ships in this file."),
+    "satellite_comms.opssat_student": (
+        "Not data: a logistic student this project distilled from its published teacher on OPS-SAT-AD's training segments, "
+        "with its inputs' standardisation statistics (the model card says how). No telemetry ships in this file."),
+    "satellite_comms.student": (
+        "Not data: a linear next-step forecaster this project fitted on ESA-ADB Mission1's lightweight channels 41 to 46, with "
+        "the channels' standardisation statistics and Telemanom's thresholding settings (the model card says how). No "
+        "telemetry ships in this file."),
+}
+
+_LICENCE_URLS = {
+    "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC-BY-3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC-BY-3.0-IGO": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "CDLA-Sharing-1.0": "https://cdla.dev/sharing-1-0/",
+}
+
+
+def weights_file_licence(key: str) -> dict[str, str]:
+    """The licence fields a published student's weights.json carries: its training data's licence, link and credit, and
+    what the file is (``WEIGHTS_FILE_NOTES``). Empty for a model this does not cover, so a writer can call it for any key."""
+    if key not in WEIGHTS_FILE_NOTES:
+        return {}
+    ds = get(key).dataset
+    if not ds.attribution:
+        raise ValueError(f"{key}: its dataset carries no attribution to put in the weights file")
+    return {"licence": ds.licence, "licence_url": _LICENCE_URLS[ds.licence.split()[0]], "attribution": ds.attribution,
+            "modifications": WEIGHTS_FILE_NOTES[key]}
+
 #: Repo root, so ARTIFACT_DIRS resolves regardless of the caller's working directory.
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
