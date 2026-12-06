@@ -1286,7 +1286,9 @@ _SPECS: tuple[ModelSpec, ...] = (
         tier="t1_crypto",
         key="finance_aml.mlp_large",
         label="MLP on per-transaction features, under CKKS and garbled circuits",
-        architecture="MLP [114, 128, 64, 2], ReLU: the 32 per-account AMLworld features plus 79 per-transaction window features and 3 pair features, in batches of 2,048",
+        architecture="MLP [114, 128, 64, 2], ReLU: 32 AMLworld inputs of the transaction's own attributes and its accounts' features "
+                     "(11 of them per-account aggregates computed causally), 79 per-transaction window features and 3 pair features, "
+                     "in batches of 2,048",
         params=None,
         dataset=DS_AMLWORLD,
         metric=M_AML,

@@ -394,7 +394,8 @@ def graph_features(df, *, fit_on=None, causal=None):
 def model_inputs(df, fit, val, te, tr, causal):
     """The 114 inputs every finance model reads since Round 86, as fit, validation and test matrices, with their names and the batch reach.
 
-    The 32 per-account aggregates of `graph_features`, then the 79 per-transaction window features and the 3 pair features of
+    The 32 inputs of `graph_features` (the transaction's own attributes and its accounts' features: 11 per-account aggregates computed causally, the rest fitted on the training
+    window or the transaction's own), then the 79 per-transaction window features and the 3 pair features of
     `finance_aml_fan`, the last two up to each transaction's horizon: the end of its batch of 2,048 and at most `batch_reach` minutes past it.
     One function, so the teacher, its CKKS student, the MLP and the GNN cannot drift apart on what a row is.
     """
@@ -832,9 +833,9 @@ def teacher_gap_note(n_features: int, minority_f1: float, reach: int) -> str:
         f"On this project's split, 56/14/30 by time with nothing read past a transaction's horizon, the {n_features} inputs reach minority-class "
         f"F1 {minority_f1:.4f}, against the published 0.6323 for GFP + XGBoost on HI-Small (Altman et al., NeurIPS 2023 D&B), "
         "measured on the paper's 60/20/20 split at a batch of 128 transactions; at the batch of 2,048 these features use, the GFP paper reports 64.77 "
-        "(Blanusa et al., arXiv:2402.08593, Table 4). The inputs are the 32 per-account aggregates, 79 per-transaction fan-in, fan-out, vertex-statistic and "
+        "(Blanusa et al., arXiv:2402.08593, Table 4). The inputs are 32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 79 per-transaction fan-in, fan-out, vertex-statistic and "
         f"scatter-gather features in the Graph Feature Preprocessor's style, computed in batches of 2,048 and at most {reach} minutes past the transaction, "
-        "and 3 pair counts; there is no cycle enumeration. Until Round 86 the teacher read the 32 aggregates alone and reached 0.1519, the level of the "
+        "and 3 pair counts; there is no cycle enumeration. Until Round 86 the teacher read those 32 alone and reached 0.1519, the level of the "
         "GFP paper's basic-features row (Table 5: 19.75). Full workings: references/finance-gap-investigation.md.")
 
 

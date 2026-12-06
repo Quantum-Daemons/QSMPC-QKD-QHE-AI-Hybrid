@@ -124,7 +124,8 @@ def finance() -> None:
         "provenance": ("The 8,192 rows finance/real_2d.json draws, in the same order: a draw from "
                        "the AMLworld temporal test window (the last 30 percent of transactions), "
                        "enriched to 2 percent laundering, as the 114 inputs the published student "
-                       "takes before its own z-scoring: 32 per-account aggregates, 79 per-transaction "
+                       "takes before its own z-scoring: 32 of the transaction's own attributes and its accounts' features (11 of them per-account "
+                       "aggregates computed causally), 79 per-transaction "
                        "window features and 3 pair features."),
         # The registry's split, not the sample file's older wording ("of the timeline"): the window
         # is the last 30 percent of the TRANSACTIONS in time order, a different span of days.

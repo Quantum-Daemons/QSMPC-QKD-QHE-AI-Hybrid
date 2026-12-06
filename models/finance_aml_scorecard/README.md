@@ -92,9 +92,9 @@ for.
 
 **This loses, and the card says so plainly.** Minority-class F1 of 0.037211 sits far below the CKKS
 linear student on the same use case (0.308775) and the XGBoost teacher (0.616056), which read the
-114 per-account, per-transaction and pair inputs since Round 86 where this scorecard bins the 32
-per-account aggregates; the teacher is within 0.017 of the published 0.6323 for GFP+XGBoost on this
-corpus, measured on another split. On the 32 aggregates the two were 0.061394 and 0.151948. What the scorecard buys is
+114 per-account, per-transaction and pair inputs since Round 86 where this scorecard bins the first 32
+(the transaction's own attributes and its accounts' features, 11 of them per-account aggregates computed causally); the teacher is within 0.017 of the published 0.6323 for GFP+XGBoost on this
+corpus, measured on another split. On those 32 inputs the two were 0.061394 and 0.151948. What the scorecard buys is
 not accuracy: it is a decision-theoretic fit, a model a human can read off twelve rows, and exact
 evaluation under BFV. The net-benefit comparison is the honest one for this form - it clears
 treat-everybody, which is negative at this threshold - and that is a much narrower claim than

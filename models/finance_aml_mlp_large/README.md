@@ -12,11 +12,12 @@ tags:
 
 # MLP on per-transaction features, under CKKS and garbled circuits
 
-MLP [114, 128, 64, 2], ReLU: the 32 per-account AMLworld features plus 79 per-transaction window features and 3 pair features, in batches of 2,048
+MLP [114, 128, 64, 2], ReLU: 32 AMLworld inputs of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 79 per-transaction window features and 3 pair features, in batches of 2,048
 
 Part of [QSMPC-QKD-QHE-AI-Hybrid](https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid),
 a quantum-safe orchestration demo.
-This is a **published non-linear model** the `finance_aml` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs, 32 per-account features,
+This is a **published non-linear model** the `finance_aml` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs:
+32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally),
 79 per-transaction window features and 3 pair features, trained with class weights towards 0.7 times the label plus 0.3 times the probability IBM's
 Multi-PNA+EU (seed 1, its BatchNorm statistics recomputed on the fit window) gives the transaction on the same windows (generalised distillation, Lopez-Paz et al., ICLR 2016;
 the weight chosen on validation).
@@ -60,7 +61,7 @@ seed's figure. `weights.json` also carries 16 held-out rows for checks, under th
 
 ### Gap to the published baseline
 
-On HI-Small the published figures are 63.23 for GFP + XGBoost, 62.86 for GFP + LightGBM and 56.77 for PNA (Altman et al., NeurIPS 2023, Table 2), the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. These 114 features are the 32 per-account aggregates plus 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of 2048 reaching at most 17 minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20 or 64/19/17. The comparison that means most here is with the booster on the same features: AUPRC 0.6432 against 0.6368. This project's published teacher, the same XGBoost settings with another random seed on the same 114 inputs, has AUPRC 0.6428. AMLworld is synthetic by IBM's own statement.
+On HI-Small the published figures are 63.23 for GFP + XGBoost, 62.86 for GFP + LightGBM and 56.77 for PNA (Altman et al., NeurIPS 2023, Table 2), the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. These 114 features are 32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of 2048 reaching at most 17 minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20 or 64/19/17. The comparison that means most here is with the booster on the same features: AUPRC 0.6432 against 0.6368. This project's published teacher, the same XGBoost settings with another random seed on the same 114 inputs, has AUPRC 0.6428. AMLworld is synthetic by IBM's own statement.
 
 ## Calibration map
 

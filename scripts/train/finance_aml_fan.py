@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Per-transaction graph features on AMLworld HI-Small, in batches: the 79 columns the published finance MLP adds to the 32 of `finance_aml.py` (Round 86).
 
-WHY THESE. The 32 per-account aggregates reach F1 0.15 to 0.21, the level of the "basic features" row of the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, arXiv:2402.08593, Table 5: 19.75 for XGBoost on HI-Small). Its
+WHY THESE. The 32 inputs of `graph_features` (the transaction's own attributes and its accounts' features, 11 of them per-account aggregates) reach F1 0.15 to 0.21, the level of the "basic features" row of the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, arXiv:2402.08593, Table 5: 19.75 for XGBoost on HI-Small). Its
 next row, fan-in and fan-out patterns of each transaction's two accounts in a time window, reaches 49.7 to 59.7, and multi-hop patterns and vertex statistics take it to 62.9 to 64.8. IBM's library is proprietary, so this file
 computes the same kind of feature in the open: for each transaction, per window ending at its batch, the counts and summed log amounts of its accounts' outgoing and incoming edges, the distinct counterparties, the mean and spread
 of the amounts, the time since the account's last edge, and the scatter-gather count between its source and destination.
