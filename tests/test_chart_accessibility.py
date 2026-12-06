@@ -469,7 +469,13 @@ def test_a_legend_only_names_series_that_carry_their_own_colour() -> None:
 #: The readout depends on two recharts behaviours, so the release is pinned: the keyboard layer needs
 #: a `<Tooltip>` child to exist, and a custom `content` receives the Tooltip's `formatter` and
 #: `labelFormatter`. A different release must be measured again on the deploy, not assumed.
-MEASURED_RECHARTS = "2.15.4"
+#:
+#: Re-measured for recharts 3.11.3 on 2026-12-06 (Round 86, batch 38), first on the client-only build: the walk read every
+#: chart's readout one by one beside batch 37's build on 2.15.4 and found none that 2.15.4 read and 3.11.3 did not, once
+#: the canvas charts' axes were given data (`tests/test_r86_recharts3_migration.py`); real arrow-key presses on the DeFi
+#: market chart moved the readout to hour 2 with both assets' formatted prices (100.8 and 100.1) and left the floating
+#: box empty. The walk of the deploy after the merge repeats it (checklist UX84).
+MEASURED_RECHARTS = "3.11.3"
 
 
 def test_the_readout_was_measured_on_this_recharts() -> None:
