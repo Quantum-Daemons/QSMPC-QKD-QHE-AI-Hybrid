@@ -819,7 +819,7 @@ decrypts correctly only while every coefficient of the encoded result, times its
 square networks rescale three times, after which only the first data prime $`q_0`$ is left, at a final scale $`s_3`$
 that SEAL computes from the dropped primes; before that rescale the bound is the same. Every coefficient of an encoded
 vector is at most its largest slot value, so a bound on every slot bounds every batch: the headroom is
-$`q_0 / (2 s_3)`$, 8,191.58 under A2 and 524,282.95 under B for the chains node-seal 7.0.0 builds
+$`q_0 / (2 s_3)`$, 8,191.58 under A2 and 524,282.95 under B for the chains node-seal builds (7.0.0 and 7.1.0 alike)
 (`scripts/certify_square_logit_bound.py`, record `docs/measurements/square-network-logit-bounds-2026-12-04.json`).
 
 Each logit is a quadratic form in the clipped inputs, $`z^\top Q z + 2 p^\top z + s`$ with $`|z_i| \le c`$. For any

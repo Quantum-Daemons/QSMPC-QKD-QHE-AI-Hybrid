@@ -322,27 +322,36 @@ would otherwise be transcribed as one. What 0.7.0 genuinely improves for this re
 draws randomness before decoding the secret key, and ML-KEM detaches the caller's public key before
 caching. Note the honest scope: noble
 is self-audited and carries no side-channel protection, so this is conformance evidence, not
-production assurance. Also `node-seal` 7.0.0, which bundles **Microsoft
-SEAL 4.1.2**. Verified 2026-10-30: node-seal 7.0.0 (2025-11-08) is still the newest node-seal on npm,
-so this is not a stale pin here - but the gap to upstream SEAL is wide and widening: Microsoft SEAL
-is at **4.7.3 (2026-11-28)**, whose one change fixes BGV addition and subtraction of ciphertexts with different
-correction factors (issue #768, read on GitHub on 2026-11-29); this project uses SEAL's CKKS and BFV only (its BGV
-is Lattigo's), so 4.7.3 moves no exposure here. node-seal's main branch merged SEAL 4.7.2 on 2026-10-31 (PR #168; its
-`CHANGES.md` names the release 7.1.0). **node-seal 7.1.0 was released on 2026-12-05** (the GitHub release and npm, with
-a provenance attestation; its `CHANGES.md` at the tag read on 2026-12-06): SEAL 4.7.3, from s0l0ist's fork at `cff6afe`
-(upstream v4.7.3 and the fork's WebAssembly kernels); both WASM builds need a runtime with SIMD128; CKKS encoding rejects
-NaN and infinities, and Base64 loading rejects malformed input; `jsArrayFromVecModulus()` and `vecFromArrayModulus()`
-are renamed `modulusValues()` and `modulusVectorFromArray()`, and `Ciphertext.correctionFactor()` returns BGV's
-correction factor as a `bigint`. `clientFHE.ts` calls none of these. `bash scripts/audit_deps.sh seal`, which the
-audit workflow runs daily, fails once npm's newest node-seal is not the one locked, so it fails from that release until
-the lock moves, and the upgrade is owed: move
-`web/`, then rerun `tests/test_r84_medtel_ckks_decrypts_only_outputs.py` and
-`tests/test_r86_private_inference_review.py` (Round 86). One check belongs to the upgrade itself
+production assurance. Also `node-seal` 7.1.0, which bundles **Microsoft
+SEAL 4.7.3** (its README: "powered by Microsoft SEAL 4.7.3"), the lock's version since Round 86's batch 36. Until then
+it held node-seal 7.0.0 (2025-11-08), which bundles SEAL 4.1.2. SEAL 4.7.3 (2026-11-28) is upstream's newest, and its
+one change fixes BGV addition and subtraction of ciphertexts with different correction factors (issue #768, read on
+GitHub on 2026-11-29); this project uses SEAL's CKKS and BFV only (its BGV is Lattigo's), so 4.7.3 moves no exposure
+here. node-seal's main branch merged SEAL 4.7.2 on 2026-10-31 (PR #168; its `CHANGES.md` names the release 7.1.0).
+**node-seal 7.1.0 was released on 2026-12-05** (the GitHub release and npm, with a provenance attestation; its
+`CHANGES.md` at the tag read on 2026-12-06): SEAL 4.7.3, from s0l0ist's fork at `cff6afe` (upstream v4.7.3 and the
+fork's WebAssembly kernels); CKKS encoding rejects NaN and infinities, and Base64 loading rejects malformed input;
+`jsArrayFromVecModulus()` and `vecFromArrayModulus()` are renamed `modulusValues()` and `modulusVectorFromArray()`, and
+`Ciphertext.correctionFactor()` returns BGV's correction factor as a `bigint`. `clientFHE.ts` calls none of these and is
+unchanged byte for byte. **What a browser needs.** Its README asks for WebAssembly SIMD128, WebAssembly exception
+handling and BigInt typed arrays. Counted in the code section of both builds' `.wasm` files on 2026-12-06: 7.1.0 has
+13,828 SIMD instructions (7.0.0 none), and both versions throw with the exnref form of exception handling
+(`try_table` and `throw_ref`, no legacy `try` or `catch`). So the CKKS paths need Chrome 137, Firefox 131 or Safari 18.4
+or later, as they already did on 7.0.0; SIMD128 alone dates from Chrome 91, Firefox 89 and Safari 16.4 (webassembly.org's
+feature table, read 2026-12-06). `bash scripts/audit_deps.sh seal`, which the audit workflow runs daily, fails once
+npm's newest node-seal is not the one locked. The upgrade reran `tests/test_r84_medtel_ckks_decrypts_only_outputs.py`,
+`tests/test_r86_private_inference_review.py` and every CKKS check. One check belongs to the upgrade itself
 (review PI-14): that the masked slots' imaginary parts carry double-precision round-off only, which
-is what lets `clientFHE.ts` flood the real parts alone. It has been shown on TenSEAL's SEAL, whose
-encoder node-seal shares, and not on node-seal's build, whose node harness decodes real parts only.
-A real slot vector encodes to coefficients with $`m_i = -m_{N-i}`$, so the check can be made on the
-encoded flood without trusting the decoder. `CHANGES.md`
+is what lets `clientFHE.ts` flood the real parts alone. It had been shown on TenSEAL's SEAL, whose
+encoder node-seal shares, and not on node-seal's build, whose `decodeFloat64` returns real parts only.
+A real slot vector encodes to coefficients with $`m_i = -m_{N-i}`$, so `web/scripts/check_ckks_real_encoding.mjs`
+checks it on node-seal itself without its decoder: it reads each plaintext's coefficients through SEAL's integer
+inverse NTT (a transparent ciphertext in the `allows` build) and the CRT. The page's four mask layouts and a weights and an
+input vector at $`2^{40}`$ encode to exactly antisymmetric coefficients, none of 8,191 pairs differing, so their encoding
+error is exactly real; and on a product shaped like the page's, decrypted there without the flood and evaluated by the
+check's own canonical embedding (slot $`i`$ at $`\zeta^{3^i}`$, SEAL's generator 3), the masked slots' imaginary parts
+stay below $`10^{-14}`$ (at most $`2.7 \times 10^{-15}`$ over eight runs each on 7.0.0 and 7.1.0) while their real
+residual, the part the flood covers, is above it. `CHANGES.md`
 calls **4.4.0 a "Critical security update: all users should upgrade ... as soon as possible"**, which
 hardened untrusted deserialization and fixed native memory-safety and concurrency defects across
 ciphertext evaluation; 4.4.3 fixes null-output-pointer dereferences and C++ exceptions leaking across
@@ -353,7 +362,7 @@ bundles, bounds the draw at `max_random - barrett_reduce_64(max_random, modulus)
 each draw rejects one 64-bit value more than it needs to; by this project's reading one residue loses one of its
 preimages, a statistical distance from uniform of about $`2^{-64}`$ per coefficient, far below any security margin. The C-API items do not reach a WASM build, but
 deserialization, ciphertext evaluation and sampling are core C++, so 4.4.0's two most serious items
-and 4.7.2's sampling fix **do**. Full
+and 4.7.2's sampling fix **did** reach node-seal 7.0.0's build; 7.1.0 carries all of them. Full
 analysis and what it means for this demo: [`docs/deliverable-verification.md`](deliverable-verification.md)
 and [`docs/threat-model.md`](threat-model.md). **No CVE and no GHSA advisory
 exists for SEAL**, so the version is recorded as a fact and no vulnerability is claimed.

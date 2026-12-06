@@ -424,7 +424,7 @@ this over every masked value, every slot of every ciphertext and every return ma
 **Where this departs from the literature, and why it is stated.** Gazelle, Delphi, CrypTFlow2 and Cheetah mask over a plaintext field or ring, and BLB, EncFormer and FESC mask uniformly over the CKKS plaintext ring, each of which hides the value and the CKKS noise perfectly. BLB's Section 6 calls
 MP2ML's slot-encoded masks insecure, because such a mask is concentrated in the coefficient domain, and its theorem does not cover a mask of this kind. The argument concerns a message that is large relative to the mask, which this is not, but no published proof covers this construction: the bound above is this project's own. Ring-uniform masks would need about two million AND gates per ciphertext in Polytune to convert, so they do not fit in a tab.
 
-**What the masks cover.** A key holder sees every slot's real and imaginary parts, and the CKKS noise in them depends on the weights. Masks encoded from real values leave the imaginary half alone, and node-seal 7.0.0 encodes only real vectors, so the server adds the conjugate of the ciphertext first, which cancels the imaginary half. The masks then flood the noise on the coordinates that remain. That is a measured
+**What the masks cover.** A key holder sees every slot's real and imaginary parts, and the CKKS noise in them depends on the weights. Masks encoded from real values leave the imaginary half alone, and node-seal (7.0.0, and 7.1.0 since batch 36) encodes only real vectors, so the server adds the conjugate of the ciphertext first, which cancels the imaginary half. The masks then flood the noise on the coordinates that remain. That is a measured
 margin and not a worst-case bound: Guo et al. (USENIX Security 2024) recover keys from flooding based on non-worst-case noise estimates, although that attack needs a decryption shared with another party, which this protocol does not do (only the key holder decrypts).
 
 **What it does not do.**
@@ -584,18 +584,18 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   `mpc-framework ^0.3.0`, `summon-ts ^0.6.2` - rested on code with no upstream maintainer and no
   security-patch path. That does not make the protocol wrong or the measurements false, and nothing
   here is being withdrawn; it means the tier carried an unmaintained-upstream risk. The CKKS tier
-  carries a related one: `node-seal` 7.0.0, which the lock still holds, is aligned with Microsoft SEAL
-  4.1.2 (2024), while upstream SEAL is past 4.4.0's critical security update; node-seal 7.1.0, on SEAL 4.7.3, was
-  released on 2026-12-05 and is not yet adopted, and the upstream history (SEAL's releases, node-seal's 7.1.0) is told
-  once, in `docs/development.md`. **The residual risk, with
-  versions (Round 86, review PI-2).** The browser runs node-seal 7.0.0 (SEAL 4.1.2). The API image and CI run TenSEAL
+  carried a related one until Round 86's batch 36: `node-seal` 7.0.0 was aligned with Microsoft SEAL 4.1.2 (2024),
+  behind upstream's 4.4.0 critical security update. node-seal 7.1.0 (2026-12-05), whose README reads "powered by
+  Microsoft SEAL 4.7.3", is what the lock holds since then, and the upstream history (SEAL's releases, node-seal's
+  7.1.0) is told once, in `docs/development.md`. **The residual risk, with
+  versions (Round 86, review PI-2).** The browser runs node-seal 7.1.0 (SEAL 4.7.3). The API image and CI run TenSEAL
   0.3.18, the version `requirements.lock` names, which bundles SEAL 4.3.3, and a development environment may still hold
-  TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL release bundles 4.4.0 or later, and no node-seal
-  release on npm bundles a newer SEAL. What bounds the exposure until
-  then: neither tier deserializes a SEAL object it did not create: the MPC and lending paths pass keys and
-  ciphertexts as bytes between their notional parties and workers, but the same tab created every one of them, so 4.4.0's hardened deserialization guards an input this project never takes,
-  while 4.4.0's fixes to ciphertext evaluation and 4.7.2's sampler fix are missing from every build either tier can run.
-  The upgrade waits for the release, and a check makes the release hard to miss:
+  TenSEAL 0.3.16 (SEAL 4.1.1), which the floor admits. No TenSEAL release bundles 4.4.0 or later, so the server tier
+  still lacks 4.4.0's fixes to ciphertext evaluation and 4.7.2's sampler fix, which the browser tier now has. What
+  bounds the server tier's exposure until a TenSEAL release: neither tier deserializes a SEAL object it did not create:
+  the MPC and lending paths pass keys and ciphertexts as bytes between their notional parties and workers, but the same
+  tab created every one of them, so 4.4.0's hardened deserialization guards an input this project never takes. A check
+  makes node-seal's next release hard to miss:
   `scripts/audit_deps.sh seal`, run daily by the audit workflow, fails once npm's newest node-seal is
   not the locked one. Note the shape: the previous bullet was corrected by naming the maintained
   replacements for two sunset dependencies, and the replacements have since been sunset in turn - a

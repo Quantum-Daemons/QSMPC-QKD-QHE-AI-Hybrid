@@ -8145,6 +8145,9 @@ sample holds the detector live, and a formula seeded into `docs/architecture.md`
   slot (genomics), not "below $`10^{-14}`$" for all; the flood is not widened, because its coefficients
   have to stay under the modulus.
 - PI-14: the imaginary-part check is a step of the node-seal upgrade (`docs/development.md`).
+  **Since:** made with the upgrade to node-seal 7.1.0 in Round 86's batch 36, by `web/scripts/check_ckks_real_encoding.mjs`
+  on node-seal's own build and without its decoder: the masks, weights and inputs encode to exactly antisymmetric
+  coefficients, and the masked slots' imaginary parts stay below $`10^{-14}`$ (`docs/development.md`).
 - PI-16: `docs/models-and-benchmarks.md` says what the models' records do and do not establish: files
   fixed by their Hugging Face revision, every recorded commit `-dirty`, no student with a commit, one
   data digest, and the ids before 2026-11-02 naming the old history. A test reads the records, so a

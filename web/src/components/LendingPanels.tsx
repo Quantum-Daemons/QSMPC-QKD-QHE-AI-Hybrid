@@ -393,7 +393,7 @@ function WhereItRan({ market, sweep, check }: { market: LendingMarketReport; swe
     ["Web Workers", [c && worker("the private checks", c), p && worker("the sweep", p)].filter(Boolean).join("; ") + ". The worker pool takes at most half the logical cores"],
     ...(check?.committee
       ? [["WebAssembly, from Go", "Lattigo v6.2.0 for threshold BGV: the committee's keys, Bob's encryption, the pool's evaluation, the members' re-encryption and Carol's decryption, in one instance on one worker"] as [string, string]]
-      : [["WebAssembly, from C++", check ? "SEAL for CKKS (node-seal 7.0.0): one instance per worker. Its wasm build has one thread, so each check runs on one core and the speed-up comes from the worker pool" : "the private check did not run"] as [string, string]]),
+      : [["WebAssembly, from C++", check ? "SEAL for CKKS (node-seal 7.1.0): one instance per worker. Its wasm build has one thread, so each check runs on one core and the speed-up comes from the worker pool" : "the private check did not run"] as [string, string]]),
     ["WebAssembly, from Rust", check ? "Polytune for the garbled circuit: one instance per worker, with both parties on that worker's thread" : "the private check did not run"],
     ["WebGPU", `not used. Neither ${check?.committee ? "Lattigo's wasm build" : "SEAL"} nor Polytune has a GPU path, and the market is a few milliseconds of arithmetic`],
     ["The page's thread", `the market (${market.simulateMs.toFixed(1)} ms), the handshake, the signature on the record and the charts`],
