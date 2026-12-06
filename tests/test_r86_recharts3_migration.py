@@ -54,3 +54,26 @@ def test_a_grid_on_named_axes_names_one() -> None:
             if "{grid}" in body or not named:
                 missing.append(f"{path.name}:{text[:m.start()].count(chr(10)) + 1}")
     assert not missing, f"{missing}: every Y axis has its own id and the grid names none of them"
+
+
+def test_every_canvas_chart_gives_its_axes_data() -> None:
+    """recharts 3 gives a numeric axis with no data and no `allowDataOverflow` no scale, however explicit its domain: the
+    walk of batch 38 found the Bland-Altman chart drawing no marks, no x ticks and none of its three reference lines (its
+    only scatter keyed the legend with no points; the y axis survived on the lines' `extendDomain`), and the satellite
+    residual chart's x axis likewise. A chart whose marks are on the canvas therefore carries a domain-only scatter with
+    data (`corners(...)` or the domain's own corners), unless every axis sets `allowDataOverflow`."""
+    bare = []
+    for path in sorted(COMPONENTS.glob("*.tsx")):
+        text = path.read_text()
+        for m in _CHART.finditer(text):
+            body = m.group(0)
+            if "<CanvasMarks" not in body:
+                continue
+            axes = re.findall(r"<(?:XAxis|YAxis)\b([^>]*)>", body, re.S)
+            if axes and all("allowDataOverflow" in a for a in axes):
+                continue
+            fed = [a for a in re.findall(r"<Scatter\b([^>]*)>", body, re.S)
+                   if "data={" in a and "data={NO_POINTS}" not in a]
+            if not fed:
+                bare.append(f"{path.name}:{text[:m.start()].count(chr(10)) + 1}")
+    assert not bare, f"{bare}: a canvas chart whose axes get no data draws nothing under recharts 3"

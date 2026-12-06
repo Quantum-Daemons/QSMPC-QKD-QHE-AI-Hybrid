@@ -493,6 +493,9 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
                        fill={MARK_RED} shape="cross" isAnimationActive={false} />
             )}
             {mismatches > 0 && <Legend wrapperStyle={{ fontSize: 10 }} />}
+            {/* The axes' data (recharts 3 gives an axis with no data and no allowDataOverflow no scale). */}
+            <Scatter data={corners(marks, "plain", "enc")} fill={MARK_SLATE} shape={NO_MARK} legendType="none"
+                     isAnimationActive={false} />
             <CanvasMarks series={marks} xName="plaintext" yName="encrypted"
                          format={(v: number) => v.toFixed(6)} />
           </ScatterChart>
@@ -548,6 +551,9 @@ function AgreementEvidence({ plot }: { plot: EncryptedAgreementPlot }) {
                 <ReferenceLine y={st.limits[0]} stroke="#8a94a6" strokeDasharray="5 4" ifOverflow="extendDomain" />
                 <ReferenceLine y={st.limits[1]} stroke="#8a94a6" strokeDasharray="5 4" ifOverflow="extendDomain" />
                 <Scatter name="a row (circle)" data={NO_POINTS} fill={MARK_BLUE} shape="circle" isAnimationActive={false} />
+                {/* The axes' data: without it recharts 3 gave the x axis no scale, so neither these marks, the x
+                    ticks nor the three reference lines were drawn (Round 86, batch 38, found by the walk). */}
+                <Scatter data={corners(marks)} fill={MARK_SLATE} shape={NO_MARK} legendType="none" isAnimationActive={false} />
                 <CanvasMarks series={marks} xName="mean" yName="difference"
                              format={(v: number) => v.toExponential(3)} />
               </ScatterChart>

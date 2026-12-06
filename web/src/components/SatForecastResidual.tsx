@@ -7,7 +7,7 @@ import { useId } from "react";
 import { nameOfKey } from "../lib/modelNames";
 import DataCredit from "./DataCredit";
 import { CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
-import { CanvasMarks, type MarkSeries } from "./CanvasMarks";
+import { CanvasMarks, type MarkSeries, NO_MARK } from "./CanvasMarks";
 import { ChartReadout, HINT_POINTER } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import type { ForecastResidualReport } from "../lib/clientCompute";
@@ -100,6 +100,10 @@ export default function SatForecastResidual({ report }: { report: ForecastResidu
                 {report.changedRows.length > 0 && (
                   <Scatter name="flag changed by encryption (diamond)" data={NO_POINTS} fill={AMBER} shape="diamond" isAnimationActive={false} />
                 )}
+                {/* The x axis's data, the domain's own corners (the y axis is logarithmic, so not a data corner that may be 0):
+                    recharts 3 gives an axis with no data and no allowDataOverflow no scale (Round 86, batch 38). */}
+                <Scatter data={[{ x: 0, y: lo }, { x: xMax, y: hi }]} fill={BLUE} shape={NO_MARK} legendType="none"
+                  isAnimationActive={false} />
                 <CanvasMarks series={series} xName="hours" yName="|decrypted - plaintext|" clipped
                   format={(v: number) => (v < 0.01 ? v.toExponential(2) : v.toFixed(2))} />
               </ScatterChart>
