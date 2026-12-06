@@ -86,7 +86,7 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "7d1f4c5d9f4316dc40187c738a7e0c430b762f9d",
+    "hf_revision": "a85f91a16b3d49372cfa5ae376500a41d8865c12",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
@@ -1227,7 +1227,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "0cbbc13d5baefc905e7ecf92b2f8b7ed9159652d",
+    "hf_revision": "6503e0976646547d6acf794e629930763f8e4357",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1414,7 +1414,7 @@
       "student_flagged": 5497,
       "teacher_flagged": 1117
     },
-    "hf_revision": "74ae1736fcce4b0cd04d77a10bd4cd2f4973860c",
+    "hf_revision": "1886d2314d145ad8c4344cd810cc4e163a911b10",
     "metric_delta": 0.307281,
     "metric_delta_pp": 30.7281,
     "metric_name": "minority_class_f1",

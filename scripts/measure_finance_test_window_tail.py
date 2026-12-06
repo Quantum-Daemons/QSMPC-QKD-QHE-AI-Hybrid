@@ -38,7 +38,9 @@ TAIL_STARTS = "2022-09-11"
 #: 114 inputs; `models/hub_file_hashes.json` pins the same digest.
 TEACHER_ONNX_SHA256 = "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
 #: `weights.json` of the student, as in scripts/finance_student_calibration.py: revision f172f6b8 (2026-11-11), the retrain on the 114 inputs.
-STUDENT_WEIGHTS_SHA256 = "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
+#: Since 2026-12-06 the file carries its training data's licence, link, credit and change note (the owner's choice, after the
+#: Hub review); its weights and scaling are the bytes measured, so the digest moved and the figures stand.
+STUDENT_WEIGHTS_SHA256 = "543c0e55f2768cad2e49fe05a6b886505e3e161da76ec25b6236e9f8193c2cfb"
 
 
 def _digest(path: Path, want: str) -> bytes:

@@ -367,5 +367,9 @@
   "classes": [
     0,
     1
-  ]
+  ],
+  "licence": "CDLA-Sharing-1.0",
+  "licence_url": "https://cdla.dev/sharing-1-0/",
+  "attribution": "Altman et al., 'Realistic Synthetic Financial Transactions for Anti-Money Laundering Models', NeurIPS 2023 Datasets and Benchmarks. Data: IBM Transactions for Anti-Money Laundering (AML), CDLA-Sharing-1.0.",
+  "modifications": "Not data: a logistic student this project distilled from its gradient-boosting teacher on AMLworld HI-Small's fit window, with its inputs' standardisation statistics (the model card says how). No transaction ships in this file."
 }

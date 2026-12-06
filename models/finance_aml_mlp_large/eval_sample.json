@@ -5,7 +5,7 @@
  "licence": "CDLA-Sharing-1.0",
  "licence_url": "https://cdla.dev/sharing-1-0/",
  "attribution": "Altman et al., 'Realistic Synthetic Financial Transactions for Anti-Money Laundering Models', NeurIPS 2023 Datasets and Benchmarks. Data: IBM Transactions for Anti-Money Laundering (AML), CDLA-Sharing-1.0.",
- "modifications": "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering.",
+ "modifications": "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering.",
  "input": {
   "shape": [
    1,

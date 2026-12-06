@@ -2165,11 +2165,11 @@ ARTIFACT_DIRS: dict[str, str] = {
 }
 
 
-#: What each of six published students' weights.json is, in the words a licence's change notice asks for (Round 86, batch
+#: What each of seven published students' weights.json is, in the words a licence's change notice asks for (Round 86, batch
 #: 36; the owner's choice of 2026-12-06, after the Hub review of 2026-12-05). The large MLP's, the compact GNN's and the
-#: federated model's files carried their training data's licence, link and credit, and these six carried none, although each
+#: federated model's files carried their training data's licence, link and credit, and these seven carried none, although each
 #: travels alone, to the Hub and out of it. `weights_file_licence` draws the rest from the model's DatasetSpec, so the file
-#: and its card cannot disagree on the credit; every writer of one of these files adds it, and a test holds the shipped six.
+#: and its card cannot disagree on the credit; every writer of one of these files adds it, and a test holds the shipped seven.
 WEIGHTS_FILE_NOTES: dict[str, str] = {
     "medical_fl.student": (
         "Not data: the weights of a CNN student this project distilled from its ResNet-18 teacher on BreastMNIST's training "
@@ -2190,6 +2190,11 @@ WEIGHTS_FILE_NOTES: dict[str, str] = {
     "satellite_comms.opssat_student": (
         "Not data: a logistic student this project distilled from its published teacher on OPS-SAT-AD's training segments, "
         "with its inputs' standardisation statistics (the model card says how). No telemetry ships in this file."),
+    # The finance student, replaced on the page by F7b's square network on 2026-11-25 and still published (the owner's choice
+    # of 2026-12-06, the seventh file).
+    "finance_aml.student": (
+        "Not data: a logistic student this project distilled from its gradient-boosting teacher on AMLworld HI-Small's fit "
+        "window, with its inputs' standardisation statistics (the model card says how). No transaction ships in this file."),
     "satellite_comms.student": (
         "Not data: a linear next-step forecaster this project fitted on ESA-ADB Mission1's lightweight channels 41 to 46, with "
         "the channels' standardisation statistics and Telemanom's thresholding settings (the model card says how). No "

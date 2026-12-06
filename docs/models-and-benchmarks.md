@@ -384,7 +384,7 @@ fit. Measured on 2026-11-11 against the whole window with the published graph, a
 pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; five README-only republishes since
 then moved its pin, to `ce5f9a5` on 2026-12-05, with every file it reads unchanged, and four more that day (the
 card once, the sample twice and the feature spec once, each with its texts corrected) moved it to
-`053568e`, and a README-only republish on 2026-12-06 to `7d1f4c5`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
+`053568e`, and a README-only republish and the sample's text corrected on 2026-12-06 to `a85f91a`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 
 | $`t`$ | whole window | the page's sample, pointwise 95% | weighted by the sample's 2.0% | treat-all |

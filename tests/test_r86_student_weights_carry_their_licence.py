@@ -1,10 +1,10 @@
-"""Six published students' weights.json carry their training data's licence, link, credit and change note (Round 86, batch 36).
+"""Seven published students' weights.json carry their training data's licence, link, credit and change note (Round 86, batch 36).
 
 WHY THIS EXISTS. The Hub review of 2026-12-05 found that the large MLP's, the compact GNN's and the federated model's weights
-files carried the training data's licence, its link, the credit and a note of what the file is, and that six students'
-files carried none, although each travels alone, to the Hub and out of it. On the owner's choice of 2026-12-06 the six were
+files carried the training data's licence, its link, the credit and a note of what the file is, and that seven students'
+files carried none, although each travels alone, to the Hub and out of it. On the owner's choices of 2026-12-06 the seven were
 given them from one source, `registry.weights_file_licence`, which reads the model's DatasetSpec, so the file and its card
-cannot disagree on the credit; every script that writes one of the six adds it.
+cannot disagree on the credit; every script that writes one of the seven adds it.
 """
 
 from __future__ import annotations
@@ -31,8 +31,9 @@ def test_each_file_carries_what_the_registry_gives(key: str) -> None:
     assert {f: shipped.get(f) for f in FIELDS} == want, f"{key}: its weights.json does not carry the registry's licence fields"
     ds = registry.get(key).dataset
     assert want["attribution"] == ds.attribution and want["licence"] == ds.licence
-    assert want["licence_url"].startswith("https://creativecommons.org/licenses/by/")
-    assert ("/igo/" in want["licence_url"]) == ds.licence.startswith("CC-BY-3.0-IGO")
+    links = {"CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/", "CC-BY-3.0": "https://creativecommons.org/licenses/by/3.0/",
+             "CC-BY-3.0-IGO": "https://creativecommons.org/licenses/by/3.0/igo/", "CDLA-Sharing-1.0": "https://cdla.dev/sharing-1-0/"}
+    assert want["licence_url"] == links[ds.licence.split()[0]]
     assert "No " in want["modifications"] and "ships in this file" in want["modifications"]
 
 

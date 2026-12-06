@@ -13,7 +13,7 @@
   ],
   "dtype": "float32",
   "preprocessing": [],
-  "layout": "samples[i] is one transaction's 114 inputs (32 per-account, 79 per-transaction window and 3 pair features), z-scored by the scaler in this student's weights.json"
+  "layout": "samples[i] is one transaction's 114 inputs (32 of the transaction's own attributes and its accounts' features, 79 per-transaction window features and 3 pair features), z-scored by the scaler in this student's weights.json"
  },
  "samples": [
   [

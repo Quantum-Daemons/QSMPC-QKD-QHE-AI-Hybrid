@@ -146,7 +146,14 @@
   "teacher_auprc_onnx": 0.64283139,
   "teacher_auprc_record": 0.6428339350667854,
   "teacher_auprc_note": "the record's AUPRC is the native booster's, in float64; the published ONNX graph scores in float32, which moves the ranking's AUPRC in the sixth decimal and no decision at the threshold",
-  "student_weights_sha256": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528",
-  "student_minority_class_f1": 0.308775
+  "student_weights_sha256": "543c0e55f2768cad2e49fe05a6b886505e3e161da76ec25b6236e9f8193c2cfb",
+  "student_minority_class_f1": 0.308775,
+  "student_weights_sha256_moved": [
+   {
+    "from": "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528",
+    "on": "2026-12-06",
+    "why": "the training data's licence, link, credit and change note added to the file (the owner's choice of 2026-12-06, after the Hub review); every other field, the weights and the scaling among them, is unchanged, so the figures stand"
+   }
+  ]
  }
 }

@@ -31,7 +31,9 @@ KEY = "finance_aml.student"
 
 #: `models/finance_aml_student/weights.json` as the Hub serves it at the record's revision f172f6b8 (read 2026-11-11), the retrain
 #: on the 114 inputs, whose own run recorded the calibration this script would refit from the same weights.
-WEIGHTS_SHA256 = "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
+#: Since 2026-12-06 the file carries its training data's licence, link, credit and change note (the owner's choice, after the
+#: Hub review); its weights and scaling are the bytes measured, so the digest moved and the figures stand.
+WEIGHTS_SHA256 = "543c0e55f2768cad2e49fe05a6b886505e3e161da76ec25b6236e9f8193c2cfb"
 
 
 def main() -> int:

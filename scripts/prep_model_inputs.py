@@ -268,11 +268,11 @@ MODIFICATIONS = {
         "Not the published transaction rows: 8,192 rows drawn from the held-out temporal test window "
         "(the last 30 percent of the transactions in time order) and enriched to 2 percent "
         "laundering, each one the 114 inputs the training script computes from the transactions "
-        "(32 per-account aggregates over earlier transactions and structural features from the rows "
-        "before the window, 79 per-transaction window features and 3 pair features up to the end of "
-        "the transaction's batch), each value written as the shortest decimal that reads back as the same float32."),
+        "(32 of the transaction's own attributes and its accounts' features: 11 per-account aggregates over earlier transactions, and "
+        "structural features and the payment format's risk from the rows before the window; 79 "
+        "per-transaction window features and 3 pair features up to the end of the transaction's batch), each value written as the shortest decimal that reads back as the same float32."),
     "finance_aml.mlp_large": (
-        "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 per-account features, 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
+        "The rows of the gradient-boosting teacher's sample and the same 114 inputs: 32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 79 per-transaction window features and 3 pair features computed from the published transactions by the training script, enriched to 2 percent laundering."),
     "finance_aml.gnn_compact": (
         "Not the published transaction rows: the 16 rows of the held-out temporal test window that the published "
         "MLP's weights carry as fixtures, half of them laundering. Each is the transaction's 114 inputs, its 2 "
@@ -1704,8 +1704,9 @@ def build_finance_student(rng: np.random.Generator) -> dict:
         # 114, not 32 (the Hub review of 2026-12-05): the layout kept the per-account count from before the window and
         # pair features joined the inputs.
         "input": {"shape": [1, len(mean)], "dtype": "float32", "preprocessing": [],
-                  "layout": (f"samples[i] is one transaction's {len(mean)} inputs (32 per-account, 79 per-transaction "
-                             "window and 3 pair features), z-scored by the scaler in this student's weights.json")},
+                  "layout": (f"samples[i] is one transaction's {len(mean)} inputs (32 of the transaction's own attributes and its accounts' features, 79 "
+                             "per-transaction window features and 3 pair features), z-scored by the scaler in this "
+                             "student's weights.json")},
         "samples": z.tolist(),
         "labels": y.tolist(),
         "expected": {
