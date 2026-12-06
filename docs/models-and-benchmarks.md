@@ -812,6 +812,23 @@ re-run's figures, as the pre-registration says. One thing found on the way: the 
 thread count (L-BFGS-B stops by its relative-reduction test on a nearly flat objective; under four OpenBLAS threads it
 scored 0.9665), so the linear student's figures carry that much of the machine.
 
+**How many test flows repeat a training flow (C9, Round 86, batch 37).** A 2026 study of three other flow datasets found
+13 to 44 percent of test flows copying a training flow unless duplicates are removed (arXiv:2612.00810; 5G-NIDD is not
+among them), so on the owner's choice of 2026-12-06 the same question was pre-registered for this split and frozen
+before anything was counted
+([`references/telecom-nidd-copies-preregistration.md`](../references/telecom-nidd-copies-preregistration.md);
+`scripts/train/telecom_nidd_copies.py`, which trains nothing). As counted on 2026-12-06
+(`docs/measurements/telecom-nidd-copies-2026-12-06.json`): 95,824 of the 140,174 test flows, 68.4 percent, have an exact
+copy with the same label among the fit flows, in 45,221 distinct vectors; nearly every test flow of the three scan
+classes and of UDPFlood is a copy, 78 percent of the Benign flows are, and almost no HTTPFlood, SYNFlood or SlowrateDoS
+flow is. Both models first reproduced their records on all test flows. On the 44,350 flows without a copy, the exported
+network's FLamby metric is 0.9330 (95 percent interval 0.9000 to 0.9581), not 0.9909, and the linear student's is 0.8427,
+not 0.9632; SYNScan and TCPConnectScan keep 20 and 8 flows, too few to read, and they weigh as much in a macro average as
+classes with thousands. The pre-registered criterion that the figure holds within 0.01 therefore fails, while the one
+that the network stays at least 0.010 above the linear student holds; the network is not changed, and on the owner's
+choice the caption now gives the share of copies and the copy-free figures beside the all-test ones
+(`web/public/data/telecom_nidd/copies.json`, written from the record by `scripts/export_telecom_nidd_copies.py`).
+
 #### How large the square networks' logits can get under CKKS (Round 86, batch 27)
 
 On the owner's choices of 2026-12-04. A CKKS result is read modulo the primes left after the last rescale, so it

@@ -48,6 +48,31 @@ export function loadTelecomSquare(): Promise<TelecomSquare> {
     .catch((e) => { _loading = null; throw e; }));
 }
 
+/** C9 (Round 86, batch 37): the share of P2's test flows that repeat a training flow exactly, and the figures without
+ * them, as `scripts/export_telecom_nidd_copies.py` copies them from docs/measurements/telecom-nidd-copies-2026-12-06.json. */
+export interface TelecomCopies {
+  record: string; preregistration: string; date: string; definition: string;
+  test_flows: number; with_copy: number; share: number; copy_free_flows: number;
+  nearly_every_flow_a_copy: string[];
+  square_all_flamby: number; square_copy_free_flamby: number; square_copy_free_interval: [number, number];
+  control_copy_free_flamby: number;
+  too_small_to_read: Record<string, number>;
+  criteria: { "1_holds": boolean; "2_same_reading": boolean };
+}
+
+let _copies: Promise<TelecomCopies> | null = null;
+
+/** The site's copy of C9's figures, fetched once a load. */
+export function loadTelecomCopies(): Promise<TelecomCopies> {
+  const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/";
+  return (_copies ??= fetch(`${base}data/telecom_nidd/copies.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`the telecom copies file answered ${r.status}`);
+      return r.json() as Promise<TelecomCopies>;
+    })
+    .catch((e) => { _copies = null; throw e; }));
+}
+
 /** The label the figure and the logs use. */
 export function telecomSquareLabel(net: TelecomSquare): string {
   return `the ${TELECOM_SQUARE_PARAMS(net).toLocaleString("en-US")}-parameter square network of the 5G-NIDD detector `

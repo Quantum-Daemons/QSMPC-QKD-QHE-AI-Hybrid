@@ -28,7 +28,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "scripts" / "train"))
 
-from qsh.models.registry import DS_ESA_ADB  # noqa: E402  (the credit ESA-ADB asks for, DMLR paper and Zenodo creators)
+# The credit ESA-ADB asks for: the DMLR paper and the Zenodo record's creators.
+from qsh.models.registry import DS_ESA_ADB  # noqa: E402
 
 OUT = REPO / "web" / "public" / "data" / "satellite"
 SCORES = REPO / "docs" / "measurements" / "satellite-qcnn-2026-11-24.json"

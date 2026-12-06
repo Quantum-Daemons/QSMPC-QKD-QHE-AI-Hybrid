@@ -57,6 +57,7 @@ import { USECASE_SPECS } from "./useCaseFlows";
 import type { MultiPsiResult } from "./clientMultiPsi";
 import { asJson, checkPinned, HubFileRefused } from "./pinnedFetch";
 import { loadQcnnHeldOut, rescoreQcnn, type QcnnRescore } from "./qcnnRescore";
+import { loadTelecomCopies } from "./telecomSquareData";
 import type { MlpWeights } from "./clientHybridMlp";
 import type { GnnNeighbourEdge, GnnWeights, HybridGnnResult } from "./clientHybridGnn";
 import type { LendingMarketReport } from "./lending/report";
@@ -2120,7 +2121,9 @@ export function runClientPipeline(
     // 2026-12-05: internal labels a reader cannot decode).
     const setN = net.ckks?.[net.default_set]?.N;
     const setName = setN ? `parameter set ${net.default_set} (N = ${setN.toLocaleString("en-US")})` : `parameter set ${net.default_set}`;
-    artifacts.nidd_square = { figures: net.figures, set: net.default_set, setName, record: net.record, split: held.split };
+    // C9's figures beside the network's (the owner's choice of 2026-12-06); the note shows nothing more if the file fails.
+    const copies = await loadTelecomCopies().catch(() => undefined);
+    artifacts.nidd_square = { figures: net.figures, set: net.default_set, setName, record: net.record, split: held.split, copies };
     emit("log", stage, `5G-NIDD detector under CKKS: ${held.modelLabel}, in place of the linear student since 28 November 2026, `
       + `over ${bt.rows.toLocaleString("en-US")} test flows of real 5G traffic (${held.split.split(":")[0]}) under ${setName}, `
       + `${bt.ciphertexts} input ciphertext(s), ${r2(bt.fheMs)} ms; max |decrypted - plaintext logit| ${bt.maxAbsError.toExponential(3)}; `
