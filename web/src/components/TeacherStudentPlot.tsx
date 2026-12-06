@@ -4,6 +4,7 @@
 // checked against the logits its trainer recorded (`lib/teacherStudent.ts`).
 import { useEffect, useId, useMemo, useState } from "react";
 import { CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import type { GnnWeights } from "../lib/clientHybridGnn";
@@ -106,12 +107,12 @@ export default function TeacherStudentPlot({ teacher, teacherName, decrypted, ta
           <ChartReadout hint={HINT_POINTER}>
             <MarksHidden>
               <ResponsiveContainer width="100%" height={280}>
-                <ScatterChart role="img" title={`Log-odds of laundering, ${teacherName} against the compact GNN and the MLP, per held-out transfer`}
+                <ScatterChart accessibilityLayer={false} role="img" title={`Log-odds of laundering, ${teacherName} against the compact GNN and the MLP, per held-out transfer`}
                               aria-describedby={captionId} margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
                   <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                   <XAxis type="number" dataKey="x" name="teacher log-odds" domain={[-lim, lim]} tick={tick} label={axisLabel(`${teacherName}, log-odds`)} />
                   <YAxis type="number" dataKey="y" name="student log-odds" domain={[-lim, lim]} tick={tick} label={yLabel("student, log-odds")} />
-                  <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => f2(v)} />
+                  <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => f2(v))} />
                   <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine segment={[{ x: -lim, y: -lim }, { x: lim, y: lim }]} stroke="var(--muted)" strokeDasharray="1 3" />
                   <ReferenceLine x={tz} stroke="var(--muted)" strokeDasharray="4 4" />

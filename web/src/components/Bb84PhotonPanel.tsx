@@ -84,7 +84,7 @@ export default function Bb84PhotonPanel() {
       {points.length ? (
         <figure className="chart-figure" style={{ margin: "10px 0 0" }}>
           <ResponsiveContainer width="100%" height={200}>
-            <ComposedChart data={model} role="img" aria-describedby={captionId}
+            <ComposedChart accessibilityLayer={false} data={model} role="img" aria-describedby={captionId}
                            title="QBER against the share Eve intercepts: the model, and this tab's presses"
                            margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
               <CartesianGrid stroke="#2a3040" strokeDasharray="2 4" />

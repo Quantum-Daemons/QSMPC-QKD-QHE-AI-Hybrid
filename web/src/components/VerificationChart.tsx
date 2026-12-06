@@ -20,9 +20,10 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { nameOfKey } from "../lib/modelNames";
 import { licenceNamedIn } from "./DataCredit";
 import {
-  Bar, BarChart, CartesianGrid, Cell, Customized, Legend, Line, LineChart, ReferenceLine,
+  Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ReferenceLine,
   ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter, numberLabel, textLabel } from "../lib/tooltipFormat";
 
 import { agreementStats } from "../lib/agreementStats";
 import type { DecisionCurve } from "../lib/decisionCurve";
@@ -460,7 +461,7 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
               `role="img"`, NOT `accessibilityLayer`: on a ScatterChart that sets role="application"
               without a keyboard path, because recharts steps an activeIndex along a categorical
               axis and two numeric axes have none (`KB6`). The figcaption is the text alternative. */}
-          <ScatterChart role="img" title={name} aria-describedby={captionId}
+          <ScatterChart accessibilityLayer={false} role="img" title={name} aria-describedby={captionId}
                         margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             {/* Formatted, because the raw ticks rendered as `3.7326450091317454` - sixteen digits of a
@@ -492,8 +493,8 @@ export function EncryptedAgreementChart({ plot }: { plot: EncryptedAgreementPlot
                        fill={MARK_RED} shape="cross" isAnimationActive={false} />
             )}
             {mismatches > 0 && <Legend wrapperStyle={{ fontSize: 10 }} />}
-            <Customized component={<CanvasMarks series={marks} xName="plaintext" yName="encrypted"
-                                                format={(v: number) => v.toFixed(6)} />} />
+            <CanvasMarks series={marks} xName="plaintext" yName="encrypted"
+                         format={(v: number) => v.toFixed(6)} />
           </ScatterChart>
         </ResponsiveContainer>
         </MarksHidden>
@@ -535,7 +536,7 @@ function AgreementEvidence({ plot }: { plot: EncryptedAgreementPlot }) {
         <ChartReadout hint={HINT_POINTER}>
           <MarksHidden>
             <ResponsiveContainer width="100%" height={210}>
-              <ScatterChart role="img" title={`Bland-Altman: encrypted minus plaintext against their mean, ${st.n} rows`}
+              <ScatterChart accessibilityLayer={false} role="img" title={`Bland-Altman: encrypted minus plaintext against their mean, ${st.n} rows`}
                             aria-describedby={captionId} margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
                 <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
                 <XAxis type="number" dataKey="x" domain={[xlo, xhi]} tick={AXIS} tickFormatter={(v: number) => v.toFixed(2)}
@@ -547,8 +548,8 @@ function AgreementEvidence({ plot }: { plot: EncryptedAgreementPlot }) {
                 <ReferenceLine y={st.limits[0]} stroke="#8a94a6" strokeDasharray="5 4" ifOverflow="extendDomain" />
                 <ReferenceLine y={st.limits[1]} stroke="#8a94a6" strokeDasharray="5 4" ifOverflow="extendDomain" />
                 <Scatter name="a row (circle)" data={NO_POINTS} fill={MARK_BLUE} shape="circle" isAnimationActive={false} />
-                <Customized component={<CanvasMarks series={marks} xName="mean" yName="difference"
-                                                    format={(v: number) => v.toExponential(3)} />} />
+                <CanvasMarks series={marks} xName="mean" yName="difference"
+                             format={(v: number) => v.toExponential(3)} />
               </ScatterChart>
             </ResponsiveContainer>
           </MarksHidden>
@@ -677,7 +678,7 @@ function DecisionPlane({ plot, plane }: { plot: EncryptedAgreementPlot; plane: {
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
         <ResponsiveContainer width="100%" height={230}>
-          <ScatterChart role="img" title={`Encrypted decisions on ${plane.y.label} against ${plane.x.label}`}
+          <ScatterChart accessibilityLayer={false} role="img" title={`Encrypted decisions on ${plane.y.label} against ${plane.x.label}`}
             aria-describedby={`${captionId} ${tableId}`} margin={{ top: 6, right: 10, bottom: 30, left: -14 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis type="number" dataKey="x" name={plane.x.label} tick={AXIS}
@@ -721,8 +722,8 @@ function DecisionPlane({ plot, plane }: { plot: EncryptedAgreementPlot; plane: {
             )}
             <Scatter data={corners(marks)} fill={MARK_SLATE} shape={NO_MARK} legendType="none"
                      isAnimationActive={false} />
-            <Customized component={<CanvasMarks series={marks} xName={plane.x.label} yName={plane.y.label}
-                                                format={(v: number) => v.toLocaleString()} />} />
+            <CanvasMarks series={marks} xName={plane.x.label} yName={plane.y.label} clipped={logY}
+                         format={(v: number) => v.toLocaleString()} />
           </ScatterChart>
         </ResponsiveContainer>
         </MarksHidden>
@@ -916,7 +917,7 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
               an activeIndex along a categorical axis and two numeric axes have none (measured on the
               deployed page). The figcaption above, tied by `aria-describedby`, is the text
               alternative: what is drawn, how many, its licence, link and changes. */}
-          <ScatterChart role="img"
+          <ScatterChart accessibilityLayer={false} role="img"
             title={`Scatter plot: ${data.y.label} against ${data.x.label}`}
             aria-describedby={captionId}
             margin={{ top: 6, right: 10, bottom: 30, left: -14 }}>
@@ -943,8 +944,8 @@ export function RealDataScatter({ usecase, card = false, overlay }: { usecase: s
                      shape="triangle" isAnimationActive={false} />
             <Scatter data={corners(marks)} fill={MARK_SLATE} shape={NO_MARK} legendType="none"
                      isAnimationActive={false} />
-            <Customized component={<CanvasMarks series={marks} xName={data.x.label} yName={data.y.label}
-                                                format={(v: number) => v.toLocaleString()} />} />
+            <CanvasMarks series={marks} xName={data.x.label} yName={data.y.label} clipped={logY}
+                         format={(v: number) => v.toLocaleString()} />
           </ScatterChart>
         </ResponsiveContainer>
         </MarksHidden>
@@ -1011,11 +1012,11 @@ export function AncestryStrataChart({ achieved }: { achieved: Record<string, unk
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis dataKey="label" tick={AXIS} interval={0} />
             <YAxis tick={AXIS} tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`} />
-            <Tooltip content={<ReadoutTooltip />} formatter={(v: number, name: string) =>
-                       name === "flagged" ? `${(v * 100).toFixed(2)}%` : v.toFixed(4)}
-                     labelFormatter={(l: string) =>
+            <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number, name: string) =>
+                       name === "flagged" ? `${(v * 100).toFixed(2)}%` : v.toFixed(4))}
+                     labelFormatter={textLabel((l) =>
                        `${l} — n=${rows.find((r) => r.label === l)?.n ?? 0}, `
-                       + `mean PRS ${rows.find((r) => r.label === l)?.mean.toFixed(4) ?? ""}`} />
+                       + `mean PRS ${rows.find((r) => r.label === l)?.mean.toFixed(4) ?? ""}`)} />
             <ReferenceLine y={pooled} stroke="#c05621" strokeDasharray="4 4" />
             <Bar dataKey="frac" fill="#4f9dff" name="flagged" />
           </BarChart>
@@ -1074,13 +1075,13 @@ function ReliabilityChart(
               walks an activeIndex along a categorical axis and this chart has none. That takes a
               screen-reader user out of browse mode and hands them a widget that ignores every key.
               The figcaption above is the text alternative, and it carries the numbers. */}
-          <ScatterChart role="img" title={`Calibration of ${modelKey}`} aria-describedby={captionId}
+          <ScatterChart accessibilityLayer={false} role="img" title={`Calibration of ${modelKey}`} aria-describedby={captionId}
             margin={{ top: 4, right: 8, bottom: 4, left: -18 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis type="number" dataKey="p" domain={[0, 1]} tick={AXIS} name="predicted"
                    tickFormatter={(v: number) => v.toFixed(1)} />
             <YAxis type="number" dataKey="observed" domain={[0, 1]} tick={AXIS} name="observed" />
-            <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => Number(v).toFixed(4)} />
+            <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => Number(v).toFixed(4))} />
             <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 1, y: 1 }]} stroke="#8a94a6"
                            strokeDasharray="4 4" />
             <Scatter data={data} fill="#4f9dff" isAnimationActive={false} name="bin" />
@@ -1165,8 +1166,8 @@ function DecisionCurveChart({ curve, modelKey, n, scored = "graph" }: {
             <YAxis type="number" domain={[yMin, yMax]} allowDataOverflow tick={AXIS} width={Y_AXIS_W}
                    ticks={yTicks} tickFormatter={(v: number) => String(v)}
                    label={yAxisTitle("net benefit per 10,000", 14)} />
-            <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => Number(v).toFixed(2)}
-                     labelFormatter={(v: number) => `t = ${Number(v).toFixed(4)}`} />
+            <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => Number(v).toFixed(2))}
+                     labelFormatter={numberLabel((v) => `t = ${Number(v).toFixed(4)}`)} />
             {/* At the top: at the bottom it sat on the x axis's title. */}
             <Legend verticalAlign="top" align="right" wrapperStyle={{ fontSize: 10 }} />
             <ReferenceLine y={0} stroke="#8a94a6" strokeDasharray="4 4" />
@@ -1291,7 +1292,7 @@ export function MeasuredAgainstPublished(
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis dataKey="who" tick={AXIS} />
             <YAxis domain={[0, 1]} tick={AXIS} />
-            <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => v.toFixed(4)} />
+            <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => v.toFixed(4))} />
             <Bar dataKey="value" name={metric} isAnimationActive={false}>
               {data.map((d) => (
                 <Cell key={d.who}
@@ -1353,7 +1354,7 @@ export function VerificationChart(
               <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
               <XAxis type="number" domain={[0, 1]} tick={AXIS} />
               <YAxis type="category" dataKey="label" tick={AXIS} interval={0} width={150} />
-              <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => v.toFixed(4)} />
+              <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => v.toFixed(4))} />
               <Bar dataKey="f1" fill="#4f9dff" name="F1" />
             </BarChart>
           </ResponsiveContainer>
@@ -1399,8 +1400,8 @@ export function VerificationChart(
                 <XAxis dataKey="recall" type="number" domain={[0, 1]} tick={AXIS}
                        tickFormatter={(v: number) => v.toFixed(1)} />
                 <YAxis domain={[0, 1]} tick={AXIS} />
-                <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => v.toFixed(4)}
-                         labelFormatter={(v: number) => `recall ${Number(v).toFixed(3)}`} />
+                <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => v.toFixed(4))}
+                         labelFormatter={numberLabel((v) => `recall ${Number(v).toFixed(3)}`)} />
                 <ReferenceLine y={prevalence} stroke="#c05621" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey="precision" stroke="#4f9dff" dot={false} strokeWidth={1.8}
                       isAnimationActive={false} name="precision" />
@@ -1427,8 +1428,8 @@ export function VerificationChart(
                   <XAxis dataKey="recall" type="number" domain={[0, 1]} tick={AXIS}
                          tickFormatter={(v: number) => v.toFixed(1)} />
                   <YAxis domain={[0, 1]} tick={AXIS} />
-                  <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => v.toFixed(4)}
-                           labelFormatter={(v: number) => `recall ${Number(v).toFixed(3)}`} />
+                  <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => v.toFixed(4))}
+                           labelFormatter={numberLabel((v) => `recall ${Number(v).toFixed(3)}`)} />
                   <ReferenceLine y={plot.minorityPr.prevalence} stroke="#c05621" strokeDasharray="4 4" />
                   <Line type="monotone" dataKey="precision" stroke="#4f9dff" dot={false} strokeWidth={1.8}
                         isAnimationActive={false} name="precision" />
@@ -1528,7 +1529,7 @@ export function VerificationChart(
               <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
               <XAxis dataKey="i" tick={AXIS} />
               <YAxis tick={AXIS} />
-              <Tooltip content={<ReadoutTooltip labelName="window" />} formatter={(v: number) => v.toFixed(4)} />
+              <Tooltip content={<ReadoutTooltip labelName="window" />} formatter={numberFormatter((v: number) => v.toFixed(4))} />
               <Legend wrapperStyle={{ fontSize: 10 }} />
               {/* SC 1.4.1 again: these two were `stroke` colour only. A 1.4 vs 1.6 strokeWidth
                   difference is not a perceivable second channel, so `predicted` is dashed. Dashing the

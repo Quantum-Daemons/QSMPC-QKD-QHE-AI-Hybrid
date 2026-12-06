@@ -1,6 +1,7 @@
 import {
   Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 
 import Details from "./Details";
 import KeyPoints from "./KeyPoints";
@@ -49,7 +50,7 @@ function RateChart({ rate }: { rate: number }) {
                 wrapped "2200 ms" onto two lines at a 56 px axis and the top tick was cut off above the
                 chart; 66 px held in one font and not in DejaVu Sans, the Linux default. */}
             <YAxis tick={tick} width={52} tickFormatter={(v: number) => `${v}`} />
-            <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => ms(v)} />
+            <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => ms(v))} />
             <Legend />
             <Bar dataKey="emp" name="emp-wasm (replaced)" fill="var(--accent)" />
             <Bar dataKey="polytune" name="Polytune (now shipped, hatched)" fill={`url(#${hatch})`} />

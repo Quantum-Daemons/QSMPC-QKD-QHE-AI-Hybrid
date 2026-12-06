@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { usePlotArea, useXAxisScale, useYAxisScale } from "recharts";
 
 import { useReadoutLine } from "./ChartReadout";
 
@@ -12,16 +13,17 @@ import { useReadoutLine } from "./ChartReadout";
  * drawn (d3-shape's symbols at recharts' default area); what changes is that they are one element. The
  * axes, grid, reference lines and legend stay recharts' SVG.
  *
- * HOW IT FITS. `<Customized component={<CanvasMarks ... />} />` inside the chart: recharts clones the
- * element with the chart's props and state, so the axis scales (`xAxisMap`, `yAxisMap`) and the plot
- * area (`offset`) arrive as props. Each series keeps its `<Scatter>` with no data, so the legend keys
+ * HOW IT FITS. `<CanvasMarks ... />` as a child of the chart. Since recharts 3 (Round 86, batch 38) a child
+ * reads the chart's state through hooks: the axis scales (`useXAxisScale`, `useYAxisScale`) and the plot
+ * area (`usePlotArea`); recharts 2 cloned a `Customized` element with them as props (`xAxisMap`,
+ * `yAxisMap`, `offset`), which recharts 3 no longer passes. Each series keeps its `<Scatter>` with no data, so the legend keys
  * it as before, and where an axis domain is automatic a two-point `<Scatter>` of the data's corners
  * (`corners`) gives recharts the domain all the points did: an automatic domain depends on the
  * extremes alone.
  *
  * READOUT. A canvas has no per-point hover, so the layer finds the point nearest the pointer, within
  * 8 px, and writes it into the chart's `ChartReadout` line the way `ReadoutTooltip` does for the SVG
- * charts; these charts carry no recharts `<Tooltip>`, which would have had nothing left to hover. The
+ * charts; these charts carry no recharts tooltip element, which would have had nothing left to hover. The
  * canvas is `aria-hidden`: the chart's `role="img"`, its title and its caption are its text.
  */
 
@@ -98,38 +100,36 @@ export function corners(series: readonly MarkSeries[], xKey = "x", yKey = "y"): 
 /** The domain-only `<Scatter>`'s shape: an empty group, which recharts' types require over null. */
 export const NO_MARK = () => <g />;
 
-type Scale = (v: number) => number;
-
 export function CanvasMarks({
-  series, xName, yName, format, xAxisMap, yAxisMap, offset,
+  series, xName, yName, format, clipped = false,
 }: {
   series: readonly MarkSeries[];
   /** The axes' names, as the readout prints them. */
   xName: string;
   yName: string;
   format: (v: number) => string;
-  // Injected by recharts' `Customized`.
-  xAxisMap?: Record<string, { scale?: Scale; allowDataOverflow?: boolean }>;
-  yAxisMap?: Record<string, { scale?: Scale; allowDataOverflow?: boolean }>;
-  offset?: { left?: number; top?: number; width?: number; height?: number };
+  /** True when either axis sets `allowDataOverflow`: recharts then clips a scatter to the plot area, and so
+   *  does this layer. The chart passes it because recharts' hooks do not expose the axis setting. */
+  clipped?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const placed = useRef<{ px: Float32Array; py: Float32Array; s: Int32Array; i: Int32Array } | null>(null);
   const [active, setActive] = useState<{ s: number; i: number } | null>(null);
   const readout = useReadoutLine();
-  const xAxis = xAxisMap ? Object.values(xAxisMap)[0] : undefined;
-  const yAxis = yAxisMap ? Object.values(yAxisMap)[0] : undefined;
-  const xScale = xAxis?.scale, yScale = yAxis?.scale;
+  const xAxisScale = useXAxisScale();
+  const yAxisScale = useYAxisScale();
+  const area = usePlotArea();
   // Clipped to the plot area exactly where recharts clips a scatter: when an axis allows overflow.
-  const pad = xAxis?.allowDataOverflow || yAxis?.allowDataOverflow ? 0 : PAD;
-  const plotW = Math.max(0, offset?.width ?? 0), plotH = Math.max(0, offset?.height ?? 0);
-  const left = (offset?.left ?? 0) - pad, top = (offset?.top ?? 0) - pad;
+  const pad = clipped ? 0 : PAD;
+  const plotW = Math.max(0, area?.width ?? 0), plotH = Math.max(0, area?.height ?? 0);
+  const left = (area?.x ?? 0) - pad, top = (area?.y ?? 0) - pad;
   const w = plotW ? plotW + 2 * pad : 0, h = plotH ? plotH + 2 * pad : 0;
 
   useLayoutEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || !xScale || !yScale || !w || !h) return;
+    if (!canvas || !ctx || !xAxisScale || !yAxisScale || !w || !h) return;
+    const xScale = (v: number) => xAxisScale(v) ?? NaN, yScale = (v: number) => yAxisScale(v) ?? NaN;
     const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -153,7 +153,7 @@ export function CanvasMarks({
     });
     ctx.globalAlpha = 1;
     placed.current = { px: px.subarray(0, n), py: py.subarray(0, n), s: si.subarray(0, n), i: ii.subarray(0, n) };
-  }, [series, xScale, yScale, left, top, w, h]);
+  }, [series, xAxisScale, yAxisScale, left, top, w, h]);
 
   const pick = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const at = placed.current;

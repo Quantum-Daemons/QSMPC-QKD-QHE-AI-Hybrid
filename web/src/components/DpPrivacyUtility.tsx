@@ -49,10 +49,12 @@ export default function DpPrivacyUtility({ dp }: { dp: FedHeartDpResult }) {
   return (
     <figure className="chart-figure" style={{ margin: "12px 0 0" }}>
       <ResponsiveContainer width="100%" height={220}>
-        <ComposedChart data={data} role="img" aria-describedby={captionId}
+        <ComposedChart accessibilityLayer={false} data={data} role="img" aria-describedby={captionId}
                        title={`Accuracy and the risk it allows, against epsilon, over ${sweep.draws} draws of the noise, with this run`}
                        margin={{ top: 6, right: 4, bottom: 14, left: 4 }}>
-          <CartesianGrid stroke="#2a3040" strokeDasharray="2 4" />
+          {/* recharts 3 draws a grid's horizontal lines from the Y axis its yAxisId names (none when no axis has the
+              default id); recharts 2 took the first axis it found, which was the accuracy axis. */}
+          <CartesianGrid yAxisId="acc" stroke="#2a3040" strokeDasharray="2 4" />
           <XAxis dataKey="x" tick={AXIS} />
           <YAxis yAxisId="acc" domain={[lo - pad, hi + pad]} tick={AXIS} width={48} tickFormatter={(v: number) => v.toFixed(2)} />
           <YAxis yAxisId="risk" orientation="right" domain={[0, 1]} tick={AXIS} width={40}

@@ -6,7 +6,7 @@
 import { useId } from "react";
 import { nameOfKey } from "../lib/modelNames";
 import DataCredit from "./DataCredit";
-import { CartesianGrid, Customized, Legend, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
 import { CanvasMarks, type MarkSeries } from "./CanvasMarks";
 import { ChartReadout, HINT_POINTER } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
@@ -24,8 +24,8 @@ const HOUR = 3_600_000;
 type AxisBox = { x?: number; y?: number; width?: number; height?: number };
 const yLabel = (value: string) => ({
   value,
-  content: ({ viewBox }: { viewBox?: AxisBox }) => {
-    const { x = 0, y = 0, height = 0 } = viewBox ?? {};
+  content: ({ viewBox }: { viewBox?: unknown }) => {
+    const { x = 0, y = 0, height = 0 } = (viewBox ?? {}) as AxisBox;
     const cx = x + 10.5, cy = y + height / 2;
     return <text x={cx} y={cy} transform={`rotate(-90, ${cx}, ${cy})`} textAnchor="middle" dominantBaseline="central"
       fill="var(--muted)" fontSize={11}>{value}</text>;
@@ -85,7 +85,7 @@ export default function SatForecastResidual({ report }: { report: ForecastResidu
         <ChartReadout hint={HINT_POINTER}>
           <MarksHidden>
             <ResponsiveContainer width="100%" height={240}>
-              <ScatterChart role="img" title={`Decrypted minus plaintext forecast, the largest over six channels, against time, ${report.rows} forecasts`}
+              <ScatterChart accessibilityLayer={false} role="img" title={`Decrypted minus plaintext forecast, the largest over six channels, against time, ${report.rows} forecasts`}
                 aria-describedby={captionId} margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                 <XAxis type="number" dataKey="x" name="hours from the start" domain={[0, xMax]} ticks={xTicks} tick={tick}
@@ -100,8 +100,8 @@ export default function SatForecastResidual({ report }: { report: ForecastResidu
                 {report.changedRows.length > 0 && (
                   <Scatter name="flag changed by encryption (diamond)" data={NO_POINTS} fill={AMBER} shape="diamond" isAnimationActive={false} />
                 )}
-                <Customized component={<CanvasMarks series={series} xName="hours" yName="|decrypted - plaintext|"
-                  format={(v: number) => (v < 0.01 ? v.toExponential(2) : v.toFixed(2))} />} />
+                <CanvasMarks series={series} xName="hours" yName="|decrypted - plaintext|" clipped
+                  format={(v: number) => (v < 0.01 ? v.toExponential(2) : v.toFixed(2))} />
               </ScatterChart>
             </ResponsiveContainer>
           </MarksHidden>

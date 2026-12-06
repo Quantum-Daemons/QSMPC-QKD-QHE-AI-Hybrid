@@ -8,6 +8,7 @@ import { useId, useMemo } from "react";
 import {
   CartesianGrid, LabelList, Legend, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import { SQUARE_KEY } from "../lib/clientFinanceSquare";
@@ -70,8 +71,8 @@ const axisLabel = (value: string) => ({ value, position: "insideBottom" as const
 type AxisBox = { x?: number; y?: number; width?: number; height?: number };
 const yLabel = (value: string) => ({
   value,
-  content: ({ viewBox }: { viewBox?: AxisBox }) => {
-    const { x = 0, y = 0, height = 0 } = viewBox ?? {};
+  content: ({ viewBox }: { viewBox?: unknown }) => {
+    const { x = 0, y = 0, height = 0 } = (viewBox ?? {}) as AxisBox;
     const cx = x + 10.5, cy = y + height / 2;
     return <text x={cx} y={cy} transform={`rotate(-90, ${cx}, ${cy})`} textAnchor="middle" dominantBaseline="central"
       fill="var(--muted)" fontSize={11}>{value}</text>;
@@ -136,7 +137,7 @@ export default function FinanceAccuracyCost({ metrics }: { metrics: Metrics }) {
           <ChartReadout hint={HINT_POINTER}>
             <MarksHidden>
               <ResponsiveContainer width="100%" height={250}>
-                <ScatterChart role="img" title="AUPRC on the test window against encrypted milliseconds per transfer, this run"
+                <ScatterChart accessibilityLayer={false} role="img" title="AUPRC on the test window against encrypted milliseconds per transfer, this run"
                   aria-describedby={captionId} margin={{ top: 8, right: 24, bottom: 18, left: 4 }}>
                   <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                   <XAxis type="number" dataKey="ms" name="ms per transfer" scale="log" domain={[lo, hi]} ticks={xTicks}
@@ -145,9 +146,9 @@ export default function FinanceAccuracyCost({ metrics }: { metrics: Metrics }) {
                   <YAxis type="number" dataKey="auprc" name="AUPRC" domain={[0, 0.8]} ticks={[0, 0.2, 0.4, 0.6, 0.8]} tick={tick}
                     tickFormatter={(v: number) => v.toFixed(1)} width={44} label={yLabel("AUPRC, test window")} />
                   <Tooltip content={<ReadoutTooltip />}
-                    formatter={(v: number, name: string, entry: { payload?: CostPoint }, i: number) =>
+                    formatter={numberFormatter((v: number, name: string, entry: { payload?: CostPoint }, i: number) =>
                       i === 0 ? [`${v < 10 ? v.toFixed(3) : v.toFixed(0)} ms (${entry.payload?.how ?? ""})`, `${entry.payload?.name ?? ""}: ${name}`]
-                        : [v.toFixed(4), name]} />
+                        : [v.toFixed(4), name])} />
                   <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                   {gbm != null && (
                     <ReferenceLine y={gbm} stroke="var(--muted)" strokeDasharray="5 4"

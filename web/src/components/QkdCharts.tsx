@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 
 import { api } from "../lib/api";
 import { qkdCfg } from "../lib/config";
@@ -48,7 +49,9 @@ export function EveSweepChart({ distanceKm }: { distanceKm: number }) {
       <ChartReadout hint={HINT_KEYBOARD}>
         <ResponsiveContainer width="100%" height={240}>
           <LineChart data={rows} accessibilityLayer title="QBER and secure key bits against the eavesdropper fraction, simulated BB84" margin={{ top: 8, right: 16, bottom: 18, left: 4 }}>
-            {grid}
+            {/* recharts 3 reads the grid's horizontal lines from the axis its yAxisId names; recharts 2 took the first,
+                the QBER axis. */}
+            <CartesianGrid yAxisId="q" stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis dataKey="eve" tick={tick} label={{ value: "Eve intercept fraction", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
             <YAxis yAxisId="q" tick={tick} domain={[0, 0.3]} label={{ value: "QBER", angle: -90, position: "insideLeft", fill: "var(--muted)", fontSize: 11 }} />
             {/* Compact ticks (Round 80): "4500000" filled the axis's 60 px, and the rotated title at its
@@ -144,7 +147,7 @@ export function FibreDistanceCharts({ misalignment, eve, intensities }: { misali
               {grid}
               <XAxis dataKey="km" tick={tick} label={{ value: "fibre (km)", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
               <YAxis tick={tick} scale="log" domain={[1e-6, 1e-1]} allowDataOverflow tickFormatter={(v: number) => v.toExponential(0)} />
-              <Tooltip content={<ReadoutTooltip labelName="fibre (km)" />} formatter={(v: number) => v.toExponential(3)} />
+              <Tooltip content={<ReadoutTooltip labelName="fibre (km)" />} formatter={numberFormatter((v: number) => v.toExponential(3))} />
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <Line type="monotone" dataKey="decoy" name="decoy-state bound, asymptotic" stroke="var(--accent-2)" dot={false} strokeWidth={2} isAnimationActive={false} />
               <Line type="monotone" dataKey="nodecoy" name="without decoy states, asymptotic" stroke="var(--warn)" dot={false} strokeWidth={2} strokeDasharray="5 4" isAnimationActive={false} />
@@ -215,7 +218,7 @@ export function QsdcRangeChart({ channel }: { channel: ChannelParams }) {
             <XAxis dataKey="km" tick={tick} label={{ value: "slant range (km)", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
             {/* Zoomed to the zero crossing, where the finding is: values below -6 run off the bottom. */}
             <YAxis tick={tick} domain={[-6, 0.5]} allowDataOverflow />
-            <Tooltip content={<ReadoutTooltip labelName="slant range (km)" />} formatter={(v: number) => v.toFixed(4)} />
+            <Tooltip content={<ReadoutTooltip labelName="slant range (km)" />} formatter={numberFormatter((v: number) => v.toFixed(4))} />
             <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
             <ReferenceLine y={0} stroke="var(--danger)" strokeDasharray="4 3" label={{ value: "C_s = 0", fill: "var(--danger)", fontSize: 10, position: "insideTopRight" }} />
             {eve > 0 && <Line type="monotone" dataKey="run" name={`this link, Eve ${eve}`} stroke="var(--warn)" dot={false} strokeWidth={2} isAnimationActive={false} />}

@@ -4,6 +4,7 @@
 // communication rate over the clock, so they sit below the secrecy and reliability bounds for their own reasons.
 import { useId, useMemo } from "react";
 import { CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { qkdCfg } from "../lib/config";
 import type { ChannelParams } from "../lib/quantumSim";
 import { qsdcCurves, type QsdcCurveRow } from "../lib/stike";
@@ -56,7 +57,7 @@ export default function QsdcLinkPanel({ channel, metrics }: { channel: ChannelPa
                 <YAxis type="number" scale="log" domain={[1e-9, 1e-1]} ticks={Y_TICKS} allowDataOverflow tick={tick} tickFormatter={(v: number) => v.toExponential(0)} width={56}
                   label={{ value: "bit per pulse", angle: -90, position: "insideLeft", fill: "var(--muted)", fontSize: 11 }} />
                 <Tooltip content={<ReadoutTooltip labelName="loss (dB)" />}
-                  formatter={(v: number, name: string, entry: { dataKey?: unknown; payload?: QsdcCurveRow }) => [v.toExponential(2), entry.dataKey === "measured" ? entry.payload?.source ?? name : name]} />
+                  formatter={numberFormatter((v: number, name: string, entry: { dataKey?: unknown; payload?: QsdcCurveRow }) => [v.toExponential(2), entry.dataKey === "measured" ? entry.payload?.source ?? name : name])} />
                 <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                 {Number.isFinite(curves.linkLossDb) && curves.linkLossDb <= xMax && (
                   <ReferenceLine x={curves.linkLossDb} stroke="var(--danger)" strokeDasharray="4 3"
