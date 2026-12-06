@@ -121,7 +121,7 @@ OFFICIAL = {"www.nist.gov", "csrc.nist.gov", "eur-lex.europa.eu", "www.whitehous
             # RG30 (2026-12-03): the UK NCSC, the Government of Canada and its Cyber Centre, Japan's Cabinet Secretariat, and
             # the US Treasury, which hosts the G7 Cyber Expert Group's statement.
             "www.ncsc.gov.uk", "www.canada.ca", "www.cyber.gc.ca", "www.cas.go.jp", "home.treasury.gov",
-            # RG31 (2026-12-06): ASD, ENISA's certification site (the ECCG's ACM) and the Monetary Authority of Singapore.
+            # RG32 (2026-12-06): ASD, ENISA's certification site (the ECCG's ACM) and the Monetary Authority of Singapore.
             "www.cyber.gov.au", "certification.enisa.europa.eu", "www.mas.gov.sg"}
 
 

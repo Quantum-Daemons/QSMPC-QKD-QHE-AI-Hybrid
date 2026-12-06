@@ -533,5 +533,5 @@ arXiv API, the IETF Datatracker), for the pinned dependencies, the works the pag
   react-router 7.18.7, Vite 6.4.6, the walkthrough's Pyodide v314.0.0, Polytune at `0ceb86e7` (GHSA-49vp-5r6p-c323
   still unpublished), Lattigo v6.2.0, cryptography 51.0.1, torch 2.15.0 and filelock 4.3.3; OSV over the locked
   packages finds only the three IDs `osv-scanner.toml` accepts.
-- **The same day, in a browser:** the regulatory clock's RG31 rows (ASD's ISM of December 2026, the ECCG's ACM v3,
+- **The same day, in a browser:** the regulatory clock's six new rows (ASD's ISM of December 2026, the ECCG's ACM v3,
   COM(2026) 965 and MAS's P019-2026), recorded in `docs/pqc-roadmap.md`.

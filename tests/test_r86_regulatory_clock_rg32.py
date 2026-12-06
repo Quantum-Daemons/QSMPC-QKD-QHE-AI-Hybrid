@@ -1,5 +1,5 @@
 """The regulatory clock's Australia and Singapore lanes, the ECCG's ACM v3 and the Commission's Quantum Act proposal say
-whom they bind, and the ones that bind no one say so (Round 86, RG31, the owner's choice of 2026-12-06).
+whom they bind, and the ones that bind no one say so (Round 86, RG32, the owner's choice of 2026-12-06).
 
 WHY THIS EXISTS
 

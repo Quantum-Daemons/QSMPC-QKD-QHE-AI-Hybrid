@@ -26,7 +26,7 @@
  * NSA's advisory of 2026-12-02, each read in a browser at its primary source on 2026-12-03, with whom it binds; the
  * proposal, the G7 statement and the advisory bind no one, and their rows say so.
  *
- * RG31 (the owner's choice of 2026-12-06): Australia's ISM limits beyond 2030, the ECCG's Agreed Cryptographic Mechanisms
+ * RG32 (the owner's choice of 2026-12-06): Australia's ISM limits beyond 2030, the ECCG's Agreed Cryptographic Mechanisms
  * v3, the Commission's Quantum Act proposal (Art. 21, procurement) and the Monetary Authority of Singapore's consultation
  * on quantum-safe migration, each read in a browser at its primary source on 2026-12-06. The ISM controls date from its
  * December 2024 edition and stand in the December 2026 one; ACM v3 recommends and the Quantum Act and MAS's circular are
@@ -75,7 +75,7 @@ export const SOURCES = {
   cccsRoadmap: { label: "CCCS ITSM.40.001", url: "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001" },
   japanInterim: { label: "Interim summary (Japanese)", url: "https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf" },
   g7ceg: { label: "G7 CEG statement", url: "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf" },
-  // RG31 (the owner's choice of 2026-12-06): each read in a browser on 2026-12-06.
+  // RG32 (the owner's choice of 2026-12-06): each read in a browser on 2026-12-06.
   asdIsm: { label: "ASD ISM, Dec 2026", url: "https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography" },
   eccgAcm: { label: "ECCG ACM v3, ENISA", url: "https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en" },
   quantumAct: { label: "COM(2026) 965, EUR-Lex", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM:2026:965:FIN" },

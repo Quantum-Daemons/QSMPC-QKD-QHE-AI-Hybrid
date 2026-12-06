@@ -10,7 +10,7 @@ const T0 = 2024, T1 = 2036.6, X0 = 120, X1 = 950;
 const x = (t: number) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
 const LANE_GAP = 70;   // two label tiers above and two below, 15 apart (a label's box is about 14 tall in Noto); 54 had room for one each
 const laneY = (l: Lane) => 34 + LANES.indexOf(l) * LANE_GAP;
-/** Label baselines relative to the lane: above, below, then a second tier above and below. RG31 (2026-12-06) put three EU
+/** Label baselines relative to the lane: above, below, then a second tier above and below. RG32 (2026-12-06) put three EU
  *  labels within ten units of each other at the end of 2026 (the Quantum Act proposal, ACM v3 and the EU's first steps),
  *  which the old alternation drew on top of one another. */
 const TIERS = [-9, 17, -24, 32] as const;

@@ -274,7 +274,7 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   Read 2026-12-06.
 
 The regulatory clock on the Value page carries each of these as a row with whom it binds (`web/src/lib/regulatoryClock.ts`,
-RG30 and RG31; `tests/test_r86_regulatory_clock_rg30.py` and `tests/test_r86_regulatory_clock_rg31.py`). The CBOM panel
+RG30 and RG32; `tests/test_r86_regulatory_clock_rg30.py` and `tests/test_r86_regulatory_clock_rg32.py`). The CBOM panel
 on the Validations page notes the ISM's and ACM v3's reading of this application's own ML-KEM-768 and ML-DSA-65 beside
 its IR 8547 table.
 
