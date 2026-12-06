@@ -8598,7 +8598,9 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
 - **BLOCKED UNTIL 2026-12-20.** EO 14413 section 3(a) directs a National Quantum Strategy update within 180 days, about 2026-12-19 (this register,
   above). If it or section 5 carries a migration or deployment directive, cite it in `docs/pqc-roadmap.md` as a roadmap instrument.
 - **BLOCKED UNTIL 2026-12-19.** The FHE.org 2027 poster's notification is due 2026-12-18, and until then `main` keeps what the poster states and cites
-  (`tests/test_poster_freeze_until_the_notice.py`). After it: lift that gate and take up the node-seal upgrade.
+  (`tests/test_poster_freeze_until_the_notice.py`). After it: lift that gate. The node-seal upgrade came first: on 2026-12-06 the
+  owner chose to move to 7.1.0 before the notice, and Round 86's batch 36 made it, with the poster's CKKS parameters and
+  `clientFHE.ts` unchanged and the gate checking the move.
 - **BLOCKED UNTIL 2026-12-20.** The FAR Council's proposed rule was due within 180 days, about 2026-12-19
   (`docs/pqc-roadmap.md`, this register above). Read the Federal Register and update the roadmap's row.
 

@@ -333,7 +333,10 @@ here. node-seal's main branch merged SEAL 4.7.2 on 2026-10-31 (PR #168; its `CHA
 fork's WebAssembly kernels); CKKS encoding rejects NaN and infinities, and Base64 loading rejects malformed input;
 `jsArrayFromVecModulus()` and `vecFromArrayModulus()` are renamed `modulusValues()` and `modulusVectorFromArray()`, and
 `Ciphertext.correctionFactor()` returns BGV's correction factor as a `bigint`. `clientFHE.ts` calls none of these and is
-unchanged byte for byte. **What a browser needs.** Its README asks for WebAssembly SIMD128, WebAssembly exception
+unchanged byte for byte. The FHE.org 2027 poster, submitted with a link to this repository, names node-seal 7.0.0
+(SEAL 4.1.2): on 2026-12-06, before its notification, the owner chose to move to 7.1.0 rather than keep 7.0.0 until
+2026-12-19, so the browser has run 7.1.0 since Round 86's batch 36, with the poster's CKKS parameters and `clientFHE.ts`
+unchanged. **What a browser needs.** Its README asks for WebAssembly SIMD128, WebAssembly exception
 handling and BigInt typed arrays. Counted in the code section of both builds' `.wasm` files on 2026-12-06: 7.1.0 has
 13,828 SIMD instructions (7.0.0 none), and both versions throw with the exnref form of exception handling
 (`try_table` and `throw_ref`, no legacy `try` or `catch`). So the CKKS paths need Chrome 137, Firefox 131 or Safari 18.4
