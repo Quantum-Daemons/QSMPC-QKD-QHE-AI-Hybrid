@@ -29,6 +29,12 @@ Implemented since Round 21 (2026-08-06 to 08-08), shown unconditionally rather t
 the requirement is that the information reach the person, not that it be available to them.
 Measured contrast ratio 12.42:1, above the 4.5:1 that WCAG 2.2 SC 1.4.3 (level AA) requires for normal text.
 
+**When it arrived, stated plainly (added 2026-12-06 on the owner's decision).** The panel has been in this repository
+since its first commit, of 2026-06-27, and the disclosure arrived in a commit of 2026-08-07, five days after Art. 50
+began to apply on 2026-08-02. The public URL answered from 2026-06-27 (below), and this repository's earliest record
+of a page served there is Round 21 (2026-08-06 to 08-08), so the panel may have been served without the disclosure
+for up to five days; which build the public host served in those days is not recorded here.
+
 **No transitional relief applies to 50(1)** and none is claimed - the Guidelines (point 153) deny the
 Art. 111(4) transition to the interactive half of a hybrid system.
 
