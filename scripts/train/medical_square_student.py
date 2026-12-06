@@ -220,7 +220,7 @@ def export_artifacts(work: Path, record: dict, x14te: np.ndarray, yte: np.ndarra
 
     from safetensors.torch import load_file
 
-    from qsh.models import export
+    from qsh.models import export, registry
 
     seed = int(record["criteria"]["export_seed"])
     ckpt = work / f"square_seed{seed}" / "model.safetensors"
@@ -255,6 +255,8 @@ def export_artifacts(work: Path, record: dict, x14te: np.ndarray, yte: np.ndarra
         "n_parameters": int(w["conv_w"].size + w["conv_b"].size + w["fc_w"].size + w["fc_b"].size),
         "ckks": {k: {"N": v["N"], "coeff_mod_bits": v["bits"], "scale_bits": v["scale_bits"]}
                  for k, v in PARAMS.items() if record.get("criteria", {}).get("3_fidelity", {}).get(k)},
+        # Round 86, batch 36: the training data's licence, link and credit and what the file is.
+        **registry.weights_file_licence(KEY),
     }
     (OUT_DIR / "weights.json").write_text(json.dumps(weights) + "\n")
 

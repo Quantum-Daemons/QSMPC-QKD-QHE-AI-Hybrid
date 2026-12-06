@@ -384,7 +384,7 @@ fit. Measured on 2026-11-11 against the whole window with the published graph, a
 pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; five README-only republishes since
 then moved its pin, to `ce5f9a5` on 2026-12-05, with every file it reads unchanged, and four more that day (the
 card once, the sample twice and the feature spec once, each with its texts corrected) moved it to
-`053568e`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
+`053568e`, and a README-only republish and the sample's text corrected on 2026-12-06 to `a85f91a`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 
 | $`t`$ | whole window | the page's sample, pointwise 95% | weighted by the sample's 2.0% | treat-all |
@@ -819,7 +819,7 @@ decrypts correctly only while every coefficient of the encoded result, times its
 square networks rescale three times, after which only the first data prime $`q_0`$ is left, at a final scale $`s_3`$
 that SEAL computes from the dropped primes; before that rescale the bound is the same. Every coefficient of an encoded
 vector is at most its largest slot value, so a bound on every slot bounds every batch: the headroom is
-$`q_0 / (2 s_3)`$, 8,191.58 under A2 and 524,282.95 under B for the chains node-seal 7.0.0 builds
+$`q_0 / (2 s_3)`$, 8,191.58 under A2 and 524,282.95 under B for the chains node-seal builds (7.0.0 and 7.1.0 alike)
 (`scripts/certify_square_logit_bound.py`, record `docs/measurements/square-network-logit-bounds-2026-12-04.json`).
 
 Each logit is a quadratic form in the clipped inputs, $`z^\top Q z + 2 p^\top z + s`$ with $`|z_i| \le c`$. For any

@@ -35,7 +35,8 @@ THE OTHER SIDE. For the dense networks a coordinate-ascent search from seeded st
 bound, kept as `witness_rows` for `web/scripts/square_overflow_check.mjs`, which runs them through the page's module.
 
 THE PRIMES. SEAL's CoeffModulus::Create, as written here (the largest primes below 2^bits that are 1 mod 2N, handed out
-from the smallest of a size), gives the chains node-seal 7.0.0 builds for these sets; the test compares them.
+from the smallest of a size), gives the chains node-seal builds for these sets (7.0.0 and 7.1.0 alike, read 2026-12-06); the test
+compares them, and reads them from the installed node-seal too.
 """
 
 from __future__ import annotations

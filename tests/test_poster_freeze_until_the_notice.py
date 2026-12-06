@@ -35,9 +35,14 @@ def test_the_parameters_the_poster_states() -> None:
     assert re.search(r"export const CKKS_FLOOD_BITS = 16;", (REPO / "web" / "src" / "lib" / "clientFHE.ts").read_text())
 
 
-def test_the_node_seal_release_the_poster_names() -> None:
+#: The poster names node-seal 7.0.0 (SEAL 4.1.2). On 2026-12-06 the owner chose to move to 7.1.0 (SEAL 4.7.3) before the
+#: notice, with keeping 7.0.0 until 2026-12-19 offered beside it; the lock moved in Round 86's batch 36. So this checks the
+#: move happened as chosen and that the development guide tells a reader who follows the poster's link what it named.
+def test_the_node_seal_release_the_poster_names_and_its_move() -> None:
     lock = json.loads((REPO / "web" / "package-lock.json").read_text())
-    assert lock["packages"]["node_modules/node-seal"]["version"] == "7.0.0"
+    assert lock["packages"]["node_modules/node-seal"]["version"] == "7.1.0"
+    dev = (REPO / "docs" / "development.md").read_text()
+    assert "The FHE.org 2027 poster, submitted with a link to this repository, names node-seal 7.0.0" in dev
 
 
 #: web/src/lib/clientFHE.ts as `main` has had it since 82d326a (2026-11-06), pinned on the owner's choice of 2026-11-26.

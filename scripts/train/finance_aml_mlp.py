@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """The published finance MLP: one network on AMLworld HI-Small, the model the page runs under CKKS and garbled circuits (Round 86).
 
-WHY THIS AND NOT THE 32 FEATURES. The 32 per-account aggregates give F1 about 0.2, the level of the "basic features" row of the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, arXiv:2402.08593, Table 5, 19.75 for XGBoost). This adds the
+WHY THIS AND NOT THE 32 FEATURES. The 32 inputs of `graph_features` (the transaction's own attributes and its accounts' features, 11 of them per-account aggregates) give F1 about 0.2, the level of the "basic features" row of the Graph Feature Preprocessor paper (Blanusa et al., ICAIF 2024, arXiv:2402.08593, Table 5, 19.75 for XGBoost). This adds the
 paper's kind of feature, computed in the open (`finance_aml_fan.py`): per-transaction fan-in and fan-out in time windows, vertex statistics and scatter-gather, per batch of 2,048 as the paper processes them. On the same windows an XGBoost reaches F1 0.40 and this network 0.38.
 
 WHY THIS SIZE. Two hidden layers of 128 and 64, a shape the literature evaluates for tabular private inference (QUOTIENT's 2 x 124; a pyramid [h, h/2] in the November 2026 clinical benchmark, arXiv:2611.02856), and one model rather than a
@@ -52,7 +52,8 @@ SEEDS = (0, 1, 2, 3, 4)
 CLIP = 10.0
 EPOCHS, PATIENCE, BATCH, LR, WEIGHT_DECAY = 60, 8, 16_384, 3e-4, 1e-4
 FIXTURE_SEED = 2
-#: 32 per-account aggregates, 79 per-transaction window features and 3 pair features.
+#: 32 inputs of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 79 per-transaction window features and
+#: 3 pair features.
 N_FEATURES = 114
 N_FIXTURES = 16
 CDLA_SHARING_1 = "https://cdla.dev/sharing-1-0/"
@@ -187,7 +188,7 @@ def mlp_gap_note(record: dict, teacher_record: dict, reach: int) -> str:
         "the two GFP figures at a batch of 128 transactions; at the batch of 2,048 these features use, GFP + XGBoost reaches 64.77 (Blanusa et al., ICAIF 2024, Table 4). "
         "Graph models reach 68.16 for Multi-PNA+EU (Egressy et al., AAAI 2024), and Bilgi et al. (arXiv:2610.18054v2, Table 6) "
         "report 63.72 for a ReLU GNN and 64.70 in plaintext for its polynomial-activation version, the one they run under CKKS. The Graph Feature Preprocessor paper's own decomposition (Table 5) puts basic features at 19.75 and fan-in and fan-out at 56.88 to 59.71 for XGBoost. "
-        f"These {N_FEATURES} features are the 32 per-account aggregates plus 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of {BATCH_WINDOW} reaching at most {reach} minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20 or 64/19/17. "
+        f"These {N_FEATURES} features are 32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally), 3 pair features and per-transaction fan-in and fan-out, vertex statistics and scatter-gather in time windows, in batches of {BATCH_WINDOW} reaching at most {reach} minutes past the transaction, with no cycle enumeration, on a 56/14/30 temporal split rather than the papers' 60/20/20 or 64/19/17. "
         f"The comparison that means most here is with the booster on the same features: AUPRC {record['auprc']:.4f} against {record['xgboost_same_features']['auprc']:.4f}. "
         f"This project's published teacher, the same XGBoost settings with another random seed on the same {N_FEATURES} inputs, has AUPRC {float(teacher_record['auprc']):.4f}. AMLworld is synthetic by IBM's own statement.")
 
@@ -335,7 +336,7 @@ def main() -> int:
                   "(generalised distillation)" if distillation else "Trained on labels with class weights on the fit window") + f"; threshold tuned on the validation window and folded into the last bias, so argmax over the two logits is the decision. "
                  f"Fixture rows are from the held-out test window, half of them laundering by construction. Features see transactions up to the end of their batch of {BATCH_WINDOW}, at most {reach} minutes past the transaction, as the Graph Feature Preprocessor paper processes them."),
     }, indent=None, separators=(",", ":")) + "\n")
-    (out / "feature_spec.json").write_text(json.dumps({"features": features, "batch_window": BATCH_WINDOW, "batch_reach_minutes": reach, "notes": "The first 32 are the per-account aggregates of finance_aml.py, and the rest are per-transaction window features from finance_aml_fan.py, log-compressed as that file says. The graph scales them itself."}, indent=2) + "\n")
+    (out / "feature_spec.json").write_text(json.dumps({"features": features, "batch_window": BATCH_WINDOW, "batch_reach_minutes": reach, "notes": "The first 32 are finance_aml.py's: the transaction's own attributes and its accounts' features, 11 of them per-account aggregates computed causally. The rest are per-transaction window features from finance_aml_fan.py, log-compressed as that file says. The graph scales them itself."}, indent=2) + "\n")
     train.record_metrics(KEY, record)
     print(f"  {KEY}: F1 {record['minority_class_f1']} (median of seeds {record['median_of_seeds_minority_f1']}), AUPRC {record['auprc']}, booster on the same features F1 {record['xgboost_same_features']['minority_class_f1']}, {n_params} parameters, scaling {kind}", flush=True)
     print(f"done in {time.time() - started:.0f}s")

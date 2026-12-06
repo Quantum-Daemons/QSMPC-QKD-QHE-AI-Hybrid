@@ -670,5 +670,9 @@
       3.4771727412693353e-06
     ],
     "source": "the Scaler node of the published ONNX graph"
-  }
+  },
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Ruszczak, Kotowski, Evans & Nalepa, 'The OPS-SAT benchmark for detecting anomalies in satellite telemetry', Scientific Data 12, 710 (2025), doi:10.1038/s41597-025-05035-3, CC BY 4.0. Data: Ruszczak, B., Kotowski, K., Nalepa, J. & Evans, D., 'OPSSAT-AD - anomaly detection dataset for satellite telemetry', Zenodo (2024), doi:10.5281/zenodo.12588359 (version 1).",
+  "modifications": "Not data: a logistic student this project distilled from its published teacher on OPS-SAT-AD's training segments, with its inputs' standardisation statistics (the model card says how). No telemetry ships in this file."
 }

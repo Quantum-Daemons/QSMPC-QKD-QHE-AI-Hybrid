@@ -2,7 +2,7 @@
  * The fully encrypted medical student, off the page's thread (Round 86, 2026-11-19).
  *
  * The same module as on the calling thread (`clientFHESquare.ts`): its own node-seal context per parameter set, so
- * `clientFHE.ts`, which the poster cites, is not involved. node-seal 7.0.0 ships one single-threaded wasm build, so this
+ * `clientFHE.ts`, which the poster cites, is not involved. node-seal 7.1.0 ships one single-threaded wasm build, so this
  * is one worker beside the page. The images and weights arrive by structured clone, a progress message follows each
  * image, and the runs return the same way; no SharedArrayBuffer, so no cross-origin isolation is needed.
  */

@@ -129,7 +129,8 @@ def model_card(spec: registry.ModelSpec, achieved: dict | None, *, private: bool
     if spec.key in TIER_MODELS:
         # Trained on the labels and IBM's Multi-PNA+EU, not distilled from this page's teacher, and costed as a CKKS and MPC hybrid: the
         # student's paragraph below says neither.
-        body += [f"This is a **published non-linear model** the `{spec.usecase}` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs, 32 per-account features,",
+        body += [f"This is a **published non-linear model** the `{spec.usecase}` page runs under encryption: an MLP on the page's gradient-boosting teacher's 114 inputs:",
+                 "32 of the transaction's own attributes and its accounts' features (11 of them per-account aggregates computed causally),",
                  "79 per-transaction window features and 3 pair features, trained with class weights towards 0.7 times the label plus 0.3 times the probability IBM's",
                  f"Multi-PNA+EU{_teacher(achieved)} gives the transaction on the same windows (generalised distillation, Lopez-Paz et al., ICLR 2016;",
                  "the weight chosen on validation).",

@@ -38,6 +38,9 @@ sys.path.insert(0, str(REPO / "scripts" / "train"))
 
 import medical_nodule3d_student as s  # noqa: E402
 
+from qsh.models import registry  # noqa: E402
+
+KEY = "medical_fl.nodule3d_square_student"
 MODEL_DIR = REPO / "models" / "medical_lidc_nodule3d_square_student"
 WEIGHTS = MODEL_DIR / "weights.json"
 WEB = REPO / "web" / "public" / "data" / "medical" / "nodule3d_square_student.json"
@@ -163,7 +166,9 @@ def write(crops_dir: Path, work: Path) -> int:
     arm = record["arms"]["square"][str(seed)]
     p = dict(np.load(work / f"square_seed{seed}_folded.npz"))
     weights_text = json.dumps({**s.weights_json(p, offered_sets(record), int(seed), arm["platt"], arm["threshold"]),
-                               "metrics": artifact_metrics(record)}) + "\n"
+                               "metrics": artifact_metrics(record),
+                               # Round 86, batch 36: the training data's licence, link and credit and what the file is.
+                               **registry.weights_file_licence(KEY)}) + "\n"
     cubes, records = s.load_crops(crops_dir)
     rows = page_rows(cubes, records, s.read_split())
     crops = [crop_entry(cubes[i], records[i], p) for i in rows]
@@ -248,12 +253,12 @@ def write_metrics() -> int:
     from qsh.models import train
 
     payload = registry_record()
-    prev = json.loads((REPO / "models" / "metrics.json").read_text()).get("medical_fl.nodule3d_square_student") or {}
+    prev = json.loads((REPO / "models" / "metrics.json").read_text()).get(KEY) or {}
     # A pin written by a publish is kept: the record's numbers do not change the weights the pin names.
     for k in ("hf_revision",):
         if k in prev:
             payload[k] = prev[k]
-    train.record_metrics("medical_fl.nodule3d_square_student", payload)
+    train.record_metrics(KEY, payload)
     SAMPLE.write_text(json.dumps(eval_sample(json.loads(WEB.read_text())), separators=(",", ":")) + "\n")
     print(f"models/metrics.json: medical_fl.nodule3d_square_student, test AUC {payload['auc']} on {payload['n_eval']} "
           f"nodules; {SAMPLE.relative_to(REPO)}")

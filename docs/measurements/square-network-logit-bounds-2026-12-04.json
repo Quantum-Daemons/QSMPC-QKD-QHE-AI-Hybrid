@@ -1390,7 +1390,7 @@
   },
   "medical_fl.encoder_square_head": {
    "weights": "models/medical_breastmnist_encoder_square_head/weights.json",
-   "weights_sha256": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a",
+   "weights_sha256": "3c0a6689d60d661b15799f6e0d9d7ce7a0faa7a5a01b7a7d988ac6c54def2654",
    "layout": "dense, one row a slot",
    "inputs": 128,
    "hidden_units": 16,
@@ -1443,11 +1443,18 @@
     "A2": "not certified: its inputs are not clipped",
     "B": "not certified: its inputs are not clipped"
    },
-   "page_images_largest_abs_logit": 21.55504290061992
+   "page_images_largest_abs_logit": 21.55504290061992,
+   "weights_sha256_moved": [
+    {
+     "from": "b8226da83333179748fa0b2b859da4928b3ee70d689f1d55ac5127f7158fb46a",
+     "on": "2026-12-06",
+     "why": "the training data's licence, link, credit and change note added to the file (the owner's choice of 2026-12-06, after the Hub review); every other field, the weights and the input scaling among them, is unchanged, so the bound stands"
+    }
+   ]
   },
   "medical_fl.square_student": {
    "weights": "models/medical_breastmnist_square_student/weights.json",
-   "weights_sha256": "fc984ae400a09e55569d230c8c431f1ddaea487d8516facc625f1d4d270bc27b",
+   "weights_sha256": "66a5454532d4baa14ec4688c8013c0d86e8b9848357cfff176b46f3079fcafc6",
    "layout": "one image tiled over every slot; its logit fills every slot",
    "inputs": 196,
    "input_range": [
@@ -2306,11 +2313,18 @@
    "verdict": {
     "B": "every input in the box fits",
     "A2": "every input in the box fits"
-   }
+   },
+   "weights_sha256_moved": [
+    {
+     "from": "fc984ae400a09e55569d230c8c431f1ddaea487d8516facc625f1d4d270bc27b",
+     "on": "2026-12-06",
+     "why": "the training data's licence, link, credit and change note added to the file (the owner's choice of 2026-12-06, after the Hub review); every other field, the weights and the input scaling among them, is unchanged, so the bound stands"
+    }
+   ]
   },
   "medical_fl.lidc_nodule3d_square_student": {
    "weights": "models/medical_lidc_nodule3d_square_student/weights.json",
-   "weights_sha256": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f",
+   "weights_sha256": "57a5e317e0eaea973a017f294ae7e58c58c7393c5766d6054e8c0270e64a4787",
    "layout": "one crop in blocks; a rotate-and-add puts its logit in every slot",
    "inputs": 21952,
    "input_range": [
@@ -2380,7 +2394,14 @@
    "verdict": {
     "A2": "every input in the box fits",
     "B": "every input in the box fits"
-   }
+   },
+   "weights_sha256_moved": [
+    {
+     "from": "537996790f32637f15dbf1e4c5e2e96917cc57b49e61137aaf9f1b459379641f",
+     "on": "2026-12-06",
+     "why": "the training data's licence, link, credit and change note added to the file (the owner's choice of 2026-12-06, after the Hub review); every other field, the weights and the input scaling among them, is unchanged, so the bound stands"
+    }
+   ]
   }
  }
 }

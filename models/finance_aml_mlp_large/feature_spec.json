@@ -117,5 +117,5 @@
   ],
   "batch_window": 2048,
   "batch_reach_minutes": 17,
-  "notes": "The first 32 are the per-account aggregates of finance_aml.py, and the rest are per-transaction window features from finance_aml_fan.py, log-compressed as that file says. The graph scales them itself."
+  "notes": "The first 32 are finance_aml.py's: the transaction's own attributes and its accounts' features, 11 of them per-account aggregates computed causally. The rest are per-transaction window features from finance_aml_fan.py, log-compressed as that file says. The graph scales them itself."
 }

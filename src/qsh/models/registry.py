@@ -1286,7 +1286,9 @@ _SPECS: tuple[ModelSpec, ...] = (
         tier="t1_crypto",
         key="finance_aml.mlp_large",
         label="MLP on per-transaction features, under CKKS and garbled circuits",
-        architecture="MLP [114, 128, 64, 2], ReLU: the 32 per-account AMLworld features plus 79 per-transaction window features and 3 pair features, in batches of 2,048",
+        architecture="MLP [114, 128, 64, 2], ReLU: 32 AMLworld inputs of the transaction's own attributes and its accounts' features "
+                     "(11 of them per-account aggregates computed causally), 79 per-transaction window features and 3 pair features, "
+                     "in batches of 2,048",
         params=None,
         dataset=DS_AMLWORLD,
         metric=M_AML,
@@ -2161,6 +2163,62 @@ ARTIFACT_DIRS: dict[str, str] = {
     "satellite_comms.student": "models/satellite_telemanom_student",
     "telecom_ids.nidd_federated": "models/telecom_nidd_federated",
 }
+
+
+#: What each of seven published students' weights.json is, in the words a licence's change notice asks for (Round 86, batch
+#: 36; the owner's choice of 2026-12-06, after the Hub review of 2026-12-05). The large MLP's, the compact GNN's and the
+#: federated model's files carried their training data's licence, link and credit, and these seven carried none, although each
+#: travels alone, to the Hub and out of it. `weights_file_licence` draws the rest from the model's DatasetSpec, so the file
+#: and its card cannot disagree on the credit; every writer of one of these files adds it, and a test holds the shipped seven.
+WEIGHTS_FILE_NOTES: dict[str, str] = {
+    "medical_fl.student": (
+        "Not data: the weights of a CNN student this project distilled from its ResNet-18 teacher on BreastMNIST's training "
+        "images (the model card says how). No image ships in this file."),
+    "medical_fl.square_student": (
+        "Not data: the weights of a square-activation CNN student this project distilled from its ResNet-18 teacher on "
+        "BreastMNIST's training images, its batch normalisation folded into the convolution (the model card says how). No "
+        "image ships in this file."),
+    "medical_fl.encoder_square_head": (
+        "Not data: a square head's weights and the centre and scale of its 128 inputs, which this project fitted on the "
+        "latents its encoder (onnx/encoder.onnx, not in this file) gives BreastMNIST's training images. That encoder was also "
+        "fitted, without labels, on images of BUS-UCLM, BUSI_WHU, Breast Ultrasound Image (Rodrigues) and BUS-BRA, all "
+        "under CC BY 4.0 and credited in the model card. No image ships in this file."),
+    "medical_fl.nodule3d_square_student": (
+        "Not data: the weights of a square-activation 3D CNN student this project distilled from an unpublished teacher on "
+        "28 x 28 x 28 nodule crops from LIDC-IDRI's training patients, with its Platt scaling and threshold (the model card "
+        "says how). No crop ships in this file."),
+    "satellite_comms.opssat_student": (
+        "Not data: a logistic student this project distilled from its published teacher on OPS-SAT-AD's training segments, "
+        "with its inputs' standardisation statistics (the model card says how). No telemetry ships in this file."),
+    # The finance student, replaced on the page by F7b's square network on 2026-11-25 and still published (the owner's choice
+    # of 2026-12-06, the seventh file).
+    "finance_aml.student": (
+        "Not data: a logistic student this project distilled from its gradient-boosting teacher on AMLworld HI-Small's fit "
+        "window, with its inputs' standardisation statistics (the model card says how). No transaction ships in this file."),
+    "satellite_comms.student": (
+        "Not data: a linear next-step forecaster this project fitted on ESA-ADB Mission1's lightweight channels 41 to 46, with "
+        "the channels' standardisation statistics and Telemanom's thresholding settings (the model card says how). No "
+        "telemetry ships in this file."),
+}
+
+_LICENCE_URLS = {
+    "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC-BY-3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC-BY-3.0-IGO": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "CDLA-Sharing-1.0": "https://cdla.dev/sharing-1-0/",
+}
+
+
+def weights_file_licence(key: str) -> dict[str, str]:
+    """The licence fields a published student's weights.json carries: its training data's licence, link and credit, and
+    what the file is (``WEIGHTS_FILE_NOTES``). Empty for a model this does not cover, so a writer can call it for any key."""
+    if key not in WEIGHTS_FILE_NOTES:
+        return {}
+    ds = get(key).dataset
+    if not ds.attribution:
+        raise ValueError(f"{key}: its dataset carries no attribution to put in the weights file")
+    return {"licence": ds.licence, "licence_url": _LICENCE_URLS[ds.licence.split()[0]], "attribution": ds.attribution,
+            "modifications": WEIGHTS_FILE_NOTES[key]}
 
 #: Repo root, so ARTIFACT_DIRS resolves regardless of the caller's working directory.
 _REPO_ROOT = Path(__file__).resolve().parents[3]

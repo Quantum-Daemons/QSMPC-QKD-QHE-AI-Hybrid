@@ -26,7 +26,8 @@ _spec = importlib.util.spec_from_file_location("certify", ROOT / "scripts" / "ce
 certify = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(certify)
 
-#: The chains node-seal 7.0.0 builds for the two sets (read 2026-12-04 from SEAL itself), which the function must give.
+#: The chains node-seal builds for the two sets (read from SEAL itself: 7.0.0 on 2026-12-04, 7.1.0 on 2026-12-06, the same),
+#: which the function must give and the installed node-seal must build.
 NODE_SEAL_CHAINS = {
     (8192, (48, 34, 34, 34, 52)): ["281474976694273", "17179410433", "17179672577", "17179754497", "4503599627124737"],
     (16384, (60, 40, 40, 40, 60)): ["1152921504606683137", "1099507695617", "1099508121601", "1099510054913",
@@ -60,6 +61,35 @@ def test_the_chain_is_seals(record) -> None:
     # The headroom of the two sets, as the record and the guard in clientFHESquareTabular.ts use them.
     assert certify.headroom(8192, [48, 34, 34, 34, 52], 34)["headroom"] == pytest.approx(8191.578133471243, rel=1e-12)
     assert certify.headroom(16384, [60, 40, 40, 40, 60], 40)["headroom"] == pytest.approx(524282.95314403245, rel=1e-12)
+
+
+def test_the_installed_node_seal_builds_these_chains() -> None:
+    """The constants above came from node-seal itself; this asks the installed node-seal again (Round 86, batch 36).
+
+    Until batch 36 nothing here read the installed package, so an upgrade that changed SEAL's prime selection would have
+    left these chains, and every headroom computed from them, describing a library the page no longer runs.
+    """
+    import os
+    import shutil
+    import subprocess
+
+    web = Path(__file__).resolve().parents[1] / "web"
+    entry = web / "node_modules" / "node-seal" / "dist" / "index_throws.js"
+    if shutil.which("node") is None or not entry.exists():
+        msg = "node or web/node_modules/node-seal absent; run `npm ci` in web/. This is a SKIP, not a pass."
+        if os.environ.get("QSH_REQUIRE_BROWSER_GATES") == "1":
+            pytest.fail(msg)
+        pytest.skip(msg)
+    sets = [[N, list(bits)] for (N, bits) in NODE_SEAL_CHAINS]
+    script = (f"const seal = await (await import({json.dumps(entry.as_uri())})).default();"
+              f"const out = {json.dumps(sets)}.map(([N, b]) => {{ const v = seal.CoeffModulus.Create(N, Int32Array.from(b));"
+              f" return Array.from({{ length: v.size() }}, (_, i) => v.get(i).value().toString()); }});"
+              f"console.log(JSON.stringify(out));")
+    r = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr[-2000:]
+    built = json.loads(r.stdout)
+    assert built == list(NODE_SEAL_CHAINS.values()), (
+        "the installed node-seal builds other chains: recompute the headrooms and the record before trusting them")
 
 
 def test_every_dense_bound_follows_from_its_multipliers(record) -> None:

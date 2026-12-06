@@ -44,7 +44,9 @@ sys.path.insert(0, str(REPO / "scripts"))
 GRAPH_SHA256 = "d69b65320c55496001d7b6b77ed2b9c4ee6d88495ab4e1e12f967903947db8a5"
 #: The student's weights as the Hub serves them at its record's revision f172f6b8 (read 2026-11-11). The page's copy,
 #: `web/public/data/finance/student_weights.json`, is the same bytes (`build_heldout_payloads.py`).
-STUDENT_WEIGHTS_SHA256 = "dd58191c8279e7f6d36522db5545e46e1a6dda135abffb741eaba545d6a66528"
+#: Since 2026-12-06 the file carries its training data's licence, link, credit and change note (the owner's choice, after the
+#: Hub review); its weights and scaling are the bytes measured, so the digest moved and the figures stand.
+STUDENT_WEIGHTS_SHA256 = "543c0e55f2768cad2e49fe05a6b886505e3e161da76ec25b6236e9f8193c2cfb"
 
 TEACHER, STUDENT = "finance_aml.gbm", "finance_aml.student"
 

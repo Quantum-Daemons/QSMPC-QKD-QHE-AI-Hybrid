@@ -3358,5 +3358,9 @@
   "malignant",
   "normal/benign"
  ],
- "n_parameters": 3226
+ "n_parameters": 3226,
+ "licence": "CC-BY-4.0 asserted by MedMNIST; the BUSI authors publish no licence",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Yang, Shi, Wei, Liu, Zhao, Ke, Pfister & Ni, 'MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification', Scientific Data 10:41 (2023), and Yang, Shi & Ni, 'MedMNIST Classification Decathlon: A Lightweight AutoML Benchmark for Medical Image Analysis', IEEE ISBI 2021; CC BY 4.0. BreastMNIST is derived from Al-Dhabyani, Gomaa, Khaled & Fahmy, 'Dataset of breast ultrasound images', Data in Brief 28:104863 (2020).",
+ "modifications": "Not data: the weights of a CNN student this project distilled from its ResNet-18 teacher on BreastMNIST's training images (the model card says how). No image ships in this file."
 }
