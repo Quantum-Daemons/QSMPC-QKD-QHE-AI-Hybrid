@@ -102,7 +102,8 @@ industry's tool, and the full deployment adds a real MCP server
 ([the panel, its tools and the server](architecture.md#spa-shape)).
 
 The **public demo computes real encrypted inference in the browser** on the finance, medical and
-genomics pages - node-seal **CKKS** (a genuine homomorphic linear layer) + a real **Polytune
+genomics pages - node-seal **CKKS** (linear layers, and on the finance and medical pages square-activation networks
+end to end) + a real **Polytune
 garbled-circuit 2PC** for the non-linear argmax, so those FHE/MPC figures are **measured client-side,
 zero VPS compute** (the DeFi lending page computes a rule rather than a model the same way, each check's margin under
 CKKS and its sign in a garbled circuit; telecom's IDS stage does the same for one held-out row, CKKS and then the
@@ -208,10 +209,10 @@ figures.
 Finance's shipped circuit, seed 6 of twenty picked on validation, leads both comparators on minority-class F1 (0.5095
 against 0.4968 on the same inputs and 0.2628 on the circuit's products), while over the twenty seeds its test average
 precision averages 0.253 against logistic regression's 0.370. On the
-satellite card the order differs and the conclusion does not: there the circuit is ahead of logistic regression on its
-eight inputs (average precision 0.931 against 0.881 on OPS-SAT-AD, 0.864 against 0.857 on ESA-ADB) and behind the same
-estimator on the circuit's own 6,561 products (0.943 and 0.892), so a classical model with the circuit's hypothesis
-class leads there too. On the class-deciding pages, logistic regression ties medical at the
+satellite card the order differs and the conclusion does not: there the shipped circuit (seed 0) is ahead of logistic
+regression on its eight inputs on OPS-SAT-AD (average precision 0.933 against 0.881) and just behind it on ESA-ADB (0.854
+against 0.857), its five-seed means ahead on both (0.931 and 0.864), and behind the same estimator on the circuit's own
+6,561 products (0.943 and 0.892), so a classical model with the circuit's hypothesis class leads there too. On the class-deciding pages, logistic regression ties medical at the
 shipped seed (accuracy 0.9535 each, the same class on all 86 held-out rows) and leads it by 0.0186
 over five seeds, and both figures are printed side by side on the page. Two circuit widths ship for
 telecom so the effect of the register size can be read rather than assumed: the eighth wire encodes

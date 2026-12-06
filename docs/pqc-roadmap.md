@@ -4,14 +4,14 @@ This project is designed to slot into the 2026-2030 post-quantum migration. The 
 below are the recommended future tracks (PoC milestones M3/M4).
 
 ## Standards alignment (done / in progress)
-- **NIST FIPS 203 (ML-KEM)** - implemented in the hybrid KEM. yes
-- **NIST FIPS 204 (ML-DSA)** - implemented for message authentication. yes
+- **NIST FIPS 203 (ML-KEM)** - implemented in the hybrid KEM (done).
+- **NIST FIPS 204 (ML-DSA)** - implemented for message authentication (done).
 - **NIST FIPS 205 (SLH-DSA)** - add as a hash-based signature option. liboqs carries SLH-DSA since
   0.15.0, and 0.16.0, which the Docker image and the development machine both build, has it by
   default. No code here registers it. 0.16.0 also builds CROSS by default, and the advisories in its CROSS and
   SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7) are fixed only in the unreleased 0.17.0; neither
   verifier is reachable here: no code registers either algorithm, and the MCP channel verifies only with the sender's
-  own ([`development.md`](development.md), the dependency table). []
+  own algorithm ([`development.md`](development.md), the dependency table). (In progress.)
 - **NSA CNSA 2.0** - national security systems (NSS) only: NSA *"does not mandate requirements on any
   other entity outside of NSS"* (CNSA 2.0 and Quantum Computing FAQ, Ver. 2.2, October 2026). CNSSP 15
   requires CNSA 2.0 algorithms in all new NSS acquisitions from **2027-01-01**; equipment that cannot
@@ -48,7 +48,7 @@ below are the recommended future tracks (PoC milestones M3/M4).
 ## Crypto-agility (done)
 Algorithms resolve through `CryptoRegistry` at runtime - ML-KEM-768 <-> -1024, QKD <->
 PQC-only, TenSEAL <-> OpenFHE. A future PQC algorithm is a registry entry + config change,
-not a code rewrite. Add remote re-key + in-flight algorithm substitution next. []
+not a code rewrite. Add remote re-key + in-flight algorithm substitution next (in progress).
 
 ## AI-QKD (WS1) + entropy: the optimizer is built and measured; the reference architecture's real-time loop is not
 - **OptiQKD / AML-QKD** - an AI parameter optimizer (scikit-learn GBM/GP surrogate + gradient-free
@@ -59,7 +59,7 @@ not a code rewrite. Add remote re-key + in-flight algorithm substitution next. [
   entanglement protocol (`src/qsh/qkd/e91.py`) is selectable via `protocol="e91"`.
   (`src/qsh/qkd/optimize.py`; grounds the WS1 "OptiQKD" theme - OptiQKD arXiv:2603.04192v1 +
   AML-QKD arXiv:2603.04192v2, Mohamed et al. 2026, one paper in two versions: v1 reported +20-30 % and v2 revised that range down to +14-25 % median SKR via TCN+PPO, in simulation against static-heuristic baselines (BB84 +25 %, E91 +23 %, COW +14 %; these per-protocol results are the same in v1). Benchmarking against v1 would be quoting a figure the authors superseded.)
-  Opt-in per run; a simulation, not deployed QKD. yes
+  Opt-in per run; a simulation, not deployed QKD (done).
 - **QRNG** - a local **state-vector quantum-measurement** entropy source with the **SP 800-90B section
   4.4 continuous health tests** (Repetition Count, cutoff $`C = 1 + \lceil -\log_2(\alpha)/H \rceil`$, and Adaptive
   Proportion over a 1024-sample window, both at $`\alpha = 2^{-20}`$, plus the section 4.3 start-up test over
@@ -73,7 +73,7 @@ not a code rewrite. Add remote re-key + in-flight algorithm substitution next. [
   (`src/qsh/qrng/`); it **can** seed the BB84 basis/bit choices - **opt-in and off by default** (`qrng.enabled = False`), so the default run uses the original uniform-basis behaviour. A QRNG that targets
   full-entropy output would be an RBG3 construction under **NIST SP 800-90C** (final, 2025-09-25),
   which this simulated source does not claim to be. Optional real-hardware source = the **ANU QRNG**
-  API (opt-in, online). Honestly labelled: sim, not HW. yes
+  API (opt-in, online). Honestly labelled: sim, not HW (done).
 - **Hybrid PQC+QKD key combiner** - `src/qsh/pqc/transport.py` offers a config-gated Toeplitz +
   Quantum-Leftover-Hash-Lemma combiner (`hybrid_combiner_mode="its_toeplitz"`) alongside the
   default dual-PRF HKDF - the session key stays secure if EITHER the PQC or the QKD input holds. It
@@ -81,7 +81,7 @@ not a code rewrite. Add remote re-key + in-flight algorithm substitution next. [
   key combination via strong extractors), but is seeded with SHAKE-256 of its own inputs, so the
   paper's leakage-resilience property, which needs an independent seed, does not hold: as
   implemented it is computational, not information-theoretic, and the demo's QKD input is a fixed
-  constant. yes
+  constant (done).
 
 ## Reference implementations (licences and last commits read 2026-11-08; three have no licence)
 Projects that could deepen each workstream. None is a dependency here except OpenFHE, in WS4's row, which the FHE
@@ -123,8 +123,8 @@ repository with no licence file grants no right to copy or reuse it, so those en
 ## Timeline anchors
 
 **Scope of this list, stated because it is a limit rather than a judgement.** Every instrument below is
-a **US** one, apart from the Japanese, EU, UK, Canadian and G7 entries and the 2029 entry, which is two companies' targets. The EU entry was read in its primary
-document on 2026-08-15; `references/REFERENCES.md` records the two ways an earlier lead overstated it.
+a **US** one, apart from the Japanese, EU, UK, Canadian, Australian, Singaporean and G7 entries and the 2029 entry, which is two companies' targets. The EU roadmap's entry was read in its primary
+document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal since); `references/REFERENCES.md` records the two ways an earlier lead overstated it.
 
 - **2026-12-31 / 2030-12-31 / 2035-12-31** - **EU: the NIS Cooperation Group PQC transition
   milestones.** *A Coordinated Implementation Roadmap for the Transition to Post-Quantum
@@ -176,7 +176,7 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
   assess. The draft deprecated only 112-bit strength after 2030; the final also deprecates RSA-3072
   and P-256 after 2030. This replaces SP 800-57's projected disallowance of 112-bit public-key schemes
   on 2031-01-01, and it does not alter the earlier EO 14412 and OMB M-26-15 deadlines for federal
-  high value assets and high impact systems (below). Plan field validation by 2027 Q1.
+  high value assets and high impact systems (below).
 - **2030-12-31 / 2031-12-31** - **EO 14412**, *Securing the Nation Against Advanced Cryptographic Attacks*
   (signed 2026-06-22, 91 FR 38483): PQC key establishment on high-value assets and high impact systems by
   2030-12-31 and digital signatures by 2031-12-31 (section 4(b)). For contractors, section 6(c) directs
@@ -195,16 +195,15 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
   **There were TWO quantum executive orders published that day, and this roadmap cited one.** The other
   is *"Ushering in the Next Frontier of Quantum Innovation"*, Executive Order **14413** (signed 2026-06-22), Federal Register document **2026-12910**,
   **91 FR 38487**, published **2026-06-25** (EO 14412 is document 2026-12909 at 91 FR 38483). Recorded
-  because a migration roadmap that cites one of two same-day quantum EOs looks like it missed one. Only
-  its **title, document number, FR citation and date are verified** (Federal Register API, Round 32,
-  re-stated here 2026-08-12); its text was then read at the primary source (`deliverable-verification.md`, the
+  because a migration roadmap that cites one of two same-day quantum EOs looks like it missed one. Its
+  **title, document number, FR citation and date** were verified through the Federal Register API (Round 32,
+  re-stated here 2026-08-12), and its text was then read at the primary source (`deliverable-verification.md`, the
   entry "The second same-day quantum Executive Order"): it is not a cryptographic-migration instrument, its section 4(f) directs
   an intelligence assessment that names the migration, and it imposes no obligation on any system. So **it contributes no deadline
   to this list** and nothing below rests on it. Its section 3(a) directs a National Quantum Strategy update within 180 days, about
   2026-12-19: re-check then. EO 14412 remains the binding cryptographic instrument.
 - **2026-10-22 / phased to 2035** - **OMB Memorandum M-26-15**, *Execution of the Migration to
-  Post-Quantum Cryptography* (2026-06-24), which is how EO 14412 is actually executed and is newer than
-  everything else in this list. Agency PQC Migration Plans were due to OMB and ONCD **within 120 days**
+  Post-Quantum Cryptography* (2026-06-24), which is how EO 14412 is actually executed. Agency PQC Migration Plans were due to OMB and ONCD **within 120 days**
   of issuance, so about **2026-10-22** (now passed), and Action One is to mitigate as much quantum risk as feasible
   by **2030-12-31**. Five phases: **1** 2026-2027 strategy and discovery, **2** 2027-2028 pilots, **3**
   2028-2030 prioritised migration and key establishment, **4** 2031 signature migration, **5** 2035
@@ -219,9 +218,9 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
     document"**. IR 8547 stayed an initial public draft until NIST published the final on
     2026-10-27 (doi:10.6028/NIST.IR.8547), so the memorandum now points at a final document, and the
     2030 and 2035 dates above cite it.
-- **2035** - Japan's National Cybersecurity Office [interim report](https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf)
-  (2025-11-20) presents **2035** as the target for migrating government agencies' systems, with a roadmap to be
-  drawn up in FY2026. The [Cabinet Secretariat page](https://www.cas.go.jp/jp/seisaku/pqc/index.html) listed no
+- **2035** - Japan: the inter-ministerial liaison council on PQC's [interim summary](https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf)
+  (November 2025) says Japan could also aim at **2035** for its migration to PQC, with a roadmap still being drawn up
+  (read in a browser on 2026-12-03, as the regulatory clock's row). The [Cabinet Secretariat page](https://www.cas.go.jp/jp/seisaku/pqc/index.html) listed no
   roadmap as of 2026-11-03.
 
 - **2028 / 2031 / 2035** - **UK: the NCSC's [migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)**
@@ -250,9 +249,8 @@ document on 2026-08-15; `references/REFERENCES.md` records the two ways an earli
   *Immediate Actions to Push Toward Post-Quantum* (December 2026, version 1.0), advises national security system
   owners, operators and vendors to accelerate the transition with six actions, from an inventory of where
   cryptography is used to containing what cannot yet be remediated, in line with EO 14412. Advice; it binds no one.
-
 - **2026-11-25** - **EU: [COM(2026) 965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM:2026:965:FIN)**, the
-  Commission's proposal for a Quantum Act (procedure 2026/0365(COD)). Its Art. 21 would have NIS2 public-administration
+  Commission's proposal for a Quantum Act (procedure 2026/0365/COD). Its Art. 21 would have NIS2 public-administration
   entities award contracts, in procurements from six months after the act enters into force, only for products and
   services that support post-quantum cryptography and crypto-agility, with technical requirements set by implementing
   acts that take account of the ECCG's Agreed Cryptographic Mechanisms. A proposal binds no one. Read 2026-12-06.
@@ -357,8 +355,9 @@ pointer and the dates.
   Regulation (EU) 2026/1744), whichever is lower.
 - The JSON download owes signed metadata under the Code's Sub-measure 1.1.1 and has carried it since
   Round 86. What would reopen Art. 50(2): the panel exceeding 200 tokens, a second file format, or a
-  usable C2PA binding for the panel's output (Specification 2.5, October 2026; c2pa-rs 0.91.0 handles
-  plain text behind an unstable feature that c2patool 0.29.0 leaves off; no conforming product validates it).
+  usable C2PA binding for the panel's output (Specification 2.5, October 2026; c2pa-rs 0.91.0 added a
+  plain-text handler, which c2pa 0.92.0, the SDK c2patool 0.29.0 is built on, keeps behind the `unstable_plain_text`
+  feature that c2patool leaves off; no conforming product validates it).
 
 ## Hybrid acceptance: the failure mode this design avoids, and where it would bite (added 2026-08-13)
 

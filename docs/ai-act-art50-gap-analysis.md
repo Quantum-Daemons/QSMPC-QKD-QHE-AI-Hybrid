@@ -23,9 +23,9 @@ One AI system is in scope: the Agentic AI panel, which runs a small language mod
 visitor's browser** (Transformers.js or WebLLM), displays short free-form text, and offers that text
 in a JSON download.
 
-## Article 50(1) - interaction disclosure: MET
+## Article 50(1) - interaction disclosure: in place
 
-Implemented since Round 21, shown unconditionally rather than behind a disclosure toggle, because
+Implemented since Round 21 (2026-08-06 to 08-08), shown unconditionally rather than behind a disclosure toggle, because
 the requirement is that the information reach the person, not that it be available to them.
 Measured contrast ratio 12.42:1, above the 4.5:1 that WCAG 2.2 SC 1.4.3 (level AA) requires for normal text.
 

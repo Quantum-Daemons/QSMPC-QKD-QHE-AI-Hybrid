@@ -109,8 +109,8 @@ those values.
 
 **That obfuscation has since been broken.** Kim and Lee, *Shuffling is Not Enough: Breaking
 Permutation-Based Model Confidentiality in Hybrid FHE Inference* (IACR eprint 2026/1527, ESORICS
-2026), recover a permutation-invariant summary of a linear layer exactly, needing `d+1` queries for a
-layer with `d` inputs - 5,712 queries for every linear layer of a ResNet-20 - and achieve perfect
+2026), recover a permutation-invariant summary of a linear layer exactly, needing $`d + 1`$ queries for a
+layer with $`d`$ inputs - 5,712 queries for every linear layer of a ResNet-20 - and achieve perfect
 model distinguishability. Shuffling plus noise, defended by an appeal to shuffle-model differential
 privacy, does not hold.
 

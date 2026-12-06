@@ -83,7 +83,7 @@ fall short:
 
 | vertical | T2 model | data | measured | published baseline |
 |---|---|---|---|---|
-| **finance** | XGBoost over this project's own graph features: 32 causal per-account aggregates, 79 per-transaction fan-in, fan-out, vertex-statistic and scatter-gather features in the Graph Feature Preprocessor's style, and 3 pair counts (IBM's preprocessor itself is not used) | IBM **AMLworld HI-Small**, 5,078,345 transactions, 1 laundering in 981 (CDLA-Sharing-1.0) | minority-class F1 **0.6161**, AUPRC **0.6428** vs a 0.0015 prevalence baseline (the test window's positive rate; the corpus's is 1 in 981) | 0.6323, GFP + XGBoost (NeurIPS 2023 D&B), on another split - see the note below |
+| **finance** | XGBoost over this project's own graph features: 32 base inputs (the transaction's own attributes, 11 per-account aggregates computed causally, and structural features and the payment format's risk fitted on the training window), 79 per-transaction fan-in, fan-out, vertex-statistic and scatter-gather features in the Graph Feature Preprocessor's style, and 3 pair counts (IBM's preprocessor itself is not used) | IBM **AMLworld HI-Small**, 5,078,345 transactions, 1 laundering in 981 (CDLA-Sharing-1.0) | minority-class F1 **0.6161**, AUPRC **0.6428** vs a 0.0015 prevalence baseline (the test window's positive rate; the corpus's is 1 in 981) | 0.6323, GFP + XGBoost (NeurIPS 2023 D&B), on another split - see the note below |
 | **medical** | **ResNet-18** trained from random initialisation (no ImageNet weights, so no ImageNet terms attach) | MedMNIST v2 **BreastMNIST** (CC BY 4.0 **asserted by MedMNIST**; the BUSI authors **publish no licence** - see [DATA_LICENSES.md](../DATA_LICENSES.md)) | AUC **0.9147** from one run (DeLong 95% 0.858 to 0.971); seven seeds of the shipped configuration average $`0.8761 \pm 0.0218`$ (the 0.8905 quoted until 2026-11-22 was the ImageNet-pretrained variant's six-seed mean) | 0.901 (Yang et al., Scientific Data 10:41, 2023), the mean of at least three trials, so the comparable figure is the seven-seed mean, below it |
 | **genomics** | published **PRS** effect-weight vector - not a neural network | PGS Catalog **PGS000783** (Kachuri et al. 2020, CC BY 3.0 IGO; PGS000072's variants re-weighted by $`\beta / \mathrm{SE}`$; 158 of its 162 variants scored) over **2,504 real 1000 Genomes samples** | ancestry portability, below | AUROC 0.626 - *external citation, not measurable here: a reference panel carries no phenotype. Fitted WITH covariates a dot product does not have (age, genotyping array, PCs 1-15) and at 5 years, so it is a citation and not a target; 0.637 with the risk factors as well* |
 | **satellite** | **Telemanom** 2xLSTM(80), seq 250, a 10-step forecast served by its first step, non-parametric dynamic threshold + pruning, by ESA-ADB's Telemanom-ESA recipe | **ESA-ADB Mission1** lightweight channels 41-46, multi-year real telemetry (CC-BY-3.0-IGO) | corrected event-wise F0.5 **0.950** over **29 anomalies** (tp=23 fp=0 fn=6); 0.968 with ESA-ADB's label-reading preparation and the paper's floor | 0.968 (ESA-ADB Supp. Table 9, anomalies only) |
@@ -104,7 +104,7 @@ rules out the decision threshold and accounts unseen in training.
 
 Round 86 implemented it without `snapml`: 79 per-transaction fan-in, fan-out, vertex-statistic and
 scatter-gather features in the preprocessor's style, computed in batches of 2,048 and at most 17
-minutes past the transaction, and 3 pair counts, beside the 32 aggregates. The same XGBoost then
+minutes past the transaction, and 3 pair counts, beside the 32 base inputs. The same XGBoost then
 scores **0.6161** (AUPRC 0.6428) on this project's split, 56/14/30 by time. The published 0.6323 is
 measured on the paper's 60/20/20 split with the preprocessor updated over the test window, and at a
 batch size of 128; at the 2,048 these features use, the GFP paper reports $`64.77 \pm 0.47`$
@@ -384,7 +384,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   owner chose to plan a replacement as research rather than retrain now. The facts the plan starts from:
   - `finance_aml.student` (115 parameters, on the teacher's 114 inputs since Round 86) scores
     minority-class F1 0.3088 against its teacher's 0.6161 over the same test window; on the 32
-    aggregates it was 0.0614 against 0.1519. A quadratic feature map costs no multiplicative depth,
+    inputs it was 0.0614 against 0.1519. A quadratic feature map costs no multiplicative depth,
     only slots, and it pays on OPS-SAT, whose 210-parameter student tracks its teacher (AUC-PR
     0.968055 against 0.968107); on finance it was measured and rejected, raising fidelity and lowering
     F1 (the trainer's `--student-degree` help records 0.0185 to 0.0115, on an earlier student). On 114
@@ -413,12 +413,12 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
 
 - **The orchestration now runs the published models; before Round 21 it never had.** The pipeline
   truncated its features to 8 and called `inferLogits`, which builds a `[1,8]` tensor. No published
-  model takes `[1,8]` - they take `[1,32]`, `[1,1,28,28]`, `[1,250,6]`, `[1,19]`, `[1,7]` - so the
+  model took `[1,8]` - in Round 21 they took `[1,32]`, `[1,1,28,28]`, `[1,250,6]`, `[1,19]`, `[1,7]` - so the
   ONNX tier failed on every use case, every run silently dropped to the bundled 8-feature linear
   model, and the badge above it read MEASURED. The Models panel forty lines below advertised a
   ResNet-18 the page never ran. `runPublishedModel()` is now shared by the panel and the pipeline,
   and a **Published model** selector picks which one on the four use cases that publish several.
-  Measured in-browser: `finance_aml.gbm` 1.4 ms `1x32`, `medical_fl.resnet18` 4.7 ms `1x1x28x28`,
+  Measured in-browser in Round 21 (the booster has taken `1x114` since Round 86): `finance_aml.gbm` 1.4 ms `1x32`, `medical_fl.resnet18` 4.7 ms `1x1x28x28`,
   `telecom_ids.qml` 5.9 ms `1x7` (its published ONNX graph is a random forest, not the quantum
   models its name suggests: [telecom](#telecom-the-classical-forest-wins)), `satellite_comms.telemanom`
   9.6 ms `1x250x6`.
@@ -457,8 +457,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   encrypted evaluation. Samples ship model-ready with `preprocessing: []`, because
   the browser's `applyPreprocessing` is per-scalar and cannot apply a 114-length mean/scale vector or
   an area resize. Reproduced before publishing: medical accuracy 0.769231, OPS-SAT rare-class F1
-  0.904348, finance rare-class F1 0.614815 on its shipped rows (0.313187 for the student on 32
-  aggregates that it replaced in Round 86), and telecom macro F1 0.988329, published on 2026-11-13 with a
+  0.904348, finance rare-class F1 0.614815 on its shipped rows (0.313187 for the student on the 32
+  inputs that it replaced in Round 86), and telecom macro F1 0.988329, published on 2026-11-13 with a
   graph built from its weights file (`qsh.models.linear_onnx`). `satellite_comms.student` is
   scored on event-wise F0.5, which is defined over contiguous runs of a timeline and cannot be computed from
   independent rows, so its sample is a stretch of the timeline, scored by events, with every row run under CKKS.
@@ -536,7 +536,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   Multi-PNA+EU at 68.16 (AAAI 2024) and, in MEGA's published table (TMLR 08/2026, arXiv:2412.00241v3, Table 16), MEGA-PNA at 74.01 and Multi-FraudGT at 75.81, and, in TCEE's (ACM ICAIF '26, arXiv:2610.29667v1,
   Table 2) on its own 64/19/17 split with frozen Chronos-2 embeddings, 77.88, the ceiling from 2026-11-29 until 2026-12-04, when the owner chose ExSTraQt's 78.90 under GFP's split
   (arXiv:2604.02899v1, a preprint, features computed offline); and the
-  gradient-boosting model shipped here, without IBM's preprocessor, scored 15.19 on the 32 aggregates (61.61 on the
+  gradient-boosting model shipped here, without IBM's preprocessor, scored 15.19 on the 32 inputs (61.61 on the
   114 inputs since Round 86). The decision rested on the operating point: message passing needs each account's graph
   neighbourhood at scoring time, which the browser tier did not hold. Round 86 changed both: `finance_aml.gnn` is
   IBM's official Multi-PNA+EU trained here on this project's windows (`finance_aml.gnn_causal` the same under the
@@ -941,7 +941,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   revision on first run and are browser-cached after, so they cost the demo host nothing. The engines' runtime files do
   come from the demo host: ONNX Runtime's wasm, and the WebLLM model libraries, built from the Apache-2.0 MLC-LLM source
   (`web/public/webllm/`, `scripts/build_webllm_libs.sh`). A run contacts the demo and Hugging Face, and no third
-  host: the deploy's Content-Security-Policy (`docker/env/Caddyfile`) allows `connect-src` to those alone. WebLLM needs WebGPU; without it WebLLM is
+  host: the deploy's Content-Security-Policy (`docker/env/Caddyfile.client-only`, the file the demo image installs) allows `connect-src` to those alone. WebLLM needs WebGPU; without it WebLLM is
   disabled, Transformers.js runs on WASM as it does by default, and the quantum-safe MCP envelope still
   runs. The in-browser models
   illustrate the agentic-AI + MCP flow; they are not the production inference path.
@@ -952,9 +952,10 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   `-p qsh-demo`, or the container comes up on no network and every request 502s while `docker ps`
   reports it **Up**: [the deployment runbook](deployment.md#demo-tier-behind-a-reverse-proxy-that-already-owns-80-and-443).
 
-- **Demo vs full** - the public demo is **client-only** (zero `/api` compute) and ships **no backend
-  image at all**: `docker/docker-compose.demo.yml` has no `api` service, and `/api/*` and `/metrics`
-  return 404. Its FHE/MPC is **genuinely real and measured in the browser**: **node-seal CKKS**
+- **Demo vs full** - the public demo is **client-only** (zero `/api` compute) and ships **no API backend**: `docker/docker-compose.demo.yml` has no `api` service, and `/api/*` and `/metrics`
+  return 404 (the optional overlay `docker/docker-compose.eu-usage.yml` adds a collector that receives the web
+  container's access-log entries over UDP, counts the Agentic AI panel's fetches by day and country, keeps no address,
+  and serves nothing). Its FHE/MPC is **genuinely real and measured in the browser**: **node-seal CKKS**
   (a homomorphic linear layer with about $`10^{-9}`$ error, and on finance since F7b the square network end to end,
   at most $`4.2 \times 10^{-6}`$ under parameter set A2) + a real **Polytune garbled-circuit 2PC** for the
   non-linear argmax, both parties loopback in one tab (zero VPS). In-browser federated learning runs
@@ -1041,8 +1042,7 @@ Recorded on 2026-11-13 at the owner's choice; each was proposed in a plan and le
 | A provenance chip on every number, C2PA-style L1 to L3 with a `LITERATURE` chip (plan 19) | Not adopted per number: results carry the provenance badge and each stage its stage badge, and that table gives every literature figure its source in a column of its own. | A page where, after that table, a reader still cannot tell a measured figure from a cited one. |
 | Quantum random forest and the VAE filter (plans 1 and 11) | Not built: the owner's rule for quantum ML on the finance and medical pages is to introduce nothing whose value has not been shown, and none has been shown here. | A published result on one of these corpora above its classical baseline at a matching protocol. |
 | One-vs-rest QCNN readouts (plan 32) | Not needed: the native readout predicts all eight telecom classes, macro F1 0.968 against 0.976 for logistic regression on the same split (`models/qcnn_telecom_q7`). | A native readout that misses a class. |
-| XGBoost 3.4.0 for its GPU SHAP fix on SM120 (plan 27) | Unreachable here: no source file calls TreeSHAP or `pred_contribs`, and the page's attributions are exact linear SHAP over the distilled students, or on finance since F7b the exact
-quadratic Shapley values of its square network, so the fix cannot change a figure. The lock pins 3.4.1 while the development environment runs 3.3.0, and the GBM's card does not state which trained it: an open record item. | A tree-SHAP view of the GBM. |
+| XGBoost 3.4.0 for its GPU SHAP fix on SM120 (plan 27) | Unreachable here: no source file calls TreeSHAP or `pred_contribs`, and the page's attributions are exact linear SHAP over the distilled students, or on finance since F7b the exact quadratic Shapley values of its square network, so the fix cannot change a figure. The lock pins 3.4.1 while the development environment runs 3.3.0, and the GBM's card does not state which trained it: an open record item. | A tree-SHAP view of the GBM. |
 | LightGBM and CatBoost on the GPU (plan 27) | Neither is a dependency, so the private checklist's claims about their GPU builds were removed rather than re-verified. The finance card's GFP + LightGBM figure, 62.86, is a published one (Altman et al., NeurIPS 2023, Table 2) and stays. | Either package becoming a dependency. |
 
 Two items listed as open in the same plans have since been built: a PSI among three to five banks under MPC on the
