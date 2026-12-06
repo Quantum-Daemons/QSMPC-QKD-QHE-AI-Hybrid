@@ -15,7 +15,8 @@ advantage.
 
 ## Data and split
 
-ESA Anomalies Dataset, Mission1 (Kotowski et al., ESA-ADB; Zenodo 12528696, CC BY 3.0 IGO), channels 41 to 46, on the
+ESA Anomalies Dataset, Mission1 (Kotowski et al., ESA-ADB, DMLR 2026; data: De Canio, Kotowski and Haskamp,
+Zenodo 12528696, CC BY 3.0 IGO), channels 41 to 46, on the
 shipped Telemanom student's grid (ESA-ADB's zero-order hold at 30 s, a z-score per channel from the unlabelled training
 rows before 2006-10-01), cut into non-overlapping 64-step windows (32 minutes); a window is positive when an Anomaly
 interval overlaps it (not rare nominal events or communication gaps). Eight features a window: each channel's standard

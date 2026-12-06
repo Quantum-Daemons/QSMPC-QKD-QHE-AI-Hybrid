@@ -28,6 +28,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "scripts" / "train"))
 
+from qsh.models.registry import DS_ESA_ADB  # noqa: E402  (the credit ESA-ADB asks for, DMLR paper and Zenodo creators)
+
 OUT = REPO / "web" / "public" / "data" / "satellite"
 SCORES = REPO / "docs" / "measurements" / "satellite-qcnn-2026-11-24.json"
 CKKS = REPO / "docs" / "measurements" / "satellite-qcnn-tree-ckks-2026-11-24.json"
@@ -41,8 +43,7 @@ CORPORA = {
                                "modifications": "eight of nineteen features, the test partition only"}},
     "esa": {"usecase": "satellite_esa", "rows": 8192, "title": "ESA-ADB Mission1",
             "rows_about": "the first 8,192 test windows from 2007-01-01 (one CKKS block)",
-            "attribution": {"dataset": "ESA Anomalies Dataset, Mission1", "citation": "Kotowski et al., European Space "
-                            "Agency Benchmark for Anomaly Detection in Satellite Telemetry (ESA-ADB); dataset Zenodo 12528696",
+            "attribution": {"dataset": "ESA Anomalies Dataset, Mission1", "citation": DS_ESA_ADB.attribution,
                             "licence": "CC-BY-3.0-IGO", "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
                             "modifications": "channels 41 to 46 on a 30 s grid, z-scored, cut into 64-step windows, "
                                              "eight statistics a window (scripts/data/esa_qcnn_windows.py)"}},
