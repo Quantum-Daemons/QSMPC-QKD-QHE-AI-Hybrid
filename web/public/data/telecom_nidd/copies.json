@@ -1,0 +1,39 @@
+{
+ "_about": "C9 on the telecom page (Round 86, batch 37): the 5G-NIDD test flows of protocol P2 that repeat a training flow exactly, inputs and label, and the square network's and the linear student's figures without them, as pre-registered. Written by scripts/export_telecom_nidd_copies.py from the record.",
+ "record": "docs/measurements/telecom-nidd-copies-2026-12-06.json",
+ "preregistration": "references/telecom-nidd-copies-preregistration.md",
+ "date": "2026-12-06",
+ "definition": "a copy is a fit flow with the same 30 inputs (F30) and the same label",
+ "test_flows": 140174,
+ "with_copy": 95824,
+ "share": 0.683608,
+ "copy_free_flows": 44350,
+ "nearly_every_flow_a_copy": [
+  "SYNScan",
+  "TCPConnectScan",
+  "UDPFlood",
+  "UDPScan"
+ ],
+ "square_all_flamby": 0.990893,
+ "square_copy_free_flamby": 0.933024,
+ "square_copy_free_interval": [
+  0.899984,
+  0.958057
+ ],
+ "control_copy_free_flamby": 0.842742,
+ "too_small_to_read": {
+  "SYNScan": 20,
+  "TCPConnectScan": 8
+ },
+ "criteria": {
+  "1_holds": false,
+  "2_same_reading": true
+ },
+ "attribution": {
+  "dataset": "5G-NIDD",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Y. Siriwardhana et al., 'Descriptor: 5G Wireless Network Intrusion Detection Dataset (5G-NIDD)', in IEEE Data Descriptions, doi:10.1109/IEEEDATA.2025.3592888. Dataset: doi:10.23729/e80ac9df-d9fb-47e7-8d0d-01384a415361, CC BY 4.0.",
+  "download": "https://doi.org/10.23729/e80ac9df-d9fb-47e7-8d0d-01384a415361"
+ }
+}

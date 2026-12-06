@@ -86,3 +86,35 @@ def test_the_preregistration_fixes_the_same_margins() -> None:
     assert "copy-free macro-F1 is at least 0.90" in text
     assert "at least the linear student's plus 0.010" in text
     assert "support is below 30" in text
+
+
+PAGE_FILE = REPO / "web" / "public" / "data" / "telecom_nidd" / "copies.json"
+NOTE = REPO / "web" / "src" / "components" / "NiddSquareNote.tsx"
+COMPUTE = REPO / "web" / "src" / "lib" / "clientCompute.ts"
+
+
+def test_the_page_file_is_what_the_record_gives() -> None:
+    """Criterion 1 failed, so on the owner's choice of 2026-12-06 the page shows the copy-free figure; its file is the
+    exporter's output from the record, byte for byte."""
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, str(REPO / "scripts" / "export_telecom_nidd_copies.py"), "--check"],
+                       cwd=REPO, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    page, rec = json.loads(PAGE_FILE.read_text()), _record()
+    assert page["record"] == str(RECORD.relative_to(REPO))
+    assert page["share"] == rec["definitions"]["A_fit"]["share"]
+    assert page["criteria"] == {"1_holds": rec["criteria"]["1_holds"], "2_same_reading": rec["criteria"]["2_same_reading"]}
+
+
+def test_the_note_reads_every_figure_from_the_file() -> None:
+    note = NOTE.read_text()
+    for field in ("c.share", "c.with_copy", "c.test_flows", "c.nearly_every_flow_a_copy", "c.copy_free_flows",
+                  "c.square_copy_free_flamby", "c.square_copy_free_interval[0]", "c.square_copy_free_interval[1]",
+                  "c.square_all_flamby", "c.control_copy_free_flamby", "c.too_small_to_read", "c.record"):
+        assert field in note, field
+    # No figure of the record is typed into the note by hand.
+    for typed in ("68.4", "0.9330", "0.8427", "95,824", "44,350"):
+        assert typed not in note, typed
+    compute = COMPUTE.read_text()
+    assert "loadTelecomCopies()" in compute and "copies };" in compute
