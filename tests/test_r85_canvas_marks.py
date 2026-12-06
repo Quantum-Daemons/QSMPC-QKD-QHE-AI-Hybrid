@@ -12,8 +12,11 @@ legend and a readout that still reads the point under the pointer.
 WHAT IS ASSERTED
 
 - In those three charts every `<Scatter>` is legend-only (`NO_POINTS`) or the two-point domain
-  carrier (`corners(...)`), and the points reach a `<Customized component={<CanvasMarks .../>}>`, so
-  no chart in the file hands recharts thousands of points again.
+  carrier (`corners(...)`), and the points reach a `<CanvasMarks .../>`, so no chart in the file hands
+  recharts thousands of points again. Under recharts 2 the layer was a `<Customized component={...}>`
+  that received the chart's state as props; recharts 3 no longer passes it, so since Round 86's batch
+  38 the layer is a direct child of the chart that reads the scales through hooks
+  (`tests/test_r86_recharts3_migration.py`), and no chart wraps it in `<Customized>`.
 - `drawSymbol` traces each of the five shapes exactly as d3-shape's `symbol` does at recharts'
   default area of 64 px^2, so a cross is still a cross of the same size.
 - `corners` returns the extremes of every series, and nothing for no points: an automatic domain is a
@@ -93,7 +96,8 @@ def _scatter_tags(body: str) -> list[str]:
 @pytest.mark.parametrize("name", CANVAS_CHARTS)
 def test_the_chart_hands_its_points_to_the_canvas_and_not_to_recharts(name: str) -> None:
     body = _chart_body(name)
-    assert "<Customized component={<CanvasMarks" in body, f"{name} draws no CanvasMarks"
+    assert "<CanvasMarks" in body, f"{name} draws no CanvasMarks"
+    assert "<Customized" not in body, f"{name} wraps a layer in <Customized>, which recharts 3 no longer hands state"
     tags = _scatter_tags(body)
     assert tags, f"{name} has no <Scatter> left to key its legend"
     heavy = [t[:80] for t in tags if "data={NO_POINTS}" not in t and "data={corners(" not in t]
