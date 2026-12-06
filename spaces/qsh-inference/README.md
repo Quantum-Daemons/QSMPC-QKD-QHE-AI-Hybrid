@@ -34,7 +34,8 @@ rather than weight tensors. This Space is the third tier: models too large for e
 Metrics are what the project measured, shown with the published baseline - including where the
 measurement falls short of it. The finance model reaches minority-class F1 0.616056 against a
 published 0.6323 for GFP + XGBoost, which is measured on another split; the model card says how the two protocols differ.
-Until Round 86 it read 0.151948, on 32 per-account aggregates alone, where the published baseline's
+Until Round 86 it read 0.151948, on its first 32 inputs alone (8 transaction attributes, 11 per-account aggregates
+and 13 structural features), where the published baseline's
 Graph Feature Preprocessor computes per-transaction subgraph patterns; the per-transaction features it reads now close most of that gap.
 
 This read 0.081 until Round 49, in BOTH this file and `app.py` - a pre-improvement figure left behind
