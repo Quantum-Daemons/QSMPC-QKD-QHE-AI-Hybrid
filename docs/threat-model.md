@@ -766,9 +766,13 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
 ## What a result's provenance badge says
 
 Every result carries a `ProvenanceBadge` (`web/src/components/ProvenanceBadge.tsx`) with one of
-exactly **four** states - `MEASURED (local WebGPU)`, `MEASURED (local WASM)`, `MEASURED (plain JS)`
-and `SIMULATED` - together with the runtime evidence for that claim (`adapter.info`,
+exactly **five** states - `MEASURED (local WebGPU)`, `MEASURED (WebGPU, partly)`, `MEASURED (local WASM)`,
+`MEASURED (plain JS)` and `SIMULATED` - together with the runtime evidence for that claim (`adapter.info`,
 `crossOriginIsolated`, `ort.env.wasm.numThreads`, bytes transferred against bytes served from cache).
+`MEASURED (WebGPU, partly)` (Round 86, batch 39) is set only from ONNX Runtime's own placement log, read
+when a WebGPU session is created: it names how many nodes of the optimised graph ran on WebGPU and which
+operators ORT put on its WASM CPU provider, compute operators apart from shape operators. A WebGPU session
+on which ORT placed no node on WebGPU is reported as WASM with WebGPU requested.
 A result labelled `MEASURED` that produced no compute or network activity is treated as a defect.
 `MEASURED (plain JS)` exists for the bundled distilled model, a hand-written loop over plain JS
 numbers with no wasm module and no GPU, which reported `measured-wasm` until that state was added

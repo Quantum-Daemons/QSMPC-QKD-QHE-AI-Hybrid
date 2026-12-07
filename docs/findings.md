@@ -935,9 +935,13 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   backend is never "webgpu" on a machine with no usable adapter. **It does not mean every node ran on
   the GPU**, and the sentence before this one is why: ORT assigns nodes to execution providers in
   preference order and falls back per node, so a graph can run partly on WebGPU and partly on the
-  WASM floor while the badge shows a single state. Which nodes fell back is **not measured here** -
-  closing that needs `startProfiling()`/`endProfiling()` or ORT's "kernel not found in registries"
-  log, and the badge's two states cannot express a partial answer. Model weights come from Hugging Face at a pinned
+  WASM floor. Since Round 86 (batch 39) that is **measured per session**: a WebGPU session is created
+  with ORT's placement log on and the log collected, not printed, and the badge has a third backend state,
+  `MEASURED (WebGPU, partly)`, that names the operators ORT put on its CPU provider. Measured on 2026-12-07
+  (ORT 1.31.1, an NVIDIA Blackwell adapter): the int8 ResNet-18 runs 119 of its 159 optimised nodes on
+  WebGPU and all 20 ConvInteger on the CPU provider; the Telemanom forecaster 17 of 34; the GNNs 306 of 340
+  (on the CPU provider mostly shape operators, with 2 Split and 1 Transpose); the fp32 image classifiers one
+  Concat each on the CPU provider; the tree and linear graphs need `ai.onnx.ml` and take WASM as above. Model weights come from Hugging Face at a pinned
   revision on first run and are browser-cached after, so they cost the demo host nothing. The engines' runtime files do
   come from the demo host: ONNX Runtime's wasm, and the WebLLM model libraries, built from the Apache-2.0 MLC-LLM source
   (`web/public/webllm/`, `scripts/build_webllm_libs.sh`). A run contacts the demo and Hugging Face, and no third
@@ -972,7 +976,7 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   and the record is in `docs/deliverable-verification.md`: the public demo is zero-server by design,
   so a remote provenance contradicts the architecture rather than extending it. The Space itself
   returns **HTTP 401** (re-checked 2026-11-22) and the org Space listing is empty, so `ProvenanceBadge`
-  declares no remote state ([its four states](threat-model.md#what-a-results-provenance-badge-says)).
+  declares no remote state ([its five states](threat-model.md#what-a-results-provenance-badge-says)).
   **Reopening condition:** wire it only if the
   demo acquires a workload that genuinely cannot run client-side, and re-add the badge state in the
   same commit that first sets it, never before.

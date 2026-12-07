@@ -2,9 +2,10 @@
 //
 // This project mixes real cryptography with simulated physics and, in places, with cost models.
 // That mixture is defensible only if a reader can tell, per result, which one they are looking at.
-// The badge has exactly four states and every one of them carries its evidence:
+// The badge has exactly five states and every one of them carries its evidence:
 //
-//   MEASURED (local WebGPU)  computed in this tab on a real GPU adapter
+//   MEASURED (local WebGPU)          computed in this tab on a real GPU adapter, every node there by ORT's own log
+//   MEASURED (WebGPU, partly)        the same, but ORT placed some nodes on its WASM CPU provider (CS17)
 //   MEASURED (local WASM)    computed in this tab on the WebAssembly runtime
 //   MEASURED (plain JS)      computed in this tab as a hand-written JS loop; no ORT, no wasm, no GPU
 //   SIMULATED                no computation of the advertised kind happened
@@ -24,6 +25,7 @@
 import { useEffect, useState } from "react";
 
 import { onnxStatus, webgpuInfo } from "../lib/onnxInference";
+import { describePlacement, type OrtPlacement, placementKind } from "../lib/ortPlacement";
 
 // `measured-js` exists because the other three were being asked to cover a case none of them fit.
 // The bundled distilled model is real and it is measured, but it is a hand-written loop over plain
@@ -36,11 +38,15 @@ import { onnxStatus, webgpuInfo } from "../lib/onnxInference";
 // the removal is in docs/deliverable-verification.md: the public demo is zero-server by design,
 // so a REMOTE provenance contradicts the architecture rather than extending it. Re-add it in the
 // same commit that first sets it, never before.
+// `measured-webgpu-partial` (batch 39, CS17) is the third backend state the WebGPU title below asked for. It is
+// set from ORT's own placement log and from nothing else (`provenanceForBackend`): a session whose log was not
+// read stays `measured-webgpu` with the title that says per-node placement is unknown.
 export type Provenance =
-  "measured-webgpu" | "measured-wasm" | "measured-js" | "simulated";
+  "measured-webgpu" | "measured-webgpu-partial" | "measured-wasm" | "measured-js" | "simulated";
 
 const LABEL: Record<Provenance, string> = {
   "measured-webgpu": "MEASURED (local WebGPU)",
+  "measured-webgpu-partial": "MEASURED (WebGPU, partly)",
   "measured-wasm": "MEASURED (local WASM)",
   "measured-js": "MEASURED (plain JS)",
   simulated: "SIMULATED",
@@ -48,13 +54,18 @@ const LABEL: Record<Provenance, string> = {
 
 const TITLE: Record<Provenance, string> = {
   // "on a real GPU adapter" is established - `requestAdapter()` returned one and software
-  // rasterisers are declined by name. "every operator ran there" is NOT: ORT falls back per node to
-  // the WASM floor for operators its WebGPU EP does not register, and this badge has two states
-  // where a partial answer needs three. Says what is known and stops.
+  // rasterisers are declined by name. "every operator ran there" is established only when ONNX
+  // Runtime's placement log was read and put every node there; without that log the title says so.
   "measured-webgpu":
     "Computed in this browser tab with the WebGPU provider requested and a real, non-software GPU " +
-    "adapter accepted. Operators the WebGPU provider does not implement fall back to the WebAssembly " +
-    "runtime within the same run, and which ones did is not measured. Timings are wall-clock.",
+    "adapter accepted. ONNX Runtime's placement log is read when the session is created: when it was " +
+    "read, every node of the optimised graph is on WebGPU; when it was not, which operators fell back " +
+    "to the WebAssembly runtime is not known. Timings are wall-clock.",
+  "measured-webgpu-partial":
+    "Computed in this browser tab with the WebGPU provider and a real, non-software GPU adapter, but " +
+    "ONNX Runtime's own placement log put some nodes of the optimised graph on its WebAssembly CPU " +
+    "provider, named in the detail (compute operators apart from shape operators; the copy nodes ORT " +
+    "inserts between the two are not counted). Timings are wall-clock and include both.",
   "measured-wasm": "Computed in this browser tab on the WebAssembly runtime. Timings are wall-clock.",
   "measured-js":
     "Computed in this browser tab in plain JavaScript arithmetic - a real model, really evaluated, " +
@@ -82,7 +93,7 @@ export function ProvenanceBadge({
     let alive = true;
     (async () => {
       const s = onnxStatus();
-      const gpu = kind === "measured-webgpu" ? await webgpuInfo() : {};
+      const gpu = kind === "measured-webgpu" || kind === "measured-webgpu-partial" ? await webgpuInfo() : {};
       if (!alive) return;
       setEnv({
         crossOriginIsolated: typeof globalThis !== "undefined"
@@ -95,6 +106,7 @@ export function ProvenanceBadge({
         modelSha256: s.sha256,
         loadMs: s.loadMs != null ? Math.round(s.loadMs) : null,
         onnxError: s.error,
+        onnxPlacement: s.placement ? describePlacement(s.placement) : undefined,
         gpuAdapter: (gpu as any)?.info
           ? [(gpu as any).info.vendor, (gpu as any).info.architecture].filter(Boolean).join(" ")
           : undefined,
@@ -144,5 +156,21 @@ export function ProvenanceBadge({
 export function browserProvenance(): Provenance {
   const s = onnxStatus();
   if (s.error || !s.loaded) return "simulated";
-  return s.backend === "onnx-webgpu" ? "measured-webgpu" : "measured-wasm";
+  return provenanceForBackend(s.backend, s.placement);
+}
+
+/**
+ * The badge state for a session's backend and ORT's placement (CS17). WebGPU with a placement that put a node on
+ * the CPU provider is the partial state; a placement with no WebGPU node never reaches here as "onnx-webgpu"
+ * (`loadModel` reports it as WASM); no placement keeps the plain WebGPU state and its cautious title.
+ */
+export function provenanceForBackend(backend: string | null | undefined,
+                                     placement: OrtPlacement | null | undefined): Provenance {
+  if (backend !== "onnx-webgpu") return "measured-wasm";
+  return placement && placementKind(placement) === "partly-webgpu" ? "measured-webgpu-partial" : "measured-webgpu";
+}
+
+/** The detail line for a WebGPU session's placement, or undefined when there is none to state. */
+export function placementDetail(placement: OrtPlacement | null | undefined): string | undefined {
+  return placement ? describePlacement(placement) : undefined;
 }

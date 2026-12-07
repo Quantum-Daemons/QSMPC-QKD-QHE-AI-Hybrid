@@ -24,9 +24,12 @@ repository ships:
   again for that backend, since verification re-scores on the run's backend and a backend is part of
   what a session is; and nothing reopens after that.
 - Every run still re-scores both models: the counted sessions are the ones verification used.
-- Every session is created logging errors only (`logSeverityLevel: 3`): at its default ONNX Runtime
+- Every WASM session is created logging errors only (`logSeverityLevel: 3`): at its default ONNX Runtime
   printed two node-placement warnings per WebGPU session through `console.error`, red in a visitor's
-  console, about a placement the page already states.
+  console, about a placement the page already states. Since batch 39 (CS17) a WebGPU session is created at 0
+  so its placement can be read, with ORT's quiet lines collected rather than printed; that path is tested in
+  `test_r86_ort_placement.py`. The stand-in here asks for WebGPU too, but node has no adapter, so every
+  session it opens is WASM.
 
 The stand-in's scores are constant, so verification FAILS here by design; what is under test is how
 often a session is created, not what it computes. No test runs the real runtime on a published graph:

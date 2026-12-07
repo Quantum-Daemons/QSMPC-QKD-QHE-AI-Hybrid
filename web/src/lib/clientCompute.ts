@@ -40,6 +40,7 @@ import { bb84, channelLossDb, e91, e91ZeroKeyPoints, FIBER, fibreIntensities, h2
   qcnnInferTrained, qotpQcnnInfer, rng, taggedFraction,
   type QcnnWeights } from "./quantumSim";
 import { type Provenance } from "../components/ProvenanceBadge";
+import { describePlacement, placementKind } from "./ortPlacement";
 import {
   browserModels, DEFAULT_ONNX_BACKEND, evaluatePublishedModel, type ModelEvalResult, type OnnxBackend, onnxStatus,
   publishedSampleOf, runPublishedModel,
@@ -2337,6 +2338,11 @@ export function runClientPipeline(
       metric(stage, "published_model", p.modelKey);
       metric(stage, "published_model_revision", p.revision.slice(0, 12));
       metric(stage, "published_model_backend", p.backend);
+      // Where ORT put the nodes of a WebGPU session (CS17): the badge's third state reads the kind, the detail the text.
+      if (p.backend === "onnx-webgpu" && p.placement) {
+        metric(stage, "published_model_placement_kind", placementKind(p.placement));
+        metric(stage, "published_model_placement", describePlacement(p.placement));
+      }
       metric(stage, "published_inference_ms", r2(p.latencyMs));
       metric(stage, "published_input_shape", p.inputShape.join("x"));
       // A forecaster has no class. Reporting an argmax over its 6 continuous channel outputs as a
