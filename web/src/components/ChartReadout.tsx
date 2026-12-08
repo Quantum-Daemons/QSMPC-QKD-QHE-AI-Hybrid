@@ -39,7 +39,9 @@ export function ChartReadout({ hint, children }: { hint: string; children: React
   // panel keeps every tab mounted) is measured at width 0, renders no container, and its arrow keys then threw
   // "Cannot read properties of undefined (reading 'getBoundingClientRect')" once its tab was shown (found by the live
   // walk on 2026-12-02: genomics' "Share flagged high-risk" chart). So the chart is mounted again each time its box goes
-  // from no width to a width, and the layer is handed a container that exists.
+  // from no width to a width, and the layer is handed a container that exists. recharts 3 (since Round 86's batch 38)
+  // has no AccessibilityManager class; the remount is kept, and the walk's UX77 check still reads such a tab's chart by
+  // keyboard on 3.11.3 (2026-12-07).
   const box = useRef<HTMLDivElement>(null);
   const [mount, setMount] = useState(0);
   useEffect(() => {

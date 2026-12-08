@@ -7,6 +7,7 @@ import {
   Bar, CartesianGrid, Cell, ComposedChart, Legend, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip,
   XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import Details from "./Details";
 import KeyPoints from "./KeyPoints";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
@@ -45,7 +46,7 @@ function MembershipChart({ study, captionId }: { study: Study; captionId: string
     <ChartReadout hint={HINT_POINTER}>
       <MarksHidden>
       <ResponsiveContainer width="100%" height={260}>
-        <ScatterChart role="img" aria-describedby={captionId}
+        <ScatterChart accessibilityLayer={false} role="img" aria-describedby={captionId}
           title={`LiRA's true-positive rate against the false-positive rate, log-log, for ${study.title}`}
           margin={{ top: 8, right: 16, bottom: 18, left: 4 }}>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
@@ -56,8 +57,8 @@ function MembershipChart({ study, captionId }: { study: Study; captionId: string
             ticks={[1e-4, 1e-3, 1e-2, 1e-1, 1]} allowDataOverflow tick={tick} width={52}
             tickFormatter={(v: number) => (v >= 0.01 ? `${100 * v}%` : `${(100 * v).toPrecision(1)}%`)} />
           <Tooltip content={<ReadoutTooltip />}
-            formatter={(v: number, name: string, entry: { payload?: { model: string } }, i: number) =>
-              [pct(v), i === 0 ? `${entry.payload?.model ?? ""}: ${name}` : name]} />
+            formatter={numberFormatter((v: number, name: string, entry: { payload?: { model: string } }, i: number) =>
+              [pct(v), i === 0 ? `${entry.payload?.model ?? ""}: ${name}` : name])} />
           <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
           <ReferenceLine segment={[{ x: X_DOMAIN[0], y: X_DOMAIN[0] }, { x: X_DOMAIN[1], y: X_DOMAIN[1] }]}
             stroke="var(--muted)" strokeDasharray="4 4" />
@@ -85,14 +86,14 @@ function DpAuditChart({ study, captionId }: { study: string; captionId: string }
   return (
     <ChartReadout hint={HINT_POINTER}>
       <ResponsiveContainer width="100%" height={34 * rows.length + 64}>
-        <ComposedChart layout="vertical" data={rows} role="img" aria-describedby={captionId}
+        <ComposedChart accessibilityLayer={false} layout="vertical" data={rows} role="img" aria-describedby={captionId}
           title={`${study}: for each arm, the epsilon its accountant states beside the one-run audit's lower bound`}
           margin={{ top: 8, right: 24, bottom: 18, left: 8 }}>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
           <XAxis type="number" tick={tick} domain={[0, "auto"]}
             label={{ value: "epsilon", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
           <YAxis type="category" dataKey="name" tick={{ ...tick, width: 140 }} width={150} interval={0} />
-          <Tooltip content={<ReadoutTooltip />} formatter={(v: number, name: string) => [v.toFixed(2), name]} />
+          <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number, name: string) => [v.toFixed(2), name])} />
           <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
           <Bar dataKey="accounted" name="the accountant's epsilon (grey)" fill="var(--muted)" isAnimationActive={false} barSize={10} />
           <Bar dataKey="lower_bound" name="the audit's lower bound (green; red where a bug was seeded)" fill="var(--accent-2)"

@@ -6,6 +6,7 @@
 // MedMNIST's evaluator computes them. A reference beside published numbers, not a ranking.
 import { useEffect, useId, useState } from "react";
 import { CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import CardExport from "./CardExport";
@@ -74,14 +75,14 @@ export default function MedBreastMnistBenchmarkCard() {
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
           <ResponsiveContainer width="100%" height={280}>
-            <ScatterChart role="img" aria-describedby={captionId} title="AUC against accuracy for MedMNIST v2's seven BreastMNIST methods and this page's five models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }}>
+            <ScatterChart accessibilityLayer={false} role="img" aria-describedby={captionId} title="AUC against accuracy for MedMNIST v2's seven BreastMNIST methods and this page's five models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }}>
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis type="number" dataKey="auc" name="AUC" domain={[0.75, 0.95]} ticks={[0.75, 0.8, 0.85, 0.9, 0.95]} tick={tick}
                 label={{ value: "AUC (ROC)", position: "insideBottom", offset: -16, fill: "var(--muted)", fontSize: 12 }} />
               <YAxis type="number" dataKey="acc" name="accuracy" domain={[0.65, 0.9]} ticks={[0.65, 0.7, 0.75, 0.8, 0.85, 0.9]} tick={tick}
                 label={{ value: "accuracy", angle: -90, position: "insideLeft", offset: 14, fill: "var(--muted)", fontSize: 12 }} />
               <Tooltip content={<ReadoutTooltip />} cursor={{ strokeDasharray: "3 3" }}
-                formatter={(v: number, n: string) => [f3(Number(v)), n]}
+                formatter={numberFormatter((v: number, n: string) => [f3(Number(v)), n])}
                 labelFormatter={(_l: unknown, payload: readonly { payload?: Point }[]) => {
                   const p = payload?.[0]?.payload;
                   return p ? `${p.name} (${p.kind})` : "";

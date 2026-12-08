@@ -6,6 +6,7 @@
 // A reference beside published numbers, not a ranking.
 import { useEffect, useId, useState } from "react";
 import { CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import CardExport from "./CardExport";
@@ -72,14 +73,14 @@ export default function SatOpssatBenchmarkCard() {
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
           <ResponsiveContainer width="100%" height={300}>
-            <ScatterChart role="img" aria-describedby={captionId} title="AUC PR against F1 for the OPS-SAT-AD paper's thirty detectors and this page's three models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }}>
+            <ScatterChart accessibilityLayer={false} role="img" aria-describedby={captionId} title="AUC PR against F1 for the OPS-SAT-AD paper's thirty detectors and this page's three models" margin={{ top: 10, right: 16, bottom: 28, left: 6 }}>
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis type="number" dataKey="aucpr" name="AUC PR" domain={[0.2, 1]} ticks={[0.2, 0.4, 0.6, 0.8, 1]} tick={tick}
                 label={{ value: "AUC PR (average precision)", position: "insideBottom", offset: -16, fill: "var(--muted)", fontSize: 12 }} />
               <YAxis type="number" dataKey="f1" name="F1" domain={[0, 1]} ticks={[0, 0.2, 0.4, 0.6, 0.8, 1]} tick={tick}
                 label={{ value: "F1, anomaly class", angle: -90, position: "insideLeft", offset: 14, fill: "var(--muted)", fontSize: 12 }} />
               <Tooltip content={<ReadoutTooltip />} cursor={{ strokeDasharray: "3 3" }}
-                formatter={(v: number, n: string) => [f3(Number(v)), n]}
+                formatter={numberFormatter((v: number, n: string) => [f3(Number(v)), n])}
                 labelFormatter={(_l: unknown, payload: readonly { payload?: Point }[]) => {
                   const p = payload?.[0]?.payload;
                   return p ? `${p.name} (${p.kind})` : "";

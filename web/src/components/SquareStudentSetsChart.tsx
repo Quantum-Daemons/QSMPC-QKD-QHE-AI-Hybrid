@@ -8,6 +8,7 @@ import { useEffect, useId, useState } from "react";
 import {
   CartesianGrid, LabelList, Legend, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import { MarksHidden } from "./VerificationChart";
 import { errorDomain } from "../lib/logAxis";
@@ -32,8 +33,8 @@ type AxisBox = { x?: number; y?: number; width?: number; height?: number };
 // Centred on the axis, as LendingPanels draws its rotated titles (Recharts' "insideLeft" runs a long title off the top).
 const yLabel = (value: string) => ({
   value,
-  content: ({ viewBox }: { viewBox?: AxisBox }) => {
-    const { x = 0, y = 0, height = 0 } = viewBox ?? {};
+  content: ({ viewBox }: { viewBox?: unknown }) => {
+    const { x = 0, y = 0, height = 0 } = (viewBox ?? {}) as AxisBox;
     const cx = x + 10.5, cy = y + height / 2;
     return <text x={cx} y={cy} transform={`rotate(-90, ${cx}, ${cy})`} textAnchor="middle" dominantBaseline="central"
       fill="var(--muted)" fontSize={11}>{value}</text>;
@@ -95,7 +96,7 @@ export default function SquareStudentSetsChart({ run }: { run: SquareTabPoint | 
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
           <ResponsiveContainer width="100%" height={240}>
-            <ScatterChart role="img" title="Largest decrypted-logit error against time per image, for each CKKS parameter set, with the 1e-3 limit"
+            <ScatterChart accessibilityLayer={false} role="img" title="Largest decrypted-logit error against time per image, for each CKKS parameter set, with the 1e-3 limit"
               aria-describedby={captionId} margin={{ top: 8, right: 40, bottom: 18, left: 4 }}>
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis type="number" dataKey="ms" name="ms per image" domain={[0, xMax]} ticks={xTicks} tick={tick}
@@ -104,8 +105,8 @@ export default function SquareStudentSetsChart({ run }: { run: SquareTabPoint | 
                 allowDataOverflow tick={tick} tickFormatter={(v: number) => v.toExponential(0)} width={56}
                 label={yLabel("largest logit error")} />
               <Tooltip content={<ReadoutTooltip />}
-                formatter={(v: number, name: string, entry: { payload?: Point }, i: number) =>
-                  i === 0 ? [`${v.toFixed(1)} ms`, `${entry.payload?.name ?? ""}: ${name}`] : [v.toExponential(2), name]} />
+                formatter={numberFormatter((v: number, name: string, entry: { payload?: Point }, i: number) =>
+                  i === 0 ? [`${v.toFixed(1)} ms`, `${entry.payload?.name ?? ""}: ${name}`] : [v.toExponential(2), name])} />
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <ReferenceLine y={file.limit} stroke="var(--danger)" strokeDasharray="4 3"
                 label={{ value: `limit ${file.limit.toExponential(0)}`, fill: "var(--danger)", fontSize: 11, position: "insideBottomRight" }} />

@@ -54,6 +54,16 @@ RECHARTS = KEYBOARD_CAPABLE | KEYBOARD_INCAPABLE | {"ComposedChart", "PieChart",
 _OPEN = re.compile(r"<(\w+Chart)\b([^>]*)>", re.S)
 
 
+def _layer(attrs: str) -> str:
+    """"off" for `accessibilityLayer={false}`, "on" for the bare prop or any other value, "default" for none.
+
+    Since recharts 3 (Round 86, batch 38) the layer is ON by default, so a chart that must not carry it has to say
+    `accessibilityLayer={false}`; recharts 2 left it off unless asked."""
+    if re.search(r"accessibilityLayer=\{false\}", attrs):
+        return "off"
+    return "on" if "accessibilityLayer" in attrs else "default"
+
+
 def _charts() -> list[tuple[str, str, str, int]]:
     """(file, chart type, its opening-tag attributes, line number) for every RECHARTS chart in the UI."""
     out: list[tuple[str, str, str, int]] = []
@@ -76,10 +86,11 @@ def test_there_are_charts_to_check() -> None:
 def test_charts_without_a_keyboard_path_do_not_claim_one(kind: str) -> None:
     offenders = [
         f"{f}:{ln}" for f, k, attrs, ln in _charts()
-        if k == kind and "accessibilityLayer" in attrs
+        if k == kind and _layer(attrs) != "off"
     ]
     assert not offenders, (
-        f"{offenders} put `accessibilityLayer` on a {kind}. That sets role=\"application\" and "
+        f"{offenders} leave `accessibilityLayer` on a {kind} (recharts 3 turns it on unless the chart says "
+        "`accessibilityLayer={false}`). That sets role=\"application\" and "
         "tabindex=0 without giving the points a keyboard path - recharts walks an activeIndex along a "
         "categorical axis and this chart type has none. An inert application role is worse than no "
         "role: it takes a screen-reader user out of browse mode and hands them a widget that ignores "
@@ -105,7 +116,7 @@ def test_charts_with_a_keyboard_path_keep_it(kind: str) -> None:
     """The other direction. Dropping `accessibilityLayer` from a bar chart removes a working path."""
     missing = [
         f"{f}:{ln}" for f, k, attrs, ln in _charts()
-        if k == kind and "accessibilityLayer" not in attrs
+        if k == kind and _layer(attrs) != "on"
     ]
     assert not missing, (
         f"{missing} are a {kind} without `accessibilityLayer`. On this chart type it installs a real "
@@ -458,7 +469,13 @@ def test_a_legend_only_names_series_that_carry_their_own_colour() -> None:
 #: The readout depends on two recharts behaviours, so the release is pinned: the keyboard layer needs
 #: a `<Tooltip>` child to exist, and a custom `content` receives the Tooltip's `formatter` and
 #: `labelFormatter`. A different release must be measured again on the deploy, not assumed.
-MEASURED_RECHARTS = "2.15.4"
+#:
+#: Re-measured for recharts 3.11.3 on 2026-12-06 (Round 86, batch 38), first on the client-only build: the walk read every
+#: chart's readout one by one beside batch 37's build on 2.15.4 and found none that 2.15.4 read and 3.11.3 did not, once
+#: the canvas charts' axes were given data (`tests/test_r86_recharts3_migration.py`); real arrow-key presses on the DeFi
+#: market chart moved the readout to hour 2 with both assets' formatted prices (100.8 and 100.1) and left the floating
+#: box empty. The walk of the deploy after the merge repeats it (checklist UX84).
+MEASURED_RECHARTS = "3.11.3"
 
 
 def test_the_readout_was_measured_on_this_recharts() -> None:

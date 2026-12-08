@@ -3,6 +3,7 @@ import {
   CartesianGrid, ComposedChart, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, Tooltip,
   XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 
 import { linkProfiles, profileValues, qkdCfg, validationSet } from "../lib/config";
 import { downlinkFromProfile } from "../lib/quantumSim";
@@ -165,7 +166,9 @@ function PassSection({ link, liao, minEl, epsSec, deviation }: { link: ReturnTyp
           <ChartReadout hint={HINT_KEYBOARD}>
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={rows} accessibilityLayer title="Elevation and key rate against time through one pass" margin={{ top: 8, right: 8, bottom: 18, left: 4 }}>
-                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                {/* recharts 3 reads the grid's horizontal lines from the axis its yAxisId names; recharts 2 took the
+                    first, the elevation axis. */}
+                <CartesianGrid yAxisId="el" stroke="var(--border)" strokeDasharray="3 3" />
                 <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} ticks={timeTicks} tick={tick}
                   label={{ value: "seconds from the top of the pass", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
                 <YAxis yAxisId="el" tick={tick} domain={[0, 90]} />
@@ -331,7 +334,7 @@ function NightsSection({ link }: { link: ReturnType<typeof satChannel> }) {
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
               <XAxis dataKey="km" type="number" domain={[480, 1060]} tick={tick} label={{ value: "shortest range of the pass (km)", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
               <YAxis type="number" scale="log" domain={[1, 50]} allowDataOverflow tick={tick} ticks={[1, 2, 5, 10, 20, 50]} />
-              <Tooltip content={<ReadoutTooltip labelName="km" />} formatter={(v: number) => `${v.toFixed(1)} kbit/s`} />
+              <Tooltip content={<ReadoutTooltip labelName="km" />} formatter={numberFormatter((v: number) => `${v.toFixed(1)} kbit/s`)} />
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <Line data={curve} dataKey="model" name="this run's link" stroke="var(--accent)" dot={false} strokeWidth={2} isAnimationActive={false} />
               {upper && <Line data={curve} dataKey="upper" name="8 dB upper value" stroke="var(--accent-2)" strokeDasharray="5 4" dot={false} strokeWidth={2} isAnimationActive={false} />}

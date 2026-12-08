@@ -5,6 +5,7 @@ import { useId, useMemo } from "react";
 import {
   CartesianGrid, ComposedChart, ErrorBar, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { numberFormatter } from "../lib/tooltipFormat";
 import { ChartReadout, HINT_KEYBOARD, HINT_POINTER, ReadoutTooltip } from "./ChartReadout";
 import Details from "./Details";
 import KeyPoints from "./KeyPoints";
@@ -23,7 +24,8 @@ const axisLabel = (value: string) => ({ value, position: "insideBottom" as const
 type AxisBox = { x?: number; y?: number; width?: number; height?: number };
 const yLabel = (value: string, side: "left" | "right" = "left") => ({
   value,
-  content: ({ viewBox }: { viewBox?: AxisBox }) => {
+  content: ({ viewBox: box }: { viewBox?: unknown }) => {
+    const viewBox = box as AxisBox | undefined;
     const { x = 0, y = 0, width = 0, height = 0 } = viewBox ?? {};
     const cx = side === "left" ? x + 5 + 5.5 : x + width - 5 - 5.5, cy = y + height / 2;
     return <text x={cx} y={cy} transform={`rotate(${side === "left" ? -90 : 90}, ${cx}, ${cy})`} textAnchor="middle" dominantBaseline="central"
@@ -130,7 +132,7 @@ function Market({ report, check }: { report: LendingMarketReport; check?: Lendin
               <LineChart data={rows} accessibilityLayer title="Generated prices of the two collateral assets over the simulated month, rebased to 100" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
                 {grid}{xAxis}
                 <YAxis tick={tick} domain={["auto", "auto"]} />
-                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={(v: number) => v.toFixed(1)} />
+                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={numberFormatter((v: number) => v.toFixed(1))} />
                 <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                 {shock}
                 <Line type="linear" dataKey="asset1" name="asset 1" stroke="var(--accent)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
@@ -147,7 +149,7 @@ function Market({ report, check }: { report: LendingMarketReport; check?: Lendin
               <ComposedChart accessibilityLayer title="Bob's health factor over the simulated month, with the private checks marked" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
                 {grid}{xAxis}
                 <YAxis tick={tick} domain={[0, "auto"]} />
-                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={(v: number) => v.toFixed(3)} />
+                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={numberFormatter((v: number) => v.toFixed(3))} />
                 <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine y={1} stroke="var(--danger)" strokeDasharray="4 3" label={{ value: "liquidation below 1", fill: "var(--danger)", fontSize: 10, position: "insideBottomRight" }} />
                 <Line data={rows} type="linear" dataKey="health" name="health factor" stroke="var(--accent)" dot={false} strokeWidth={1.5} isAnimationActive={false} connectNulls={false} />
@@ -163,10 +165,12 @@ function Market({ report, check }: { report: LendingMarketReport; check?: Lendin
           <ChartReadout hint={HINT_KEYBOARD}>
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={rows} accessibilityLayer title="Pool utilisation and borrow rate over the simulated month" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
-                {grid}{xAxis}
+                {/* recharts 3 reads the grid's horizontal lines from the axis its yAxisId names; recharts 2 took the
+                    first, the utilisation axis. */}
+                <CartesianGrid yAxisId="u" stroke="var(--border)" strokeDasharray="3 3" />{xAxis}
                 <YAxis yAxisId="u" tick={tick} domain={[0, 100]} label={yLabel("utilisation (%)")} />
                 <YAxis yAxisId="r" orientation="right" tick={tick} domain={[0, "auto"]} label={yLabel("borrow rate (% a year)", "right")} />
-                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={(v: number) => v.toFixed(2)} />
+                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={numberFormatter((v: number) => v.toFixed(2))} />
                 <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
                 <Line yAxisId="u" type="linear" dataKey="utilisation" name="utilisation" stroke="var(--accent)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
                 <Line yAxisId="r" type="linear" dataKey="rate" name="borrow rate" stroke="var(--warn)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
@@ -181,7 +185,7 @@ function Market({ report, check }: { report: LendingMarketReport; check?: Lendin
               <LineChart data={rows} accessibilityLayer title="Cumulative debt repaid by liquidation over the simulated month" margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
                 {grid}{xAxis}
                 <YAxis tick={tick} tickFormatter={short} domain={[0, "auto"]} />
-                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={(v: number) => money(v)} />
+                <Tooltip content={<ReadoutTooltip labelName="hour" />} formatter={numberFormatter((v: number) => money(v))} />
                 {shock}
                 <Line type="stepAfter" dataKey="liquidated" name="repaid by liquidation" stroke="var(--danger)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
               </LineChart>
@@ -276,11 +280,11 @@ function PrivateCheck({ report: r }: { report: LendingPrivateReport }) {
         <ChartReadout hint={HINT_POINTER}>
           <MarksHidden>
           <ResponsiveContainer width="100%" height={240}>
-            <ScatterChart role="img" title="Margin reconstructed from both shares against the margin in the clear, per check" aria-describedby={captionId} margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
+            <ScatterChart accessibilityLayer={false} role="img" title="Margin reconstructed from both shares against the margin in the clear, per check" aria-describedby={captionId} margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
               {grid}
               <XAxis type="number" dataKey="clear" name="clear margin" domain={[lo - pad, hi + pad]} padding={{ left: 10, right: 10 }} tick={tick} tickFormatter={(v: number) => v.toFixed(0)} label={axisLabel("margin in the clear")} />
               <YAxis type="number" dataKey="shares" name="from both shares" domain={[lo - pad, hi + pad]} tick={tick} tickFormatter={(v: number) => v.toFixed(0)} label={yLabel("margin from both shares")} />
-              <Tooltip content={<ReadoutTooltip />} formatter={(v: number) => v.toFixed(5)} />
+              <Tooltip content={<ReadoutTooltip />} formatter={numberFormatter((v: number) => v.toFixed(5))} />
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <ReferenceLine segment={[{ x: lo - pad, y: lo - pad }, { x: hi + pad, y: hi + pad }]} stroke="var(--muted)" strokeDasharray="4 4" />
               <Scatter name="safe (circle)" data={safe} fill="var(--accent-2)" shape="circle" isAnimationActive={false} />
@@ -372,7 +376,7 @@ function Sweep({ report }: { report: LendingSweepReport }) {
               {grid}
               <XAxis dataKey="label" padding={{ left: 14, right: 14 }} tick={tick} label={axisLabel("volatility, as a multiple of the configured one")} />
               <YAxis tick={tick} domain={[0, "auto"]} label={yLabel("per cent")} />
-              <Tooltip content={<ReadoutTooltip labelName="volatility" />} formatter={(v: number) => (Array.isArray(v) ? "" : `${v.toFixed(1)}%`)} />
+              <Tooltip content={<ReadoutTooltip labelName="volatility" />} formatter={numberFormatter((v: number) => (Array.isArray(v) ? "" : `${v.toFixed(1)}%`))} />
               <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11 }} />
               <Line type="monotone" dataKey="repaidPct" name="opening debt liquidated" stroke="var(--danger)" strokeWidth={2} isAnimationActive={false}>
                 <ErrorBar dataKey="band" width={4} strokeWidth={1} stroke="var(--danger)" direction="y" />

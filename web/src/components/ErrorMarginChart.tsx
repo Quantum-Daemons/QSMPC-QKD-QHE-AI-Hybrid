@@ -6,7 +6,7 @@
 // is a row whose decision the encryption could not have changed, and its height below the line is the room left.
 // The points are drawn on a canvas, as the agreement figure's are: finance hands over 8,192 rows.
 import { useId, useMemo } from "react";
-import { CartesianGrid, Customized, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
+import { CartesianGrid, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
 import { CanvasMarks, type MarkSeries } from "./CanvasMarks";
 import { ChartReadout, HINT_POINTER } from "./ChartReadout";
 import { MarksHidden, type EncryptedAgreementPlot, yAxisTitle } from "./VerificationChart";
@@ -66,7 +66,7 @@ export default function ErrorMarginChart({ plot }: { plot: EncryptedAgreementPlo
       <ChartReadout hint={HINT_POINTER}>
         <MarksHidden>
         <ResponsiveContainer width="100%" height={260}>
-          <ScatterChart role="img" title="Each row's error in the encrypted decision against its plaintext margin, with the line where a decision would flip"
+          <ScatterChart accessibilityLayer={false} role="img" title="Each row's error in the encrypted decision against its plaintext margin, with the line where a decision would flip"
                         aria-describedby={captionId} margin={{ top: 6, right: 10, bottom: 14, left: 4 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="2 4" />
             <XAxis type="number" dataKey="x" name="plaintext margin" scale="log" domain={domain} ticks={ticks} tickFormatter={fmt} tick={AXIS} allowDataOverflow
@@ -75,7 +75,7 @@ export default function ErrorMarginChart({ plot }: { plot: EncryptedAgreementPlo
                    label={yAxisTitle("|encrypted - plaintext|", 12)} />
             <ReferenceLine segment={[{ x: domain[0], y: domain[0] }, { x: domain[1], y: domain[1] }]} stroke={MARK_RED} strokeDasharray="4 3" ifOverflow="hidden" />
             <Scatter name="decision kept (circle)" data={NO_POINTS} fill={MARK_GREEN} shape="circle" isAnimationActive={false} />
-            <Customized component={<CanvasMarks series={marks} xName="plaintext margin" yName="error in the decision" format={(v: number) => v.toExponential(3)} />} />
+            <CanvasMarks series={marks} xName="plaintext margin" yName="error in the decision" format={(v: number) => v.toExponential(3)} clipped />
           </ScatterChart>
         </ResponsiveContainer>
         </MarksHidden>

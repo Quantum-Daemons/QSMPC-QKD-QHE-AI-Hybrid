@@ -829,6 +829,22 @@ that the network stays at least 0.010 above the linear student holds; the networ
 choice the caption now gives the share of copies and the copy-free figures beside the all-test ones
 (`web/public/data/telecom_nidd/copies.json`, written from the record by `scripts/export_telecom_nidd_copies.py`).
 
+**The same count for the Hub's two 5G-NIDD models, and a split without copies (C9b and C9c, Round 86, batch 38).** On the
+owner's choices of 2026-12-06 both were pre-registered and frozen before anything was counted or trained
+([`references/telecom-nidd-hub-copies-preregistration.md`](../references/telecom-nidd-hub-copies-preregistration.md),
+[`references/telecom-nidd-dedup-resplit-preregistration.md`](../references/telecom-nidd-dedup-resplit-preregistration.md)).
+C9b (`docs/measurements/telecom-nidd-hub-copies-2026-12-06.json`; both models first reproduced their published figures
+from their pinned files): on the random split they were fitted on, 64.4 percent of the gradient-boosted classifier's test
+rows and 64.8 percent of the federated detector's have an exact same-label copy among their training rows; without them
+the classifier's macro-F1 is 0.9812 against 0.9972 and the federated detector's FLamby metric 0.9295 against 0.9708, so
+neither holds within 0.01, and on the owner's choice both models' notes now say so (their Hub cards, README only, and the
+page's Models section). The classifier's own script had recorded the vector-only share, 64.4 percent, and the same
+0.9812 on 2026-11-09, which its card did not state. C9c (`docs/measurements/telecom-nidd-dedup-resplit-2026-12-06.json`;
+trained on the GPU): removing copies before the split keeps 335,848 of the 934,361 rows, and on P2 of what remains the
+square recipe scores 0.9006 to 0.9578 over seeds 5 to 9 (mean 0.9312) against the linear control's 0.8709, both
+criteria holding; the mean sits beside C9's copy-free 0.9330 for the shipped network, which is not replaced, and on the
+owner's choice the caption gives these figures too.
+
 #### How large the square networks' logits can get under CKKS (Round 86, batch 27)
 
 On the owner's choices of 2026-12-04. A CKKS result is read modulo the primes left after the last rescale, so it

@@ -58,6 +58,9 @@ export interface TelecomCopies {
   control_copy_free_flamby: number;
   too_small_to_read: Record<string, number>;
   criteria: { "1_holds": boolean; "2_same_reading": boolean };
+  /** C9c (Round 86, batch 38): the same recipe retrained after removing the copies before the split. */
+  resplit?: { record: string; rows: number; rows_kept: number; test_flows: number; seeds: number;
+             square_min: number; square_max: number; square_mean: number; control: number };
 }
 
 let _copies: Promise<TelecomCopies> | null = null;
