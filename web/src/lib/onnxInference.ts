@@ -31,6 +31,7 @@ import { minorityPr, type MinorityPr } from "./minorityPr";
 import { evaluateForecastStudentOffThread, fetchForecasterWeights, type ForecastEventsFile, type StudentEvaluation } from "./forecastStudent";
 import { asJson, checkPinned } from "./pinnedFetch";
 import { useSameOriginOrtBuild } from "./ortSameOrigin";
+import { type OrtPlacement, parseOrtPlacement, placementKind, withOrtLogCapture } from "./ortPlacement";
 import type * as OrtTypes from "onnxruntime-web";
 
 /**
@@ -100,11 +101,15 @@ export type OnnxStatus = {
   crossOriginIsolated: boolean;
   loadMs: number | null;
   error: string | null;     // non-null => nothing was inferred; the caller must say so
+  /** Where ORT placed the session's nodes, read from its own log at creation (CS17, batch 39). Only for a
+   *  WebGPU session, and null when ORT printed no placement: the badge then claims no more than before. */
+  placement: OrtPlacement | null;
 };
 
 const status: OnnxStatus = {
   loaded: false, backend: "none", requested: null, modelKey: null, url: null, bytes: null,
   fromCache: false, sha256: null, threads: 1, crossOriginIsolated: false, loadMs: null, error: null,
+  placement: null,
 };
 
 /** Per-model, not per-page: see loadModel for the swap this prevents. */
@@ -368,6 +373,9 @@ export async function loadModel(
           + `ai.onnx.ml out (its wasm build runs it).`
         : `no published, pinned, browser-tier ONNX model registered for "${usecase}"`;
       status.backend = "none";
+      // The placement belongs to whichever session last loaded, so a failed load must not leave the previous one's
+      // (2026-12-07: a genomics miss kept the Telemanom session's placement in the status and the Models panel).
+      status.placement = null;
       return false;
     }
     const started = performance.now();
@@ -423,12 +431,27 @@ export async function loadModel(
       // execution providers" lines that read as failures in a visitor's console. The placement is
       // what the backend selector's title already says (int8 nodes run on the CPU); real errors
       // still log.
-      const created = await withTimeout(
-        ort.InferenceSession.create(buf, { executionProviders: eps, logSeverityLevel: 3 }),
+      //
+      // Except for a WebGPU session (batch 39, CS17): it is created at logSeverityLevel 0 so ORT prints where it
+      // placed each node, and `withOrtLogCapture` collects ORT's verbose and warning lines for the duration of
+      // that one create instead of printing them (so the Round 85 quiet console holds), restores the console
+      // afterwards, and queues a second WebGPU create behind the first so their lines cannot mix. A WASM
+      // session has one provider and nothing to place, and stays at 3.
+      const timed = (severity: 0 | 3) => withTimeout(
+        ort.InferenceSession.create(buf, { executionProviders: eps, logSeverityLevel: severity }),
         SESSION_CREATE_TIMEOUT_MS,
         `ONNX session creation exceeded ${SESSION_CREATE_TIMEOUT_MS / 1000}s — either the graph `
         + `uses operators this browser cannot execute, or it is too large for this device`,
       );
+      let placement: OrtPlacement | null = null;
+      let created: OrtTypes.InferenceSession;
+      if (gpu) {
+        const captured = await withOrtLogCapture(() => timed(0));
+        created = captured.value;
+        placement = parseOrtPlacement(captured.lines);
+      } else {
+        created = await timed(3);
+      }
       // THE PROVIDER REQUESTED AND ACCEPTED - not, as this said for several rounds, "the provider
       // that RAN".
       //
@@ -452,13 +475,19 @@ export async function loadModel(
       // DequantizeLinear but no ConvInteger, DynamicQuantizeLinear or MatMulInteger at v1.27.0,
       // v1.31.0 or v1.31.1 (read 2026-10-31), and its contrib kernels add none. So on that
       // model every quantised node falls back to the WASM floor, which is how Round 59's 18216 ms
-      // ResNet-18 came about. Whether the Telemanom graph's ops all place on WebGPU is not settled
-      // here.
+      // ResNet-18 came about.
       //
-      // Closing it properly needs `startProfiling()`/`endProfiling()` or ORT's "kernel not found in
-      // registries" log at `logSeverityLevel: 1`, and a third state, because two cannot express a
-      // partial answer.
-      status.backend = gpu ? "onnx-webgpu" : "onnx-wasm";
+      // Settled on 2026-12-07 (CS17) by ORT's own placement log, for every shipped graph on ORT 1.31.1 with an
+      // NVIDIA Blackwell adapter: the Telemanom forecaster's ops do NOT all place on WebGPU (17 of its 34
+      // optimised nodes run on the CPU provider: 8 Slice, 3 Concat, 2 Mul, 2 Reshape, 2 Gather); the int8
+      // ResNet-18 runs 20 ConvInteger, 18 DynamicQuantizeLinear and 1 MatMulInteger there; the GNNs 34 of 340,
+      // mostly shape operators; the fp32 image graphs one Concat. The session now carries that placement (`status.placement`) and the badge has the
+      // third state this note asked for. When ORT placed NO node on WebGPU (it fell back to its WASM CPU
+      // provider whole, as a cold GPU process did once in the probe), the session is reported as WASM with
+      // WebGPU requested, the same pair as a machine with no usable adapter.
+      const onGpu = gpu && !(placement && placementKind(placement) === "no-webgpu");
+      status.placement = gpu ? placement : null;
+      status.backend = onGpu ? "onnx-webgpu" : "onnx-wasm";
       status.requested = backend;
       status.loaded = true;
       status.modelKey = target.spec.key;
@@ -472,6 +501,7 @@ export async function loadModel(
       // different computation and presenting the result as if the model had run.
       status.loaded = false;
       status.backend = "none";
+      status.placement = null;
       status.requested = backend;
       status.modelKey = target.spec.key;
       status.url = target.url;
@@ -1363,6 +1393,8 @@ export interface PublishedModelRun {
    *  Not a per-node placement claim - ORT falls back per node to the WASM floor for unregistered
    *  operators, so a graph may run partly on each. See the note at the assignment. Not the one requested. */
   backend: string;
+  /** The per-node answer `backend` cannot give: ORT's placement for a WebGPU session (CS17), else null. */
+  placement: OrtPlacement | null;
   inputShape: number[];
   rowIndex: number;
   task: "classification" | "forecast";
@@ -1480,7 +1512,8 @@ export async function runPublishedModel(
         kind: "ran",
         run: {
           modelKey: key, repoId: target.spec.hf_repo_id ?? "", revision: target.spec.hf_revision ?? "",
-          graph: fetchedGraph, backend: opened.status.backend, inputShape: [...g.inputs.x_shape], rowIndex,
+          graph: fetchedGraph, backend: opened.status.backend, placement: opened.status.placement,
+          inputShape: [...g.inputs.x_shape], rowIndex,
           task: "classification", logits: [logits[2 * rowIndex], logits[2 * rowIndex + 1]], predictedClass, rowMae: null,
           className: g.classes?.[String(predictedClass)] ?? null, trueClass,
           trueClassName: trueClass == null ? null : g.classes?.[String(trueClass)] ?? null,
@@ -1560,6 +1593,7 @@ export async function runPublishedModel(
         revision: target.spec.hf_revision ?? "",
         graph: fetchedGraph,
         backend: opened.status.backend,
+        placement: opened.status.placement,
         inputShape: [1, ...dims],
         rowIndex,
         task,

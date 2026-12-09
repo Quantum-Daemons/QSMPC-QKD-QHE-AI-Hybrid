@@ -293,7 +293,9 @@ tr:hover td, tr:hover th[scope="row"] { background: var(--bg-2); }
   border: 1px solid transparent; font-family: inherit;
 }
 .prov-measured-webgpu .prov-chip { background: var(--accent-2); color: #03070f; }
-.prov-measured-wasm .prov-chip { background: var(--accent-2); color: #03070f; opacity: 0.82; }
+/* WebGPU, partly (CS17): the WASM tier's look, since part of the run was on that runtime; the label says which. */
+.prov-measured-wasm .prov-chip,
+.prov-measured-webgpu-partial .prov-chip { background: var(--accent-2); color: #03070f; opacity: 0.82; }
 /* Still a measured tier, so it keeps the measured colour; dimmest of the three because it is the
    slowest runtime, not because the measurement is weaker. */
 .prov-measured-js .prov-chip { background: var(--accent-2); color: #03070f; opacity: 0.68; }

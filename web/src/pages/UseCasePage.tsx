@@ -296,9 +296,10 @@ function UseCaseView({ usecase }: { usecase: string }) {
                 </span>
               ) : (
                 <ProvenanceBadge
-                  kind={(metrics.published_model_backend === "onnx-webgpu"
-                    ? "measured-webgpu" : "measured-wasm") as Provenance}
-                  detail={String(metrics.published_model_backend ?? "")}
+                  kind={(metrics.published_model_backend !== "onnx-webgpu" ? "measured-wasm"
+                    : metrics.published_model_placement_kind === "partly-webgpu"
+                      ? "measured-webgpu-partial" : "measured-webgpu") as Provenance}
+                  detail={String(metrics.published_model_placement ?? metrics.published_model_backend ?? "")}
                   evidence={{
                     model: String(metrics.published_model),
                     revision: metrics.published_model_revision ?? null,
