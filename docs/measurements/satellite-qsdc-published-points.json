@@ -1,0 +1,480 @@
+{
+  "check": "published QSDC and quasi-QSDC points against the page's two formulas",
+  "preregistration": "references/satellite-qsdc-published-points-preregistration.md",
+  "preregistration_sha256": "13250dd81271884e529a7efffae9d9e7168b23b7ff3d2956ed5ed23466a82151",
+  "points": [
+    {
+      "key": "P1",
+      "label": "Pan et al. 2025, 50.3 km fibre",
+      "source": "Pan et al., Sci. Adv. 11, eadt4627 (2025)",
+      "protocol": "one-way",
+      "note": "Rule 4's second branch: the supplement's Table S1 states the inputs of the paper's modelled curve, not measured gains per intensity, so the bound is that model's value at the point's loss. The average QBER the Results state at each distance is recorded and is not an input of the model, whose intrinsic detector error is 1.3%.",
+      "stated": {
+        "attenuation_db_per_km": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a standard telecommunication fiber that exhibited a loss of 0.2 dB/km' (stated with the 104.8 km run; the same fibre type throughout)"
+        },
+        "basis_factor": {
+          "value": 0.5,
+          "where": "Results, after Eq. 3: q = 1/2"
+        },
+        "clock_hz": {
+          "value": 1250000000.0,
+          "where": "Methods, para. 1: 'a repetition rate of 1.25 GHz'"
+        },
+        "dark_count": {
+          "value": 1.2e-06,
+          "where": "Methods, para. 1: two InGaAs/InP detectors, 'a dark count rate of 1.2 x 10^-6'"
+        },
+        "detector_efficiency": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a detection efficiency of 20%'"
+        },
+        "e_det": {
+          "value": 0.013,
+          "where": "Supplement, Table S1: 'The intrinsic detector error rate' e_det = 1.3%"
+        },
+        "f_ec": {
+          "value": 1.05,
+          "where": "Methods, last para.: 'The error correction efficiency f was 1.05'"
+        },
+        "length_km": {
+          "value": 50.3,
+          "where": "Results, 'Experimental results'"
+        },
+        "mu": {
+          "value": 0.6,
+          "where": "Methods, para. 1: signal state mu = 0.6"
+        },
+        "nu": {
+          "value": 0.2,
+          "where": "Methods, para. 1: decoy state nu1 = 0.2 (nu2 = 0, the vacuum)"
+        },
+        "nu2": {
+          "value": 0.0,
+          "where": "Supplement, text above Eq. S1: two decoy intensities 'such that nu1 = nu and nu2 = 0'"
+        },
+        "qber": {
+          "value": 0.0294,
+          "where": "Results, 'Experimental results': average QBER 2.94%"
+        },
+        "rate_bps": {
+          "value": 34080.0,
+          "where": "Results, 'Experimental results': '34.08 kbp ... at 50.3 km' (1-hour average)"
+        },
+        "receiver_loss_db": {
+          "value": 6.5,
+          "where": "Methods, para. 1: 'an optical loss of 6.5 dB at Bob's end'"
+        },
+        "y0": {
+          "value": 2.4e-06,
+          "where": "Supplement, text above Eq. S1: 'Y0 = 2p_d is the yield in the absence of signal photons', with p_d = 1.2 x 10^-6 (Table S1; Methods, para. 1)"
+        }
+      },
+      "bit_per_pulse": 2.7264e-05,
+      "loss_db": 23.54970004336019,
+      "decoy_estimates_from": "the stated model inputs (rule 4, second branch)",
+      "bound_bit_per_pulse": 0.0004419564674171707,
+      "verdict": "placed, at or below its bound",
+      "missing": []
+    },
+    {
+      "key": "P2",
+      "label": "Pan et al. 2025, 81.1 km fibre",
+      "source": "Pan et al., Sci. Adv. 11, eadt4627 (2025)",
+      "protocol": "one-way",
+      "note": "Rule 4's second branch: the supplement's Table S1 states the inputs of the paper's modelled curve, not measured gains per intensity, so the bound is that model's value at the point's loss. The average QBER the Results state at each distance is recorded and is not an input of the model, whose intrinsic detector error is 1.3%.",
+      "stated": {
+        "attenuation_db_per_km": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a standard telecommunication fiber that exhibited a loss of 0.2 dB/km' (stated with the 104.8 km run; the same fibre type throughout)"
+        },
+        "basis_factor": {
+          "value": 0.5,
+          "where": "Results, after Eq. 3: q = 1/2"
+        },
+        "clock_hz": {
+          "value": 1250000000.0,
+          "where": "Methods, para. 1: 'a repetition rate of 1.25 GHz'"
+        },
+        "dark_count": {
+          "value": 1.2e-06,
+          "where": "Methods, para. 1: two InGaAs/InP detectors, 'a dark count rate of 1.2 x 10^-6'"
+        },
+        "detector_efficiency": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a detection efficiency of 20%'"
+        },
+        "e_det": {
+          "value": 0.013,
+          "where": "Supplement, Table S1: 'The intrinsic detector error rate' e_det = 1.3%"
+        },
+        "f_ec": {
+          "value": 1.05,
+          "where": "Methods, last para.: 'The error correction efficiency f was 1.05'"
+        },
+        "length_km": {
+          "value": 81.1,
+          "where": "Results, 'Experimental results'"
+        },
+        "mu": {
+          "value": 0.6,
+          "where": "Methods, para. 1: signal state mu = 0.6"
+        },
+        "nu": {
+          "value": 0.2,
+          "where": "Methods, para. 1: decoy state nu1 = 0.2 (nu2 = 0, the vacuum)"
+        },
+        "nu2": {
+          "value": 0.0,
+          "where": "Supplement, text above Eq. S1: two decoy intensities 'such that nu1 = nu and nu2 = 0'"
+        },
+        "qber": {
+          "value": 0.032,
+          "where": "Results, 'Experimental results': average QBER 3.20%"
+        },
+        "rate_bps": {
+          "value": 11360.0,
+          "where": "Results, 'Experimental results': '11.36 kbp ... at 81.1 km' (1-hour average)"
+        },
+        "receiver_loss_db": {
+          "value": 6.5,
+          "where": "Methods, para. 1: 'an optical loss of 6.5 dB at Bob's end'"
+        },
+        "y0": {
+          "value": 2.4e-06,
+          "where": "Supplement, text above Eq. S1: 'Y0 = 2p_d is the yield in the absence of signal photons', with p_d = 1.2 x 10^-6 (Table S1; Methods, para. 1)"
+        }
+      },
+      "bit_per_pulse": 9.088e-06,
+      "loss_db": 29.709700043360186,
+      "decoy_estimates_from": "the stated model inputs (rule 4, second branch)",
+      "bound_bit_per_pulse": 0.00010329250150189356,
+      "verdict": "placed, at or below its bound",
+      "missing": []
+    },
+    {
+      "key": "P3",
+      "label": "Pan et al. 2025, 104.8 km fibre",
+      "source": "Pan et al., Sci. Adv. 11, eadt4627 (2025)",
+      "protocol": "one-way",
+      "note": "Rule 4's second branch: the supplement's Table S1 states the inputs of the paper's modelled curve, not measured gains per intensity, so the bound is that model's value at the point's loss. The average QBER the Results state at each distance is recorded and is not an input of the model, whose intrinsic detector error is 1.3%.",
+      "stated": {
+        "attenuation_db_per_km": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a standard telecommunication fiber that exhibited a loss of 0.2 dB/km' (stated with the 104.8 km run; the same fibre type throughout)"
+        },
+        "basis_factor": {
+          "value": 0.5,
+          "where": "Results, after Eq. 3: q = 1/2"
+        },
+        "clock_hz": {
+          "value": 1250000000.0,
+          "where": "Methods, para. 1: 'a repetition rate of 1.25 GHz'"
+        },
+        "dark_count": {
+          "value": 1.2e-06,
+          "where": "Methods, para. 1: two InGaAs/InP detectors, 'a dark count rate of 1.2 x 10^-6'"
+        },
+        "detector_efficiency": {
+          "value": 0.2,
+          "where": "Methods, para. 1: 'a detection efficiency of 20%'"
+        },
+        "e_det": {
+          "value": 0.013,
+          "where": "Supplement, Table S1: 'The intrinsic detector error rate' e_det = 1.3%"
+        },
+        "f_ec": {
+          "value": 1.05,
+          "where": "Methods, last para.: 'The error correction efficiency f was 1.05'"
+        },
+        "length_km": {
+          "value": 104.8,
+          "where": "Abstract and Methods, para. 1"
+        },
+        "mu": {
+          "value": 0.6,
+          "where": "Methods, para. 1: signal state mu = 0.6"
+        },
+        "nu": {
+          "value": 0.2,
+          "where": "Methods, para. 1: decoy state nu1 = 0.2 (nu2 = 0, the vacuum)"
+        },
+        "nu2": {
+          "value": 0.0,
+          "where": "Supplement, text above Eq. S1: two decoy intensities 'such that nu1 = nu and nu2 = 0'"
+        },
+        "qber": {
+          "value": 0.036,
+          "where": "Results, 'Experimental results': average QBER 3.60%"
+        },
+        "rate_bps": {
+          "value": 2380.0,
+          "where": "Abstract and Results: 2.38 kbps over 104.8 km (168-hour average)"
+        },
+        "receiver_loss_db": {
+          "value": 6.5,
+          "where": "Methods, para. 1: 'an optical loss of 6.5 dB at Bob's end'"
+        },
+        "y0": {
+          "value": 2.4e-06,
+          "where": "Supplement, text above Eq. S1: 'Y0 = 2p_d is the yield in the absence of signal photons', with p_d = 1.2 x 10^-6 (Table S1; Methods, para. 1)"
+        }
+      },
+      "bit_per_pulse": 1.904e-06,
+      "loss_db": 34.44970004336019,
+      "decoy_estimates_from": "the stated model inputs (rule 4, second branch)",
+      "bound_bit_per_pulse": 3.161782666396561e-05,
+      "verdict": "placed, at or below its bound",
+      "missing": []
+    },
+    {
+      "key": "P4",
+      "label": "Sun et al. 2026, 1.4 km air and 10 km fibre (day 1)",
+      "source": "Sun et al., arXiv:2602.06624v1 (2026)",
+      "protocol": "one-way",
+      "note": "The paper states three channel losses: 17.83 dB (Table S1, the condition its gains belong to), and day averages of 18.48 and 17.51 dB. The point pairs each day's rate with that day's loss; the page today pairs day 1's rate with Table S1's loss. The bound comes from Table S1's gains in every pairing. Its abstract's mean QBER of 2.38% is day 2's (day 1: 3.61%).",
+      "stated": {
+        "basis_factor": {
+          "value": 0.5,
+          "where": "Supplement, Eq. S5: q = 1/2"
+        },
+        "channel_loss_db": {
+          "value": 18.48,
+          "where": "Supplement, section 1: 'The average total channel loss over the two-day experiment was 18.48 dB and 17.51 dB, respectively' (day 1)"
+        },
+        "clock_hz": {
+          "value": 1250000000.0,
+          "where": "Methods, 'System details': 'a 1.25 GHz laser'"
+        },
+        "detector_efficiency": {
+          "value": 0.2,
+          "where": "Methods and Table S1: eta_D = 20%"
+        },
+        "e_mu": {
+          "value": 0.0287,
+          "where": "Table S1: QBER of signal state"
+        },
+        "e_nu": {
+          "value": 0.0401,
+          "where": "Table S1: QBER of decoy state"
+        },
+        "f_ec": {
+          "value": 1.22,
+          "where": "Table S1: error correction efficiency"
+        },
+        "mu": {
+          "value": 0.71,
+          "where": "Table S1"
+        },
+        "nu": {
+          "value": 0.28,
+          "where": "Table S1 (and a vacuum decoy, Methods)"
+        },
+        "q_mu": {
+          "value": 0.000531,
+          "where": "Table S1: signal-state gain"
+        },
+        "q_nu": {
+          "value": 0.000209,
+          "where": "Table S1: decoy-state gain"
+        },
+        "rate_bps": {
+          "value": 4220.0,
+          "where": "Results, text on Fig. 3: 'communication rates of 4.22 kbps and 3.90 kbps' (day 1, day 2)"
+        },
+        "receiver_loss_db": {
+          "value": 6.5,
+          "where": "Methods, 'System details': 'The inherent optical loss at Bob's receiving end is 6.5 dB'"
+        },
+        "y0": {
+          "value": 2e-06,
+          "where": "Supplement, after Eq. S6: Y0 = 2 p_d, with p_d = 1 x 10^-6 (Table S1)"
+        }
+      },
+      "bit_per_pulse": 3.376e-06,
+      "loss_db": 31.969700043360188,
+      "decoy_estimates_from": "the stated measured gains and error rates",
+      "bound_bit_per_pulse": 1.4382520362519012e-05,
+      "alternatives": [
+        {
+          "label": "day 2",
+          "rate_bps": {
+            "value": 3900.0,
+            "where": "Results, text on Fig. 3 (day 2)"
+          },
+          "channel_loss_db": {
+            "value": 17.51,
+            "where": "Supplement, section 1 (day 2)"
+          },
+          "bit_per_pulse": 3.12e-06,
+          "loss_db": 30.99970004336019,
+          "at_or_below_bound": true
+        },
+        {
+          "label": "day 1's rate at Table S1's loss (the page's pairing today)",
+          "rate_bps": {
+            "value": 4220.0,
+            "where": "Results, text on Fig. 3 (day 1)"
+          },
+          "channel_loss_db": {
+            "value": 17.83,
+            "where": "Table S1: total channel loss L_t"
+          },
+          "bit_per_pulse": 3.376e-06,
+          "loss_db": 31.319700043360186,
+          "at_or_below_bound": true
+        }
+      ],
+      "verdict": "placed, at or below its bound",
+      "missing": []
+    },
+    {
+      "key": "P5",
+      "label": "Chen, Pan and Guo 2026, 50 km fibre (laboratory)",
+      "source": "Chen, Pan and Guo, Entropy 28(6), 707 (2026)",
+      "protocol": "one-way",
+      "note": "No receiver loss, detector efficiency, dark counts, decoy intensities, gains or f are stated.",
+      "stated": {
+        "attenuation_db_per_km": {
+          "value": 0.2,
+          "where": "Section 3, para. 1: attenuation index 0.2 dB/km"
+        },
+        "clock_hz": {
+          "value": 1250000000.0,
+          "where": "Section 3, para. 1: repetition frequency of the transmitting pulse is 1.25 GHz"
+        },
+        "length_km": {
+          "value": 50.0,
+          "where": "Section 3, para. 1: transmission distance of 50 km"
+        },
+        "pulse_intensity": {
+          "value": 0.6,
+          "where": "Section 3, para. 1: 'the pulse intensity is 0.6 photons per pulse' (not labelled signal or decoy)"
+        },
+        "qber": {
+          "value": 0.0155,
+          "where": "Section 3: average QBER approximately 1.55% (1.7% in the Conclusions)"
+        },
+        "rate_bps": {
+          "value": 56000.0,
+          "where": "Section 3: 'approximately 56 kbps' (average one-way QSDC rate)"
+        }
+      },
+      "bit_per_pulse": 4.48e-05,
+      "loss_db": null,
+      "verdict": "not placed",
+      "missing": [
+        "loss inside the receiver",
+        "detector efficiency"
+      ]
+    },
+    {
+      "key": "P6",
+      "label": "Zhang et al. 2022, 6 dB of channel",
+      "source": "Zhang et al., Light Sci. Appl. 11, 83 (2022)",
+      "protocol": "two-way",
+      "note": "Two-way: the carriers cross the channel twice and pass Alice's station (eta^Alice), which rule 3 does not count. The detector efficiency is stated only as 'over 85%' (Fig. 2 caption), so it is not a value. Eq. 10 of this paper puts h(e_z), not h(e_x + e_z), on Eve's side, and defines g as 'the gap between Q^Eve and Q^Bob' without a value; the gain Q^Bob is not stated.",
+      "stated": {
+        "channel_loss_db": {
+          "value": 6.0,
+          "where": "Table 1: channel loss 6 dB (25.2 km of fibre and an attenuator)"
+        },
+        "clock_hz": {
+          "value": 50000000.0,
+          "where": "Introduction and Fig. 2 caption: a clock rate of 50 MHz"
+        },
+        "e": {
+          "value": 0.001,
+          "where": "Table 1: e_x, the error of the message carriers (X basis), as Eq. 8's e"
+        },
+        "e_x": {
+          "value": 0.001,
+          "where": "Table 1: e_x"
+        },
+        "e_z": {
+          "value": 0.0003,
+          "where": "Table 1: e_z"
+        },
+        "eta_alice": {
+          "value": 0.398,
+          "where": "Table 1: eta^Alice = 0.398, the transmittance at Alice's end"
+        },
+        "mu_photon_number": {
+          "value": 0.1,
+          "where": "Table 1: mean photon number 0.1/pulse"
+        },
+        "rate_bps": {
+          "value": 22400.0,
+          "where": "Table 1: Rs = 22.4 kbps (30 km row)"
+        },
+        "receiver_transmittance": {
+          "value": 0.275,
+          "where": "Table 1: eta^Bob = 0.275, 'the efficiency of demodulation at Bob's end'"
+        }
+      },
+      "bit_per_pulse": 0.000448,
+      "loss_db": null,
+      "verdict": "not placed",
+      "missing": [
+        "detector efficiency"
+      ]
+    },
+    {
+      "key": "P7",
+      "label": "Zhang et al. 2022, 15.8 dB of channel",
+      "source": "Zhang et al., Light Sci. Appl. 11, 83 (2022)",
+      "protocol": "two-way",
+      "note": "Two-way: the carriers cross the channel twice and pass Alice's station (eta^Alice), which rule 3 does not count. The detector efficiency is stated only as 'over 85%' (Fig. 2 caption), so it is not a value. Eq. 10 of this paper puts h(e_z), not h(e_x + e_z), on Eve's side, and defines g as 'the gap between Q^Eve and Q^Bob' without a value; the gain Q^Bob is not stated.",
+      "stated": {
+        "channel_loss_db": {
+          "value": 15.8,
+          "where": "Table 1: channel loss 15.8 dB"
+        },
+        "clock_hz": {
+          "value": 50000000.0,
+          "where": "Introduction and Fig. 2 caption: a clock rate of 50 MHz"
+        },
+        "e": {
+          "value": 0.025,
+          "where": "Table 1: e_x, the error of the message carriers (X basis), as Eq. 8's e"
+        },
+        "e_x": {
+          "value": 0.025,
+          "where": "Table 1: e_x"
+        },
+        "e_z": {
+          "value": 0.0004,
+          "where": "Table 1: e_z"
+        },
+        "eta_alice": {
+          "value": 0.398,
+          "where": "Table 1: eta^Alice = 0.398, the transmittance at Alice's end"
+        },
+        "mu_photon_number": {
+          "value": 0.1,
+          "where": "Table 1: mean photon number 0.1/pulse"
+        },
+        "rate_bps": {
+          "value": 0.54,
+          "where": "Table 1: Rs = 0.54 bps (100 km row, ultra-low-loss fibre)"
+        },
+        "receiver_transmittance": {
+          "value": 0.275,
+          "where": "Table 1: eta^Bob = 0.275, 'the efficiency of demodulation at Bob's end'"
+        }
+      },
+      "bit_per_pulse": 1.08e-08,
+      "loss_db": null,
+      "verdict": "not placed",
+      "missing": [
+        "detector efficiency"
+      ]
+    }
+  ],
+  "not_comparable": {
+    "Yang et al. 2025": "fidelity only, no secrecy quantity",
+    "Zaunders et al. 2026": "a passive eavesdropper, a different model",
+    "keyless schemes bounding Eve's share of the light (QKPC)": "a different model"
+  }
+}

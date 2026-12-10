@@ -47,6 +47,28 @@ never drawn as one curve or compared as if they were the same quantity.
    point that needs one is listed as not placed, and the missing value is named
    (`references/satellite-qsdc-published-points-preregistration.md`).
 
+## The published points, as checked (Round 86, batches 41 and 42)
+
+`scripts/qsdc_published_points_check.py` applies the pre-registration's rules to seven published points and writes
+`docs/measurements/satellite-qsdc-published-points.json`; `tests/test_r86_qsdc_published_points.py` fixes each verdict.
+
+- Four points are placed, each at or below its bound. These are the four the satellite page already plots.
+  - Pan et al. 2025, at 50.3, 81.1 and 104.8 km of fibre: each measured rate is 6.0 to 8.8 percent of its bound.
+    - The bound is the paper's own model of the secrecy capacity, at the point's loss.
+    - The supplement's Table S1 states that model's inputs: an intrinsic detector error of 1.3 percent, a background
+      yield of $`2 p_d`$, and the vacuum as the second decoy.
+    - It states no measured gain for each intensity, so the pre-registration's second branch applies (decoy
+      estimates from the stated model inputs). The average QBER each run reports, 2.94 to 3.60 percent, is not an
+      input of that model.
+    - The supplement was read on 2026-12-10, after the freeze, from PubMed Central's copy (CC BY-NC 4.0). It is not
+      stored in this repository.
+  - Sun et al. 2026, day 1: 23.5 percent of the bound computed from its Table S1's measured gains and error rates.
+- Three points are not placed, each because its paper does not state a value:
+  - Chen, Pan and Guo 2026: the loss inside the receiver and the detector efficiency.
+  - Zhang et al. 2022 at 6 and 15.8 dB of channel: the detector efficiency, stated only as "over 85%".
+
+The check adds nothing to the page. It confirms that the page's four points are placed from what their papers state.
+
 ## A gate, proposed
 
 A test reads the satellite page's QSDC panel configuration and the plotted series, and fails when:
