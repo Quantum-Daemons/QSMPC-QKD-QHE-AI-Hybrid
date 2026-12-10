@@ -132,6 +132,8 @@ Each use case shows a figure of the kind a reviewer expects beside its model, co
 
 `/orchestration?usecase=<id>` opens the end-to-end page on that use case. An id the page does not know selects the finance use case and says so on the page.
 
+The QSDC code behind the satellite row is sorted into seven layers in [`docs/qsdc-layers.md`](qsdc-layers.md), with the security model behind each number it produces and what is missing.
+
 **The lending page in one paragraph.** Alice's pool and Bob, one of its borrowers, run through a simulated month with the mechanics of Aave V3's public contracts, re-derived: a two-slope rate, debt on a public index and liquidation below a health factor of 1, up to half the debt in one step, or all of it at or below 0.95. At chosen hours the pool checks Bob's position with his balances encrypted. By default a separate key holder, Carol, holds the CKKS key, standing in for the threshold committees confidential-DeFi systems use: Bob encrypts once and can go offline, and prices and thresholds are public. A committee mode puts the key with three members instead, holding Shamir shares of a collective BGV key, any two of whom re-encrypt each masked margin to Carol; a bilateral mode has Bob hold the key and the pool keep its thresholds from him. The check is the sign of the margin
 
 $$M = \frac{1}{1000}\sum_i c_i\, p_i\, \mathrm{LT}_i - \frac{\tilde d}{1000}\, I_t ,$$
