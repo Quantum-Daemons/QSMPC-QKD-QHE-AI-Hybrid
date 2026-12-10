@@ -845,6 +845,27 @@ square recipe scores 0.9006 to 0.9578 over seeds 5 to 9 (mean 0.9312) against th
 criteria holding; the mean sits beside C9's copy-free 0.9330 for the shipped network, which is not replaced, and on the
 owner's choice the caption gives these figures too.
 
+**Benign TLS flows whose key exchange moves to a hybrid ML-KEM group (P4, Round 86, batch 41).** On the owner's choice of
+2026-12-10, pre-registered and frozen before any session was captured
+([`references/telecom-nidd-pq-tls-flows-preregistration.md`](../references/telecom-nidd-pq-tls-flows-preregistration.md)).
+Benign TLS 1.3 sessions ran inside one local container with no network (`docker/pq-tls-flows/`). It held OpenSSL 3.5.10
+as Debian ships it, and Argus and argus-clients 5.0.4, which are GPL-3.0 and so are built and run on one machine only and
+never pushed. There were 200 sessions in each of three groups: the client offered X25519 only, X25519MLKEM768 only, or
+key shares for both. Argus read one capture per path, and `ra` printed the flow tables
+(`docs/measurements/nidd-pq-tls-flows.csv` and `docs/measurements/nidd-pq-tls-flows-loopback.csv`, with no address and
+no source port).
+
+- The three shipped models (the gradient-boosted teacher, the federated student and the page's square network) read
+  all 600 flows as Benign on both paths.
+- So on the decision path (MTU 1,500, 10 ms per packet) no Benign rate differs, and the pre-registered claim fails
+  (`docs/measurements/nidd-pq-tls-flows.json`).
+- The inputs themselves differ. The client's bytes rise from a median of 1,130 (X25519 only) to 2,306 (hybrid only)
+  and 2,418 (both shares), and the server's from 6,131 to 7,275 and 7,341. Against X25519, the Kolmogorov-Smirnov
+  statistic is 1.0 for both.
+
+These are loopback sessions, not 5G traffic, so only the difference between the groups is the subject. On these flows,
+the larger key shares did not move any shipped model's verdict.
+
 #### How large the square networks' logits can get under CKKS (Round 86, batch 27)
 
 On the owner's choices of 2026-12-04. A CKKS result is read modulo the primes left after the last rescale, so it

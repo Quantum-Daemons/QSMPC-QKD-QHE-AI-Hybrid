@@ -1,0 +1,1057 @@
+{
+ "what": "The shipped 5G-NIDD detectors on benign TLS 1.3 loopback flows in one local container, X25519 against the hybrid X25519MLKEM768 (not 5G traffic; only the difference between groups is the subject)",
+ "preregistration": {
+  "path": "references/telecom-nidd-pq-tls-flows-preregistration.md",
+  "sha256": "f997c6ffc04033f94a7ae45bfc603fcc77168aaa86a4ba1cbf5c3939fb12cc62"
+ },
+ "graphs_sha256": {
+  "telecom_ids.nidd": "de6444c2af766a45a354f0e839f64db904fcbc6eb854a585ce6685ab6ec51213",
+  "telecom_ids.nidd_federated": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df"
+ },
+ "square_network_sha256": "65242f00ae23d7520663083c0cb2e056119ff356951fb99f8b7491b34495594f",
+ "flow_tables_sha256": {
+  "decision": "e07b09c9d8b7744ff94184e9ed0d44661ca66d7acbef47374c577c00f733c731",
+  "loopback": "5c828b2d2052794a0e91b1abb70b1aa905db7fcee5de8cebb87ed49a125ac4f9"
+ },
+ "runs": {
+  "decision": {
+   "lines": [
+    "shape=1 n=200",
+    "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "tcpdump version 4.99.5",
+    "Argus Version 5.0.4",
+    "Ra Version 5.0.4",
+    "ip utility, iproute2-6.15.0, libbpf 1.5.0",
+    "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc netem state UNKNOWN mode DEFAULT group default qlen 1000",
+    "qdisc netem 8004: root refcnt 2 limit 1000 delay 10ms seed 14831574483518369521",
+    "packets 13451",
+    "e8f92728eececced849b97735892dfe78943a047c81fb1cb5d642b6cd6a74924  /out/capture.pcap",
+    "e07b09c9d8b7744ff94184e9ed0d44661ca66d7acbef47374c577c00f733c731  /out/flows.csv"
+   ],
+   "packets": 13451,
+   "capture_sha256": "e8f92728eececced849b97735892dfe78943a047c81fb1cb5d642b6cd6a74924"
+  },
+  "loopback": {
+   "lines": [
+    "shape=0 n=200",
+    "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "tcpdump version 4.99.5",
+    "Argus Version 5.0.4",
+    "Ra Version 5.0.4",
+    "ip utility, iproute2-6.15.0, libbpf 1.5.0",
+    "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000",
+    "qdisc noqueue 0: root refcnt 2 ",
+    "packets 10963",
+    "14a634316dff525490bab9a7d142ef925e0b28babc800523ec6eec03d1d917c6  /out/capture.pcap",
+    "5c828b2d2052794a0e91b1abb70b1aa905db7fcee5de8cebb87ed49a125ac4f9  /out/flows.csv"
+   ],
+   "packets": 10963,
+   "capture_sha256": "14a634316dff525490bab9a7d142ef925e0b28babc800523ec6eec03d1d917c6"
+  }
+ },
+ "groups": {
+  "A": "X25519 only",
+  "B": "X25519MLKEM768 only",
+  "C": "key shares for both, hybrid first"
+ },
+ "sessions_per_group": 200,
+ "min_flows": 190,
+ "paths": {
+  "decision": {
+   "flows": {
+    "A": 200,
+    "B": 200,
+    "C": 200
+   },
+   "testable": {
+    "A": true,
+    "B": true,
+    "C": true
+   },
+   "flows_outside_the_groups": 0,
+   "M1": {
+    "telecom_ids.nidd": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    },
+    "telecom_ids.nidd_federated": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    },
+    "telecom_ids.square_network": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    }
+   },
+   "M3": {
+    "Dur": {
+     "median": {
+      "A": 0.0836365,
+      "B": 0.084292,
+      "C": 0.08438999999999999
+     },
+     "ks_B_vs_A": 0.47,
+     "ks_C_vs_A": 0.46499999999999997
+    },
+    "sTos": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dTos": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "sTtl": {
+     "median": {
+      "A": 64.0,
+      "B": 64.0,
+      "C": 64.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dTtl": {
+     "median": {
+      "A": 64.0,
+      "B": 64.0,
+      "C": 64.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "sHops": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dHops": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "TotPkts": {
+     "median": {
+      "A": 21.0,
+      "B": 22.0,
+      "C": 24.0
+     },
+     "ks_B_vs_A": 0.92,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcPkts": {
+     "median": {
+      "A": 11.0,
+      "B": 11.0,
+      "C": 12.0
+     },
+     "ks_B_vs_A": 0.015,
+     "ks_C_vs_A": 0.92
+    },
+    "DstPkts": {
+     "median": {
+      "A": 10.0,
+      "B": 11.0,
+      "C": 12.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "TotBytes": {
+     "median": {
+      "A": 7261.0,
+      "B": 9581.0,
+      "C": 9759.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcBytes": {
+     "median": {
+      "A": 1130.0,
+      "B": 2306.0,
+      "C": 2418.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "DstBytes": {
+     "median": {
+      "A": 6131.0,
+      "B": 7275.0,
+      "C": 7341.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "sMeanPktSz": {
+     "median": {
+      "A": 102.727272,
+      "B": 209.636368,
+      "C": 201.5
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "dMeanPktSz": {
+     "median": {
+      "A": 613.099976,
+      "B": 661.363647,
+      "C": 611.75
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "Load": {
+     "median": {
+      "A": 626395.65625,
+      "B": 827132.75,
+      "C": 848320.34375
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcLoad": {
+     "median": {
+      "A": 98443.859375,
+      "B": 199166.578125,
+      "C": 210315.375
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "DstLoad": {
+     "median": {
+      "A": 527845.6875,
+      "B": 627770.125,
+      "C": 638005.40625
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "Loss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "SrcLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "DstLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "pLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "SrcGap": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "DstGap": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "Rate": {
+     "median": {
+      "A": 239.406273,
+      "B": 249.31438400000002,
+      "C": 272.73643500000003
+     },
+     "ks_B_vs_A": 0.875,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcRate": {
+     "median": {
+      "A": 119.7031365,
+      "B": 118.721134,
+      "C": 130.4391635
+     },
+     "ks_B_vs_A": 0.45500000000000007,
+     "ks_C_vs_A": 0.92
+    },
+    "DstRate": {
+     "median": {
+      "A": 107.6085205,
+      "B": 118.6352235,
+      "C": 130.347191
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcWin": {
+     "median": {
+      "A": 66944.0,
+      "B": 68352.0,
+      "C": 68352.0
+     },
+     "ks_B_vs_A": 0.98,
+     "ks_C_vs_A": 0.98
+    },
+    "DstWin": {
+     "median": {
+      "A": 64896.0,
+      "B": 67072.0,
+      "C": 67072.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "sVid": {
+     "median": {
+      "A": null,
+      "B": null,
+      "C": null
+     },
+     "ks_B_vs_A": null,
+     "ks_C_vs_A": null
+    },
+    "dVid": {
+     "median": {
+      "A": null,
+      "B": null,
+      "C": null
+     },
+     "ks_B_vs_A": null,
+     "ks_C_vs_A": null
+    },
+    "SrcTCPBase": {
+     "median": {
+      "A": 2159265599.0,
+      "B": 2199291573.0,
+      "C": 2171924197.5
+     },
+     "ks_B_vs_A": 0.065,
+     "ks_C_vs_A": 0.040000000000000036
+    },
+    "DstTCPBase": {
+     "median": {
+      "A": 2040175571.0,
+      "B": 2321062423.0,
+      "C": 2286231493.5
+     },
+     "ks_B_vs_A": 0.135,
+     "ks_C_vs_A": 0.09999999999999998
+    },
+    "TcpRtt": {
+     "median": {
+      "A": 0.0200665,
+      "B": 0.020069,
+      "C": 0.02007
+     },
+     "ks_B_vs_A": 0.07999999999999996,
+     "ks_C_vs_A": 0.09499999999999997
+    },
+    "SynAck": {
+     "median": {
+      "A": 0.010032,
+      "B": 0.010034,
+      "C": 0.0100335
+     },
+     "ks_B_vs_A": 0.08999999999999997,
+     "ks_C_vs_A": 0.08499999999999996
+    },
+    "AckDat": {
+     "median": {
+      "A": 0.010035,
+      "B": 0.010036,
+      "C": 0.010037
+     },
+     "ks_B_vs_A": 0.040000000000000036,
+     "ks_C_vs_A": 0.08499999999999996
+    }
+   },
+   "M2": {
+    "telecom_ids.nidd": {
+     "B_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     },
+     "C_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     }
+    },
+    "telecom_ids.nidd_federated": {
+     "B_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     },
+     "C_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     }
+    },
+    "telecom_ids.square_network": {
+     "B_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     },
+     "C_vs_A": {
+      "benign_b": [
+       200,
+       200
+      ],
+      "benign_a": [
+       200,
+       200
+      ],
+      "p": 1.0,
+      "differs": false
+     }
+    }
+   }
+  },
+  "loopback": {
+   "flows": {
+    "A": 200,
+    "B": 200,
+    "C": 200
+   },
+   "testable": {
+    "A": true,
+    "B": true,
+    "C": true
+   },
+   "flows_outside_the_groups": 0,
+   "M1": {
+    "telecom_ids.nidd": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    },
+    "telecom_ids.nidd_federated": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    },
+    "telecom_ids.square_network": {
+     "A": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "B": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     },
+     "C": {
+      "n": 200,
+      "read_as_benign": 200,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9817246596448638,
+       1.0
+      ],
+      "predicted": {
+       "Benign": 200
+      }
+     }
+    }
+   },
+   "M3": {
+    "Dur": {
+     "median": {
+      "A": 0.0011510000000000001,
+      "B": 0.0012430000000000002,
+      "C": 0.0013705
+     },
+     "ks_B_vs_A": 0.275,
+     "ks_C_vs_A": 0.305
+    },
+    "sTos": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dTos": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "sTtl": {
+     "median": {
+      "A": 64.0,
+      "B": 64.0,
+      "C": 64.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dTtl": {
+     "median": {
+      "A": 64.0,
+      "B": 64.0,
+      "C": 64.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "sHops": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "dHops": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "TotPkts": {
+     "median": {
+      "A": 18.0,
+      "B": 18.0,
+      "C": 18.0
+     },
+     "ks_B_vs_A": 0.04999999999999993,
+     "ks_C_vs_A": 0.14
+    },
+    "SrcPkts": {
+     "median": {
+      "A": 10.0,
+      "B": 10.0,
+      "C": 10.0
+     },
+     "ks_B_vs_A": 0.04999999999999993,
+     "ks_C_vs_A": 0.14
+    },
+    "DstPkts": {
+     "median": {
+      "A": 8.0,
+      "B": 8.0,
+      "C": 8.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0050000000000000044
+    },
+    "TotBytes": {
+     "median": {
+      "A": 7063.0,
+      "B": 9317.0,
+      "C": 9363.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "SrcBytes": {
+     "median": {
+      "A": 1064.0,
+      "B": 2240.0,
+      "C": 2286.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "DstBytes": {
+     "median": {
+      "A": 5999.0,
+      "B": 7077.0,
+      "C": 7077.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "sMeanPktSz": {
+     "median": {
+      "A": 106.400002,
+      "B": 224.0,
+      "C": 228.600006
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "dMeanPktSz": {
+     "median": {
+      "A": 749.875,
+      "B": 884.625,
+      "C": 884.625
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "Load": {
+     "median": {
+      "A": 43281562.0,
+      "B": 53136826.0,
+      "C": 48162396.0
+     },
+     "ks_B_vs_A": 0.22000000000000003,
+     "ks_C_vs_A": 0.13500000000000004
+    },
+    "SrcLoad": {
+     "median": {
+      "A": 6760573.25,
+      "B": 13139164.0,
+      "C": 12013596.0
+     },
+     "ks_B_vs_A": 0.52,
+     "ks_C_vs_A": 0.47
+    },
+    "DstLoad": {
+     "median": {
+      "A": 36486770.0,
+      "B": 39858822.0,
+      "C": 36148798.0
+     },
+     "ks_B_vs_A": 0.10999999999999999,
+     "ks_C_vs_A": 0.14
+    },
+    "Loss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "SrcLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "DstLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "pLoss": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "SrcGap": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "DstGap": {
+     "median": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+     },
+     "ks_B_vs_A": 0.0,
+     "ks_C_vs_A": 0.0
+    },
+    "Rate": {
+     "median": {
+      "A": 14938.5927735,
+      "B": 13849.5654295,
+      "C": 12443.441406
+     },
+     "ks_B_vs_A": 0.2899999999999999,
+     "ks_C_vs_A": 0.29999999999999993
+    },
+    "SrcRate": {
+     "median": {
+      "A": 8077.565673499999,
+      "B": 7389.2421875,
+      "C": 6685.998046999999
+     },
+     "ks_B_vs_A": 0.28,
+     "ks_C_vs_A": 0.30499999999999994
+    },
+    "DstRate": {
+     "median": {
+      "A": 6081.7092285,
+      "B": 5631.5949705,
+      "C": 5173.916992
+     },
+     "ks_B_vs_A": 0.2749999999999999,
+     "ks_C_vs_A": 0.30499999999999994
+    },
+    "SrcWin": {
+     "median": {
+      "A": 94592.0,
+      "B": 94592.0,
+      "C": 94592.0
+     },
+     "ks_B_vs_A": 0.06,
+     "ks_C_vs_A": 0.10499999999999998
+    },
+    "DstWin": {
+     "median": {
+      "A": 65536.0,
+      "B": 67200.0,
+      "C": 68224.0
+     },
+     "ks_B_vs_A": 1.0,
+     "ks_C_vs_A": 1.0
+    },
+    "sVid": {
+     "median": {
+      "A": null,
+      "B": null,
+      "C": null
+     },
+     "ks_B_vs_A": null,
+     "ks_C_vs_A": null
+    },
+    "dVid": {
+     "median": {
+      "A": null,
+      "B": null,
+      "C": null
+     },
+     "ks_B_vs_A": null,
+     "ks_C_vs_A": null
+    },
+    "SrcTCPBase": {
+     "median": {
+      "A": 2164495933.5,
+      "B": 2204259489.0,
+      "C": 2036519839.0
+     },
+     "ks_B_vs_A": 0.04500000000000004,
+     "ks_C_vs_A": 0.07999999999999999
+    },
+    "DstTCPBase": {
+     "median": {
+      "A": 2406932666.0,
+      "B": 2214933799.0,
+      "C": 2026129074.5
+     },
+     "ks_B_vs_A": 0.06000000000000005,
+     "ks_C_vs_A": 0.11499999999999999
+    },
+    "TcpRtt": {
+     "median": {
+      "A": 1.5e-05,
+      "B": 1.3e-05,
+      "C": 1.4e-05
+     },
+     "ks_B_vs_A": 0.14,
+     "ks_C_vs_A": 0.10499999999999998
+    },
+    "SynAck": {
+     "median": {
+      "A": 8e-06,
+      "B": 7e-06,
+      "C": 8e-06
+     },
+     "ks_B_vs_A": 0.15000000000000002,
+     "ks_C_vs_A": 0.09999999999999998
+    },
+    "AckDat": {
+     "median": {
+      "A": 7e-06,
+      "B": 6e-06,
+      "C": 7e-06
+     },
+     "ks_B_vs_A": 0.125,
+     "ks_C_vs_A": 0.07999999999999996
+    }
+   }
+  }
+ },
+ "decision": {
+  "H1": "fails",
+  "level": 0.008333333333333333,
+  "comparisons_that_differ": [],
+  "comparisons_tested": 6
+ }
+}
