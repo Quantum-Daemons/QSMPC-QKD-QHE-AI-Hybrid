@@ -277,7 +277,8 @@ jobs:
 
       - name: Install the generators
         run: |
-          python -m pip install --quiet "cyclonedx-bom==9.0.0" "jsonschema==4.26.0"
+          python -m pip install --quiet "cyclonedx-bom==9.0.0" "jsonschema==4.26.0" "rfc3339-validator==0.1.4" \
+            "rfc3986-validator==0.1.1" "rfc3987-syntax==1.1.0" "lark==1.3.1"
           cargo install cargo-cyclonedx --version 0.5.10 --locked
 
       - name: The installed packages' SBOM, from the python job
@@ -486,6 +487,33 @@ jobs:
         run: |
           [ "$OUTCOME" = failure ] || { echo "the action passed a CBOM that breaks the schema"; exit 1; }
           echo "PASS  the action passes the CBOM and fails a broken copy"
+
+      # The formats are checked (2026-12-10): a malformed timestamp must fail, and a JSF signature must pass. Before
+      # that date the action did the opposite of both, against the CycloneDX 1.7.2 examples.
+      - name: A copy with a malformed timestamp, and a copy carrying a JSF signature
+        run: |
+          mkdir -p "$RUNNER_TEMP/timestamp" "$RUNNER_TEMP/signed"
+          python3 -c "import json,sys; d=json.load(open('web/public/cbom/qsh.cdx.json')); d.setdefault('metadata',{})['timestamp']='2026-13-45T99:99:99Z'; json.dump(d, open(sys.argv[1],'w'))" "$RUNNER_TEMP/timestamp/qsh.cdx.json"
+          python3 -c "import json,sys; d=json.load(open('web/public/cbom/qsh.cdx.json')); d['components'][0]['signature']={'algorithm':'ES256','value':'c2lnbmF0dXJl'}; json.dump(d, open(sys.argv[1],'w'))" "$RUNNER_TEMP/signed/qsh.cdx.json"
+
+      - name: The action fails the malformed timestamp
+        id: timestamp
+        continue-on-error: true
+        uses: ./actions/cbom-check
+        with:
+          files: ${{ runner.temp }}/timestamp/qsh.cdx.json
+
+      - name: The action passes the JSF signature
+        uses: ./actions/cbom-check
+        with:
+          files: ${{ runner.temp }}/signed/qsh.cdx.json
+
+      - name: The timestamp did fail
+        env:
+          OUTCOME: ${{ steps.timestamp.outcome }}
+        run: |
+          [ "$OUTCOME" = failure ] || { echo "the action passed a malformed date-time"; exit 1; }
+          echo "PASS  the action checks the formats the schema declares"
 
   osv:
     name: known vulnerabilities in the lockfiles

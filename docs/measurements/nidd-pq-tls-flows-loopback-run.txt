@@ -1,0 +1,11 @@
+shape=0 n=200
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+tcpdump version 4.99.5
+Argus Version 5.0.4
+Ra Version 5.0.4
+ip utility, iproute2-6.15.0, libbpf 1.5.0
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+qdisc noqueue 0: root refcnt 2 
+packets 10963
+14a634316dff525490bab9a7d142ef925e0b28babc800523ec6eec03d1d917c6  /out/capture.pcap
+5c828b2d2052794a0e91b1abb70b1aa905db7fcee5de8cebb87ed49a125ac4f9  /out/flows.csv

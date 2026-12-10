@@ -273,6 +273,11 @@ FROZEN = {
         "c3767540a5befb4ca24ac09008ceebb3e55b1dc53c2e6a6f4f2ace2c40e0f2fe",
     "references/medical-r1b-external-sites-preregistration.md":
         "081d41734fb9c38debccfb83bea1783c3cae8ce6826426db14f4ece8fe0b1567",
+    # The published QSDC points against the satellite page's formulas: committed 2026-12-10 (e35157e6) before any point
+    # was computed. Its "10 log10(...)" is prose because it was written untracked, where this test does not read, and the
+    # file is kept as frozen rather than retypeset after its first points were read.
+    "references/satellite-qsdc-published-points-preregistration.md":
+        "13250dd81271884e529a7efffae9d9e7168b23b7ff3d2956ed5ed23466a82151",
 }
 
 

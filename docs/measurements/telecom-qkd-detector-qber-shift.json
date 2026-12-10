@@ -1,0 +1,1756 @@
+{
+ "what": "The shipped QKD-attack detector with only its QBER input moved to honest commercial levels (the other six inputs synthetic; no real telemetry for the detector, no real attack)",
+ "preregistration": {
+  "path": "references/telecom-qkd-detector-qber-shift-preregistration.md",
+  "sha256": "d3f78d8f5ddc5d0392e1c4e564e041f17a248c4ac52def995f4d936588bff06a"
+ },
+ "graphs_sha256": {
+  "telecom_ids.qml": "505c91b833b850f5ac88a8531fc87cc923a7789faca2ad871ca3fdc1732b0834",
+  "telecom_ids.student": "416fb8420048ac6cb139bf2eb0be5f39fe6c38abed3ecb3ecd2ec7c8deb59891"
+ },
+ "student_weights_agree_with_graph": 1.0,
+ "seed": 20261210,
+ "n_per_class": 400,
+ "normal_level": 0.015,
+ "record": {
+  "doi": "10.5281/zenodo.21792844",
+  "licence": "CC BY 4.0",
+  "attribution": "IrelandQCI Project / CONNECT Centre, Trinity College Dublin"
+ },
+ "decision_levels": {
+  "L1": {
+   "label": "Toshiba LE production, full attenuation sweep",
+   "file": "characterisation_toshiba_production_full_sweep.csv",
+   "md5": "3aa848b20a55d20cdef5dd116831f167",
+   "rows_positive_key": 17274,
+   "level": 0.0219,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9831081126446959,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9825085623407207,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.173891938729541,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  },
+  "L2": {
+   "label": "IDQ Clavis3 (COW protocol), full sweep",
+   "file": "characterisation_clavis3_full_sweep.csv",
+   "md5": "b041fcf8f81642bb3e339e6538e2ff49",
+   "rows_positive_key": 762,
+   "level": 0.0265925,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9793409297419879,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9815688278087586,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.1738916936649586,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  },
+  "L3": {
+   "label": "IDQ ClavisXGR (COW protocol), full sweep",
+   "file": "characterisation_clavisxgr_full_sweep.csv",
+   "md5": "16339e224c0394276288763b43d76b4a",
+   "rows_positive_key": 23409,
+   "level": 0.008256,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9821870106133902,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9809612304092159,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.1738922111203673,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  },
+  "L4": {
+   "label": "Toshiba LE research, fixed attenuation baseline",
+   "file": "characterisation_perturbation_baseline.csv",
+   "md5": "969f308788e6181380523f2931d952cd",
+   "rows_positive_key": 315,
+   "level": 0.0211,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9837300536595903,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9834473076338146,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.173891938729541,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  },
+  "L5": {
+   "label": "Toshiba MU, no added fibre, no classical light",
+   "file": "baseline_no_signal_no_added_fibre_full_sweep.csv",
+   "md5": "df5e9700d992a6807a181d560967198e",
+   "rows_positive_key": 430,
+   "level": 0.04375,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9493867192053751,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9709009871881145,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.1738924288587054,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  },
+  "L6": {
+   "label": "Toshiba MU, 50 km of added fibre, no classical light",
+   "file": "baseline_no_signal_50km_added_fibre_full_sweep.csv",
+   "md5": "e171850d7b319e3361a345ac6008e99a",
+   "rows_positive_key": 332,
+   "level": 0.0457,
+   "M1": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "M2": {
+    "telecom_ids.qml": {
+     "macro_f1": 0.9427045252159761,
+     "macro_f1_no_shift": 0.9846799279325428
+    },
+    "telecom_ids.student": {
+     "macro_f1": 0.9683432711204298,
+     "macro_f1_no_shift": 0.9818945138783473
+    }
+   },
+   "M3": {
+    "tau": 2.1738924288587054,
+    "false_alarms": 7,
+    "n": 200,
+    "interval_95": [
+     0.014185525898419248,
+     0.0707809983509772
+    ],
+    "flagged_fraction_by_attack": {
+     "intercept_resend": 1.0,
+     "photon_number_splitting": 0.765,
+     "trojan_horse": 0.43,
+     "detector_blinding": 0.0,
+     "wavelength_trojan": 0.6625,
+     "rng_manipulation": 0.44,
+     "combined": 0.9625
+    }
+   }
+  }
+ },
+ "decision": {
+  "H1_random_forest": "fails",
+  "H1s_student": "fails",
+  "levels_read_as_attack": {
+   "telecom_ids.qml": [],
+   "telecom_ids.student": []
+  }
+ },
+ "descriptive": {
+  "grid": {
+   "0.0000": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0025": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0050": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0075": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0100": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0125": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0150": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0175": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0200": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0225": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0250": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0275": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0300": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 400,
+     "fraction": 1.0,
+     "interval_95": [
+      0.9908201954163347,
+      1.0
+     ],
+     "predicted": {
+      "normal": 400
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0325": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0350": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0375": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0400": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0425": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0450": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0475": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 398,
+     "fraction": 0.995,
+     "interval_95": [
+      0.9820558553944145,
+      0.9993939021906778
+     ],
+     "predicted": {
+      "normal": 398,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 1
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0500": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 396,
+     "fraction": 0.99,
+     "interval_95": [
+      0.9745951990926638,
+      0.9972688040287571
+     ],
+     "predicted": {
+      "normal": 396,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 3
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0525": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 393,
+     "fraction": 0.9825,
+     "interval_95": [
+      0.9642771264063807,
+      0.9929358717792461
+     ],
+     "predicted": {
+      "normal": 393,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 6
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0550": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 392,
+     "fraction": 0.98,
+     "interval_95": [
+      0.9609737232883799,
+      0.9913268296308817
+     ],
+     "predicted": {
+      "normal": 392,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 7
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0575": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 389,
+     "fraction": 0.9725,
+     "interval_95": [
+      0.9513284510919109,
+      0.9861938697657968
+     ],
+     "predicted": {
+      "normal": 389,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 10
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   },
+   "0.0600": {
+    "telecom_ids.qml": {
+     "n": 400,
+     "read_as_normal": 390,
+     "fraction": 0.975,
+     "interval_95": [
+      0.95450572070122,
+      0.9879478798868141
+     ],
+     "predicted": {
+      "normal": 390,
+      "wavelength_trojan": 1,
+      "rng_manipulation": 9
+     },
+     "reads_honest_as_attack": false
+    },
+    "telecom_ids.student": {
+     "n": 400,
+     "read_as_normal": 399,
+     "fraction": 0.9975,
+     "interval_95": [
+      0.9861502300379867,
+      0.9999367074830952
+     ],
+     "predicted": {
+      "normal": 399,
+      "wavelength_trojan": 1
+     },
+     "reads_honest_as_attack": false
+    }
+   }
+  },
+  "p1_per_setting_medians": {
+   "A@9dB": {
+    "level": 0.02035,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 400,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9908201954163347,
+       1.0
+      ],
+      "predicted": {
+       "normal": 400
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "A@12dB": {
+    "level": 0.0215,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 400,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9908201954163347,
+       1.0
+      ],
+      "predicted": {
+       "normal": 400
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "A@15dB": {
+    "level": 0.0215,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 400,
+      "fraction": 1.0,
+      "interval_95": [
+       0.9908201954163347,
+       1.0
+      ],
+      "predicted": {
+       "normal": 400
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@10dB": {
+    "level": 0.03275,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@15dB": {
+    "level": 0.0366,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@20dB": {
+    "level": 0.03955,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@25dB": {
+    "level": 0.04265,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@27dB": {
+    "level": 0.0537,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 392,
+      "fraction": 0.98,
+      "interval_95": [
+       0.9609737232883799,
+       0.9913268296308817
+      ],
+      "predicted": {
+       "normal": 392,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 7
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@28dB": {
+    "level": 0.052,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 394,
+      "fraction": 0.985,
+      "interval_95": [
+       0.967638705519225,
+       0.9944758904954193
+      ],
+      "predicted": {
+       "normal": 394,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 5
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B0@29dB": {
+    "level": 0.0623,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 391,
+      "fraction": 0.9775,
+      "interval_95": [
+       0.9577189699633272,
+       0.9896611490413162
+      ],
+      "predicted": {
+       "normal": 391,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 8
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@0dB": {
+    "level": 0.03685,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@2dB": {
+    "level": 0.038849999999999996,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@4dB": {
+    "level": 0.03995,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@6dB": {
+    "level": 0.04555,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 398,
+      "fraction": 0.995,
+      "interval_95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ],
+      "predicted": {
+       "normal": 398,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 1
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@8dB": {
+    "level": 0.0502,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 396,
+      "fraction": 0.99,
+      "interval_95": [
+       0.9745951990926638,
+       0.9972688040287571
+      ],
+      "predicted": {
+       "normal": 396,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 3
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@9dB": {
+    "level": 0.05525,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 392,
+      "fraction": 0.98,
+      "interval_95": [
+       0.9609737232883799,
+       0.9913268296308817
+      ],
+      "predicted": {
+       "normal": 392,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 7
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   },
+   "B50@10dB": {
+    "level": 0.0602,
+    "M1": {
+     "telecom_ids.qml": {
+      "n": 400,
+      "read_as_normal": 390,
+      "fraction": 0.975,
+      "interval_95": [
+       0.95450572070122,
+       0.9879478798868141
+      ],
+      "predicted": {
+       "normal": 390,
+       "wavelength_trojan": 1,
+       "rng_manipulation": 9
+      },
+      "reads_honest_as_attack": false
+     },
+     "telecom_ids.student": {
+      "n": 400,
+      "read_as_normal": 399,
+      "fraction": 0.9975,
+      "interval_95": [
+       0.9861502300379867,
+       0.9999367074830952
+      ],
+      "predicted": {
+       "normal": 399,
+       "wavelength_trojan": 1
+      },
+      "reads_honest_as_attack": false
+     }
+    }
+   }
+  }
+ }
+}

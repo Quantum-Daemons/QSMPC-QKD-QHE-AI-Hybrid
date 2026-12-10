@@ -1,0 +1,4041 @@
+{
+ "what": "False alarms of a QBER monitor on honest commercial QKD measurements (no attack data; every alarm is a false alarm)",
+ "preregistration": {
+  "path": "references/telecom-qkd-honest-false-alarms-preregistration.md",
+  "sha256": "415d61297d5f2df8bd37300720e8720f69798a13b8a7d3acce5fb97b8afd8cb6"
+ },
+ "record": {
+  "doi": "10.5281/zenodo.21792844",
+  "licence": "CC BY 4.0",
+  "attribution": "IrelandQCI Project / CONNECT Centre, Trinity College Dublin",
+  "files_md5": {
+   "characterisation_perturbation_baseline.csv": "969f308788e6181380523f2931d952cd",
+   "characterisation_perturbation_1s_settling.csv": "903d21dd02a28c15d306bbc0805c5393",
+   "characterisation_perturbation_2s_settling.csv": "b3978b44dd6b817a590e829730c92948",
+   "characterisation_perturbation_5s_settling.csv": "8532e74a9a17fe6181e4b9ce12c9913d",
+   "characterisation_perturbation_20s_settling.csv": "1fa3d6c6af6ef3e83f33f94c2b2f25f2",
+   "characterisation_perturbation_continuous.csv": "8eaf663a1461973d645d895ca9cfc46c",
+   "characterisation_perturbation_continuous_noisy.csv": "5c3edcff522f0df8c8d96f46e8c18780",
+   "characterisation_perturbation_random.csv": "493b2543350d80cb80525d4d7c92fac2",
+   "baseline_no_signal_no_added_fibre_full_sweep.csv": "df5e9700d992a6807a181d560967198e",
+   "roadm_3dbm_injected_signal_no_added_fibre_full_sweep.csv": "e400af6ae4fe693e42a160f9429a8895",
+   "roadm_7dbm_injected_signal_no_added_fibre_full_sweep.csv": "6d12509c4306eda78248c21b73951810",
+   "roadm_9dbm_injected_signal_no_added_fibre_full_sweep.csv": "847d94e867b7e6ec96105a52c3025d88",
+   "roadm_12dbm_injected_signal_no_added_fibre_full_sweep.csv": "9a7b916047e0d04caeae34567ef62a33",
+   "baseline_no_signal_50km_added_fibre_full_sweep.csv": "e171850d7b319e3361a345ac6008e99a",
+   "roadm_3dbm_injected_signal_50km_added_fibre_full_sweep.csv": "0deba82b85e2ca0ddaf4e528e720375a",
+   "roadm_7dbm_injected_signal_50km_added_fibre_full_sweep.csv": "642000d2445e2c2cc0a9eee7211e6bb0",
+   "roadm_9dbm_injected_signal_50km_added_fibre_full_sweep.csv": "cd100e0f30e7956755c20f7404742087",
+   "roadm_12dbm_injected_signal_50km_added_fibre_full_sweep.csv": "45d12545ee834267b3e1b2b9cb5abfd1"
+  }
+ },
+ "rules": {
+  "alpha": 0.01,
+  "level_per_test": 0.0033333333333333335,
+  "report_confidence": 0.95,
+  "seed": 20261210,
+  "min_reference_rows": 10,
+  "quantile": 0.99
+ },
+ "families": {
+  "A": "perturbation, Toshiba LE research, no added fibre",
+  "B0": "coexistence, Toshiba MU, no added fibre",
+  "B50": "coexistence, Toshiba MU, 50 km of added fibre"
+ },
+ "primary": {
+  "A": {
+   "calibration_condition": "baseline",
+   "monitor": {
+    "tau": 2.9977367087848683,
+    "n_calibration": 156,
+    "rows_per_setting": {
+     "9": 52,
+     "12": 52,
+     "15": 52
+    },
+    "median": {
+     "9": 0.02035,
+     "12": 0.0215,
+     "15": 0.0215
+    },
+    "scale": {
+     "9": 0.0028910700000000004,
+     "12": 0.0026686799999999992,
+     "15": 0.002223899999999999
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 159,
+    "k": 1,
+    "no_reference": 0,
+    "per_setting": {
+     "9": {
+      "n": 53,
+      "k": 0
+     },
+     "12": {
+      "n": 53,
+      "k": 0
+     },
+     "15": {
+      "n": 53,
+      "k": 1
+     }
+    },
+    "zero_key_rows": 0,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.006289308176100629,
+    "interval_95": [
+     0.0001592188200946108,
+     0.03454214013273887
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "1s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 11,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 6
+       },
+       "15": {
+        "n": 104,
+        "k": 5
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.035256410256410256,
+      "interval_95": [
+       0.017728860403778326,
+       0.06220668621847496
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.048704766977117606,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 10,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 6
+       },
+       "12": {
+        "n": 52,
+        "k": 4
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0641025641025641,
+      "interval_95": [
+       0.03116494491000926,
+       0.1147260516735779
+      ],
+      "interval_95_contains_alpha": false,
+      "k_with_calibration_monitor": 8,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 6
+      },
+      "p_mcnemar_fewer": 0.828125,
+      "p_above_T0": 0.004744874410513949,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2760979746006034,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.018500000000000003,
+       "12": 0.02225,
+       "15": 0.022850000000000002
+      },
+      "scale": {
+       "9": 0.00207564,
+       "12": 0.00252042,
+       "15": 0.0030393300000000046
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "2s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 8,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 4
+       },
+       "15": {
+        "n": 104,
+        "k": 4
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.02564102564102564,
+      "interval_95": [
+       0.011133551652391655,
+       0.04989599320147502
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.13472643270707269,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 0
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.023369271591380202
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 4,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.0625,
+      "p_above_T0": 1.0,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.918470126483078,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0195,
+       "12": 0.0202,
+       "15": 0.022449999999999998
+      },
+      "scale": {
+       "9": 0.003187590000000001,
+       "12": 0.003113459999999999,
+       "15": 0.0022980300000000013
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "5s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 10,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 4
+       },
+       "12": {
+        "n": 104,
+        "k": 3
+       },
+       "15": {
+        "n": 104,
+        "k": 3
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.03205128205128205,
+      "interval_95": [
+       0.015474753259989973,
+       0.05815210701485192
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.06887986750804412,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 1
+       },
+       "12": {
+        "n": 52,
+        "k": 2
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.00398354156116442,
+       0.05516993730308048
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 5,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.25,
+      "p_above_T0": 0.3041689559973681,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2651484492844287,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.01965,
+       "12": 0.021150000000000002,
+       "15": 0.02265
+      },
+      "scale": {
+       "9": 0.003261719999999998,
+       "12": 0.0027428099999999987,
+       "15": 0.0028910700000000004
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "20s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 14,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 2
+       },
+       "15": {
+        "n": 104,
+        "k": 10
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.04487179487179487,
+      "interval_95": [
+       0.024745753607917302,
+       0.07414183926017207
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.016624975029750626,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 2
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.01282051282051282,
+      "interval_95": [
+       0.0015564121738103802,
+       0.04554301567285573
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 3,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.49283451603306705,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 4.211820075842741,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0182,
+       "12": 0.0205,
+       "15": 0.02305
+      },
+      "scale": {
+       "9": 0.0021497700000000022,
+       "12": 0.0025945499999999997,
+       "15": 0.003335849999999998
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "continuous": {
+     "T1": {
+      "n": 312,
+      "k": 12,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 4
+       },
+       "15": {
+        "n": 104,
+        "k": 6
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.038461538461538464,
+      "interval_95": [
+       0.020028860094518763,
+       0.06622027067696099
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.03422376790322621,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 1,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 1
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.00641025641025641,
+      "interval_95": [
+       0.00016228047202441215,
+       0.0351967007148116
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 5,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.0625,
+      "p_above_T0": 0.74601152562936,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2075782783998075,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0208,
+       "12": 0.0212,
+       "15": 0.0238
+      },
+      "scale": {
+       "9": 0.0029652000000000025,
+       "12": 0.00333585,
+       "15": 0.0022980299999999987
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "continuous_noisy": {
+     "T1": {
+      "n": 312,
+      "k": 6,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 2
+       },
+       "15": {
+        "n": 104,
+        "k": 4
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.007089253691338262,
+       0.04138524545972582
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.25363748181635165,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 0
+       },
+       "12": {
+        "n": 52,
+        "k": 2
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.01282051282051282,
+      "interval_95": [
+       0.0015564121738103802,
+       0.04554301567285573
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 3,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.49283451603306705,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2825216961194275,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.01965,
+       "12": 0.0211,
+       "15": 0.0223
+      },
+      "scale": {
+       "9": 0.0028910700000000004,
+       "12": 0.0023721600000000008,
+       "15": 0.0022239000000000017
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "random": {
+     "T1": {
+      "n": 312,
+      "k": 5,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 0
+       },
+       "15": {
+        "n": 104,
+        "k": 3
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.016025641025641024,
+      "interval_95": [
+       0.0052234322993849535,
+       0.037000242595236404
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.34139778672700427,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 2
+       },
+       "12": {
+        "n": 52,
+        "k": 1
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.00398354156116442,
+       0.05516993730308048
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 4,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.3041689559973681,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.5972840505418375,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0199,
+       "12": 0.0214,
+       "15": 0.0226
+      },
+      "scale": {
+       "9": 0.0015567300000000007,
+       "12": 0.0011119500000000009,
+       "15": 0.0020015100000000032
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  },
+  "B0": {
+   "calibration_condition": "no_signal",
+   "monitor": {
+    "tau": 2.832861189801699,
+    "n_calibration": 213,
+    "rows_per_setting": {
+     "10": 30,
+     "15": 27,
+     "20": 24,
+     "25": 32,
+     "27": 22,
+     "28": 49,
+     "29": 29
+    },
+    "median": {
+     "10": 0.03275,
+     "15": 0.0366,
+     "20": 0.03955,
+     "25": 0.04265,
+     "27": 0.0537,
+     "28": 0.052,
+     "29": 0.0623
+    },
+    "scale": {
+     "10": 0.0007413000000000006,
+     "15": 0.0005930399999999964,
+     "20": 0.0005189100000000046,
+     "25": 0.001260209999999995,
+     "27": 0.0005930400000000015,
+     "28": 0.0014826000000000012,
+     "29": 0.0010378199999999988
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 217,
+    "k": 2,
+    "no_reference": 0,
+    "per_setting": {
+     "10": {
+      "n": 31,
+      "k": 2
+     },
+     "15": {
+      "n": 28,
+      "k": 0
+     },
+     "20": {
+      "n": 24,
+      "k": 0
+     },
+     "25": {
+      "n": 32,
+      "k": 0
+     },
+     "27": {
+      "n": 23,
+      "k": 0
+     },
+     "28": {
+      "n": 50,
+      "k": 0
+     },
+     "29": {
+      "n": 29,
+      "k": 0
+     }
+    },
+    "zero_key_rows": 1,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.009216589861751152,
+    "interval_95": [
+     0.001118127208291968,
+     0.03289508946853662
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "injected_3dbm": {
+     "T1": {
+      "n": 348,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 50,
+        "k": 0
+       },
+       "15": {
+        "n": 50,
+        "k": 0
+       },
+       "20": {
+        "n": 50,
+        "k": 0
+       },
+       "25": {
+        "n": 50,
+        "k": 2
+       },
+       "27": {
+        "n": 50,
+        "k": 0
+       },
+       "28": {
+        "n": 50,
+        "k": 1
+       },
+       "29": {
+        "n": 48,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 2,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.008620689655172414,
+      "interval_95": [
+       0.0017813340177264335,
+       0.024985306712941684
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.7103961509766175,
+      "raises": false
+     },
+     "T2": {
+      "n": 175,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 25,
+        "k": 0
+       },
+       "15": {
+        "n": 25,
+        "k": 0
+       },
+       "20": {
+        "n": 25,
+        "k": 0
+       },
+       "25": {
+        "n": 25,
+        "k": 2
+       },
+       "27": {
+        "n": 25,
+        "k": 0
+       },
+       "28": {
+        "n": 25,
+        "k": 0
+       },
+       "29": {
+        "n": 25,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.011428571428571429,
+      "interval_95": [
+       0.0013870620850986001,
+       0.04067222709443036
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 3,
+      "discordant": {
+       "calibration_monitor_only": 1,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.6038851647304037,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 4.046944556859595,
+      "n_calibration": 173,
+      "rows_per_setting": {
+       "10": 25,
+       "15": 25,
+       "20": 25,
+       "25": 25,
+       "27": 25,
+       "28": 25,
+       "29": 23
+      },
+      "median": {
+       "10": 0.0332,
+       "15": 0.0363,
+       "20": 0.0397,
+       "25": 0.0422,
+       "27": 0.0534,
+       "28": 0.0524,
+       "29": 0.0631
+      },
+      "scale": {
+       "10": 0.0004447800000000024,
+       "15": 0.0002965199999999982,
+       "20": 0.0005930399999999964,
+       "25": 0.0008895600000000048,
+       "27": 0.0008895600000000048,
+       "28": 0.0011860799999999928,
+       "29": 0.0008895600000000048
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_7dbm": {
+     "T1": {
+      "n": 325,
+      "k": 65,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 63,
+        "k": 2
+       },
+       "15": {
+        "n": 53,
+        "k": 6
+       },
+       "20": {
+        "n": 42,
+        "k": 6
+       },
+       "25": {
+        "n": 55,
+        "k": 9
+       },
+       "27": {
+        "n": 32,
+        "k": 0
+       },
+       "28": {
+        "n": 44,
+        "k": 42
+       },
+       "29": {
+        "n": 36,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 1,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.2,
+      "interval_95": [
+       0.15788249534806406,
+       0.2476813020366656
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 9.78541909142042e-14,
+      "raises": true
+     },
+     "T2": {
+      "n": 165,
+      "k": 4,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 32,
+        "k": 2
+       },
+       "15": {
+        "n": 27,
+        "k": 0
+       },
+       "20": {
+        "n": 21,
+        "k": 0
+       },
+       "25": {
+        "n": 28,
+        "k": 2
+       },
+       "27": {
+        "n": 16,
+        "k": 0
+       },
+       "28": {
+        "n": 22,
+        "k": 0
+       },
+       "29": {
+        "n": 19,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.024242424242424242,
+      "interval_95": [
+       0.006643864380149585,
+       0.06090462567357187
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 35,
+      "discordant": {
+       "calibration_monitor_only": 31,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 4.656612873077393e-10,
+      "p_above_T0": 0.2244930022207155,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.777314891962459,
+      "n_calibration": 160,
+      "rows_per_setting": {
+       "10": 31,
+       "15": 26,
+       "20": 21,
+       "25": 27,
+       "27": 16,
+       "28": 22,
+       "29": 17
+      },
+      "median": {
+       "10": 0.0321,
+       "15": 0.03655,
+       "20": 0.0398,
+       "25": 0.0451,
+       "27": 0.049,
+       "28": 0.058800000000000005,
+       "29": 0.0619
+      },
+      "scale": {
+       "10": 0.0010378199999999988,
+       "15": 0.0020756400000000027,
+       "20": 0.0010378199999999988,
+       "25": 0.0008895599999999945,
+       "27": 0.001260209999999995,
+       "28": 0.0013343400000000022,
+       "29": 0.0007412999999999903
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_9dbm": {
+     "T1": {
+      "n": 289,
+      "k": 153,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 57,
+        "k": 9
+       },
+       "15": {
+        "n": 50,
+        "k": 14
+       },
+       "20": {
+        "n": 32,
+        "k": 19
+       },
+       "25": {
+        "n": 40,
+        "k": 40
+       },
+       "27": {
+        "n": 41,
+        "k": 41
+       },
+       "28": {
+        "n": 32,
+        "k": 30
+       },
+       "29": {
+        "n": 37,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 3,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.5294117647058824,
+      "interval_95": [
+       0.47008806305064993,
+       0.5881263345895258
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 6.995933055815273e-45,
+      "raises": true
+     },
+     "T2": {
+      "n": 146,
+      "k": 9,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 29,
+        "k": 2
+       },
+       "15": {
+        "n": 25,
+        "k": 0
+       },
+       "20": {
+        "n": 16,
+        "k": 2
+       },
+       "25": {
+        "n": 20,
+        "k": 5
+       },
+       "27": {
+        "n": 21,
+        "k": 0
+       },
+       "28": {
+        "n": 16,
+        "k": 0
+       },
+       "29": {
+        "n": 19,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 1,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.06164383561643835,
+      "interval_95": [
+       0.028572137244686532,
+       0.11379256000356057
+      ],
+      "interval_95_contains_alpha": false,
+      "k_with_calibration_monitor": 74,
+      "discordant": {
+       "calibration_monitor_only": 65,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 2.710505431213761e-20,
+      "p_above_T0": 0.005537853290376645,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 3.7096991771212657,
+      "n_calibration": 143,
+      "rows_per_setting": {
+       "10": 28,
+       "15": 25,
+       "20": 16,
+       "25": 20,
+       "27": 20,
+       "28": 16,
+       "29": 18
+      },
+      "median": {
+       "10": 0.0299,
+       "15": 0.0371,
+       "20": 0.04145,
+       "25": 0.055349999999999996,
+       "27": 0.0573,
+       "28": 0.058300000000000005,
+       "29": 0.0612
+      },
+      "scale": {
+       "10": 0.0020756399999999975,
+       "15": 0.0031134599999999963,
+       "20": 0.0011119500000000009,
+       "25": 0.0004447800000000024,
+       "27": 0.0005930399999999964,
+       "28": 0.0013343400000000022,
+       "29": 0.0017049900000000024
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_12dbm": {
+     "T1": {
+      "n": 441,
+      "k": 63,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 65,
+        "k": 5
+       },
+       "15": {
+        "n": 238,
+        "k": 0
+       },
+       "20": {
+        "n": 55,
+        "k": 0
+       },
+       "25": {
+        "n": 46,
+        "k": 21
+       },
+       "27": {
+        "n": 37,
+        "k": 37
+       }
+      },
+      "zero_key_rows": 84,
+      "zero_key_alarms": 84,
+      "testable": true,
+      "rate": 0.14285714285714285,
+      "interval_95": [
+       0.11155281158973183,
+       0.17904460002244965
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 6.70631556501119e-10,
+      "raises": true
+     },
+     "T2": {
+      "n": 222,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 33,
+        "k": 1
+       },
+       "15": {
+        "n": 119,
+        "k": 0
+       },
+       "20": {
+        "n": 28,
+        "k": 0
+       },
+       "25": {
+        "n": 23,
+        "k": 1
+       },
+       "27": {
+        "n": 19,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.009009009009009009,
+      "interval_95": [
+       0.0010929009733693423,
+       0.03216292858559481
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 32,
+      "discordant": {
+       "calibration_monitor_only": 30,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 9.313225746154785e-10,
+      "p_above_T0": 0.6968713520325758,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 1.9752943670385923,
+      "n_calibration": 219,
+      "rows_per_setting": {
+       "10": 32,
+       "15": 119,
+       "20": 27,
+       "25": 23,
+       "27": 18
+      },
+      "median": {
+       "10": 0.03155,
+       "15": 0.0336,
+       "20": 0.036,
+       "25": 0.0459,
+       "27": 0.06284999999999999
+      },
+      "scale": {
+       "10": 0.0021497700000000022,
+       "15": 0.0013343400000000072,
+       "20": 0.002075640000000008,
+       "25": 0.00252042,
+       "27": 0.0004447799999999819
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  },
+  "B50": {
+   "calibration_condition": "no_signal",
+   "monitor": {
+    "tau": 2.853614751631761,
+    "n_calibration": 164,
+    "rows_per_setting": {
+     "0": 26,
+     "2": 20,
+     "4": 22,
+     "6": 28,
+     "8": 25,
+     "9": 24,
+     "10": 19
+    },
+    "median": {
+     "0": 0.03685,
+     "2": 0.038849999999999996,
+     "4": 0.03995,
+     "6": 0.04555,
+     "8": 0.0502,
+     "9": 0.05525,
+     "10": 0.0602
+    },
+    "scale": {
+     "0": 0.0014084699999999991,
+     "2": 0.0006671700000000088,
+     "4": 0.0011119500000000009,
+     "6": 0.0009636899999999966,
+     "8": 0.001186080000000003,
+     "9": 0.0007413000000000006,
+     "10": 0.0016308599999999953
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 168,
+    "k": 3,
+    "no_reference": 0,
+    "per_setting": {
+     "0": {
+      "n": 27,
+      "k": 0
+     },
+     "2": {
+      "n": 20,
+      "k": 2
+     },
+     "4": {
+      "n": 23,
+      "k": 0
+     },
+     "6": {
+      "n": 28,
+      "k": 0
+     },
+     "8": {
+      "n": 26,
+      "k": 0
+     },
+     "9": {
+      "n": 25,
+      "k": 1
+     },
+     "10": {
+      "n": 19,
+      "k": 0
+     }
+    },
+    "zero_key_rows": 0,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.017857142857142856,
+    "interval_95": [
+     0.0036978207776748716,
+     0.051297069601533275
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "injected_3dbm": {
+     "T1": {
+      "n": 330,
+      "k": 64,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 49,
+        "k": 0
+       },
+       "2": {
+        "n": 50,
+        "k": 27
+       },
+       "4": {
+        "n": 50,
+        "k": 30
+       },
+       "6": {
+        "n": 42,
+        "k": 7
+       },
+       "8": {
+        "n": 47,
+        "k": 0
+       },
+       "9": {
+        "n": 47,
+        "k": 0
+       },
+       "10": {
+        "n": 45,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.19393939393939394,
+      "interval_95": [
+       0.15268072240267505,
+       0.24078958782571713
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 1.0711619018856211e-09,
+      "raises": true
+     },
+     "T2": {
+      "n": 167,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 25,
+        "k": 0
+       },
+       "2": {
+        "n": 25,
+        "k": 0
+       },
+       "4": {
+        "n": 25,
+        "k": 0
+       },
+       "6": {
+        "n": 21,
+        "k": 0
+       },
+       "8": {
+        "n": 24,
+        "k": 0
+       },
+       "9": {
+        "n": 24,
+        "k": 0
+       },
+       "10": {
+        "n": 23,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.021846920830611804
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 37,
+      "discordant": {
+       "calibration_monitor_only": 37,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 7.275957614183426e-12,
+      "p_above_T0": 1.0,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.9227932910653034,
+      "n_calibration": 163,
+      "rows_per_setting": {
+       "0": 24,
+       "2": 25,
+       "4": 25,
+       "6": 21,
+       "8": 23,
+       "9": 23,
+       "10": 22
+      },
+      "median": {
+       "0": 0.0381,
+       "2": 0.0407,
+       "4": 0.0433,
+       "6": 0.0474,
+       "8": 0.0501,
+       "9": 0.0544,
+       "10": 0.061799999999999994
+      },
+      "scale": {
+       "0": 0.0007413000000000006,
+       "2": 0.001334339999999997,
+       "4": 0.0020756399999999975,
+       "6": 0.0004447799999999921,
+       "8": 0.0010378199999999988,
+       "9": 0.0011860799999999928,
+       "10": 0.0005930400000000067
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_7dbm": {
+     "T1": {
+      "n": 312,
+      "k": 81,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 53,
+        "k": 3
+       },
+       "2": {
+        "n": 48,
+        "k": 34
+       },
+       "4": {
+        "n": 47,
+        "k": 43
+       },
+       "6": {
+        "n": 43,
+        "k": 1
+       },
+       "8": {
+        "n": 38,
+        "k": 0
+       },
+       "9": {
+        "n": 43,
+        "k": 0
+       },
+       "10": {
+        "n": 40,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.25961538461538464,
+      "interval_95": [
+       0.21185242202672372,
+       0.31200774564306943
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 7.398632000398082e-14,
+      "raises": true
+     },
+     "T2": {
+      "n": 158,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 27,
+        "k": 1
+       },
+       "2": {
+        "n": 24,
+        "k": 0
+       },
+       "4": {
+        "n": 24,
+        "k": 0
+       },
+       "6": {
+        "n": 22,
+        "k": 2
+       },
+       "8": {
+        "n": 19,
+        "k": 0
+       },
+       "9": {
+        "n": 22,
+        "k": 0
+       },
+       "10": {
+        "n": 20,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0189873417721519,
+      "interval_95": [
+       0.003932894137629493,
+       0.05448436121195296
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 44,
+      "discordant": {
+       "calibration_monitor_only": 43,
+       "recalibrated_only": 2
+      },
+      "p_mcnemar_fewer": 2.944489096989855e-11,
+      "p_above_T0": 0.6283376530660074,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.0234722784297974,
+      "n_calibration": 154,
+      "rows_per_setting": {
+       "0": 26,
+       "2": 24,
+       "4": 23,
+       "6": 21,
+       "8": 19,
+       "9": 21,
+       "10": 20
+      },
+      "median": {
+       "0": 0.0385,
+       "2": 0.042050000000000004,
+       "4": 0.0448,
+       "6": 0.0449,
+       "8": 0.05,
+       "9": 0.0545,
+       "10": 0.05965
+      },
+      "scale": {
+       "0": 0.001334339999999997,
+       "2": 0.0019273799999999985,
+       "4": 0.0014826000000000012,
+       "6": 0.0011860799999999928,
+       "8": 0.001482599999999991,
+       "9": 0.0005930399999999964,
+       "10": 0.0011119500000000009
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_9dbm": {
+     "T1": {
+      "n": 321,
+      "k": 73,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 51,
+        "k": 2
+       },
+       "2": {
+        "n": 48,
+        "k": 30
+       },
+       "4": {
+        "n": 49,
+        "k": 31
+       },
+       "6": {
+        "n": 40,
+        "k": 6
+       },
+       "8": {
+        "n": 42,
+        "k": 1
+       },
+       "9": {
+        "n": 40,
+        "k": 3
+       },
+       "10": {
+        "n": 51,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.22741433021806853,
+      "interval_95": [
+       0.18270488966164772,
+       0.2772331503870322
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 8.775501492452976e-12,
+      "raises": true
+     },
+     "T2": {
+      "n": 162,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 26,
+        "k": 0
+       },
+       "2": {
+        "n": 24,
+        "k": 0
+       },
+       "4": {
+        "n": 25,
+        "k": 0
+       },
+       "6": {
+        "n": 20,
+        "k": 0
+       },
+       "8": {
+        "n": 21,
+        "k": 0
+       },
+       "9": {
+        "n": 20,
+        "k": 0
+       },
+       "10": {
+        "n": 26,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.022513561452805496
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 39,
+      "discordant": {
+       "calibration_monitor_only": 39,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 1.8189894035458565e-12,
+      "p_above_T0": 1.0,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.9227932910652528,
+      "n_calibration": 159,
+      "rows_per_setting": {
+       "0": 25,
+       "2": 24,
+       "4": 24,
+       "6": 20,
+       "8": 21,
+       "9": 20,
+       "10": 25
+      },
+      "median": {
+       "0": 0.0378,
+       "2": 0.0411,
+       "4": 0.0437,
+       "6": 0.0473,
+       "8": 0.0507,
+       "9": 0.0566,
+       "10": 0.0606
+      },
+      "scale": {
+       "0": 0.0017791199999999995,
+       "2": 0.001334339999999997,
+       "4": 0.0014826000000000012,
+       "6": 0.001334339999999997,
+       "8": 0.0011860799999999928,
+       "9": 0.0010378199999999988,
+       "10": 0.0016308599999999953
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_12dbm": {
+     "T1": {
+      "n": 322,
+      "k": 200,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 45,
+        "k": 40
+       },
+       "2": {
+        "n": 50,
+        "k": 50
+       },
+       "4": {
+        "n": 47,
+        "k": 47
+       },
+       "6": {
+        "n": 45,
+        "k": 6
+       },
+       "8": {
+        "n": 62,
+        "k": 19
+       },
+       "9": {
+        "n": 42,
+        "k": 34
+       },
+       "10": {
+        "n": 31,
+        "k": 4
+       }
+      },
+      "zero_key_rows": 4,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.6211180124223602,
+      "interval_95": [
+       0.5656602244344784,
+       0.6743254049192724
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 2.617319729383184e-46,
+      "raises": true
+     },
+     "T2": {
+      "n": 163,
+      "k": 4,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 23,
+        "k": 1
+       },
+       "2": {
+        "n": 25,
+        "k": 0
+       },
+       "4": {
+        "n": 24,
+        "k": 1
+       },
+       "6": {
+        "n": 23,
+        "k": 1
+       },
+       "8": {
+        "n": 31,
+        "k": 0
+       },
+       "9": {
+        "n": 21,
+        "k": 0
+       },
+       "10": {
+        "n": 16,
+        "k": 1
+       }
+      },
+      "zero_key_rows": 2,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.024539877300613498,
+      "interval_95": [
+       0.006725868785372989,
+       0.061637548804268284
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 100,
+      "discordant": {
+       "calibration_monitor_only": 96,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 1.262177448353619e-29,
+      "p_above_T0": 0.48332977122910853,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.360717658168054,
+      "n_calibration": 159,
+      "rows_per_setting": {
+       "0": 22,
+       "2": 25,
+       "4": 23,
+       "6": 22,
+       "8": 31,
+       "9": 21,
+       "10": 15
+      },
+      "median": {
+       "0": 0.0416,
+       "2": 0.0442,
+       "4": 0.045,
+       "6": 0.048,
+       "8": 0.0529,
+       "9": 0.0581,
+       "10": 0.0632
+      },
+      "scale": {
+       "0": 0.0005930399999999964,
+       "2": 0.0005930400000000067,
+       "4": 0.0004447800000000024,
+       "6": 0.0002965199999999982,
+       "8": 0.0011860799999999928,
+       "9": 0.0008895599999999945,
+       "10": 0.001334339999999997
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "decision": {
+  "H1": "holds",
+  "raising": [
+   "B0/injected_7dbm",
+   "B0/injected_9dbm",
+   "B0/injected_12dbm",
+   "B50/injected_3dbm",
+   "B50/injected_7dbm",
+   "B50/injected_9dbm",
+   "B50/injected_12dbm"
+  ],
+  "H2": "holds",
+  "not_restored": [],
+  "not_testable_in_T2": []
+ },
+ "secondary": {
+  "A": {
+   "calibration_condition": "baseline",
+   "monitor": {
+    "tau": 2.9977367087848683,
+    "n_calibration": 156,
+    "rows_per_setting": {
+     "9": 52,
+     "12": 52,
+     "15": 52
+    },
+    "median": {
+     "9": 0.02035,
+     "12": 0.0215,
+     "15": 0.0215
+    },
+    "scale": {
+     "9": 0.0028910700000000004,
+     "12": 0.0026686799999999992,
+     "15": 0.002223899999999999
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 159,
+    "k": 1,
+    "no_reference": 0,
+    "per_setting": {
+     "9": {
+      "n": 53,
+      "k": 0
+     },
+     "12": {
+      "n": 53,
+      "k": 0
+     },
+     "15": {
+      "n": 53,
+      "k": 1
+     }
+    },
+    "zero_key_rows": 0,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.006289308176100629,
+    "interval_95": [
+     0.0001592188200946108,
+     0.03454214013273887
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "1s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 11,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 6
+       },
+       "15": {
+        "n": 104,
+        "k": 5
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.035256410256410256,
+      "interval_95": [
+       0.017728860403778326,
+       0.06220668621847496
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.048704766977117606,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 10,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 6
+       },
+       "12": {
+        "n": 52,
+        "k": 4
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0641025641025641,
+      "interval_95": [
+       0.03116494491000926,
+       0.1147260516735779
+      ],
+      "interval_95_contains_alpha": false,
+      "k_with_calibration_monitor": 8,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 6
+      },
+      "p_mcnemar_fewer": 0.828125,
+      "p_above_T0": 0.004744874410513949,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2760979746006034,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.018500000000000003,
+       "12": 0.02225,
+       "15": 0.022850000000000002
+      },
+      "scale": {
+       "9": 0.00207564,
+       "12": 0.00252042,
+       "15": 0.0030393300000000046
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "2s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 8,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 4
+       },
+       "15": {
+        "n": 104,
+        "k": 4
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.02564102564102564,
+      "interval_95": [
+       0.011133551652391655,
+       0.04989599320147502
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.13472643270707269,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 0
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.023369271591380202
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 4,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.0625,
+      "p_above_T0": 1.0,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.918470126483078,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0195,
+       "12": 0.0202,
+       "15": 0.022449999999999998
+      },
+      "scale": {
+       "9": 0.003187590000000001,
+       "12": 0.003113459999999999,
+       "15": 0.0022980300000000013
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "5s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 10,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 4
+       },
+       "12": {
+        "n": 104,
+        "k": 3
+       },
+       "15": {
+        "n": 104,
+        "k": 3
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.03205128205128205,
+      "interval_95": [
+       0.015474753259989973,
+       0.05815210701485192
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.06887986750804412,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 1
+       },
+       "12": {
+        "n": 52,
+        "k": 2
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.00398354156116442,
+       0.05516993730308048
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 5,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.25,
+      "p_above_T0": 0.3041689559973681,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2651484492844287,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.01965,
+       "12": 0.021150000000000002,
+       "15": 0.02265
+      },
+      "scale": {
+       "9": 0.003261719999999998,
+       "12": 0.0027428099999999987,
+       "15": 0.0028910700000000004
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "20s_settling": {
+     "T1": {
+      "n": 312,
+      "k": 14,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 2
+       },
+       "15": {
+        "n": 104,
+        "k": 10
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.04487179487179487,
+      "interval_95": [
+       0.024745753607917302,
+       0.07414183926017207
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.016624975029750626,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 2
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.01282051282051282,
+      "interval_95": [
+       0.0015564121738103802,
+       0.04554301567285573
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 3,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.49283451603306705,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 4.211820075842741,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0182,
+       "12": 0.0205,
+       "15": 0.02305
+      },
+      "scale": {
+       "9": 0.0021497700000000022,
+       "12": 0.0025945499999999997,
+       "15": 0.003335849999999998
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "continuous": {
+     "T1": {
+      "n": 312,
+      "k": 12,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 4
+       },
+       "15": {
+        "n": 104,
+        "k": 6
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.038461538461538464,
+      "interval_95": [
+       0.020028860094518763,
+       0.06622027067696099
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 0.03422376790322621,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 1,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 1
+       },
+       "12": {
+        "n": 52,
+        "k": 0
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.00641025641025641,
+      "interval_95": [
+       0.00016228047202441215,
+       0.0351967007148116
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 5,
+      "discordant": {
+       "calibration_monitor_only": 4,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 0.0625,
+      "p_above_T0": 0.74601152562936,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2075782783998075,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0208,
+       "12": 0.0212,
+       "15": 0.0238
+      },
+      "scale": {
+       "9": 0.0029652000000000025,
+       "12": 0.00333585,
+       "15": 0.0022980299999999987
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "continuous_noisy": {
+     "T1": {
+      "n": 312,
+      "k": 6,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 0
+       },
+       "12": {
+        "n": 104,
+        "k": 2
+       },
+       "15": {
+        "n": 104,
+        "k": 4
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.007089253691338262,
+       0.04138524545972582
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.25363748181635165,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 2,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 0
+       },
+       "12": {
+        "n": 52,
+        "k": 2
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.01282051282051282,
+      "interval_95": [
+       0.0015564121738103802,
+       0.04554301567285573
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 3,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.49283451603306705,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.2825216961194275,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.01965,
+       "12": 0.0211,
+       "15": 0.0223
+      },
+      "scale": {
+       "9": 0.0028910700000000004,
+       "12": 0.0023721600000000008,
+       "15": 0.0022239000000000017
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "random": {
+     "T1": {
+      "n": 312,
+      "k": 5,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 104,
+        "k": 2
+       },
+       "12": {
+        "n": 104,
+        "k": 0
+       },
+       "15": {
+        "n": 104,
+        "k": 3
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.016025641025641024,
+      "interval_95": [
+       0.0052234322993849535,
+       0.037000242595236404
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.34139778672700427,
+      "raises": false
+     },
+     "T2": {
+      "n": 156,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "9": {
+        "n": 52,
+        "k": 2
+       },
+       "12": {
+        "n": 52,
+        "k": 1
+       },
+       "15": {
+        "n": 52,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.019230769230769232,
+      "interval_95": [
+       0.00398354156116442,
+       0.05516993730308048
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 4,
+      "discordant": {
+       "calibration_monitor_only": 2,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 0.5,
+      "p_above_T0": 0.3041689559973681,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.5972840505418375,
+      "n_calibration": 156,
+      "rows_per_setting": {
+       "9": 52,
+       "12": 52,
+       "15": 52
+      },
+      "median": {
+       "9": 0.0199,
+       "12": 0.0214,
+       "15": 0.0226
+      },
+      "scale": {
+       "9": 0.0015567300000000007,
+       "12": 0.0011119500000000009,
+       "15": 0.0020015100000000032
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  },
+  "B0": {
+   "calibration_condition": "no_signal",
+   "monitor": {
+    "tau": 2.832861189801699,
+    "n_calibration": 233,
+    "rows_per_setting": {
+     "10": 30,
+     "15": 27,
+     "20": 24,
+     "25": 32,
+     "27": 22,
+     "28": 49,
+     "29": 29,
+     "30": 20
+    },
+    "median": {
+     "10": 0.03275,
+     "15": 0.0366,
+     "20": 0.03955,
+     "25": 0.04265,
+     "27": 0.0537,
+     "28": 0.052,
+     "29": 0.0623,
+     "30": 0.07289999999999999
+    },
+    "scale": {
+     "10": 0.0007413000000000006,
+     "15": 0.0005930399999999964,
+     "20": 0.0005189100000000046,
+     "25": 0.001260209999999995,
+     "27": 0.0005930400000000015,
+     "28": 0.0014826000000000012,
+     "29": 0.0010378199999999988,
+     "30": 0.0014826000000000012
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 238,
+    "k": 4,
+    "no_reference": 0,
+    "per_setting": {
+     "10": {
+      "n": 31,
+      "k": 2
+     },
+     "15": {
+      "n": 28,
+      "k": 0
+     },
+     "20": {
+      "n": 24,
+      "k": 0
+     },
+     "25": {
+      "n": 32,
+      "k": 0
+     },
+     "27": {
+      "n": 23,
+      "k": 0
+     },
+     "28": {
+      "n": 50,
+      "k": 0
+     },
+     "29": {
+      "n": 30,
+      "k": 0
+     },
+     "30": {
+      "n": 20,
+      "k": 2
+     }
+    },
+    "zero_key_rows": 0,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.01680672268907563,
+    "interval_95": [
+     0.004597770710199407,
+     0.04247042578035051
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "injected_3dbm": {
+     "T1": {
+      "n": 400,
+      "k": 4,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 50,
+        "k": 0
+       },
+       "15": {
+        "n": 50,
+        "k": 0
+       },
+       "20": {
+        "n": 50,
+        "k": 0
+       },
+       "25": {
+        "n": 50,
+        "k": 2
+       },
+       "27": {
+        "n": 50,
+        "k": 0
+       },
+       "28": {
+        "n": 50,
+        "k": 1
+       },
+       "29": {
+        "n": 50,
+        "k": 0
+       },
+       "30": {
+        "n": 50,
+        "k": 1
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.01,
+      "interval_95": [
+       0.0027311959712429546,
+       0.02540480090733625
+      ],
+      "interval_95_contains_alpha": true,
+      "p_above_T0": 0.8666879978025778,
+      "raises": false
+     },
+     "T2": {
+      "n": 200,
+      "k": 6,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 25,
+        "k": 2
+       },
+       "15": {
+        "n": 25,
+        "k": 1
+       },
+       "20": {
+        "n": 25,
+        "k": 0
+       },
+       "25": {
+        "n": 25,
+        "k": 2
+       },
+       "27": {
+        "n": 25,
+        "k": 0
+       },
+       "28": {
+        "n": 25,
+        "k": 1
+       },
+       "29": {
+        "n": 25,
+        "k": 0
+       },
+       "30": {
+        "n": 25,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.03,
+      "interval_95": [
+       0.011087455672254774,
+       0.064150626705027
+      ],
+      "interval_95_contains_alpha": false,
+      "k_with_calibration_monitor": 4,
+      "discordant": {
+       "calibration_monitor_only": 1,
+       "recalibrated_only": 3
+      },
+      "p_mcnemar_fewer": 0.9375,
+      "p_above_T0": 0.273575402448804,
+      "restored": false
+     },
+     "T2_monitor": {
+      "tau": 3.0352084176446628,
+      "n_calibration": 200,
+      "rows_per_setting": {
+       "10": 25,
+       "15": 25,
+       "20": 25,
+       "25": 25,
+       "27": 25,
+       "28": 25,
+       "29": 25,
+       "30": 25
+      },
+      "median": {
+       "10": 0.0332,
+       "15": 0.0363,
+       "20": 0.0397,
+       "25": 0.0422,
+       "27": 0.0534,
+       "28": 0.0524,
+       "29": 0.0632,
+       "30": 0.0733
+      },
+      "scale": {
+       "10": 0.0004447800000000024,
+       "15": 0.0002965199999999982,
+       "20": 0.0005930399999999964,
+       "25": 0.0008895600000000048,
+       "27": 0.0008895600000000048,
+       "28": 0.0011860799999999928,
+       "29": 0.0010378200000000092,
+       "30": 0.001927380000000014
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_7dbm": {
+     "T1": {
+      "n": 354,
+      "k": 66,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 63,
+        "k": 2
+       },
+       "15": {
+        "n": 53,
+        "k": 6
+       },
+       "20": {
+        "n": 42,
+        "k": 6
+       },
+       "25": {
+        "n": 55,
+        "k": 9
+       },
+       "27": {
+        "n": 32,
+        "k": 0
+       },
+       "28": {
+        "n": 44,
+        "k": 42
+       },
+       "29": {
+        "n": 37,
+        "k": 0
+       },
+       "30": {
+        "n": 28,
+        "k": 1
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.1864406779661017,
+      "interval_95": [
+       0.14722830898234962,
+       0.23099023948037625
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 4.968744362762811e-12,
+      "raises": true
+     },
+     "T2": {
+      "n": 179,
+      "k": 4,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 32,
+        "k": 2
+       },
+       "15": {
+        "n": 27,
+        "k": 0
+       },
+       "20": {
+        "n": 21,
+        "k": 0
+       },
+       "25": {
+        "n": 28,
+        "k": 1
+       },
+       "27": {
+        "n": 16,
+        "k": 0
+       },
+       "28": {
+        "n": 22,
+        "k": 0
+       },
+       "29": {
+        "n": 19,
+        "k": 0
+       },
+       "30": {
+        "n": 14,
+        "k": 1
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0223463687150838,
+      "interval_95": [
+       0.006121422253460442,
+       0.05622461713537674
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 36,
+      "discordant": {
+       "calibration_monitor_only": 32,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 2.3283064365386963e-10,
+      "p_above_T0": 0.47441771950921124,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.861475949294651,
+      "n_calibration": 175,
+      "rows_per_setting": {
+       "10": 31,
+       "15": 26,
+       "20": 21,
+       "25": 27,
+       "27": 16,
+       "28": 22,
+       "29": 18,
+       "30": 14
+      },
+      "median": {
+       "10": 0.0321,
+       "15": 0.03655,
+       "20": 0.0398,
+       "25": 0.0451,
+       "27": 0.049,
+       "28": 0.058800000000000005,
+       "29": 0.0619,
+       "30": 0.0696
+      },
+      "scale": {
+       "10": 0.0010378199999999988,
+       "15": 0.0020756400000000027,
+       "20": 0.0010378199999999988,
+       "25": 0.0008895599999999945,
+       "27": 0.001260209999999995,
+       "28": 0.0013343400000000022,
+       "29": 0.0006671699999999985,
+       "30": 0.002446289999999998
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_9dbm": {
+     "T1": {
+      "n": 319,
+      "k": 153,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 57,
+        "k": 9
+       },
+       "15": {
+        "n": 50,
+        "k": 14
+       },
+       "20": {
+        "n": 32,
+        "k": 19
+       },
+       "25": {
+        "n": 40,
+        "k": 40
+       },
+       "27": {
+        "n": 41,
+        "k": 41
+       },
+       "28": {
+        "n": 32,
+        "k": 30
+       },
+       "29": {
+        "n": 40,
+        "k": 0
+       },
+       "30": {
+        "n": 27,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.47962382445141066,
+      "interval_95": [
+       0.4236459200078592,
+       0.5359835304601328
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 1.7821904730821534e-40,
+      "raises": true
+     },
+     "T2": {
+      "n": 161,
+      "k": 9,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 29,
+        "k": 2
+       },
+       "15": {
+        "n": 25,
+        "k": 0
+       },
+       "20": {
+        "n": 16,
+        "k": 2
+       },
+       "25": {
+        "n": 20,
+        "k": 5
+       },
+       "27": {
+        "n": 21,
+        "k": 0
+       },
+       "28": {
+        "n": 16,
+        "k": 0
+       },
+       "29": {
+        "n": 20,
+        "k": 0
+       },
+       "30": {
+        "n": 14,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.055900621118012424,
+      "interval_95": [
+       0.025876876290109863,
+       0.103462402580411
+      ],
+      "interval_95_contains_alpha": false,
+      "k_with_calibration_monitor": 74,
+      "discordant": {
+       "calibration_monitor_only": 65,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 2.710505431213761e-20,
+      "p_above_T0": 0.031785279199786916,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 3.7096991771212657,
+      "n_calibration": 158,
+      "rows_per_setting": {
+       "10": 28,
+       "15": 25,
+       "20": 16,
+       "25": 20,
+       "27": 20,
+       "28": 16,
+       "29": 20,
+       "30": 13
+      },
+      "median": {
+       "10": 0.0299,
+       "15": 0.0371,
+       "20": 0.04145,
+       "25": 0.055349999999999996,
+       "27": 0.0573,
+       "28": 0.058300000000000005,
+       "29": 0.0613,
+       "30": 0.0696
+      },
+      "scale": {
+       "10": 0.0020756399999999975,
+       "15": 0.0031134599999999963,
+       "20": 0.0011119500000000009,
+       "25": 0.0004447800000000024,
+       "27": 0.0005930399999999964,
+       "28": 0.0013343400000000022,
+       "29": 0.0013343400000000022,
+       "30": 0.0020756399999999975
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_12dbm": {
+     "T1": {
+      "n": 566,
+      "k": 188,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 65,
+        "k": 5
+       },
+       "15": {
+        "n": 238,
+        "k": 0
+       },
+       "20": {
+        "n": 55,
+        "k": 0
+       },
+       "25": {
+        "n": 46,
+        "k": 21
+       },
+       "27": {
+        "n": 37,
+        "k": 37
+       },
+       "28": {
+        "n": 36,
+        "k": 36
+       },
+       "29": {
+        "n": 48,
+        "k": 48
+       },
+       "30": {
+        "n": 41,
+        "k": 41
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.3321554770318021,
+      "interval_95": [
+       0.2934339736037026,
+       0.3726402339252072
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 3.043168365569514e-28,
+      "raises": true
+     },
+     "T2": {
+      "n": 285,
+      "k": 4,
+      "no_reference": 0,
+      "per_setting": {
+       "10": {
+        "n": 33,
+        "k": 0
+       },
+       "15": {
+        "n": 119,
+        "k": 0
+       },
+       "20": {
+        "n": 28,
+        "k": 0
+       },
+       "25": {
+        "n": 23,
+        "k": 1
+       },
+       "27": {
+        "n": 19,
+        "k": 0
+       },
+       "28": {
+        "n": 18,
+        "k": 0
+       },
+       "29": {
+        "n": 24,
+        "k": 0
+       },
+       "30": {
+        "n": 21,
+        "k": 3
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.014035087719298246,
+      "interval_95": [
+       0.0038369786304188417,
+       0.03554353256172759
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 95,
+      "discordant": {
+       "calibration_monitor_only": 91,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 4.0389678347315804e-28,
+      "p_above_T0": 0.7313850169766847,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.398189367027882,
+      "n_calibration": 281,
+      "rows_per_setting": {
+       "10": 32,
+       "15": 119,
+       "20": 27,
+       "25": 23,
+       "27": 18,
+       "28": 18,
+       "29": 24,
+       "30": 20
+      },
+      "median": {
+       "10": 0.03155,
+       "15": 0.0336,
+       "20": 0.036,
+       "25": 0.0459,
+       "27": 0.06284999999999999,
+       "28": 0.06875,
+       "29": 0.0761,
+       "30": 0.08255000000000001
+      },
+      "scale": {
+       "10": 0.0021497700000000022,
+       "15": 0.0013343400000000072,
+       "20": 0.002075640000000008,
+       "25": 0.00252042,
+       "27": 0.0004447799999999819,
+       "28": 0.0017791199999999995,
+       "29": 0.0020015099999999954,
+       "30": 0.0010378199999999782
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  },
+  "B50": {
+   "calibration_condition": "no_signal",
+   "monitor": {
+    "tau": 2.853614751631761,
+    "n_calibration": 184,
+    "rows_per_setting": {
+     "0": 26,
+     "2": 20,
+     "4": 22,
+     "6": 28,
+     "8": 25,
+     "9": 24,
+     "10": 19,
+     "12": 20
+    },
+    "median": {
+     "0": 0.03685,
+     "2": 0.038849999999999996,
+     "4": 0.03995,
+     "6": 0.04555,
+     "8": 0.0502,
+     "9": 0.05525,
+     "10": 0.0602,
+     "12": 0.0776
+    },
+    "scale": {
+     "0": 0.0014084699999999991,
+     "2": 0.0006671700000000088,
+     "4": 0.0011119500000000009,
+     "6": 0.0009636899999999966,
+     "8": 0.001186080000000003,
+     "9": 0.0007413000000000006,
+     "10": 0.0016308599999999953,
+     "12": 0.00504084
+    },
+    "replacements": {
+     "pooled": [],
+     "resolution": []
+    }
+   },
+   "T0": {
+    "n": 188,
+    "k": 3,
+    "no_reference": 0,
+    "per_setting": {
+     "0": {
+      "n": 27,
+      "k": 0
+     },
+     "2": {
+      "n": 20,
+      "k": 2
+     },
+     "4": {
+      "n": 23,
+      "k": 0
+     },
+     "6": {
+      "n": 28,
+      "k": 0
+     },
+     "8": {
+      "n": 26,
+      "k": 0
+     },
+     "9": {
+      "n": 25,
+      "k": 1
+     },
+     "10": {
+      "n": 19,
+      "k": 0
+     },
+     "12": {
+      "n": 20,
+      "k": 0
+     }
+    },
+    "zero_key_rows": 0,
+    "zero_key_alarms": 0,
+    "testable": true,
+    "rate": 0.015957446808510637,
+    "interval_95": [
+     0.0033029766207716303,
+     0.04592389216351596
+    ],
+    "interval_95_contains_alpha": true
+   },
+   "shifted": {
+    "injected_3dbm": {
+     "T1": {
+      "n": 354,
+      "k": 64,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 49,
+        "k": 0
+       },
+       "2": {
+        "n": 50,
+        "k": 27
+       },
+       "4": {
+        "n": 50,
+        "k": 30
+       },
+       "6": {
+        "n": 42,
+        "k": 7
+       },
+       "8": {
+        "n": 47,
+        "k": 0
+       },
+       "9": {
+        "n": 47,
+        "k": 0
+       },
+       "10": {
+        "n": 45,
+        "k": 0
+       },
+       "12": {
+        "n": 24,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.1807909604519774,
+      "interval_95": [
+       0.1421050281661488,
+       0.22491299313932947
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 4.995431320839707e-10,
+      "raises": true
+     },
+     "T2": {
+      "n": 179,
+      "k": 1,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 25,
+        "k": 0
+       },
+       "2": {
+        "n": 25,
+        "k": 0
+       },
+       "4": {
+        "n": 25,
+        "k": 0
+       },
+       "6": {
+        "n": 21,
+        "k": 0
+       },
+       "8": {
+        "n": 24,
+        "k": 0
+       },
+       "9": {
+        "n": 24,
+        "k": 0
+       },
+       "10": {
+        "n": 23,
+        "k": 0
+       },
+       "12": {
+        "n": 12,
+        "k": 1
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.00558659217877095,
+      "interval_95": [
+       0.00014143026586551995,
+       0.030731909669924135
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 37,
+      "discordant": {
+       "calibration_monitor_only": 37,
+       "recalibrated_only": 1
+      },
+      "p_mcnemar_fewer": 1.418811734765768e-10,
+      "p_above_T0": 0.9322135749239052,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.9227932910653034,
+      "n_calibration": 175,
+      "rows_per_setting": {
+       "0": 24,
+       "2": 25,
+       "4": 25,
+       "6": 21,
+       "8": 23,
+       "9": 23,
+       "10": 22,
+       "12": 12
+      },
+      "median": {
+       "0": 0.0381,
+       "2": 0.0407,
+       "4": 0.0433,
+       "6": 0.0474,
+       "8": 0.0501,
+       "9": 0.0544,
+       "10": 0.061799999999999994,
+       "12": 0.0718
+      },
+      "scale": {
+       "0": 0.0007413000000000006,
+       "2": 0.001334339999999997,
+       "4": 0.0020756399999999975,
+       "6": 0.0004447799999999921,
+       "8": 0.0010378199999999988,
+       "9": 0.0011860799999999928,
+       "10": 0.0005930400000000067,
+       "12": 0.0003706500000000106
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_7dbm": {
+     "T1": {
+      "n": 348,
+      "k": 81,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 53,
+        "k": 3
+       },
+       "2": {
+        "n": 48,
+        "k": 34
+       },
+       "4": {
+        "n": 47,
+        "k": 43
+       },
+       "6": {
+        "n": 43,
+        "k": 1
+       },
+       "8": {
+        "n": 38,
+        "k": 0
+       },
+       "9": {
+        "n": 43,
+        "k": 0
+       },
+       "10": {
+        "n": 40,
+        "k": 0
+       },
+       "12": {
+        "n": 36,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.23275862068965517,
+      "interval_95": [
+       0.18936209324732878,
+       0.28076829843314105
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 1.0524876076741857e-13,
+      "raises": true
+     },
+     "T2": {
+      "n": 176,
+      "k": 3,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 27,
+        "k": 1
+       },
+       "2": {
+        "n": 24,
+        "k": 0
+       },
+       "4": {
+        "n": 24,
+        "k": 0
+       },
+       "6": {
+        "n": 22,
+        "k": 2
+       },
+       "8": {
+        "n": 19,
+        "k": 0
+       },
+       "9": {
+        "n": 22,
+        "k": 0
+       },
+       "10": {
+        "n": 20,
+        "k": 0
+       },
+       "12": {
+        "n": 18,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.017045454545454544,
+      "interval_95": [
+       0.0035290718416635027,
+       0.04900368587703606
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 44,
+      "discordant": {
+       "calibration_monitor_only": 43,
+       "recalibrated_only": 2
+      },
+      "p_mcnemar_fewer": 2.944489096989855e-11,
+      "p_above_T0": 0.625977798175643,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.0234722784297974,
+      "n_calibration": 172,
+      "rows_per_setting": {
+       "0": 26,
+       "2": 24,
+       "4": 23,
+       "6": 21,
+       "8": 19,
+       "9": 21,
+       "10": 20,
+       "12": 18
+      },
+      "median": {
+       "0": 0.0385,
+       "2": 0.042050000000000004,
+       "4": 0.0448,
+       "6": 0.0449,
+       "8": 0.05,
+       "9": 0.0545,
+       "10": 0.05965,
+       "12": 0.0718
+      },
+      "scale": {
+       "0": 0.001334339999999997,
+       "2": 0.0019273799999999985,
+       "4": 0.0014826000000000012,
+       "6": 0.0011860799999999928,
+       "8": 0.001482599999999991,
+       "9": 0.0005930399999999964,
+       "10": 0.0011119500000000009,
+       "12": 0.0002965199999999879
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_9dbm": {
+     "T1": {
+      "n": 357,
+      "k": 73,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 51,
+        "k": 2
+       },
+       "2": {
+        "n": 48,
+        "k": 30
+       },
+       "4": {
+        "n": 49,
+        "k": 31
+       },
+       "6": {
+        "n": 40,
+        "k": 6
+       },
+       "8": {
+        "n": 42,
+        "k": 1
+       },
+       "9": {
+        "n": 40,
+        "k": 3
+       },
+       "10": {
+        "n": 51,
+        "k": 0
+       },
+       "12": {
+        "n": 36,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.20448179271708683,
+      "interval_95": [
+       0.16384594875731606,
+       0.25009757045668735
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 1.0318997482447469e-11,
+      "raises": true
+     },
+     "T2": {
+      "n": 180,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 26,
+        "k": 0
+       },
+       "2": {
+        "n": 24,
+        "k": 0
+       },
+       "4": {
+        "n": 25,
+        "k": 0
+       },
+       "6": {
+        "n": 20,
+        "k": 0
+       },
+       "8": {
+        "n": 21,
+        "k": 0
+       },
+       "9": {
+        "n": 20,
+        "k": 0
+       },
+       "10": {
+        "n": 26,
+        "k": 0
+       },
+       "12": {
+        "n": 18,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.020285204570112986
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 39,
+      "discordant": {
+       "calibration_monitor_only": 39,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 1.8189894035458565e-12,
+      "p_above_T0": 1.0,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.9227932910652528,
+      "n_calibration": 177,
+      "rows_per_setting": {
+       "0": 25,
+       "2": 24,
+       "4": 24,
+       "6": 20,
+       "8": 21,
+       "9": 20,
+       "10": 25,
+       "12": 18
+      },
+      "median": {
+       "0": 0.0378,
+       "2": 0.0411,
+       "4": 0.0437,
+       "6": 0.0473,
+       "8": 0.0507,
+       "9": 0.0566,
+       "10": 0.0606,
+       "12": 0.0725
+      },
+      "scale": {
+       "0": 0.0017791199999999995,
+       "2": 0.001334339999999997,
+       "4": 0.0014826000000000012,
+       "6": 0.001334339999999997,
+       "8": 0.0011860799999999928,
+       "9": 0.0010378199999999988,
+       "10": 0.0016308599999999953,
+       "12": 0.0032617199999999905
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    },
+    "injected_12dbm": {
+     "T1": {
+      "n": 352,
+      "k": 226,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 45,
+        "k": 40
+       },
+       "2": {
+        "n": 50,
+        "k": 50
+       },
+       "4": {
+        "n": 47,
+        "k": 47
+       },
+       "6": {
+        "n": 45,
+        "k": 6
+       },
+       "8": {
+        "n": 62,
+        "k": 19
+       },
+       "9": {
+        "n": 42,
+        "k": 34
+       },
+       "10": {
+        "n": 35,
+        "k": 4
+       },
+       "12": {
+        "n": 26,
+        "k": 26
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.6420454545454546,
+      "interval_95": [
+       0.5895131226483455,
+       0.6921653660805362
+      ],
+      "interval_95_contains_alpha": false,
+      "p_above_T0": 1.0309748962666065e-54,
+      "raises": true
+     },
+     "T2": {
+      "n": 178,
+      "k": 0,
+      "no_reference": 0,
+      "per_setting": {
+       "0": {
+        "n": 23,
+        "k": 0
+       },
+       "2": {
+        "n": 25,
+        "k": 0
+       },
+       "4": {
+        "n": 24,
+        "k": 0
+       },
+       "6": {
+        "n": 23,
+        "k": 0
+       },
+       "8": {
+        "n": 31,
+        "k": 0
+       },
+       "9": {
+        "n": 21,
+        "k": 0
+       },
+       "10": {
+        "n": 18,
+        "k": 0
+       },
+       "12": {
+        "n": 13,
+        "k": 0
+       }
+      },
+      "zero_key_rows": 0,
+      "zero_key_alarms": 0,
+      "testable": true,
+      "rate": 0.0,
+      "interval_95": [
+       0.0,
+       0.020510774714510616
+      ],
+      "interval_95_contains_alpha": true,
+      "k_with_calibration_monitor": 113,
+      "discordant": {
+       "calibration_monitor_only": 113,
+       "recalibrated_only": 0
+      },
+      "p_mcnemar_fewer": 9.62964972193618e-35,
+      "p_above_T0": 1.0,
+      "restored": true
+     },
+     "T2_monitor": {
+      "tau": 2.9227932910652354,
+      "n_calibration": 174,
+      "rows_per_setting": {
+       "0": 22,
+       "2": 25,
+       "4": 23,
+       "6": 22,
+       "8": 31,
+       "9": 21,
+       "10": 17,
+       "12": 13
+      },
+      "median": {
+       "0": 0.0416,
+       "2": 0.0442,
+       "4": 0.045,
+       "6": 0.048,
+       "8": 0.0529,
+       "9": 0.0581,
+       "10": 0.0633,
+       "12": 0.821
+      },
+      "scale": {
+       "0": 0.0005930399999999964,
+       "2": 0.0005930400000000067,
+       "4": 0.0004447800000000024,
+       "6": 0.0002965199999999982,
+       "8": 0.0011860799999999928,
+       "9": 0.0008895599999999945,
+       "10": 0.001334339999999997,
+       "12": 0.00014826000000014826
+      },
+      "replacements": {
+       "pooled": [],
+       "resolution": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "decision_secondary_reported_only": {
+  "H1": "holds",
+  "raising": [
+   "B0/injected_7dbm",
+   "B0/injected_9dbm",
+   "B0/injected_12dbm",
+   "B50/injected_3dbm",
+   "B50/injected_7dbm",
+   "B50/injected_9dbm",
+   "B50/injected_12dbm"
+  ],
+  "H2": "holds",
+  "not_restored": [],
+  "not_testable_in_T2": []
+ }
+}

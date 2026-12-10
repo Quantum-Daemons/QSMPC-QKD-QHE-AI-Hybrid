@@ -1,0 +1,11 @@
+shape=1 n=200
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+tcpdump version 4.99.5
+Argus Version 5.0.4
+Ra Version 5.0.4
+ip utility, iproute2-6.15.0, libbpf 1.5.0
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc netem state UNKNOWN mode DEFAULT group default qlen 1000
+qdisc netem 8004: root refcnt 2 limit 1000 delay 10ms seed 14831574483518369521
+packets 13451
+e8f92728eececced849b97735892dfe78943a047c81fb1cb5d642b6cd6a74924  /out/capture.pcap
+e07b09c9d8b7744ff94184e9ed0d44661ca66d7acbef47374c577c00f733c731  /out/flows.csv

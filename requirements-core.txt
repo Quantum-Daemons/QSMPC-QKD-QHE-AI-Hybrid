@@ -22,6 +22,15 @@ pysodium>=0.7.19           # libsodium's ristretto255 for the OPRF PSI (qsh.qsmp
                            # libsodium, 1.0.18 or later (Debian/Ubuntu libsodium23, EL9 libsodium). Without
                            # it the OPRF falls back to pure Python, which is not constant-time.
 
+# The CycloneDX validator's format checkers (scripts/validate_cyclonedx.py, actions/cbom-check). jsonschema checks a
+# format only when the checker's package is installed. Without these, a malformed date-time passed, and every JSF
+# signature failed: its algorithm is a oneOf whose two branches differ only by format "uri" (found 2026-12-10 against
+# the CycloneDX 1.7.2 examples). This is jsonschema's non-GPL set for the formats the vendored schemas declare; date and
+# idn-email need no package.
+rfc3339-validator>=0.1.4   # date-time
+rfc3986-validator>=0.1.1   # uri
+rfc3987-syntax>=1.1.0      # iri-reference (with lark)
+
 # Classical ML helpers used by QKD optimizer / QML-IDS baselines
 scikit-learn>=1.4
 
