@@ -68,6 +68,11 @@ class Point:
     protocol: str  # "one-way" (STIKE, Eqs. 3 and 4) or "two-way" (Eq. 8)
     stated: dict[str, Stated] = field(default_factory=dict)
     note: str = ""
+    #: Other pairings of a rate and a channel loss the same paper states for the same experiment, each placed with the
+    #: point's own receiver and detector terms and set against the same bound (recorded, never a separate verdict).
+    alternatives: list[tuple[str, Stated, Stated]] = field(default_factory=list)
+    #: Inputs the formula needs that sit in a part of the paper not yet read (a supplement behind a download).
+    unread: list[str] = field(default_factory=list)
 
     def has(self, name: str) -> bool:
         return name in self.stated
@@ -109,13 +114,18 @@ def loss_db(p: Point) -> tuple[float | None, list[str]]:
     else:
         channel = None
         missing.append("channel loss (in dB, or a length and an attenuation)")
-    if not p.has("receiver_loss_db"):
+    if p.has("receiver_loss_db"):
+        receiver = p.v("receiver_loss_db")
+    elif p.has("receiver_transmittance"):
+        receiver = 10.0 * math.log10(1.0 / p.v("receiver_transmittance"))
+    else:
+        receiver = None
         missing.append("loss inside the receiver")
     if not p.has("detector_efficiency"):
         missing.append("detector efficiency")
-    if missing or channel is None:
+    if missing or channel is None or receiver is None:
         return None, missing
-    return channel + p.v("receiver_loss_db") + 10.0 * math.log10(1.0 / p.v("detector_efficiency")), []
+    return channel + receiver + 10.0 * math.log10(1.0 / p.v("detector_efficiency")), []
 
 
 def one_way_bound(p: Point) -> tuple[float | None, list[str]]:
@@ -165,6 +175,19 @@ def verdict(p: Point) -> dict:
         return out
     bound, miss_bound = one_way_bound(p) if p.protocol == "one-way" else two_way_bound(p)
     out["bound_bit_per_pulse"] = bound
+    if p.alternatives:
+        out["alternatives"] = []
+        for label, rate, channel in p.alternatives:
+            alt = Point(p.key, label, p.source, p.protocol, {**p.stated, "rate_bps": rate, "channel_loss_db": channel})
+            out["alternatives"].append({"label": label, "rate_bps": {"value": rate.value, "where": rate.where},
+                                        "channel_loss_db": {"value": channel.value, "where": channel.where},
+                                        "bit_per_pulse": rate_per_pulse(alt)[0], "loss_db": loss_db(alt)[0],
+                                        "at_or_below_bound": None if bound is None else rate_per_pulse(alt)[0] <= bound})
+    if bound is None and p.unread:
+        out["verdict"] = "pending"
+        out["missing"] = miss_bound
+        out["unread"] = p.unread
+        return out
     if bound is None:
         out["verdict"] = "placed, bound not computable"
         out["missing"] = miss_bound
@@ -174,23 +197,131 @@ def verdict(p: Point) -> dict:
     return out
 
 
-#: Filled from each paper after the pre-registration was frozen, one ``Stated`` per value with its place.
-POINTS: list[Point] = []
+#: Filled from each paper after the pre-registration was frozen (commit e35157e6), one ``Stated`` per value with its
+#: place. Read on 2026-12-10: Pan et al. at PMC11844744 (the article page), Sun et al. at arXiv:2602.06624v1 (HTML,
+#: with its supplement), Chen, Pan and Guo at the MDPI article page, Zhang et al. at the Nature article page and its
+#: Tables 1 and 2.
+S = Stated
+_PAN = "Pan et al., Sci. Adv. 11, eadt4627 (2025)"
+_PAN_COMMON = {
+    "clock_hz": S(1.25e9, "Methods, para. 1: 'a repetition rate of 1.25 GHz'"),
+    "attenuation_db_per_km": S(0.2, "Methods, para. 1: 'a standard telecommunication fiber that exhibited a loss of "
+                                    "0.2 dB/km' (stated with the 104.8 km run; the same fibre type throughout)"),
+    "receiver_loss_db": S(6.5, "Methods, para. 1: 'an optical loss of 6.5 dB at Bob's end'"),
+    "detector_efficiency": S(0.20, "Methods, para. 1: 'a detection efficiency of 20%'"),
+    "mu": S(0.6, "Methods, para. 1: signal state mu = 0.6"),
+    "nu": S(0.2, "Methods, para. 1: decoy state nu1 = 0.2 (nu2 = 0, the vacuum)"),
+    "f_ec": S(1.05, "Methods, last para.: 'The error correction efficiency f was 1.05'"),
+    "basis_factor": S(0.5, "Results, after Eq. 3: q = 1/2"),
+    "dark_count": S(1.2e-6, "Methods, para. 1: two InGaAs/InP detectors, 'a dark count rate of 1.2 x 10^-6'"),
+}
+_PAN_UNREAD = ["Table S1 of the supplement (sciadv.adt4627_sm.pdf): the measured gains and error rates or the model "
+               "inputs (yield of the vacuum, detector error) the main text does not state"]
+_SUN = "Sun et al., arXiv:2602.06624v1 (2026)"
+_ZHANG = "Zhang et al., Light Sci. Appl. 11, 83 (2022)"
+_ZHANG_COMMON = {
+    "clock_hz": S(50e6, "Introduction and Fig. 2 caption: a clock rate of 50 MHz"),
+    "receiver_transmittance": S(0.275, "Table 1: eta^Bob = 0.275, 'the efficiency of demodulation at Bob's end'"),
+    "mu_photon_number": S(0.1, "Table 1: mean photon number 0.1/pulse"),
+    "eta_alice": S(0.398, "Table 1: eta^Alice = 0.398, the transmittance at Alice's end"),
+}
+_ZHANG_NOTE = ("Two-way: the carriers cross the channel twice and pass Alice's station (eta^Alice), which rule 3 does not "
+               "count. The detector efficiency is stated only as 'over 85%' (Fig. 2 caption), so it is not a value. "
+               "Eq. 10 of this paper puts h(e_z), not h(e_x + e_z), on Eve's side, and defines g as 'the gap between Q^Eve "
+               "and Q^Bob' without a value; the gain Q^Bob is not stated.")
+
+POINTS: list[Point] = [
+    Point("P1", "Pan et al. 2025, 50.3 km fibre", _PAN, "one-way", {
+        **_PAN_COMMON,
+        "rate_bps": S(34.08e3, "Results, 'Experimental results': '34.08 kbp ... at 50.3 km' (1-hour average)"),
+        "length_km": S(50.3, "Results, 'Experimental results'"),
+        "qber": S(0.0294, "Results, 'Experimental results': average QBER 2.94%"),
+    }, unread=_PAN_UNREAD),
+    Point("P2", "Pan et al. 2025, 81.1 km fibre", _PAN, "one-way", {
+        **_PAN_COMMON,
+        "rate_bps": S(11.36e3, "Results, 'Experimental results': '11.36 kbp ... at 81.1 km' (1-hour average)"),
+        "length_km": S(81.1, "Results, 'Experimental results'"),
+        "qber": S(0.0320, "Results, 'Experimental results': average QBER 3.20%"),
+    }, unread=_PAN_UNREAD),
+    Point("P3", "Pan et al. 2025, 104.8 km fibre", _PAN, "one-way", {
+        **_PAN_COMMON,
+        "rate_bps": S(2.38e3, "Abstract and Results: 2.38 kbps over 104.8 km (168-hour average)"),
+        "length_km": S(104.8, "Abstract and Methods, para. 1"),
+        "qber": S(0.0360, "Results, 'Experimental results': average QBER 3.60%"),
+    }, unread=_PAN_UNREAD),
+    Point("P4", "Sun et al. 2026, 1.4 km air and 10 km fibre (day 1)", _SUN, "one-way", {
+        "clock_hz": S(1.25e9, "Methods, 'System details': 'a 1.25 GHz laser'"),
+        "rate_bps": S(4.22e3, "Results, text on Fig. 3: 'communication rates of 4.22 kbps and 3.90 kbps' (day 1, day 2)"),
+        "channel_loss_db": S(18.48, "Supplement, section 1: 'The average total channel loss over the two-day experiment "
+                                    "was 18.48 dB and 17.51 dB, respectively' (day 1)"),
+        "receiver_loss_db": S(6.5, "Methods, 'System details': 'The inherent optical loss at Bob's receiving end is 6.5 dB'"),
+        "detector_efficiency": S(0.20, "Methods and Table S1: eta_D = 20%"),
+        "mu": S(0.71, "Table S1"), "nu": S(0.28, "Table S1 (and a vacuum decoy, Methods)"),
+        "q_mu": S(5.31e-4, "Table S1: signal-state gain"), "q_nu": S(2.09e-4, "Table S1: decoy-state gain"),
+        "e_mu": S(0.0287, "Table S1: QBER of signal state"), "e_nu": S(0.0401, "Table S1: QBER of decoy state"),
+        "y0": S(2e-6, "Supplement, after Eq. S6: Y0 = 2 p_d, with p_d = 1 x 10^-6 (Table S1)"),
+        "f_ec": S(1.22, "Table S1: error correction efficiency"),
+        "basis_factor": S(0.5, "Supplement, Eq. S5: q = 1/2"),
+    }, note=("The paper states three channel losses: 17.83 dB (Table S1, the condition its gains belong to), and day "
+             "averages of 18.48 and 17.51 dB. The point pairs each day's rate with that day's loss; the page today "
+             "pairs day 1's rate with Table S1's loss. The bound comes from Table S1's gains in every pairing. Its "
+             "abstract's mean QBER of 2.38% is day 2's (day 1: 3.61%)."),
+        alternatives=[
+            ("day 2", S(3.90e3, "Results, text on Fig. 3 (day 2)"), S(17.51, "Supplement, section 1 (day 2)")),
+            ("day 1's rate at Table S1's loss (the page's pairing today)", S(4.22e3, "Results, text on Fig. 3 (day 1)"),
+             S(17.83, "Table S1: total channel loss L_t")),
+        ]),
+    Point("P5", "Chen, Pan and Guo 2026, 50 km fibre (laboratory)", "Chen, Pan and Guo, Entropy 28(6), 707 (2026)",
+          "one-way", {
+        "clock_hz": S(1.25e9, "Section 3, para. 1: repetition frequency of the transmitting pulse is 1.25 GHz"),
+        "rate_bps": S(56e3, "Section 3: 'approximately 56 kbps' (average one-way QSDC rate)"),
+        "length_km": S(50.0, "Section 3, para. 1: transmission distance of 50 km"),
+        "attenuation_db_per_km": S(0.2, "Section 3, para. 1: attenuation index 0.2 dB/km"),
+        "pulse_intensity": S(0.6, "Section 3, para. 1: 'the pulse intensity is 0.6 photons per pulse' (not labelled "
+                                  "signal or decoy)"),
+        "qber": S(0.0155, "Section 3: average QBER approximately 1.55% (1.7% in the Conclusions)"),
+    }, note="No receiver loss, detector efficiency, dark counts, decoy intensities, gains or f are stated."),
+    Point("P6", "Zhang et al. 2022, 6 dB of channel", _ZHANG, "two-way", {
+        **_ZHANG_COMMON,
+        "rate_bps": S(22.4e3, "Table 1: Rs = 22.4 kbps (30 km row)"),
+        "channel_loss_db": S(6.0, "Table 1: channel loss 6 dB (25.2 km of fibre and an attenuator)"),
+        "e_x": S(0.001, "Table 1: e_x"), "e_z": S(0.0003, "Table 1: e_z"),
+        "e": S(0.001, "Table 1: e_x, the error of the message carriers (X basis), as Eq. 8's e"),
+    }, note=_ZHANG_NOTE),
+    Point("P7", "Zhang et al. 2022, 15.8 dB of channel", _ZHANG, "two-way", {
+        **_ZHANG_COMMON,
+        "rate_bps": S(0.54, "Table 1: Rs = 0.54 bps (100 km row, ultra-low-loss fibre)"),
+        "channel_loss_db": S(15.8, "Table 1: channel loss 15.8 dB"),
+        "e_x": S(0.025, "Table 1: e_x"), "e_z": S(0.0004, "Table 1: e_z"),
+        "e": S(0.025, "Table 1: e_x, the error of the message carriers (X basis), as Eq. 8's e"),
+    }, note=_ZHANG_NOTE),
+]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--verify", action="store_true", help="only check the pre-registration's hash")
+    ap.add_argument("--partial", action="store_true", help="print each point's state; write no record")
     args = ap.parse_args()
     check_prereg()
     if args.verify:
         print("pre-registration hash ok")
         return 0
+    if args.partial:
+        for p in POINTS:
+            r = verdict(p)
+            print(f"{r['key']}  {r['verdict']:<32} bpp={r['bit_per_pulse']} loss={r['loss_db']} "
+                  f"bound={r.get('bound_bit_per_pulse')} missing={r.get('missing')} unread={r.get('unread')}")
+            for a in r.get("alternatives", []):
+                print(f"      alt {a['label']}: bpp={a['bit_per_pulse']:.4g} loss={a['loss_db']:.2f} under={a['at_or_below_bound']}")
+        return 0
     keys = [p.key for p in POINTS]
     if tuple(keys) != FIXED_POINTS:
         sys.exit(f"every fixed point needs exactly one entry, in order: have {keys}, want {list(FIXED_POINTS)}")
     rows = [verdict(p) for p in POINTS]
-    assert all(r["verdict"] in VERDICTS for r in rows)
+    pending = [r["key"] for r in rows if r["verdict"] not in VERDICTS]
+    if pending:
+        sys.exit(f"no record while a point waits for an unread part of its paper: {pending}")
     record = {
         "check": "published QSDC and quasi-QSDC points against the page's two formulas",
         "preregistration": str(PREREG.relative_to(ROOT)),
