@@ -1,0 +1,106 @@
+{
+ "what": "Zaunders et al.'s squeezed-light direct communication (arXiv:2612.07575, CC BY 4.0): its closed forms recomputed from its stated inputs, under its passive-eavesdropper model; no hardware, no channel, no latency and no bit rate",
+ "preregistration": "references/satellite-qsdc-zaunders-preregistration.md",
+ "preregistration_sha256": "29d75607c3862516964acb42e9eddafe99c0d4082ccc29b4b37c1bc9a56421e1",
+ "source": {
+  "arxiv": "2612.07575",
+  "version_read": "v2 (2026-12-08)",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2612.07575"
+ },
+ "model": {
+  "eavesdropper": "passive only (pure loss, entangling cloner with W = 1)",
+  "loss": "a variable attenuator (half-wave plate and polarising beam splitter), not a channel",
+  "highest_measured_loss_db": 27.14,
+  "epsilon": 1e-09
+ },
+ "inputs": {
+  "eta": 0.001934,
+  "squeezing_db": [
+   6.0,
+   6.2
+  ],
+  "stated_capacity": 0.000425,
+  "stated_capacity_sd": 1.2e-05,
+  "stated_gaussian_capacity": 0.0569,
+  "raptor_eta": 0.1,
+  "stated_repetition": 65519,
+  "stated_block": 133268
+ },
+ "values": {
+  "capacity_at_eta": {
+   "6.0": 0.0004236292643813311,
+   "6.2": 0.000430028877822064
+  },
+  "mutual_information_at_raptor_eta": {
+   "6.0": 0.05614467601256065,
+   "6.2": 0.05702673283825525
+  },
+  "block_from_stated_repetition": 133268,
+  "bit_error_from_stated_capacity": 0.4878641311945473,
+  "repetition_from_stated_capacity": 61047,
+  "theory": {
+   "6.0": {
+    "bit_error": 0.4878837157489806,
+    "repetition": 61243,
+    "block": 124642
+   },
+   "6.2": {
+    "bit_error": 0.4877925496694396,
+    "repetition": 60333,
+    "block": 122806
+   }
+  }
+ },
+ "known_difference": {
+  "stated_repetition": 65519,
+  "computed_repetition": 61047,
+  "relative": -0.06825500999710007
+ },
+ "effective_rate_from_stated_block": 7.5036768016328e-06,
+ "apparent_capacity": {
+  "samples": 100000,
+  "seeds": 200,
+  "mean": 6.853568844119029e-06,
+  "standard_error": 7.173160542846384e-07,
+  "expected": 7.2134752044448175e-06,
+  "within_five_se": true
+ },
+ "gate": {
+  "none": {
+   "excess_noise": 0.0,
+   "passed": true,
+   "variance": 0.9930883260372967,
+   "half_width": 0.022360791579235303
+  },
+  "refused_if_0.05": {
+   "excess_noise": 0.05,
+   "passed": false,
+   "variance": 1.0427427423391686,
+   "half_width": 0.022360791579235303
+  },
+  "recorded_0.01": {
+   "excess_noise": 0.01,
+   "passed": true,
+   "variance": 1.0030192092976804,
+   "half_width": 0.022360791579235303
+  }
+ },
+ "twins": {
+  "compared": true,
+  "values": 13,
+  "largest_relative_difference": 0.0,
+  "mismatched": [],
+  "passes": true
+ },
+ "checks": {
+  "1_capacity_within_stated_sd": true,
+  "2_gaussian_capacity_between_squeezings": true,
+  "3_block_from_stated_repetition_exact": true,
+  "4_repetition_from_stated_capacity_recorded": true,
+  "5_apparent_capacity_within_five_se": true,
+  "6_gate_passes_shot_noise_and_refuses_0.05": true,
+  "7_twins_agree": true
+ },
+ "all_checks_pass": true
+}
