@@ -53,6 +53,23 @@ value was read (`telecom-qkd-honest-false-alarms-preregistration.md`; the record
 All of these are false alarms on honest measurements of one testbed, not detections, and a few hundred rows per
 condition cannot resolve a rate below 1%.
 
+**The shipped QKD-attack detector at those levels, 2026-12-10 (batch 41, P2).** The telecom page's detector (the
+published random forest and its CKKS student, seven synthetic inputs) cannot be run on this record: it holds QBER and
+none of the other six inputs. So only the detector's `qber_mean` was moved, from the generator's normal 0.015 to the
+median honest QBER of six of the record's files, with the other six inputs as the generator draws them for normal
+traffic. This was pre-registered and frozen before any shifted row was scored
+(`telecom-qkd-detector-qber-shift-preregistration.md`; record `../docs/measurements/telecom-qkd-detector-qber-shift.json`).
+
+- At every one of the six levels, from 0.0083 (ClavisXGR) to 0.0457 (Toshiba MU at 50 km), the forest read 398 or 399
+  and the student 399 or 400 of 400 honest rows as normal. Neither reads honest operation as an attack, so the
+  pre-registered claim fails for both.
+- On a grid from 0 to 0.06 the forest's reading starts to slip only above 0.05 (389 of 400 at 0.0575). Its verdict on
+  these rows rests on its six other inputs, and no public record holds those for a real system.
+- With every class's QBER moved by the same amount, the forest's macro F1 fell from 0.985 to 0.943 at the 50 km level,
+  and the student's from 0.982 to 0.968.
+
+This is the detector on synthetic rows with one real-valued input, not on real telemetry, and no attack here is real.
+
 ## Real 5G and O-RAN attack traffic beside 5G-NIDD
 
 | Record | Read at | Licence | Size | What it is (survey) |
