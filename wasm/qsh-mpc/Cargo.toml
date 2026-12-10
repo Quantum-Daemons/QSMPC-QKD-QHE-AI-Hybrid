@@ -17,7 +17,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # Pinned to a commit: Polytune's latest release is a pre-release (v0.2.0-alpha.4).
-polytune = { git = "https://github.com/sine-fdn/polytune", rev = "0ceb86e712b9818e4224d4c371b507cb09d3c5df" }
+polytune = { git = "https://github.com/sine-fdn/polytune", rev = "cfd61f8877ce0259a53e2c8362f55b2062f30741" }
 futures = { version = "0.3.34", default-features = false, features = ["std", "async-await", "executor"] }
 web-time = "1.1"
 wasm-bindgen = "=0.2.129"
