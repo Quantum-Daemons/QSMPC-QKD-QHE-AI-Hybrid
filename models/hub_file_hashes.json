@@ -152,7 +152,7 @@
    "onnx/model.onnx": "8cf293bb89a07692128c160f6e153c8f6f9fda3f6dd989c1463e6e26ed2206df",
    "weights.json": "f0f9a21d46c38bc510ffe86d16568e380e7ea26d3aa674f016db6611e2a8d3d2"
   },
-  "revision": "0598b636718ff15afb78a4fc5df1dd435ae4e480"
+  "revision": "8a59ef0c57ec28f9f21eeb663c01ff05c10428f7"
  },
  "telecom_ids.qml": {
   "files": {
