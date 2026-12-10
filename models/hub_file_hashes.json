@@ -144,7 +144,7 @@
    "feature_spec.json": "584a6dd4ce618af8adf2544de61f7f5a15017f7cc3cad02a7275b56e302d6831",
    "onnx/model.onnx": "de6444c2af766a45a354f0e839f64db904fcbc6eb854a585ce6685ab6ec51213"
   },
-  "revision": "c41712c402035e0f66b3eaf9934b79d1472136de"
+  "revision": "67e67b5377c006a1df8bcf9017b365f7fb198a8a"
  },
  "telecom_ids.nidd_federated": {
   "files": {
