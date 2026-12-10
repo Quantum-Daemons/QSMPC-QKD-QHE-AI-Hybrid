@@ -140,7 +140,7 @@ const METHODS = ["log", "info", "warn", "error", "debug"] as const;
 const ORT_QUIET = /^(?:\x1b\[[0-9;]*m)?\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+ \[[VIW]:onnxruntime:/;
 
 let captureQueue: Promise<unknown> = Promise.resolve();
-/** Where the ORE quiet-line filter writes while a capture is running; null outside a capture (lines dropped). */
+/** Where the ORT quiet-line filter writes while a capture is running; null outside a capture (lines dropped). */
 let activeSink: string[] | null = null;
 const ORT_QUIET_MARK = Symbol("ortQuietFilterInstalled");
 type FilteredConsole = ConsoleLike & { [ORT_QUIET_MARK]?: true };
