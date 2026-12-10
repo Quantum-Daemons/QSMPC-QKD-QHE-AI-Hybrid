@@ -181,7 +181,18 @@ def test_the_honest_data_card_is_its_three_records() -> None:
     raised = sorted(f"{fam}/injected_{c}" for fam, cs in a["classical_light"].items() for c, v in cs.items() if v["raises"])
     assert raised == sorted(p1["decision"]["raising"])
     # 12 dBm with no added fibre raises it too: the batch 41 checklist row first left it out.
-    assert a["classical_light"]["B0"]["12dbm"] == {"alarms": [63, 441], "raises": True, "restored": True}
+    b0_12 = a["classical_light"]["B0"]["12dbm"]
+    assert {k: b0_12[k] for k in ("alarms", "raises", "restored")} == {"alarms": [63, 441], "raises": True, "restored": True}
+    # Restored under the rule, but narrowly: at 9 dBm with no added fibre, and only there, the recalibrated rate's 95%
+    # interval still excludes the nominal 1% (batch 42 says so on the card).
+    narrow = sorted(f"{fam}/{c}" for fam, cs in a["classical_light"].items() for c, v in cs.items()
+                    if v["raises"] and v["restored"] and not v["recalibrated_interval_contains_nominal"])
+    assert narrow == ["B0/9dbm"]
+    b0_9 = a["classical_light"]["B0"]["9dbm"]
+    assert b0_9["recalibrated"] == [9, 146] and b0_9["recalibrated_p_above_held_out"] == 0.005538
+    assert a["level_per_test"] == 0.003333 < b0_9["recalibrated_p_above_held_out"]
+    t2 = p1["primary"]["B0"]["shifted"]["injected_9dbm"]["T2"]
+    assert (t2["k"], t2["n"], t2["interval_95_contains_alpha"], t2["restored"]) == (9, 146, False, True)
     assert a["classical_light"]["B0"]["3dbm"]["raises"] is False and a["classical_light"]["B50"]["12dbm"]["alarms"] == [200, 322]
     q = f["qber_shift"]
     assert q["decision"] == {"forest": "fails", "student": "fails"} and q["levels_read_as_attack"] == {"forest": 0, "student": 0}

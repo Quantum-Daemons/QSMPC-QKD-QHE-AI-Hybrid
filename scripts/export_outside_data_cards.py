@@ -290,8 +290,14 @@ def honest_checks() -> dict:
     fam = p1["primary"]
     light = {}
     for f in ("B0", "B50"):
-        light[f] = {c.removeprefix("injected_"): {"alarms": _kn(v["T1"]), "raises": bool(v["T1"]["raises"]),
-                                                 "restored": bool(v["T2"]["restored"]) if v["T1"]["raises"] else None}
+        light[f] = {c.removeprefix("injected_"): {
+            "alarms": _kn(v["T1"]), "raises": bool(v["T1"]["raises"]),
+            "restored": bool(v["T2"]["restored"]) if v["T1"]["raises"] else None,
+            # Batch 42: the recalibrated monitor's own count, and whether its 95% interval still excludes the nominal
+            # rate, so a restoration that passes the rule only narrowly is shown as narrow.
+            "recalibrated": _kn(v["T2"]),
+            "recalibrated_interval_contains_nominal": bool(v["T2"]["interval_95_contains_alpha"]),
+            "recalibrated_p_above_held_out": float(f"{v['T2']['p_above_T0']:.4g}") if "p_above_T0" in v["T2"] else None}
                     for c, v in fam[f]["shifted"].items()}
     levels = p2["decision_levels"]
     models = {"telecom_ids.qml": "forest", "telecom_ids.student": "student"}
@@ -302,6 +308,7 @@ def honest_checks() -> dict:
         "false_alarms": {
             "preregistration": p1["preregistration"]["path"], "record": str(HONEST_FALSE_ALARMS.relative_to(REPO)),
             "families": p1["families"], "nominal_rate": p1["rules"]["alpha"],
+            "level_per_test": float(f"{p1['rules']['level_per_test']:.4g}"),
             "held_out": {f: _kn(fam[f]["T0"]) for f in ("A", "B0", "B50")},
             "transients": {c: _kn(v["T1"]) for c, v in fam["A"]["shifted"].items()},
             "transients_raise": any(v["T1"]["raises"] for v in fam["A"]["shifted"].values()),

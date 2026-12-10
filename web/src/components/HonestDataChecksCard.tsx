@@ -8,11 +8,14 @@ import CardExport from "./CardExport";
 import StageBadge from "./StageBadge";
 
 type KN = [number, number];
-interface Light { alarms: KN; raises: boolean; restored: boolean | null }
+interface Light {
+  alarms: KN; raises: boolean; restored: boolean | null;
+  recalibrated: KN; recalibrated_interval_contains_nominal: boolean; recalibrated_p_above_held_out: number | null;
+}
 interface Credit { dataset: string; licence: string; licence_url: string; download: string; citation: string }
 interface Honest {
   false_alarms: {
-    preregistration: string; record: string; nominal_rate: number;
+    preregistration: string; record: string; nominal_rate: number; level_per_test: number;
     held_out: Record<"A" | "B0" | "B50", KN>; transients: Record<string, KN>; transients_raise: boolean;
     classical_light: Record<"B0" | "B50", Record<string, Light>>; decision: { H1: string; H2: string };
   };
@@ -57,6 +60,13 @@ export default function HonestDataChecksCard() {
   const lights = [...Object.values(f.classical_light.B0), ...Object.values(f.classical_light.B50)];
   const worst = lights.reduce((a, b) => (b.alarms[0] / b.alarms[1] > a.alarms[0] / a.alarms[1] ? b : a));
   const allRestored = lights.filter((x) => x.raises).every((x) => x.restored === true);
+  // A restoration the rule accepts while the recalibrated rate's 95% interval still excludes the nominal rate.
+  const narrow = (["B0", "B50"] as const).flatMap((fam) => Object.entries(f.classical_light[fam])
+    .filter(([, v]) => v.raises && v.restored === true && !v.recalibrated_interval_contains_nominal)
+    .map(([c, v]) => `at ${dbm(c)} dBm ${fam === "B0" ? "with no added fibre" : "with 50 km"} the recalibrated monitor still ` +
+      `alarms on ${of(v.recalibrated)} rows, a rate whose 95% interval excludes the nominal ${pct0(f.nominal_rate)}` +
+      (v.recalibrated_p_above_held_out === null ? "" : ` (p = ${v.recalibrated_p_above_held_out.toFixed(4)} against the held-out ` +
+        `rate, above the per-test level of ${f.level_per_test.toFixed(4)})`)));
   const levels = q.levels;
   const benignAll = Object.values(t.read_as_benign).every((xs) => xs.every((x) => x === t.sessions_per_group));
   const total = Object.keys(t.groups).length * t.sessions_per_group;
@@ -69,7 +79,8 @@ export default function HonestDataChecksCard() {
         `transient: ${n0(Math.min(...tk))} to ${n0(Math.max(...tk))} of ${n0(tn)}, ` +
         `${f.transients_raise ? "some" : "none"} significantly above the held-out rate. Classical light injected into the fibre raises it at ` +
         `${list(raising("B0"))} dBm with no added fibre and ${list(raising("B50"))} dBm with 50 km (up to ${of(worst.alarms)}); ` +
-        `${allRestored ? "recalibrating on the new condition's own rows restores every one" : "recalibrating does not restore every one"}`,
+        `${allRestored ? "recalibrating on the new condition's own rows restores every one under the pre-registered rule" : "recalibrating does not restore every one"}` +
+        `${allRestored && narrow.length ? `, though ${narrow.join(", and ")}` : ""}`,
       decision: f.decision.H1 === "holds" && f.decision.H2 === "holds"
         ? "a shift raises false alarms and recalibrating restores the rate: both pre-registered claims hold"
         : "the pre-registered claims do not both hold" },
