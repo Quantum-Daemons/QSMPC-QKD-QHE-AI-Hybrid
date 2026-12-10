@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:bec3edc4-c2cc-5f50-a342-2b38831deb2d",
+ "serialNumber": "urn:uuid:b1e7b21d-721d-526b-b6c7-1563e807295e",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -14,7 +14,7 @@
     {
      "type": "application",
      "name": "scripts/generate_cbom.py",
-     "version": "0.86.1"
+     "version": "0.86.2"
     }
    ]
   },
@@ -34,7 +34,7 @@
     ]
    },
    "name": "qsh",
-   "version": "0.86.1",
+   "version": "0.86.2",
    "licenses": [
     {
      "license": {
