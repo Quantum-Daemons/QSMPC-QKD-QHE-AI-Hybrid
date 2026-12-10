@@ -32,6 +32,7 @@ import SatThresholdsCard from "../components/SatThresholdsCard";
 import SatJinanPassCard from "../components/SatJinanPassCard";
 import NiddFederatedCard, { type NiddFederatedLive } from "../components/NiddFederatedCard";
 import NiddCleanProtocolsCard from "../components/NiddCleanProtocolsCard";
+import HonestDataChecksCard from "../components/HonestDataChecksCard";
 import BusbraExternalCard from "../components/BusbraExternalCard";
 import SatqkdCheckCard from "../components/SatqkdCheckCard";
 import PfcpHeldOutDayCard from "../components/PfcpHeldOutDayCard";
@@ -373,6 +374,10 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {/* Three checks against outside data (Round 86, batch 13): offline records, read from their page files. */}
       {usecase === "telecom_ids" && <PfcpHeldOutDayCard />}
       {usecase === "telecom_ids" && <PfcpDatasetsAuditCard />}
+      {/* Batch 41's three checks on honest data (Round 86; the owner's choice of 2026-12-10 to show them on one
+          card): a QBER monitor's false alarms, the QKD-attack detector at honest QBER, and the 5G-NIDD models on
+          hybrid-key-exchange TLS flows. Figures only, read from their records. */}
+      {usecase === "telecom_ids" && <HonestDataChecksCard />}
 
       {artifacts?.verification?.plot ? (
         <div className="card">

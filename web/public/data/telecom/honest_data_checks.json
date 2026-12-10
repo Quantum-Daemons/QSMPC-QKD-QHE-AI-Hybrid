@@ -1,0 +1,206 @@
+{
+ "false_alarms": {
+  "preregistration": "references/telecom-qkd-honest-false-alarms-preregistration.md",
+  "record": "docs/measurements/irelandqci-honest-false-alarms.json",
+  "families": {
+   "A": "perturbation, Toshiba LE research, no added fibre",
+   "B0": "coexistence, Toshiba MU, no added fibre",
+   "B50": "coexistence, Toshiba MU, 50 km of added fibre"
+  },
+  "nominal_rate": 0.01,
+  "held_out": {
+   "A": [
+    1,
+    159
+   ],
+   "B0": [
+    2,
+    217
+   ],
+   "B50": [
+    3,
+    168
+   ]
+  },
+  "transients": {
+   "1s_settling": [
+    11,
+    312
+   ],
+   "2s_settling": [
+    8,
+    312
+   ],
+   "5s_settling": [
+    10,
+    312
+   ],
+   "20s_settling": [
+    14,
+    312
+   ],
+   "continuous": [
+    12,
+    312
+   ],
+   "continuous_noisy": [
+    6,
+    312
+   ],
+   "random": [
+    5,
+    312
+   ]
+  },
+  "transients_raise": false,
+  "classical_light": {
+   "B0": {
+    "3dbm": {
+     "alarms": [
+      3,
+      348
+     ],
+     "raises": false,
+     "restored": null
+    },
+    "7dbm": {
+     "alarms": [
+      65,
+      325
+     ],
+     "raises": true,
+     "restored": true
+    },
+    "9dbm": {
+     "alarms": [
+      153,
+      289
+     ],
+     "raises": true,
+     "restored": true
+    },
+    "12dbm": {
+     "alarms": [
+      63,
+      441
+     ],
+     "raises": true,
+     "restored": true
+    }
+   },
+   "B50": {
+    "3dbm": {
+     "alarms": [
+      64,
+      330
+     ],
+     "raises": true,
+     "restored": true
+    },
+    "7dbm": {
+     "alarms": [
+      81,
+      312
+     ],
+     "raises": true,
+     "restored": true
+    },
+    "9dbm": {
+     "alarms": [
+      73,
+      321
+     ],
+     "raises": true,
+     "restored": true
+    },
+    "12dbm": {
+     "alarms": [
+      200,
+      322
+     ],
+     "raises": true,
+     "restored": true
+    }
+   }
+  },
+  "decision": {
+   "H1": "holds",
+   "H2": "holds"
+  }
+ },
+ "qber_shift": {
+  "preregistration": "references/telecom-qkd-detector-qber-shift-preregistration.md",
+  "record": "docs/measurements/telecom-qkd-detector-qber-shift.json",
+  "rows_per_level": 400,
+  "levels": [
+   0.008256,
+   0.0211,
+   0.0219,
+   0.026593,
+   0.04375,
+   0.0457
+  ],
+  "read_as_normal": {
+   "forest": [
+    398,
+    399
+   ],
+   "student": [
+    399,
+    400
+   ]
+  },
+  "levels_read_as_attack": {
+   "forest": 0,
+   "student": 0
+  },
+  "decision": {
+   "forest": "fails",
+   "student": "fails"
+  }
+ },
+ "pq_tls": {
+  "preregistration": "references/telecom-nidd-pq-tls-flows-preregistration.md",
+  "record": "docs/measurements/nidd-pq-tls-flows.json",
+  "groups": {
+   "A": "X25519 only",
+   "B": "X25519MLKEM768 only",
+   "C": "key shares for both, hybrid first"
+  },
+  "sessions_per_group": 200,
+  "read_as_benign": {
+   "telecom_ids.nidd": [
+    200,
+    200,
+    200
+   ],
+   "telecom_ids.nidd_federated": [
+    200,
+    200,
+    200
+   ],
+   "telecom_ids.square_network": [
+    200,
+    200,
+    200
+   ]
+  },
+  "client_bytes_median": {
+   "A": 1130.0,
+   "B": 2306.0,
+   "C": 2418.0
+  },
+  "flow_tool": "Argus 5.0.4",
+  "decision": "fails"
+ },
+ "attribution": {
+  "irelandqci": {
+   "dataset": "IrelandQCI QKD characterisation and coexistence measurements",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "download": "https://doi.org/10.5281/zenodo.21792844",
+   "citation": "IrelandQCI Project / CONNECT Centre, Trinity College Dublin, Zenodo, doi:10.5281/zenodo.21792844"
+  }
+ },
+ "modifications": "aggregate figures computed by this project's pre-registered checks; no row of any file is shipped"
+}

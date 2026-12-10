@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The page files for three checks against outside data (Round 86, batch 13; the owner's choice of 2026-11-28 to show
 them): the BreastMNIST models on BUS-BRA (medical page), SatQuMA's key lengths recomputed (satellite page), and a PFCP
-attack detector on attack days it never saw (telecom page); and, from batch 16 (the owner's choice of 2026-11-29), three
-more 5G-core PFCP datasets audited (telecom page).
+attack detector on attack days it never saw (telecom page); from batch 16 (the owner's choice of 2026-11-29), three
+more 5G-core PFCP datasets audited (telecom page); and, from batch 42 (the owner's choice of 2026-12-10), batch 41's
+three checks on honest data (telecom page).
 
 Each file is built from its committed record only, keeps aggregate figures, and carries its dataset's credit; no image,
 flow, row or per-patient figure is shipped. `--check` compares each page file with what this would write.
@@ -32,12 +33,16 @@ ATTACKS5G = MEAS / "telecom-5g-attacks-pfcp-2026-11-29.json"
 SAGE5GC = MEAS / "telecom-sage5gc-own-code-2026-11-29.json"
 CTD5G_HEADER = MEAS / "telecom-ctd5g-pfcp-structure-header-2026-11-29.json"
 CTD5G_STRUCTURE = MEAS / "telecom-ctd5g-pfcp-structure-2026-11-29.json"
+HONEST_FALSE_ALARMS = MEAS / "irelandqci-honest-false-alarms.json"
+HONEST_QBER_SHIFT = MEAS / "telecom-qkd-detector-qber-shift.json"
+HONEST_PQ_TLS = MEAS / "nidd-pq-tls-flows.json"
 
 OUT = {
     "busbra": REPO / "web" / "public" / "data" / "medical" / "busbra_external.json",
     "satqkd": REPO / "web" / "public" / "data" / "satellite" / "satqkd_check.json",
     "pfcp": REPO / "web" / "public" / "data" / "telecom" / "pfcp_held_out_day.json",
     "pfcp_datasets": REPO / "web" / "public" / "data" / "telecom" / "pfcp_datasets_audit.json",
+    "honest": REPO / "web" / "public" / "data" / "telecom" / "honest_data_checks.json",
 }
 
 LABELS = {
@@ -266,12 +271,67 @@ def pfcp_datasets() -> dict:
                              "from any of the three is shipped"}
 
 
+def _kn(t: dict) -> list[int]:
+    return [int(t["k"]), int(t["n"])]
+
+
+def honest_checks() -> dict:
+    """Batch 41's three checks on honest data, each pre-registered and frozen before it ran: P1 (a QBER monitor's false
+    alarms on IrelandQCI's honest rows), P2 (the shipped QKD-attack detector with only its QBER input moved to honest
+    commercial levels) and P4 (the shipped 5G-NIDD models on benign TLS 1.3 flows, X25519 against X25519MLKEM768)."""
+    p1 = json.loads(HONEST_FALSE_ALARMS.read_text())
+    p2 = json.loads(HONEST_QBER_SHIFT.read_text())
+    p4 = json.loads(HONEST_PQ_TLS.read_text())
+    fam = p1["primary"]
+    light = {}
+    for f in ("B0", "B50"):
+        light[f] = {c.removeprefix("injected_"): {"alarms": _kn(v["T1"]), "raises": bool(v["T1"]["raises"]),
+                                                 "restored": bool(v["T2"]["restored"]) if v["T1"]["raises"] else None}
+                    for c, v in fam[f]["shifted"].items()}
+    levels = p2["decision_levels"]
+    models = {"telecom_ids.qml": "forest", "telecom_ids.student": "student"}
+    read_normal = {name: sorted({lv["M1"][key]["read_as_normal"] for lv in levels.values()})
+                   for key, name in models.items()}
+    m1 = p4["paths"]["decision"]["M1"]
+    return {
+        "false_alarms": {
+            "preregistration": p1["preregistration"]["path"], "record": str(HONEST_FALSE_ALARMS.relative_to(REPO)),
+            "families": p1["families"], "nominal_rate": p1["rules"]["alpha"],
+            "held_out": {f: _kn(fam[f]["T0"]) for f in ("A", "B0", "B50")},
+            "transients": {c: _kn(v["T1"]) for c, v in fam["A"]["shifted"].items()},
+            "transients_raise": any(v["T1"]["raises"] for v in fam["A"]["shifted"].values()),
+            "classical_light": light,
+            "decision": {"H1": p1["decision"]["H1"], "H2": p1["decision"]["H2"]}},
+        "qber_shift": {
+            "preregistration": p2["preregistration"]["path"], "record": str(HONEST_QBER_SHIFT.relative_to(REPO)),
+            "rows_per_level": p2["n_per_class"], "levels": sorted(r6(lv["level"]) for lv in levels.values()),
+            "read_as_normal": read_normal,
+            "levels_read_as_attack": {name: len(p2["decision"]["levels_read_as_attack"][key]) for key, name in models.items()},
+            "decision": {"forest": p2["decision"]["H1_random_forest"], "student": p2["decision"]["H1s_student"]}},
+        "pq_tls": {
+            "preregistration": p4["preregistration"]["path"], "record": str(HONEST_PQ_TLS.relative_to(REPO)),
+            "groups": p4["groups"], "sessions_per_group": p4["sessions_per_group"],
+            "read_as_benign": {m: [int(m1[m][g]["read_as_benign"]) for g in ("A", "B", "C")] for m in m1},
+            "client_bytes_median": p4["paths"]["decision"]["M3"]["SrcBytes"]["median"],
+            "flow_tool": next(line.replace(" Version ", " ") for line in p4["runs"]["decision"]["lines"]
+                              if line.startswith("Argus Version ")),
+            "decision": p4["decision"]["H1"]},
+        "attribution": {"irelandqci": {
+            "dataset": "IrelandQCI QKD characterisation and coexistence measurements",
+            "licence": p1["record"]["licence"], "licence_url": CC_BY,
+            "download": f"https://doi.org/{p1['record']['doi']}",
+            "citation": f"{p1['record']['attribution']}, Zenodo, doi:{p1['record']['doi']}"}},
+        "modifications": "aggregate figures computed by this project's pre-registered checks; no row of any file is shipped",
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="exit 1 if a page file is not what this writes")
     args = ap.parse_args()
     bad = 0
-    for name, build in (("busbra", busbra), ("satqkd", satqkd), ("pfcp", pfcp), ("pfcp_datasets", pfcp_datasets)):
+    for name, build in (("busbra", busbra), ("satqkd", satqkd), ("pfcp", pfcp), ("pfcp_datasets", pfcp_datasets),
+                        ("honest", honest_checks)):
         text = json.dumps(build(), indent=1) + "\n"
         path = OUT[name]
         if args.check:

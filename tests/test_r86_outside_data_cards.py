@@ -23,6 +23,7 @@ CARDS = {
     "SatqkdCheckCard": ("satellite_comms", "data/satellite/satqkd_check.json"),
     "PfcpHeldOutDayCard": ("telecom_ids", "data/telecom/pfcp_held_out_day.json"),
     "PfcpDatasetsAuditCard": ("telecom_ids", "data/telecom/pfcp_datasets_audit.json"),
+    "HonestDataChecksCard": ("telecom_ids", "data/telecom/honest_data_checks.json"),
 }
 
 
@@ -164,3 +165,35 @@ def test_the_pfcp_datasets_file_credits_each_dataset_and_ships_no_packet() -> No
         a["arm_p_packet_level"]["S-SAGE"]["feature_sets"]["F-SAGE"]["tests"]["test"]["iforest"]["auc"]["mean"], 6)
     assert f["ctd5g"]["attacker_requests_with_mp"] == 0 and f["ctd5g"]["post_hoc"] is True
     assert c["preregistration"]["post_hoc"] is True
+
+
+def test_the_honest_data_card_is_its_three_records() -> None:
+    """Batch 42, the owner's choice of 2026-12-10: batch 41's P1, P2 and P4 on one telecom card, figures only."""
+    f = _page("data/telecom/honest_data_checks.json")
+    p1 = _record("irelandqci-honest-false-alarms.json")
+    p2 = _record("telecom-qkd-detector-qber-shift.json")
+    p4 = _record("nidd-pq-tls-flows.json")
+    a = f["false_alarms"]
+    assert a["decision"] == {"H1": "holds", "H2": "holds"} == {k: p1["decision"][k] for k in ("H1", "H2")}
+    assert a["held_out"] == {"A": [1, 159], "B0": [2, 217], "B50": [3, 168]}
+    assert a["transients_raise"] is False and len(a["transients"]) == 7
+    raised = sorted(f"{fam}/injected_{c}" for fam, cs in a["classical_light"].items() for c, v in cs.items() if v["raises"])
+    assert raised == sorted(p1["decision"]["raising"])
+    # 12 dBm with no added fibre raises it too: the batch 41 checklist row first left it out.
+    assert a["classical_light"]["B0"]["12dbm"] == {"alarms": [63, 441], "raises": True, "restored": True}
+    assert a["classical_light"]["B0"]["3dbm"]["raises"] is False and a["classical_light"]["B50"]["12dbm"]["alarms"] == [200, 322]
+    q = f["qber_shift"]
+    assert q["decision"] == {"forest": "fails", "student": "fails"} and q["levels_read_as_attack"] == {"forest": 0, "student": 0}
+    assert q["read_as_normal"] == {"forest": [398, 399], "student": [399, 400]} and q["rows_per_level"] == 400
+    assert q["levels"] == sorted(round(v["level"], 6) for v in p2["decision_levels"].values())
+    t = f["pq_tls"]
+    assert t["decision"] == p4["decision"]["H1"] == "fails" and t["sessions_per_group"] == 200
+    assert t["read_as_benign"] == {m: [200, 200, 200] for m in ("telecom_ids.nidd", "telecom_ids.nidd_federated",
+                                                                "telecom_ids.square_network")}
+    assert t["client_bytes_median"] == {"A": 1130.0, "B": 2306.0, "C": 2418.0} and t["flow_tool"] == "Argus 5.0.4"
+    credit = f["attribution"]["irelandqci"]
+    assert credit["licence"] == "CC BY 4.0" and credit["download"] == "https://doi.org/10.5281/zenodo.21792844"
+    text = json.dumps(f)
+    assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|Flow ID|Src IP|SrcAddr|DstAddr", text), "an address or a row"
+    assert (WEB / "public" / "data" / "telecom" / "honest_data_checks.json").stat().st_size < 8000
+
