@@ -13,7 +13,9 @@ The fixture `tests/fixtures/ort_placement_1_31_1.json` holds ORT's lines as reco
 module with esbuild and check: ORT's own counts (176 and 40 for the int8 ResNet-18, 20 ConvInteger), the graph
 counts without the 57 Memcpy nodes ORT inserts, the badge text, a whole-CPU fallback read as no WebGPU, and the
 scoped console capture (ORT's quiet lines collected, everything else passed through, the console restored, two
-captures not interleaved). The fixture names its ORT version and the test fails when the page's pin moves, so a
+captures not interleaved), and the page's own path with no console passed (the filter installed once and left in
+place, a line written through the reference ORT took in the first capture landing in the second, and an ORT line
+with no capture running dropped). The fixture names its ORT version and the test fails when the page's pin moves, so a
 new ORT is re-probed rather than parsed on trust.
 """
 
@@ -64,8 +66,21 @@ let threw = null;
 try { await m.withOrtLogCapture(async () => { throw new Error("create failed"); }, fake); } catch (e) { threw = String(e); }
 out.capture.threw = threw;
 out.capture.restoredAfterThrow = Object.keys(originals).every((k) => fake[k] === originals[k]);
+// The page's own path, no console passed: the filter is installed once and left in place, and a reference ORT took
+// during the first capture routes into whichever capture is running. The console is replaced by a fake first, so the
+// result is written with process.stdout below.
+const printedDefault = [];
+for (const k of ["log", "info", "warn", "error", "debug"]) console[k] = (...a) => printedDefault.push([k, a.map(String).join(" ")]);
+let held = null;
+const d1 = await m.withOrtLogCapture(async () => { console.error(V); held = console.error; return "d1"; });
+const wrapper = console.error;
+held(V.replace("Number of nodes: 1", "Number of nodes: 7"));  // no capture running: dropped, never printed
+held(E);                                                      // ORT's own error: printed
+console.warn("[app] outside", 3);                             // anything else: printed
+const d2 = await m.withOrtLogCapture(async () => { held(V.replace("Number of nodes: 1", "Number of nodes: 2")); return "d2"; });
+out.defaultConsole = { d1, d2, printed: printedDefault, stays: console.error === wrapper && held === wrapper };
 out.shapeOps = [...m.SHAPE_OPS].sort();
-console.log(JSON.stringify(out));
+process.stdout.write(JSON.stringify(out) + "\n");
 """
 
 
@@ -150,6 +165,19 @@ def test_the_capture_is_scoped_and_serialised(result: dict) -> None:
     assert "[app] unrelated 2" in printed and "plain log" in printed
     assert not any("[V:onnxruntime:" in t or "[W:onnxruntime:" in t for t in printed)
     assert c["restored"] and c["restoredAfterThrow"] and "create failed" in c["threw"]
+
+
+def test_the_default_console_filter_stays_and_follows_the_running_capture(result: dict) -> None:
+    # ORT logs through the console function it first saw. A line written through that reference during the second
+    # capture belongs to the second capture; the per-create patch this replaced put it in the first capture's array.
+    d = result["defaultConsole"]
+    assert d["d1"]["value"] == "d1" and len(d["d1"]["lines"]) == 1 and d["d1"]["lines"][0].endswith("Number of nodes: 1")
+    assert d["d2"]["value"] == "d2" and len(d["d2"]["lines"]) == 1 and d["d2"]["lines"][0].endswith("Number of nodes: 2")
+    printed = [text for _, text in d["printed"]]
+    assert any("[E:onnxruntime:" in t for t in printed) and "[app] outside 3" in printed
+    assert not any("[V:onnxruntime:" in t or "[W:onnxruntime:" in t for t in printed), (
+        "an ORT line below error severity must be dropped when no capture is running, not printed")
+    assert d["stays"], "the filter must be installed once and left on the console"
 
 
 def test_shape_ops_stay_narrow(result: dict) -> None:

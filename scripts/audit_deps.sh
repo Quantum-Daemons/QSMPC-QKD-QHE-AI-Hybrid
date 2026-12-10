@@ -102,6 +102,8 @@ audit_polytune() {
     // 2026-12-03: d1cd5a65 changed src/mpc/protocol.rs to reject a missing output-wire share (GHSA-49vp-5r6p-c323), and
     // the pin moved to 0ceb86e7, past both. docs/threat-model.md records both. The entry stays: portable.rs is that blob
     // at the new pin too, so it matches nothing until upstream changes the file again, which gives a new blob and fails.
+    // 2026-12-10: cfd61f88 (#614) changed src/mpc/protocol.rs to return errors where bytes from another party made it
+    // panic, and the pin moved to cfd61f88. portable.rs is still that blob there.
     const reviewed = { "src/transpose/portable.rs": "1c706c121d13cf93153df990e0bb6a08c63ee62f" };
     // Protocol source: Rust under src/ of the crate or of a member crate, except the test utilities.
     const source = (c.files || [])

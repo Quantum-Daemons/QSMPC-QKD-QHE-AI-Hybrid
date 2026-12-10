@@ -3242,7 +3242,7 @@
     },
     "framing": "Real 5G network traffic, 9 attack classes, 46 flow-statistic features. This is a NETWORK-LAYER model and a different task from the QKD-layer classifier on the same page - no shared labels, no shared features, so the two scores are not a comparison. TWO CORRECTIONS EXPLAIN THE NUMBERS. The published file holds one attacker's UDP flood twice, the same 281,529 flows labelled Benign in one base station's file and UDPFlood in the other's; the Benign copies are removed, leaving 934,361 flows. And the model no longer reads the IdleTime column, which names the attack-session file a flow came from. Accuracy is 0.9979 and macro F1 0.9972. On the rows as published the same fit scores accuracy 0.7616, and no model reading these columns could pass 0.7685 there (the contradictory-copies rows). The two counterfactual rows restore bookkeeping columns and reach about 1.0000, which is not a better model but a leak. The cross-base-station rows train on one base station and test on the other: accuracy 0.9973 and 0.9877, against 0.4199 and 0.6059 on the rows as published. Two weak spots remain. Trained on the second base station, SYNFlood on the first scores F1 0.22. And without the TTL and hop columns, UDPScan across base stations falls to F1 0.05 (the without-TTL-and-hops rows).",
     "git_sha": "c0e4421-dirty",
-    "hf_revision": "c41712c402035e0f66b3eaf9934b79d1472136de",
+    "hf_revision": "67e67b5377c006a1df8bcf9017b365f7fb198a8a",
     "leak_counterfactual_accuracy": 0.999987,
     "leak_counterfactual_accuracy_gain": 0.002055,
     "leak_counterfactual_features": [
@@ -3520,7 +3520,7 @@
       "same_class_as_the_page": 2048
     },
     "flamby_macro_f1": 0.970821,
-    "hf_revision": "0598b636718ff15afb78a4fc5df1dd435ae4e480",
+    "hf_revision": "8a59ef0c57ec28f9f21eeb663c01ff05c10428f7",
     "l2": 1e-06,
     "local_iterations": 20,
     "masked_messages": 270,

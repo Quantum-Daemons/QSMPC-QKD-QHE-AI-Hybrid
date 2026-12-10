@@ -675,6 +675,21 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       and the parameter 40 (`src/mpc/faand.rs`, `src/block.rs`) are unchanged, and #63 and #100 are as they
       were. The crate's tests pass at the new pin. `prototypes/polytune-argmax/`, which is not built, stays at
       47dc378.
+    - On 2026-12-10 (Round 86, batch 40) the watch failed for `src/mpc/protocol.rs` again. Upstream's cfd61f88
+      (sine-fdn/polytune#614, merged on 2026-12-08, with no tag and no advisory) turns two panics on bytes another
+      party controls into errors. A garbled row that does not decrypt made the evaluator panic at an `.expect`; it is
+      now `InvalidGarbledRowForInst`. An input mask sent for a register that is not that party's input made a garbler
+      index past its input labels; it is now `UnexpectedInputMask`. A deviating party could use either to stop an
+      honest party's run with a crash (in a browser, a trap of the wasm page) rather than an error, without reaching
+      an input or an output. Both of the demo's parties are one tab, so here that would be a crash of the visitor's
+      own tab. The pin moved to cfd61f88 (upstream `main` that day, 22 commits past 0ceb86e7, of which only
+      `src/mpc/protocol.rs` is protocol source), and the four points were read again there: the change is confined to
+      input processing, evaluation and the tests, so `mpc()` and its preprocessing by OT extension, the CSPRNG and the
+      parameter 40 are unchanged, and #63 (2 comments) and #100 (none) are as they were. Upstream's CI passed on that
+      commit, and the crate's tests pass at the new pin. sine-fdn/polytune#615, still open, checks the inner lengths
+      of peer messages in the preprocessing (`src/mpc/faand.rs`, `src/ot_core/alsz.rs`); among them, a short MAC
+      vector made the d-value check skip the MAC check for the remaining values. The watch fails again when it
+      merges.
   - So nothing here claims malicious security for two hosts at this commit. The demo, with both
     parties in one tab, is unaffected.
   - What was fixed: the integration, not the library.
