@@ -34,6 +34,25 @@ attack labels was found for 2024-2026; real attack captures in the literature st
 
 Such data can support a claim about **false alarms on real devices**, never about detecting real attacks.
 
+**Result on the IrelandQCI record, 2026-12-10 (batch 41, P1).** A monitor of QBER (each attenuator setting's median
+and MAD, alarming above the 99th percentile of its calibration rows) was pre-registered and frozen before any QBER
+value was read (`telecom-qkd-honest-false-alarms-preregistration.md`; the record is
+`../docs/measurements/irelandqci-honest-false-alarms.json`). Counts are of rows with a positive key rate.
+
+- Calibrated without classical light, it raised false alarms beyond its own held-out rate when classical light was
+  injected: at 7, 9 and 12 dBm with no added fibre (65 of 325, 153 of 289 and 63 of 441 rows, against 2 of 217), and
+  at all four levels with 50 km of added fibre (from 64 of 330 at 3 dBm to 200 of 322 at 12 dBm, against 3 of 168).
+- Recalibrated on each condition's own rows, it removed those alarms (exact McNemar test, $`p < 10^{-9}`$ in each).
+  The narrowest case is 9 dBm with no added fibre: 9 of 146 alarms remained against 2 of 217, so Fisher's
+  $`p = 0.0055`$, just above the $`0.05/15`$ level.
+- At 3 dBm with no added fibre it did not move (3 of 348). The seven attenuation-transient conditions of the
+  perturbation runs (Toshiba LE research) gave 5 to 14 alarms in 312 rows against 1 in 159, none significant at the
+  level.
+- At 12 dBm with no added fibre the system produced no key on 84 rows; the monitor alarmed on all of them.
+
+All of these are false alarms on honest measurements of one testbed, not detections, and a few hundred rows per
+condition cannot resolve a rate below 1%.
+
 ## Real 5G and O-RAN attack traffic beside 5G-NIDD
 
 | Record | Read at | Licence | Size | What it is (survey) |
