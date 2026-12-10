@@ -35,6 +35,7 @@ import NiddCleanProtocolsCard from "../components/NiddCleanProtocolsCard";
 import HonestDataChecksCard from "../components/HonestDataChecksCard";
 import BusbraExternalCard from "../components/BusbraExternalCard";
 import SatqkdCheckCard from "../components/SatqkdCheckCard";
+import SatQsdcModelsCard from "../components/SatQsdcModelsCard";
 import PfcpHeldOutDayCard from "../components/PfcpHeldOutDayCard";
 import PfcpDatasetsAuditCard from "../components/PfcpDatasetsAuditCard";
 import type { FedHeartDpResult, FedHeartResult } from "../lib/clientFedHeart";
@@ -495,6 +496,9 @@ function UseCaseView({ usecase }: { usecase: string }) {
       {usecase === "satellite_comms" && <SatOpssatBenchmarkCard />}
       {usecase === "satellite_comms" && <SatelliteQcnnCard />}
       {usecase === "satellite_comms" && <SatqkdCheckCard />}
+      {/* Three QSDC models kept off the downlink figure (Round 86, batch 42; the owner's choice of 2026-12-10): each
+          pre-registered, figures read from their records, a table with no axis. */}
+      {usecase === "satellite_comms" && <SatQsdcModelsCard />}
       {usecase === "satellite_comms" && artifacts?.forecast_residual ? <SatForecastResidual report={artifacts.forecast_residual as ForecastResidualReport} /> : null}
       {usecase === "genomics" && artifacts?.genomicsDp ? <GenomicsDpCard dp={artifacts.genomicsDp as GenomicsDpArtifact} /> : null}
       {artifacts?.qcnn_ckks ? <QcnnCkksPanel report={artifacts.qcnn_ckks as QcnnCkksReport} rescore={(artifacts.qcnn_rescore as QcnnRescore | undefined) ?? null} /> : null}

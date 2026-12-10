@@ -3,7 +3,7 @@
 them): the BreastMNIST models on BUS-BRA (medical page), SatQuMA's key lengths recomputed (satellite page), and a PFCP
 attack detector on attack days it never saw (telecom page); from batch 16 (the owner's choice of 2026-11-29), three
 more 5G-core PFCP datasets audited (telecom page); and, from batch 42 (the owner's choice of 2026-12-10), batch 41's
-three checks on honest data (telecom page).
+three checks on honest data (telecom page) and the three QSDC models kept off the downlink figure (satellite page).
 
 Each file is built from its committed record only, keeps aggregate figures, and carries its dataset's credit; no image,
 flow, row or per-patient figure is shipped. `--check` compares each page file with what this would write.
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -36,6 +37,9 @@ CTD5G_STRUCTURE = MEAS / "telecom-ctd5g-pfcp-structure-2026-11-29.json"
 HONEST_FALSE_ALARMS = MEAS / "irelandqci-honest-false-alarms.json"
 HONEST_QBER_SHIFT = MEAS / "telecom-qkd-detector-qber-shift.json"
 HONEST_PQ_TLS = MEAS / "nidd-pq-tls-flows.json"
+QSDC_A = MEAS / "satellite-qsdc-zaunders.json"
+QSDC_B = MEAS / "satellite-qsdc-zhang2022.json"
+QSDC_C = MEAS / "satellite-qsdc-qmf-frames.json"
 
 OUT = {
     "busbra": REPO / "web" / "public" / "data" / "medical" / "busbra_external.json",
@@ -43,6 +47,7 @@ OUT = {
     "pfcp": REPO / "web" / "public" / "data" / "telecom" / "pfcp_held_out_day.json",
     "pfcp_datasets": REPO / "web" / "public" / "data" / "telecom" / "pfcp_datasets_audit.json",
     "honest": REPO / "web" / "public" / "data" / "telecom" / "honest_data_checks.json",
+    "qsdc_models": REPO / "web" / "public" / "data" / "satellite" / "qsdc_models.json",
 }
 
 LABELS = {
@@ -325,13 +330,82 @@ def honest_checks() -> dict:
     }
 
 
+def _on_the_page(prereg: Path) -> tuple[str, str]:
+    """The table title and the row label that a pre-registration's "On the page" section fixes, read from the frozen file."""
+    section = prereg.read_text().split("\n## On the page\n", 1)[1].split("\n## ", 1)[0]
+    flat = " ".join(section.split())
+    title = re.search(r'table without axes \("([^"]+)"\)', flat)
+    label = re.search(r"It is labelled: (.+?)\. Its figures come from", flat)
+    if not (title and label):
+        raise SystemExit(f"{prereg.name}: no table title or row label in its On the page section")
+    return title.group(1), label.group(1)
+
+
+def qsdc_models() -> dict:
+    """QSDC extensions A, B and C (Round 86, batch 42; the owner's choice of 2026-12-10): three QSDC models whose security
+    models differ from the downlink figure's, so they are kept off it and shown as a table without axes. Each was
+    pre-registered and frozen before it ran; the post-hoc series of C stays in its record and is not shipped."""
+    a = json.loads(QSDC_A.read_text())
+    b = json.loads(QSDC_B.read_text())
+    c = json.loads(QSDC_C.read_text())
+    av, bv = a["values"], b["values"]
+    fixed = [_on_the_page(REPO / r["preregistration"]) for r in (a, b, c)]
+    if len({t for t, _ in fixed}) != 1:
+        raise SystemExit("the three pre-registrations name different tables")
+    return {
+        "title": fixed[0][0],
+        "squeezed_light": {
+            "label": fixed[0][1],
+            "preregistration": a["preregistration"], "record": str(QSDC_A.relative_to(REPO)),
+            "highest_measured_loss_db": a["model"]["highest_measured_loss_db"],
+            "capacity_at_highest_loss": [float(f"{v:.6g}") for v in av["capacity_at_eta"].values()],
+            "squeezing_db": a["inputs"]["squeezing_db"], "stated_capacity": a["inputs"]["stated_capacity"],
+            "stated_capacity_sd": a["inputs"]["stated_capacity_sd"],
+            "block_from_stated_repetition": av["block_from_stated_repetition"], "stated_block": a["inputs"]["stated_block"],
+            "stated_repetition": a["inputs"]["stated_repetition"],
+            "repetition_from_stated_capacity": av["repetition_from_stated_capacity"],
+            "repetition_difference": r6(a["known_difference"]["relative"]),
+            "gate": [{"excess_noise": v["excess_noise"], "passed": v["passed"]} for v in a["gate"].values()],
+            "checks_passed": sum(v is True for v in a["checks"].values()), "checks": len(a["checks"])},
+        "two_way_eq10": {
+            "label": fixed[1][1],
+            "preregistration": b["preregistration"], "record": str(QSDC_B.relative_to(REPO)),
+            "table2_ratio_range": [r6(min(p["ratio"] for p in b["table2"])), r6(max(p["ratio"] for p in b["table2"]))],
+            "table2_within_rounding": sum(p["within_printed_rounding"] for p in b["table2"]), "table2_points": len(b["table2"]),
+            "table2_outside_rounding_db": [p["loss_db"] for p in b["table2"] if not p["within_printed_rounding"]],
+            "zero_capacity_loss_db": r6(bv["zero_capacity_loss_db"]), "stated_tolerance_db": b["stated_tolerance_db"],
+            "table1": [{"loss_db": r["loss_db"], "stated_bps": r["stated_rate_bps"], "bound_bps": r6(r["rate_bound_bps"])}
+                       for r in b["table1"].values()],
+            "page_eq8_bracket_at_15_8_db": r6(bv["at_15_8_db"]["page_eq8_bracket"]),
+            "eq10_bound_at_15_8_db_bps": r6(bv["at_15_8_db"]["eq10_rate_bound_bps"]),
+            "checks_passed": sum(v is True for v in b["checks"].values()), "checks": len(b["checks"])},
+        "qmf_frames": {
+            "label": fixed[2][1],
+            "preregistration": c["preregistration"], "record": str(QSDC_C.relative_to(REPO)),
+            "frame_bits": c["frame_bits"],
+            "series": {name: {k: s[k] for k in ("frames", "sent", "decoded", "delivered_bits", "stopped_at")}
+                       for name, s in c["summary"].items()},
+            "checks_passed": sum(v is True for k, v in c["checks"].items() if not k.startswith("6_")),
+            "checks": sum(1 for k in c["checks"] if not k.startswith("6_"))},
+        "attribution": {
+            "zaunders": {"dataset": "Zaunders et al., arXiv:2612.07575 (2026)", "licence": "CC BY 4.0", "licence_url": CC_BY,
+                         "download": "https://arxiv.org/abs/2612.07575",
+                         "citation": "Zaunders et al., Practical quantum secure direct communications using squeezed light, arXiv:2612.07575 (2026)"},
+            "zhang": {"dataset": "Zhang et al., Light Sci. Appl. 11, 83 (2022)", "licence": "CC BY 4.0", "licence_url": CC_BY,
+                      "download": "https://doi.org/10.1038/s41377-022-00769-w",
+                      "citation": "Zhang, Sun, Qi, Yin, Long and Lu, Light Sci. Appl. 11, 83 (2022), doi:10.1038/s41377-022-00769-w"}},
+        "modifications": ("figures computed by this project's pre-registered checks from the papers' stated equations and "
+                          "values; the two-way gain and gap are inferred, not stated; no figure from either paper is reproduced"),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="exit 1 if a page file is not what this writes")
     args = ap.parse_args()
     bad = 0
     for name, build in (("busbra", busbra), ("satqkd", satqkd), ("pfcp", pfcp), ("pfcp_datasets", pfcp_datasets),
-                        ("honest", honest_checks)):
+                        ("honest", honest_checks), ("qsdc_models", qsdc_models)):
         text = json.dumps(build(), indent=1) + "\n"
         path = OUT[name]
         if args.check:
