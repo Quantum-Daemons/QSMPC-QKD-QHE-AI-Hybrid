@@ -21,8 +21,10 @@ WHAT IS ASSERTED
   extra).
 - The filesystem server is started at an exact version.
 - OpenFHE stays below 1.6, and the comment that says never 1.6.0 when the cap lifts is still there.
-- The four noble packages are on one version set (post-quantum 0.7.1 and the 2.4.0 it depends on), and
-  the lockfile resolves each to a single copy.
+- The four noble packages are on one version set (post-quantum 0.8.0 and the 2.5.0 it depends on, from batch
+  43 of Round 86), and the lockfile resolves each to a single copy.
+- TypeScript's range starts at 5.7, which 0.8.0's release notes require (its outputs are typed
+  `Uint8Array<ArrayBuffer>`).
 
 On the base commit (6bb8657) every test here fails.
 """
@@ -97,3 +99,14 @@ def test_the_noble_packages_move_together() -> None:
         copies = sorted({v["version"] for k, v in lock.items() if k.endswith(f"node_modules/{name}")})
         assert len(copies) == 1, f"{name} resolves to {copies}: more than one copy is bundled"
     assert lock["node_modules/@noble/post-quantum"]["version"] == "0.8.0"
+
+
+def test_typescript_is_new_enough_for_the_noble_types() -> None:
+    # 2026-12-11 (Round 86, batch 43): @noble/post-quantum 0.8.0's release notes say "TypeScript 5.7+ is required".
+    # The lock already resolved 5.9.3; the declared range admitted 5.6, which 0.8.0's typings do not support.
+    dev = json.loads((REPO / "web" / "package.json").read_text())["devDependencies"]
+    assert dev["typescript"] == "^5.7.0"
+    lock = json.loads((REPO / "web" / "package-lock.json").read_text())["packages"]
+    assert lock[""]["devDependencies"]["typescript"] == "^5.7.0"
+    major, minor = (int(x) for x in lock["node_modules/typescript"]["version"].split(".")[:2])
+    assert (major, minor) >= (5, 7)
