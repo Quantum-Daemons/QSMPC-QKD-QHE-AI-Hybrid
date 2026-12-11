@@ -690,6 +690,18 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       of peer messages in the preprocessing (`src/mpc/faand.rs`, `src/ot_core/alsz.rs`); among them, a short MAC
       vector made the d-value check skip the MAC check for the remaining values. The watch fails again when it
       merges.
+    - On 2026-12-11 (Round 86, batch 42) the watch failed for `src/mpc/faand.rs` and `src/ot_core/alsz.rs`: upstream
+      merged sine-fdn/polytune#615 on 2026-12-10, with no tag and no advisory. Where a peer's message has the wrong
+      length it now returns `InvalidLength` instead of panicking or reading less than it should. That covers a
+      decommitment in `fashare` (one bit byte and one 16-byte MAC per other party), the d-values and their MACs in
+      `check_dvalue`, where a short MAC vector made `zip` skip the MAC check for the remaining d-values, and a row of
+      the ALSZ OT setup, which `xor_inplace` accepted when short. A deviating party could use the first to crash an
+      honest party's run and the other two to make a check cover less than it should; both of the demo's parties are
+      one tab. The pin moved to 22b0a079 (upstream `main` that day, 6 commits past cfd61f88: #615, a blake3 bump in
+      upstream's own lockfile and CI action bumps; the only source changed is those two files' length checks), and the
+      four points were read again there: `mpc()` and its preprocessing by OT extension compute the same on
+      well-formed messages, the CSPRNG is untouched, the parameter 40 is unchanged, and #63 (2 comments) and #100
+      (none) are as they were. Upstream's CI passed on that commit, and the crate's tests pass at the new pin.
   - So nothing here claims malicious security for two hosts at this commit. The demo, with both
     parties in one tab, is unaffected.
   - What was fixed: the integration, not the library.
