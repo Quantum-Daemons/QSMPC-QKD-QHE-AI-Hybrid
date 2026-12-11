@@ -506,6 +506,9 @@ and notices of what they link.
   (BSD-3-Clause, whose `wasm_exec.js` ships beside the module). Its non-test packages import testify and go-cmp, so
   ten modules in all are compiled in, every one Apache-2.0, BSD, ISC or MIT; their own licence and notice files are
   collected at build time into `/licenses/qsh-fedthresh.txt`, which ships with the demo.
+  From 2026-12-12 the module is built on Lattigo v6.3.0 (2026-12-11; its LICENSE and NOTICE are byte for byte
+  v6.2.0's), the release that fixed the Gaussian-sampler defect reported as tuneinsight/lattigo#596;
+  `wasm/qsh-fedthresh/go.mod` pins it.
 - **onnxruntime-web** (MIT) - runs the published industry models in the browser. Its npm package (1.31.1) ships
   no LICENSE file and declares MIT, so the notice the demo ships quotes the repository's LICENSE. On 2026-11-22
   `github.com/microsoft/onnxruntime` answered 404, as did onnxruntime-genai and the inference examples, while npm

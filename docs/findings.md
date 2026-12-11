@@ -296,7 +296,9 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   (`docs/measurements/he-parameter-sets-2026-11-30.json`, 25 places with the medical client encoder's head; from
   2026-12-01 the check reads only the weights files git tracks, so the two places of the BUSI-crop square student,
   private on the Hub, which both earlier counts included, drop out: 23 places, the same 9 sets,
-  `docs/measurements/he-parameter-sets-2026-12-01.json`). The paper gives no quantum table, so the Standard's
+  `docs/measurements/he-parameter-sets-2026-12-01.json`; the same on 2026-12-12 with Lattigo's release left to
+  `wasm/qsh-fedthresh/go.mod`, `docs/measurements/he-parameter-sets-2026-12-12.json`). The paper gives no quantum
+  table, so the Standard's
   post-quantum column stays the stricter test; the check and the CBOM test now apply both.
 - **Three figures on two cards were one unit off from double rounding (2026-11-29).** Page files kept four decimals and
   the cards rounded again at three: BUS-BRA's 0.419 for 0.420, SatQKD's 0.141 for 0.142 and 0.068 for 0.067. The files
@@ -726,7 +728,8 @@ federated model under CKKS ([models-and-benchmarks](models-and-benchmarks.md)).
   round under the masks and 262 to 590 kB under encryption. Threshold CKKS cannot reach 128 bits: the scale it would
   need, near $`2^{168}`$, is above Lattigo's cap of $`2^{128}`$. Building it found a defect in Lattigo's Gaussian
   sampler, which corrupts a decryption share whenever six times the flooding deviation reaches a prime of the modulus;
-  it is reported upstream as tuneinsight/lattigo#596 and avoided here.
+  it is reported upstream as tuneinsight/lattigo#596 and avoided here. Lattigo v6.3.0 (2026-12-11) fixed it and lists it
+  among the past vulnerabilities in its SECURITY.md; the module now pins v6.3.0 and keeps its own uniform flooding.
 - **Differential privacy where it fits, and a stated reason where it does not (2026-11-13).** Read against NIST
   SP 800-226 (2025), it fits two releases: the medical federation per patient and the genomics page's pooled count
   per person. The medical page now runs, beside FedAvg, a record-level arm: full-batch gradient descent with each

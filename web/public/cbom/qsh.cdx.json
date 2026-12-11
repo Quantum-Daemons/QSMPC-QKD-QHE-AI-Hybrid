@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:b1e7b21d-721d-526b-b6c7-1563e807295e",
+ "serialNumber": "urn:uuid:ee74d103-6dd8-5eec-b88b-ceb1bdf23a06",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -908,7 +908,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/ckks-threshold",
    "name": "Threshold CKKS",
-   "description": "The medical page's encrypted-aggregation comparison: four hospitals' collective key, their FedAvg updates summed under it, and each sum decrypted once by all four noise-flooded shares, on Lattigo v6.2.0 compiled to WebAssembly",
+   "description": "The medical page's encrypted-aggregation comparison: four hospitals' collective key, their FedAvg updates summed under it, and each sum decrypted once by all four noise-flooded shares, on Lattigo v6.3.0 compiled to WebAssembly",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {
@@ -948,7 +948,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/bgv-threshold",
    "name": "Threshold BGV",
-   "description": "The same comparison's exact row: the masks' own fixed-point integers encrypted under the four hospitals' collective key and each sum decrypted once by their shares, on Lattigo v6.2.0",
+   "description": "The same comparison's exact row: the masks' own fixed-point integers encrypted under the four hospitals' collective key and each sum decrypted once by their shares, on Lattigo v6.3.0",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {
@@ -988,7 +988,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/bgv-threshold-committee",
    "name": "Threshold BGV (2 of 3)",
-   "description": "The DeFi page's committee: three members' collective key, each holding a Shamir share of its secret, the borrower's balances encrypted under it, and each masked margin re-encrypted to the circuit's party by two members' flooded public-key-switch shares, once per ciphertext, on Lattigo v6.2.0",
+   "description": "The DeFi page's committee: three members' collective key, each holding a Shamir share of its secret, the borrower's balances encrypted under it, and each masked margin re-encrypted to the circuit's party by two members' flooded public-key-switch shares, once per ciphertext, on Lattigo v6.3.0",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {

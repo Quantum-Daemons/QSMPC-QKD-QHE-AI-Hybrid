@@ -111,10 +111,10 @@ only Docker. The stage uses the official `rust:1.99.1-bookworm` image pinned by 
 every image build, the public demo's included.
 
 Since Round 86 the same script also runs the image's Go stage, which builds the threshold-aggregation module
-`wasm/qsh-fedthresh` (Lattigo v6.2.0, Apache-2.0) for the medical page's encrypted-aggregation comparison. The stage
+`wasm/qsh-fedthresh` (Lattigo v6.3.0, Apache-2.0) for the medical page's encrypted-aggregation comparison. The stage
 uses the official `golang:1.27.4-bookworm` image pinned by digest, verifies the module checksums (`go mod verify`),
 runs `go vet` and the module's `go test` (threshold BGV exact, each CKKS setting within its bound, every setting clear
-of the Gaussian-sampler defect reported as tuneinsight/lattigo#596), builds it with `GOOS=js GOARCH=wasm`, copies
+of the Gaussian-sampler defect reported as tuneinsight/lattigo#596, which Lattigo v6.3.0 fixed on 2026-12-11), builds it with `GOOS=js GOARCH=wasm`, copies
 Go's `wasm_exec.js` beside it into `web/public/wasm/qsh_fedthresh/`, and writes the notices for the nine Go modules
 and Go itself compiled into it to `web/public/licenses/qsh-fedthresh.txt`, failing on a licence outside Apache-2.0,
 BSD, ISC or MIT. Both outputs are gitignored. `npm run check:fed-agg` then runs the comparison in Node against them.
@@ -161,7 +161,7 @@ needs the workflow re-enabled in the Actions tab.
 
 ### Languages
 Python-first, plus **TypeScript** for the browser tier. **C++ and CUDA** only for the GPU: the
-HEonGPU binding (`native/heongpu_py`) and the submodules it and hpmpc build from. **Go** builds the threshold module (`wasm/qsh-fedthresh`, Lattigo v6.2.0, Apache-2.0) to WebAssembly, since Round 86. **Rust** builds the demo's MPC module
+HEonGPU binding (`native/heongpu_py`) and the submodules it and hpmpc build from. **Go** builds the threshold module (`wasm/qsh-fedthresh`, Lattigo v6.3.0, Apache-2.0) to WebAssembly, since Round 86. **Rust** builds the demo's MPC module
 (`wasm/qsh-mpc`, Polytune, MIT) and the measurement prototypes in `prototypes/`; the client-side Rust
 decline recorded in the register concerned tfhe-rs (no FHE evaluation in its WASM build, and a licence
 that withholds patent rights) and still stands.
@@ -231,7 +231,7 @@ run (`scripts/scan_lockfiles.sh`; `scripts/ci_local.sh` runs the same scan on a 
 Exceptions are in `osv-scanner.toml`, each with its reason and a date after which it stops being ignored, and
 `tests/test_r86_osv_scan_covers_every_lockfile.py` fails when a tracked lockfile is missing from the scan. The first
 scan found golang.org/x/crypto 0.45.0 (advisories in ssh, ssh/agent, knownhosts and openpgp; the threshold-aggregation
-module reaches x/crypto only through Lattigo v6.2.0, whose sources import blake2b alone), golang.org/x/sys 0.38.0 (in
+module reaches x/crypto only through Lattigo, whose sources import blake2b alone: v6.2.0's then, v6.3.0's too), golang.org/x/sys 0.38.0 (in
 x/sys/windows) and rustix 1.1.5 in both Cargo lockfiles; they were moved to x/crypto 0.59.0, x/sys 0.50.0 and rustix
 1.1.6, and the module's `go` line to 1.26, which x/crypto 0.59.0 requires. Left as exceptions: bincode 2.0.1, an
 "unmaintained" advisory naming no vulnerability, through polytune; and zod 3.25.76 in the net-bench prototype, which is
@@ -374,7 +374,7 @@ and [`docs/threat-model.md`](threat-model.md). **No CVE and no GHSA advisory
 exists for SEAL**, so the version is recorded as a fact and no vulnerability is claimed.
 Beside node-seal (SEAL compiled to WASM for CKKS, MIT), the demo's real in-browser FHE/MPC uses
 `polytune` with `garble_lang` (sine-fdn, garbled-circuit 2PC, MIT; built from `wasm/qsh-mpc`, its
-third-party notices served at `/licenses/qsh-mpc.txt`); the page also uses Lattigo v6.2.0 (Tune Insight, Apache-2.0; built from `wasm/qsh-fedthresh`, its notices served at `/licenses/qsh-fedthresh.txt`) for threshold CKKS and BGV in the medical page's aggregation comparison; `onnxruntime-web` (MIT) for the published industry models (the notices of every npm package in the page's JavaScript, the workers' included, are written at build time to `/licenses/js-bundle.txt` and linked from the sidebar); `@huggingface/transformers` +
+third-party notices served at `/licenses/qsh-mpc.txt`); the page also uses Lattigo v6.3.0 (Tune Insight, Apache-2.0; built from `wasm/qsh-fedthresh`, its notices served at `/licenses/qsh-fedthresh.txt`) for threshold CKKS and BGV in the medical page's aggregation comparison; `onnxruntime-web` (MIT) for the published industry models (the notices of every npm package in the page's JavaScript, the workers' included, are written at build time to `/licenses/js-bundle.txt` and linked from the sidebar); `@huggingface/transformers` +
 `@mlc-ai/web-llm` (Apache-2.0) for in-browser AI; `mcp` Python SDK (MIT) + the official
 `@modelcontextprotocol/server-filesystem` (MIT and Apache-2.0, moving from one to the other) for the real MCP server (full deployment). Full table
 + dataset licenses in [`DATA_LICENSES.md`](../DATA_LICENSES.md).

@@ -52,7 +52,7 @@ const KEYHOLDER_LIMITS = [
 ];
 
 const COMMITTEE_LIMITS = [
-  <><b>Why a committee.</b> Liquidations are carried out by third parties, so a check cannot wait on the borrower, and here no single party holds the key either. Three members make a collective BGV key on Lattigo v6.2.0, each holding a Shamir share of its secret, and any two re-encrypt each masked margin to Carol with Lattigo&apos;s public-key switch. Zama&apos;s KMS, in the FHEVM table above, uses more nodes; three and two keep this tab&apos;s run short.</>,
+  <><b>Why a committee.</b> Liquidations are carried out by third parties, so a check cannot wait on the borrower, and here no single party holds the key either. Three members make a collective BGV key on Lattigo v6.3.0, each holding a Shamir share of its secret, and any two re-encrypt each masked margin to Carol with Lattigo&apos;s public-key switch. Zama&apos;s KMS, in the FHEVM table above, uses more nodes; three and two keep this tab&apos;s run short.</>,
   <><b>Who must not collude.</b> The pool and any two members together could decrypt Bob&apos;s ciphertexts, and the pool and Carol together hold both shares of the margin. A deployment would keep them apart and enforce that only masked margins are re-encrypted.</>,
   <><b>Passive members, and no robustness.</b> Lattigo&apos;s multiparty protocols are secure against members who follow them: nothing proves a share was computed correctly, and a member who withholds its share stops the check. Each member shares once per ciphertext, as Lattigo&apos;s SECURITY.md requires after the attacks it cites on repeated shares: the pool adds a fresh encryption of zero to every margin, and the members refuse a ciphertext they have already shared for.</>,
   <><b>Semi-honest.</b> Nothing proves that Bob encrypted his real balances, which takes commitments and zero-knowledge proofs.</>,
@@ -396,7 +396,7 @@ function WhereItRan({ market, sweep, check }: { market: LendingMarketReport; swe
   const rows: [string, string][] = [
     ["Web Workers", [c && worker("the private checks", c), p && worker("the sweep", p)].filter(Boolean).join("; ") + ". The worker pool takes at most half the logical cores"],
     ...(check?.committee
-      ? [["WebAssembly, from Go", "Lattigo v6.2.0 for threshold BGV: the committee's keys, Bob's encryption, the pool's evaluation, the members' re-encryption and Carol's decryption, in one instance on one worker"] as [string, string]]
+      ? [["WebAssembly, from Go", "Lattigo v6.3.0 for threshold BGV: the committee's keys, Bob's encryption, the pool's evaluation, the members' re-encryption and Carol's decryption, in one instance on one worker"] as [string, string]]
       : [["WebAssembly, from C++", check ? "SEAL for CKKS (node-seal 7.1.0): one instance per worker. Its wasm build has one thread, so each check runs on one core and the speed-up comes from the worker pool" : "the private check did not run"] as [string, string]]),
     ["WebAssembly, from Rust", check ? "Polytune for the garbled circuit: one instance per worker, with both parties on that worker's thread" : "the private check did not run"],
     ["WebGPU", `not used. Neither ${check?.committee ? "Lattigo's wasm build" : "SEAL"} nor Polytune has a GPU path, and the market is a few milliseconds of arithmetic`],

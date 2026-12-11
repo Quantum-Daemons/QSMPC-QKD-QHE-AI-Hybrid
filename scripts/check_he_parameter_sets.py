@@ -138,12 +138,12 @@ def collect() -> list[dict]:
         raise SystemExit("wasm/qsh-fedthresh/agg/agg.go no longer declares the settings this check reads: update the check")
     for name, scheme, log_n, qs, scale in found:
         sets.append(_set(f"wasm/qsh-fedthresh/agg/agg.go {name}", scheme, 2 ** int(log_n), [int(b) for b in qs.split(",")],
-                         int(scale) if scale else None, None, "the threshold tier's aggregation (Lattigo v6.2.0)",
+                         int(scale) if scale else None, None, "the threshold tier's aggregation (Lattigo)",
                          rescaling=False))
     log_n = int(_ts_constant(go / "committee.go", r"CommitteeLogN\s+= (\d+)").group(1))
     qs = _ts_constant(go / "committee.go", r"CommitteeLogQ = \[\]int\{([\d, ]+)\}").group(1)
     sets.append(_set("wasm/qsh-fedthresh/agg/committee.go CommitteeLogQ", "BGV", 2 ** log_n, [int(b) for b in qs.split(",")],
-                     None, None, "the lending committee's threshold BGV (Lattigo v6.2.0)", rescaling=False))
+                     None, None, "the lending committee's threshold BGV (Lattigo)", rescaling=False))
     return sets
 
 

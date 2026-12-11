@@ -398,11 +398,14 @@ $`\lambda - \log_2 r`$ bits over its lifetime, which the page prints beside each
 **A share is never made twice for the same ciphertext.** Lattigo's SECURITY.md says repeating a multiparty protocol must
 be considered insecure, since a second share of the same ciphertext under the same key share leaks; each round here
 encrypts fresh updates and decrypts their sum once, and the aggregate ciphertext never leaves the function that
-decrypts it. **The flooding is this module's own, uniform and bounded.** Lattigo v6.2.0's Gaussian sampler wrote unreduced
+decrypts it. **The flooding is this module's own, uniform and bounded.** Lattigo's Gaussian sampler, up to v6.2.0, wrote unreduced
 residues when a prime of the modulus was within six times the flooding deviation, and the decryption failed (reported
 as tuneinsight/lattigo#596). Since 2026-11-13 the module sets Lattigo's own flooding to zero and adds a uniform flood
 to each share, sized from the analytic worst-case noise bound over a whole share, so the decryption cannot fail
-(`wasm/qsh-fedthresh/agg/agg.go`).
+(`wasm/qsh-fedthresh/agg/agg.go`). Lattigo v6.3.0 (2026-12-11) fixed the sampler and a second defect in large
+Gaussian samples, and its SECURITY.md lists both among past vulnerabilities; the module pins v6.3.0 and keeps its
+own uniform flood, whose bound is exact. The release's third fix, rejecting a prime shared by `Q` and `P`, does not
+reach these sets: they are built from `LogQ` alone, with no `P`.
 
 **A sixth row, and the genomics count, with the DP noise inside.** The same button runs the record-level DP arm once
 more at $`\epsilon = 1`$ and sums each of its 50 steps' noisy vectors under threshold BGV, the model training on what

@@ -21,7 +21,7 @@ RUN RUSTFLAGS='--cfg getrandom_backend="wasm_js"' wasm-pack build --target web -
  && rm -f /out/qsh_mpc/.gitignore /out/qsh_mpc/package.json /out/qsh_mpc/README.md \
  && python3 notices.py /out/qsh-mpc-notices.txt
 
-# The threshold-aggregation tier (wasm/qsh-fedthresh, on Lattigo v6.2.0), Round 86: the four hospitals' collective
+# The threshold-aggregation tier (wasm/qsh-fedthresh, on Lattigo v6.3.0), Round 86: the four hospitals' collective
 # key generation, encryption, and one collective decryption per round, compiled from Go to WebAssembly. The stage runs
 # the module's Go tests first, so the binary that ships is one whose BGV aggregate was just checked to be exact and
 # whose CKKS errors were just bounded. The base image is pinned by digest as well as by tag.

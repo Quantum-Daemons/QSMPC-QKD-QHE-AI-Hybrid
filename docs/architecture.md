@@ -318,7 +318,7 @@ convolution did not run, and labels which it did):
   secret-shared modulo $`2^{32}`$ with masks from the browser's CSPRNG (since Round 66), the argmax circuit
   privately reconstructs + compares them, and **both parties run loopback
   in one tab** (zero VPS) - the reported MPC ms + real garbled-circuit communication bytes are measured.
-- **Threshold FHE** - `web/src/lib/fedThresh.ts` loads Lattigo v6.2.0 (Go -> WASM, Apache-2.0, built from
+- **Threshold FHE** - `web/src/lib/fedThresh.ts` loads Lattigo v6.3.0 (Go -> WASM, Apache-2.0, built from
   `wasm/qsh-fedthresh`) for threshold CKKS and BGV: the medical federation's sums and its DP arm on request, the
   genomics sum on request, and the lending page's committee. Every party is notional, in one tab, and each
   decryption share is flooded by the module's own uniform noise.

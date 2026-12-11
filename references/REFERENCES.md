@@ -2471,7 +2471,7 @@ and arXiv:2605.21634 remain uncited.]
 - **Bian, Choe, Kim and Lee**, IACR ePrint 2026/2490 (2026-10), to appear at IEEE S&P 2027 `[link]`
   URL: https://eprint.iacr.org/2026/2490
   Theory: a malicious evaluator holding the public coefficient-to-slot keys reacts to a client's 1-bit accept or reject.
-  Verification: implemented end to end on Lattigo v6.2.0, the current release, with each query re-randomised by a fresh
+  Verification: implemented end to end on Lattigo v6.2.0, the release current when this entry was read, with each query re-randomised by a fresh
   encryption of zero, so simple detection does not see it. Result: recovery of a ternary secret key. Conclusion for this
   project: answer the same either way rather than rely on detection or rate limits (`docs/threat-model.md`).
 - **IACR ePrint 2026/2575** `[link]`

@@ -1,7 +1,8 @@
 """Every SEAL parameter set the page ships stays within the Homomorphic Encryption Standard's 128-bit post-quantum
 bound for a ternary secret and within the 2025 security guidelines' classical table (Bossuat et al., Table 5.2), carries
 the levels its networks need, and is the set the record names (scripts/check_he_parameter_sets.py;
-docs/measurements/he-parameter-sets-2026-12-01.json; the 2026-11-29 record is the same sets before the guidelines'
+docs/measurements/he-parameter-sets-2026-12-12.json, the 2026-12-01 record's sets with the Lattigo labels no longer
+naming a release, which wasm/qsh-fedthresh/go.mod pins; the 2026-11-29 record is the same sets before the guidelines'
 column was added, and both it and the 2026-11-30 record also list the two sets of the BUSI-crop square student, private
 on the Hub, whose weights file the public repository no longer holds)."""
 
@@ -12,7 +13,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-RECORD = REPO / "docs" / "measurements" / "he-parameter-sets-2026-12-01.json"
+RECORD = REPO / "docs" / "measurements" / "he-parameter-sets-2026-12-12.json"
 
 
 def _check():
