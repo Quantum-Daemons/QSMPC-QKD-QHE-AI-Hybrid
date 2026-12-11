@@ -256,10 +256,11 @@ library with few releases is not refused for being finished. Commercial use must
 2.0.1, reached through Polytune, is unmaintained. No vulnerability is reported against it and no fixed version exists, so `wasm/qsh-mpc/deny.toml` ignores that one id. Reopens if a
 vulnerability is reported against bincode 2.x, or if Polytune changes the dependency; `.github/workflows/audit.yml` runs `cargo deny` on a schedule.
 The advisories with no released fix that are accepted against the rule's second half (zod 3.25.76 in a prototype outside
-the demo, anyio 4.16.0, and two liboqs 0.16.0 verifiers nothing registers) are listed with their reasons in
+the demo, and anyio 4.16.0) are listed with their reasons in
 [the threat model](threat-model.md#residual-risk--honest-limitations); the two that a lockfile carries, zod and anyio,
-are also in `osv-scanner.toml` with RUSTSEC-2025-0141, each ignored until a date, while the liboqs pair is in the Docker
-image's C library, which no lockfile records, and is dated there by the day it was accepted (2026-12-01).
+are also in `osv-scanner.toml` with RUSTSEC-2025-0141, each ignored until a date. Two liboqs 0.16.0 verifiers that nothing
+registers, accepted on 2026-12-01 in the Docker image's C library, which no lockfile records, were closed on
+2026-12-11, when the image and the development machine moved to liboqs 0.17.0, which fixes both.
 
 **The GPU tier's licences and the published timings (read 2026-11-08; a reading of the texts, not legal advice).** The cuQuantum SDK's "NVIDIA SOFTWARE LICENSE (version
 August 18, 2021)", the CUDA Toolkit EULA and cuTensorNet's shipped LICENSE contain no clause on benchmarks or on publishing results, and CUDA-Q is Apache-2.0, so
@@ -283,7 +284,7 @@ library through its published package does not require vendoring its source tree
 
 | Dependency | How it is used | How it is obtained | License | Locked, and its release |
 |---|---|---|---|---|
-| `liboqs-python` | PQC ML-KEM / ML-DSA. liboqs 0.16.0, in the Docker image and on the development machine (built from the same tag with the same flags, 2026-11-09), also builds SLH-DSA (in liboqs since 0.15.0), CROSS and HQC by default. No code here registers them, and the MCP channel verifies only with the sender's own algorithm; the advisories in the CROSS and SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7) are fixed only in the unreleased 0.17.0 | pip; the C library built from the 0.16.0 tag in `docker/Dockerfile.api` | MIT | 0.16.0.2, 2026-10-28 |
+| `liboqs-python` | PQC ML-KEM / ML-DSA. liboqs 0.17.0 (released 2026-12-09), in the Docker image and on the development machine (built from the same tag with the same flags, 2026-12-11), also builds SLH-DSA (in liboqs since 0.15.0), CROSS and HQC by default; Classic McEliece is off by default from 0.17.0. No code here registers them, and the MCP channel verifies only with the sender's own algorithm; 0.17.0 fixes the advisories 0.16.0 had in the CROSS and SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7) | pip; the C library built from the 0.17.0 tag in `docker/Dockerfile.api` | MIT | 0.16.0.2, 2026-10-28 |
 | `pysodium` | libsodium's ristretto255 for the full deployment's RFC 9497 OPRF PSI (`qsmpc/oprf.py`, Round 85); without the system library the OPRF falls back to its pure-Python code, which is not constant-time, and the run says so (`psi_oprf_backend`) | pip, over the system libsodium 1.0.18 (`libsodium23` in `docker/Dockerfile.api` and CI; EL9 `libsodium`) | BSD-2-Clause (libsodium: ISC) | 0.7.19, 2026-10-17 |
 | `tenseal` | CKKS (default FHE backend). It bundles its own SEAL: 4.1.1 in 0.3.16, the version the venv runs, and 4.3.3 from 0.3.17 on, which the `>=0.3.15` floor admits; both predate SEAL 4.4.0 | pip | Apache-2.0 (over Microsoft SEAL, MIT) | 0.3.18, 2026-09-12 |
 | `openfhe` | CKKS + approximate bootstrapping | pip; on RHEL 9 build with [`env/build_openfhe_el9.sh`](../env/build_openfhe_el9.sh) | BSD-2-Clause | 1.6.1.0.24.4, 2026-10-27 |
@@ -299,13 +300,15 @@ HEonGPU builds the GPU CKKS backend and hpmpc is vendored for the GPU MPC measur
 licences, what the HEonGPU build links and the unlicensed submodule one level below hpmpc are in
 [`DATA_LICENSES.md`](../DATA_LICENSES.md#6a-git-submodules).
 
-**Client-side / AI OSS (npm, all commercial-OK):** `@noble/post-quantum` **0.7.1** (MIT) for
-in-browser ML-KEM and ML-DSA, with `@noble/curves`, `@noble/hashes` and `@noble/ciphers` at 2.4.0, the
-exact versions 0.7.1 depends on (Round 85: moved together, so one copy of each is bundled). The pin
+**Client-side / AI OSS (npm, all commercial-OK):** `@noble/post-quantum` **0.8.0** (MIT, 2026-12-08) for
+in-browser ML-KEM and ML-DSA, with `@noble/curves`, `@noble/hashes` and `@noble/ciphers` at 2.5.0: 0.8.0 depends on
+curves and hashes 2.5.0 exactly, and ciphers moves with them (Round 85: moved together, so one copy of each is
+bundled). From 0.8.0 an ML-DSA or SLH-DSA signature of the wrong length makes `verify` throw instead of returning
+false; every verify path here that takes outside input treats that as a rejection. The pin
 matters: **0.2.1 accepted all 2,595 malformed encapsulation keys** in the C2SP/CCTV modulus set,
 because its polynomial coder took the compression path for
 $`d = 12`$ where FIPS 203 specifies plain ByteEncode12/ByteDecode12, making the section 7.2 modulus check
-a no-op. 0.6.1, 0.7.0 and 0.7.1 reject all 2,595, and `npm run check:pqc` asserts it - now with a
+a no-op. 0.6.1, 0.7.0, 0.7.1 and 0.8.0 reject all 2,595, and `npm run check:pqc` asserts it - now with a
 keygen/encapsulate/decapsulate round trip and the FIPS 203 Table 3 ciphertext lengths on the same
 line, because the rejection count alone reads identically for a working library and a totally broken
 one.

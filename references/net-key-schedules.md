@@ -109,7 +109,7 @@ group: seed, and the public and secret keys it must derive); sigVer tgId 3, ever
 pure group, the interface the site signs with (a message and a context, no pre-hash), 3 that verify and
 12 that must not. Before the subset was cut, all 25 ML-DSA-65 keyGen cases and all 15 sigVer cases of
 that group were run through `@noble/post-quantum` 0.7.1 and all passed; the subset is a selection, not the survivors
-of one. The HashML-DSA and internal-interface groups are not stored: the site uses neither.
+of one. Round 86's batch 43 (2026-12-11) moves the site to 0.8.0, and the stored subset passes with it. The HashML-DSA and internal-interface groups are not stored: the site uses neither.
 
 ### Project Wycheproof, ML-DSA-65 verification and X25519 - `wycheproof_mldsa65_x25519.json`
 
@@ -126,7 +126,8 @@ Stored: the first two cases of each of the 16 (result, flags) classes of `mldsa_
 infinity-norm violations, wrong key and signature lengths and modified contexts a verifier must refuse); and every
 X25519 case whose public key has low order and whose shared secret is all zeros (31), with the first
 5 valid cases. Wycheproof marks the low-order cases acceptable either way; this project requires them refused,
-so that no all-zero X25519 secret reaches the hybrid combiner, and `@noble/curves` 2.4.0 refuses them by default.
+so that no all-zero X25519 secret reaches the hybrid combiner, and `@noble/curves` refuses them by default (2.4.0, and
+2.5.0 from batch 43).
 Before the subset was cut, all 210 ML-DSA-65 verification cases and all 518 X25519 cases were run: 210 of 210 as
 Wycheproof decides them, the 31 low-order cases refused and the other 487 as stated.
 
