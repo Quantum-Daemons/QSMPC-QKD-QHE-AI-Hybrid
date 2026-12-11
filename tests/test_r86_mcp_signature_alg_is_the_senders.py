@@ -9,6 +9,8 @@ image compiles the vulnerable verifier; GHSA-4v62-6gqr-8xw7 (SLH-DSA, medium) is
 `_unwrap` took the algorithm from the envelope's `alg`. Only a holder of the channel key could write that field, and a
 public key of ML-DSA's length is refused for any CROSS parameter set before liboqs runs, so no path reached it; still,
 naming the scheme in the message is the algorithm-confusion pattern. The algorithm is now the sender's own.
+liboqs 0.17.0 (2026-12-09) fixes both advisories, and the image builds it from 2026-12-11; the test stays, because the
+pattern, not the advisory, is what it guards.
 
 WHAT IS ASSERTED, without liboqs (verify is replaced by a recorder)
 

@@ -182,8 +182,8 @@ def _unwrap(raw: bytes, sender_sig_public: bytes, sender_alg: str) -> tuple[dict
 
     The algorithm is the sender's, bound to its public key, never the name the envelope carries: an envelope naming
     another algorithm is not authenticated, so no message can steer verification into another liboqs scheme (liboqs
-    0.16.0 builds CROSS and SLH-DSA by default, with advisories GHSA-454p-339c-wp9p and GHSA-4v62-6gqr-8xw7 in their
-    verifiers, fixed only in the unreleased 0.17.0).
+    builds CROSS and SLH-DSA by default; 0.16.0 had advisories GHSA-454p-339c-wp9p and GHSA-4v62-6gqr-8xw7 in their
+    verifiers, fixed in 0.17.0, which the image builds from 2026-12-11).
     """
     env = json.loads(raw.decode())
     body = env["body"].encode()

@@ -7,11 +7,11 @@ below are the recommended future tracks (PoC milestones M3/M4).
 - **NIST FIPS 203 (ML-KEM)** - implemented in the hybrid KEM (done).
 - **NIST FIPS 204 (ML-DSA)** - implemented for message authentication (done).
 - **NIST FIPS 205 (SLH-DSA)** - add as a hash-based signature option. liboqs carries SLH-DSA since
-  0.15.0, and 0.16.0, which the Docker image and the development machine both build, has it by
-  default. No code here registers it. 0.16.0 also builds CROSS by default, and the advisories in its CROSS and
-  SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7) are fixed only in the unreleased 0.17.0; neither
-  verifier is reachable here: no code registers either algorithm, and the MCP channel verifies only with the sender's
-  own algorithm ([`development.md`](development.md), the dependency table). (In progress.)
+  0.15.0, and 0.17.0, which the Docker image and the development machine both build from 2026-12-11, has it by
+  default. No code here registers it. 0.17.0 also builds CROSS by default, and it fixes the advisories 0.16.0 had in
+  its CROSS and SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7), which no path here reached: no code
+  registers either algorithm, and the MCP channel verifies only with the sender's own algorithm
+  ([`development.md`](development.md), the dependency table). (In progress.)
 - **NSA CNSA 2.0** - national security systems (NSS) only: NSA *"does not mandate requirements on any
   other entity outside of NSS"* (CNSA 2.0 and Quantum Computing FAQ, Ver. 2.2, October 2026). CNSSP 15
   requires CNSA 2.0 algorithms in all new NSS acquisitions from **2027-01-01**; equipment that cannot
@@ -306,7 +306,7 @@ and 205, and no FIPS 206 or 207.
 |---|---|---|
 | **NIST SP 800-227** - Recommendations for KEMs | **Final, 2025-09-18** | The combiner reference. This repository's HKDF combiner is in the form of section 4.6.2's two-step KDF (equations 13-14), over the transcript section 4.6.3 binds; it is not that section's KeyCombineCCA_H, and it is not validated. |
 | **FIPS 206** (FN-DSA) | **No draft.** 2026-09-28: NIST's FIPS 206 team posted a new plan to the pqc-forum - a single fixed-point signing procedure, validatable by known-answer tests | Nothing to wire yet; the signature registry stays ML-DSA. |
-| **HQC** (FIPS 207) | **No draft** as of 2026-11-22; liboqs 0.16.0, the image's pin, enables it by default (see above) | The backup KEM stays unregistered. |
+| **HQC** (FIPS 207) | **No draft** as of 2026-11-22; liboqs 0.17.0, the image's pin, enables it by default as HQC-1, HQC-3 and HQC-5 (see above) | The backup KEM stays unregistered. |
 | **NIST SP 800-230** (initial public draft) - additional SLH-DSA parameter sets for limited signature use | Released 2026-04-13, comments closed 2026-06-12 | Not used here; tracked because SLH-DSA is the hash-based fallback. |
 | **NIST SP 800-133 Rev. 3** (initial public draft) - key generation | Released 2026-04-17, comments closed 2026-06-16 | Governs how the demo's keys would have to be generated in an approved product. |
 | **NIST IR 8610** - additional signatures, round 2 status | 2026-05-14, nine candidates advanced to round 3 | The on-ramp; no algorithm to adopt yet. |

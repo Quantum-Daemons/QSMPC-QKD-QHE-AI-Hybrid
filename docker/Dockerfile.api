@@ -40,11 +40,12 @@ ENV QSH_MCP_FS_BIN=/opt/mcp-fs/node_modules/.bin/mcp-server-filesystem
 #
 # PINNED. This cloned the default branch, so the C library baked into the image was whatever `main`
 # happened to be at build time: two builds of the same commit of THIS repo could ship different
-# cryptography, with nothing recording which. 0.16.0 is the current release and matches the
-# liboqs-python binding, which also closes the C 0.14.0 / binding 0.16.0 mismatch carried since
-# Round 19. The build prints oqs.oqs_version() below; if that stops matching this tag, the mismatch
-# is back.
-ARG LIBOQS_TAG=0.16.0
+# cryptography, with nothing recording which. 0.17.0 (2026-12-09) is the current release; it fixes the
+# advisories 0.16.0 had in its CROSS and SLH-DSA verifiers (GHSA-454p-339c-wp9p, GHSA-4v62-6gqr-8xw7). The
+# binding stays liboqs-python 0.16.0.2, which runs on it unchanged (2026-12-11: ML-KEM-768 and ML-DSA-65 round trips
+# and the tests that load liboqs pass); `import oqs` warns that the minor versions differ. The build prints
+# oqs.oqs_version() below; if that stops matching this tag, the image is not what this line says.
+ARG LIBOQS_TAG=0.17.0
 RUN git clone --depth 1 --branch ${LIBOQS_TAG} https://github.com/open-quantum-safe/liboqs /tmp/liboqs \
  && cmake -S /tmp/liboqs -B /tmp/liboqs/build -GNinja \
       -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/usr/local -DOQS_BUILD_ONLY_LIB=ON \

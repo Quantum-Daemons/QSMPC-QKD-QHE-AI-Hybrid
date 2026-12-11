@@ -768,11 +768,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   ignores one advisory: RUSTSEC-2025-0141, which says bincode 2.0.1 (pulled by Polytune) is
   unmaintained. That advisory reports no vulnerability, and there is no safe upgrade. A vulnerability
   in bincode would be a separate advisory, and it would fail the check.
-  **Open and accepted, each with its reason (2026-12-01).** Two advisories in liboqs 0.16.0, which the Docker image
-  and the development machine build, are fixed only in the unreleased 0.17.0: GHSA-454p-339c-wp9p in the CROSS
-  verifier and GHSA-4v62-6gqr-8xw7 in the SLH-DSA verifier. Neither is reachable here: no code registers
-  either algorithm, and the MCP channel verifies only with the sender's own algorithm (the dependency table in
-  [`development.md`](development.md)). `osv-scanner.toml` accepts two more, each until a date after which it stops
+  **Closed on 2026-12-11.** Two advisories in liboqs 0.16.0, GHSA-454p-339c-wp9p in the CROSS verifier and
+  GHSA-4v62-6gqr-8xw7 in the SLH-DSA verifier, were accepted on 2026-12-01 because no code registers either
+  algorithm and the MCP channel verifies only with the sender's own algorithm. liboqs 0.17.0, released on
+  2026-12-09, fixes both, and the Docker image and the development machine now build it (the dependency table in
+  [`development.md`](development.md)).
+  **Open and accepted, each with its reason.** `osv-scanner.toml` accepts two, each until a date after which it stops
   being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
   3.25.76 fixed only in zod 4.6.6, until 2027-02-23; that zod is in `prototypes/net-bench/bench` only, a measurement
   harness outside the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7,
