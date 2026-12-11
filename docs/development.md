@@ -300,13 +300,15 @@ HEonGPU builds the GPU CKKS backend and hpmpc is vendored for the GPU MPC measur
 licences, what the HEonGPU build links and the unlicensed submodule one level below hpmpc are in
 [`DATA_LICENSES.md`](../DATA_LICENSES.md#6a-git-submodules).
 
-**Client-side / AI OSS (npm, all commercial-OK):** `@noble/post-quantum` **0.7.1** (MIT) for
-in-browser ML-KEM and ML-DSA, with `@noble/curves`, `@noble/hashes` and `@noble/ciphers` at 2.4.0, the
-exact versions 0.7.1 depends on (Round 85: moved together, so one copy of each is bundled). The pin
+**Client-side / AI OSS (npm, all commercial-OK):** `@noble/post-quantum` **0.8.0** (MIT, 2026-12-08) for
+in-browser ML-KEM and ML-DSA, with `@noble/curves`, `@noble/hashes` and `@noble/ciphers` at 2.5.0: 0.8.0 depends on
+curves and hashes 2.5.0 exactly, and ciphers moves with them (Round 85: moved together, so one copy of each is
+bundled). From 0.8.0 an ML-DSA or SLH-DSA signature of the wrong length makes `verify` throw instead of returning
+false; every verify path here that takes outside input treats that as a rejection. The pin
 matters: **0.2.1 accepted all 2,595 malformed encapsulation keys** in the C2SP/CCTV modulus set,
 because its polynomial coder took the compression path for
 $`d = 12`$ where FIPS 203 specifies plain ByteEncode12/ByteDecode12, making the section 7.2 modulus check
-a no-op. 0.6.1, 0.7.0 and 0.7.1 reject all 2,595, and `npm run check:pqc` asserts it - now with a
+a no-op. 0.6.1, 0.7.0, 0.7.1 and 0.8.0 reject all 2,595, and `npm run check:pqc` asserts it - now with a
 keygen/encapsulate/decapsulate round trip and the FIPS 203 Table 3 ciphertext lengths on the same
 line, because the rejection count alone reads identically for a working library and a totally broken
 one.

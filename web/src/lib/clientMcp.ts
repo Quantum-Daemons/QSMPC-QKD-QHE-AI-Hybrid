@@ -236,9 +236,15 @@ function wrapAndSign(agent: ClientAgent, method: string, params: object): Uint8A
 // mirror _unwrap: verify the signature, return (message, authenticated)
 function unwrap(raw: Uint8Array, senderSigPublic: Uint8Array): { message: any; authenticated: boolean } {
   const envelope = JSON.parse(dec.decode(raw));
-  // noble 0.6.x: verify(signature, message, publicKey).
-  const ok = ml_dsa65.verify(fromHex(envelope.sig), enc.encode(envelope.body), senderSigPublic);
-  return { message: JSON.parse(envelope.body), authenticated: !!ok };
+  // verify(signature, message, publicKey). From noble 0.8.0 a signature of the wrong length throws instead of
+  // returning false; here that is a rejection, as it is in mldsaVerify and in the Python _unwrap.
+  let ok = false;
+  try {
+    ok = ml_dsa65.verify(fromHex(envelope.sig), enc.encode(envelope.body), senderSigPublic);
+  } catch {
+    ok = false;
+  }
+  return { message: JSON.parse(envelope.body), authenticated: ok };
 }
 
 // mirror SecureChannel.seal: nonce = 12-byte big-endian counter, AES-256-GCM, AAD = "mcp"

@@ -88,11 +88,12 @@ def test_openfhe_is_1_6_1_or_newer_and_never_1_6_0() -> None:
 
 def test_the_noble_packages_move_together() -> None:
     pkg = json.loads((REPO / "web" / "package.json").read_text())["dependencies"]
-    assert pkg["@noble/post-quantum"] == "^0.7.1"
-    assert pkg["@noble/curves"] == "^2.4.0" and pkg["@noble/hashes"] == "^2.4.0"
-    assert pkg["@noble/ciphers"] == "~2.4.0"
+    # 2026-12-11 (Round 86, batch 43): 0.8.0 depends on curves and hashes 2.5.0 exactly, and ciphers moves with them.
+    assert pkg["@noble/post-quantum"] == "^0.8.0"
+    assert pkg["@noble/curves"] == "^2.5.0" and pkg["@noble/hashes"] == "^2.5.0"
+    assert pkg["@noble/ciphers"] == "~2.5.0"
     lock = json.loads((REPO / "web" / "package-lock.json").read_text())["packages"]
     for name in ("@noble/post-quantum", "@noble/curves", "@noble/hashes", "@noble/ciphers"):
         copies = sorted({v["version"] for k, v in lock.items() if k.endswith(f"node_modules/{name}")})
         assert len(copies) == 1, f"{name} resolves to {copies}: more than one copy is bundled"
-    assert lock["node_modules/@noble/post-quantum"]["version"] == "0.7.1"
+    assert lock["node_modules/@noble/post-quantum"]["version"] == "0.8.0"
