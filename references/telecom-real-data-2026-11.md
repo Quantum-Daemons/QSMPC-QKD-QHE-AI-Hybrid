@@ -70,6 +70,9 @@ traffic. This was pre-registered and frozen before any shifted row was scored
 
 This is the detector on synthetic rows with one real-valued input, not on real telemetry, and no attack here is real.
 
+Since batch 42 (the owner's choice of 2026-12-10), P1, P2 and P4 are shown on one telecom card (`HonestDataChecksCard`, reading `web/public/data/telecom/honest_data_checks.json`, which
+`scripts/export_outside_data_cards.py` writes from the three records). The card adds no figure of its own.
+
 ## Real 5G and O-RAN attack traffic beside 5G-NIDD
 
 | Record | Read at | Licence | Size | What it is (survey) |

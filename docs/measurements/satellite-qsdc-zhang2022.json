@@ -1,0 +1,148 @@
+{
+ "what": "Zhang et al. 2022's two-way QSDC secrecy capacity (Light Sci. Appl. 11, 83; CC BY 4.0), Eq. 10 recomputed from their stated parameters with an INFERRED gain and gap, against their Tables 1 and 2; collective attacks on single photons, asymptotic, no decoy states, fibre only",
+ "preregistration": "references/satellite-qsdc-zhang2022-preregistration.md",
+ "preregistration_sha256": "54a758d4eda09f8c331ab2039308b9b287a1e04f62c78ffd4057e0ba9ad2fc73",
+ "source": {
+  "doi": "10.1038/s41377-022-00769-w",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41377-022-00769-w"
+ },
+ "model": {
+  "direction": "two-way, plug-and-play",
+  "attack": "collective attacks on single photons (Gram matrix)",
+  "codes": "infinite length (asymptotic)",
+  "decoy_states": false,
+  "inferred": "Q_Bob = mu eta_Alice eta_Bob T^2 and g = 1 / (T eta_Bob), T = 10^(-L/10)",
+  "device": {
+   "mu": 0.1,
+   "eta_alice": 0.398,
+   "eta_bob": 0.275,
+   "clock_hz": 50000000.0
+  }
+ },
+ "values": {
+  "table2_capacity": {
+   "0.0": 0.01066318806334731,
+   "2.0": 0.004208544856210391,
+   "5.1": 0.000984812116063054,
+   "10.0": 9.250601809401706e-05,
+   "14.0": 1.0900317134369276e-05,
+   "18.0": 2.3034310218869397e-07
+  },
+  "zero_capacity_loss_db": 18.384604976599803,
+  "table1_rate_bound_bps": {
+   "6 dB (30 km)": 32163.987135721363,
+   "15.8 dB (100 km)": 48.21906335291077
+  },
+  "at_15_8_db": {
+   "page_eq8_bracket": -5.66116976793458,
+   "eq10_rate_bound_bps": 48.21906335291077
+  }
+ },
+ "table2": [
+  {
+   "loss_db": 0.0,
+   "printed": 0.011,
+   "printed_rounding": [
+    0.0105,
+    0.0115
+   ],
+   "computed": 0.01066318806334731,
+   "ratio": 0.9693807330315738,
+   "within_printed_rounding": true
+  },
+  {
+   "loss_db": 2.0,
+   "printed": 0.0042,
+   "printed_rounding": [
+    0.00415,
+    0.00425
+   ],
+   "computed": 0.004208544856210391,
+   "ratio": 1.0020344895739026,
+   "within_printed_rounding": true
+  },
+  {
+   "loss_db": 5.1,
+   "printed": 0.00099,
+   "printed_rounding": [
+    0.000985,
+    0.000995
+   ],
+   "computed": 0.000984812116063054,
+   "ratio": 0.994759713195004,
+   "within_printed_rounding": false
+  },
+  {
+   "loss_db": 10.0,
+   "printed": 9.3e-05,
+   "printed_rounding": [
+    9.25e-05,
+    9.35e-05
+   ],
+   "computed": 9.250601809401706e-05,
+   "ratio": 0.994688366602334,
+   "within_printed_rounding": true
+  },
+  {
+   "loss_db": 14.0,
+   "printed": 1.1e-05,
+   "printed_rounding": [
+    1.05e-05,
+    1.15e-05
+   ],
+   "computed": 1.0900317134369276e-05,
+   "ratio": 0.9909379213062979,
+   "within_printed_rounding": true
+  },
+  {
+   "loss_db": 18.0,
+   "printed": 2.3e-07,
+   "printed_rounding": [
+    2.25e-07,
+    2.35e-07
+   ],
+   "computed": 2.3034310218869397e-07,
+   "ratio": 1.0014917486464956,
+   "within_printed_rounding": true
+  }
+ ],
+ "table2_errors": {
+  "e_x": 0.001,
+  "e_z": 0.0003
+ },
+ "table1": {
+  "6 dB (30 km)": {
+   "loss_db": 6.0,
+   "e_x": 0.001,
+   "e_z": 0.0003,
+   "stated_rate_bps": 22400.0,
+   "rate_bound_bps": 32163.987135721363,
+   "stated_at_or_below_bound": true
+  },
+  "15.8 dB (100 km)": {
+   "loss_db": 15.8,
+   "e_x": 0.025,
+   "e_z": 0.0004,
+   "stated_rate_bps": 0.54,
+   "rate_bound_bps": 48.21906335291077,
+   "stated_at_or_below_bound": true
+  }
+ },
+ "stated_tolerance_db": 18.4,
+ "twins": {
+  "compared": true,
+  "values": 11,
+  "largest_relative_difference": 0.0,
+  "mismatched": [],
+  "passes": true
+ },
+ "checks": {
+  "1_table2_within_printed_rounding": false,
+  "2_zero_capacity_within_18_4_rounding": true,
+  "3_table1_rates_at_or_below_the_bound": true,
+  "4_page_eq8_negative_where_eq10_is_not": true,
+  "5_twins_agree": true
+ },
+ "known_failure": "check 1 at 5.1 dB, known before registration and reported as failing"
+}

@@ -60,6 +60,12 @@ AGGREGATES = {
     # Three more 5G-core PFCP datasets audited (Round 86, batches 14 and 15; shown on the owner's choice of 2026-11-29):
     # figures only, one credit per dataset.
     "telecom/pfcp_datasets_audit.json": "5G-Attacks, SAGE-5GC and CTD5G",
+    # Batch 41's three checks on honest data (Round 86; shown on the owner's choice of 2026-12-10): figures only, crediting
+    # IrelandQCI; the TLS figures come from this project's own loopback flows.
+    "telecom/honest_data_checks.json": "IrelandQCI",
+    # QSDC extensions A, B and C (Round 86, batch 42; shown on the owner's choice of 2026-12-10): figures computed from
+    # two papers' stated equations, each paper credited.
+    "satellite/qsdc_models.json": "Zaunders et al. 2026 and Zhang et al. 2022",
     # Round 86's batch 8, the owner's choices of 2026-11-27: four pre-registered results, figures only, each crediting its corpus.
     "satellite/jinan1_pass_v2.json": "Jinan-1 source data (Li et al.)",
     "telecom_nidd/dirichlet.json": "5G-NIDD",

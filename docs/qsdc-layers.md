@@ -47,6 +47,64 @@ never drawn as one curve or compared as if they were the same quantity.
    point that needs one is listed as not placed, and the missing value is named
    (`references/satellite-qsdc-published-points-preregistration.md`).
 
+## The published points, as checked (Round 86, batches 41 and 42)
+
+`scripts/qsdc_published_points_check.py` applies the pre-registration's rules to seven published points and writes
+`docs/measurements/satellite-qsdc-published-points.json`; `tests/test_r86_qsdc_published_points.py` fixes each verdict.
+
+- Four points are placed, each at or below its bound. These are the four the satellite page already plots.
+  - Pan et al. 2025, at 50.3, 81.1 and 104.8 km of fibre: each measured rate is 6.0 to 8.8 percent of its bound.
+    - The bound is the paper's own model of the secrecy capacity, at the point's loss.
+    - The supplement's Table S1 states that model's inputs: an intrinsic detector error of 1.3 percent, a background
+      yield of $`2 p_d`$, and the vacuum as the second decoy.
+    - It states no measured gain for each intensity, so the pre-registration's second branch applies (decoy
+      estimates from the stated model inputs). The average QBER each run reports, 2.94 to 3.60 percent, is not an
+      input of that model.
+    - The supplement was read on 2026-12-10, after the freeze, from PubMed Central's copy (CC BY-NC 4.0). It is not
+      stored in this repository.
+  - Sun et al. 2026, day 1: 23.5 percent of the bound computed from its Table S1's measured gains and error rates.
+- Three points are not placed, each because its paper does not state a value:
+  - Chen, Pan and Guo 2026: the loss inside the receiver and the detector efficiency.
+  - Zhang et al. 2022 at 6 and 15.8 dB of channel: the detector efficiency, stated only as "over 85%".
+
+The check adds nothing to the page. It confirms that the page's four points are placed from what their papers state.
+
+## Three models kept off the figure (Round 86, batch 42)
+
+On the owner's choice of 2026-12-10, three more QSDC models were computed, each pre-registered and frozen before it
+ran, in Python and TypeScript twins. Their security models differ from the figure's two formulas, so they are shown on
+the satellite page as a table without axes (`SatQsdcModelsCard`, reading `web/public/data/satellite/qsdc_models.json`).
+The figure itself gains no line and no point.
+
+| Extension | Pre-registration | Record | Code | Outcome |
+|---|---|---|---|---|
+| A: squeezed-light direct communication (Zaunders et al. 2026) | [`satellite-qsdc-zaunders-preregistration.md`](../references/satellite-qsdc-zaunders-preregistration.md) | `docs/measurements/satellite-qsdc-zaunders.json` | `src/qsh/qkd/cv_squeezed.py`, `web/src/lib/cvSqueezed.ts` | all 7 checks pass |
+| B: two-way Eq. 10 (Zhang et al. 2022) | [`satellite-qsdc-zhang2022-preregistration.md`](../references/satellite-qsdc-zhang2022-preregistration.md) | `docs/measurements/satellite-qsdc-zhang2022.json` | `src/qsh/qkd/qmf_qsdc.py`, `web/src/lib/qmfQsdc.ts` | 4 of 5 pass |
+| C: QMF frames and key pool (Zhang et al. 2022) | [`satellite-qsdc-qmf-frames-preregistration.md`](../references/satellite-qsdc-qmf-frames-preregistration.md) | `docs/measurements/satellite-qsdc-qmf-frames.json` | `src/qsh/qkd/qmf_frames.py`, `web/src/lib/qmfFrames.ts` | 5 of 6 pass |
+
+- A:
+  - Equations (4), (5), (6), (32) and (33) reproduce the paper's capacity at 27.14 dB within its stated standard
+    deviation.
+  - They give its block of 133,268 from its repetition of 65,519 exactly.
+  - From the stated capacity they give a repetition of 61,047. That is 6.8% below the stated 65,519, and it is kept
+    as a known difference, not fitted.
+  - The shot-noise gate refuses 5% excess noise and misses 1%. It is the authors' partial check, not a proof.
+  - Nothing is given above the paper's highest measured loss of 27.14 dB.
+- B:
+  - With the inferred gain and gap, Table 2 comes out at 0.969 to 1.002 times the printed values. One of the six
+    points (5.1 dB) falls just outside its printed rounding. That was known before registration, and the check is
+    reported as failing.
+  - $`C_s`$ reaches zero at 18.38 dB.
+  - At 15.8 dB the figure's Eq. 8 bracket is $`-5.66`$ while Eq. 10 allows 48.2 bps. So the two are never drawn
+    together.
+- C:
+  - On three synthetic series, Eqs. 11 and 12 hold, the pool is conserved and the series stop only by the closed form.
+  - The pre-registered "better" series starts at 18 dB, where the scheme cannot run. So it stops at frame 0, and
+    the check that frame 0 prepares fails.
+  - A series added after the results (`references/satellite-qsdc-qmf-frames-addendum.md`, deciding nothing, not on
+    the page) starts at 15.8 dB. In all 35 of its communication frames, Eq. 11 fails at the frame's own value: the
+    lag of an estimate taken from the frame before.
+
 ## A gate, proposed
 
 A test reads the satellite page's QSDC panel configuration and the plotted series, and fails when:

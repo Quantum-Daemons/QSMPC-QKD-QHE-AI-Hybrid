@@ -22,6 +22,7 @@ Subpackages:
 #: it, and tests/test_r86_the_version_has_one_source.py holds web/package.json and its lockfile to it.
 #: The minor is the verification round the release closes: 0.85.0 was the first release, of Round 85, and
 #: 0.86.0 closes Round 86. A patch is a release within a round: 0.86.1 (the owner's choice of 2026-11-29)
-#: carries Round 86's batches after 0.86.0, which kept the round's name.
-__version__ = "0.86.1"
+#: carries Round 86's batches after 0.86.0, which kept the round's name, and 0.86.2 (the owner's choice of
+#: 2026-12-10) the batches after 0.86.1, among them format checking in actions/cbom-check.
+__version__ = "0.86.2"
 __all__ = ["__version__"]

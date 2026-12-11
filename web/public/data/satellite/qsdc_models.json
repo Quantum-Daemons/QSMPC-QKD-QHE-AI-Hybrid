@@ -1,0 +1,120 @@
+{
+ "title": "QSDC models not on this figure",
+ "squeezed_light": {
+  "label": "passive eavesdropper; pure loss; the loss made with a variable attenuator; computed here from the paper's formulas, not measured; not tried on a satellite",
+  "preregistration": "references/satellite-qsdc-zaunders-preregistration.md",
+  "record": "docs/measurements/satellite-qsdc-zaunders.json",
+  "highest_measured_loss_db": 27.14,
+  "capacity_at_highest_loss": [
+   0.000423629,
+   0.000430029
+  ],
+  "squeezing_db": [
+   6.0,
+   6.2
+  ],
+  "stated_capacity": 0.000425,
+  "stated_capacity_sd": 1.2e-05,
+  "block_from_stated_repetition": 133268,
+  "stated_block": 133268,
+  "stated_repetition": 65519,
+  "repetition_from_stated_capacity": 61047,
+  "repetition_difference": -0.068255,
+  "gate": [
+   {
+    "excess_noise": 0.0,
+    "passed": true
+   },
+   {
+    "excess_noise": 0.05,
+    "passed": false
+   },
+   {
+    "excess_noise": 0.01,
+    "passed": true
+   }
+  ],
+  "checks_passed": 7,
+  "checks": 7
+ },
+ "two_way_eq10": {
+  "label": "two-way; collective attacks on single photons (Gram matrix); asymptotic; no decoy states; the gain formula inferred; fibre, not tried on a satellite",
+  "preregistration": "references/satellite-qsdc-zhang2022-preregistration.md",
+  "record": "docs/measurements/satellite-qsdc-zhang2022.json",
+  "table2_ratio_range": [
+   0.969381,
+   1.002034
+  ],
+  "table2_within_rounding": 5,
+  "table2_points": 6,
+  "table2_outside_rounding_db": [
+   5.1
+  ],
+  "zero_capacity_loss_db": 18.384605,
+  "stated_tolerance_db": 18.4,
+  "table1": [
+   {
+    "loss_db": 6.0,
+    "stated_bps": 22400.0,
+    "bound_bps": 32163.987136
+   },
+   {
+    "loss_db": 15.8,
+    "stated_bps": 0.54,
+    "bound_bps": 48.219063
+   }
+  ],
+  "page_eq8_bracket_at_15_8_db": -5.66117,
+  "eq10_bound_at_15_8_db_bps": 48.219063,
+  "checks_passed": 4,
+  "checks": 5
+ },
+ "qmf_frames": {
+  "label": "bookkeeping of Zhang et al.'s frame rules on synthetic loss series; the lag of a frame-to-frame estimate; not measured; not tried on a satellite",
+  "preregistration": "references/satellite-qsdc-qmf-frames-preregistration.md",
+  "record": "docs/measurements/satellite-qsdc-qmf-frames.json",
+  "frame_bits": 10000,
+  "series": {
+   "flat": {
+    "frames": 40,
+    "sent": 40,
+    "decoded": 40,
+    "delivered_bits": 367458,
+    "stopped_at": null
+   },
+   "worse": {
+    "frames": 40,
+    "sent": 36,
+    "decoded": 1,
+    "delivered_bits": 0,
+    "stopped_at": 36
+   },
+   "better": {
+    "frames": 40,
+    "sent": 0,
+    "decoded": 0,
+    "delivered_bits": 0,
+    "stopped_at": 0
+   }
+  },
+  "checks_passed": 5,
+  "checks": 6
+ },
+ "attribution": {
+  "zaunders": {
+   "dataset": "Zaunders et al., arXiv:2612.07575 (2026)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "download": "https://arxiv.org/abs/2612.07575",
+   "citation": "Zaunders et al., Practical quantum secure direct communications using squeezed light, arXiv:2612.07575 (2026)"
+  },
+  "zhang": {
+   "dataset": "Zhang et al., Light Sci. Appl. 11, 83 (2022)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "download": "https://doi.org/10.1038/s41377-022-00769-w",
+   "citation": "Zhang, Sun, Qi, Yin, Long and Lu, Light Sci. Appl. 11, 83 (2022), doi:10.1038/s41377-022-00769-w"
+  }
+ },
+ "modifications": "figures computed by this project's pre-registered checks from the papers' stated equations and values; the two-way gain and gap are inferred, not stated; no figure from either paper is reproduced"
+}

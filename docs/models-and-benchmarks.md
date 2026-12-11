@@ -866,6 +866,10 @@ no source port).
 These are loopback sessions, not 5G traffic, so only the difference between the groups is the subject. On these flows,
 the larger key shares did not move any shipped model's verdict.
 
+On the page since batch 42 (the owner's choice of 2026-12-10): one telecom card (`HonestDataChecksCard`) shows this
+check beside P1 and P2, reading `web/public/data/telecom/honest_data_checks.json`, which
+`scripts/export_outside_data_cards.py` writes from the three records.
+
 #### How large the square networks' logits can get under CKKS (Round 86, batch 27)
 
 On the owner's choices of 2026-12-04. A CKKS result is read modulo the primes left after the last rescale, so it

@@ -128,24 +128,55 @@ def loss_db(p: Point) -> tuple[float | None, list[str]]:
     return channel + receiver + 10.0 * math.log10(1.0 / p.v("detector_efficiency")), []
 
 
-def one_way_bound(p: Point) -> tuple[float | None, list[str]]:
-    """Eq. 3 of Pan et al. (2025), per pulse, with vacuum + weak decoy estimates from the stated measured gains and
-    error rates (the computation ``tests/test_r86_stike.py`` applies to Sun et al.'s Table S1)."""
-    need = ("mu", "nu", "q_mu", "q_nu", "e_mu", "e_nu", "y0", "f_ec", "basis_factor")
-    missing = [n for n in need if not p.has(n)]
-    if missing:
-        return None, missing
-    mu, nu = p.v("mu"), p.v("nu")
-    q_mu, q_nu, e_mu, e_nu = p.v("q_mu"), p.v("q_nu"), p.v("e_mu"), p.v("e_nu")
-    y0, f, q = p.v("y0"), p.v("f_ec"), p.v("basis_factor")
+#: Rule 4, first branch: the paper states measured gains and error rates for its decoy intensities.
+MEASURED_INPUTS = ("mu", "nu", "q_mu", "q_nu", "e_mu", "e_nu", "y0", "f_ec", "basis_factor")
+#: Rule 4, second branch: the decoy estimates come from the stated intensities (the second decoy's says whether the
+#: vacuum is sent), the stated background yield, detector error and error-correction efficiency, on the transmittance
+#: of rule 3's loss (which holds the detector efficiency). The model is the one ``qsh.qkd.bb84._decoy_secure_fraction``
+#: evaluates for ``src/qsh/qkd/stike.py``: Q = Y0 + 1 - exp(-eta x), E = [Y0/2 + e_det (1 - exp(-eta x))] / Q.
+MODEL_INPUTS = ("mu", "nu", "nu2", "y0", "e_det", "f_ec", "basis_factor")
+
+
+def _eq3(mu: float, nu: float, q_mu: float, q_nu: float, e_mu: float, e_nu: float, y0_known: float, f: float,
+         q: float) -> float:
+    """Eq. 3 of Pan et al. per pulse, with the vacuum + weak decoy estimates (their Eqs. S1 to S3, Ma et al. 2005,
+    section 3.4) when the vacuum yield is known, and Y0 left to Eve (section 3.5) when it is not (``y0_known = 0``)."""
     e0 = 0.5
     q1 = (mu * mu * math.exp(-mu) / (mu * nu - nu * nu)
-          * (q_nu * math.exp(nu) - q_mu * math.exp(mu) * nu * nu / (mu * mu) - (mu * mu - nu * nu) / (mu * mu) * y0))
+          * (q_nu * math.exp(nu) - q_mu * math.exp(mu) * nu * nu / (mu * mu) - (mu * mu - nu * nu) / (mu * mu) * y0_known))
     if q1 <= 0.0:
-        return 0.0, []
-    e1 = mu * math.exp(-mu) * (e_nu * q_nu * math.exp(nu) - e0 * y0) / (nu * q1)
+        return 0.0
+    e1 = mu * math.exp(-mu) * (e_nu * q_nu * math.exp(nu) - e0 * y0_known) / (nu * q1)
     e1 = min(max(e1, 0.0), 0.5)
-    return max(0.0, q * q_mu * (-f * h2(e_mu) + q1 / q_mu * (1.0 - h2(e1)))), []
+    return max(0.0, q * q_mu * (-f * h2(e_mu) + q1 / q_mu * (1.0 - h2(e1))))
+
+
+def model_gains(eta: float, x: float, y0: float, e_det: float) -> tuple[float, float]:
+    """The gain and error rate the model gives an intensity ``x`` on a transmittance ``eta`` (the supplement of Pan
+    et al., text above Eq. S1)."""
+    gain = y0 + 1.0 - math.exp(-eta * x)
+    return gain, (0.5 * y0 + e_det * (1.0 - math.exp(-eta * x))) / gain
+
+
+def one_way_bound(p: Point, loss: float | None = None) -> tuple[float | None, list[str], str | None]:
+    """Eq. 3 of Pan et al. (2025), per pulse. Rule 4: from the stated measured gains and error rates where the paper
+    states them (the computation ``tests/test_r86_stike.py`` applies to Sun et al.'s Table S1), otherwise from the
+    stated model inputs on rule 3's loss. Returns the bound, the inputs missing, and the branch used."""
+    if all(p.has(n) for n in MEASURED_INPUTS):
+        return _eq3(p.v("mu"), p.v("nu"), p.v("q_mu"), p.v("q_nu"), p.v("e_mu"), p.v("e_nu"), p.v("y0"), p.v("f_ec"),
+                    p.v("basis_factor")), [], "the stated measured gains and error rates"
+    missing = [n for n in MODEL_INPUTS if not p.has(n)]
+    if loss is None:
+        missing.append("the loss of rule 3")
+    if missing:
+        return None, missing, None
+    eta = 10.0 ** (-loss / 10.0)
+    mu, nu, y0, e_det = p.v("mu"), p.v("nu"), p.v("y0"), p.v("e_det")
+    q_mu, e_mu = model_gains(eta, mu, y0, e_det)
+    q_nu, e_nu = model_gains(eta, nu, y0, e_det)
+    y0_known = y0 if p.v("nu2") == 0.0 else 0.0
+    return (_eq3(mu, nu, q_mu, q_nu, e_mu, e_nu, y0_known, p.v("f_ec"), p.v("basis_factor")), [],
+            "the stated model inputs (rule 4, second branch)")
 
 
 def two_way_bound(p: Point) -> tuple[float | None, list[str]]:
@@ -173,7 +204,12 @@ def verdict(p: Point) -> dict:
         out["verdict"] = "not placed"
         out["missing"] = miss_rate + miss_loss
         return out
-    bound, miss_bound = one_way_bound(p) if p.protocol == "one-way" else two_way_bound(p)
+    if p.protocol == "one-way":
+        bound, miss_bound, branch = one_way_bound(p, loss)
+        if branch is not None:
+            out["decoy_estimates_from"] = branch
+    else:
+        bound, miss_bound = two_way_bound(p)
     out["bound_bit_per_pulse"] = bound
     if p.alternatives:
         out["alternatives"] = []
@@ -215,8 +251,19 @@ _PAN_COMMON = {
     "basis_factor": S(0.5, "Results, after Eq. 3: q = 1/2"),
     "dark_count": S(1.2e-6, "Methods, para. 1: two InGaAs/InP detectors, 'a dark count rate of 1.2 x 10^-6'"),
 }
-_PAN_UNREAD = ["Table S1 of the supplement (sciadv.adt4627_sm.pdf): the measured gains and error rates or the model "
-               "inputs (yield of the vacuum, detector error) the main text does not state"]
+#: Read from the supplement (sciadv.adt4627_sm.pdf, PMC11844744's copy, CC BY-NC 4.0) on 2026-12-10, after the
+#: pre-registration was frozen and before any bound of P1 to P3 was computed. Its Table S1 lists the inputs of the
+#: paper's modelled secrecy capacity, not measured gains per intensity, so rule 4's second branch applies.
+_PAN_SUPPLEMENT = {
+    "e_det": S(0.013, "Supplement, Table S1: 'The intrinsic detector error rate' e_det = 1.3%"),
+    "y0": S(2.4e-6, "Supplement, text above Eq. S1: 'Y0 = 2p_d is the yield in the absence of signal photons', with "
+                    "p_d = 1.2 x 10^-6 (Table S1; Methods, para. 1)"),
+    "nu2": S(0.0, "Supplement, text above Eq. S1: two decoy intensities 'such that nu1 = nu and nu2 = 0'"),
+}
+_PAN_NOTE = ("Rule 4's second branch: the supplement's Table S1 states the inputs of the paper's modelled curve, not "
+             "measured gains per intensity, so the bound is that model's value at the point's loss. The average QBER "
+             "the Results state at each distance is recorded and is not an input of the model, whose intrinsic "
+             "detector error is 1.3%.")
 _SUN = "Sun et al., arXiv:2602.06624v1 (2026)"
 _ZHANG = "Zhang et al., Light Sci. Appl. 11, 83 (2022)"
 _ZHANG_COMMON = {
@@ -236,19 +283,22 @@ POINTS: list[Point] = [
         "rate_bps": S(34.08e3, "Results, 'Experimental results': '34.08 kbp ... at 50.3 km' (1-hour average)"),
         "length_km": S(50.3, "Results, 'Experimental results'"),
         "qber": S(0.0294, "Results, 'Experimental results': average QBER 2.94%"),
-    }, unread=_PAN_UNREAD),
+        **_PAN_SUPPLEMENT,
+    }, note=_PAN_NOTE),
     Point("P2", "Pan et al. 2025, 81.1 km fibre", _PAN, "one-way", {
         **_PAN_COMMON,
         "rate_bps": S(11.36e3, "Results, 'Experimental results': '11.36 kbp ... at 81.1 km' (1-hour average)"),
         "length_km": S(81.1, "Results, 'Experimental results'"),
         "qber": S(0.0320, "Results, 'Experimental results': average QBER 3.20%"),
-    }, unread=_PAN_UNREAD),
+        **_PAN_SUPPLEMENT,
+    }, note=_PAN_NOTE),
     Point("P3", "Pan et al. 2025, 104.8 km fibre", _PAN, "one-way", {
         **_PAN_COMMON,
         "rate_bps": S(2.38e3, "Abstract and Results: 2.38 kbps over 104.8 km (168-hour average)"),
         "length_km": S(104.8, "Abstract and Methods, para. 1"),
         "qber": S(0.0360, "Results, 'Experimental results': average QBER 3.60%"),
-    }, unread=_PAN_UNREAD),
+        **_PAN_SUPPLEMENT,
+    }, note=_PAN_NOTE),
     Point("P4", "Sun et al. 2026, 1.4 km air and 10 km fibre (day 1)", _SUN, "one-way", {
         "clock_hz": S(1.25e9, "Methods, 'System details': 'a 1.25 GHz laser'"),
         "rate_bps": S(4.22e3, "Results, text on Fig. 3: 'communication rates of 4.22 kbps and 3.90 kbps' (day 1, day 2)"),

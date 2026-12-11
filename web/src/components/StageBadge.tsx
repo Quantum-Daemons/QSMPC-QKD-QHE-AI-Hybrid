@@ -7,7 +7,8 @@
  * over an in-memory transport in one tab. "simulated" means an analytic or state-vector model stands in
  * for hardware (QKD, QSDC, the quantum comparison). "seeded" is the quantum one-time pad: a real mask
  * from a seeded, non-cryptographic generator, so its structure is measured and its secrecy is not.
- * "offline" (Round 86) is a figure trained and measured on this project's GPU and recorded: the page shows the record, and
+ * "offline" (Round 86) is a figure trained, measured or computed on this project's own machines, GPU or CPU, and recorded
+ * (batch 42 widened the wording: the checks on honest data ran on the CPU, and SatQKD's is a recomputation): the page shows the record, and
  * nothing behind it ran in the visitor's tab. "modelled" (Round 86) is another system drawn from its own documentation, with this
  * run's counts where it has them: nothing of that system runs here, and its figures are its documentation's.
  */
@@ -30,7 +31,7 @@ const TITLE: Record<StageKind, string> = {
     + "quantum computer exists in this project.",
   seeded: "The one-time-pad mask is real but drawn from a seeded, non-cryptographic generator, so its "
     + "structure and cost are measured and its secrecy is not.",
-  offline: "Trained and measured on this project's GPU, and recorded with its environment; the page shows the "
+  offline: "Trained, measured or computed on this project's own machines (its GPU or CPU), and recorded with its environment; the page shows the "
     + "recorded figures, and nothing behind them ran in your tab.",
   modelled: "Another system drawn from its own published documentation, with this run's counts where it has them: none of its code "
     + "runs in your tab, none of its hosts is contacted, and its figures are its documentation's, not measured.",

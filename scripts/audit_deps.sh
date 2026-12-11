@@ -104,6 +104,8 @@ audit_polytune() {
     // at the new pin too, so it matches nothing until upstream changes the file again, which gives a new blob and fails.
     // 2026-12-10: cfd61f88 (#614) changed src/mpc/protocol.rs to return errors where bytes from another party made it
     // panic, and the pin moved to cfd61f88. portable.rs is still that blob there.
+    // 2026-12-11: 22b0a079 (#615) added length checks to src/mpc/faand.rs and src/ot_core/alsz.rs, and the pin
+    // moved to 22b0a079. portable.rs is still that blob there.
     const reviewed = { "src/transpose/portable.rs": "1c706c121d13cf93153df990e0bb6a08c63ee62f" };
     // Protocol source: Rust under src/ of the crate or of a member crate, except the test utilities.
     const source = (c.files || [])

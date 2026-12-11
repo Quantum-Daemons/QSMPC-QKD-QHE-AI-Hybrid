@@ -23,6 +23,8 @@ CARDS = {
     "SatqkdCheckCard": ("satellite_comms", "data/satellite/satqkd_check.json"),
     "PfcpHeldOutDayCard": ("telecom_ids", "data/telecom/pfcp_held_out_day.json"),
     "PfcpDatasetsAuditCard": ("telecom_ids", "data/telecom/pfcp_datasets_audit.json"),
+    "HonestDataChecksCard": ("telecom_ids", "data/telecom/honest_data_checks.json"),
+    "SatQsdcModelsCard": ("satellite_comms", "data/satellite/qsdc_models.json"),
 }
 
 
@@ -164,3 +166,73 @@ def test_the_pfcp_datasets_file_credits_each_dataset_and_ships_no_packet() -> No
         a["arm_p_packet_level"]["S-SAGE"]["feature_sets"]["F-SAGE"]["tests"]["test"]["iforest"]["auc"]["mean"], 6)
     assert f["ctd5g"]["attacker_requests_with_mp"] == 0 and f["ctd5g"]["post_hoc"] is True
     assert c["preregistration"]["post_hoc"] is True
+
+
+def test_the_honest_data_card_is_its_three_records() -> None:
+    """Batch 42, the owner's choice of 2026-12-10: batch 41's P1, P2 and P4 on one telecom card, figures only."""
+    f = _page("data/telecom/honest_data_checks.json")
+    p1 = _record("irelandqci-honest-false-alarms.json")
+    p2 = _record("telecom-qkd-detector-qber-shift.json")
+    p4 = _record("nidd-pq-tls-flows.json")
+    a = f["false_alarms"]
+    assert a["decision"] == {"H1": "holds", "H2": "holds"} == {k: p1["decision"][k] for k in ("H1", "H2")}
+    assert a["held_out"] == {"A": [1, 159], "B0": [2, 217], "B50": [3, 168]}
+    assert a["transients_raise"] is False and len(a["transients"]) == 7
+    raised = sorted(f"{fam}/injected_{c}" for fam, cs in a["classical_light"].items() for c, v in cs.items() if v["raises"])
+    assert raised == sorted(p1["decision"]["raising"])
+    # 12 dBm with no added fibre raises it too: the batch 41 checklist row first left it out.
+    b0_12 = a["classical_light"]["B0"]["12dbm"]
+    assert {k: b0_12[k] for k in ("alarms", "raises", "restored")} == {"alarms": [63, 441], "raises": True, "restored": True}
+    # Restored under the rule, but narrowly: at 9 dBm with no added fibre, and only there, the recalibrated rate's 95%
+    # interval still excludes the nominal 1% (batch 42 says so on the card).
+    narrow = sorted(f"{fam}/{c}" for fam, cs in a["classical_light"].items() for c, v in cs.items()
+                    if v["raises"] and v["restored"] and not v["recalibrated_interval_contains_nominal"])
+    assert narrow == ["B0/9dbm"]
+    b0_9 = a["classical_light"]["B0"]["9dbm"]
+    assert b0_9["recalibrated"] == [9, 146] and b0_9["recalibrated_p_above_held_out"] == 0.005538
+    assert a["level_per_test"] == 0.003333 < b0_9["recalibrated_p_above_held_out"]
+    t2 = p1["primary"]["B0"]["shifted"]["injected_9dbm"]["T2"]
+    assert (t2["k"], t2["n"], t2["interval_95_contains_alpha"], t2["restored"]) == (9, 146, False, True)
+    assert a["classical_light"]["B0"]["3dbm"]["raises"] is False and a["classical_light"]["B50"]["12dbm"]["alarms"] == [200, 322]
+    q = f["qber_shift"]
+    assert q["decision"] == {"forest": "fails", "student": "fails"} and q["levels_read_as_attack"] == {"forest": 0, "student": 0}
+    assert q["read_as_normal"] == {"forest": [398, 399], "student": [399, 400]} and q["rows_per_level"] == 400
+    assert q["levels"] == sorted(round(v["level"], 6) for v in p2["decision_levels"].values())
+    t = f["pq_tls"]
+    assert t["decision"] == p4["decision"]["H1"] == "fails" and t["sessions_per_group"] == 200
+    assert t["read_as_benign"] == {m: [200, 200, 200] for m in ("telecom_ids.nidd", "telecom_ids.nidd_federated",
+                                                                "telecom_ids.square_network")}
+    assert t["client_bytes_median"] == {"A": 1130.0, "B": 2306.0, "C": 2418.0} and t["flow_tool"] == "Argus 5.0.4"
+    credit = f["attribution"]["irelandqci"]
+    assert credit["licence"] == "CC BY 4.0" and credit["download"] == "https://doi.org/10.5281/zenodo.21792844"
+    text = json.dumps(f)
+    assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|Flow ID|Src IP|SrcAddr|DstAddr", text), "an address or a row"
+    assert (WEB / "public" / "data" / "telecom" / "honest_data_checks.json").stat().st_size < 8000
+
+
+def test_the_qsdc_models_card_is_its_three_records() -> None:
+    """Batch 42, the owner's choice of 2026-12-10: QSDC extensions A, B and C in one table without axes."""
+    f = _page("data/satellite/qsdc_models.json")
+    a, b, c = (_record(n) for n in ("satellite-qsdc-zaunders.json", "satellite-qsdc-zhang2022.json", "satellite-qsdc-qmf-frames.json"))
+    s = f["squeezed_light"]
+    assert s["capacity_at_highest_loss"] == [float(f"{v:.6g}") for v in a["values"]["capacity_at_eta"].values()]
+    assert s["block_from_stated_repetition"] == s["stated_block"] == 133268 and s["repetition_from_stated_capacity"] == 61047
+    assert s["checks_passed"] == s["checks"] == 7 and [g["passed"] for g in s["gate"]] == [True, False, True]
+    t = f["two_way_eq10"]
+    assert (t["table2_within_rounding"], t["table2_points"], t["checks_passed"], t["checks"]) == (5, 6, 4, 5)
+    assert t["zero_capacity_loss_db"] == round(b["values"]["zero_capacity_loss_db"], 6) and t["page_eq8_bracket_at_15_8_db"] < 0
+    assert t["table2_outside_rounding_db"] == [5.1]
+    q = f["qmf_frames"]
+    assert q["series"]["better"]["stopped_at"] == 0 and q["series"]["flat"]["decoded"] == 40
+    # The title and each row's label are the ones the frozen pre-registrations fix, word for word.
+    for key, rec in (("squeezed_light", a), ("two_way_eq10", b), ("qmf_frames", c)):
+        page = (REPO / rec["preregistration"]).read_text().split("\n## On the page\n", 1)[1].split("\n## ", 1)[0]
+        flat = " ".join(page.split())
+        assert f'table without axes ("{f["title"]}")' in flat
+        assert f"It is labelled: {f[key]['label']}. Its figures come from" in flat
+    assert f["title"] == "QSDC models not on this figure"
+    assert (q["checks_passed"], q["checks"]) == (5, 6) and "post_hoc" not in json.dumps(q)
+    assert c["checks"]["4_frame_0_prepares"] is False
+    assert {x["licence"] for x in f["attribution"].values()} == {"CC BY 4.0"}
+    assert (WEB / "public" / "data" / "satellite" / "qsdc_models.json").stat().st_size < 8000
+
