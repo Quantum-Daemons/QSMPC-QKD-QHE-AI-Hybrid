@@ -46,6 +46,8 @@ Qiskit Aer GPU 0.18.2 all run on it; `quantum_sim.device` chooses the Python tie
 Target box: **AlmaLinux 9.8, i5-13600K, 128 GB DDR5, NVIDIA RTX PRO 6000 Blackwell 96 GB**. Read
 2026-11-22: kernel 5.14.0-687.66.2, Python 3.12.15, gcc 11.5, cmake 3.31, Node 22.23, Docker 29.9,
 `torch 2.13.0+cu130` with `cuda.is_available() == True`, nvcc 13.5.37, driver 620.70.06
+(from 2026-12-12 the GPU lock pins `torch 2.15.0+cu134` and `torchvision 0.29.2+cu134`, CUDA 13.4, after the
+not-slow suite gave the same outcome under both; GPU records dated before then ran on 2.13.0+cu130)
 (CUDA 13 wheels require 580.65.06 or newer on Linux). The GPU records from 2026-11-06 on name driver 620.70.06 on
 AlmaLinux 9.8; a GPU figure dated before 2026-11-04 ran on AlmaLinux 9.7, nvcc 13.0.88 and driver 580.105.08. CUDA 13.0 became a **stable** PyTorch build target in 2.11, so this
 box is no longer on a leading edge - the capability is verified by launching a real kernel and

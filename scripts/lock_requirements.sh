@@ -3,7 +3,7 @@
 # choice). The floors stay in requirements-*.txt; this records what they resolved to, so two builds of one commit
 # install the same bytes and a dependency moves only when someone regenerates this. It holds the CPU tier the image and CI use: core, API,
 # FHE and AI, with torch from the PyTorch CPU index. It also writes requirements-gpu.lock, the GPU tier this machine trains and
-# simulates with, from PyTorch's CUDA 13 index: its own lock, since a CUDA torch and a CPU torch cannot be one resolution.
+# simulates with, from PyTorch's CUDA 13.4 index (cu130 until 2026-12-12): its own lock, since a CUDA torch and a CPU torch cannot be one resolution.
 #
 #   bash scripts/lock_requirements.sh
 #
@@ -34,7 +34,7 @@ echo "wrote requirements.lock ($(grep -c '==' requirements.lock) packages)"
 GPU_INPUTS="requirements-gpu.txt"
 [ -f requirements-gpu.lock ] && grep -v '^# ' requirements-gpu.lock > requirements-gpu.lock.new
 uv pip compile $GPU_INPUTS --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --generate-hashes \
-  --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu130 \
+  --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu134 \
   --index-strategy unsafe-best-match --no-header --quiet -o requirements-gpu.lock.new
 GPU_DIGEST=$(cat $GPU_INPUTS | sed -E 's/#.*//; s/^[[:space:]]+//; s/[[:space:]]+$//; /^$/d' | sha256sum | cut -d' ' -f1)
 {
