@@ -5,6 +5,12 @@ WHY THIS EXISTS. On the owner's choice of 2026-12-02 the repository offers a fre
 show demand. What it must be is held here: a composite action that passes its input through the environment rather than
 into a shell line, installs its dependencies with every hash and at the repository's own versions, checks the format
 and nothing more, and is run by CI on this repository's CBOM and on a broken copy that must fail.
+
+2026-12-11 (Round 86, batch 43; the owner's choice of 2026-12-10, S1): two of the promises the README makes
+are now tested, not only stated. It sends nothing anywhere: every socket, URL or HTTP call raises while it
+validates, and where unprivileged network namespaces exist it runs in one with no network at all. It
+advises nothing: its output, on a valid CBOM and on every kind of error the schema reports, names no
+migration, priority, deadline, replacement or advice.
 """
 
 from __future__ import annotations
@@ -12,6 +18,10 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
+import subprocess
+import sys
+import textwrap
 from pathlib import Path
 
 import jsonschema
@@ -114,3 +124,82 @@ def test_ci_installs_the_format_checkers_at_the_action_s_versions() -> None:
     action_pins = dict(re.findall(r"^([a-z0-9-]+)==(\S+) \\$", (ACTION / "requirements.lock").read_text(), re.M))
     for name in ("rfc3339-validator", "rfc3986-validator", "rfc3987-syntax", "lark", "jsonschema"):
         assert f'"{name}=={action_pins[name]}"' in ci, name
+
+
+# What the action must never say: a migration, a priority, a deadline, a replacement or advice (S1, gate 2).
+ADVICE = re.compile(r"(?i)\b(recommend\w*|migrat\w*|priorit\w*|upgrad\w*|replac\w*|insecure|vulnerab\w*|advice|"
+                    r"advis\w*|quantum[- ]safe|deadline\w*|deprecat\w*)\b")
+SCRIPT = REPO / "scripts" / "validate_cyclonedx.py"
+
+
+def _broken_documents(tmp_path: Path) -> list[Path]:
+    """One file per kind of error the schema reports, each on this repository's own CBOM."""
+    def write(name: str, change) -> Path:
+        doc = _cbom()
+        change(doc)
+        out = tmp_path / f"{name}.cdx.json"
+        out.write_text(json.dumps(doc), encoding="utf-8")
+        return out
+
+    files = [
+        write("format", lambda d: d["metadata"].__setitem__("timestamp", "yesterday")),
+        write("enum", lambda d: d["components"][0].__setitem__("type", "not-a-type")),
+        write("pattern", lambda d: d.__setitem__("serialNumber", "urn:uuid:not-a-uuid")),
+        write("required", lambda d: d.pop("bomFormat")),
+        write("unknown-property", lambda d: d.__setitem__("notAField", True)),
+        write("version", lambda d: d.__setitem__("specVersion", "1.6")),
+    ]
+    not_json = tmp_path / "not-json.cdx.json"
+    not_json.write_text("{ this is not JSON", encoding="utf-8")
+    not_utf8 = tmp_path / "not-utf8.cdx.json"
+    not_utf8.write_bytes(b"\xff\xfe{}")
+    array = tmp_path / "array.cdx.json"
+    array.write_text("[]", encoding="utf-8")
+    return [*files, not_json, not_utf8, array, tmp_path / "missing.cdx.json"]
+
+
+def _cbom_path() -> Path:
+    return REPO / "web" / "public" / "cbom" / "qsh.cdx.json"
+
+
+def test_its_output_names_no_migration_priority_or_advice(tmp_path) -> None:
+    broken = _broken_documents(tmp_path)
+    run = subprocess.run([sys.executable, str(SCRIPT), str(_cbom_path()), *map(str, broken)],
+                         capture_output=True, text=True, timeout=300)
+    out = run.stdout + run.stderr
+    assert run.returncode == 1, out
+    assert "Traceback" not in out, "a file that is not a CycloneDX document must be a FAIL line, not a crash"
+    assert out.count("FAIL") == len(broken) and "ok" in out, out
+    assert not ADVICE.findall(out), ADVICE.findall(out)
+
+
+def test_it_sends_nothing_while_it_validates(tmp_path) -> None:
+    """Every socket, URL request or HTTP connection raises inside the run (a Python audit hook, set before the script)."""
+    broken = _broken_documents(tmp_path)[0]
+    code = textwrap.dedent("""
+        import runpy, sys
+        def hook(event, args):
+            if event.startswith("socket.") or event in ("urllib.Request", "http.client.connect", "http.client.send"):
+                raise RuntimeError("network: " + event)
+        sys.addaudithook(hook)
+        sys.argv = [sys.argv[1], *sys.argv[2:]]
+        runpy.run_path(sys.argv[0], run_name="__main__")
+    """)
+    good = subprocess.run([sys.executable, "-c", code, str(SCRIPT), str(_cbom_path())],
+                          capture_output=True, text=True, timeout=300)
+    assert good.returncode == 0 and "network:" not in good.stderr, good.stdout + good.stderr
+    bad = subprocess.run([sys.executable, "-c", code, str(SCRIPT), str(broken)], capture_output=True, text=True, timeout=300)
+    assert bad.returncode == 1 and "network:" not in bad.stderr, bad.stdout + bad.stderr
+
+
+def test_it_validates_in_a_namespace_with_no_network(tmp_path) -> None:
+    """Where an unprivileged network namespace can be made (the local gate's machine), it runs in one with no network."""
+    if shutil.which("unshare") is None or subprocess.run(["unshare", "-rn", "true"], capture_output=True).returncode:
+        pytest.skip("no unprivileged network namespace here; the audit-hook test above still holds")
+    good = subprocess.run(["unshare", "-rn", sys.executable, str(SCRIPT), str(_cbom_path())],
+                          capture_output=True, text=True, timeout=300)
+    assert good.returncode == 0 and good.stdout.startswith("ok"), good.stdout + good.stderr
+    bad = subprocess.run(["unshare", "-rn", sys.executable, str(SCRIPT), str(_broken_documents(tmp_path)[0])],
+                         capture_output=True, text=True, timeout=300)
+    assert bad.returncode == 1 and "FAIL" in bad.stdout + bad.stderr
+

@@ -10,6 +10,11 @@ CycloneDX 1.7.2 examples then disagreed with this script on 4 of 90: it passed `
 `valid-standard-1.7.json`. JSF's signature algorithm is a oneOf whose two branches, a list of names and a string of
 format "uri", differ only by that format, so "ES256" matched both. With the checkers below all 90 agree. The formats
 come from the vendored schemas themselves, and the run stops (exit 2) if any has no checker installed.
+
+A FILE THAT CANNOT BE READ AS JSON IS A FAIL, NOT A CRASH (2026-12-11). Until this date a file that was not JSON
+stopped the run with a traceback, and the files after it were never checked. JSON is read as UTF-8 (RFC 8259),
+whatever the platform's locale; an unreadable file, text that is not UTF-8, text that is not JSON and JSON that
+is not an object each print one FAIL line, and the run goes on.
 """
 
 from __future__ import annotations
@@ -75,7 +80,21 @@ def validator():
 def main(paths: list[str]) -> int:
     v, failed = validator(), 0
     for path in paths:
-        doc = json.loads(Path(path).read_text())
+        doc, problem = None, None
+        try:
+            doc = json.loads(Path(path).read_bytes().decode("utf-8"))
+        except OSError as e:
+            problem = f"cannot be read ({e.strerror or e.__class__.__name__})"
+        except UnicodeDecodeError:
+            problem = "not UTF-8 text"
+        except json.JSONDecodeError as e:
+            problem = f"not valid JSON ({e.msg}, line {e.lineno} column {e.colno})"
+        if problem is None and not isinstance(doc, dict):
+            problem = f"not a JSON object (a {type(doc).__name__})"
+        if problem:
+            print(f"FAIL {path}: {problem}")
+            failed += 1
+            continue
         if doc.get("specVersion") != "1.7":
             print(f"FAIL {path}: specVersion {doc.get('specVersion')!r}, this checks 1.7")
             failed += 1
