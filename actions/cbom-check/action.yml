@@ -1,9 +1,12 @@
 # CycloneDX 1.7 format check for CBOMs and SBOMs, offline (Round 86, the owner's choice of 2026-12-02).
 # It validates each file against the official CycloneDX 1.7 JSON schema vendored in this repository (schemas/cyclonedx,
-# tag 1.7.2, Apache-2.0) with scripts/validate_cyclonedx.py. It checks the format only: it does not judge the
-# cryptography, rate algorithms, read deadlines or advise anything, and it sends nothing anywhere.
+# tag 1.7.2, Apache-2.0) with scripts/validate_cyclonedx.py. By default it checks the format only: it does not judge the
+# cryptography, rate algorithms, read target dates or advise anything, and it sends nothing anywhere.
+# mode: japan-rows (S1 gate 3, the owner's choice of 2026-12-11) adds, after the format check passes, the rows in
+# rules/japan.json (CC0 1.0) with scripts/cbom_japan_rows.py: what a Japanese instrument states, for whom, with its
+# source, and which components each file itself declares in the row's terms. It judges and advises nothing either.
 name: "CycloneDX 1.7 format check"
-description: "Validate CycloneDX 1.7 JSON documents, CBOMs included, against the official 1.7 schema, offline. Format only."
+description: "Validate CycloneDX 1.7 JSON (CBOMs too) against the official 1.7 schema, offline. Format only, unless mode: japan-rows."
 author: "Quantum-Daemons"
 branding:
   icon: "check-square"
@@ -12,9 +15,22 @@ inputs:
   files:
     description: "Space-separated paths or globs (bash globstar) of CycloneDX 1.7 JSON files to check."
     required: true
+  mode:
+    description: "format (the default): the format check only. japan-rows: the format check, then the Japan rows (rules/japan.json, CC0 1.0)."
+    required: false
+    default: "format"
 runs:
   using: "composite"
   steps:
+    - name: Check the mode
+      shell: bash
+      env:
+        CBOM_MODE: ${{ inputs.mode }}
+      run: |
+        case "$CBOM_MODE" in
+          format|japan-rows) ;;
+          *) echo "mode must be format or japan-rows, not '$CBOM_MODE'"; exit 1 ;;
+        esac
     - name: Install the validator's dependencies, hash-pinned, in a virtual environment
       shell: bash
       run: |
@@ -37,3 +53,16 @@ runs:
           files+=( "${matched[@]}" )
         done
         "$RUNNER_TEMP/cbom-check-venv/bin/python" "$GITHUB_ACTION_PATH/../../scripts/validate_cyclonedx.py" "${files[@]}"
+    - name: The Japan rows (mode japan-rows, after the format check passes)
+      if: inputs.mode == 'japan-rows'
+      shell: bash
+      env:
+        CBOM_FILES: ${{ inputs.files }}
+      run: |
+        shopt -s globstar nullglob
+        read -r -a patterns <<< "$CBOM_FILES"
+        files=()
+        for p in "${patterns[@]}"; do
+          files+=( $p )
+        done
+        "$RUNNER_TEMP/cbom-check-venv/bin/python" "$GITHUB_ACTION_PATH/../../scripts/cbom_japan_rows.py" "${files[@]}"
