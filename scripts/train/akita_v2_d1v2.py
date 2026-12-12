@@ -259,6 +259,7 @@ def stage_export() -> int:
     the reference input of the window the fold scores."""
     os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")
     os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""          # TF on the CPU, as the port check: the GPU may be another job's
     sys.path.insert(0, str(TOOLS / "basenji"))
     from basenji import seqnn
 
