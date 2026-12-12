@@ -399,6 +399,22 @@ def rc_index(n: int, offset: int) -> np.ndarray:
     return src
 
 
+def full_fp32() -> dict:
+    """TF32 off on the GPU. PyTorch's default runs cuDNN convolutions in TF32 (10 mantissa bits:
+    `torch.backends.cudnn.conv.fp32_precision` is "tf32" in 2.15); the GPU check and the labels both run in IEEE fp32,
+    so the check measures the setting the labels use. Returns the settings, for the stage's record."""
+    import torch
+
+    conv, mm = getattr(torch.backends.cudnn, "conv", None), torch.backends.cuda.matmul
+    if conv is not None and hasattr(conv, "fp32_precision"):
+        conv.fp32_precision = "ieee"                     # the new API only: PyTorch refuses to read the legacy
+        mm.fp32_precision = "ieee"                       # allow_tf32 once the new one has been set
+        return {"cudnn_conv": conv.fp32_precision, "cuda_matmul": mm.fp32_precision}
+    torch.backends.cudnn.allow_tf32 = False            # the older switches, for a PyTorch without fp32_precision
+    torch.backends.cuda.matmul.allow_tf32 = False
+    return {"cudnn_allow_tf32": False, "matmul_allow_tf32": False}
+
+
 def stage_cpucheck() -> int:
     import torch
 
@@ -427,9 +443,10 @@ def stage_cpucheck() -> int:
 
 def stage_gpucheck() -> int:
     """The pre-registration's gate, its second half: the GPU port equals the CPU port within 1e-4 on the port check's
-    eight sequences (fold 0), and the reverse-complement mapping is checked on one of them."""
+    eight sequences (fold 0), in IEEE fp32 with TF32 off, as the labels run."""
     import torch
 
+    precision = full_fp32()
     x = np.load(PORT / "inputs.npy")
     run_c, _ = make_runner(PORT / "weights.npz", "cpu")
     run_g, _ = make_runner(PORT / "weights.npz", "cuda")
@@ -442,7 +459,7 @@ def stage_gpucheck() -> int:
             print(json.dumps(rows[-1]), flush=True)
     worst = max(r["max_abs_difference"] for r in rows)
     res = {"tolerance": TOL, "worst": worst, "met": worst <= TOL, "rows": rows, "torch": torch.__version__,
-           "device": torch.cuda.get_device_name(0)}
+           "device": torch.cuda.get_device_name(0), "fp32_precision": precision}
     (WORK / "gpucheck.json").write_text(json.dumps(res, indent=1))
     print(f"worst {worst:.3e}: {'met' if worst <= TOL else 'NOT met'}")
     return 0 if worst <= TOL else 1
@@ -465,6 +482,7 @@ def stage_labels() -> int:
     from scipy.stats import rankdata
 
     frozen()
+    precision = full_fp32()
     sys.path.insert(0, str(REPO / "src"))
     from qsh.models import datasets
 
@@ -530,7 +548,7 @@ def stage_labels() -> int:
         summary.append({"window": w, "model": p["model"], "haplotypes": len(jobs), "seconds": round(time.time() - t0, 1),
                         "crop": crop})
         print(json.dumps(summary[-1]), flush=True)
-    (WORK / "labels.json").write_text(json.dumps({"windows": summary, "batch": batch,
+    (WORK / "labels.json").write_text(json.dumps({"windows": summary, "batch": batch, "fp32_precision": precision,
                                                  "wall_clock_s": round(time.time() - started, 1)}, indent=1))
     return 0
 
