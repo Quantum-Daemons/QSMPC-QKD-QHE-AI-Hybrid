@@ -10,8 +10,11 @@
 #     pip install --require-hashes -r requirements-gpu.lock
 # It is its own lock because a CUDA build of torch and the CPU build CI installs cannot be one resolution. CUDA-Q and the
 # cuQuantum packages below stay commented out: they need an environment of their own.
-torch==2.13.0+cu130
-torchvision==0.28.0+cu130
+# 2026-12-12 (Round 86, batch 44, the owner's choice of 2026-12-11: compare, then move): CUDA 13.4. The not-slow suite
+# gave the same outcome under 2.15.0+cu134 as under 2.13.0+cu130. PyTorch's cu134 index has torchvision 0.29.2 only, a
+# build that requires torch >= 2.14.0 rather than one exact release. Records dated before this ran on 2.13.0+cu130.
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
 xgboost==3.3.0
 pennylane-lightning-gpu==0.45.0
 filelock==4.3.3            # 2026-12-05: 30 GitHub advisories against 4.2.9 (published 2026-12-04, 5 medium, 25 low: lock-directory races and Windows oplocks), fixed in 4.3.0; transitive via huggingface-hub and torch, never in the browser bundle

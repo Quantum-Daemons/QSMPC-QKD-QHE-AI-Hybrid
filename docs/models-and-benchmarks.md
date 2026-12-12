@@ -1353,7 +1353,9 @@ recorded 22 of 46 features flagged for the 5G-NIDD teacher stand
   place the code takes a SEAL or Lattigo parameter set: 23 places, 9 distinct sets (25 places from 2026-11-30, the medical
   client encoder's head adding A2 and B again; 23 from 2026-12-01, when the check began to read only the weights files
   git tracks, so the two places of the BUSI-crop square student, private on the Hub, which both earlier counts included,
-  drop out; `docs/measurements/he-parameter-sets-2026-12-01.json`). Every set is within the Standard's
+  drop out; `docs/measurements/he-parameter-sets-2026-12-01.json`; the 2026-12-12 record is the same, its Lattigo labels
+  no longer naming the release `wasm/qsh-fedthresh/go.mod` pins: `docs/measurements/he-parameter-sets-2026-12-12.json`).
+  Every set is within the Standard's
   128-bit post-quantum column for a ternary secret (its Table 2) as well as the classical one SEAL's `tc128` enforces;
   the $`N = 8192`$ square-network set sits at exactly its 202 bits. Each square network's three rescalings are covered by
   its set's three levels. The pairs of ring dimension and modulus size the code uses are exactly those the published

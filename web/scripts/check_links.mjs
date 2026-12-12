@@ -7,14 +7,16 @@
 //
 // Each page (scripts/walk_targets.mjs) is loaded in headless Chrome with every tab clicked and every collapsible section
 // opened, and its links to other sites are gathered; each is then requested with HEAD, and with GET where HEAD is
-// refused, at most four at a time. A 404 or 410 is listed as dead, a 401, 403, 429 or 999 as refused (a browser usually
-// loads those: open each by hand), anything else that does not answer 2xx or 3xx as unreachable. LINKS_STRICT=1 makes a
-// dead link exit 1. It names no host: the site is its first argument.
+// refused or answers 404 or 410 (scripts/link_status.mjs), at most four at a time. A GET's 404 or 410 is listed as
+// dead, a 401, 403, 429 or 999 as refused (a browser usually loads those: open each by hand), anything else that does
+// not answer 2xx or 3xx as unreachable. LINKS_STRICT=1 makes a dead link exit 1. It names no host: the site is its
+// first argument.
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { OTHER_PAGES, USE_CASES } from "./walk_targets.mjs";
+import { linkStatus } from "./link_status.mjs";
 import net from "node:net";
 
 // Node tries each address of a host for 250 ms by default before the next (happy eyeballs), and a host that far away
@@ -90,20 +92,7 @@ try {
 }
 
 // Ask each link, four at a time.
-const status = async (url) => {
-  for (const method of ["HEAD", "GET"]) {
-    try {
-      const r = await fetch(url, { method, redirect: "follow", signal: AbortSignal.timeout(25000),
-        headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) link-check", accept: "*/*" } });
-      if (method === "HEAD" && [400, 403, 405, 406, 429, 501].includes(r.status)) continue;
-      return r.status;
-    } catch (e) {
-      if (method === "HEAD") continue;
-      return `no answer (${e.name})`;
-    }
-  }
-  return "no answer";
-};
+const status = (url) => linkStatus(url);
 const links = [...where.keys()].sort();
 const results = [];
 for (let i = 0; i < links.length; i += 4) results.push(...await Promise.all(links.slice(i, i + 4).map(async (l) => [l, await status(l)])));

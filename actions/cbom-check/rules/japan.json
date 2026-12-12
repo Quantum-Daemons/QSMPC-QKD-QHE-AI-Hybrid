@@ -1,0 +1,37 @@
+{
+  "rights": "CC0 1.0 Universal: the text of these rows is dedicated to the public domain. The instruments they describe are their issuers'.",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "about": "The rows `mode: japan-rows` prints (Round 86, S1 gate 3, the owner's choice of 2026-12-11). Each row says what one Japanese instrument states, for whom, and where; it matches the components whose CBOM itself declares the fields in `match`. A row is a statement of what an instrument says, not a finding about a product.",
+  "rows": [
+    {
+      "id": "JP-GOV-PQC-2035",
+      "who": "government bodies in Japan",
+      "statement": "The Cybersecurity Strategy of 23 December 2025 states the aim of carrying out the move of government bodies to PQC, in principle, by 2035, with a roadmap to be drawn up in fiscal 2026; the interim summary of November 2025 names mainly public-key cryptography as what is to be moved. Neither sets a year for critical-infrastructure operators or private companies.",
+      "status": "No roadmap had been published when this row was last checked (the liaison council's page lists the interim summary only).",
+      "match": {
+        "assetType": "algorithm",
+        "primitive": ["signature", "pke", "key-agree", "kem"],
+        "nistQuantumSecurityLevel": 0
+      },
+      "sources": [
+        {
+          "title": "Cybersecurity Strategy, 23 December 2025 (Japanese), part III, section 3 (3), item 2 (quantum technology), page 37",
+          "url": "https://www.cyber.go.jp/pdf/policy/kihon-s/cs_strategy2025.pdf",
+          "sha256": "68ef9d957c0947c2498c06ff5715bc6057ee470e2529b59c5364ef82b39b9e63",
+          "checked": "2026-12-11"
+        },
+        {
+          "title": "Interim summary on the move of government bodies to PQC, November 2025 (Japanese), section 4 (1) and the annex, items 3 (1) and 4 (1)",
+          "url": "https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf",
+          "sha256": "6c550bacbb715a71880e926e36b7bc5d67d7a3c00f6f2b6f836d54feb483c611",
+          "checked": "2026-12-11"
+        },
+        {
+          "title": "The liaison council's page (Japanese): meetings and documents, last modified 2026-11-25",
+          "url": "https://www.cas.go.jp/jp/seisaku/pqc/",
+          "checked": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}

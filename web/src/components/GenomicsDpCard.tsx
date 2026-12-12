@@ -80,7 +80,7 @@ function ThresholdBgv({ dp }: { dp: GenomicsDpArtifact }) {
       <p className="small" style={{ marginTop: 4 }}>
         Each cohort encrypts its contribution - its count in the fixed point 1/16 plus its share of the noise - under the
         {" "}{dp.cohorts} cohorts&apos; collective key, the ciphertexts are added, and all {dp.cohorts} cohorts&apos;
-        decryption shares open the sum once (Lattigo v6.2.0, threshold BGV, 128-bit smudging, in a Web Worker; the module,
+        decryption shares open the sum once (Lattigo v6.3.0, threshold BGV, 128-bit smudging, in a Web Worker; the module,
         about 13 MB, loads only when asked; <a href="/licenses/qsh-fedthresh.txt" target="_blank" rel="noopener noreferrer">its
         notices</a>). BGV is exact, so it must give the integer of the second secure sum, the masked one over
         2<sup>31</sup> &minus; 1.

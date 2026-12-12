@@ -35,12 +35,17 @@ ACTION = REPO / "actions" / "cbom-check"
 def test_the_action_is_composite_and_keeps_its_input_out_of_the_shell_line() -> None:
     spec = yaml.safe_load((ACTION / "action.yml").read_text(encoding="utf-8"))
     assert spec["runs"]["using"] == "composite"
-    assert set(spec["inputs"]) == {"files"}
+    assert set(spec["inputs"]) == {"files", "mode"}
+    assert spec["inputs"]["mode"]["default"] == "format", "the default must stay the format check alone"
     for step in spec["runs"]["steps"]:
         assert "${{" not in step.get("run", ""), f"an expression is interpolated into a shell line: {step['name']}"
-    check = spec["runs"]["steps"][-1]
-    assert check["env"]["CBOM_FILES"] == "${{ inputs.files }}"
+    steps = {step["name"]: step for step in spec["runs"]["steps"]}
+    check = steps["Validate each file against the CycloneDX 1.7 schema"]
+    assert check["env"]["CBOM_FILES"] == "${{ inputs.files }}" and "if" not in check
     assert '"$GITHUB_ACTION_PATH/../../scripts/validate_cyclonedx.py"' in check["run"]
+    mode = spec["runs"]["steps"][0]
+    assert mode["name"] == "Check the mode" and mode["env"]["CBOM_MODE"] == "${{ inputs.mode }}"
+    assert "format|japan-rows) ;;" in mode["run"] and "exit 1" in mode["run"]
 
 
 def test_its_dependencies_are_hash_pinned_at_the_repository_s_versions() -> None:
@@ -69,8 +74,10 @@ def test_ci_runs_it_on_the_cbom_and_on_a_broken_copy() -> None:
     ci = yaml.safe_load((REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
     steps = ci["jobs"]["cbom-check-action"]["steps"]
     uses = [s for s in steps if s.get("uses") == "./actions/cbom-check"]
-    assert len(uses) == 4 and uses[0]["with"]["files"] == "web/public/cbom/qsh.cdx.json"
-    for must_fail in ("broken", "timestamp"):
+    assert len(uses) == 6 and uses[0]["with"]["files"] == "web/public/cbom/qsh.cdx.json"
+    assert "mode" not in uses[0]["with"], "the first run is the default mode"
+    assert any(u["with"].get("mode") == "japan-rows" and "continue-on-error" not in u for u in uses)
+    for must_fail in ("broken", "timestamp", "badmode"):
         step = next(s for s in uses if s.get("id") == must_fail)
         assert step.get("continue-on-error") is True
         assert any(f"steps.{must_fail}.outcome" in str(s.get("env", {})) and "failure" in s.get("run", "")

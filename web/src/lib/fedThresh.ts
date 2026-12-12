@@ -1,5 +1,5 @@
 /**
- * The threshold tier's wasm (Lattigo v6.2.0, compiled from Go: wasm/qsh-fedthresh) as the pages load it. Kept apart from clientFedAgg so the lending page's worker can
+ * The threshold tier's wasm (Lattigo v6.3.0, compiled from Go: wasm/qsh-fedthresh) as the pages load it. Kept apart from clientFedAgg so the lending page's worker can
  * load the module without the medical page's federation code.
  */
 

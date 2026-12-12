@@ -9,7 +9,7 @@
  *   masks            the page's own: X25519-agreed pairwise masks in the ring mod 2^32, at the fixed point 2^20.
  *   ckks-shared-key  NVIDIA FLARE's design (its TenSEAL settings: CKKS, N 8192, moduli [60, 40, 40], scale 2^40):
  *                    every hospital holds the one secret key, the aggregator adds ciphertexts. Here on node-seal.
- *   ckks-demo        threshold CKKS on Lattigo v6.2.0 (wasm/qsh-fedthresh): no party holds the key; each round's sum
+ *   ckks-demo        threshold CKKS on Lattigo v6.3.0 (wasm/qsh-fedthresh): no party holds the key; each round's sum
  *                    is decrypted once by all four hospitals' shares, each flooded with noise the module draws, uniform
  *                    and sized for 16 bits of statistical security over a whole share: a demonstration.
  *   ckks-l40         the same at 40 bits (scale 2^100).
@@ -188,7 +188,7 @@ export interface ModuleSetting {
 export function thresholdScheme(s: ModuleSetting): string {
   const q = s.logQ.join("+");
   const msg = s.scheme === "BGV" ? `t a ${Math.round(Math.log2(s.plaintextModulus ?? 2))}-bit prime` : `scale 2^${s.logScale}`;
-  return `Lattigo v6.2.0, N ${2 ** s.logN}, Q ${q} bits, ${msg}; flooding uniform on [-(2^${s.floodBits} - 1), 2^${s.floodBits} - 1] `
+  return `Lattigo v6.3.0, N ${2 ** s.logN}, Q ${q} bits, ${msg}; flooding uniform on [-(2^${s.floodBits} - 1), 2^${s.floodBits} - 1] `
     + `a coefficient, for a noise bound of 2^${s.noiseBoundLog2.toFixed(2)}`;
 }
 
@@ -227,7 +227,7 @@ const TEXT: Record<AggregationKind, Pick<AggregationDesign, "label" | "scheme" |
   },
   "bgv-128-dp": {
     label: `Threshold BGV with DP noise inside, epsilon ${DP_ROW_EPSILON}`,
-    scheme: "the record-level DP arm's 50 clipped full-batch steps; Lattigo v6.2.0 as the row above",
+    scheme: "the record-level DP arm's 50 clipped full-batch steps; Lattigo v6.3.0 as the row above",
     whoDecrypts: "no single party, and the sum the four shares decrypt already carries the DP noise",
     aggregatorSees: "ciphertexts, then four decryption shares, from which it combines a noisy sum",
   },

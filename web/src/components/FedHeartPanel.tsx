@@ -142,7 +142,7 @@ function EncryptedAggregation({ seed, dp }: { seed: number; dp: FedHeartDpResult
         round&apos;s sum once. The sixth row is the differential-privacy arm above at epsilon {DP_ROW_EPSILON}, run once
         more: each step&apos;s four noisy vectors are summed under threshold BGV, so the noise is inside the encrypted
         sum and the model trains on what the four shares decrypt, and under the masks beside it, to compare the two sums
-        step by step. It runs in a Web Worker and loads a WebAssembly module of about 13 MB (Lattigo v6.2.0, Apache-2.0;
+        step by step. It runs in a Web Worker and loads a WebAssembly module of about 13 MB (Lattigo v6.3.0, Apache-2.0;
         {" "}<a href="/licenses/qsh-fedthresh.txt" target="_blank" rel="noopener noreferrer">its notices</a>).
       </p>
       <button className="btn" disabled={state.status === "running"} onClick={run}>

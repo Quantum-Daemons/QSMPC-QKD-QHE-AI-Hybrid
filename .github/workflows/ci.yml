@@ -515,6 +515,29 @@ jobs:
           [ "$OUTCOME" = failure ] || { echo "the action passed a malformed date-time"; exit 1; }
           echo "PASS  the action checks the formats the schema declares"
 
+      # The opt-in Japan rows (S1 gate 3, the owner's choice of 2026-12-11): mode japan-rows runs on this CBOM, and an
+      # unknown mode fails rather than falling back to either mode. What the rows print is tested in the Python suite.
+      - name: The action passes this repository's CBOM with the Japan rows
+        uses: ./actions/cbom-check
+        with:
+          files: web/public/cbom/qsh.cdx.json
+          mode: japan-rows
+
+      - name: The action fails an unknown mode
+        id: badmode
+        continue-on-error: true
+        uses: ./actions/cbom-check
+        with:
+          files: web/public/cbom/qsh.cdx.json
+          mode: dates
+
+      - name: The unknown mode did fail
+        env:
+          OUTCOME: ${{ steps.badmode.outcome }}
+        run: |
+          [ "$OUTCOME" = failure ] || { echo "the action accepted a mode it does not have"; exit 1; }
+          echo "PASS  the action runs the Japan rows only when asked, and refuses a mode it does not have"
+
   osv:
     name: known vulnerabilities in the lockfiles
     runs-on: ubuntu-24.04
