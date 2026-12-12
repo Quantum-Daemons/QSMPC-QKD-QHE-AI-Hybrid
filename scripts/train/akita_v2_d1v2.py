@@ -214,6 +214,14 @@ def stage_ancestor() -> int:
     names = {Path(n).name: n for n in zf.namelist()}
     out, got = {}, {}
     for chrom in sorted({p["chr"] for p in plan}, key=lambda c: int(c[3:])):
+        done = [q for q in plan if q["chr"] == chrom and (WORK / f"anc_w{q['window']:02d}.txt").exists()]
+        if len(done) == sum(1 for q in plan if q["chr"] == chrom):   # resumable: Zenodo serves ~0.3 MB/s
+            for q in done:
+                s = (WORK / f"anc_w{q['window']:02d}.txt").read_text()
+                out[q["window"]] = {"chr": chrom, "member": names.get(f"human_archaic_ancestor_in_hg38_{chrom}.fasta.gz"),
+                                    "sha256": hashlib.sha256(s.encode()).hexdigest(),
+                                    "n_acgt": int(sum(b in "ACGTacgt" for b in s)), "resumed": True}
+            continue
         member = names.get(f"human_archaic_ancestor_in_hg38_{chrom}.fasta.gz")
         if member is None:
             raise SystemExit(f"genomes.zip has no ancestor FASTA for {chrom}")
