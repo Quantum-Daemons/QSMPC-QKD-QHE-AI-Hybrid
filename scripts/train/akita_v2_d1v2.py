@@ -261,6 +261,7 @@ def stage_export() -> int:
     os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
     os.environ["CUDA_VISIBLE_DEVICES"] = ""          # TF on the CPU, as the port check: the GPU may be another job's
     sys.path.insert(0, str(TOOLS / "basenji"))
+    import tensorflow as tf
     from basenji import seqnn
 
     graph0 = json.loads((PORT / "graph.json").read_text())["layers"]
@@ -270,6 +271,7 @@ def stage_export() -> int:
         model_path, params = d / "model0_best.h5", d / "params.json"
         if model_path.stat().st_size != MODEL_BYTES or md5b64(model_path) != MODEL_MD5[fold] or md5b64(params) != PARAMS_MD5:
             raise SystemExit(f"fold {fold}: the model or its params is not the one the bucket lists")
+        tf.keras.backend.clear_session()             # Keras numbers layers across the models of one process
         m = seqnn.SeqNN(json.loads(params.read_text())["model"])
         m.restore(str(model_path), head_i=0)
         model = m.model
