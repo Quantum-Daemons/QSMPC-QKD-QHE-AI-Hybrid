@@ -298,7 +298,7 @@ def make_runner(weights_npz: Path, device: str):
 
     graph = json.loads((PORT / "graph.json").read_text())["layers"]
     W = np.load(weights_npz)
-    cache: dict[str, "torch.Tensor"] = {}
+    cache: dict[str, torch.Tensor] = {}
 
     def w(name: str, i: int):
         key = f"{name}/{i}"
@@ -508,8 +508,8 @@ def stage_labels() -> int:
         haps = np.unpackbits(snv["haps"], axis=2, count=int(snv["n_snv"])).astype(bool)   # (individual, hap, snv)
         src = None
 
-        def maps(idx):                                   # idx: (B, L) uint8 on the GPU -> (B, n) float32 numpy
-            nonlocal src
+        def maps(idx, run=run):                          # idx: (B, L) uint8 on the GPU -> (B, n) float32 numpy
+            nonlocal src                                 # `run` bound per window (ruff B023; the same behaviour)
             x = F.one_hot(idx.long(), 5)[..., :4].float()
             y = run(x)[:, :, TARGET]
             yr = run(x.flip(1).flip(2))[:, :, TARGET]      # the reverse complement: positions and A<->T, C<->G

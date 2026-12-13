@@ -349,3 +349,41 @@ export function SatNetworkScene({ orbitKm, n, clearanceKm, minElevationDeg, shad
     </figure>
   );
 }
+
+/**
+ * D1 v2's card (Round 86, batch 45): one window's map as a height surface. The height is the map's value, the colour
+ * its sign against zero; missing bins (the band the model excludes) are flat and grey. The surface shows what the
+ * 2D map beside it shows, from an angle a reader can turn; it adds no information the 2D map lacks.
+ */
+export function DivergenceSurfaceScene({ values, n, label, caption }:
+  { values: Float64Array; n: number; label: string; caption: string }) {
+  const { mount, failed } = useScene((scene) => {
+    let peak = 0;
+    for (const v of values) if (Number.isFinite(v)) peak = Math.max(peak, Math.abs(v));
+    peak = peak || 1;
+    const geom = new THREE.PlaneGeometry(2, 2, n - 1, n - 1);
+    const pos = geom.attributes.position as THREE.BufferAttribute;
+    const colors = new Float32Array(pos.count * 3);
+    const pos_ = cssColor("--danger", "#f56565"), neg = cssColor("--accent", "#4f9dff"), mid = new THREE.Color(0xe6edf6);
+    for (let k = 0; k < pos.count; k++) {
+      const i = Math.floor(k / n), j = k % n;
+      const v = values[i * n + j];
+      const t = Number.isFinite(v) ? v / peak : 0;
+      pos.setZ(k, 0.5 * t);
+      const c = Number.isFinite(v) ? mid.clone().lerp(t >= 0 ? pos_ : neg, Math.min(1, Math.abs(t))) : new THREE.Color(0x6b7280);
+      colors.set([c.r, c.g, c.b], 3 * k);
+    }
+    geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geom.computeVertexNormals();
+    const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    mesh.rotation.x = -Math.PI / 2;
+    scene.add(mesh);
+  }, [values, n], { position: [1.8, 1.6, 1.8], target: [0, 0, 0] });
+  return (
+    <figure className="chart-figure" style={{ margin: 0 }}>
+      <figcaption className="small muted">{caption}</figcaption>
+      <div ref={mount} role="img" aria-label={label} style={{ width: "100%", minHeight: failed ? 0 : 300 }} />
+      {failed && <Fallback what="the map" instead="the 2D map above carries the same values" />}
+    </figure>
+  );
+}

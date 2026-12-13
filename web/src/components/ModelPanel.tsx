@@ -24,6 +24,8 @@ import DegreeF1Table from "./DegreeF1Table";
 import { AncestryStrataChart, RealDataScatter } from "./VerificationChart";
 import RegistryNote from "./RegistryNote";
 import Tabs from "./Tabs";
+import { d1v2CardEnabled } from "../lib/d1v2";
+import { D1v2Card } from "./D1v2Card";
 
 const TIER_LABEL: Record<string, string> = {
   t1_crypto: "encrypted (FHE/MPC-feasible)",
@@ -1077,6 +1079,10 @@ export function ModelPanel({ usecase, verifications, decrypted }:
                   content: () => <IbmTab usecase={usecase} specs={ibm} verifications={verifications} decrypted={decrypted} /> });
     }
   });
+  // D1 v2 (Round 86, batch 45): off until the owner's panel after 2026-12-19, when its payload is published.
+  if (usecase === "genomics" && d1v2CardEnabled()) {
+    tabs.push({ id: "d1v2", title: "3D divergence (D1 v2)", content: () => <D1v2Card /> });
+  }
 
   return (
     <section className="card">

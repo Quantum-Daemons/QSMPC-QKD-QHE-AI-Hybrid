@@ -24,7 +24,9 @@ CHECKS = ["check_control_plane", "check_relay_pass_pairs", "check_model_cards",
           # Round 86, batch 11: named only in a docstring until the run detection below required a quoted reference.
           "check_qsms_field",
           # Round 86, batch 36: review PI-14 on node-seal's own build, read through SEAL's integer NTT, not its decoder.
-          "check_ckks_real_encoding"]
+          "check_ckks_real_encoding",
+          # Round 86, batch 45: D1 v2's card helpers (maps, the block-diagonal model, the MDS illustration, off by default).
+          "check_d1v2"]
 
 
 def _require_node_or_skip() -> None:
