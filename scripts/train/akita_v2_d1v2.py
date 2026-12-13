@@ -654,7 +654,7 @@ def stage_fit() -> int:
 
 
 PREREG = REPO / "references" / "genomics-3d-divergence-v2-preregistration.md"
-PREREG_SHA256: str | None = None                    # set by the freeze commit, before any label
+PREREG_SHA256: str | None = "2473d93906859be9a9ce612e70325c40b91048736efb2d5548ede2e6aa355719"  # frozen 2026-12-13, before any label
 ALPHAS = (1e-3, 1e-2, 1e-1, 1.0, 10.0)
 R2_FLOOR, MIN_WINDOWS, CKKS_TOL = 0.5, 6, 1e-4
 
