@@ -30,8 +30,10 @@ anything.
 [`rules/japan.json`](rules/japan.json), whose text is dedicated to the public domain (CC0 1.0), with
 [`scripts/cbom_japan_rows.py`](../../scripts/cbom_japan_rows.py). Each row says what one Japanese instrument states, for
 whom, and where, with the date it was last checked; then, for each file, which components the file itself declares in
-the row's terms. There is one row today. The Cybersecurity Strategy of 23 December 2025 states the aim of carrying out
-the move of government bodies to PQC, in principle, by 2035, with a roadmap to be drawn up in fiscal 2026, and the
+the row's terms. There is one row today; the same instrument, from the same primary sources, is in the PKI
+Consortium's regulation catalogue (`jp-nco-pqc-interim-2025` in pkic/cbom, added 2026-12-12). The Cybersecurity
+Strategy of 23 December 2025 states the aim of carrying out the move of government bodies to PQC, in principle, by
+2035, with a roadmap to be drawn up in fiscal 2026, and the
 interim summary of November 2025 names mainly public-key cryptography as what is to be moved; neither sets a year for
 critical-infrastructure operators or private companies. A component is listed when the file declares an algorithm whose
 `primitive` is `signature`, `pke`, `key-agree` or `kem` and whose `nistQuantumSecurityLevel` is 0. Nothing is inferred

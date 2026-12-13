@@ -29,7 +29,12 @@
         {
           "title": "The liaison council's page (Japanese): meetings and documents, last modified 2026-11-25",
           "url": "https://www.cas.go.jp/jp/seisaku/pqc/",
-          "checked": "2026-12-11"
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "The same instrument in the PKI Consortium's regulation catalogue (pkic/cbom, jp-nco-pqc-interim-2025, added 2026-12-12), from the same primary sources",
+          "url": "https://github.com/pkic/cbom/blob/main/regulation/catalogue/jp-nco-pqc-interim-2025.yaml",
+          "checked": "2026-12-13"
         }
       ]
     }
