@@ -605,7 +605,7 @@ def stage_fit() -> int:
                 "test_r2": r2(y[te], pred), "test_spearman": float(spearmanr(y[te], pred).statistic),
                 "super_population_r2": r2(y[te], base), "best_single_r2": single, "best_single_index": j}
 
-    windows, blocks = [], []
+    windows, blocks, model_out = [], [], {}
     for p in fold_plan():
         w = p["window"]
         L = np.load(WORK / f"labels_w{w:02d}.npz")
@@ -626,8 +626,13 @@ def stage_fit() -> int:
                                                           "best_single_r2")},
                         "ref_selected_positions": [int(snv["pos"][cand[i]]) for i in prim["selected"]]})
         blocks.append((cand[prim["selected"]], prim["coef"], prim["icpt"], G_all))
+        model_out.update({f"sel_w{w:02d}": cand[prim["selected"]], f"coef_w{w:02d}": prim["coef"],
+                          f"icpt_w{w:02d}": np.float64(prim["icpt"])})
         print(json.dumps({k: windows[-1][k] for k in ("window", "candidates", "ref_test_r2", "ref_super_population_r2",
                                                       "ref_best_single_r2", "qualifies")}), flush=True)
+    # The fitted primary model, for the page's card (added 2026-12-13, after the first fit: an output only, the method
+    # and every figure unchanged): each window's selected SNV indices, ridge coefficients and intercept.
+    np.savez(WORK / "fit_model.npz", **model_out)
     qualifying = [x["window"] for x in windows if x["qualifies"]]
     # One block-diagonal linear map from every window's selected counts to the twelve outputs, under CKKS.
     X = np.concatenate([g[:, s] for s, _, _, g in blocks], axis=1)
