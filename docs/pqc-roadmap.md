@@ -258,7 +258,12 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   (EUCC guidelines, published by ENISA), recommendations for ICT products submitted to EUCC certification. It recommends
   ML-KEM, FrodoKEM, ML-DSA, SLH-DSA, LMS and XMSS. Its Note 62 says lattice-based KEMs shall be combined with a classical
   mechanism, Note 52 that ML-DSA should be, and Note 63 recommends the highest possible ML-KEM parameter set, ML-KEM-1024
-  or ML-KEM-768; hash-based signatures may stand alone. Read 2026-12-06.
+  or ML-KEM-768; hash-based signatures may stand alone. Read 2026-12-06, and re-read at the source on 2026-12-17 after a
+  review reported the opposite. The review had quoted Note 41, which is the general statement ("shouldn't be used in a
+  standalone way ... but should be combined"), and Note 52 reads the same way for signatures. Note 62 is the one that
+  escalates, and only for KEMs: "LWE and MLWE based KEM cryptographic mechanisms shouldn't be used in a standalone way to
+  provide the intended security functionality. Given the maturity of KEM hybridization mechanisms, they shall be combined
+  with a classical cryptomechanism." The three notes differ on purpose, so the row above stands unchanged.
 - **after 2030** - **Australia: ASD's [Information Security Manual](https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography)**
   (December 2026). DH, ECDH, ECDSA and RSA (ISM-0472, 0474, 0475 and 0476, for projected advances in quantum computing)
   and ML-KEM-768 and ML-DSA-65 (ISM-1995 and 1991, for interoperability and maintainability) will not be approved beyond
