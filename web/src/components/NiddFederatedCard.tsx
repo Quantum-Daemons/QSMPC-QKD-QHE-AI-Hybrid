@@ -152,7 +152,7 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
         <div style={{ marginTop: 8 }}>
           <h4 style={{ margin: "6px 0 2px" }}>This run, in this tab</h4>
           <p className="small" style={{ margin: 0 }}>
-            The last round&apos;s aggregation, replayed: two notional stations drew fresh X25519 keys
+            The last round&apos;s aggregation, replayed: two notional stations drew fresh X25519 and ML-KEM-768 keys
             ({live.replay.publicKeys.join(", ")}), masked their last local models, and the aggregator summed the masked
             shares (first words {live.replay.firstWords.map((w) => w.join(" ")).join(" | ")}):{" "}
             <b style={{ color: live.replay.bitExact === live.replay.coordinates ? undefined : "var(--danger)" }}>
@@ -187,8 +187,8 @@ export default function NiddFederatedCard({ live }: { live: NiddFederatedLive | 
       <p className="small muted" style={{ marginTop: 6 }}>
         What it is not: with two stations, each can compute the other&apos;s update from the global model it receives and its
         own, so the masks hide the updates from the aggregator only. The stations exchanged their row counts and each
-        feature&apos;s mean and deviation in the clear, to standardise alike. The mask seeds come from X25519 alone, which is
-        not post-quantum, and the masked updates are not sealed. One process played both stations and the aggregator,
+        feature&apos;s mean and deviation in the clear, to standardise alike. The mask seeds come from ML-KEM-768 with
+        X25519, so breaking one of the two does not recover them, and the masked updates are not sealed. One process played both stations and the aggregator,
         offline and once; no differential privacy is applied. The split is the 5G-NIDD linear student&apos;s random one, so a
         station&apos;s test flows share capture sessions with its training flows, and six inputs (sHops, dHops, sVid, dVid,
         SrcTCPBase, DstTCPBase) are columns Hameed and Ibrahim (2026) find stand in for the label; their re-run baselines

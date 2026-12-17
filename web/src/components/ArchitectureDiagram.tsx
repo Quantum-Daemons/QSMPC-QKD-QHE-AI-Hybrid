@@ -15,7 +15,7 @@ import StageBadge, { type StageKind } from "./StageBadge";
  * state-vector source whose SP 800-90B health tests are really computed; PSI, secure sum and the
  * federated masking are classical, real protocols whose parties all run in this one tab, so they are
  * badged "notional" like the garbled-circuit 2PC; the quantum one-time pad uses a seeded mask. Each
- * pair of federated clients agrees its mask seed by X25519, so the aggregator, which receives only the
+ * pair of federated clients agrees its mask seed by ML-KEM-768 with X25519, so the aggregator, which receives only the
  * public keys and the masked updates, cannot remove a mask alone, and the session key seeds no mask;
  * the PSI is an OPRF keyed by one side alone, its messages sealed under the session key (oprfPsi.ts).
  */
@@ -39,7 +39,7 @@ const BOXES: Box[] = [
   { id: "qsmpc", x: 10, y: ROW2, w: 170, title: "QSMPC",
     lines: ["PSI: RFC 9497 OPRF,", "one side keys it; secure", "sum: additive shares"], kind: "notional" },
   { id: "fl", x: 200, y: ROW2, w: 176, title: "Federated training",
-    lines: ["finance, medical:", "FedAvg; pairwise masks", "seeded by X25519 per pair"], kind: "notional" },
+    lines: ["finance, medical:", "FedAvg; pairwise masks", "seeded by ML-KEM + X25519"], kind: "notional" },
   { id: "pi", x: 396, y: ROW2, w: 180, title: "Private inference",
     lines: ["CKKS (node-seal): linear", "or square layers, then a", "2PC argmax (Polytune)"], kind: "notional" },
   { id: "qhe", x: 596, y: ROW2, w: 180, title: "QSMPC-FHE",
