@@ -88,3 +88,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`check_relay_pass_pairs: OK - ${pairs} pass pairs at ${(perPair / 1000).toFixed(1)} kbit per pair (asymptotic: ${relay.passPairsFor100kB})`);
+process.exit(0); // React 19's scheduler keeps a MessagePort after the bundle is imported, so node would never exit on its own.
