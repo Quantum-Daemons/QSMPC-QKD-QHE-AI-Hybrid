@@ -69,7 +69,16 @@
   Garble** (garbled-circuit 2PC, Rust compiled to wasm from `wasm/qsh-mpc`, Round 65), **Lattigo** v6.2.0
   (threshold CKKS and BGV, Go compiled to wasm from `wasm/qsh-fedthresh`, Round 86) and `@noble/post-quantum`,
   `@noble/curves`, `@noble/hashes` and `@noble/ciphers` for the in-browser
-  demo; the **MCP Python SDK** (`MCPServer`, named `FastMCP` before v2.0.0) for
+  demo. For five of those algorithms that assumption is now narrower than trust: ML-DSA-44, -65 and -87 and
+  ML-KEM-768 and -1024 in `@noble/post-quantum` are checked against **a second implementation** -- the
+  browser's own, which Chrome Platform Status records shipping in WebCrypto at milestone 155 (feature
+  5198951632470016, "Algorithm Updates in WebCrypto", read 2026-12-17) and which was measured here on Chrome
+  157 with no flag set -- on the same FIPS 204 and FIPS 203 seeds, each way
+  (`npm run check:webcrypto`, Round 86 batch 46). The ACVP vectors check the library against the standard, so a
+  mistake it holds alone would pass them; this would not. It leaves everything else here trusted as before, it
+  covers neither ML-KEM-512 (Chrome 157 does not recognise the name) nor the other libraries, and **it does not make either
+  implementation validated or certified** -- it says the two agree. Also
+  the **MCP Python SDK** (`MCPServer`, named `FastMCP` before v2.0.0) for
   the full-deployment MCP server. Only some of them are pinned. The browser's npm packages and the
   Rust crates and the Go module are fixed by lockfiles (`web/package-lock.json`, `wasm/qsh-mpc/Cargo.lock`,
   `wasm/qsh-fedthresh/go.sum`), Polytune by commit, and the image's liboqs C library by tag (0.16.0). The API image
