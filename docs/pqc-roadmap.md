@@ -254,6 +254,16 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   entities award contracts, in procurements from six months after the act enters into force, only for products and
   services that support post-quantum cryptography and crypto-agility, with technical requirements set by implementing
   acts that take account of the ECCG's Agreed Cryptographic Mechanisms. A proposal binds no one. Read 2026-12-06.
+- **2026-12-03** - **US: [NIST's statement on the implications of recent research on cryptographic
+  security](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)**.
+  It says NIST "remains confident in the security of our post-quantum cryptography standards" after
+  assessing the Anthropic results, and then, in the same statement: "NIST is assessing the adequacy of
+  current quantum-vulnerable encryption standards and will soon release a revised and more aggressive
+  deprecation timeline that emphasizes PQC deployment." **That timeline supersedes the IR 8547 dates
+  this project reads from, and it had not been released when this was read at the source on
+  2026-12-17.** No date is given for it. Nothing here changes until it exists; the dates above are
+  still the current ones, and this entry is why a reader should not treat them as settled.
+
 - **2026-12-03** - **EU: the ECCG's [Agreed Cryptographic Mechanisms v3](https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en)**
   (EUCC guidelines, published by ENISA), recommendations for ICT products submitted to EUCC certification. It recommends
   ML-KEM, FrodoKEM, ML-DSA, SLH-DSA, LMS and XMSS. Its Note 62 says lattice-based KEMs shall be combined with a classical
