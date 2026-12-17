@@ -48,3 +48,52 @@ def test_a_figure_an_independent_accountant_gives() -> None:
     # numpy and scipy for the murmur study (CKS conversion) gives 7.28 for it.
     assert dp.cdp_to_dp_simple(1.0491, 1e-5) == pytest.approx(8.0, abs=0.01)
     assert dp.cdp_to_dp(1.0491, 1e-5) == pytest.approx(7.28, abs=0.005)
+
+
+def _brent(rho: float, delta: float) -> float:
+    """The same minimum by a different algorithm: a coarse grid to bracket, then SciPy's Brent to polish.
+
+    `_dense` above walks the same 40,001 points the conversion's own search range covers, which bounds the
+    golden-section result from above but cannot resolve a minimum that falls between two grid points -- it sits
+    about 2e-9 (relative) above the continuous one. Brent converges on the continuous minimum instead, so the
+    comparison below can be two-sided.
+    """
+    from scipy.optimize import minimize_scalar  # in requirements-core.txt and hash-pinned in requirements.lock
+
+    def at(u: float) -> float:
+        a = 1 + math.exp(u)
+        return a * rho + math.log1p(-1 / a) - (math.log(delta) + math.log(a)) / (a - 1)
+
+    best, best_u, steps = math.inf, 0.0, 4000
+    for k in range(steps + 1):
+        u = -12 + 28 * k / steps
+        value = at(u)
+        if value < best:
+            best, best_u = value, u
+    width = 28 / steps
+    polished = minimize_scalar(at, bracket=(best_u - width, best_u, best_u + width), method="brent",
+                               options={"xtol": 1e-13})
+    if polished.success:
+        best = min(best, float(polished.fun))
+    return min(best, dp.cdp_to_dp_simple(rho, delta))
+
+
+def test_two_sided_against_an_independent_optimiser() -> None:
+    """The conversion is not only no looser than the true minimum, it is no tighter either.
+
+    Every other assertion in this file is one-sided (`eps <= ...`), so an epsilon that came out too SMALL --
+    claiming more privacy than the mechanism delivers, which is the unsound direction -- would pass all of them,
+    including the dense-grid one. Brent, a different algorithm from the golden-section search under test, agrees
+    to about 1e-15 either way over rho from 1e-7 to 1e3 and delta from 1e-14 to 1e-2; 1e-12 leaves three orders
+    of magnitude of headroom.
+
+    Verified rather than assumed: returning 0.999 times the right answer fails this across the whole range. Of
+    the tests above it also fails the one hard-coded figure (7.28 against a tolerance of 0.005), so that single
+    point was not blind to it -- but the dense-grid comparison, the one that looks like it covers the range,
+    passes a too-small epsilon, which is why this is here.
+    """
+    rng = random.Random(11)
+    for _ in range(40):
+        rho, delta = 10 ** rng.uniform(-7, 3), 10 ** rng.uniform(-14, -2)
+        eps, reference = dp.cdp_to_dp(rho, delta), _brent(rho, delta)
+        assert abs(eps - reference) / reference < 1e-12, f"rho={rho!r} delta={delta!r} eps={eps!r} ref={reference!r}"
