@@ -512,6 +512,24 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
 
 **What it hides.** The input from the evaluator, under RLWE at the demo's frozen parameters. **What it does not.** The circuit is simulated classically, so this is classical computation under RLWE and not quantum homomorphic encryption; the evaluator knows the circuit; the readout reveals its value to the client, and the form's $`3^n`$ coefficients can be recovered from that many chosen scores, which matters only for a private model and is why a deployment with one would add output perturbation; and both parties run in one tab, so the separation is notional. The accuracy is the plaintext circuit's, which the class reproduces, so nothing here makes the model more accurate than it is.
 
+## Secret sharing over a key pool (secure-storage page)
+
+`/secure-storage` models the functional architecture of ITU-T Y.3808 (09/2024) and walks its Appendix I: storing in I.1, retrieving in I.2 and renewing in I.3. The data is split by Shamir's scheme over the Mersenne prime field $`2^{127}-1`$, each transfer between elements is one-time padded, and the key each step spends is counted as the walk spends it. Nothing is stored outside the tab and nothing leaves it.
+
+**What it rests on.**
+
+- **Clause 8.1's two conditions, both of them.** The Recommendation's claim is that the scheme ensures information theoretic confidentiality of storage *provided* corrupted shareholders number fewer than $`k`$ *and* the shares travel over private channels. Neither is a property of the arithmetic; both are assumptions about the deployment, and the page prints them beside the claim rather than behind it.
+- **A pad as long as what it covers, used once.** The pool issues from the front and no call returns a spent segment. When it cannot cover a transfer the walk stops and says which step ran out; it does not fall back to a shorter key or a different cipher. Appendix II's own AES-QKD hybrid is offered as a labelled choice, not as a silent substitution, and the Recommendation is explicit that it expands the key size but compromises computational security.
+- **The threshold being the threshold.** For any $`k-1`$ shares and any candidate secret a polynomial of degree $`k-1`$ exists, so a demonstration that every candidate is consistent passes even against a dealer who used degree $`k-2`$. The page and the gate therefore also interpolate the $`k-1`$ shares alone and require that they do *not* return the secret.
+
+**What it does not give.**
+
+- **Not information-theoretic in this tab, whatever the arithmetic says.** The pool is filled from the browser's CSPRNG. There is no QKD link, no key management entity, and no ETSI GS QKD 014 or 020 call. A pad over a computational pad is computationally secure, and that is the label the page carries.
+- **No integrity, by the Recommendation's own words.** Clause 8.3 states that the correctness of the data must inevitably be computational. Alter one share and the agent reconstructs different data and reports no error. Nothing on the page detects a shareholder that answers with a changed share, and the page says so where a reader meets the threshold claim, not in a footnote. Pedersen commitments or a timestamp chain, which clause 8.3 names, are not implemented.
+- **One tab, so the separation is notional.** The owner, the agent, the controller and every shareholder are objects in one process, as the MPC parties are elsewhere in this project. The trusted-node boxes exist because steps 6, 7, 8 and 9 of Appendix I turn on whether two elements share one, which changes what the walk spends - not because anything is distributed.
+- **The routing is modelled, not solved.** Clause 14's schemes for routing shares are represented by the controller choosing every other shareholder in order. No key-manager inventory is consulted, and the optional steps that would ask the QKDN controller for route information are walked as optional and not performed.
+- **Renewal is proactive re-sharing, not verifiable secret sharing.** Every share changes and the secret behind them does not, so a share taken before a renewal no longer combines with those after it. That is all it gives: a shareholder that lies during the renewal is not detected.
+
 ## Explicitly out of scope (PoC)
 - Side-channel / fault attacks on the host.
 - Formal verification of the protocols (referenced papers carry the proofs).
