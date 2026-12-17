@@ -50,7 +50,8 @@
     "check:finance-cost-plot": "node scripts/check_finance_cost_plot.mjs",
     "check:sat-residual-plot": "node scripts/check_sat_residual_plot.mjs",
     "check:validations-download": "node scripts/check_validations_download.mjs",
-    "check:link-contrast": "node scripts/check_link_and_label_contrast.mjs"
+    "check:link-contrast": "node scripts/check_link_and_label_contrast.mjs",
+    "check:qkdn-ssn": "node scripts/check_qkdn_ssn.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
