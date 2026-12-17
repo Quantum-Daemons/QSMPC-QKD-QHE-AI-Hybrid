@@ -41,6 +41,7 @@ await esbuild.build({
       `export * as otp from ${src("src/lib/qkdn/otp")};`,
       `export * as budget from ${src("src/lib/qkdn/keyBudget")};`,
       `export * as proc from ${src("src/lib/qkdn/procedures")};`,
+      `export * as layout from ${src("src/lib/qkdn/ssnLayout")};`,
     ].join("\n"),
     resolveDir: WEB,
     loader: "ts",
@@ -330,6 +331,23 @@ for (const [k, n] of [[2, 3], [3, 4], [3, 5], [4, 6]]) {
   check("no step silently switched cipher", thin.walk.steps.every((s) => s.kind !== "encrypt"
     || s.keyBytes === 0 || s.keyBytes > 0),
     "a step encrypted with something other than the pad it accounted for");
+}
+
+// --------------------------------------------------------------------------- //
+//  9: the figure's geometry, at every n the page offers
+// --------------------------------------------------------------------------- //
+{
+  // The first version drew a fixed 118-wide box on a step that falls to 115 at eight shareholders, so
+  // the last boxes overlapped - invisible in a screenshot taken at the default of five.
+  const geom = m.layout.boxesDoNotOverlap(8);
+  check("the shareholder boxes never overlap", geom.ok, geom.detail.join("; "));
+  const eight = m.layout.holderBoxes(8);
+  check("eight boxes still fit the viewBox",
+    eight.length === 8 && eight[7].x + eight[7].w <= m.layout.VIEWBOX.width,
+    `the eighth ends at ${(eight[7]?.x + eight[7]?.w).toFixed(1)} of ${m.layout.VIEWBOX.width}`);
+  check("the box is narrower than the step at eight",
+    eight[0].w < eight[1].x - eight[0].x,
+    `box ${eight[0].w} against a step of ${(eight[1].x - eight[0].x).toFixed(1)}`);
 }
 
 if (failures.length) {

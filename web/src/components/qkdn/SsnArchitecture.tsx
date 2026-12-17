@@ -1,4 +1,6 @@
 import type { Actor, WalkedStep } from "../../lib/qkdn/procedures";
+import { ICON_FOR, QkdnIcon, ShareholderIcon } from "./ssnIcons";
+import { ELEMENT_BOX, VIEWBOX, holderBoxes } from "../../lib/qkdn/ssnLayout";
 
 /**
  * The functional elements of ITU-T Y.3808 clause 10, with the acting one lit as a walk steps through.
@@ -21,26 +23,17 @@ import type { Actor, WalkedStep } from "../../lib/qkdn/procedures";
  * elements share one, which changes what the walk spends - not because anything here is distributed.
  */
 
-const ELEMENT_BOX = { w: 186, h: 58 } as const;
-
 type Placed = { id: Actor; x: number; y: number; label: string; sub: string };
 
 /** Clause 10's elements, plus the owner and the two controllers the appendix's steps involve. */
-function place(n: number): { boxes: Placed[]; holders: { x: number; y: number; idx: number }[] } {
+function place(n: number): { boxes: Placed[]; holders: ReturnType<typeof holderBoxes> } {
   const boxes: Placed[] = [
     { id: "SSN data owner", x: 14, y: 54, label: "SSN data owner", sub: "holds the original data" },
     { id: "SSA", x: 236, y: 54, label: "SSA", sub: "makes and rebuilds shares" },
     { id: "SSN controller", x: 530, y: 54, label: "SSN controller", sub: "drives the sharing, picks routes" },
-    { id: "QKDN controller", x: 770, y: 54, label: "QKDN controller", sub: "optional: route and key reservation" },
+    { id: "QKDN controller", x: 770, y: 54, label: "QKDN controller", sub: "optional: routes, key reserve" },
   ];
-  const span = 950 - 30;
-  const step = Math.min(150, span / Math.max(n, 1));
-  const holders = Array.from({ length: n }, (_, i) => ({
-    x: 30 + i * step + (span - step * n) / 2,
-    y: 300,
-    idx: i + 1,
-  }));
-  return { boxes, holders };
+  return { boxes, holders: holderBoxes(n) };
 }
 
 const lit = (on: boolean) => (on ? "var(--accent-2)" : "var(--border)");
@@ -72,7 +65,7 @@ export default function SsnArchitecture({ n, sameTrustedNode, active, holding }:
 
   return (
     <figure className="figure" style={{ margin: 0 }}>
-      <svg viewBox="0 0 980 420" role="img" aria-labelledby={`${titleId} ${descId}`}
+      <svg viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`} role="img" aria-labelledby={`${titleId} ${descId}`}
         style={{ width: "100%", height: "auto" }}>
         <title id={titleId}>
           {"The functional elements of a secure storage network, after ITU-T Y.3808 clause 10"}
@@ -90,8 +83,9 @@ export default function SsnArchitecture({ n, sameTrustedNode, active, holding }:
         {/* The QKDN band: the key source for every pad in the walk. */}
         <rect x={14} y={176} width={950} height={62} rx={10}
           fill="var(--bg-2)" stroke={lit(qkdnLit)} strokeWidth={litWidth(qkdnLit)} strokeDasharray="7 5" />
-        <text x={26} y={200} fontSize={13} fontWeight={700} fill="var(--quantum)">QKDN</text>
-        <text x={26} y={219} fontSize={11} fill="var(--muted)">
+        <g color="var(--quantum)"><QkdnIcon x={22} y={186} /></g>
+        <text x={46} y={200} fontSize={13} fontWeight={700} fill="var(--quantum)">QKDN</text>
+        <text x={22} y={219} fontSize={11} fill="var(--muted)">
           {"simulated key pool in this tab - no QKD link, no key management entity"}
         </text>
         <text x={742} y={212} fontSize={11.5} fill={qkdnLit ? "var(--accent-2)" : "var(--muted)"}>
@@ -105,7 +99,10 @@ export default function SsnArchitecture({ n, sameTrustedNode, active, holding }:
             <g key={b.id}>
               <rect x={b.x} y={b.y} width={ELEMENT_BOX.w} height={ELEMENT_BOX.h} rx={9}
                 fill="var(--panel)" stroke={lit(on)} strokeWidth={litWidth(on)} />
-              <text x={b.x + 10} y={b.y + 22} fontSize={12.5} fontWeight={700} fill="var(--text)">{b.label}</text>
+              <g color={on ? "var(--accent-2)" : "var(--muted)"}>
+                {ICON_FOR[b.id]({ x: b.x + 9, y: b.y + 8 })}
+              </g>
+              <text x={b.x + 33} y={b.y + 22} fontSize={12.5} fontWeight={700} fill="var(--text)">{b.label}</text>
               <text x={b.x + 10} y={b.y + 40} fontSize={10.5} fill="var(--muted)">{b.sub}</text>
             </g>
           );
@@ -117,16 +114,22 @@ export default function SsnArchitecture({ n, sameTrustedNode, active, holding }:
           const has = holding.includes(h.idx);
           return (
             <g key={h.idx}>
-              <rect x={h.x} y={h.y} width={118} height={62} rx={9}
+              <rect x={h.x} y={h.y} width={h.w} height={62} rx={9}
                 fill="var(--panel)" stroke={lit(on)} strokeWidth={litWidth(on)} />
-              <text x={h.x + 10} y={h.y + 20} fontSize={11.5} fontWeight={700} fill="var(--text)">
-                {`shareholder ${h.idx}`}
+              <g color={has ? "var(--accent-2)" : "var(--muted)"}>
+                <ShareholderIcon x={h.x + 7} y={h.y + 6} />
+              </g>
+              {/* "Holder N", not "shareholder N": the full term is a third wider than these boxes in
+                  DejaVu Sans, which is what a Linux visitor and CI both get. The legend below the
+                  figure, the caption and the description all give Y.3808's own term. */}
+              <text x={h.x + 28} y={h.y + 20} fontSize={11.5} fontWeight={700} fill="var(--text)">
+                {`Holder ${h.idx}`}
               </text>
-              <text x={h.x + 10} y={h.y + 37} fontSize={10.5} fill={has ? "var(--accent-2)" : "var(--muted)"}>
+              <text x={h.x + 8} y={h.y + 38} fontSize={10.5} fill={has ? "var(--accent-2)" : "var(--muted)"}>
                 {has ? "holds a share" : "empty"}
               </text>
-              <text x={h.x + 10} y={h.y + 52} fontSize={10} fill="var(--muted)">
-                {`trusted node ${sameTrustedNode && h.idx === 1 ? "A" : String.fromCharCode(65 + h.idx)}`}
+              <text x={h.x + 8} y={h.y + 53} fontSize={10} fill="var(--muted)">
+                {`node ${sameTrustedNode && h.idx === 1 ? "A" : String.fromCharCode(65 + h.idx)}`}
               </text>
             </g>
           );
@@ -152,7 +155,8 @@ export default function SsnArchitecture({ n, sameTrustedNode, active, holding }:
       </svg>
       <figcaption className="muted" style={{ fontSize: "0.86rem" }}>
         {"Elements and reference points after ITU-T Y.3808 (09/2024) clause 10; the steps are its "}
-        {"Appendix I, paraphrased. Everything shown runs in this tab."}
+        {"Appendix I, paraphrased. Each \u0022Holder\u0022 box is one of the Recommendation's SSN "}
+        {"shareholders, and each \u0022node\u0022 line its trusted node. Everything shown runs in this tab."}
       </figcaption>
     </figure>
   );

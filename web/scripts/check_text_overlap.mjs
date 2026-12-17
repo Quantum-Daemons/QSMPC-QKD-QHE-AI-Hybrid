@@ -50,6 +50,10 @@ const PAGES = [
   // tab, and the canvas of the generic demo, which no use-case page draws.
   { path: "/orchestration", run: true }, { path: "/orchestration", run: true, tab: "Stage order" },
   { path: "/orchestration?usecase=demo", run: true }, { path: "/usecases" },
+  // The secure-storage page (Round 86, batch 46): its architecture figure carries labelled boxes and
+  // a step table of six prose columns, which is exactly the shape this gate exists to measure. Walked
+  // after a full cycle, when the table is populated and the figure has a step lit.
+  { path: "/secure-storage", click: ["Full cycle"] },
   { path: "/usecase/finance_aml", run: true }, { path: "/usecase/medical_fl", run: true },
   { path: "/usecase/genomics", run: true }, { path: "/usecase/telecom_ids", run: true },
   { path: "/usecase/satellite_comms", run: true },
