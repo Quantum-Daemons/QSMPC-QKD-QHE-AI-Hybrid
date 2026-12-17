@@ -277,6 +277,15 @@ step "9/18 PQC conformance (FIPS 203 s7.2 negatives + FIPS 204 sizes)"
 ( cd web && npm run --silent check:pqc >/tmp/ci_pqc.log 2>&1 ) \
   && ok "PQC conformance" || { bad "PQC conformance"; tail -12 /tmp/ci_pqc.log; }
 
+# PQ24: the same seeds through @noble/post-quantum and the browser's own ML-DSA and ML-KEM. The ACVP
+# vectors above check one library against the standard; a bug it shares with nothing would still pass
+# them. This checks it against another implementation, in another language, written by other people.
+# Required here, where Chrome is known to have the algorithms; CI allows an older runner Chrome to
+# skip the algorithms but never a disagreement.
+( cd web && npm run --silent check:webcrypto >/tmp/ci_webcrypto.log 2>&1 ) \
+  && ok "A second implementation agrees (browser WebCrypto)" \
+  || { bad "A second implementation agrees (browser WebCrypto)"; tail -14 /tmp/ci_webcrypto.log; }
+
 step "10/18 QKD model plumbing and identities"
 # Separate from the build for the same reason the gate above is: a green typecheck says nothing about
 # whether config reaches the model. It did not - `error_correction_eff` had no reader in web/src and

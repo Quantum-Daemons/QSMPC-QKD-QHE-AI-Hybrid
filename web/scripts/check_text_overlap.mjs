@@ -45,7 +45,11 @@ const PAGES = [
   // Every result table on the page, each button by the label it carries, a label not found a finding (2026-11-28: "Run
   // handshake" matched nothing, the button reads "Run the handshake", and the network-key cards' tables went unmeasured).
   { path: "/validations", click: ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
-                                  "Run the handshake", "Run the key schedule"] },
+                                  "Run the handshake", "Run the key schedule",
+                                  // Round 86, batch 46 (PQ24): the second-implementation card draws two tables of
+                                  // prose rows, and like the network-key tables above they are measured only once
+                                  // the button has been pressed.
+                                  "Compare implementations"] },
   // The E2E page's two views (Round 81): the architecture canvas by default, the stage order on its
   // tab, and the canvas of the generic demo, which no use-case page draws.
   { path: "/orchestration", run: true }, { path: "/orchestration", run: true, tab: "Stage order" },

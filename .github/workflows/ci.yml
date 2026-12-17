@@ -622,6 +622,19 @@ jobs:
         working-directory: web
         run: npm run check:pqc
 
+      # Round 86, batch 46 (PQ24). The vectors above check one library against the standard, so a bug
+      # @noble/post-quantum holds alone would still pass them. Chrome 155 and later ship ML-DSA and
+      # ML-KEM in WebCrypto, written by other people in another language: this walks the same seeds
+      # through both and requires them to agree each way. WEBCRYPTO_PQC_OPTIONAL=1 is set only here,
+      # because the runner pins its own Chrome and an older one would have no algorithms to compare.
+      # It downgrades ONLY "this browser does not have them", named with the version in the log; a
+      # real disagreement still fails. scripts/ci_local.sh runs it without the flag.
+      - name: A second implementation agrees (the browser's own ML-DSA and ML-KEM)
+        working-directory: web
+        env:
+          WEBCRYPTO_PQC_OPTIONAL: "1"
+        run: npm run check:webcrypto
+
       # Separate step from the build for the same reason PQC conformance is: a green typecheck says
       # nothing about whether config reaches the QKD model. It did not - `error_correction_eff` had
       # no reader in `web/src` at all, and the browser ran on a literal that happened to match. The
