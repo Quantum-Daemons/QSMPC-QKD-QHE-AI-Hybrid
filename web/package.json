@@ -87,6 +87,15 @@
     "@huggingface/transformers": {
       "onnxruntime-web": "$onnxruntime-web",
       "onnxruntime-common": "1.31.1"
+    },
+    "@babel/core": {
+      "semver": "^6.3.2"
+    },
+    "@babel/helper-compilation-targets": {
+      "semver": "^6.3.2"
+    },
+    "global-agent": {
+      "semver": "^7.8.6"
     }
   }
 }
