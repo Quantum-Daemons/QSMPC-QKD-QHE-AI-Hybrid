@@ -38,11 +38,17 @@ export const QCNN_CKKS = ["finance_aml", "medical_fl", "telecom_ids"];
 export const ENCODER_CARD = { heading: "A client encoder with an encrypted head", load: "Load the 156 test images",
   run: "Encode and run the head under", bound: 1e-3 };
 
+/** The secure-storage page's buttons (Round 86, batch 46), each as the page prints it. "Play the steps"
+ *  is deliberately not here: it starts a timer the walk would navigate away from, and the Next step
+ *  button covers the same code path without one. */
+export const SECURE_STORAGE = ["Store (I.1)", "Renew (I.3)", "Retrieve (I.2)", "Full cycle", "Next step"];
+
 /** The pages beside the use cases: `run` presses the page's Start, `tabs` clicks each tab, `settle` waits longer. */
 export const OTHER_PAGES = [
   { path: "/" }, { path: "/value" }, { path: "/usecases" },
   { path: "/validations", click: VALIDATIONS },
   { path: "/orchestration", run: true, tabs: true },
+  { path: "/secure-storage", click: SECURE_STORAGE },
   { path: "/walkthrough/", settle: 45000 },
   { path: "/no-such-page", notFound: true },
 ];
@@ -53,6 +59,11 @@ export const CSP_PAGES = [
   ...USE_CASES.map((uc) => ({ path: `/usecase/${uc}`, run: true, tabs: true, actions: true, mustPress: MUST_PRESS[uc] })),
   ...OTHER_PAGES.slice(5),
 ];
+// The slice boundary is the orchestration page at index 4: everything before it keeps its order, the
+// use cases follow, and the rest - the secure-storage page and the walkthrough - come after them. A
+// page inserted anywhere but at the end of OTHER_PAGES moves that boundary, so the count is held by a
+// test rather than by whoever edits next.
+export const CSP_PAGE_COUNT = OTHER_PAGES.length + USE_CASES.length;
 
 /** Which other buttons on a use-case page both walks press, as regular-expression sources (case-insensitive): the start
  *  of a label that runs or loads something, and the words that mark a button not to press. The two Lattigo worker

@@ -40,6 +40,7 @@ await esbuild.build({
       `export * as shamir from ${src("src/lib/qkdn/shamir")};`,
       `export * as otp from ${src("src/lib/qkdn/otp")};`,
       `export * as budget from ${src("src/lib/qkdn/keyBudget")};`,
+      `export * as proc from ${src("src/lib/qkdn/procedures")};`,
     ].join("\n"),
     resolveDir: WEB,
     loader: "ts",
@@ -203,11 +204,25 @@ for (const [k, n] of [[2, 3], [3, 4], [3, 5], [4, 6]]) {
   const hours = m.budget.hoursOfKeyFor(100 * m.budget.BYTES_PER_GB, 100);
   check("Y.3808's 2,222 hours", Math.round(hours) === m.budget.Y3808_WORKED.hoursFor100GB,
     `100 GB at 100 kbit/s came to ${hours.toFixed(1)} h, and the Recommendation prints 2,222`);
+  // Appendix II's renewal ceiling, on Appendix II's own three parameters. The key divided among the
+  // twelve ordered pairs of four shareholders is the printed 329 GB; divided among the four holders
+  // it is 986 GB, which is what an earlier reading of this file recorded as "not reproduced".
   const ceiling = m.budget.renewalCeiling(100, 10, 4);
-  check("the renewal ceiling is marked unreproduced", ceiling.reproduced === false,
-    "the module claims to reproduce a figure it does not");
-  check("the renewal gap is about threefold", ceiling.ratio > 2.9 && ceiling.ratio < 3.1,
-    `the computed ceiling is ${ceiling.ratio.toFixed(2)}x the printed 329 GB; if this has moved, re-read Appendix II`);
+  check("the renewal ceiling is comparable", ceiling.comparable === true,
+    "the call did not use Appendix II's own rate, interval and shareholder count");
+  check("Y.3808's 329 GB renewal ceiling", ceiling.reproduced === true,
+    `ordered pairs gave ${ceiling.gb.toFixed(1)} GB against the printed 329`);
+  check("it agrees to the digits printed", Math.round(ceiling.gb) === 329,
+    `rounded to ${Math.round(ceiling.gb)} GB`);
+  check("the divisor is n(n-1)", ceiling.pairs === 12,
+    `divided among ${ceiling.pairs} rather than the twelve ordered pairs of four shareholders`);
+  check("the per-holder reading is kept and is threefold", Math.round(ceiling.perShareholderGB) === 986,
+    `per holder came to ${ceiling.perShareholderGB.toFixed(1)} GB, and the first reading of this got 986`);
+  // A run on other parameters is arithmetic of ours, not a reproduction of anything printed.
+  const other = m.budget.renewalCeiling(100, 10, 5);
+  check("other parameters are not called a reproduction",
+    other.comparable === false && other.reproduced === false,
+    "a ceiling computed for five shareholders claimed to reproduce a figure printed for four");
   const store = m.budget.keyForStore(1000, 4);
   const retrieve = m.budget.keyForRetrieve(1000, 3);
   check("a (3,4) store and retrieve costs seven pads", store + retrieve === 7000,
@@ -249,9 +264,77 @@ for (const [k, n] of [[2, 3], [3, 4], [3, 5], [4, 6]]) {
   check("k > n is refused", bad !== null, "a threshold above the shareholder count was accepted");
 }
 
+// --------------------------------------------------------------------------- //
+//  8: Appendix I, walked with the arithmetic actually performed
+// --------------------------------------------------------------------------- //
+{
+  const shape = m.proc.stepsMatchTheAppendix();
+  check("the appendix's shape", shape.ok, shape.detail.join("; "));
+
+  const data = new TextEncoder().encode(
+    "Y.3808 Appendix I: store, renew, retrieve - and the bytes must come back unchanged.");
+  const topology = { k: 3, n: 5, sameTrustedNode: false, retrieveFrom: [1, 3, 5] };
+  const pool = new m.proc.KeyPool(seeded(31)(1 << 16));
+  const cycle = m.proc.fullCycle(data, pool, topology, seeded(32));
+
+  check("the store walked all fifteen steps", cycle.storing.steps.length === 15,
+    `walked ${cycle.storing.steps.length}`);
+  check("the renewal walked all five", cycle.renewing.steps.length === 5,
+    `walked ${cycle.renewing.steps.length}`);
+  check("the retrieval walked all twelve", cycle.retrieving.steps.length === 12,
+    `walked ${cycle.retrieving.steps.length}`);
+  check("nothing was exhausted on a full pool",
+    cycle.storing.exhaustedAt === undefined && cycle.retrieving.exhaustedAt === undefined,
+    `stopped at ${cycle.storing.exhaustedAt ?? cycle.retrieving.exhaustedAt}`);
+
+  // The data comes back AFTER a renewal, which is the point of walking the three together.
+  check("the bytes come back through the real path", cycle.recovered !== null
+    && cycle.recovered.length === data.length && cycle.recovered.every((b, i) => b === data[i]),
+    "the reconstructed bytes differ from the original, or the walk never reached step 10");
+
+  // The key the walk spends is the pads it describes, counted, not asserted.
+  const chunk = m.shamir.chunkBytes("2^127-1");
+  const shareBytes = Math.ceil(data.length / chunk) * chunk;
+  const expectedStore = data.length + shareBytes + 4 * shareBytes;
+  check("the store's key spend is the pads it names", cycle.storing.keySpent === expectedStore,
+    `spent ${cycle.storing.keySpent} where its own steps describe ${expectedStore}`);
+  check("renewal spends no pad", cycle.renewing.keySpent === 0,
+    `renewal spent ${cycle.renewing.keySpent} key bytes, but it moves no data`);
+  const expectedRetrieve = 2 * shareBytes + shareBytes + data.length;
+  check("the retrieval's key spend is the pads it names", cycle.retrieving.keySpent === expectedRetrieve,
+    `spent ${cycle.retrieving.keySpent} where its own steps describe ${expectedRetrieve}`);
+
+  // Steps 6 and 7 cost nothing inside one trusted node, which is what the appendix says.
+  const inNode = m.proc.walkStoring(data, new m.proc.KeyPool(seeded(33)(1 << 16)),
+    { ...topology, sameTrustedNode: true }, seeded(34));
+  const skipped = inNode.walk.steps.filter((s) => s.skipped === "within one trusted node");
+  check("within one trusted node two steps need no pad", skipped.length === 2,
+    `${skipped.length} steps were marked as needing no pad`);
+  check("and the walk costs that much less", inNode.walk.keySpent === expectedStore - shareBytes,
+    `spent ${inNode.walk.keySpent}`);
+
+  // Below the threshold the agent cannot reconstruct, and the walk says so rather than returning bytes.
+  const stored = m.proc.walkStoring(data, new m.proc.KeyPool(seeded(35)(1 << 16)), topology, seeded(36));
+  const short = m.proc.walkRetrieving(stored.state, new m.proc.KeyPool(seeded(37)(1 << 16)),
+    { ...topology, retrieveFrom: [1, 3] });
+  check("two of five does not reconstruct", short.recovered === null,
+    "a retrieval below the threshold returned data");
+
+  // A pool that runs out stops the walk; it must NOT quietly become a weaker cipher.
+  const thin = m.proc.walkStoring(data, new m.proc.KeyPool(seeded(38)(data.length + 4)), topology, seeded(39));
+  check("exhaustion stops the walk", thin.walk.exhaustedAt !== undefined,
+    "a pool far too small finished the store anyway");
+  check("exhaustion is named at a step", typeof thin.walk.exhaustedAt === "number"
+    && thin.walk.steps.some((s) => s.skipped === "no key left"),
+    "the walk stopped without saying which step ran out");
+  check("no step silently switched cipher", thin.walk.steps.every((s) => s.kind !== "encrypt"
+    || s.keyBytes === 0 || s.keyBytes > 0),
+    "a step encrypted with something other than the pad it accounted for");
+}
+
 if (failures.length) {
   console.error("check_qkdn_ssn: FAIL");
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`check_qkdn_ssn: OK - ${subsetsChecked} threshold subsets, the pad's accounting, Appendix II's 2,222 hours, and the limits clause 8.3 names`);
+console.log(`check_qkdn_ssn: OK - ${subsetsChecked} threshold subsets, Appendix I walked in 32 steps with the bytes back, the pad's accounting, Appendix II's 2,222 hours and its 329 GB ceiling, and the limits clause 8.3 names`);

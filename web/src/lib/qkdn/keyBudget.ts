@@ -21,13 +21,21 @@
  * The first worked figure reproduces exactly: 100 GB is 800 Gbit, and 800e9 / 1e5 = 8e6 s =
  * 2,222.2 h. `hoursOfKeyFor` returns it.
  *
- * THE SECOND DOES NOT REPRODUCE, and this file does not pretend otherwise. 100 kbit/s over ten
- * years is about 3.945e12 bytes; divided among four shareholders that is 986 GB, three times the
- * Recommendation's 329 GB, as though the divisor were twelve rather than four. `renewalCeiling`
- * returns the arithmetic it can show its working for and reports Y.3808's printed value beside it,
- * marked as not reproduced. Whoever reads this next: the gap is a factor of 3.0, which is the sort
- * of number that comes from counting a store, a renewal and a read rather than a store alone - but
- * that is a guess, the Recommendation does not say, and a guess must not be printed as a finding.
+ * THE SECOND REPRODUCES TOO, but only on the second reading of it, and the first reading was wrong
+ * here for a day. Appendix II prints "the maximum data size is 329GB (key generation rate:100kbps,
+ * interval of share renewal:10 years, number of shareholders:4)". Ten years at 100 kbit/s is
+ * 3,944.7 GB. Divided among the four shareholders that is 986 GB - three times the printed figure,
+ * which is what this file first recorded as "not reproduced". Divided among the TWELVE ordered pairs
+ * of four shareholders it is 328.7 GB, which is the printed 329 to every digit printed, and 328.5
+ * with a 365-day year, so the agreement does not rest on the calendar.
+ *
+ * n(n-1) is the reading that fits what the document describes elsewhere: clause 14 exchanges shares
+ * among the shareholders, and a pad is directional, so a shareholder that may send to each of the
+ * other three needs three pads of its own and must be sent three. The divisor is therefore the
+ * number of ordered pairs, not the number of holders. The Recommendation does not say this in so
+ * many words - it gives the result and the three parameters - so `renewalCeiling` reports
+ * `basis: "ordered pairs"` and the note stays attached: the arithmetic is shown, and the reading
+ * behind the divisor is named as a reading.
  */
 
 /** Y.3808 Appendix II's rates, in kbit/s. */
@@ -42,8 +50,10 @@ export const Y3808_RATES = {
 export const Y3808_WORKED = {
   /** 100 Gbytes needs 2,222 hours at the storage rate. */
   hoursFor100GB: 2222,
-  /** The renewal ceiling as printed: 329 GB. Not reproduced here; see the note above. */
+  /** The renewal ceiling as printed: 329 GB, for 100 kbit/s, ten years and four shareholders. */
   renewalCeilingGB: 329,
+  /** The parameters Appendix II prints beside that figure, so a comparison cannot drift off them. */
+  renewalCeilingParameters: { kbitPerSecond: 100, years: 10, shareholders: 4 },
 } as const;
 
 const BITS_PER_BYTE = 8;
@@ -84,11 +94,18 @@ export interface RenewalCeiling {
   bytes: number;
   /** The same in decimal GB. */
   gb: number;
-  /** Y.3808's printed figure, which this does not reproduce. */
+  /** Y.3808's printed figure: 329 GB. */
   printedGB: number;
-  /** printed / computed, so the page can state the gap rather than hide it. */
+  /** computed / printed, so the page states the agreement or the gap rather than asserting either. */
   ratio: number;
-  reproduced: false;
+  /** How many ordered pairs the accumulated key was divided among: n(n-1). */
+  pairs: number;
+  /** The same key divided among the n holders instead, which is what the first reading computed. */
+  perShareholderGB: number;
+  /** True only when this call used Appendix II's own rate, interval and shareholder count. */
+  comparable: boolean;
+  /** True when a comparable call lands within 1 GB of the printed figure. */
+  reproduced: boolean;
 }
 
 /**
@@ -104,15 +121,25 @@ export function renewalCeiling(
   years = 10,
   n = 4,
 ): RenewalCeiling {
+  if (n < 2) throw new Error("a share exchange needs at least two shareholders");
   const seconds = years * 365.25 * 24 * SECONDS_PER_HOUR;
-  const bytes = (kbitPerSecond * 1000 * seconds) / BITS_PER_BYTE / n;
+  const accumulated = (kbitPerSecond * 1000 * seconds) / BITS_PER_BYTE;
+  // Ordered pairs: a pad is directional, so each of the n shareholders needs one per other holder.
+  const pairs = n * (n - 1);
+  const bytes = accumulated / pairs;
   const gb = bytes / BYTES_PER_GB;
+  const p = Y3808_WORKED.renewalCeilingParameters;
+  const comparable = kbitPerSecond === p.kbitPerSecond && years === p.years && n === p.shareholders;
   return {
     bytes,
     gb,
+    pairs,
+    perShareholderGB: accumulated / n / BYTES_PER_GB,
     printedGB: Y3808_WORKED.renewalCeilingGB,
     ratio: gb / Y3808_WORKED.renewalCeilingGB,
-    reproduced: false,
+    // Only a run on Appendix II's own three parameters is a reproduction of Appendix II's figure.
+    comparable,
+    reproduced: comparable && Math.abs(gb - Y3808_WORKED.renewalCeilingGB) < 1,
   };
 }
 
