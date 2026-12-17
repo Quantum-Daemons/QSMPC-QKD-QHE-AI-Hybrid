@@ -87,3 +87,27 @@ def test_against_dp_accounting_itself_when_it_is_installed() -> None:
         accountant = rdp.RdpAccountant(orders=orders)
         accountant.compose(dp_accounting.ZCDpEvent(row["rho"]))
         assert accountant.get_epsilon(row["delta"]) == pytest.approx(row["dp_accounting"], rel=1e-9)
+
+
+def test_the_epsilon_dp_auditorium_was_run_against() -> None:
+    """`references/dp-auditorium-mechanism-audit-2026-12-18.md` audited one scalar release as a black box.
+
+    DP-Auditorium needs TensorFlow, JAX and google-vizier (2.7 GB) and is not installed here, so that audit is a
+    dated external observation too. What binds it to the code is the epsilon it was run against: if the accounting
+    moved, the figure in the record would no longer be the one the mechanism claims, and the audit would have to be
+    re-read rather than left standing.
+    """
+    audited = dp.epsilon_of(30, 1, 1.0, 5, 1, 1e-6)       # V=30 per party, one release, D2=1, n=5, d=1
+    assert audited == pytest.approx(0.34661359833744165, rel=1e-12), (
+        f"the audit was run against 0.34661359833744165; the accounting now gives {audited!r}"
+    )
+    # The tester was configured with 0.346614126, which differs from the accounting's own figure by 1.5e-6
+    # relative. That is recorded rather than smoothed over, and is immaterial here: the audit's resolution,
+    # measured in the record, is a 3.5-FOLD overclaim, eleven thousand times coarser than this gap.
+    assert abs(0.346614126 - audited) / audited < 2e-6
+    record = RECORD.parent / "dp-auditorium-mechanism-audit-2026-12-18.md"
+    text = record.read_text(encoding="utf-8")
+    assert "0.346614" in text, "the record still names the epsilon audited"
+    # the calibration is the point of the record: a pass from a blind auditor would mean nothing
+    assert "3.5-fold or worse, and nothing finer" in text
+    assert "negative control" in text and "6.2-fold overclaim" in text
