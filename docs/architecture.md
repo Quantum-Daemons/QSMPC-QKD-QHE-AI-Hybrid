@@ -336,7 +336,7 @@ convolution did not run, and labels which it did):
   computed in the browser's QFL stage; round accuracy is genuinely computed. On medical, `clientFedHeart`
   (`web/src/lib/clientFedHeart.ts`) runs FLamby's Fed-Heart-Disease baseline instead, logistic regression on 13
   features across the four hospitals, and `clientQFL` runs there only if the hospitals' file cannot be read. Both
-  aggregate through the same pairwise masks, from seeds each pair of clients agrees by X25519, as in the full deployment
+  aggregate through the same pairwise masks, from seeds each pair of clients agrees by ML-KEM-768 with X25519, as in the full deployment
   ([what that hides](threat-model.md#what-each-step-protects-in-the-browser-and-in-the-full-deployment)).
 - **Real MCP server** (`src/qsh/mcp/server.py`, full deployment only) - an **`MCPServer`** server (MCP Python
   SDK, MIT) exposing the 5 per-industry tools; `pqc/mcp_bridge.secure_agent_call` now **dispatches the

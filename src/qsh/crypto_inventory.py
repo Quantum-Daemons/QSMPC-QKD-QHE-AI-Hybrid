@@ -44,8 +44,10 @@ BOTH = (BROWSER, FULL)
 
 ASSETS: tuple[CryptoAsset, ...] = (
     CryptoAsset("ml-kem-768", "ML-KEM-768", "kem", "ML-KEM", ("keygen", "encapsulate", "decapsulate"),
-                "The post-quantum half of the session key, by default; the MCP channel", "FIPS 203", BOTH,
-                (("web/src/lib/clientCompute.ts", "ml_kem768"), ("src/qsh/pqc/hybrid_kem.py", 'DEFAULT_KEM = "ML-KEM-768"')),
+                "The post-quantum half of the session key, by default; the MCP channel; the post-quantum half "
+                "of the federation's pairwise mask seeds since Round 86, batch 46", "FIPS 203", BOTH,
+                (("web/src/lib/clientCompute.ts", "ml_kem768"), ("src/qsh/pqc/hybrid_kem.py", 'DEFAULT_KEM = "ML-KEM-768"'),
+                 ("web/src/lib/clientQFL.ts", "ml_kem768"), ("src/qsh/ai/federated.py", 'SECAGG_KEM = "ML-KEM-768"')),
                 parameter_set="768", nist_quantum_level=3, oid="2.16.840.1.101.3.4.4.2"),
     CryptoAsset("ml-kem-1024", "ML-KEM-1024", "kem", "ML-KEM", ("keygen", "encapsulate", "decapsulate"),
                 "The post-quantum half of the session key, when selected", "FIPS 203", BOTH,

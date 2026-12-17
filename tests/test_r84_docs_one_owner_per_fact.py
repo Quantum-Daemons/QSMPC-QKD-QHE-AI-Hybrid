@@ -142,7 +142,8 @@ def test_the_threat_model_holds_one_table_of_what_each_step_protects() -> None:
     # constant `sha256(f"pair-{i}-{j}")`, which no longer derives any mask.
     for fact in ("No QKD bit enters it", "RFC 9497's OPRF, mode 0x00, suite ristretto255-SHA512",
                  '"Unconditional input secrecy"', "**No malicious security**", "**Not post-quantum**",
-                 "derives its mask seed from their X25519 shared secret by HKDF-SHA256",
+                 # Round 86, batch 46: the seed is hybrid, so the phrase this pinned moved with it.
+                 "derives its mask seed by HKDF-SHA256 over the X25519 shared secret followed by that ML-KEM one",
                  "the masks hide an update from the aggregator only",
                  "Every CKKS slot the key holder can decode", "`masked_slots`"):
         assert fact in flat, f"the owner table no longer states {fact!r}"

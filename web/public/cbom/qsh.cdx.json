@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.7",
- "serialNumber": "urn:uuid:ee74d103-6dd8-5eec-b88b-ceb1bdf23a06",
+ "serialNumber": "urn:uuid:fef0c0f5-3e02-56b0-a14e-a880e7c2d418",
  "version": 1,
  "metadata": {
   "lifecycles": [
@@ -62,7 +62,7 @@
    "type": "cryptographic-asset",
    "bom-ref": "crypto/ml-kem-768",
    "name": "ML-KEM-768",
-   "description": "The post-quantum half of the session key, by default; the MCP channel",
+   "description": "The post-quantum half of the session key, by default; the MCP channel; the post-quantum half of the federation's pairwise mask seeds since Round 86, batch 46",
    "cryptoProperties": {
     "assetType": "algorithm",
     "algorithmProperties": {
@@ -100,6 +100,12 @@
      },
      {
       "location": "src/qsh/pqc/hybrid_kem.py"
+     },
+     {
+      "location": "web/src/lib/clientQFL.ts"
+     },
+     {
+      "location": "src/qsh/ai/federated.py"
      }
     ]
    }
