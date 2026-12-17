@@ -52,7 +52,8 @@ const input = %(input)s;
 const keys = input.keys.map(fromHex);
 const kps = m.secaggKeyPairs(keys.length, keys);
 const publicKeys = kps.map((kp) => kp.publicKey);
-const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp.privateKey, publicKeys)));
+const kems = m.secaggPairKems(kps);
+const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp, publicKeys, kems)));
 const rounds = Object.fromEntries(input.rounds.map((r) => {
   const { aggregate, maskedShares } = m.secureAggregate(input.updates, input.weights, seeds, r);
   return [r, { aggregate, maskedShares }];
@@ -61,7 +62,14 @@ const rounds = Object.fromEntries(input.rounds.map((r) => {
 const edges = input.edges.map((x) => m.maskedShare(0, [x / 2 ** 20], 1, [null], 0)[0]);
 let refused = null;
 try { m.maskedShare(0, [3000], 1, [null, null, null, null], 0); } catch (e) { refused = String(e.message); }
-console.log(JSON.stringify({ rounds, edges, refused }));
+const hex = (u) => Buffer.from(u).toString("hex");
+const kem = {
+  publicKeys: kps.map((kp) => hex(kp.kemPublicKey)),
+  secretKeys: kps.map((kp) => hex(kp.kemSecretKey)),
+  ciphertexts: Object.fromEntries(kems.flatMap((row, i) =>
+    row.map((e, j) => (e ? [`${i},${j}`, hex(e.ciphertext)] : null)).filter(Boolean))),
+};
+console.log(JSON.stringify({ rounds, edges, refused, kem }));
 """
 
 
@@ -95,7 +103,16 @@ def browser(tmp_path_factory) -> dict:
 def test_python_shares_are_the_browsers_to_the_bit(browser) -> None:
     from qsh.ai import federated as fed
 
-    agg = fed.SecureAggregator(_r84.K, private_keys=_r84.FIXED)
+    # The browser's own ML-KEM key pairs and ciphertexts, so both tiers hold the same pair seeds:
+    # the X25519 keys alone stopped determining a seed in batch 46.
+    kem = browser["kem"]
+    agg = fed.SecureAggregator(
+        _r84.K, private_keys=_r84.FIXED,
+        kem_keys=[(bytes.fromhex(ek), bytes.fromhex(dk))
+                  for ek, dk in zip(kem["publicKeys"], kem["secretKeys"], strict=True)],
+        pair_ciphertexts={(i, j): bytes.fromhex(ct)
+                          for key, ct in kem["ciphertexts"].items()
+                          for i, j in [tuple(int(x) for x in key.split(","))]})
     for rnd in _r84.ROUNDS:
         b = browser["rounds"][str(rnd)]
         shares = [agg.mask_update(c, np.array(_r84.UPDATES[c]) * _r84.WEIGHTS[c], round_index=rnd)

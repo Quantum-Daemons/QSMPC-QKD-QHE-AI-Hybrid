@@ -19,7 +19,8 @@
  */
 import { composedEpsilon, cryptoRandBelow, discreteGaussian, epsilonOf, type RandBelow, rhoOf, seededRandBelow,
          varianceFor } from "./clientDp";
-import { maskIntegers, secaggClientSeeds, secaggKeyPairs, secureAggregate, sumMaskedIntegers } from "./clientQFL";
+import { maskIntegers, secaggClientSeeds, secaggKeyPairs, secaggPairKems, secureAggregate,
+  sumMaskedIntegers } from "./clientQFL";
 import { rng } from "./quantumSim";
 
 export const FED_HEART = { lr: 1e-3, beta1: 0.9, beta2: 0.999, eps: 1e-8, batch: 4, epochs: 50, rounds: 15, localSteps: 100 };
@@ -176,7 +177,8 @@ export async function fedHeart(sites: HeartSites, seed = 0,
   const tk = performance.now();
   const keyPairs = secaggKeyPairs(K, opts?.privateKeys);
   const publicKeys = keyPairs.map((kp) => kp.publicKey);
-  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+  const kems = secaggPairKems(keyPairs);
+  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
   const keyAgreementMs = performance.now() - tk;
   const sizes = cs.map((c) => c.train.y.length);
   const total = sizes.reduce((a, b) => a + b, 0);
@@ -299,7 +301,8 @@ export async function fedHeartDp(sites: HeartSites, seed = 0,
     // Fresh pairwise seeds for each setting: masks reused across two messages would let the aggregator subtract them.
     const keyPairs = secaggKeyPairs(K, opts?.privateKeys);
     const publicKeys = keyPairs.map((kp) => kp.publicKey);
-    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+    const kems = secaggPairKems(keyPairs);
+    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
     const theta = await trainFedHeartDp(sites, seed, V, rb,
       (noisy, r) => sumMaskedIntegers(noisy.map((q, k) => maskIntegers(k, q, pairSeeds[k], r))));
     const federated = tests.map((t) => accuracy(theta, t.X, t.y));

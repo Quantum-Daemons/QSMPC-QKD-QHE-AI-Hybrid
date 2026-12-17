@@ -9,7 +9,8 @@
  * return line. A figure asserting a property of code in another file is unfalsifiable by
  * construction, so the property is asserted here instead, on the function. Since Round 84 the masks
  * are no longer keyed by the PQC session key, which the aggregator holds: each pair of clients agrees
- * its seed by X25519 and HKDF-SHA256 (Bonawitz et al., CCS 2017), and the checks below say so.
+ * its seed by X25519 with ML-KEM-768 and HKDF-SHA256 (the masking of Bonawitz et al., CCS 2017,
+ * with a post-quantum half this project added in Round 86), and the checks below say so.
  *
  * WHY A RING AND NOT A TOLERANCE. Pairwise masks cancel because +m and -m each appear once in the
  * sum. In doubles that cancellation depends on summation order, so it holds only to some epsilon -
@@ -29,6 +30,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash, createPrivateKey, createPublicKey, diffieHellman, hkdfSync } from "node:crypto";
+import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
@@ -63,15 +65,23 @@ const m = await import(`file://${out}`);
 const fixedKeys = (salt) => Array.from({ length: 4 }, (_, c) =>
   Uint8Array.from({ length: 32 }, (_, i) => (i * salt + 3 * c + 1) & 0xff));
 const KEYS = fixedKeys(7);
+// The ML-KEM half, fixed the same way. The per-pair encapsulation randomness is fixed too, so that
+// "everything else held constant" actually holds: a real re-key leaves the OTHER pairs' ciphertexts
+// alone, because those are messages nobody resent, and the locality check below depends on it.
+const fixedKemSeeds = (salt) => Array.from({ length: 4 }, (_, c) =>
+  Uint8Array.from({ length: 64 }, (_, i) => (i * salt + 5 * c + 2) & 0xff));
+const KEM_SEEDS = fixedKemSeeds(13);
+const kemRandomness = ([i, j]) => Uint8Array.from({ length: 32 }, (_, k) => (k * 3 + 17 * i + 29 * j + 1) & 0xff);
 // Two stand-ins for a run's PQC session key, which must not reach the masks.
 const SESSION_A = Uint8Array.from({ length: 32 }, (_, i) => (i * 7 + 3) & 0xff);
 const SESSION_B = Uint8Array.from({ length: 32 }, (_, i) => (i * 11 + 5) & 0xff);
 
 /** The clients' key pairs and each client's seeds with its peers, as `clientQFL` derives them. */
-async function agree(keys) {
-  const kps = m.secaggKeyPairs(keys.length, keys);
+async function agree(keys, kemSeeds = KEM_SEEDS) {
+  const kps = m.secaggKeyPairs(keys.length, keys, kemSeeds);
   const publicKeys = kps.map((kp) => kp.publicKey);
-  const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp.privateKey, publicKeys)));
+  const kems = m.secaggPairKems(kps, kemRandomness);
+  const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp, publicKeys, kems)));
   return { publicKeys, seeds };
 }
 const A = await agree(KEYS);
@@ -109,17 +119,27 @@ function plainAggregate(updates, weights) {
 // The construction recomputed with node's OpenSSL: X25519 from a PKCS#8 private key, HKDF-SHA256 and
 // SHAKE-256 from node:crypto. The labels are written out, not read from the module.
 const enc = new TextEncoder();
-const SALT = enc.encode("qsh/secagg/salt/v1");
-const PAIR = enc.encode("qsh/secagg/pair/v1");
+const SALT = enc.encode("qsh/secagg/salt/v2");
+const PAIR = enc.encode("qsh/secagg/pair/v2");
 const MASK = enc.encode("qsh/secagg/mask/v1");
 const u32be = (n) => { const b = Buffer.alloc(4); b.writeUInt32BE(n); return b; };
 const PKCS8_X25519 = Buffer.from("302e020100300506032b656e04220420", "hex");
 const osslPrivate = (sk) => createPrivateKey({ key: Buffer.concat([PKCS8_X25519, Buffer.from(sk)]), format: "der", type: "pkcs8" });
 const osslPublicRaw = (sk) => Buffer.from(createPublicKey(osslPrivate(sk)).export({ format: "jwk" }).x, "base64url");
 const osslPublic = (raw) => createPublicKey({ key: { kty: "OKP", crv: "X25519", x: Buffer.from(raw).toString("base64url") }, format: "jwk" });
-function osslSeed(keys, i, j) {
+// The ML-KEM half, recomputed here from the same fixed seeds with @noble/post-quantum imported
+// DIRECTLY rather than through the bundle: node:crypto has no ML-KEM, so the library is unavoidable,
+// but clientQFL's plumbing is not in the path. Both sides of a pair hold this same secret.
+function nobleKemSecret(kemSeeds, i, j) {
+  const lo = Math.min(i, j), hi = Math.max(i, j);
+  const theirs = ml_kem768.keygen(kemSeeds[lo]);                   // the lower index is encapsulated to
+  const { cipherText } = ml_kem768.encapsulate(theirs.publicKey, kemRandomness([lo, hi]));
+  return Buffer.from(ml_kem768.decapsulate(cipherText, theirs.secretKey));
+}
+function osslSeed(keys, i, j, kemSeeds = KEM_SEEDS) {
   const shared = diffieHellman({ privateKey: osslPrivate(keys[i]), publicKey: osslPublic(osslPublicRaw(keys[j])) });
-  return Buffer.from(hkdfSync("sha256", shared, SALT, Buffer.concat([PAIR, u32be(i), u32be(j)]), 32));
+  const ikm = Buffer.concat([Buffer.from(shared), nobleKemSecret(kemSeeds, i, j)]);
+  return Buffer.from(hkdfSync("sha256", ikm, SALT, Buffer.concat([PAIR, u32be(i), u32be(j)]), 32));
 }
 function osslMask(seed, round, n) {
   const b = createHash("shake256", { outputLength: 4 * n }).update(Buffer.concat([seed, MASK, u32be(round)])).digest();
@@ -164,7 +184,7 @@ const hex = (u) => Buffer.from(u).toString("hex");
 }
 
 // --------------------------------------------------------------------------------------------- //
-//  3. Each pair's mask is the expansion of THAT PAIR's X25519 secret, through HKDF
+//  3. Each pair's mask is the expansion of THAT PAIR's X25519 AND ML-KEM secrets, through HKDF
 // --------------------------------------------------------------------------------------------- //
 // Recomputed with node's OpenSSL. A mask derived from anything the aggregator holds - the session
 // key, a constant, the public keys - would satisfy sections 1 and 2 perfectly and fail here.
@@ -176,8 +196,8 @@ const hex = (u) => Buffer.from(u).toString("hex");
     check(`pair-seed-${i}${j}-agreed-by-both`, sameBytes(A.seeds[i][j], A.seeds[j][i]),
       `clients ${i} and ${j} derived different seeds, so their masks cannot cancel`);
     check(`pair-seed-${i}${j}-is-hkdf-of-x25519`, sameBytes(A.seeds[i][j], want),
-      `seed ${hex(A.seeds[i][j])} is not HKDF-SHA256(X25519(sk_${i}, pk_${j}), "qsh/secagg/salt/v1", ` +
-      `"qsh/secagg/pair/v1"||${i}||${j}) = ${hex(want)}`);
+      `seed ${hex(A.seeds[i][j])} is not HKDF-SHA256(X25519(sk_${i}, pk_${j}) || ML-KEM(${i}, ${j}), "qsh/secagg/salt/v2", ` +
+      `"qsh/secagg/pair/v2"||${i}||${j}) = ${hex(want)}`);
     for (const r of [0, 1, 5]) {
       check(`mask-${i}${j}-r${r}-is-shake-of-the-seed`, sameBytes(m.secaggMaskWords(A.seeds[i][j], r, P), osslMask(want, r, P)),
         `the round-${r} mask of pair (${i}, ${j}) is not SHAKE-256(seed || "qsh/secagg/mask/v1" || ${r})`);
@@ -207,7 +227,8 @@ const hex = (u) => Buffer.from(u).toString("hex");
 // option is passed and must be ignored: nothing in the derivation reads it.
 async function aggregatorView(keys, extra) {
   const seen = [];
-  await m.clientQFL(0, { clients: keys.length, rounds: 2, privateKeys: keys, ...extra,
+  await m.clientQFL(0, { clients: keys.length, rounds: 2, privateKeys: keys,
+    kemSeeds: KEM_SEEDS, kemRandomness, ...extra,
     onAggregatorInput: (r, v) => seen.push({ r, publicKeys: v.publicKeys.map(hex), shares: v.maskedShares }) });
   return seen;
 }
@@ -229,7 +250,9 @@ async function aggregatorView(keys, extra) {
 {
   const C = 2;
   const keysB = KEYS.map((k, c) => (c === C ? Uint8Array.from(k, (x) => x ^ 0x5a) : k));
-  const B = await agree(keysB);
+  // A full re-key: both halves of client C's keys, the others untouched.
+  const kemSeedsB = KEM_SEEDS.map((s, c) => (c === C ? Uint8Array.from(s, (x) => x ^ 0x5a) : s));
+  const B = await agree(keysB, kemSeedsB);
   for (let i = 0; i < K; i++) for (let j = i + 1; j < K; j++) {
     const inPair = i === C || j === C;
     const moved = !sameBytes(A.seeds[i][j], B.seeds[i][j]);
@@ -378,6 +401,7 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("check:qfl OK - pairwise masks are applied, keyed by each pair's X25519 secret through HKDF, " +
+console.log("check:qfl OK - pairwise masks are applied, keyed by each pair's X25519 AND ML-KEM-768 secrets " +
+  "through HKDF, " +
             "untouched by the session key, fresh per round, and cancel to a bit-identical weighted mean; " +
             "a dropped, repeated or unknown client's share is refused, not summed; there is no plaintext path");

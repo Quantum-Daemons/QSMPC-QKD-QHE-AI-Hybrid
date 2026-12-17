@@ -90,11 +90,12 @@ def partition(X: np.ndarray, y: np.ndarray, n_clients: int, *, iid: bool = True,
 #  Pairwise key agreement and masks (Bonawitz et al., CCS 2017)
 # --------------------------------------------------------------------------- #
 #: The fixed HKDF salt of the pair-seed derivation (18 ASCII bytes), as ``SECAGG_SALT`` in
-#: ``web/src/lib/clientQFL.ts``.
-SECAGG_SALT = b"qsh/secagg/salt/v1"
+#: ``web/src/lib/clientQFL.ts``. v2 since Round 86, batch 46: the IKM is the X25519 shared secret
+#: followed by an ML-KEM-768 one, where v1 had the X25519 secret alone.
+SECAGG_SALT = b"qsh/secagg/salt/v2"
 #: The HKDF info is this 18-byte label followed by the pair's indices i < j, each a 4-byte big-endian
-#: unsigned integer: 26 bytes in all.
-SECAGG_PAIR_LABEL = b"qsh/secagg/pair/v1"
+#: unsigned integer: 26 bytes in all. v2 for the same reason as the salt.
+SECAGG_PAIR_LABEL = b"qsh/secagg/pair/v2"
 #: The per-round mask's domain label, between the seed and the round in SHAKE-256's input.
 SECAGG_MASK_LABEL = b"qsh/secagg/mask/v1"
 
@@ -145,17 +146,25 @@ def pair_info(i: int, j: int) -> bytes:
     return SECAGG_PAIR_LABEL + struct.pack(">II", i, j)
 
 
-def pair_seed(own_private_key: X25519PrivateKey, peer_public_key: bytes, i: int, j: int) -> bytes:
+def pair_seed(own_private_key: X25519PrivateKey, peer_public_key: bytes,
+              kem_shared_secret: bytes, i: int, j: int) -> bytes:
     """The 32-byte seed of the pair (i, j) as ONE of its two clients computes it.
 
-    ``HKDF-SHA256(X25519(own, peer), salt=SECAGG_SALT, info=pair_info(i, j), length=32)`` (RFC 7748,
-    RFC 5869). The other client of the pair reaches the same bytes from its own private key; the
-    aggregator, which relays both public keys, cannot. ``exchange`` refuses a low-order peer key
+    ``HKDF-SHA256(X25519(own, peer) + kem_shared_secret, salt=SECAGG_SALT, info=pair_info(i, j),
+    length=32)`` (RFC 7748, RFC 5869, FIPS 203). Both halves in a fixed order as one 64-byte IKM:
+    the seed is confidential as long as EITHER X25519 or ML-KEM holds, which is the point of the
+    hybrid and the way the session key is already built.
+
+    The other client of the pair reaches the same bytes from its own keys; the aggregator, which
+    relays both public keys and the ciphertext, cannot. ``exchange`` refuses a low-order peer key
     whose shared secret would be all zeros (RFC 7748 section 6.1).
     """
+    if len(kem_shared_secret) != 32:
+        raise ValueError(f"an ML-KEM-768 shared secret is 32 bytes, got {len(kem_shared_secret)}")
     info = pair_info(i, j)
     shared = own_private_key.exchange(X25519PublicKey.from_public_bytes(bytes(peer_public_key)))
-    return HKDF(algorithm=hashes.SHA256(), length=32, salt=SECAGG_SALT, info=info).derive(shared)
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=SECAGG_SALT,
+                info=info).derive(shared + bytes(kem_shared_secret))
 
 
 def pair_mask_words(seed: bytes, round_index: int, n: int) -> np.ndarray:
@@ -169,6 +178,34 @@ def pair_mask_words(seed: bytes, round_index: int, n: int) -> np.ndarray:
         raise ValueError(f"round {round_index} is not a uint32")
     raw = hashlib.shake_256(seed + SECAGG_MASK_LABEL + struct.pack(">I", int(round_index))).digest(4 * n)
     return np.frombuffer(raw, dtype="<u4")
+
+
+#: The ML-KEM parameter set of the pairwise key agreement, as ``ml_kem768`` in ``clientQFL.ts``.
+SECAGG_KEM = "ML-KEM-768"
+
+
+def _kem() -> object:
+    """liboqs's ML-KEM, imported late so a caller that never aggregates need not have it.
+
+    ``oqs`` is in requirements-core.txt, but importing it loads the liboqs shared library, which
+    this module should not require of, say, a training script that only touches the models above.
+    """
+    import oqs
+
+    return oqs
+
+
+def _decapsulate(decapsulation_key: bytes, ciphertext: bytes) -> bytes:
+    """The 32-byte shared secret of a ciphertext, as the receiving client recovers it.
+
+    Deterministic, which is why the twin tests compare this path rather than encapsulation: FIPS 203
+    section 7.3 also makes it total -- a damaged ciphertext yields a different secret, not an error.
+    ``tests/test_r86_mlkem_cross_implementation.py`` holds liboqs and the browser's
+    @noble/post-quantum to the same answer here, including on that rejection branch.
+    """
+    oqs = _kem()
+    with oqs.KeyEncapsulation(SECAGG_KEM, secret_key=bytes(decapsulation_key)) as kem:
+        return bytes(kem.decap_secret(bytes(ciphertext)))
 
 
 @dataclass
@@ -187,8 +224,21 @@ class SecureAggregator:
 
     n_clients: int
     private_keys: Sequence[bytes] | None = field(default=None, repr=False)
+    #: Optional fixed ML-KEM-768 key pairs as ``(encapsulation_key, decapsulation_key)``, for a
+    #: reproduction. liboqs exposes no seeded keygen, so a run is reproduced by fixing these bytes
+    #: rather than a seed, the way ``tests/test_r86_mlkem_cross_implementation.py`` fixes them.
+    kem_keys: Sequence[tuple[bytes, bytes]] | None = field(default=None, repr=False)
+    #: Optional fixed per-pair ciphertexts, ``{(i, j): ciphertext}`` with i < j, for a reproduction.
+    #: Encapsulation is randomised, so a caller that wants the browser's exact seeds passes the
+    #: browser's ciphertexts; the secret is then reached by decapsulating, which is deterministic.
+    pair_ciphertexts: dict[tuple[int, int], bytes] | None = field(default=None, repr=False)
     #: The clients' X25519 public keys for this run (32 bytes each): what the aggregator relays.
     public_keys: list[bytes] = field(init=False, default_factory=list)
+    #: The clients' ML-KEM-768 encapsulation keys for this run (1184 bytes each), also relayed.
+    kem_public_keys: list[bytes] = field(init=False, default_factory=list)
+    #: The ciphertext of each pair i < j, which client j produced for client i and the aggregator
+    #: relays. ML-KEM is not a non-interactive key exchange, so this message has no X25519 analogue.
+    kem_ciphertexts: dict[tuple[int, int], bytes] = field(init=False, default_factory=dict)
     #: Measured wall time of the key agreement (every key pair and every client's seeds), in ms.
     key_agreement_ms: float = field(init=False, default=0.0)
     _seeds: list[dict[int, bytes]] = field(init=False, default_factory=list, repr=False)
@@ -203,14 +253,70 @@ class SecureAggregator:
                 raise ValueError(f"{len(self.private_keys)} private keys for {n} clients")
             own = [X25519PrivateKey.from_private_bytes(bytes(k)) for k in self.private_keys]
         self.public_keys = [k.public_key().public_bytes_raw() for k in own]
-        # Client c's seeds, each from c's OWN private key and the peer's relayed public key. Both
-        # members of a pair compute the pair's seed independently, as they would on two hosts.
-        self._seeds = [{j: pair_seed(own[c], self.public_keys[j], min(c, j), max(c, j))
-                        for j in range(n) if j != c} for c in range(n)]
-        # Each client needs its private key only to derive its seeds; drop the references here.
+        kem_pairs = self._kem_keypairs(n)
+        self.kem_public_keys = [ek for ek, _ in kem_pairs]
+        # One ML-KEM ciphertext per pair i < j: client j encapsulates to client i's encapsulation
+        # key. Which side encapsulates is arbitrary, but it is fixed, because both have to agree.
+        secrets: dict[tuple[int, int], bytes] = {}
+        for i in range(n):
+            for j in range(i + 1, n):
+                self.kem_ciphertexts[(i, j)], secrets[(i, j)] = self._encapsulate(i, j, kem_pairs[i][0])
+        # Client c's seeds, each from c's OWN keys and what the aggregator relayed. For a peer j > c
+        # the client is the lower index and DECAPSULATES the pair's ciphertext with its own key, the
+        # path a real party takes; for j < c it encapsulated and already holds the secret, which it
+        # cannot recompute because encapsulation is randomised. Both members of a pair reach the
+        # same seed independently, as they would on two hosts.
+        self._seeds = []
+        for c in range(n):
+            row: dict[int, bytes] = {}
+            for j in range(n):
+                if j == c:
+                    continue
+                i_lo, j_hi = min(c, j), max(c, j)
+                if c == i_lo:
+                    shared = _decapsulate(kem_pairs[c][1], self.kem_ciphertexts[(i_lo, j_hi)])
+                else:
+                    shared = secrets[(i_lo, j_hi)]
+                row[j] = pair_seed(own[c], self.public_keys[j], shared, i_lo, j_hi)
+            self._seeds.append(row)
+        # Each client needs its private keys only to derive its seeds; drop the references here.
         self.private_keys = None
-        del own
+        self.kem_keys = None
+        self.pair_ciphertexts = None
+        del own, kem_pairs, secrets
         self.key_agreement_ms = (time.perf_counter() - t0) * 1000.0
+
+    def _kem_keypairs(self, n: int) -> list[tuple[bytes, bytes]]:
+        """Every client's ML-KEM-768 key pair: the fixed ones if a reproduction passed them, else fresh."""
+        if self.kem_keys is not None:
+            if len(self.kem_keys) != n:
+                raise ValueError(f"{len(self.kem_keys)} ML-KEM key pairs for {n} clients")
+            return [(bytes(ek), bytes(dk)) for ek, dk in self.kem_keys]
+        oqs = _kem()
+        pairs = []
+        for _ in range(n):
+            with oqs.KeyEncapsulation(SECAGG_KEM) as kem:
+                pairs.append((bytes(kem.generate_keypair()), bytes(kem.export_secret_key())))
+        return pairs
+
+    def _encapsulate(self, i: int, j: int, peer_encapsulation_key: bytes) -> tuple[bytes, bytes]:
+        """Client j's ciphertext for client i, and the secret it holds.
+
+        A reproduction that passed ``pair_ciphertexts`` gets its own ciphertext back, with the secret
+        recovered from it by the client that can: encapsulation is randomised and cannot be replayed,
+        decapsulation is deterministic and can.
+        """
+        if self.pair_ciphertexts is not None:
+            try:
+                ciphertext = bytes(self.pair_ciphertexts[(i, j)])
+            except KeyError:
+                raise ValueError(f"no fixed ciphertext for the pair ({i}, {j})") from None
+            assert self.kem_keys is not None, "fixed ciphertexts need the matching fixed ML-KEM keys"
+            return ciphertext, _decapsulate(self.kem_keys[i][1], ciphertext)
+        oqs = _kem()
+        with oqs.KeyEncapsulation(SECAGG_KEM) as kem:
+            ciphertext, shared = kem.encap_secret(bytes(peer_encapsulation_key))
+        return bytes(ciphertext), bytes(shared)
 
     def mask_update(self, client: int, update: np.ndarray, round_index: int = 0) -> np.ndarray:
         """Mask one client's update for `round_index`, with that client's own seeds.

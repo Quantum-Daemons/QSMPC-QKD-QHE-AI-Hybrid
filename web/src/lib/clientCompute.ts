@@ -25,7 +25,7 @@ import type { OcclusionMap } from "./cnnSaliency";
 import type { HybridCnnResult } from "./clientHybridCnn";
 import type { QcnnCkksResult } from "./clientQcnnCkks";
 import { clientTrainScoreIDS } from "./clientIDS";
-import { clientQFL, secaggClientSeeds, secaggKeyPairs, secureAggregate } from "./clientQFL";
+import { clientQFL, secaggClientSeeds, secaggKeyPairs, secaggPairKems, secureAggregate } from "./clientQFL";
 import { secureArgmax, warmMPC } from "./clientMPC";
 import { randomBelow } from "./csprng";
 import { optimizeQKD } from "./clientOptiQKD";
@@ -2152,7 +2152,8 @@ export function runClientPipeline(
     const t0 = performance.now();
     const keyPairs = secaggKeyPairs(2);
     const publicKeys = keyPairs.map((kp) => kp.publicKey);
-    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+    const kems = secaggPairKems(keyPairs);
+    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
     const { aggregate, maskedShares } = secureAggregate(fed.lastLocal.map(flat), fed.weights, pairSeeds, 0);
     const replayMs = performance.now() - t0;
     const want = flat(fed.global);

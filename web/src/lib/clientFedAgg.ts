@@ -28,7 +28,8 @@
 import sealWasmUrl from "/node_modules/node-seal/dist/seal_throws.wasm?url";
 import { cryptoRandBelow, epsilonOf, rhoOf, varianceFor } from "./clientDp";
 import { accuracy, FED_HEART, FED_HEART_DP, type HeartSites, initTheta, trainFedHeartDp, trainSgdSteps } from "./clientFedHeart";
-import { maskIntegers, QFL_FIXED_POINT, qflQuantise, secaggClientSeeds, secaggKeyPairs, secureAggregate,
+import { maskIntegers, QFL_FIXED_POINT, qflQuantise, secaggClientSeeds, secaggKeyPairs, secaggPairKems,
+  secureAggregate,
          sumMaskedIntegers } from "./clientQFL";
 import { rng } from "./quantumSim";
 
@@ -245,8 +246,9 @@ async function dpUnderThresholdBgv(sites: HeartSites, seed: number, api: FedThre
   const V = varianceFor(DP_ROW_EPSILON, rounds, sensitivity, K, dim, delta);
   const tk = performance.now();
   const keyPairs = secaggKeyPairs(K);
-  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey,
-    keyPairs.map((p) => p.publicKey))));
+  const kems = secaggPairKems(keyPairs);
+  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp,
+    keyPairs.map((p) => p.publicKey), kems)));
   const o = api.open("bgv-128", K, crs);
   if (o.error || o.id == null) throw new Error(`qsh-fedthresh: ${o.error ?? "no session"}`);
   const id = o.id;
@@ -306,8 +308,9 @@ export async function runAggregationComparison(
     if (kind === "masks") {
       const tk = performance.now();
       const keyPairs = secaggKeyPairs(K);
-      const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey,
-        keyPairs.map((p) => p.publicKey))));
+      const kems = secaggPairKems(keyPairs);
+      const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp,
+        keyPairs.map((p) => p.publicKey), kems)));
       keySetupMs = performance.now() - tk;
       agg = (updates, weights, r) => secureAggregate(updates, weights, pairSeeds, r).aggregate;
       bytes = () => sites.feature_names.length * 4 + 4;   // one 32-bit word per coordinate, the bias included

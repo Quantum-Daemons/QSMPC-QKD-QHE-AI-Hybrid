@@ -126,7 +126,7 @@ const wasm = resolve(WEB, "node_modules/node-seal/dist/seal_throws.wasm");
 await build({
   stdin: { contents: `export { niddFederated } from ${JSON.stringify(resolve(WEB, "src/lib/realData"))};
 export { encryptedHeldOutAgreement } from ${JSON.stringify(resolve(WEB, "src/lib/clientFHE"))};
-export { secaggClientSeeds, secaggKeyPairs, secureAggregate } from ${JSON.stringify(resolve(WEB, "src/lib/clientQFL"))};`,
+export { secaggClientSeeds, secaggKeyPairs, secaggPairKems, secureAggregate } from ${JSON.stringify(resolve(WEB, "src/lib/clientQFL"))};`,
            resolveDir: WEB, loader: "ts" },
   bundle: true, format: "esm", platform: "node", outfile: OUT, logLevel: "error",
   plugins: [{ name: "wasm-url", setup(b) {
@@ -146,7 +146,8 @@ if (!fed) { console.log(JSON.stringify(null)); process.exit(0); }
 const flat = (x) => [...x.W.flat(), ...x.b];
 const kp = m.secaggKeyPairs(2);
 const pks = kp.map((k) => k.publicKey);
-const seeds = await Promise.all(kp.map((k, c) => m.secaggClientSeeds(c, k.privateKey, pks)));
+const kems = m.secaggPairKems(kp);
+const seeds = await Promise.all(kp.map((k, c) => m.secaggClientSeeds(c, k, pks, kems)));
 const { aggregate } = m.secureAggregate(fed.lastLocal.map(flat), fed.weights, seeds, 0);
 const want = flat(fed.global);
 const bitExact = aggregate.filter((v, i) => v === want[i]).length;

@@ -69,13 +69,22 @@ REPO = Path(__file__).resolve().parents[1]
 WEB = REPO / "web"
 ESBUILD = WEB / "node_modules" / ".bin" / "esbuild"
 
-SALT = b"qsh/secagg/salt/v1"
-PAIR_LABEL = b"qsh/secagg/pair/v1"
+SALT = b"qsh/secagg/salt/v2"
+PAIR_LABEL = b"qsh/secagg/pair/v2"
 MASK_LABEL = b"qsh/secagg/mask/v1"
 
 #: Four fixed, obviously public X25519 private keys: this file asserts the construction, not key secrecy.
 K = 4
 FIXED = [hashlib.sha256(b"qsh/secagg/test-key/%d" % c).digest() for c in range(K)]
+#: Four fixed, obviously public 64-byte ML-KEM-768 keygen seeds (FIPS 203's d || z), and a fixed
+#: 32-byte encapsulation randomness per pair. liboqs exposes no seeded keygen, so the key pair BYTES
+#: come from the browser's @noble/post-quantum, which this file does not otherwise take anything
+#: from; what is still computed independently here is the pair seed, from a shared secret this side
+#: recovers with liboqs (a different implementation, held to noble's answer in
+#: tests/test_r86_mlkem_cross_implementation.py) and an HKDF this file runs itself.
+FIXED_KEM_SEEDS = [hashlib.sha512(b"qsh/secagg/test-kem-key/%d" % c).digest() for c in range(4)]
+FIXED_KEM_RANDOMNESS = {(i, j): hashlib.sha256(b"qsh/secagg/test-kem-rand/%d-%d" % (i, j)).digest()
+                        for i in range(4) for j in range(i + 1, 4)}
 #: Two stand-ins for a run's PQC session key.
 SESSION_A = hashlib.sha256(b"qsh/secagg/test-session-key/a").digest()
 SESSION_B = hashlib.sha256(b"qsh/secagg/test-session-key/b").digest()
@@ -112,10 +121,53 @@ def _shared(i: int, j: int) -> bytes:
         X25519PublicKey.from_public_bytes(_public(FIXED[j])))
 
 
-def _seed(i: int, j: int) -> bytes:
+def _browser_kem_secret(i: int, j: int, kem: dict) -> bytes:
+    """The pair's ML-KEM secret from the browser's run, recovered here by decapsulating with liboqs.
+
+    `kem` carries the browser's deterministic key pairs and ciphertexts (see FIXED_KEM_SEEDS). The
+    lower-indexed client is the one that decapsulates, which is the path the code under test takes
+    and the one the two libraries are held to in tests/test_r86_mlkem_cross_implementation.py.
+    """
+    lo, hi = min(i, j), max(i, j)
+    return _federated()._decapsulate(bytes.fromhex(kem["secretKeys"][lo]),
+                                     bytes.fromhex(kem["ciphertexts"][f"{lo},{hi}"]))
+
+
+def _python_kem_material(n: int) -> tuple[list[tuple[bytes, bytes]], dict[tuple[int, int], bytes],
+                                           dict[tuple[int, int], bytes]]:
+    """Fresh ML-KEM-768 key pairs and one ciphertext per pair, all from liboqs.
+
+    The Python-only tests below need the aggregator and this file's independent derivation to agree
+    on the SAME ML-KEM secrets, so both are handed this. Fresh rather than fixed: liboqs exposes no
+    seeded keygen, and these tests assert the construction, not reproducibility across runs (which
+    `test_python_fixed_private_keys_reproduce_a_run` covers by fixing these bytes instead).
+    """
+    import oqs
+
+    pairs: list[tuple[bytes, bytes]] = []
+    for _ in range(n):
+        with oqs.KeyEncapsulation("ML-KEM-768") as kem:
+            pairs.append((bytes(kem.generate_keypair()), bytes(kem.export_secret_key())))
+    ciphertexts: dict[tuple[int, int], bytes] = {}
+    secrets: dict[tuple[int, int], bytes] = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            with oqs.KeyEncapsulation("ML-KEM-768") as kem:
+                ct, ss = kem.encap_secret(pairs[i][0])
+            ciphertexts[(i, j)], secrets[(i, j)] = bytes(ct), bytes(ss)
+    return pairs, ciphertexts, secrets
+
+
+def _browser_kem_secrets(kem: dict) -> dict[tuple[int, int], bytes]:
+    """Every pair's ML-KEM secret from the browser's run, each recovered here with liboqs."""
+    return {(i, j): _browser_kem_secret(i, j, kem) for i in range(K) for j in range(i + 1, K)}
+
+
+def _seed(i: int, j: int, kem_secret: bytes) -> bytes:
+    """The pair seed, computed here: HKDF-SHA256 over the X25519 secret followed by the ML-KEM one."""
     lo, hi = min(i, j), max(i, j)
     return HKDF(algorithm=hashes.SHA256(), length=32, salt=SALT,
-                info=PAIR_LABEL + struct.pack(">II", lo, hi)).derive(_shared(lo, hi))
+                info=PAIR_LABEL + struct.pack(">II", lo, hi)).derive(_shared(lo, hi) + bytes(kem_secret))
 
 
 def _words(seed: bytes, rnd: int, n: int) -> list[int]:
@@ -143,12 +195,12 @@ def _contains_any(blob: bytes, secrets: list[bytes]) -> list[str]:
     return [s.hex()[:16] for s in secrets if s in blob]
 
 
-def _secrets() -> list[bytes]:
-    """Every secret of the fixed run: the private keys, the shared secrets and the pair seeds."""
+def _secrets(kem_secrets: dict[tuple[int, int], bytes]) -> list[bytes]:
+    """Every secret of the run: the private keys, both halves of each pair's secret, and the seeds."""
     out = list(FIXED)
     for i in range(K):
         for j in range(i + 1, K):
-            out += [_shared(i, j), _seed(i, j)]
+            out += [_shared(i, j), kem_secrets[(i, j)], _seed(i, j, kem_secrets[(i, j)])]
     return out
 
 
@@ -180,23 +232,30 @@ def test_python_pair_seed_is_the_hkdf_of_the_x25519_secret() -> None:
     pub = [_public(k) for k in FIXED]
     assert fed.SECAGG_SALT == SALT and fed.SECAGG_PAIR_LABEL == PAIR_LABEL and fed.SECAGG_MASK_LABEL == MASK_LABEL
     assert fed.pair_info(1, 3) == PAIR_LABEL + b"\x00\x00\x00\x01\x00\x00\x00\x03" and len(fed.pair_info(1, 3)) == 26
+    kem_keys, kem_cts, kem_secrets = _python_kem_material(K)
     for i in range(K):
         for j in range(i + 1, K):
-            # Each member of the pair, from its own private key and the other's public key.
-            assert fed.pair_seed(own[i], pub[j], i, j) == _seed(i, j)
-            assert fed.pair_seed(own[j], pub[i], i, j) == _seed(i, j)
-    agg = fed.SecureAggregator(K, private_keys=FIXED)
+            # Each member of the pair, from its own private key, the other's public key and the
+            # pair's ML-KEM secret - which the lower index reaches by decapsulating.
+            secret = kem_secrets[(i, j)]
+            assert fed._decapsulate(kem_keys[i][1], kem_cts[(i, j)]) == secret, (i, j)
+            assert fed.pair_seed(own[i], pub[j], secret, i, j) == _seed(i, j, secret)
+            assert fed.pair_seed(own[j], pub[i], secret, i, j) == _seed(i, j, secret)
+    agg = fed.SecureAggregator(K, private_keys=FIXED, kem_keys=kem_keys, pair_ciphertexts=kem_cts)
     assert agg.public_keys == pub
+    assert agg.kem_public_keys == [ek for ek, _ in kem_keys]
+    assert agg.kem_ciphertexts == kem_cts
     for rnd in ROUNDS:
         for i in range(K):
             for j in range(i + 1, K):
-                assert fed.pair_mask_words(_seed(i, j), rnd, P).tolist() == _words(_seed(i, j), rnd, P)
+                seed = _seed(i, j, kem_secrets[(i, j)])
+                assert fed.pair_mask_words(seed, rnd, P).tolist() == _words(seed, rnd, P)
     # Client c's masked share is its quantised update plus the masks of its pairs, signed by the order,
     # modulo 2^32 (Round 85; the browser's `maskedShare`).
     u = np.array(UPDATES[1])
     expected = [_js_round(v * SCALE) % 2 ** 32 for v in UPDATES[1]]
     for j in (0, 2, 3):
-        words = _words(_seed(1, j), 2, P)
+        words = _words(_seed(1, j, kem_secrets[(min(1, j), max(1, j))]), 2, P)
         expected = [(e + w if 1 < j else e - w) % 2 ** 32 for e, w in zip(expected, words, strict=True)]
     assert agg.mask_update(1, u, round_index=2).tolist() == expected
 
@@ -226,10 +285,24 @@ def test_python_fixed_private_keys_reproduce_a_run() -> None:
     fed = _federated()
     from qsh.data.synthetic import synthetic_transactions
 
-    first = fed.SecureAggregator(K, private_keys=FIXED)
-    second = fed.SecureAggregator(K, private_keys=FIXED)
+    # The SHARES need the ML-KEM material fixed as well as the private keys, because liboqs exposes
+    # no seeded keygen and encapsulation is randomised: since batch 46 the X25519 keys alone no
+    # longer determine a seed. Fixing both reproduces them exactly.
+    kem_keys, kem_cts, _ = _python_kem_material(K)
+    first = fed.SecureAggregator(K, private_keys=FIXED, kem_keys=kem_keys, pair_ciphertexts=kem_cts)
+    second = fed.SecureAggregator(K, private_keys=FIXED, kem_keys=kem_keys, pair_ciphertexts=kem_cts)
     u = np.array(UPDATES[2])
     np.testing.assert_array_equal(first.mask_update(2, u, 5), second.mask_update(2, u, 5))
+    # And with the ML-KEM material left fresh, the shares differ while the AGGREGATE does not: the
+    # masks cancel in the ring whatever they are, which is what the training below relies on.
+    third = fed.SecureAggregator(K, private_keys=FIXED)
+    assert not np.array_equal(first.mask_update(2, u, 5), third.mask_update(2, u, 5)), (
+        "fresh ML-KEM material produced the same masked share"
+    )
+    for agg in (first, third):
+        masked = [agg.mask_update(c, np.array(UPDATES[c]), 5) for c in range(K)]
+        np.testing.assert_allclose(agg.aggregate(masked), np.sum(UPDATES, axis=0),
+                                   rtol=0, atol=1 / SCALE)
     X, y = synthetic_transactions(n=400, seed=0)
     parts = fed.partition(X[:320], y[:320], n_clients=K, iid=True, seed=0)
     runs = [fed.federated_train(parts, kind="mlp", rounds=2, eval_data=(X[320:], y[320:]), seed=0,
@@ -241,11 +314,14 @@ def test_python_fixed_private_keys_reproduce_a_run() -> None:
 
 def test_python_aggregator_inputs_hold_no_private_key() -> None:
     fed = _federated()
-    agg = fed.SecureAggregator(K, private_keys=FIXED)
+    kem_keys, kem_cts, kem_secrets = _python_kem_material(K)
+    agg = fed.SecureAggregator(K, private_keys=FIXED, kem_keys=kem_keys, pair_ciphertexts=kem_cts)
     masked = [agg.mask_update(c, np.array(UPDATES[c]), 3) for c in range(K)]
-    # What reaches the aggregator: the relayed public keys and the masked updates.
-    view = b"".join(agg.public_keys) + b"".join(m.tobytes() for m in masked)
-    assert not _contains_any(view, _secrets())
+    # What reaches the aggregator: the relayed public keys, the ciphertexts and the masked updates.
+    view = (b"".join(agg.public_keys) + b"".join(agg.kem_public_keys)
+            + b"".join(agg.kem_ciphertexts[k] for k in sorted(agg.kem_ciphertexts))
+            + b"".join(m.tobytes() for m in masked))
+    assert not _contains_any(view, _secrets(kem_secrets))
     assert agg.private_keys is None, "the aggregator object kept the clients' private keys"
     assert "private_keys" not in repr(agg)
     # The aggregation step is a function of the masked updates alone: no instance, no key.
@@ -264,9 +340,13 @@ const hex = (u) => Buffer.from(u).toString("hex");
 const fromHex = (h) => Uint8Array.from(Buffer.from(h, "hex"));
 const input = %(input)s;
 const keys = input.keys.map(fromHex);
-const kps = m.secaggKeyPairs(keys.length, keys);
+const kemSeeds = input.kemSeeds.map(fromHex);
+const kemRandomness = Object.fromEntries(Object.entries(input.kemRandomness).map(([k, v]) => [k, fromHex(v)]));
+const kps = m.secaggKeyPairs(keys.length, keys, kemSeeds);
 const publicKeys = kps.map((kp) => kp.publicKey);
-const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp.privateKey, publicKeys)));
+// Fixed encapsulation randomness, so this run's ciphertexts are the ones Python is handed.
+const kems = m.secaggPairKems(kps, ([i, j]) => kemRandomness[`${i},${j}`]);
+const seeds = await Promise.all(kps.map((kp, u) => m.secaggClientSeeds(u, kp, publicKeys, kems)));
 const masks = {};
 for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++)
   masks[`${i},${j}`] = Object.fromEntries(input.rounds.map((r) => [r, m.secaggMaskWords(seeds[i][j], r, input.P)]));
@@ -278,7 +358,9 @@ const rounds = Object.fromEntries(input.rounds.map((r) => {
 const views = [];
 for (const sessionKey of input.sessionKeys.map(fromHex)) {
   const seen = [];
+  // The ML-KEM half fixed too, so these two runs differ in the session key and NOTHING else.
   const q = await m.clientQFL(0, { clients: keys.length, rounds: 3, privateKeys: keys, sessionKey,
+    kemSeeds, kemRandomness: ([i, j]) => kemRandomness[`${i},${j}`],
     onAggregatorInput: (r, v) => seen.push({ r, publicKeys: v.publicKeys.map(hex), maskedShares: v.maskedShares }) });
   views.push({ seen, roundAcc: q.roundAcc, publicKeys: q.publicKeys, keys: Object.keys(q) });
 }
@@ -291,6 +373,14 @@ console.log(JSON.stringify({
   constants: { salt: hex(m.SECAGG_SALT), pair: hex(m.SECAGG_PAIR_LABEL), mask: hex(m.SECAGG_MASK_LABEL),
                info13: hex(m.secaggPairInfo(1, 3)) },
   publicKeys: publicKeys.map(hex),
+  kem: {
+    publicKeys: kps.map((kp) => hex(kp.kemPublicKey)),
+    secretKeys: kps.map((kp) => hex(kp.kemSecretKey)),
+    ciphertexts: Object.fromEntries(Object.entries(kems).flatMap(([i, row]) =>
+      row.map((e, j) => (e ? [`${i},${j}`, hex(e.ciphertext)] : null)).filter(Boolean))),
+    sharedSecrets: Object.fromEntries(Object.entries(kems).flatMap(([i, row]) =>
+      row.map((e, j) => (e ? [`${i},${j}`, hex(e.sharedSecret)] : null)).filter(Boolean))),
+  },
   seeds: seeds.map((row) => row.map((s) => (s ? hex(s) : null))),
   masks, rounds, views, fresh,
 }));
@@ -317,7 +407,9 @@ def browser(tmp_path_factory) -> dict:
     subprocess.run([str(ESBUILD), str(entry), "--bundle", "--format=esm", "--platform=node",
                     f"--outfile={bundle}", "--log-level=error"], cwd=WEB, check=True, capture_output=True)
     payload = {"keys": [k.hex() for k in FIXED], "rounds": list(ROUNDS), "P": P, "updates": UPDATES,
-               "weights": WEIGHTS, "sessionKeys": [SESSION_A.hex(), SESSION_B.hex()]}
+               "weights": WEIGHTS, "sessionKeys": [SESSION_A.hex(), SESSION_B.hex()],
+               "kemSeeds": [s.hex() for s in FIXED_KEM_SEEDS],
+               "kemRandomness": {f"{i},{j}": r.hex() for (i, j), r in FIXED_KEM_RANDOMNESS.items()}}
     runner.write_text(_MODULE_HARNESS % {"bundle": json.dumps(bundle.as_uri()), "input": json.dumps(payload)})
     proc = subprocess.run(["node", str(runner)], capture_output=True, text=True, timeout=300)
     assert proc.returncode == 0, f"the browser module did not run:\n{proc.stderr[-3000:]}"
@@ -334,30 +426,45 @@ def test_both_languages_use_the_same_documented_bytes(browser) -> None:
 def test_both_languages_derive_the_same_public_keys_and_pair_seeds(browser) -> None:
     fed = _federated()
     assert [bytes.fromhex(h) for h in browser["publicKeys"]] == [_public(k) for k in FIXED]
-    py = fed.SecureAggregator(K, private_keys=FIXED)
+    kem = browser["kem"]
+    secrets = _browser_kem_secrets(kem)
+    py = fed.SecureAggregator(
+        K, private_keys=FIXED,
+        kem_keys=[(bytes.fromhex(ek), bytes.fromhex(dk))
+                  for ek, dk in zip(kem["publicKeys"], kem["secretKeys"], strict=True)],
+        pair_ciphertexts={(i, j): bytes.fromhex(kem["ciphertexts"][f"{i},{j}"])
+                          for i in range(K) for j in range(i + 1, K)})
+    # The encapsulating side's secret and the decapsulating side's are the same 32 bytes, which is
+    # the property that lets a pair agree at all. Checked here rather than assumed.
+    for (i, j), secret in secrets.items():
+        assert bytes.fromhex(kem["sharedSecrets"][f"{i},{j}"]) == secret, (i, j)
     for u in range(K):
         for v in range(K):
             got = browser["seeds"][u][v]
             if u == v:
                 assert got is None
                 continue
-            # Client u's own derivation, in the browser, equals the HKDF of the X25519 secret, which
-            # is also what Python's client u holds.
-            assert bytes.fromhex(got) == _seed(u, v) == py._seeds[u][v], (u, v)
+            # Client u's own derivation, in the browser, equals the HKDF over the X25519 secret
+            # and the ML-KEM one, which is also what Python's client u holds.
+            secret = secrets[(min(u, v), max(u, v))]
+            assert bytes.fromhex(got) == _seed(u, v, secret) == py._seeds[u][v], (u, v)
 
 
 def test_both_languages_derive_the_same_round_masks(browser) -> None:
     fed = _federated()
+    secrets = _browser_kem_secrets(browser["kem"])
     for i in range(K):
         for j in range(i + 1, K):
             per_round = browser["masks"][f"{i},{j}"]
             for rnd in ROUNDS:
-                expected = _words(_seed(i, j), rnd, P)
-                assert per_round[str(rnd)] == expected == fed.pair_mask_words(_seed(i, j), rnd, P).tolist()
+                seed = _seed(i, j, secrets[(i, j)])
+                expected = _words(seed, rnd, P)
+                assert per_round[str(rnd)] == expected == fed.pair_mask_words(seed, rnd, P).tolist()
             assert len({tuple(per_round[str(r)]) for r in ROUNDS}) == len(ROUNDS), "a mask repeated across rounds"
 
 
-def test_the_browser_shares_are_the_updates_plus_the_x25519_masks_and_cancel(browser) -> None:
+def test_the_browser_shares_are_the_updates_plus_the_hybrid_masks_and_cancel(browser) -> None:
+    secrets = _browser_kem_secrets(browser["kem"])
     for rnd in ROUNDS:
         out = browser["rounds"][str(rnd)]
         plain = [_plain_share(u) for u in range(K)]
@@ -366,7 +473,7 @@ def test_the_browser_shares_are_the_updates_plus_the_x25519_masks_and_cancel(bro
             for v in range(K):
                 if v == u:
                     continue
-                m = _words(_seed(u, v), rnd, P)
+                m = _words(_seed(u, v, secrets[(min(u, v), max(u, v))]), rnd, P)
                 expected = [(e + w) % 2 ** 32 if v > u else (e - w) % 2 ** 32 for e, w in zip(expected, m)]
             assert out["maskedShares"][u] == expected, (rnd, u)
             assert out["maskedShares"][u] != plain[u], f"client {u}'s share went out unmasked"
@@ -403,7 +510,7 @@ def test_a_session_key_holder_cannot_unmask_a_browser_share(browser) -> None:
 
 
 def test_the_browser_aggregator_input_holds_no_private_key(browser) -> None:
-    secrets = _secrets() + [SESSION_A, SESSION_B]
+    secrets = _secrets(_browser_kem_secrets(browser["kem"])) + [SESSION_A, SESSION_B]
     for view in browser["views"]:
         assert view["seen"]
         blob = b"".join(bytes.fromhex(pk) for pk in view["seen"][0]["publicKeys"])
