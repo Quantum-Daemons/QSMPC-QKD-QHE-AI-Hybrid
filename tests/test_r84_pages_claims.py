@@ -109,6 +109,9 @@ writeFileSync(OUT, JSON.stringify({
   benchFull: page(m.BenchmarkPanel, { result: JSON.parse(BENCH) }),
   clock: m.CLOCK,
 }));
+// React 19's scheduler (0.28.0) opens a MessageChannel when this bundle is imported, and an open MessagePort keeps
+// node running: without this exit the harness never ends (2026-12-18, Round 86 batch 46: the suite waited 8 h 40 min).
+process.exit(0);  // the scheduler's MessagePort would hold node open
 """
 
 

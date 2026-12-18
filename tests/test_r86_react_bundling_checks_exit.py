@@ -99,3 +99,38 @@ def test_esbuild_is_not_blamed_in_the_comment() -> None:
             f"{name}: the process.exit(0) line should say why it is there (the scheduler's MessagePort), "
             f"got: {reason.strip()!r}"
         )
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Round 86, batch 46 (2026-12-18): the sweep above reads web/scripts only, and three harnesses written inside test files
+# bundle React too. None of them exited. One ran node with `timeout=300`, so its fixture errored after five minutes;
+# the two satellite ones ran node with no timeout at all, so a bare `pytest -m "not slow"` waited on the first of them
+# for 8 h 40 min until the run was killed, with nothing printed (`-q`). faulthandler showed where:
+# test_r84_sat_two_basis.py `_render` -> subprocess.run -> communicate. They are named, as KNOWN is, so that a rename
+# fails here instead of leaving the sweep with nothing to read.
+# ---------------------------------------------------------------------------------------------------------------------
+
+TESTS = WEB.parent / "tests"
+KNOWN_TEST_HARNESSES = {"test_r84_pages_claims.py", "test_r84_sat_two_basis.py", "test_r84_sat_sdn_fields.py"}
+
+
+def _harness_tests() -> dict[str, str]:
+    """Test files whose node harness renders React: they name react-dom's server renderer in the JS they write."""
+    me = Path(__file__).name
+    return {p.name: p.read_text() for p in sorted(TESTS.glob("test_*.py"))
+            if p.name != me and "react-dom/server" in p.read_text()}
+
+
+def test_every_react_rendering_harness_in_a_test_exits_and_has_a_timeout() -> None:
+    found = _harness_tests()
+    gone = sorted(KNOWN_TEST_HARNESSES - set(found))
+    assert not gone, (f"{gone} no longer render React in node: update KNOWN_TEST_HARNESSES rather than leave this test "
+                      "watching nothing")
+    for name, text in found.items():
+        assert "process.exit(0)" in text, (
+            f"{name} renders React in node and never ends the harness: the scheduler's MessagePort holds node open")
+        runs = list(re.finditer(r'subprocess\.run\(\[\s*"node"[^\n]*(?:\n[^\n]*){0,3}', text))
+        assert runs, f"{name}: no `subprocess.run([\"node\", ...` found; the detection above has rotted"
+        for run in runs:
+            assert "timeout=" in run.group(0), (
+                f"{name}: a node harness run without a timeout waits forever if it hangs: {run.group(0)[:140]!r}")
