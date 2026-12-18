@@ -1,6 +1,8 @@
 /**
- * The debugging port of the headless Chrome that check_text_overlap.mjs, check_csp.mjs, live_walk.mjs and
- * check_links.mjs each start (Round 86, batch 46).
+ * The debugging port of the headless Chrome that each web script starting one opens (Round 86, batch 46): first
+ * check_text_overlap.mjs, check_csp.mjs, live_walk.mjs and check_links.mjs, and then the seven others that start Chrome
+ * the same way (check_webcrypto_second_implementation.mjs, check_readme_mermaid.mjs, capture_screenshots.mjs and the four
+ * measure_*_browser.mjs).
  *
  * Each of those scripts starts Chrome on a fixed port and then attaches to whatever answers on
  * 127.0.0.1 at that port. A browser that is already there answers too, and the script then drives it:
@@ -17,8 +19,12 @@
  * ("port 4182 already serves something"); the debugging ports had none.
  *
  * So a script asks two things of this module: refuse to start while its port answers, and take its browser
- * down with it when it is stopped by a signal. tests/test_r86_debugging_port_guard.py holds all four
- * scripts to both.
+ * down with it when it is stopped by a signal. Four scripts were not all of them: check_webcrypto_second_implementation.mjs,
+ * a gate step, was stopped on 2026-12-17 at 23:10 JST, and its Chrome held port 9418 for sixteen hours, through the gate
+ * of 2026-12-18, whose step ran at 12:40 while it held the port and so will have attached to it (the same Chrome build,
+ * 157.0.8103.78, so its 89 checks stand). tests/test_r86_debugging_port_guard.py now reads the list from the scripts:
+ * every one with `--remote-debugging-port=` is either run there against both, or, for the measurements, which need
+ * recorded inputs before Chrome starts, held to both by its source.
  */
 
 /** Exit with status 2, saying why, if anything answers on 127.0.0.1:`port` — the address the scripts

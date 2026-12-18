@@ -37,9 +37,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ml_dsa44, ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { ml_kem768, ml_kem1024 } from "@noble/post-quantum/ml-kem.js";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 const CHROME = process.env.CHROME ?? "google-chrome";
-const CDP_PORT = Number(process.env.WEBCRYPTO_CDP_PORT ?? 9418);
+const CDP_PORT = Number(process.env.WEBCRYPTO_CDP_PORT ?? process.env.CDP_PORT ?? 9418);
 const PAGE_PORT = Number(process.env.WEBCRYPTO_PAGE_PORT ?? 4188);
 const OPTIONAL = process.env.WEBCRYPTO_PQC_OPTIONAL === "1";
 
@@ -54,6 +55,9 @@ const ok = (name, pass, detail = "") => {
   checks.push({ name, pass, detail });
   if (!pass) { failures++; console.error(`FAIL  ${name}${detail ? ` -- ${detail}` : ""}`); }
 };
+
+// Before anything is served or started: a browser already on the debugging port would be driven instead of ours.
+await refuseABusyDebuggingPort(CDP_PORT, "check_webcrypto_second_implementation.mjs");
 
 // WebCrypto's post-quantum algorithms need a secure context, and about:blank is not one: crypto.subtle is undefined
 // there, which looks exactly like a browser without the algorithms. Serve a page on 127.0.0.1, which is secure.
@@ -78,6 +82,7 @@ const ORIGIN = `http://127.0.0.1:${PAGE_PORT}/`;
 const profile = mkdtempSync(join(tmpdir(), "qsh-webcrypto-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profile}`,
   "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), ORIGIN], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => { server.close(); rmSync(profile, { recursive: true, force: true }); });
 
 let ws, nextId = 0;
 const pending = new Map();

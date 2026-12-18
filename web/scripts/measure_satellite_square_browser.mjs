@@ -39,6 +39,7 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const WORKER = `
 import { runSquareTabular, scaleRow } from ${JSON.stringify(join(WEB, "src/lib/clientFHESquareTabular"))};
 import { encryptedLinearBatch } from ${JSON.stringify(join(WEB, "src/lib/clientFHE"))};
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 let memory = null;
 const keep = (r) => {
   const instance = r && r.instance ? r.instance : r;
@@ -86,6 +87,7 @@ window.__run = (kind, set) => new Promise((ok, bad) => {
 window.__ready = { n: rows.x.length, sets: Object.keys(w.ckks) };
 </script>`;
 
+await refuseABusyDebuggingPort(CDP_PORT, "measure_satellite_square_browser.mjs");
 const tmp = mkdtempSync(join(tmpdir(), "qsh-sat-square-browser-"));
 let server = null, chrome = null;
 try {
@@ -124,6 +126,7 @@ try {
 
   chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${join(tmp, "profile")}`,
     "--no-first-run", "--no-default-browser-check", "about:blank"], { stdio: "ignore" });
+  stopTheBrowserWithTheScript(chrome, () => rmSync(tmp, { recursive: true, force: true }));
   let target = null;
   for (let k = 0; k < 100 && !target; k++) {
     try { target = (await (await fetch(`http://127.0.0.1:${CDP_PORT}/json`)).json()).find((t) => t.type === "page"); }
