@@ -216,17 +216,20 @@ def test_the_value_table_states_the_limits_the_code_has(rendered) -> None:
     assert "The PSI is an HMAC" not in t and "OPRF-based protocol" not in t, "the retired keyed-hash PSI is described again"
     for needle in (
         "The PSI is semi-honest and not post-quantum: it runs RFC 9497's OPRF over ristretto255",
-        # Round 86: "an aggregator that follows the protocol" (the masks hold against a semi-honest one only),
-        # the seeds' missing post-quantum caveat, and the QSDC verdict with the conditions it rests on.
-        "Each pair of federated clients agrees its mask seed by X25519, so an aggregator that follows the protocol "
-        "cannot remove a mask alone, though every client runs in this tab and there is no dropout recovery or "
-        "authentication of the public keys",
-        "Those seeds are not post-quantum either",
+        # Round 86: "an aggregator that follows the protocol" (the masks hold against a semi-honest one only), and the
+        # QSDC verdict with the conditions it rests on. Batch 46 agrees the seeds by ML-KEM-768 with X25519, so the row
+        # says what that buys and what is still missing; the "not post-quantum" sentence it replaced is checked below.
+        "Each pair of federated clients agrees its mask seed by ML-KEM-768 with X25519, so an aggregator that follows "
+        "the protocol cannot remove a mask alone, and recomputing a seed would take breaking both primitives rather "
+        "than one",
+        "every client runs in this tab, and there is no dropout recovery and no authentication of the relayed public keys",
         "The classifier is classical: the page runs a softmax and the published random forest",
         "It does not address HNDL, which is passive recording of classical traffic",
         "this demo's model finds that QSDC cannot close at any range over a LEO downlink",
     ):
         assert needle in t, f"the value table lost: {needle!r}"
+    for stale in ("Those seeds are not post-quantum", "agrees its mask seed by X25519,"):
+        assert stale not in t, f"the value table says again what batch 46 made false: {stale!r}"
 
 
 def test_the_quantum_classifiers_still_lose_to_the_forest() -> None:

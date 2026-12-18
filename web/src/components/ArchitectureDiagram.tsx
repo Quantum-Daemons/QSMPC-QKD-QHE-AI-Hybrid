@@ -79,7 +79,7 @@ export default function ArchitectureDiagram() {
           A simulated QKD link sits off the key path: it yields a key length and no key bytes, and
           nothing from it is mixed into the session key. The session key feeds QSMPC; federated
           training on the finance and medical pages masks with seeds each pair of clients agrees by
-          X25519, not with the session key. The parties of both run in this tab; private
+          ML-KEM-768 with X25519, not with the session key. The parties of both run in this tab; private
           inference is real CKKS plus a garbled-circuit argmax between notional parties; the QSMPC-FHE
           comparison, an untrained QOTP plus Clifford+T circuit with a seeded pad, simulated, runs beside it; the
           result is signed with ML-DSA-65.

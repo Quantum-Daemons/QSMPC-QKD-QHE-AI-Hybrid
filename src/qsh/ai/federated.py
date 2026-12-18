@@ -210,12 +210,14 @@ def _decapsulate(decapsulation_key: bytes, ciphertext: bytes) -> bytes:
 
 @dataclass
 class SecureAggregator:
-    """Pairwise-masked aggregation whose mask seeds each pair of clients agrees by X25519.
+    """Pairwise-masked aggregation whose mask seeds each pair of clients agrees by ML-KEM-768 with X25519.
 
-    Construction draws every client's X25519 key pair for this run (fresh from the OS CSPRNG, or the
-    32-byte ``private_keys`` a caller passes, for a test or a reproduction: a fixed key is a public
-    one), publishes the public keys in ``public_keys``, and gives each client its seed with every peer,
-    computed from that client's own private key. The private keys are not kept.
+    Construction draws every client's X25519 and ML-KEM-768 key pairs for this run (fresh, or the
+    32-byte ``private_keys`` and the ``kem_keys`` a caller passes, for a test or a reproduction: a fixed
+    key is a public one), publishes the public keys in ``public_keys`` and ``kem_public_keys``, has the
+    higher-indexed client of each pair encapsulate to the lower one (``kem_ciphertexts``), and gives each
+    client its seed with every peer, HKDF-SHA256 over both shared secrets, computed from that client's
+    own private keys: recovering a seed takes both of them. The private keys are not kept.
 
     ``mask_update(c, ...)`` is client c's side and uses client c's seeds alone; ``aggregate`` is the
     aggregator's side and reads the masked updates alone. Every client and the aggregator still run in

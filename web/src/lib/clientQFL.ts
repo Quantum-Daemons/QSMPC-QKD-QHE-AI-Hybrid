@@ -8,9 +8,9 @@
  *
  * SPLIT OUT OF `clientCompute.ts` so it can be exercised on its own. The property this module
  * provides - that the aggregator recovers the weighted mean from MASKED shares, the masks cancelling
- * exactly - is worth an executable check. Each pair of clients agrees its own mask seed by X25519
- * (`secaggPairSeed`), so the aggregator, which receives the public keys and the masked shares and
- * nothing else, cannot remove a mask on its own. What that does and does not give is stated at
+ * exactly - is worth an executable check. Each pair of clients agrees its own mask seed by ML-KEM-768
+ * with X25519 (`secaggPairSeed`), so the aggregator, which receives the public keys, the ML-KEM
+ * ciphertexts and the masked shares and nothing else, cannot remove a mask on its own. What that does and does not give is stated at
  * `secureAggregate`. And `clientCompute` transitively reaches `clientFHE`, which imports the
  * SEAL wasm through a Vite-only `?url` specifier that no plain bundler resolves. Keeping federated
  * aggregation here means `npm run check:qfl` loads the real code rather than a re-implementation of
@@ -43,12 +43,16 @@ export interface QFLResult {
   evalRows: number;
   /** What the same held-out rows score with untrained weights - the constant all-class-0 predictor. */
   baselineAcc: number;
-  /** Measured wall time of this run's key agreement: every client's X25519 key pair and every
-   *  client's seeds with its peers (`secaggKeyPairs` + `secaggClientSeeds`), in milliseconds. */
+  /** Measured wall time of this run's key agreement: every client's X25519 and ML-KEM-768 key pairs,
+   *  every pair's encapsulation, and every client's seeds with its peers (`secaggKeyPairs`,
+   *  `secaggPairKems`, `secaggClientSeeds`), in milliseconds. */
   keyAgreementMs: number;
-  /** The clients' X25519 public keys for this run, hex: with the masked shares, all the aggregator
-   *  receives. No private key and no seed is part of the result. */
+  /** The clients' X25519 public keys for this run, hex. The aggregator also relays their ML-KEM-768
+   *  encapsulation keys and each pair's ciphertext, which `kemBytes` counts. No private key and no seed
+   *  is part of the result. */
   publicKeys: string[];
+  /** What the ML-KEM half put on the wire in this run, measured (`secaggKemBytes`). */
+  kemBytes: SecaggKemBytes;
 }
 
 /** What the aggregator receives in one round: the clients' public keys, which it relays to every
@@ -226,6 +230,20 @@ export function secaggPairKems(
       : ml_kem768.encapsulate(keyPairs[i].kemPublicKey);
     return { ciphertext: cipherText, sharedSecret };
   }));
+}
+
+/** What the ML-KEM half of a run sends, in bytes: every client's encapsulation key and every pair's ciphertext. */
+export interface SecaggKemBytes { readonly encapsulationKeys: number; readonly ciphertexts: number }
+
+/** Measured from the run's own keys and ciphertexts rather than FIPS 203's table, as the X25519 keys are counted, so
+ *  a run that sent something else would say so. The aggregator relays all of it; none of it is secret. */
+export function secaggKemBytes(
+  keyPairs: readonly SecaggKeyPair[], kems: readonly (readonly (SecaggPairKem | null)[])[],
+): SecaggKemBytes {
+  return {
+    encapsulationKeys: keyPairs.reduce((n, kp) => n + kp.kemPublicKey.length, 0),
+    ciphertexts: kems.reduce((n, row) => row.reduce((m, k) => m + (k ? k.ciphertext.length : 0), n), 0),
+  };
 }
 
 /**
@@ -427,8 +445,8 @@ export function aggregateRound(submissions: readonly MaskedSubmission[], K: numb
  *
  * WHAT THIS GIVES. An aggregator that follows the protocol, colludes with no client, and sees only
  * the public keys and the masked shares learns the sum and not an individual update: each share
- * carries K - 1 masks from seeds it cannot compute, so short of breaking X25519, HKDF or SHAKE-256 it
- * looks uniform over the ring apart from the sum. The PQC session key seeds no mask, so holding it
+ * carries K - 1 masks from seeds it cannot compute, so short of breaking both X25519 and ML-KEM-768,
+ * or HKDF or SHAKE-256, it looks uniform over the ring apart from the sum. The PQC session key seeds no mask, so holding it
  * gives nothing here either.
  *
  * WHAT IT DOES NOT, stated so the masks are not read as more than they are:
@@ -590,7 +608,8 @@ export async function clientQFL(
   return { roundAcc, finalAcc: roundAcc[roundAcc.length - 1], clients: K, rounds, pairs,
     evalRows: te.length, baselineAcc, keyAgreementMs,
     publicKeys: publicKeys.map((pk) => Array.from(pk, (b) => b.toString(16).padStart(2, "0")).join("")),
+    kemBytes: secaggKemBytes(keyPairs, kems),
     aggregation: pairs > 0
-      ? `size-weighted FedAvg + ${pairs} pairwise masks from X25519-agreed pair seeds, fixed-point mod 2^32`
+      ? `size-weighted FedAvg + ${pairs} pairwise masks from ML-KEM-768 + X25519 pair seeds, fixed-point mod 2^32`
       : "size-weighted FedAvg, 1 client - no pair to mask" };
 }

@@ -358,8 +358,13 @@ async function aggregatorView(keys, extra) {
   const q = await m.clientQFL(0, { clients: 4, rounds: 6 });
   const q2 = await m.clientQFL(0, { clients: 4, rounds: 6 });
   check("pair-count-is-C(K,2)", q.pairs === 6, `4 clients need C(4,2)=6 pairwise masks, reported ${q.pairs}`);
-  check("aggregation-names-the-scheme", /pairwise masks from X25519-agreed pair seeds/.test(q.aggregation),
+  check("aggregation-names-the-scheme", /pairwise masks from ML-KEM-768 \+ X25519 pair seeds/.test(q.aggregation),
     `qfl_aggregation reads ${JSON.stringify(q.aggregation)}, which is what the diagram renders`);
+  // What the ML-KEM half sent, measured from the run, against FIPS 203's sizes for ML-KEM-768 (Table 3: a 1,184-byte
+  // encapsulation key and a 1,088-byte ciphertext): four keys and one ciphertext per pair. The page's transcript adds
+  // these to the X25519 keys; until batch 46's text pass it counted the 32-byte X25519 keys alone.
+  check("kem-bytes-are-what-fips-203-sizes", q.kemBytes.encapsulationKeys === 4 * 1184 && q.kemBytes.ciphertexts === 6 * 1088,
+    `kemBytes reads ${JSON.stringify(q.kemBytes)}, not 4 x 1184 and 6 x 1088`);
   check("fresh-key-pairs-per-run", q.publicKeys.length === 4 && q.publicKeys.every((pk) => !q2.publicKeys.includes(pk)),
     "two runs drew a common public key: the key pairs are not fresh per run");
   check("figures-do-not-depend-on-the-keys", JSON.stringify(q.roundAcc) === JSON.stringify(q2.roundAcc),

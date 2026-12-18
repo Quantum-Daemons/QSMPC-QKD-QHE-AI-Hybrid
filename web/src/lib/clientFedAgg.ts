@@ -6,7 +6,7 @@
  * federation - the same initial model, the same local SGD streams, the same 15 rounds - and changes only how each
  * round's size-weighted FedAvg is aggregated:
  *
- *   masks            the page's own: X25519-agreed pairwise masks in the ring mod 2^32, at the fixed point 2^20.
+ *   masks            the page's own: pairwise masks from ML-KEM-768 + X25519 pair seeds in the ring mod 2^32, at the fixed point 2^20.
  *   ckks-shared-key  NVIDIA FLARE's design (its TenSEAL settings: CKKS, N 8192, moduli [60, 40, 40], scale 2^40):
  *                    every hospital holds the one secret key, the aggregator adds ciphertexts. Here on node-seal.
  *   ckks-demo        threshold CKKS on Lattigo v6.3.0 (wasm/qsh-fedthresh): no party holds the key; each round's sum
@@ -198,7 +198,7 @@ const perKey = (bits: number, decryptions: number) => bits - Math.log2(Math.max(
 const TEXT: Record<AggregationKind, Pick<AggregationDesign, "label" | "scheme" | "whoDecrypts" | "aggregatorSees">> = {
   masks: {
     label: "Pairwise masks (the page's default)",
-    scheme: "X25519 pair seeds, HKDF-SHA256 masks, mod 2^32 at 2^20",
+    scheme: "ML-KEM-768 + X25519 pair seeds (HKDF-SHA256), SHAKE-256 masks, mod 2^32 at 2^20",
     whoDecrypts: "nobody: a masked share hides its update until all four are summed",
     aggregatorSees: "masked shares; their sum is the FedAvg in the clear",
   },

@@ -110,10 +110,12 @@ def test_the_held_out_flows_are_named_by_station(record: dict, site: dict) -> No
 
 def test_the_cards_text_states_its_limits() -> None:
     card = (WEB / "src" / "components" / "NiddFederatedCard.tsx").read_text()
-    for phrase in ("hide the updates from the aggregator only", "in the clear", "not post-quantum",
+    for phrase in ("hide the updates from the aggregator only", "in the clear", "breaking one of the two does not recover them",
                    "no differential privacy is applied", "cross-station reading", "share capture sessions",
                    "stand in for the label", "Seq and Offset", "does not depend on the split"):
         assert phrase in card.replace("&apos;", "'"), phrase
+    # Round 86 batch 46: the seeds come from ML-KEM-768 with X25519, so the card's old caveat is false and must not return.
+    assert "X25519 alone" not in card and "not post-quantum" not in card
 
 
 HARNESS = r"""

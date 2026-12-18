@@ -10,16 +10,19 @@ key was `sha256(f"pair-{i}-{j}")`, a public constant. By the owner's decision bo
 the pairwise key agreement of Bonawitz et al. (ACM CCS 2017, doi:10.1145/3133956.3133982; the masking
 of Protocol 3 in arXiv:1611.04482): each client draws an X25519 key pair per run, each pair i < j
 derives its seed from the X25519 shared secret by HKDF-SHA256, each round's mask comes from the seed,
-and the aggregator receives only the public keys and the masked updates.
+and the aggregator receives only the public keys and the masked updates. Since Round 86 batch 46 each client
+also draws an ML-KEM-768 key pair, the higher index of each pair encapsulates to the lower one, and the seed
+takes both shared secrets; the aggregator also relays the encapsulation keys and the ciphertexts.
 
 THE BYTES, written out here rather than imported, so the test does not agree with the code by
 construction:
 
-    salt        b"qsh/secagg/salt/v1"
-    info        b"qsh/secagg/pair/v1" + u32be(i) + u32be(j)
-    seed        HKDF-SHA256(X25519(sk_i, pk_j), salt, info, 32)
+    salt        b"qsh/secagg/salt/v2"            (v1, with the X25519 secret alone, until batch 46)
+    info        b"qsh/secagg/pair/v2" + u32be(i) + u32be(j)
+    seed        HKDF-SHA256(X25519(sk_i, pk_j) + the pair's ML-KEM-768 shared secret, salt, info, 32)
     round mask  SHAKE-256(seed + b"qsh/secagg/mask/v1" + u32be(round)), little-endian uint32 words
-    Python      each word w is added as the real w / 2**31 - 1
+    both tiers  each word is added modulo 2**32 to the update quantised to 2**-20 (since Round 85; before,
+                Python added it as the real w / 2**31 - 1)
 
 WHAT IS ASSERTED, AND WHAT EACH FAILS ON AT THE BASE COMMIT (f5f1fce)
 
@@ -576,20 +579,21 @@ const m = await import(pathToFileURL(out).href);
 rmSync(dir, { recursive: true, force: true });
 const result = {};
 for (const [name, usecase] of [["medical", "medical_fl"], ["medical2", "medical_fl"], ["finance", "finance_aml"]]) {
-  const logs = [], metrics = {};
+  const logs = [], metrics = {}, messages = [];
   const config = { seed: 0, qfl: true };
   const end = await new Promise((done) => {
     const timer = setTimeout(() => done(null), 600_000);
     m.runClientPipeline(usecase, config, {
       onEvent: (e) => {
         if (e.type === "log" && e.stage === "federated_training") logs.push(String(e.message ?? ""));
+        if (e.type === "message" && e.stage === "federated_training") messages.push(e.data);
         if (e.type === "metric") (metrics[e.stage] ??= {})[e.data.name] = e.data.value;
       },
       onEnd: (s) => { clearTimeout(timer); done(s); },
     });
   });
   const sk = config._sessionKey;
-  result[name] = { state: end?.state ?? null, logs, metrics: metrics.federated_training ?? null,
+  result[name] = { state: end?.state ?? null, logs, messages, metrics: metrics.federated_training ?? null,
                    qfl: end?.artifacts?.qfl ?? null, fedHeart: end?.artifacts?.fedHeart ?? null,
                    sessionKey: sk ? Buffer.from(sk).toString("hex") : null };
 }
@@ -629,14 +633,32 @@ def test_the_pipeline_federates_on_agreed_seeds_with_the_base_figures(pipeline, 
             assert q[k] == v, f"{usecase}: {k} is {q[k]}, the base reported {v}; the masks must not move a figure"
         assert met["federated_accuracy"] == BASE_FIGURES[usecase]["finalAcc"]
         assert met["federated_baseline_accuracy"] == BASE_FIGURES[usecase]["baselineAcc"]
-    assert met["qfl_aggregation"] == "size-weighted FedAvg + 6 pairwise masks from X25519-agreed pair seeds, fixed-point mod 2^32"
+    assert met["qfl_aggregation"] == ("size-weighted FedAvg + 6 pairwise masks from ML-KEM-768 + X25519 pair seeds, "
+                                      "fixed-point mod 2^32")
     assert "session key" not in met["qfl_aggregation"]
-    assert any("X25519 key pair for this run" in line and "Bonawitz et al., CCS 2017" in line
+    assert any("X25519 and an ML-KEM-768 key pair for this run" in line and "Bonawitz et al., CCS 2017" in line
                and "the PQC session key seeds no mask" in line for line in run["logs"]), run["logs"]
     # What the run publishes about the agreement: four 32-byte public keys and nothing secret.
     assert len(q["publicKeys"]) == 4 and all(re.fullmatch(r"[0-9a-f]{64}", pk) for pk in q["publicKeys"])
     assert run["sessionKey"] and run["sessionKey"] not in q["publicKeys"]
     assert not {"privateKeys", "seeds", "pairSeeds", "sessionKey"} & set(q)
+
+
+@pytest.mark.parametrize("name", ["medical", "medical2", "finance"])
+def test_the_transcript_counts_what_the_key_agreement_sends(pipeline, name) -> None:
+    """Round 86, batch 46: each client sends an X25519 key and an ML-KEM-768 encapsulation key, and each pair's ciphertext
+    goes through the aggregator. The transcript counted the 32-byte X25519 keys alone after the ML-KEM half was added,
+    so the page under-reported what the protocol sends by about 1.2 kB per client and 1.1 kB per pair."""
+    run = pipeline[name]
+    q = run["fedHeart"] or run["qfl"]
+    k = len(q["publicKeys"])
+    pairs = k * (k - 1) // 2
+    assert q["kemBytes"] == {"encapsulationKeys": k * 1184, "ciphertexts": pairs * 1088}, q["kemBytes"]
+    keys = [m for m in run["messages"] if "ML-KEM-768 encapsulation key" in m["what"]]
+    cts = [m for m in run["messages"] if "ML-KEM-768 ciphertext" in m["what"]]
+    assert len(keys) == 1 and keys[0]["bytes"] == k * (32 + 1184) and keys[0]["count"] == k, run["messages"]
+    assert len(cts) == 1 and cts[0]["bytes"] == pairs * 1088 and cts[0]["count"] == pairs, run["messages"]
+    assert not [m for m in run["messages"] if m["what"].startswith("its X25519 public key,")], run["messages"]
 
 
 def test_every_pipeline_run_draws_fresh_key_pairs(pipeline) -> None:
@@ -700,13 +722,15 @@ def texts(tmp_path_factory) -> dict:
 
 #: What each visitor text said at the base commit, and must not say again.
 _STALE = ("derived from the session key", "derive from the session", "derives from the one session key",
-          "hide nothing from it", "hide no update from it", "could unmask each update")
+          "hide nothing from it", "hide no update from it", "could unmask each update",
+          # Round 86 batch 46: the seeds are no longer X25519 alone, so their old caveat is false now.
+          "X25519 alone", "seeds are not post-quantum", "agrees its mask seed by X25519,")
 
 
 @pytest.mark.parametrize("key", ["medical", "finance", "blurb"])
 def test_the_visitor_texts_state_the_key_agreement_and_its_limits(texts, key) -> None:
     t = texts[key]
-    assert "agrees its mask seed by X25519" in t, t
+    assert "agrees its mask seed by ML-KEM-768 with X25519" in t, t
     assert "cannot remove a mask alone" in t, t
     assert not [s for s in _STALE if s in t], t
     assert "authentication of the public keys" in t and "no dropout recovery" in t, t
@@ -716,6 +740,6 @@ def test_the_architecture_box_names_the_pair_seeds() -> None:
     src = (WEB / "src" / "components" / "ArchitectureDiagram.tsx").read_text()
     box = re.search(r'\{ id: "fl",.*?lines: \[(.*?)\]', src, re.S)
     assert box, "the federated box moved"
-    assert json.loads(f"[{box.group(1)}]") == ["finance, medical:", "FedAvg; pairwise masks", "seeded by X25519 per pair"]
+    assert json.loads(f"[{box.group(1)}]") == ["finance, medical:", "FedAvg; pairwise masks", "seeded by ML-KEM + X25519"]
     desc = re.sub(r"\s+", " ", src[src.index('<desc id="arch-desc">'):src.index("</desc>")])
-    assert "masks with seeds each pair of clients agrees by X25519, not with the session key" in desc
+    assert "masks with seeds each pair of clients agrees by ML-KEM-768 with X25519, not with the session key" in desc

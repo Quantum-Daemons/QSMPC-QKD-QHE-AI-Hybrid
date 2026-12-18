@@ -329,7 +329,7 @@ convolution did not run, and labels which it did):
   `POST /api/run/medical_fl` with `qfl` set and no `dataset` (no page sends that; the medical page federates its CNN):
   `ai.federated.federated_train(kind="qfl")` trains a hybrid **PennyLane VQC (`HybridQNN`) + classical**
   model with FedAvg under pairwise-mask secure aggregation, each pair of clients agreeing its mask
-  seed by X25519 (CPU, since `default.qubit` simulates the VQC).
+  seed by ML-KEM-768 with X25519 (CPU, since `default.qubit` simulates the VQC).
   Demo, on finance: `clientQFL` (`web/src/lib/clientQFL.ts`, which `clientCompute` imports) is an in-browser
   FedAvg of a 4-weight logistic regression whose features come from `qcnnExpectation`, a closed-form
   $`\tanh\big(\tfrac{1}{n}\sum_i \sin(x_i + 0.5\,i)\big)`$ with no circuit or state vector behind it, so nothing quantum is
