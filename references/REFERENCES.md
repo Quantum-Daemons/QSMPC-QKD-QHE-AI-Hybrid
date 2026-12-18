@@ -1211,7 +1211,7 @@ belongs in this file rather than only in a comment.
   baseline and of the corpus's own synthetic-by-construction statement. Added: 2026-08-07.
 - **Egressy et al., "Provably Powerful Graph Neural Networks for Directed Multigraphs" (Multi-PNA+EU),
   AAAI-24, vol. 38 no. 10, pp. 11838-11846.** DOI 10.1609/aaai.v38i10.29069 (it read 29073, which does not resolve, until 2026-11-22). Source of the GNN cards' 0.6816
-  baseline (the finance ceiling is ExSTraQt's 0.789 since 2026-12-04, arXiv:2604.02899v1, Table 2, a preprint, under GFP's
+  baseline (the finance ceiling is ExSTraQt's 0.789 since 2026-12-04, ACM SAC '26, read in arXiv:2604.02899v1, Table 2, under GFP's
   split; TCEE-PNA's 0.7788 from 2026-11-29, Table 2 of Savvidi, Bilgi, Atasu and van Deursen, ACM ICAIF '26,
   arXiv:2610.29667v1, on its own 64/19/17 split; MEGA's 0.7581 before it; `src/qsh/models/registry.py`).
   Added: 2026-08-07.
@@ -1332,11 +1332,15 @@ belongs in this file rather than only in a comment.
   controls significantly. Cited on the genomics page beside the Catalog's two European-ancestry records, not as a
   ceiling. Read at Europe PMC: 2026-12-04. Added: 2026-12-04.
 - **ExSTraQt, "Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation", arXiv:2604.02899v1
-  (2026-04-03).** A preprint with no venue stated. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
+  (2026-04-03); Tariq and Hassani, ACM SAC '26, pp. 522-530, doi:10.1145/3748522.3779790.** Its arXiv page stated no venue
+  when it was read on 2026-12-04, and this entry called it a preprint; on 2026-12-18 Crossref and ACM's page showed it in
+  the proceedings of the 41st ACM/SIGAPP Symposium on Applied Computing (issued 2026-03-23, published 2026-06-09, CC BY 4.0),
+  and arXiv now carries the DOI. The figures below are the arXiv version's: the published version's table was not
+  compared, because its full text opens only in ACM's PDF reader. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
   GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, over five seeds, with features generated in batch (offline) mode.
   The finance ceiling since 2026-12-04 (the owner's choice), above TCEE's $`77.88 \pm 1.34`$ (ACM ICAIF '26), which it
-  replaced; under arXiv's non-exclusive licence, so its table is cited and not copied into the page's CC BY figure.
-  Read at source: 2026-12-04. Added: 2026-12-04.
+  replaced; the arXiv version is under arXiv's non-exclusive licence, so its table is cited and not copied into the page's
+  CC BY figure (the published version is CC BY 4.0). Read at source: 2026-12-04; venue: 2026-12-18. Added: 2026-12-04.
 - **Relvas and Bernardo, "How Much Do Foundation Models Add to Gradient Boosting on Financial Event Sequences?",
   arXiv:2611.18914v1 (2026-11-13).** On IBM AML HI-Small under Multi-GNN's day split, the rule "flag every transfer
   dated day 10 or later" has F1 0.482, because from day 10 only laundering chains continue (1,108 transfers, 59%
@@ -1383,6 +1387,15 @@ belongs in this file rather than only in a comment.
   steeply while the PR-based metrics and PA%K stay near-flat. The event-wise F-score this project
   reports is not among the metrics it names. The local reason is enough on its own: three scored
   events cannot rank detectors (`satellite-event-count-investigation.md`).
+  **v3 (2026-12-17), read at its abstract and HTML on 2026-12-18:** retitled "Did We Actually Fix It? Per-Series
+  Selection Inflates ROC-Based Metrics and Affiliation-F1 in Time-Series Anomaly Detection", and corrected for four errors
+  in v2 (random scores shared seeds across series; a crash dropped 19 SMAP/MSL entities; range-AUC-PR used defective
+  TSB-UAD code; intervals now resample 98 recordings, not 250 series). The PR-based metrics are no longer "near-flat at
+  every N": the best of a few dozen random scores reaches 90% of the best detector under them "only where anomalies cover
+  much of the series or real detectors are weak". A random walk "drifts up and down", so one of its draws often reaches an
+  ROC-AUC near 1, while "the walk's precision, however, usually stays low"; v3 says the random walk "carries the ROC
+  family" and no longer calls it VUS-PR's strongest no-skill adversary. The VUS-PR card's sentence, which said so, was
+  reworded to v3 on 2026-12-18; the card's numbers are this project's own and do not change.
 - **EO 14412, "Securing the Nation Against Advanced Cryptographic Attacks"**, signed 2026-06-22,
   91 FR 38483. PQC key establishment on high-value assets and high impact systems by 2030-12-31,
   digital signatures by 2031-12-31 (section 4(b)); section 6(c) directs the FAR Council to publish a

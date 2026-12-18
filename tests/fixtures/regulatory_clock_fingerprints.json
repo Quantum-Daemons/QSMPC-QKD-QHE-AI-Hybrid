@@ -28,8 +28,13 @@
   },
   {
    "id": "companies-2029-targets",
-   "changed": "2026-11-02",
-   "sha256": "64523077b90e392215eeb294120f8246e04872cf9ac086b7081845ed87384c4e"
+   "changed": "2026-12-18",
+   "sha256": "ab27bbc0279830831e93a3c0022b920e31896286d11aed6b46157f56031f1f3c"
+  },
+  {
+   "id": "companies-cloudflare-2027",
+   "changed": "2026-12-18",
+   "sha256": "7210b2f3bbaa20cbae436c4d27f0e7a4cb03704c3f683bdf4ce5a9dad35f9b62"
   },
   {
    "id": "eu-acm-v3",
@@ -88,18 +93,18 @@
   },
   {
    "id": "japan-2035-target",
-   "changed": "2026-12-03",
-   "sha256": "55b8afa719aa36ee5d1c882f284bd4b0538e6b59e69f3df4cfb3a4a7d34ff5c5"
+   "changed": "2026-12-18",
+   "sha256": "1c1f5d0066a0ab089ec4f5f1fe705c2141c09518536be202f3ad3bda6f5615a2"
   },
   {
    "id": "nist-deprecate-rsa-ecc",
-   "changed": "2026-11-08",
-   "sha256": "41a7f9c73466061d653b995210395e1d1adbc6d374b37e2161392333d79576fd"
+   "changed": "2026-12-18",
+   "sha256": "dedeccb0cf3866a83c3d151abbfb52edc597e9aa5a3e9847918b1a76c302b7b4"
   },
   {
    "id": "nist-disallow-rsa-ecc",
-   "changed": "2026-11-08",
-   "sha256": "cb0835ca618d3bd6a321e8fdf6e9db9e1b5559018a9c1d77d8291e4050676997"
+   "changed": "2026-12-18",
+   "sha256": "10a8d33532885095c2596e7355f0624b76c65d611928e4f1c7fe765968002d64"
   },
   {
    "id": "nist-fips-140-2-historical",
@@ -148,8 +153,8 @@
   },
   {
    "id": "us-federal-far-proposal-due",
-   "changed": "2026-11-23",
-   "sha256": "721bc25e69c084e2390f4758a5acfa0be3c20af03651710f0175af9291e9026b"
+   "changed": "2026-12-18",
+   "sha256": "20551e462572e1bc2b205b124822473bb5533b31d696c53d46208face972011e"
   },
   {
    "id": "us-federal-pqc-key-establishment",

@@ -655,8 +655,8 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       `crypto.getRandomValues`. Shared randomness comes from a commit-then-reveal coin toss. The fixed
       seeds in its source are in tests.
     - The statistical security parameter is 40.
-  - What qualifies the claim: no security advisory is published for Polytune (one, GHSA-49vp-5r6p-c323, is pending
-    upstream; see the entry of 2026-12-03 below), but two issues are open.
+  - What qualifies the claim: Polytune's one security advisory, GHSA-49vp-5r6p-c323, is fixed at the pin (it was
+    pending on 2026-12-03 and published on 2026-12-14; see those entries below), but two issues are open.
     - #63: the OT extension uses KOS15's original consistency check, whose supporting lemma the
       SoftSpokenOT paper proved false. The attack it gives is impractical. Its practical attack needs
       a case the maintainers believe Polytune does not have. The corrected check exists in libOTe and
@@ -734,6 +734,12 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       four points were read again there: `mpc()` and its preprocessing by OT extension compute the same on
       well-formed messages, the CSPRNG is untouched, the parameter 40 is unchanged, and #63 (2 comments) and #100
       (none) are as they were. Upstream's CI passed on that commit, and the crate's tests pass at the new pin.
+    - On 2026-12-18 (Round 86, batch 46), read through GitHub's API: upstream published GHSA-49vp-5r6p-c323 on
+      2026-12-14 as a repository advisory, of medium severity, for `rust:polytune` `<= 0.2.0-alpha.4`, patched in
+      0.2.0-alpha.5. The pin, 22b0a079, is 0.2.0-alpha.5 in `wasm/qsh-mpc/Cargo.lock`, past the fix since 0ceb86e7.
+      `prototypes/polytune-argmax/`, which is not built, is still at 47dc378, 0.2.0-alpha.4, in the advisory's range.
+      The advisory is not in GitHub's global database (its API answers 404 for it), so OSV, cargo-deny and the daily
+      audit do not report it; `scripts/audit_deps.sh polytune` watches the protocol source, not advisories.
   - So nothing here claims malicious security for two hosts at this commit. The demo, with both
     parties in one tab, is unaffected.
   - What was fixed: the integration, not the library.

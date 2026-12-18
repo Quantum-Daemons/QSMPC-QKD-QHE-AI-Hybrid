@@ -30,6 +30,10 @@ PDF this project downloaded.
   Time-Series Anomaly Detection*, arXiv:2607.11969v2, a single-author preprint. (read: abstract and html) Under best-of-N
   reporting of no-skill detectors VUS-ROC inflates while VUS-PR stays near its prevalence floor on most of its six
   benchmarks, and a random-walk score is VUS-PR's strongest no-skill adversary. The card's two no-skill rows follow it.
+  v3 (2026-12-17, read at its abstract and HTML on 2026-12-18) corrects four errors in v2 and drops that framing: the random
+  walk "carries the ROC family", often reaching an ROC-AUC near 1 by chance, while "the walk's precision, however, usually
+  stays low", and under the PR-based metrics the best of many random scores passes only where anomalies cover much of the
+  series or real detectors are weak. The card's rows are unchanged; its sentence now cites v3 for what v3 says.
 - ESA-ADB (Kotowski et al., DMLR 2026; arXiv:2406.17826): its Mission1 experiment configuration computes no VUS metric.
   (read: code; the paper's PDF not read) No published VUS-PR for Mission1's lightweight channels 41 to 46 was found; three
   2026 papers that use Mission1's lightweight subset, two of them on channels 41 to 46, report none. (read: html of each)
