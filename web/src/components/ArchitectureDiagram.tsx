@@ -39,7 +39,7 @@ const BOXES: Box[] = [
   { id: "qsmpc", x: 10, y: ROW2, w: 170, title: "QSMPC",
     lines: ["PSI: RFC 9497 OPRF,", "one side keys it; secure", "sum: additive shares"], kind: "notional" },
   { id: "fl", x: 200, y: ROW2, w: 176, title: "Federated training",
-    lines: ["finance, medical:", "FedAvg; pairwise masks", "seeded by ML-KEM + X25519"], kind: "notional" },
+    lines: ["finance, medical:", "FedAvg; pairwise masks", "ML-KEM + X25519 seeds"], kind: "notional" },
   { id: "pi", x: 396, y: ROW2, w: 180, title: "Private inference",
     lines: ["CKKS (node-seal): linear", "or square layers, then a", "2PC argmax (Polytune)"], kind: "notional" },
   { id: "qhe", x: 596, y: ROW2, w: 180, title: "QSMPC-FHE",

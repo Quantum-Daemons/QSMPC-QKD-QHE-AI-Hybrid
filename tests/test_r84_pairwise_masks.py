@@ -740,6 +740,6 @@ def test_the_architecture_box_names_the_pair_seeds() -> None:
     src = (WEB / "src" / "components" / "ArchitectureDiagram.tsx").read_text()
     box = re.search(r'\{ id: "fl",.*?lines: \[(.*?)\]', src, re.S)
     assert box, "the federated box moved"
-    assert json.loads(f"[{box.group(1)}]") == ["finance, medical:", "FedAvg; pairwise masks", "seeded by ML-KEM + X25519"]
+    assert json.loads(f"[{box.group(1)}]") == ["finance, medical:", "FedAvg; pairwise masks", "ML-KEM + X25519 seeds"]
     desc = re.sub(r"\s+", " ", src[src.index('<desc id="arch-desc">'):src.index("</desc>")])
     assert "masks with seeds each pair of clients agrees by ML-KEM-768 with X25519, not with the session key" in desc
