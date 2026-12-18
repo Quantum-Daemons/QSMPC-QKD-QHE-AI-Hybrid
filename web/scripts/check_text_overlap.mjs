@@ -33,6 +33,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 /** How long a page's run may take before the scan measures it as unfinished (seconds). */
 const RUN_WAIT_S = 300;
@@ -400,6 +401,7 @@ async function check(s, page) {
   return [...shifted, ...missing, ...unfinished, ...((await ev(s, MEASURE)) ?? []), ...((await ev(s, A11Y)) ?? [])];
 }
 
+await refuseABusyDebuggingPort(PORT, "check_text_overlap.mjs");
 const profile = mkdtempSync(join(tmpdir(), "qsh-overlap-"));
 // On a CI runner Chrome's sandbox can be refused by the kernel's user-namespace policy; the scan loads
 // only this checkout's own build from localhost, so it runs unsandboxed there.
@@ -411,6 +413,7 @@ const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}
   `--window-size=${WIDTH},${HEIGHT}`, "--hide-scrollbars", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []),
   ...(process.env.SCAN_OFFLINE ? ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"] : []),
   "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 let failures = 0;
 try {
   const s = await cdp();

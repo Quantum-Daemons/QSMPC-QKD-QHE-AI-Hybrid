@@ -14,6 +14,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 import { ACTION_SKIP, ACTION_START, CSP_PAGES } from "./walk_targets.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4183").replace(/\/$/, "");
@@ -48,6 +49,7 @@ async function connect() {
   throw new Error("Chrome's DevTools endpoint never came up");
 }
 
+await refuseABusyDebuggingPort(PORT, "check_csp.mjs");
 const profile = mkdtempSync(join(tmpdir(), "qsh-csp-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   "--window-size=1280,900", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []),
@@ -56,6 +58,7 @@ const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}
   // CI (QSH_WALKTHROUGH_ORIGIN): `MAP *` alone sent its 301 to an error page (2026-11-20).
   ...(process.env.CSP_OFFLINE ? ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1"] : []),
   "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 let failures = 0;
 try {
   const b = await connect();

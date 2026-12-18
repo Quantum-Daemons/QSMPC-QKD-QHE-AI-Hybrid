@@ -29,6 +29,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 import { ACTION_SKIP, ACTION_START, ALLOWED_HOSTS, ENCODER_CARD, MUST_PRESS, OTHER_PAGES, QCNN_CKKS, USE_CASES, VALIDATIONS }
   from "./walk_targets.mjs";
 
@@ -322,9 +323,11 @@ async function connect() {
   throw new Error("Chrome's DevTools endpoint never came up");
 }
 
+await refuseABusyDebuggingPort(PORT, "live_walk.mjs");
 const profile = mkdtempSync(join(tmpdir(), "qsh-walk-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   "--window-size=1280,900", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 const report = { site: BASE, pages: {} };
 let failures = 0;
 // Where the walk is (Round 86, batch 27). Two walks on 2026-12-04 stopped with "no answer in 1800 s" and nothing else:
