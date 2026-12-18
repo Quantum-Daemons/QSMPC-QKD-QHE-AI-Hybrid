@@ -37,6 +37,11 @@ import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debuggi
 
 /** How long a page's run may take before the scan measures it as unfinished (seconds). */
 const RUN_WAIT_S = 300;
+// How long one DevTools call may go unanswered (Round 86, batch 46). Every wait in a view is a call, and a call had no
+// limit: on 2026-12-18 the gate's system-font scan printed its font, never finished its first view, and said nothing more
+// until `timeout 1500` ended it, while the DejaVu scan beside it measured all 34 views of the same build. A page whose
+// main thread never yields, or a renderer that dies, now ends the scan as a finding that names the view and the call.
+const CALL_S = Number(process.env.CDP_CALL_S ?? 240);
 const BASE = (process.argv[2] ?? "http://localhost:4181").replace(/\/$/, "");
 const WIDTH = Number(process.argv[3] ?? 1280), HEIGHT = Number(process.argv[4] ?? 720);
 const CHROME = process.env.CHROME ?? "google-chrome";
@@ -91,8 +96,14 @@ async function cdp() {
       const ws = new WebSocket(t.webSocketDebuggerUrl);
       await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = bad; });
       let id = 0; const pending = new Map();
-      ws.onmessage = (m) => { const msg = JSON.parse(m.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
-      const send = (method, params = {}) => new Promise((ok) => { const n = ++id; pending.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+      ws.onmessage = (m) => { const msg = JSON.parse(m.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id).ok(msg); pending.delete(msg.id); } };
+      ws.onclose = () => { for (const w of pending.values()) w.bad(new Error(`the browser closed the connection during ${w.method}`)); pending.clear(); };
+      const send = (method, params = {}) => new Promise((ok, bad) => {
+        const n = ++id;
+        const timer = setTimeout(() => { pending.delete(n); bad(new Error(`no answer to ${method} in ${CALL_S} s`)); }, CALL_S * 1000);
+        pending.set(n, { method, ok: (msg) => { clearTimeout(timer); ok(msg); }, bad: (e) => { clearTimeout(timer); bad(e); } });
+        ws.send(JSON.stringify({ id: n, method, params }));
+      });
       return { send, close: () => ws.close() };
     } catch { await sleep(200); }
   }
@@ -429,8 +440,15 @@ try {
   // about "the runner's font" is then read from the run, not assumed.
   console.log(`page font: system-ui measures as ${await ev(s, FONT_PROBE)}`);
   for (const page of PAGES) {
-    const found = await check(s, page);
     const label = `${page.path}${page.tab ? ` [${page.tab}]` : ""}`;
+    let found;
+    try { found = await check(s, page); }
+    catch (e) {
+      failures++;
+      console.log(`  FAIL ${label}`);
+      console.log(`       [page] ${e.message}; the scan stops here, so this view and the ${PAGES.length - PAGES.indexOf(page) - 1} after it were not measured`);
+      break;
+    }
     if (found.length) { failures += found.length; console.log(`  FAIL ${label}`); for (const f of found) console.log(`       ${f}`); }
     else console.log(`  ok   ${label}`);
   }
