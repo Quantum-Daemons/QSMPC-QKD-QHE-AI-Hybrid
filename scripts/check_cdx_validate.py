@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Hold cdx-validate's CISA scorecard of the CBOM to `schemas/cdx-validate/cisa-2026-expected.json` (Round 86, batch 21).
 
-cdx-validate (cdxgen 13.9.0) scores a BOM against CISA's 2026 minimum elements for an SBOM. A CBOM meets some of them by
+cdx-validate (cdxgen 13.10.1) scores a BOM against CISA's 2026 minimum elements for an SBOM. A CBOM meets some of them by
 its nature and cannot meet others (it has no inventory components), so its exit status alone says little. This reads
 its JSON report and fails on any control whose status differs from the expected file's, on a control missing from
 either side, and on a schema failure, so a change in what the file states is a reviewed change to the expected file.
