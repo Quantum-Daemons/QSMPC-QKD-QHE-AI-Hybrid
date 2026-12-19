@@ -25,7 +25,7 @@ CHECKS = ["check_control_plane", "check_relay_pass_pairs", "check_model_cards",
           "check_qsms_field",
           # Round 86, batch 36: review PI-14 on node-seal's own build, read through SEAL's integer NTT, not its decoder.
           "check_ckks_real_encoding",
-          # Round 86, batch 45: D1 v2's card helpers (maps, the block-diagonal model, the MDS illustration, off by default).
+          # Round 86, batch 45: D1 v2's card helpers (maps, the block-diagonal model, the MDS illustration; published since 2026-12-19).
           "check_d1v2",
           # Round 86, batch 46: the secure-storage primitives after ITU-T Y.3808's functional model - every
           # threshold subset, the pad's key accounting, Appendix II's 2,222 hours, and the limits clause 8.3 names.

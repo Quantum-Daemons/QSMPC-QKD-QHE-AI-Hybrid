@@ -67,6 +67,9 @@ const PAGES = [
   { path: "/usecase/finance_aml", run: true }, { path: "/usecase/medical_fl", run: true },
   { path: "/usecase/genomics", run: true }, { path: "/usecase/telecom_ids", run: true },
   { path: "/usecase/satellite_comms", run: true },
+  // D1 v2's card (Round 86, batch 46; published 2026-12-19): its tables, its figures and the MDS illustration, measured
+  // once the tab is open and the card shown.
+  { path: "/usecase/genomics", tab: "3D divergence (D1 v2)", click: ["Show D1 v2"] },
   { path: "/usecase/satellite_comms", tab: "Network" },
   // The lending page (Round 86): on the site since 2026-11-09 and missing from this list until 2026-11-21, so its canvas, charts
   // and tables went unmeasured. After a run, and in the canvas's modelled FHEVM view, which draws nothing until it is chosen.

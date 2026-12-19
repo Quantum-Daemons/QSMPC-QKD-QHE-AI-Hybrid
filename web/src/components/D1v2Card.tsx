@@ -1,7 +1,7 @@
 // D1 v2's card on the genomics page's Models section (Round 86, batch 45; the owner's choices of 2026-11-26 and
 // 2026-12-13): the pre-registered result, a window's pooled map and one person's difference from it in 2D and as a
 // height surface, a classical-MDS illustration that rests on an ASSUMED contact-to-distance conversion, and the twelve
-// windows' linear model run under CKKS in this tab. Off until the owner's panel after 2026-12-19 (`d1v2CardEnabled`).
+// windows' linear model run under CKKS in this tab. On since 2026-12-19, the day the owner gave the authors (`d1v2CardEnabled`).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { encryptedLinear, type FHEResult } from "../lib/clientFHE";
 import { assumedDistances, blockModel, classicalMds, decodeEntry, D1V2_PATH, type D1v2Payload } from "../lib/d1v2";

@@ -8,7 +8,7 @@
  * illustration from an ASSUMED contact-to-distance conversion. Each of those is a place a silent error would draw a
  * wrong picture: a half-float decoded wrongly, a triangle filled in the wrong order, a window's coefficients put
  * against another window's counts, or an MDS that finds the most negative eigenvalue instead of the largest. The
- * card is also off until the owner's panel after 2026-12-19 (nothing AkitaV2-derived is published before then).
+ * card was off until 2026-12-19 (nothing AkitaV2-derived was published before then) and is on since that day.
  *
  * What this asserts, on synthetic data only (no AkitaV2 output):
  *   1. half floats decode exactly for the cases the file uses (normal, subnormal, signed, infinite, NaN);
@@ -16,7 +16,8 @@
  *   3. an int8 difference map multiplies by its scale and keeps -128 as missing;
  *   4. the block-diagonal map gives each window's own W.x + b, and nothing from another window;
  *   5. classical MDS recovers points it is given exact distances for (pairwise distances back within 1e-6);
- *   6. the card is off by default: D1V2_PUBLISHED is false and the preview switch is unset.
+ *   6. the card is on since 2026-12-19, the day the owner gave the authors: D1V2_PUBLISHED is true, so the card shows
+ *      without the preview switch (it was false, and the card off, before that day).
  *
  * HOW IT LOADS THE TS: esbuild bundles the module to a temp ESM file, as check_calibration.mjs does.
  *
@@ -107,12 +108,12 @@ check("half", Number.isNaN(m.halfToFloat(0x7e00)), "NaN");
   check("assumed", d[2] < d[1] && d[1] < d[5], "more predicted contact is not closer");
 }
 
-// 6. Off by default.
-check("off", m.D1V2_PUBLISHED === false, "the card is published before the owner's panel");
-check("off", m.d1v2CardEnabled() === false, "the card is on without the preview switch");
+// 6. On since 2026-12-19 (the owner's choice of 2026-12-14). Before that day these two read false.
+check("published", m.D1V2_PUBLISHED === true, "the card is not published");
+check("published", m.d1v2CardEnabled() === true, "the card is off although it is published");
 
 if (failures.length) {
   console.error(`check:d1v2 FAILED\n  ${failures.join("\n  ")}`);
   process.exit(1);
 }
-console.log("check_d1v2: OK (half floats, the triangle, int8 maps, the block-diagonal model, classical MDS, off by default)");
+console.log("check_d1v2: OK (half floats, the triangle, int8 maps, the block-diagonal model, classical MDS, published since 2026-12-19)");

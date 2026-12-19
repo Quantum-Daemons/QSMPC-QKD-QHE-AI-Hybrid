@@ -1079,7 +1079,7 @@ export function ModelPanel({ usecase, verifications, decrypted }:
                   content: () => <IbmTab usecase={usecase} specs={ibm} verifications={verifications} decrypted={decrypted} /> });
     }
   });
-  // D1 v2 (Round 86, batch 45): off until the owner's panel after 2026-12-19, when its payload is published.
+  // D1 v2 (Round 86, batch 45): on since 2026-12-19, the day the owner gave the authors, with its payload published.
   if (usecase === "genomics" && d1v2CardEnabled()) {
     tabs.push({ id: "d1v2", title: "3D divergence (D1 v2)", content: () => <D1v2Card /> });
   }

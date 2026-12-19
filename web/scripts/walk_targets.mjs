@@ -74,8 +74,11 @@ export const CSP_PAGE_COUNT = OTHER_PAGES.length + USE_CASES.length;
  *  with none of the verbs, so they are named. The CSP walk presses each under the policy; the live walk presses each
  *  after the run and reads what it added (the owner's choice of 2026-12-02). */
 export const ACTION_START = "^(Run|Load|Compute|Check|Score|Aggregate|Train|Simulate|Fetch|Verify|Federate|Compare encrypted aggregation"
-  + "|Sum under threshold BGV|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b";
+  + "|Sum under threshold BGV|Show D1 v2|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b";
 export const ACTION_SKIP = "download|reset|stop|pause|cancel|clear";
+// "Show D1 v2" (Round 86, batch 46): the genomics Models panel's D1 v2 tab, published 2026-12-19, opens its card with it,
+// and the card's "Run the twelve windows' model under CKKS" then starts with a verb above. Both walks press it as they go
+// through the tabs; it is not in MUST_PRESS, whose labels the live walk presses without opening a tab first.
 
 /** Where a label above is built by a template, the source text that builds it, so the gate can find it in web/src;
  *  every other label is looked for as written. */

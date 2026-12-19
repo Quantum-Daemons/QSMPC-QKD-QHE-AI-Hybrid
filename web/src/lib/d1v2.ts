@@ -1,10 +1,11 @@
 // D1 v2's card (Round 86, batch 45): decoding the pooled maps, the twelve windows' linear model as one block-diagonal
 // map for CKKS, and the classical-MDS illustration. The payload is written by scripts/data/build_d1v2_card.py. The owner's
-// choice of 2026-12-12: nothing AkitaV2-derived is published before 2026-12-19, so the card is off unless
-// `D1V2_CARD_ENABLED` (or VITE_D1V2_CARD=1 for a local preview) turns it on.
+// choice of 2026-12-12: nothing AkitaV2-derived was published before 2026-12-19; the card was off until that day, when
+// `D1V2_PUBLISHED` turned it on (VITE_D1V2_CARD=1 was the local preview before it).
 
-/** Off until the owner's panel after 2026-12-19 turns it on with the payload in web/public/data/genomics. */
-export const D1V2_PUBLISHED = false;
+/** On since 2026-12-19, the day the owner gave the authors (the owner's choice of 2026-12-14), with the payload in
+ *  web/public/data/genomics. */
+export const D1V2_PUBLISHED = true;
 export function d1v2CardEnabled(): boolean {
   // `env` is Vite's; the node checks bundle this file without it.
   return D1V2_PUBLISHED || (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_D1V2_CARD === "1";
