@@ -39,8 +39,7 @@ cut over the bundled rows is reported beside it as `prs_pooled_cut`. Below, `_cu
 against its own cut, and the pooled cut keeps its own check.
 
 THE CUT AFTER DECRYPTION (2026-11-26, the owner's choice). A person's cut names their super-population, so the page adds it
-to the decrypted logits instead of handing it to the evaluator, and web/src/lib/clientFHE.ts stays as the FHE.org poster
-cites it. The harness routes clientFHE through a wrapper that records every call the page makes into it;
+to the decrypted logits instead of handing it to the evaluator, and web/src/lib/clientFHE.ts stays as it is. The harness routes clientFHE through a wrapper that records every call the page makes into it;
 `test_the_evaluator_is_never_given_a_persons_cut` asserts that no run enters an evaluation other than the two linear ones,
 that each of those is handed a zero bias and no per-row bias, and, on seed 0's run, the published weights and the bundled
 rows, so the cut is folded into nothing the evaluator sees.

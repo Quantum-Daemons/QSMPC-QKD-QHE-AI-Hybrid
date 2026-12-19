@@ -2,8 +2,8 @@
  * The fully encrypted medical student under CKKS, in its own context (Round 86, 2026-11-19).
  *
  * `medical_fl.square_student` is a convolution, a square, an average pool and a dense layer: multiplicative depth 3. The
- * page's own context (`clientFHE.ts`, 60+40+40+60 bits) allows two rescales, and the FHE.org poster describes that module,
- * so it is left as it is until the poster's notice on 2026-12-18. This module builds its own node-seal context for each
+ * page's own context (`clientFHE.ts`, 60+40+40+60 bits) allows two rescales, and the other pages' encrypted models rely
+ * on that module as it is. This module builds its own node-seal context for each
  * parameter set that passed the pre-registered fidelity criterion (`references/medical-square-student-preregistration.md`
  * and its addendum for A2), read from the published `weights.json`, which lists exactly those: A2, N = 8192 with
  * 48+34+34+34+52 bits at scale 2^34, and B, N = 16384 with 60+40+40+40+60 at 2^40. The first N = 8192 set (50+30+30+30+50

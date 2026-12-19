@@ -468,7 +468,7 @@ $`N = 8192`$, a 202-bit modulus), and encrypts nothing of the visitor's. What ea
 `medical_fl.square_student` (Round 86, 2026-11-19, the owner's choice) runs end to end under CKKS in the tab, with no
 layer decrypted in between: a convolution, a square, an average pool and a dense layer, multiplicative depth 3, so
 `web/src/lib/clientFHESquare.ts` builds its own node-seal context rather than use the page's (60+40+40+60 bits, two
-rescales), which the FHE.org poster describes. It was pre-registered (`references/medical-square-student-preregistration.md`
+rescales). It was pre-registered (`references/medical-square-student-preregistration.md`
 and its addendum for set A2) and measured by `scripts/train/medical_square_student.py`
 (`docs/measurements/medical-square-student-2026-11-19.json`).
 

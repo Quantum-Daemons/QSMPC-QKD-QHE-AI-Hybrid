@@ -12,8 +12,7 @@
  *
  * The last layer's shares go into the existing 2PC argmax, so neither party learns the logits and both learn the class.
  *
- * WHY IT IS A SEPARATE MODULE. `clientFHE.ts` was cited by a submitted poster and stayed as it was until its notification
- * (2026-12-18; the freeze was lifted on 2026-12-19). It decrypts each layer's
+ * WHY IT IS A SEPARATE MODULE. `clientFHE.ts` decrypts each layer's
  * outputs in the clear; this module is the path that does not.
  *
  * WHAT THIS IS NOT, and the page says so. Both parties run in one tab, as the page's other 2PC does, so the separation is notional while

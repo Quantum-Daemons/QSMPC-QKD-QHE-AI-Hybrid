@@ -8,7 +8,7 @@ through CKKS: 135 ciphertexts, about 21 s.
 
 node has no Web Worker, so these hold the wiring that the measurement depends on:
 - the page calls the off-thread entry point;
-- the worker runs the same function, so `clientFHE.ts` (frozen for the poster) is not copied or bypassed;
+- the worker runs the same function, so `clientFHE.ts` is not copied or bypassed;
 - Vite can bundle the worker;
 - a worker that fails is not retried on the page's thread, where the failure would hide behind 21 s of blocked input.
 
