@@ -71,8 +71,9 @@ def rows() -> list[dict]:
 def test_every_row_has_a_stable_id_and_a_changed_day(rows: list[dict]) -> None:
     ids = [r["id"] for r in rows]
     # 31 rows on 2026-12-03; RG32 added six on 2026-12-06 (tests/test_r86_regulatory_clock_rg32.py); on 2026-12-18 the
-    # companies' 2029 row was split, when Cloudflare moved its own target to 2027 (companies-cloudflare-2027).
-    assert len(ids) == len(set(ids)) == 38, ids
+    # companies' 2029 row was split, when Cloudflare moved its own target to 2027 (companies-cloudflare-2027); RG33 added
+    # seven on 2026-12-19 (the root programs' P-256 dates, CSA's two, ASD's three and EO 14412's 270-day items).
+    assert len(ids) == len(set(ids)) == 45, ids
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     for r in rows:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["id"]), r["id"]

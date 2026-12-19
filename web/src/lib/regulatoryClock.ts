@@ -31,6 +31,11 @@
  * on quantum-safe migration, each read in a browser at its primary source on 2026-12-06. The ISM controls date from its
  * December 2024 edition and stand in the December 2026 one; ACM v3 recommends and the Quantum Act and MAS's circular are
  * proposals, so none of these rows binds anyone today except as the ISM's own assessment framework.
+ *
+ * RG33 (the owner's choice of 2026-12-19): the root programs' P-256 dates, Singapore CSA's migration guidance, ASD's
+ * planning milestones and EO 14412's two 270-day items, each read at its primary source on 2026-12-18 or 2026-12-19
+ * (Apple's and Microsoft's in their own GitHub repositories, ASD's page in a browser). The three root programs share one
+ * row on 2027-03-15 and the two 270-day items one row, so that labels a few weeks apart do not crowd one lane.
  */
 /** "announced" (Round 86): a schedule its issuer states it will follow, in a final document that does not itself bind anyone. NIST IR 8547
  *  says "NIST will deprecate ... after 2030 and disallow ... after 2035", and "deprecated" there still means "may be used, but there is some
@@ -68,6 +73,12 @@ export const SOURCES = {
   google: { label: "Google", url: "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/" },
   // Read on 2026-12-18 (Round 86, batch 46, the 12-18 fact-check): NIST's statement of 2026-12-03 and Japan's Cybersecurity
   // Strategy, which the CBOM check's Japan row (actions/cbom-check/rules/japan.json) already cites.
+  // RG33 (the owner's choice of 2026-12-19).
+  appleRoot: { label: "Apple Root Program Policy v2.1", url: "https://github.com/apple/apple-root-program/blob/main/policy.md" },
+  microsoftRoot: { label: "Microsoft Trusted Root Program, 4 Dec 2026", url: "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md" },
+  chromeP256: { label: "Chrome, 3 Dec 2026", url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/" },
+  csaSg: { label: "CSA Singapore, 14 Oct 2026", url: "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/" },
+  asdPlanning: { label: "ASD, Planning for PQC", url: "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography" },
   nistStatement: { label: "NIST statement, 3 Dec 2026", url: "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" },
   japanStrategy: { label: "Cybersecurity Strategy (Japanese)", url: "https://www.cyber.go.jp/pdf/policy/kihon-s/cs_strategy2025.pdf" },
   // RG30 (the owner's choice of 2026-12-03): each read in a browser on 2026-12-03.
@@ -137,6 +148,15 @@ export const CLOCK: ClockRow[] = [
     what: "first steps; national roadmaps; planning and pilots initiated for high- and medium-risk use cases", firmness: "target", sources: [SOURCES.nisRoadmap] },
   { id: "us-nss-new-nss-acquisitions", changed: "2026-11-02", lane: "US NSS", short: "new NSS acquisitions", when: "2027-01-01", t: 2027.0, instrument: "CNSSP 15 (CNSA 2.0)", binds: "US national security systems ONLY",
     what: "CNSA 2.0 algorithms required in all new acquisitions", firmness: "requirement", sources: [SOURCES.cnsa] },
+  { id: "australia-asd-plan", changed: "2026-12-19", lane: "Australia", short: "ASD plan", when: "end of 2026", t: 2027.0, instrument: "ASD, Planning for post-quantum cryptography (last reviewed 2025-09-22)",
+    binds: "organisations, as ASD's advice; the ISM row carries the ISM's own limits",
+    what: "a refined plan for the transition to PQC", firmness: "advice", sources: [SOURCES.asdPlanning] },
+  { id: "companies-p256-ca-2027", changed: "2026-12-19", lane: "Companies", short: "P-256 CA keys", when: "2027-03-15", t: 2027.2, instrument: "Apple Root Program Policy v2.1 (effective 2026-12-10), section 1.7.1; Microsoft Trusted Root Program (4 December 2026); Chrome (3 December 2026, updated 11 December)",
+    binds: "certificate authorities in those root programs, and the sites whose chains use them; Chrome's change leaves locally trusted private PKIs alone",
+    what: "ECDSA P-256 CA keys stop being trusted: Apple blocks its program's P-256 CA certificates on this date, and from 2027-01-15 already requires that no subscriber certificate be signed with a P-256 key; Microsoft removes trust in P-256 roots in Windows on 2027-02-23 and in Edge on this date; Chrome intends to stop trusting P-256 CA keys in chains to its root store from this date", firmness: "announced", sources: [SOURCES.appleRoot, SOURCES.microsoftRoot, SOURCES.chromeP256] },
+  { id: "us-federal-eo14412-270-days", changed: "2026-12-19", lane: "US federal", short: "CBOM elements, VDP rule", when: "~2027-03-19", t: 2027.21, instrument: "EO 14412, sec. 5(d) and sec. 6(d)",
+    binds: "CISA with NIST (5(d), public guidance) and the FAR Council (6(d), a proposed rule for federal contractors)",
+    what: "within 270 days of the order: CISA's public guidance on the minimum elements of a cryptographic bill of materials (5(d)), and a proposed FAR rule for contractor vulnerability disclosure programs that take reports of cryptographic vulnerabilities, including a lack of encryption and the use of non-FIPS-approved algorithms (6(d))", firmness: "ordered", sources: [SOURCES.eo14412] },
   { id: "companies-cloudflare-2027", changed: "2026-12-18", lane: "Companies", short: "Cloudflare 2027", when: "2027", t: 2027.5, instrument: "Cloudflare (3 December 2026)", binds: "its own products and internal infrastructure",
     what: "all Cloudflare products and their internal infrastructure fully post-quantum, brought forward from 2029", firmness: "target", sources: [SOURCES.cloudflare] },
   { id: "eu-art-13-deferred", changed: "2026-11-02", lane: "EU", short: "Art. 13 (deferred)", when: "2027-12-02", t: 2027.92, instrument: "EU AI Act, Art. 13 (Annex III)", binds: "EU high-risk AI systems",
@@ -151,6 +171,9 @@ export const CLOCK: ClockRow[] = [
     what: "discovery and assessment complete; an initial migration plan built", firmness: "target", sources: [SOURCES.ncscTimelines] },
   { id: "eu-annex-i-deferred", changed: "2026-11-02", lane: "EU", short: "Annex I (deferred)", when: "2028-08-02", t: 2028.58, instrument: "EU AI Act (Annex I products)", binds: "EU high-risk AI in regulated products",
     what: "high-risk obligations for AI embedded in regulated products (deferred)", firmness: "deferred", sources: [SOURCES.aiAct, SOURCES.omnibus] },
+  { id: "australia-asd-start", changed: "2026-12-19", lane: "Australia", short: "ASD start", when: "end of 2028", t: 2029.0, instrument: "ASD, Planning for post-quantum cryptography (last reviewed 2025-09-22)",
+    binds: "organisations, as ASD's advice",
+    what: "the transition to PQC commenced, starting with critical systems and data", firmness: "advice", sources: [SOURCES.asdPlanning] },
   { id: "companies-2029-targets", changed: "2026-12-18", lane: "Companies", short: "Google 2029", when: "2029", t: 2029.5, instrument: "Google", binds: "its own products",
     what: "Google sets its PQC migration timeline (Cloudflare, also at 2029 until 2026-12-03, moved its own to 2027: the row of that year)", firmness: "target", sources: [SOURCES.google] },
   { id: "us-federal-tls-1-3-support", changed: "2026-11-02", lane: "US federal", short: "TLS 1.3 support", when: "2030-01-02", t: 2030.0, instrument: "OMB M-26-15, sec. 4, under EO 14306 (EO 14144 sec. 4(f)(ii) as amended)", binds: "US federal agencies, not NSS (for NSS, EO 14306 has NSA issue the requirement)",
@@ -175,6 +198,12 @@ export const CLOCK: ClockRow[] = [
   { id: "g7-critical-systems", changed: "2026-12-03", lane: "G7", short: "critical systems", when: "2030-2032", t: 2031.0, instrument: "G7 Cyber Expert Group statement (January 2026)",
     binds: "no one: the statement says it does not set guidance or regulatory expectations (financial sector)",
     what: "the most critical systems addressed, for example, in 2030-32", firmness: "target", sources: [SOURCES.g7ceg] },
+  { id: "australia-asd-done", changed: "2026-12-19", lane: "Australia", short: "ASD done", when: "end of 2030", t: 2031.0, instrument: "ASD, Planning for post-quantum cryptography (last reviewed 2025-09-22)",
+    binds: "organisations, as ASD's advice",
+    what: "the transition to PQC completed", firmness: "advice", sources: [SOURCES.asdPlanning] },
+  { id: "singapore-csa-cii", changed: "2026-12-19", lane: "Singapore", short: "CSA CII", when: "2031", t: 2031.5, instrument: "CSA's quantum-safe migration guidance (14 October 2026)",
+    binds: "owners of Critical Information Infrastructure in Singapore, as CSA's guidance (MAS's draft circular sets its own date for financial institutions)",
+    what: "the migration of CII systems to quantum-safe cryptography completed", firmness: "target", sources: [SOURCES.csaSg] },
   { id: "us-federal-pqc-signatures", changed: "2026-11-05", lane: "US federal", short: "PQC signatures", when: "2031-12-31", t: 2032.0, instrument: "EO 14412, sec. 4(b), via OMB M-26-15 (Phase 4)", binds: "US federal high-value assets and high impact systems (not NSS); OMB M-26-15 adds systems with highly sensitive data and systems an agency finds likely to be particularly vulnerable",
     what: "PQC digital signatures", firmness: "requirement", sources: [SOURCES.eo14412, SOURCES.m2615] },
   { id: "us-nss-all-nss-use", changed: "2026-11-02", lane: "US NSS", short: "all NSS use", when: "2031-12-31", t: 2032.0, instrument: "CNSSP 15 (CNSA 2.0)", binds: "US national security systems ONLY",
@@ -195,6 +224,9 @@ export const CLOCK: ClockRow[] = [
   { id: "g7-overall-2035", changed: "2026-12-03", lane: "G7", short: "overall 2035", when: "2035", t: 2035.5, instrument: "G7 Cyber Expert Group statement (January 2026)",
     binds: "no one: the statement calls the range non-authoritative (financial sector)",
     what: "2035 as an overall target date, as current guidance often points to", firmness: "target", sources: [SOURCES.g7ceg] },
+  { id: "singapore-csa-all", changed: "2026-12-19", lane: "Singapore", short: "CSA others", when: "2035", t: 2035.5, instrument: "CSA's quantum-safe migration guidance (14 October 2026)",
+    binds: "other organisations in Singapore exposed to the quantum threat, encouraged by CSA",
+    what: "the migration to quantum-safe cryptography completed", firmness: "target", sources: [SOURCES.csaSg] },
   { id: "eu-medium-risk-done", changed: "2026-11-24", lane: "EU", short: "medium-risk done", when: "2035-12-31", t: 2036.0, instrument: "EU NIS CG PQC roadmap v1.1", binds: "EU Member States, as a roadmap they issued under a non-binding Commission Recommendation (2024-04-11), not law",
     what: "medium-risk completed; low-risk \"completed as much as feasible\"", firmness: "target", sources: [SOURCES.nisRoadmap] },
   { id: "canada-all-systems-done", changed: "2026-12-03", lane: "Canada", short: "all systems done", when: "2035-12-31", t: 2036.0, instrument: "TBS SPIN, 6.3.7; CCCS ITSM.40.001",

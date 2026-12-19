@@ -2,6 +2,21 @@
  "about": "regulatoryClock.ts rows: id, the day each last changed, and a SHA-256 of what it says. Written by scripts/regulatory_clock_fingerprints.py --write.",
  "rows": [
   {
+   "id": "australia-asd-done",
+   "changed": "2026-12-19",
+   "sha256": "7d388538390ff6b1d339738d9842a018cac576ca49a2868e14b8e1e7bf47036a"
+  },
+  {
+   "id": "australia-asd-plan",
+   "changed": "2026-12-19",
+   "sha256": "cc31df7793c5177ec6ca40bd56a2f11014eaa0cf15e35c228a71a3fe0573bb95"
+  },
+  {
+   "id": "australia-asd-start",
+   "changed": "2026-12-19",
+   "sha256": "12d8b2d87813176145a57da64b25ea7b09ad696de52f8f76a03d3155ee16535f"
+  },
+  {
    "id": "australia-ism-limits",
    "changed": "2026-12-06",
    "sha256": "74d4be31f357ed58bcc68c1a71adaa6b35ea4fde5ea5a28618268a3b237bf77d"
@@ -35,6 +50,11 @@
    "id": "companies-cloudflare-2027",
    "changed": "2026-12-18",
    "sha256": "7210b2f3bbaa20cbae436c4d27f0e7a4cb03704c3f683bdf4ce5a9dad35f9b62"
+  },
+  {
+   "id": "companies-p256-ca-2027",
+   "changed": "2026-12-19",
+   "sha256": "096c98167dc3d75ced6034809b768efc7c5266a795601b98a6027d43351fb03c"
   },
   {
    "id": "eu-acm-v3",
@@ -117,6 +137,16 @@
    "sha256": "9f6f0c9b72b1810050d11a1752e538f313ce39bb077de6af4b40621666198495"
   },
   {
+   "id": "singapore-csa-all",
+   "changed": "2026-12-19",
+   "sha256": "53de44cd88d3a93d700fc7ab7fcf5174100ae876ed85ba7dd337b3c75aa0cc51"
+  },
+  {
+   "id": "singapore-csa-cii",
+   "changed": "2026-12-19",
+   "sha256": "c53cb319855a6941cc211224a9dd0410ffa7ca71eb04945aa7d34d934423ed3d"
+  },
+  {
    "id": "singapore-mas-all",
    "changed": "2026-12-06",
    "sha256": "024747c185f7d52424273794f2442b546db8a40f45db85867a48b1806c2d1960"
@@ -150,6 +180,11 @@
    "id": "us-federal-agency-plans-due",
    "changed": "2026-11-02",
    "sha256": "03b5279720eed8af0de555b44012da6a157e776a35bac12c67ee09182a2aa5ea"
+  },
+  {
+   "id": "us-federal-eo14412-270-days",
+   "changed": "2026-12-19",
+   "sha256": "e60050e974111167c66ec5fba07cd19fb70a35aded578b382480309aa5fd0775"
   },
   {
    "id": "us-federal-far-proposal-due",
