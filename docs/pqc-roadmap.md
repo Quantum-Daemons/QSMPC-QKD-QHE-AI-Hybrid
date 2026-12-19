@@ -182,7 +182,8 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   2030-12-31 and digital signatures by 2031-12-31 (section 4(b)). For contractors, section 6(c) directs
   the FAR Council to publish a *proposed* rule within 180 days (about 2026-12-19) amending the FAR to
   require covered contractors to comply by 2030-12-31 with NIST's FIPS, including all applicable FIPS
-  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-11-23 (its API: since
+  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-12-19 (read at 10:5x JST: no
+  FAR document since 2026-12-01, none in the public-inspection list for 2026-12-21 and 2026-12-22; as of 2026-11-23, its API: since
   2026-06-22 the FAR's proposed rules are the Revolutionary FAR Overhaul's parts of 2026-06-23 and 2026-09-18,
   none mentioning post-quantum, and the only document mentioning quantum and the FAR is the order itself).
   **National Security Systems are excluded** and stay on CNSA 2.0. This is the binding US

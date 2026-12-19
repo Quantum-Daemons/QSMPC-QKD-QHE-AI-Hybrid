@@ -8597,12 +8597,29 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
   status at ETSI; if published, decide whether the control plane and the key delivery move to the new editions.
 - **BLOCKED UNTIL 2026-12-20.** EO 14413 section 3(a) directs a National Quantum Strategy update within 180 days, about 2026-12-19 (this register,
   above). If it or section 5 carries a migration or deployment directive, cite it in `docs/pqc-roadmap.md` as a roadmap instrument.
+  **DEADLINE EXECUTED Round 86** (read on 2026-12-19 at 10:5x JST, the evening of 2026-12-18 in Washington). No updated
+  Strategy: quantum.gov's strategy page still leads with the 2018 overview and its newest news item is of 2026-09-17,
+  and the Federal Register has no document naming the National Quantum Strategy since 2026-11-01. The 180 days end on
+  2026-12-19, a Saturday, so the roadmap cites none yet; the next line re-reads it.
+- **BLOCKED UNTIL 2026-12-23.** Read quantum.gov, the White House's OSTP pages and the Federal Register for EO 14413's
+  updated National Quantum Strategy (due about 2026-12-19). If it appeared and it or section 5 carries a migration or
+  deployment directive, cite it in `docs/pqc-roadmap.md`; if not, say so and set the next date.
 - **BLOCKED UNTIL 2026-12-19.** The FHE.org 2027 poster's notification is due 2026-12-18, and until then `main` keeps what the poster states and cites
   (`tests/test_poster_freeze_until_the_notice.py`). After it: lift that gate. The node-seal upgrade came first: on 2026-12-06 the
   owner chose to move to 7.1.0 before the notice, and Round 86's batch 36 made it, with the poster's CKKS parameters and
   `clientFHE.ts` unchanged and the gate checking the move.
+  **DEADLINE EXECUTED Round 86** (2026-12-19). The notification came on 2026-12-18, and batch 46 lifted the gate: the
+  checks on the eleven cited files, the CKKS parameters and `clientFHE.ts`'s bytes are gone, so `clientFHE.ts` may change
+  again; what stays checks the node-seal move and the development guide's line for a reader who follows the poster's link.
 - **BLOCKED UNTIL 2026-12-20.** The FAR Council's proposed rule was due within 180 days, about 2026-12-19
   (`docs/pqc-roadmap.md`, this register above). Read the Federal Register and update the roadmap's row.
+  **DEADLINE EXECUTED Round 86** (read on 2026-12-19 at 10:5x JST). The Federal Register's API lists no document of the
+  Federal Acquisition Regulation System since 2026-12-01, and its public-inspection list, which already holds the issues
+  of 2026-12-21 and 2026-12-22, has none naming the FAR, quantum or cryptography. The roadmap's row says so, dated; the
+  180 days end on a Saturday, so the next line reads the following issues.
+- **BLOCKED UNTIL 2026-12-23.** Read the Federal Register (the issues of 2026-12-21 to 2026-12-23 and the public-inspection
+  list) for EO 14412 section 6(c)'s proposed FAR rule. If it appeared, cite it in `docs/pqc-roadmap.md` and the regulatory
+  clock's row; if not, record that the 180 days passed without it.
 
 ### The finance page draws its decision curve, and three records catch up with decisions
 
