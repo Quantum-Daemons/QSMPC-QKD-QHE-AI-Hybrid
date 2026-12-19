@@ -34,17 +34,19 @@ FINANCE_KEYS = ("finance_aml.gnn", "finance_aml.gbm", "finance_aml.student")
 
 def test_the_ceiling_is_the_best_small_hi_row_of_the_published_table() -> None:
     """Since 2026-12-04 (the owner's choice of that day) the ceiling is ExSTraQt's Table 2 row under GFP's split, the
-    highest published HI-Small figure found, a preprint with features computed offline, both stated beside it; TCEE's
-    row (the ceiling from 2026-11-29) and MEGA's Table 16 (before it) stay named in the source."""
+    highest published HI-Small figure found, with features computed offline, stated beside it; TCEE's row (the ceiling
+    from 2026-11-29) and MEGA's Table 16 (before it) stay named in the source. It was cited as "a preprint with no venue
+    stated" until 2026-12-18, when Crossref and ACM showed the paper in ACM SAC '26's proceedings: the venue is named and
+    the arXiv version, where the figures were read, stays named."""
     m = registry.M_AML
     assert m.ceiling == 0.789
     src = m.ceiling_source
-    for frag in ("ExSTraQt", "Table 2", "arXiv:2604.02899v1", "a preprint with no venue stated", "78.90 +/- 0.23",
+    for frag in ("ExSTraQt", "Table 2", "arXiv:2604.02899v1", "ACM SAC '26", "doi:10.1145/3748522.3779790", "78.90 +/- 0.23",
                  "GFP's split", "80.89 +/- 0.32", "batch (offline) mode", "2026-12-04",
                  "TCEE-PNA with Pair-PNA and Nbr-Attn", "ACM ICAIF '26", "arXiv:2610.29667v1", "77.88 +/- 1.34",
                  "64/19/17", "Chronos-2", "49.28", "Table 16", "arXiv:2412.00241v3", "75.81 +/- 0.75"):
         assert frag in src, (frag, src)
-    for stale in ("v2", "74.88", "74.69", "MEGA(PNA)-GIN", "68.16", "accepted for publication"):
+    for stale in ("v2", "74.88", "74.69", "MEGA(PNA)-GIN", "68.16", "accepted for publication", "a preprint with no venue"):
         assert stale not in src, (stale, src)
     # The ceiling is read from the source text, not kept apart from it.
     assert f"{m.ceiling * 100:.2f}" in src

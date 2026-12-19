@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { OTHER_PAGES, USE_CASES } from "./walk_targets.mjs";
 import { linkStatus } from "./link_status.mjs";
 import net from "node:net";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 // Node tries each address of a host for 250 ms by default before the next (happy eyeballs), and a host that far away
 // fails them all: on 2026-12-04 the dataset repository in Geneva was listed unreachable from Japan twice while curl -4
@@ -51,10 +52,12 @@ async function connect() {
 }
 
 // Gather the links, page by page.
+await refuseABusyDebuggingPort(PORT, "check_links.mjs");
 const profile = mkdtempSync(join(tmpdir(), "qsh-links-"));
 const chrome = spawn(process.env.CHROME ?? "google-chrome", ["--headless=new", `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${profile}`, "--window-size=1280,900", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []),
   "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 const where = new Map();   // link -> the pages that carry it
 try {
   const b = await connect();

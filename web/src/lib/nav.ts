@@ -7,6 +7,7 @@ export const NAV = [
   { to: "/validations", label: "Validations", short: "VALID" },
   { to: "/orchestration", label: "E2E Orchestration", short: "E2E" },
   { to: "/usecases", label: "Use Cases", short: "CASES" },
+  { to: "/secure-storage", label: "Quantum Secure Storage", short: "STOR" },
 ];
 
 /** The collapsed sidebar's label for a use case: the first word of its sidebar label, three letters

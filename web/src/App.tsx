@@ -4,6 +4,7 @@ import Value from "./pages/Value";
 import Validations from "./pages/Validations";
 import Orchestration from "./pages/Orchestration";
 import UseCases from "./pages/UseCases";
+import SecureStorage from "./pages/SecureStorage";
 import UseCasePage from "./pages/UseCasePage";
 import { USECASES } from "./lib/useCases";
 import { useEffect, useState } from "react";
@@ -133,6 +134,10 @@ export default function App() {
           <Route path="/orchestration" element={<Orchestration />} />
           <Route path="/usecases" element={<UseCases />} />
           <Route path="/usecase/:id" element={<UseCasePage />} />
+          {/* Round 86, batch 46: a model after ITU-T Y.3808's functional architecture - Shamir shares
+              under one-time pads from a key pool, walked through its Appendix I. Client-only, like
+              every other route; no key management entity is contacted. */}
+          <Route path="/secure-storage" element={<SecureStorage />} />
           {/* Without this, an unknown path rendered the sidebar next to an empty <main>, which reads
               as a broken page rather than a wrong address. */}
           <Route path="*" element={<NotFoundPage />} />

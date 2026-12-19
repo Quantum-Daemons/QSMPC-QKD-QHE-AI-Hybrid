@@ -21,7 +21,8 @@
  *      as the classical exchange it is. Both figures drew a quantum QSDC arrow there until Round 80;
  *   6. the legend lists the lanes the canvas draws and no others, and the key bus exactly where a
  *      stage reads the session key (the PSI, which seals its OPRF messages under keys derived from it;
- *      since Round 84 the federated masks take their seeds from X25519). Until Round 81 it listed all five
+ *      since Round 84 the federated masks take their seeds from a key agreement per pair, X25519 and, since
+ *      Round 86 batch 46, ML-KEM-768). Until Round 81 it listed all five
  *      everywhere, so telecom and satellite explained CKKS, MPC and key lanes neither draws. Since Round 86
  *      (batch 4) telecom's IDS stage draws its CKKS and garbled-circuit halves, which round86-batch3 put in it,
  *      and its caption says the argmax runs on shares; satellite still draws neither;
@@ -166,7 +167,7 @@ for (const usecase of Object.keys(m.USECASE_SPECS)) {
 check("legend", legend("genomics").keyBus === false && legend("genomics", { qsmpcOp: "psi" }).keyBus === true,
   "genomics' key bus does not follow its QSMPC op: none for the secure sum, one for the PSI");
 check("legend", legend("medical_fl").keyBus === false,
-  "medical's legend lists the key bus, but its federated masks take their seeds from X25519, not the session key");
+  "medical's legend lists the key bus, but its federated masks take their seeds from ML-KEM-768 with X25519, not the session key");
 for (const usecase of Object.keys(m.USECASE_SPECS)) {
   const fed = rowsOf(usecase).filter(({ s, row }) => s.stageId === "federated_training" && m.consumesSessionKey(s, row));
   check("legend", fed.length === 0, `${usecase}: the key bus reaches federated_training, which reads no session key`);

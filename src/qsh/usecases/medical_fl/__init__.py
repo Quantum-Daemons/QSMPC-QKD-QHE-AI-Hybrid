@@ -4,11 +4,11 @@ Several hospitals jointly train a diagnostic model without sharing patient data
 (federated learning with pairwise-mask aggregation), then a clinician runs a
 private inference that never exposes the patient's record to the server.
 
-Each pair of hospitals agrees its mask seed by X25519 for the run, so an aggregator holding only the
-public keys and the masked updates cannot remove a mask; the masks are SHAKE-256 words added to the
-fixed-point update modulo 2^32, so they cancel exactly (until Round 85 they were reals added in float64,
-which hid an update only partially). Every hospital runs in this process, and there is no dropout
-recovery or key authentication (see :mod:`qsh.ai.federated`).
+Each pair of hospitals agrees its mask seed by ML-KEM-768 with X25519 for the run, so an aggregator
+holding only the public keys, the ML-KEM ciphertexts and the masked updates cannot remove a mask; the
+masks are SHAKE-256 words added to the fixed-point update modulo 2^32, so they cancel exactly (until
+Round 85 they were reals added in float64, which hid an update only partially). Every hospital runs
+in this process, and there is no dropout recovery or key authentication (see :mod:`qsh.ai.federated`).
 Where the CNN variant runs the masked FHE-to-MPC
 conversion, every CKKS slot the client can decode is masked since Round 84 (independent masks in
 each real and imaginary part on TenSEAL), so the client's whole view is bounded per run by

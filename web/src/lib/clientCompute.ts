@@ -25,7 +25,7 @@ import type { OcclusionMap } from "./cnnSaliency";
 import type { HybridCnnResult } from "./clientHybridCnn";
 import type { QcnnCkksResult } from "./clientQcnnCkks";
 import { clientTrainScoreIDS } from "./clientIDS";
-import { clientQFL, secaggClientSeeds, secaggKeyPairs, secureAggregate } from "./clientQFL";
+import { clientQFL, secaggClientSeeds, secaggKeyPairs, secaggPairKems, secureAggregate } from "./clientQFL";
 import { secureArgmax, warmMPC } from "./clientMPC";
 import { randomBelow } from "./csprng";
 import { optimizeQKD } from "./clientOptiQKD";
@@ -2136,7 +2136,7 @@ export function runClientPipeline(
   /** The model 5G-NIDD's two base stations federated (Round 86, batch 6; the owner's choice of 2026-11-26).
    *
    * Two things run here, in this tab. The last round's secure aggregation is replayed: two notional stations draw fresh
-   * X25519 key pairs, agree their pair seed, mask their last local models weighted by their shares of the fit rows, and
+   * X25519 and ML-KEM-768 key pairs, agree their pair seed, mask their last local models weighted by their shares of the fit rows, and
    * the aggregator's sum is checked against the shipped global model coordinate by coordinate, bit for bit in the masks'
    * 2^-20 fixed point (the offline run's global model IS that sum, so any difference is a fault of this path). Then the
    * global model is scored under CKKS on the student's 2,048 held-out flows, each named by its station, and criterion 3
@@ -2152,7 +2152,8 @@ export function runClientPipeline(
     const t0 = performance.now();
     const keyPairs = secaggKeyPairs(2);
     const publicKeys = keyPairs.map((kp) => kp.publicKey);
-    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+    const kems = secaggPairKems(keyPairs);
+    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
     const { aggregate, maskedShares } = secureAggregate(fed.lastLocal.map(flat), fed.weights, pairSeeds, 0);
     const replayMs = performance.now() - t0;
     const want = flat(fed.global);
@@ -2190,7 +2191,7 @@ export function runClientPipeline(
       encrypted: { rows: bt.rows, ciphertexts: bt.ciphertexts, ms: bt.fheMs, maxAbsError: bt.maxAbsError, decidedFlips,
                    criterion3, perStation },
     };
-    emit("log", stage, `5G-NIDD federation: the last round's masked sum replayed in this tab with fresh X25519 keys, `
+    emit("log", stage, `5G-NIDD federation: the last round's masked sum replayed in this tab with fresh X25519 and ML-KEM-768 keys, `
       + `${exact} of ${want.length} coordinates equal to the shipped global model bit for bit; that model under CKKS over `
       + `${bt.rows.toLocaleString("en-US")} held-out flows (${perStation.map((p) => `${p.rows} from ${p.station}`).join(", ")}), `
       + `max |decrypted - plaintext logit| ${bt.maxAbsError.toExponential(3)}, ${decidedFlips} decision(s) flipped beyond twice that; `
@@ -3659,18 +3660,25 @@ export function runClientPipeline(
             {
               const keyBytes = h.publicKeys.reduce((n, k) => n + k.length / 2, 0);
               holds(stage, { party: "many", what: "its patients' records, which never leave it", kept: true });
-              message(stage, { from: "many", to: "b", what: "its X25519 public key, for the pairwise mask seeds",
-                bytes: keyBytes, count: h.centres.length, protection: "public" });
-              message(stage, { from: "b", to: "many", what: "every hospital's public key, relayed before the first round",
+              message(stage, { from: "many", to: "b",
+                what: "its X25519 public key and ML-KEM-768 encapsulation key, for the pairwise mask seeds",
+                bytes: keyBytes + h.kemBytes.encapsulationKeys, count: h.centres.length, protection: "public" });
+              message(stage, { from: "many", to: "b",
+                what: "an ML-KEM-768 ciphertext to each lower-numbered hospital, for the pairwise mask seeds",
+                bytes: h.kemBytes.ciphertexts, count: h.pairs, protection: "public" });
+              message(stage, { from: "b", to: "many",
+                what: "every hospital's public keys, and the ciphertexts addressed to it, relayed before the first round",
                 bytes: null, count: h.centres.length, protection: "public" });
               message(stage, { from: "many", to: "b", what: "its update under the pairwise masks, every round",
                 bytes: null, count: h.centres.length * h.rounds, protection: "pairwise masks" });
               holds(stage, { party: "b", what: "the federated model, from the masked updates' sum, and no hospital's own update", kept: false });
             }
-            emit("log", stage, `Secure aggregation: each of the ${h.centres.length} hospitals drew an X25519 key pair for this `
-              + `run and each of the ${h.pairs} pairs derived its mask seed from their shared secret by HKDF-SHA256 `
-              + `(Bonawitz et al., CCS 2017), in ${h.keyAgreementMs.toFixed(1)} ms; the aggregator received only the public `
-              + "keys and the masked updates, and the PQC session key seeds no mask. All hospitals run in this tab, which "
+            emit("log", stage, `Secure aggregation: each of the ${h.centres.length} hospitals drew an X25519 and an ML-KEM-768 key `
+              + `pair for this run; in each of the ${h.pairs} pairs the higher-numbered hospital encapsulated to the lower one, `
+              + "and both derived the pair's mask seed from the X25519 and the ML-KEM-768 shared secret by HKDF-SHA256 (the "
+              + "masking of Bonawitz et al., CCS 2017, whose analysis does not cover the ML-KEM half), in "
+              + `${h.keyAgreementMs.toFixed(1)} ms; the aggregator received only the public keys, the ML-KEM ciphertexts `
+              + "and the masked updates, and the PQC session key seeds no mask. All hospitals run in this tab, which "
               + "holds every private key; there is no dropout recovery, no malicious security and no authentication of the "
               + "public keys.");
             // Record-level differential privacy for the same four hospitals (Round 86, the owner's choice of 2026-11-13):
@@ -3706,9 +3714,10 @@ export function runClientPipeline(
             + "federates the bundled WDBC sample's shards as before");
         }
         const qflData = await realFederatedSet(usecase);
-        // No session key: the clients agree each pair's mask seed among themselves by X25519 at the
-        // start of the run (clientQFL.ts), and the aggregator receives only their public keys and
-        // the masked updates. The PQC session key, which the aggregator side also holds, seeds no mask.
+        // No session key: the clients agree each pair's mask seed among themselves by ML-KEM-768 with
+        // X25519 at the start of the run (clientQFL.ts), and the aggregator receives only their public keys,
+        // the ML-KEM ciphertexts and the masked updates. The PQC session key, which the aggregator side also
+        // holds, seeds no mask.
         const q = await clientQFL(seed, { data: qflData });
         metric(stage, "federated_accuracy", q.finalAcc);
         metric(stage, "qfl_rounds", q.rounds);
@@ -3753,19 +3762,27 @@ export function runClientPipeline(
             + "from it, so no accuracy here estimates performance at the corpus's own rate" : ""));
         holds(stage, { party: "many", what: "its rows, which never leave it", kept: true });
         if (q.pairs > 0) {
-          message(stage, { from: "many", to: "b", what: "its X25519 public key, for the pairwise mask seeds",
-            bytes: q.publicKeys.reduce((n, k) => n + k.length / 2, 0), count: q.clients, protection: "public" });
-          message(stage, { from: "b", to: "many", what: "every client's public key, relayed before the first round",
+          message(stage, { from: "many", to: "b",
+            what: "its X25519 public key and ML-KEM-768 encapsulation key, for the pairwise mask seeds",
+            bytes: q.publicKeys.reduce((n, k) => n + k.length / 2, 0) + q.kemBytes.encapsulationKeys, count: q.clients,
+            protection: "public" });
+          message(stage, { from: "many", to: "b",
+            what: "an ML-KEM-768 ciphertext to each lower-numbered client, for the pairwise mask seeds",
+            bytes: q.kemBytes.ciphertexts, count: q.pairs, protection: "public" });
+          message(stage, { from: "b", to: "many",
+            what: "every client's public keys, and the ciphertexts addressed to it, relayed before the first round",
             bytes: null, count: q.clients, protection: "public" });
         }
         message(stage, { from: "many", to: "b", what: q.pairs > 0 ? "its update under the pairwise masks, every round" : "its update, every round",
           bytes: null, count: q.clients * q.rounds, protection: q.pairs > 0 ? "pairwise masks" : "public" });
         holds(stage, { party: "b", what: "the federated model, and no client's own update", kept: false });
         if (q.pairs > 0) {
-          emit("log", stage, `Secure aggregation: each of the ${q.clients} clients drew an X25519 key pair for this run `
-            + `and each of the ${q.pairs} pairs derived its mask seed from their shared secret by HKDF-SHA256 `
-            + `(Bonawitz et al., CCS 2017), in ${q.keyAgreementMs.toFixed(1)} ms; the aggregator received only the `
-            + "public keys and the masked updates, and the PQC session key seeds no mask. All clients run in this tab, "
+          emit("log", stage, `Secure aggregation: each of the ${q.clients} clients drew an X25519 and an ML-KEM-768 key pair `
+            + `for this run; in each of the ${q.pairs} pairs the higher-numbered client encapsulated to the lower one, and `
+            + "both derived the pair's mask seed from the X25519 and the ML-KEM-768 shared secret by HKDF-SHA256 (the masking "
+            + `of Bonawitz et al., CCS 2017, whose analysis does not cover the ML-KEM half), in ${q.keyAgreementMs.toFixed(1)} `
+            + "ms; the aggregator received only the public keys, the ML-KEM ciphertexts and the masked updates, and the "
+            + "PQC session key seeds no mask. All clients run in this tab, "
             + "which holds every private key; there is no dropout recovery, no malicious security and no "
             + "authentication of the public keys.");
         }

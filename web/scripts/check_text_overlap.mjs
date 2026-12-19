@@ -33,9 +33,15 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 /** How long a page's run may take before the scan measures it as unfinished (seconds). */
 const RUN_WAIT_S = 300;
+// How long one DevTools call may go unanswered (Round 86, batch 46). Every wait in a view is a call, and a call had no
+// limit: on 2026-12-18 the gate's system-font scan printed its font, never finished its first view, and said nothing more
+// until `timeout 1500` ended it, while the DejaVu scan beside it measured all 34 views of the same build. A page whose
+// main thread never yields, or a renderer that dies, now ends the scan as a finding that names the view and the call.
+const CALL_S = Number(process.env.CDP_CALL_S ?? 240);
 const BASE = (process.argv[2] ?? "http://localhost:4181").replace(/\/$/, "");
 const WIDTH = Number(process.argv[3] ?? 1280), HEIGHT = Number(process.argv[4] ?? 720);
 const CHROME = process.env.CHROME ?? "google-chrome";
@@ -45,14 +51,25 @@ const PAGES = [
   // Every result table on the page, each button by the label it carries, a label not found a finding (2026-11-28: "Run
   // handshake" matched nothing, the button reads "Run the handshake", and the network-key cards' tables went unmeasured).
   { path: "/validations", click: ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
-                                  "Run the handshake", "Run the key schedule"] },
+                                  "Run the handshake", "Run the key schedule",
+                                  // Round 86, batch 46 (PQ24): the second-implementation card draws two tables of
+                                  // prose rows, and like the network-key tables above they are measured only once
+                                  // the button has been pressed.
+                                  "Compare implementations"] },
   // The E2E page's two views (Round 81): the architecture canvas by default, the stage order on its
   // tab, and the canvas of the generic demo, which no use-case page draws.
   { path: "/orchestration", run: true }, { path: "/orchestration", run: true, tab: "Stage order" },
   { path: "/orchestration?usecase=demo", run: true }, { path: "/usecases" },
+  // The secure-storage page (Round 86, batch 46): its architecture figure carries labelled boxes and
+  // a step table of six prose columns, which is exactly the shape this gate exists to measure. Walked
+  // after a full cycle, when the table is populated and the figure has a step lit.
+  { path: "/secure-storage", click: ["Full cycle"] },
   { path: "/usecase/finance_aml", run: true }, { path: "/usecase/medical_fl", run: true },
   { path: "/usecase/genomics", run: true }, { path: "/usecase/telecom_ids", run: true },
   { path: "/usecase/satellite_comms", run: true },
+  // D1 v2's card (Round 86, batch 46; published 2026-12-19): its tables, its figures and the MDS illustration, measured
+  // once the tab is open and the card shown.
+  { path: "/usecase/genomics", tab: "3D divergence (D1 v2)", click: ["Show D1 v2"] },
   { path: "/usecase/satellite_comms", tab: "Network" },
   // The lending page (Round 86): on the site since 2026-11-09 and missing from this list until 2026-11-21, so its canvas, charts
   // and tables went unmeasured. After a run, and in the canvas's modelled FHEVM view, which draws nothing until it is chosen.
@@ -82,8 +99,14 @@ async function cdp() {
       const ws = new WebSocket(t.webSocketDebuggerUrl);
       await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = bad; });
       let id = 0; const pending = new Map();
-      ws.onmessage = (m) => { const msg = JSON.parse(m.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
-      const send = (method, params = {}) => new Promise((ok) => { const n = ++id; pending.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+      ws.onmessage = (m) => { const msg = JSON.parse(m.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id).ok(msg); pending.delete(msg.id); } };
+      ws.onclose = () => { for (const w of pending.values()) w.bad(new Error(`the browser closed the connection during ${w.method}`)); pending.clear(); };
+      const send = (method, params = {}) => new Promise((ok, bad) => {
+        const n = ++id;
+        const timer = setTimeout(() => { pending.delete(n); bad(new Error(`no answer to ${method} in ${CALL_S} s`)); }, CALL_S * 1000);
+        pending.set(n, { method, ok: (msg) => { clearTimeout(timer); ok(msg); }, bad: (e) => { clearTimeout(timer); bad(e); } });
+        ws.send(JSON.stringify({ id: n, method, params }));
+      });
       return { send, close: () => ws.close() };
     } catch { await sleep(200); }
   }
@@ -392,6 +415,7 @@ async function check(s, page) {
   return [...shifted, ...missing, ...unfinished, ...((await ev(s, MEASURE)) ?? []), ...((await ev(s, A11Y)) ?? [])];
 }
 
+await refuseABusyDebuggingPort(PORT, "check_text_overlap.mjs");
 const profile = mkdtempSync(join(tmpdir(), "qsh-overlap-"));
 // On a CI runner Chrome's sandbox can be refused by the kernel's user-namespace policy; the scan loads
 // only this checkout's own build from localhost, so it runs unsandboxed there.
@@ -403,6 +427,7 @@ const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}
   `--window-size=${WIDTH},${HEIGHT}`, "--hide-scrollbars", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []),
   ...(process.env.SCAN_OFFLINE ? ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"] : []),
   "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 let failures = 0;
 try {
   const s = await cdp();
@@ -418,8 +443,15 @@ try {
   // about "the runner's font" is then read from the run, not assumed.
   console.log(`page font: system-ui measures as ${await ev(s, FONT_PROBE)}`);
   for (const page of PAGES) {
-    const found = await check(s, page);
     const label = `${page.path}${page.tab ? ` [${page.tab}]` : ""}`;
+    let found;
+    try { found = await check(s, page); }
+    catch (e) {
+      failures++;
+      console.log(`  FAIL ${label}`);
+      console.log(`       [page] ${e.message}; the scan stops here, so this view and the ${PAGES.length - PAGES.indexOf(page) - 1} after it were not measured`);
+      break;
+    }
     if (found.length) { failures += found.length; console.log(`  FAIL ${label}`); for (const f of found) console.log(`       ${f}`); }
     else console.log(`  ok   ${label}`);
   }

@@ -26,6 +26,7 @@ import http from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readme = process.argv[2] ?? join(WEB, "..", "README.md");
@@ -36,9 +37,10 @@ if (!existsSync(bundle)) {
   process.exit(2);
 }
 const CHROME = process.env.CHROME ?? "google-chrome";
-const PORT = 9366, HTTP_PORT = 4191;
+const PORT = Number(process.env.CDP_PORT ?? 9366), HTTP_PORT = Number(process.env.MERMAID_HTTP_PORT ?? 4191);
 const blocks = [...readFileSync(readme, "utf8").matchAll(/(?:<!-- figure: ([\w-]+) -->\n)?```mermaid\n([\s\S]*?)```/g)]
   .map((m, i) => [m[1] ?? `block ${i + 1}`, m[2]]);
+await refuseABusyDebuggingPort(PORT, "check_readme_mermaid.mjs");
 const dir = mkdtempSync(join(tmpdir(), "qsh-mermaid-"));
 copyFileSync(bundle, join(dir, "mermaid.min.js"));
 // 830 px: the README column beside the repository sidebar (checklist DC14).
@@ -127,6 +129,11 @@ const profile = mkdtempSync(join(tmpdir(), "qsh-mermaid-chrome-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   "--window-size=900,900", "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"],
   { stdio: "ignore" });   // unsandboxed on a CI runner, as check_text_overlap.mjs explains
+stopTheBrowserWithTheScript(chrome, () => {
+  server.close();
+  rmSync(profile, { recursive: true, force: true });
+  rmSync(dir, { recursive: true, force: true });
+});
 let result = { out: [], sizes: [] }, failed = [];
 try {
   let target;

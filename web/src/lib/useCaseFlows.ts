@@ -395,7 +395,7 @@ const FEDERATED_STEP: Step = {
  *  for all four, which overstated two of them: the PSI was then an HMAC whose key both banks held, so
  *  over a small ID space either could recover the other's list from the tags; and every federated mask
  *  was derived from the one session key, which the aggregator also holds. Since Round 84 the PSI is an
- *  OPRF and each pair of clients agrees its own mask seed by X25519. */
+ *  OPRF and each pair of clients agrees its own mask seed by X25519 (and, since Round 86 batch 46, ML-KEM-768). */
 // "over a network under the session key" until Round 86, which read as if every lane were sealed. Only
 // the PSI's messages are (PSI_HOLDS says so); the handshake, the federated updates and the signature are not.
 /** The MPC half's name: the browser's run records that only its argmax runs as MPC (`mpc_part`); the server's does not. */
@@ -408,9 +408,12 @@ const PSI_HOLDS = "In the PSI, side A blinds its IDs and side B evaluates them u
   + "(RFC 9497 over ristretto255), so A learns the shared IDs and the size of B's list and B only the "
   + "size of A's; the messages are sealed under the session key, and the PSI is semi-honest and not "
   + "post-quantum.";
-/** The federated masks' caveat, said once for both pages that run secure aggregation (Round 86: the PSI
- *  carried "not post-quantum" and the masks, whose seeds are X25519 alone, did not). */
-const FL_NOT_PQ = "The mask seeds are not post-quantum: they come from X25519 alone and the masked updates are not sealed, so the aggregator, or anyone who records the public keys and the updates, could recompute every seed with a quantum computer and unmask each update.";
+/** The federated masks' caveat, said once for both pages that run secure aggregation. Round 86 added it because the PSI
+ *  carried "not post-quantum" and the masks, whose seeds were then X25519 alone, did not; batch 46 put ML-KEM-768 into
+ *  the seeds, so it now says what that covers and what it does not. */
+const FL_SEEDS = "A seed comes from both X25519 and ML-KEM-768, so breaking X25519, as a quantum computer could, does "
+  + "not recover it. The ML-KEM half lies outside the analysis of the masking this follows (Bonawitz et al., "
+  + "CCS 2017), and the masked updates are not sealed.";
 
 export const USECASE_SPECS: Record<string, Spec> = {
   defi_lending: {
@@ -457,9 +460,9 @@ export const USECASE_SPECS: Record<string, Spec> = {
     b: { name: "Bank B", sub: "candidate accounts · LAN" },
     inferenceClient: "b",
     meet: overWan("Bank A and Bank B", `${PSI_HOLDS} Each pair of federated clients agrees its mask seed by `
-      + "X25519, so Bank B, the aggregator, receives only the public keys and the masked updates and cannot "
-      + "remove a mask alone; every client runs in this tab, and there is no dropout recovery or authentication "
-      + "of the public keys. " + FL_NOT_PQ),
+      + "ML-KEM-768 with X25519, so Bank B, the aggregator, receives only the public keys, the ML-KEM ciphertexts "
+      + "and the masked updates and cannot remove a mask alone; every client runs in this tab, and there is no "
+      + "dropout recovery or authentication of the public keys. " + FL_SEEDS),
     steps: [
       { stageId: "pqc_handshake", kind: "c-bidir", label: (_m, c) => `PQC handshake — ${kemName(c)}` },
       { stageId: "qkd_key_agreement", kind: "q-arrow", label: (m, c) => `${qkdName(c)} · QBER ${f(m, "qber")}${optiTag(m, c)}`, hidden: pqcOnly, ok: qkdOk, failWord: QKD_NO_KEY },
@@ -513,10 +516,11 @@ export const USECASE_SPECS: Record<string, Spec> = {
     b: { name: "Aggregator", sub: "global model · LAN" },
     inferenceClient: "a",
     meet: overWan("The hospitals and the aggregator", "No patient row leaves a hospital, and each pair of "
-      + "hospitals agrees its mask seed by X25519, so the aggregator, which receives only the public keys and "
-      + "the masked updates, cannot remove a mask alone; the PQC session key seeds no mask. All hospitals run "
-      + "in this tab, so it holds every private key, though the aggregator's step reads none, and there is no "
-      + "dropout recovery, no malicious security and no authentication of the public keys. " + FL_NOT_PQ),
+      + "hospitals agrees its mask seed by ML-KEM-768 with X25519, so the aggregator, which receives only the "
+      + "public keys, the ML-KEM ciphertexts and the masked updates, cannot remove a mask alone; the PQC session "
+      + "key seeds no mask. All hospitals run in this tab, so it holds every private key, though the aggregator's "
+      + "step reads none, and there is no dropout recovery, no malicious security and no authentication of the "
+      + "public keys. " + FL_SEEDS),
     steps: [
       { stageId: "pqc_handshake", kind: "c-bidir", label: (_m, c) => `PQC handshake — ${kemName(c)}` },
       { stageId: "qkd_key_agreement", kind: "q-arrow", label: (m, c) => `${qkdName(c)} · QBER ${f(m, "qber")}${optiTag(m, c)}`, hidden: pqcOnly, ok: qkdOk, failWord: QKD_NO_KEY },
@@ -739,7 +743,7 @@ const runCount = (m: M, metric: string, configured: number): number => {
  * Which component on which side runs a step, and which way its exchange goes.
  *
  * Read from what the code does, stage by stage: the session key's consumer is the PSI, not the
- * federated masks (each pair of clients agrees its seed by X25519); the CKKS client encrypts its
+ * federated masks (each pair of clients agrees its seed by ML-KEM-768 with X25519); the CKKS client encrypts its
  * input and decrypts the scores while the model's
  * holder evaluates the linear layer; the argmax runs as two-party MPC over additive shares between
  * notional parties in this one tab; the satellite's key and telemetry come DOWN the link.
@@ -825,7 +829,7 @@ export const kindOf = (s: Step, c: DiagramConfig): Kind => (typeof s.kind === "f
  *  OPRF PSI derives the two keys its three messages are sealed under (oprfPsi.ts,
  *  `psiTranscriptKeys`), and the DeFi lending check seals its two CKKS messages under keys derived
  *  from it (lending/privateCheck.ts), so the canvas's key bus runs to both. The federated masks take their seeds
- *  from an X25519 agreement per pair of clients (clientQFL.ts), and the secure sum reads no key. */
+ *  from an ML-KEM-768 + X25519 agreement per pair of clients (clientQFL.ts), and the secure sum reads no key. */
 export const consumesSessionKey = (step: Step, row: CanvasRow): boolean =>
   (step.stageId === "qsmpc_compute" && row.channel === "classical")
   || (step.stageId === "private_liquidation" && row.channel === "fhe");

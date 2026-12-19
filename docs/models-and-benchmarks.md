@@ -661,10 +661,11 @@ the federation is 0.003 below pooling, and its pooled training objective 0.004 a
 holds: under CKKS in the browser, on the student's 2,048 held-out flows (955 from station 1, 1,093 from station 2), 32
 ciphertexts in about 7.4 s, the largest logit error $`1.7 \times 10^{-7}`$ (`models/metrics.json`), no decision changed, and the accuracy by
 station is the plaintext one (98.74 and 98.44 percent). The page's card states the comparison and its reason in the
-record's figures, and after a run replays the last round's masked sum with fresh X25519 keys, 333 of 333 coordinates
+record's figures, and after a run replays the last round's masked sum with fresh X25519 and ML-KEM-768 keys, 333 of 333 coordinates
 equal to the shipped global model bit for bit. What it does not show: with two stations each can compute the other's
-update from the global model and its own, so the masks hide the updates from the aggregator only; the mask seeds are
-not post-quantum; no differential privacy is applied.
+update from the global model and its own, so the masks hide the updates from the aggregator only; the mask seeds
+come from ML-KEM-768 with X25519 (since Round 86 batch 46), so breaking one of the two does not recover them; no
+differential privacy is applied.
 
 #### 5G-NIDD over eight Dirichlet-split clients: the linear model falls 0.017 short of pooling, a 1D-CNN gains 0.036
 
@@ -710,8 +711,8 @@ run was not re-run). Neither
 comparison decides what ships: the page's encrypted federated model stays the two-station linear one, since no network
 here runs under CKKS. What the masks hide changes with eight clients: a client learns from the sum only the sum of the
 other seven, so one client's update is hidden from each other client unless the six others collude, as well as from
-the aggregator. The seeds are still X25519's, which is not post-quantum, and the 1D-CNN arms are baselines in the
-clear. The run trained and saved every seed, then stopped before its summary, which read the two-station record's
+the aggregator. Its seeds were X25519's alone, as the page's were until Round 86 batch 46, which is not post-quantum,
+and the 1D-CNN arms are baselines in the clear. The run trained and saved every seed, then stopped before its summary, which read the two-station record's
 figures under a key that record does not have. The summaries and both comparisons were computed from the saved seeds
 afterwards by `--summarise`, which trains nothing (the record's `summary_note`, its seeds unchanged field for field), so
 the run's wall clock is not recorded; its log's last timed step, the fifth seed's federated 1D-CNN, is at 11,485 s. The
@@ -978,7 +979,7 @@ its own, so no result changes a page.
   ([`references/telecom-nidd-federated-square-preregistration.md`](../references/telecom-nidd-federated-square-preregistration.md);
   `scripts/check_telecom_nidd_federated_square.py`; `docs/measurements/telecom-nidd-federated-square-2026-11-29.json`).
   P2 on F30, each station its capture file (312,741 and 341,295 fit rows), the square network federated for 30 rounds
-  of one Adam epoch at each station under the page's pairwise masks (fresh X25519 keys a seed; each of the 60 messages
+  of one Adam epoch at each station under the page's pairwise masks (fresh X25519 keys a seed, as the page's masks had until Round 86 batch 46; each of the 60 messages
   of a seed equal to its plain sum, the weights to within $`2^{-20}`$ and the validation counts exactly; the largest
   contribution 2.0 of the ring's 1,024). Its mean test FLamby metric over seeds 5 to 9 is 0.9893, within 0.005 of the
   pooled square network's 0.9911, so criterion 1 holds; it is below the first station's own network (0.9899; the

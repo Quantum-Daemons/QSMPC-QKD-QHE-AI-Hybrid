@@ -110,3 +110,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("check_finance_cost_plot: OK (3 records and the square network's file, 3 priced paths, a partial run)");
+process.exit(0); // React 19's scheduler keeps a MessagePort after the bundle is imported, so node would never exit on its own.

@@ -104,9 +104,13 @@ def test_the_noble_packages_move_together() -> None:
 def test_typescript_is_new_enough_for_the_noble_types() -> None:
     # 2026-12-11 (Round 86, batch 43): @noble/post-quantum 0.8.0's release notes say "TypeScript 5.7+ is required".
     # The lock already resolved 5.9.3; the declared range admitted 5.6, which 0.8.0's typings do not support.
+    # 2026-12-17 (Round 86, batch 45): the range moved to ^7.0.2, TypeScript's native compiler. The floor below is
+    # what this test is for and has not changed - 7.x clears 5.7 - and `tsc -b --force` type-checks the @noble
+    # imports with it, so the typings are exercised rather than assumed. The declared range is asserted exactly so
+    # that a move back under the floor, or a silent widening, fails here.
     dev = json.loads((REPO / "web" / "package.json").read_text())["devDependencies"]
-    assert dev["typescript"] == "^5.7.0"
+    assert dev["typescript"] == "^7.0.2"
     lock = json.loads((REPO / "web" / "package-lock.json").read_text())["packages"]
-    assert lock[""]["devDependencies"]["typescript"] == "^5.7.0"
+    assert lock[""]["devDependencies"]["typescript"] == "^7.0.2"
     major, minor = (int(x) for x in lock["node_modules/typescript"]["version"].split(".")[:2])
     assert (major, minor) >= (5, 7)

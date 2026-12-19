@@ -19,6 +19,8 @@ in one of three classes, each with its own rule.
 - AGGREGATES: figures computed from a corpus, credited by an `attribution` object, or one object per corpus or model: each
   with where it is downloaded, its citation, and its licence or, for NIH's ChestX-ray14, which grants none, NIH's terms.
 - WEIGHTS: fitted numbers, which raise no such question; the QCNN weights' credit is checked by the Round 84 test.
+- BINARY companions (2026-12-19, D1 v2's maps): a binary file the site ships beside a JSON file that names it, by its file
+  name and SHA-256, and carries its licence; the binary is held to its companion's digest, and the companion to its class.
 """
 
 from __future__ import annotations
@@ -92,6 +94,13 @@ WEIGHTS = {
 }
 
 
+#: Binary files shipped beside a JSON file that names them and carries their licence: binary -> companion.
+BINARY = {
+    # D1 v2's pooled maps (Round 86, batch 46; published 2026-12-19): the companion's `maps` names the file and its digest.
+    "genomics/akita_v2_d1v2_maps.bin": "genomics/akita_v2_d1v2.json",
+}
+
+
 def _shipped() -> list[str]:
     out = subprocess.run(["git", "ls-files", DATA], cwd=REPO, check=True, capture_output=True, text=True).stdout
     return [line[len(DATA):] for line in out.splitlines() if line]
@@ -136,11 +145,22 @@ def test_every_shipped_file_is_in_one_class() -> None:
     assert len(files) >= 34, files
     assert set(AGGREGATES) <= set(files) and WEIGHTS <= set(files), "a class names a file the site no longer ships"
     assert not set(AGGREGATES) & WEIGHTS
+    assert set(BINARY) <= set(files) and set(BINARY.values()) <= set(files), "a binary or its companion is not shipped"
+    assert not set(BINARY) & (set(AGGREGATES) | WEIGHTS)
 
 
 @pytest.mark.parametrize("rel", _shipped())
 def test_each_shipped_file_carries_what_its_class_asks(rel: str) -> None:
     if rel in WEIGHTS:
+        return
+    if rel in BINARY:
+        import hashlib
+        companion = json.loads((REPO / DATA / BINARY[rel]).read_text(encoding="utf-8"))
+        maps = companion.get("maps") or {}
+        assert maps.get("file") == Path(rel).name, f"{BINARY[rel]} does not name {rel}"
+        assert maps.get("sha256") == hashlib.sha256((REPO / DATA / rel).read_bytes()).hexdigest(), (
+            f"{rel} is not the file {BINARY[rel]} names by its digest")
+        assert row_problems(companion) == [], f"{BINARY[rel]}, which carries {rel}'s licence: {row_problems(companion)}"
         return
     d = json.loads((REPO / DATA / rel).read_text(encoding="utf-8"))
     assert isinstance(d, dict), f"{rel}: not a JSON object"

@@ -5,6 +5,7 @@ import MpcNetBench from "../components/MpcNetBench";
 import NetKeyCards from "../components/NetKeyCards";
 import NetworkPositioning from "../components/NetworkPositioning";
 import PrivacyAudits from "../components/PrivacyAudits";
+import SecondImplementation from "../components/SecondImplementation";
 import { EveSweepChart } from "../components/QkdCharts";
 import { api } from "../lib/api";
 import { mldsaDemo, mlkemDemo } from "../lib/crypto";
@@ -145,6 +146,8 @@ export default function Validations() {
             </table>
           )}
         </div>
+        {/* Round 86, batch 46 (PQ24): the browser's own ML-DSA and ML-KEM as a second implementation. */}
+        <SecondImplementation />
         <div className="card">
           <h3>Hybrid KEM handshake (ML-KEM-768 + X25519)</h3>
           <p>The PQC-first hybrid session key derivation, computed {DEMO ? "in your browser (@noble)" : "by the backend (liboqs)"}.</p>

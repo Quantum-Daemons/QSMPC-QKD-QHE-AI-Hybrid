@@ -1,7 +1,8 @@
 # Security policy
 
 QSH is a research demonstrator, not a product. Nothing here is FIPS 140-3 validated, the QKD and QSDC layers are
-simulated, and the MPC parties run in one browser tab. Please do not use it to protect real data. What each layer
+simulated, the key pool behind the secure-storage page is filled from the browser's CSPRNG rather than by quantum key
+distribution, and the MPC parties run in one browser tab. Please do not use it to protect real data. What each layer
 defends against, and what it does not, is in [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Reporting a vulnerability

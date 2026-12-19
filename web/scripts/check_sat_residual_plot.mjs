@@ -84,3 +84,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("check_sat_residual_plot: OK (10-row report, caption, credit, wiring)");
+process.exit(0); // React 19's scheduler keeps a MessagePort after the bundle is imported, so node would never exit on its own.

@@ -7,7 +7,7 @@
       "id": "JP-GOV-PQC-2035",
       "who": "government bodies in Japan",
       "statement": "The Cybersecurity Strategy of 23 December 2025 states the aim of carrying out the move of government bodies to PQC, in principle, by 2035, with a roadmap to be drawn up in fiscal 2026; the interim summary of November 2025 names mainly public-key cryptography as what is to be moved. Neither sets a year for critical-infrastructure operators or private companies.",
-      "status": "No roadmap had been published when this row was last checked (the liaison council's page lists the interim summary only).",
+      "status": "No roadmap had been published when this row was last checked on 2026-12-18: the liaison council's working group discussed a draft roadmap at its seventh meeting on 2026-12-10, and of that meeting's documents only the one on other countries' moves to PQC is posted.",
       "match": {
         "assetType": "algorithm",
         "primitive": ["signature", "pke", "key-agree", "kem"],
@@ -27,9 +27,14 @@
           "checked": "2026-12-11"
         },
         {
-          "title": "The liaison council's page (Japanese): meetings and documents, last modified 2026-11-25",
+          "title": "The liaison council's page (Japanese): meetings and documents, last modified 2026-12-15",
           "url": "https://www.cas.go.jp/jp/seisaku/pqc/",
-          "checked": "2026-12-11"
+          "checked": "2026-12-18"
+        },
+        {
+          "title": "The same instrument in the PKI Consortium's regulation catalogue (pkic/cbom, jp-nco-pqc-interim-2025, added 2026-12-12), from the same primary sources",
+          "url": "https://github.com/pkic/cbom/blob/main/regulation/catalogue/jp-nco-pqc-interim-2025.yaml",
+          "checked": "2026-12-13"
         }
       ]
     }

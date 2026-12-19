@@ -8,15 +8,16 @@
  *
  * SPLIT OUT OF `clientCompute.ts` so it can be exercised on its own. The property this module
  * provides - that the aggregator recovers the weighted mean from MASKED shares, the masks cancelling
- * exactly - is worth an executable check. Each pair of clients agrees its own mask seed by X25519
- * (`secaggPairSeed`), so the aggregator, which receives the public keys and the masked shares and
- * nothing else, cannot remove a mask on its own. What that does and does not give is stated at
+ * exactly - is worth an executable check. Each pair of clients agrees its own mask seed by ML-KEM-768
+ * with X25519 (`secaggPairSeed`), so the aggregator, which receives the public keys, the ML-KEM
+ * ciphertexts and the masked shares and nothing else, cannot remove a mask on its own. What that does and does not give is stated at
  * `secureAggregate`. And `clientCompute` transitively reaches `clientFHE`, which imports the
  * SEAL wasm through a Vite-only `?url` specifier that no plain bundler resolves. Keeping federated
  * aggregation here means `npm run check:qfl` loads the real code rather than a re-implementation of
  * it. It is also a distinct concern from a 2,000-line stage dispatcher.
  */
 import { x25519 } from "@noble/curves/ed25519.js";
+import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 import { shake256 } from "@noble/hashes/sha3.js";
 
 import { federatedCfg } from "./config";
@@ -42,12 +43,16 @@ export interface QFLResult {
   evalRows: number;
   /** What the same held-out rows score with untrained weights - the constant all-class-0 predictor. */
   baselineAcc: number;
-  /** Measured wall time of this run's key agreement: every client's X25519 key pair and every
-   *  client's seeds with its peers (`secaggKeyPairs` + `secaggClientSeeds`), in milliseconds. */
+  /** Measured wall time of this run's key agreement: every client's X25519 and ML-KEM-768 key pairs,
+   *  every pair's encapsulation, and every client's seeds with its peers (`secaggKeyPairs`,
+   *  `secaggPairKems`, `secaggClientSeeds`), in milliseconds. */
   keyAgreementMs: number;
-  /** The clients' X25519 public keys for this run, hex: with the masked shares, all the aggregator
-   *  receives. No private key and no seed is part of the result. */
+  /** The clients' X25519 public keys for this run, hex. The aggregator also relays their ML-KEM-768
+   *  encapsulation keys and each pair's ciphertext, which `kemBytes` counts. No private key and no seed
+   *  is part of the result. */
   publicKeys: string[];
+  /** What the ML-KEM half put on the wire in this run, measured (`secaggKemBytes`). */
+  kemBytes: SecaggKemBytes;
 }
 
 /** What the aggregator receives in one round: the clients' public keys, which it relays to every
@@ -90,12 +95,19 @@ const qflMaxShare = (clients: number) => 2 ** 31 / Math.max(1, clients);
 // asserted equal in tests/test_r84_pairwise_masks.py):
 //
 //   key pair    each client u: a fresh X25519 private key per run (32 bytes from the CSPRNG) and
-//               its public key, RFC 7748.
+//               its public key, RFC 7748; and a fresh ML-KEM-768 key pair, FIPS 203.
+//   pair kem    for the pair i < j, client j encapsulates to client i's ML-KEM encapsulation key,
+//               giving a 1088-byte ciphertext c_ij and a 32-byte secret k_ij; client i reaches the
+//               same k_ij by decapsulating c_ij with its own key. ML-KEM is not a non-interactive
+//               key exchange, so one side must encapsulate and send: that is a message per pair
+//               the X25519 half does not need, and the aggregator relays it.
 //   pair seed   for the pair i < j, both clients compute s = X25519(sk_i, pk_j) = X25519(sk_j, pk_i)
-//               and seed_ij = HKDF-SHA256(IKM = s, salt = SECAGG_SALT,
+//               and seed_ij = HKDF-SHA256(IKM = s || k_ij, salt = SECAGG_SALT,
 //                                         info = SECAGG_PAIR_LABEL || u32be(i) || u32be(j), L = 32)
-//               (RFC 5869). The salt is the 18 ASCII bytes "qsh/secagg/salt/v1", the label the 18
-//               ASCII bytes "qsh/secagg/pair/v1", so the info is 26 bytes.
+//               (RFC 5869). The salt is the 18 ASCII bytes "qsh/secagg/salt/v2", the label the 18
+//               ASCII bytes "qsh/secagg/pair/v2", so the info is 26 bytes and the IKM is 64.
+//               v2 because v1's IKM was s alone: the seeds are post-quantum from batch 46 on,
+//               confidential as long as EITHER X25519 or ML-KEM holds, as the session key is.
 //   round mask  mask_ij(r) = the first 4P bytes of
 //               SHAKE-256(seed_ij || SECAGG_MASK_LABEL || u32be(r)), read as P little-endian uint32
 //               words; the label is the 18 ASCII bytes "qsh/secagg/mask/v1". A fresh mask every
@@ -107,16 +119,21 @@ const qflMaxShare = (clients: number) => 2 ** 31 / Math.max(1, clients);
 // "Practical Secure Aggregation for Privacy-Preserving Machine Learning", ACM CCS 2017,
 // doi:10.1145/3133956.3133982): each pair agrees a secret by Diffie-Hellman and expands it with a
 // PRG, the lower-indexed user adding the expansion and the higher-indexed one subtracting it.
-// X25519, HKDF-SHA256 and SHAKE-256 are this project's instantiation of their AGREE and PRG.
-// The PQC session key is not an input to any of it.
+// X25519 with ML-KEM-768, HKDF-SHA256 and SHAKE-256 are this project's instantiation of their
+// AGREE and PRG. Bonawitz et al. specify a Diffie-Hellman AGREE; the ML-KEM half is this project's
+// addition, which their analysis does not cover. The PQC session key is not an input to any of it.
 
 const enc = new TextEncoder();
-/** The fixed HKDF salt of the pair-seed derivation: the 18 ASCII bytes "qsh/secagg/salt/v1". */
-export const SECAGG_SALT = enc.encode("qsh/secagg/salt/v1");
+/** The fixed HKDF salt of the pair-seed derivation: the 18 ASCII bytes "qsh/secagg/salt/v2".
+ *  v2 because the seed's input changed in Round 86, batch 46: the IKM is now the X25519 shared
+ *  secret followed by an ML-KEM-768 one, where v1 had the X25519 secret alone. */
+export const SECAGG_SALT = enc.encode("qsh/secagg/salt/v2");
 /** The HKDF info is this 18-byte label followed by the pair's two indices, i < j, each a 4-byte
- *  big-endian unsigned integer. */
-export const SECAGG_PAIR_LABEL = enc.encode("qsh/secagg/pair/v1");
-/** The per-round mask's domain label, between the seed and the round in SHAKE-256's input. */
+ *  big-endian unsigned integer. v2 for the same reason as the salt. */
+export const SECAGG_PAIR_LABEL = enc.encode("qsh/secagg/pair/v2");
+/** The per-round mask's domain label, between the seed and the round in SHAKE-256's input. Still
+ *  v1: the mask function did not change, and the seed it reads is already a different 32 bytes
+ *  under v2, so there is no cross-version collision for this label to separate. */
 export const SECAGG_MASK_LABEL = enc.encode("qsh/secagg/mask/v1");
 
 const u32be = (n: number): Uint8Array => {
@@ -143,11 +160,22 @@ export function secaggPairInfo(i: number, j: number): Uint8Array {
   return concat(SECAGG_PAIR_LABEL, u32be(i), u32be(j));
 }
 
-/** One client's X25519 key pair for one run. The private key never leaves the client's own code
- *  path: the aggregator is handed `publicKey` alone. */
+/** One client's keys for one run: an X25519 pair and an ML-KEM-768 pair. Neither private key
+ *  leaves the client's own code path; the aggregator is handed `publicKey` and `kemPublicKey`. */
 export interface SecaggKeyPair {
   readonly privateKey: Uint8Array;
   readonly publicKey: Uint8Array;
+  /** ML-KEM-768 decapsulation key (2400 bytes). */
+  readonly kemSecretKey: Uint8Array;
+  /** ML-KEM-768 encapsulation key (1184 bytes), which the higher-indexed peer encapsulates to. */
+  readonly kemPublicKey: Uint8Array;
+}
+
+/** What one pair agreed through ML-KEM: the ciphertext the higher-indexed client produced for the
+ *  lower-indexed one, and the shared secret, as the encapsulator holds it. */
+export interface SecaggPairKem {
+  readonly ciphertext: Uint8Array;
+  readonly sharedSecret: Uint8Array;
 }
 
 /**
@@ -156,14 +184,66 @@ export interface SecaggKeyPair {
  * reproduction passes. A caller that supplies keys takes responsibility for their secrecy: a fixed
  * key is a public one.
  */
-export function secaggKeyPairs(K: number, fixedPrivateKeys?: readonly Uint8Array[]): SecaggKeyPair[] {
+export function secaggKeyPairs(
+  K: number, fixedPrivateKeys?: readonly Uint8Array[], fixedKemSeeds?: readonly Uint8Array[],
+): SecaggKeyPair[] {
   if (fixedPrivateKeys && fixedPrivateKeys.length !== K) {
     throw new Error(`secagg: ${fixedPrivateKeys.length} private keys for ${K} clients`);
   }
+  if (fixedKemSeeds && fixedKemSeeds.length !== K) {
+    throw new Error(`secagg: ${fixedKemSeeds.length} ML-KEM seeds for ${K} clients`);
+  }
   return Array.from({ length: K }, (_, u) => {
     const privateKey = fixedPrivateKeys ? Uint8Array.from(fixedPrivateKeys[u]) : x25519.utils.randomSecretKey();
-    return { privateKey, publicKey: x25519.getPublicKey(privateKey) };
+    // ML-KEM-768 keygen takes the 64-byte (d || z) seed of FIPS 203, so a reproduction can fix it
+    // exactly as it fixes the X25519 private key. A fixed seed is a public one.
+    const kem = fixedKemSeeds ? ml_kem768.keygen(Uint8Array.from(fixedKemSeeds[u])) : ml_kem768.keygen();
+    return {
+      privateKey, publicKey: x25519.getPublicKey(privateKey),
+      kemSecretKey: kem.secretKey, kemPublicKey: kem.publicKey,
+    };
   });
+}
+
+/**
+ * The ML-KEM half of every pair, as the encapsulating side computes it: for the pair i < j, client
+ * j encapsulates to client i's encapsulation key, so `kems[i][j]` holds the ciphertext j sends and
+ * the secret j already has. Client i reaches the same secret by decapsulating with its own key,
+ * which is the path `secaggClientSeeds` takes for its lower-indexed pairs.
+ *
+ * Which side encapsulates is arbitrary - ML-KEM is not a non-interactive key exchange, so one side
+ * must - but it is fixed, because both sides have to agree on who sends what. Unlike the X25519
+ * half, this costs the protocol a message per pair, and the aggregator relays the ciphertexts along
+ * with the public keys; it learns nothing from them that it did not already learn from the keys.
+ */
+export function secaggPairKems(
+  keyPairs: readonly SecaggKeyPair[], fixedRandomness?: (pair: readonly [number, number]) => Uint8Array,
+): (SecaggPairKem | null)[][] {
+  const K = keyPairs.length;
+  return Array.from({ length: K }, (_, i) => Array.from({ length: K }, (_, j) => {
+    if (i >= j) return null;                       // one entry per unordered pair, at [i][j] with i < j
+    // FIPS 203's Encaps takes a 32-byte m; fixing it is what lets a reproduction pin the ciphertext,
+    // as fixing the private keys pins the X25519 half. Fixed randomness is public randomness.
+    const m = fixedRandomness?.([i, j]);
+    const { cipherText, sharedSecret } = m
+      ? ml_kem768.encapsulate(keyPairs[i].kemPublicKey, m)
+      : ml_kem768.encapsulate(keyPairs[i].kemPublicKey);
+    return { ciphertext: cipherText, sharedSecret };
+  }));
+}
+
+/** What the ML-KEM half of a run sends, in bytes: every client's encapsulation key and every pair's ciphertext. */
+export interface SecaggKemBytes { readonly encapsulationKeys: number; readonly ciphertexts: number }
+
+/** Measured from the run's own keys and ciphertexts rather than FIPS 203's table, as the X25519 keys are counted, so
+ *  a run that sent something else would say so. The aggregator relays all of it; none of it is secret. */
+export function secaggKemBytes(
+  keyPairs: readonly SecaggKeyPair[], kems: readonly (readonly (SecaggPairKem | null)[])[],
+): SecaggKemBytes {
+  return {
+    encapsulationKeys: keyPairs.reduce((n, kp) => n + kp.kemPublicKey.length, 0),
+    ciphertexts: kems.reduce((n, row) => row.reduce((m, k) => m + (k ? k.ciphertext.length : 0), n), 0),
+  };
 }
 
 /**
@@ -174,24 +254,49 @@ export function secaggKeyPairs(K: number, fixedPrivateKeys?: readonly Uint8Array
  * before the ladder runs, rather than yielding the all-zero secret RFC 7748 section 6.1 warns of.
  */
 export async function secaggPairSeed(
-  ownPrivateKey: Uint8Array, peerPublicKey: Uint8Array, i: number, j: number,
+  ownPrivateKey: Uint8Array, peerPublicKey: Uint8Array, kemSharedSecret: Uint8Array,
+  i: number, j: number,
 ): Promise<Uint8Array> {
+  if (kemSharedSecret.length !== 32) {
+    throw new Error(`secagg: an ML-KEM-768 shared secret is 32 bytes, got ${kemSharedSecret.length}`);
+  }
   const info = secaggPairInfo(i, j);
   const shared = x25519.getSharedSecret(ownPrivateKey, peerPublicKey);
-  const ikm = await crypto.subtle.importKey("raw", ab(shared), "HKDF", false, ["deriveBits"]);
+  // Both halves, in a fixed order, as one IKM: confidential as long as EITHER holds, which is the
+  // point of the hybrid and the reason the session key is built the same way.
+  const combined = concat(shared, kemSharedSecret);
+  const ikm = await crypto.subtle.importKey("raw", ab(combined), "HKDF", false, ["deriveBits"]);
   shared.fill(0);
+  combined.fill(0);
   const bits = await crypto.subtle.deriveBits(
     { name: "HKDF", hash: "SHA-256", salt: ab(SECAGG_SALT), info: ab(info) }, ikm, 256);
   return new Uint8Array(bits);
 }
 
-/** Client u's seeds with every other client (index v holds the seed of the pair {u, v}; u's own
- *  slot is null), from u's private key and the public keys the aggregator relays. */
+/**
+ * Client u's seeds with every other client (index v holds the seed of the pair {u, v}; u's own slot
+ * is null), from u's own keys and what the aggregator relays: the public keys and the per-pair
+ * ML-KEM ciphertexts.
+ *
+ * For a peer v > u, client u is the lower index, so it DECAPSULATES `kems[u][v]` with its own
+ * ML-KEM key - the path a real party takes, and the one `tests/test_r86_mlkem_cross_implementation.py`
+ * holds the two libraries to. For a peer v < u, client u was the encapsulator and already holds the
+ * secret, which it cannot recompute because encapsulation is randomised.
+ */
 export async function secaggClientSeeds(
-  u: number, ownPrivateKey: Uint8Array, publicKeys: readonly Uint8Array[],
+  u: number, keyPair: SecaggKeyPair, publicKeys: readonly Uint8Array[],
+  kems: readonly (readonly (SecaggPairKem | null)[])[],
 ): Promise<(Uint8Array | null)[]> {
-  return Promise.all(publicKeys.map((pk, v) =>
-    (v === u ? null : secaggPairSeed(ownPrivateKey, pk, Math.min(u, v), Math.max(u, v)))));
+  return Promise.all(publicKeys.map((pk, v) => {
+    if (v === u) return null;
+    const [i, j] = u < v ? [u, v] : [v, u];
+    const pair = kems[i][j];
+    if (!pair) throw new Error(`secagg: no ML-KEM ciphertext for the pair (${i}, ${j})`);
+    const kemSecret = u === i
+      ? ml_kem768.decapsulate(pair.ciphertext, keyPair.kemSecretKey)
+      : pair.sharedSecret;
+    return secaggPairSeed(keyPair.privateKey, pk, kemSecret, i, j);
+  }));
 }
 
 /**
@@ -340,8 +445,8 @@ export function aggregateRound(submissions: readonly MaskedSubmission[], K: numb
  *
  * WHAT THIS GIVES. An aggregator that follows the protocol, colludes with no client, and sees only
  * the public keys and the masked shares learns the sum and not an individual update: each share
- * carries K - 1 masks from seeds it cannot compute, so short of breaking X25519, HKDF or SHAKE-256 it
- * looks uniform over the ring apart from the sum. The PQC session key seeds no mask, so holding it
+ * carries K - 1 masks from seeds it cannot compute, so short of breaking both X25519 and ML-KEM-768,
+ * or HKDF or SHAKE-256, it looks uniform over the ring apart from the sum. The PQC session key seeds no mask, so holding it
  * gives nothing here either.
  *
  * WHAT IT DOES NOT, stated so the masks are not read as more than they are:
@@ -385,7 +490,9 @@ export function secureAggregate(
  * One federated run: local training on each client's shard, then each round's size-weighted FedAvg
  * under pairwise masks whose seeds the clients agree among themselves at the start of the run.
  *
- * `privateKeys` fixes the clients' X25519 private keys (32 bytes each), for a test or a reproduction;
+ * `privateKeys` fixes the clients' X25519 private keys (32 bytes each), and `kemSeeds` and
+ * `kemRandomness` the ML-KEM half, for a test or a reproduction: since batch 46 the X25519 keys
+ * alone no longer determine a seed, so all three are needed to repeat a run's masked shares;
  * without it every client draws a fresh key pair. `onAggregatorInput` is shown, each round, exactly
  * what the aggregator receives. Neither changes a reported figure: the masks cancel exactly in the
  * ring, so the accuracies are those of the unmasked FedAvg whatever keys the clients hold.
@@ -394,6 +501,8 @@ export async function clientQFL(
   seed = 0,
   opts?: { clients?: number; rounds?: number; data?: { X: number[][]; Y: number[] } | null;
            privateKeys?: readonly Uint8Array[];
+           kemSeeds?: readonly Uint8Array[];
+           kemRandomness?: (pair: readonly [number, number]) => Uint8Array;
            onAggregatorInput?: (round: number, input: AggregatorInput) => void },
 ): Promise<QFLResult> {
   const u = rng(seed + 11);
@@ -472,9 +581,10 @@ export async function clientQFL(
   // branch: every round below goes through `secureAggregate`, because a fallback that aggregates in
   // the clear is how the diagram once came to claim masking that did not run.
   const t0 = performance.now();
-  const keyPairs = secaggKeyPairs(K, opts?.privateKeys);
+  const keyPairs = secaggKeyPairs(K, opts?.privateKeys, opts?.kemSeeds);
   const publicKeys = keyPairs.map((kp) => kp.publicKey);
-  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+  const kems = secaggPairKems(keyPairs, opts?.kemRandomness);
+  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
   const keyAgreementMs = performance.now() - t0;
   let w = new Array(P).fill(0);
   const tot = tr.length;
@@ -498,7 +608,8 @@ export async function clientQFL(
   return { roundAcc, finalAcc: roundAcc[roundAcc.length - 1], clients: K, rounds, pairs,
     evalRows: te.length, baselineAcc, keyAgreementMs,
     publicKeys: publicKeys.map((pk) => Array.from(pk, (b) => b.toString(16).padStart(2, "0")).join("")),
+    kemBytes: secaggKemBytes(keyPairs, kems),
     aggregation: pairs > 0
-      ? `size-weighted FedAvg + ${pairs} pairwise masks from X25519-agreed pair seeds, fixed-point mod 2^32`
+      ? `size-weighted FedAvg + ${pairs} pairwise masks from ML-KEM-768 + X25519 pair seeds, fixed-point mod 2^32`
       : "size-weighted FedAvg, 1 client - no pair to mask" };
 }

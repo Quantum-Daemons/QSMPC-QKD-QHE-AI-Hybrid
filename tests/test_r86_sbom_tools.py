@@ -145,3 +145,41 @@ def test_nothing_from_sbom_tools_is_on_the_site() -> None:
     for path in served:
         if path.is_file() and path.suffix in {".ts", ".tsx", ".js", ".json", ".html", ".css", ".md", ".txt"}:
             assert "sbom-tools" not in path.read_text(encoding="utf-8", errors="replace").lower(), path
+
+
+def test_the_two_settings_that_keep_cdxgens_own_advisory_out_of_reach() -> None:
+    """The pinned cdxgen 13.9.0 is in range of one of its own advisories; two settings are why that does not matter.
+
+    GHSA-ppmx-4m2g-8j3m (low, published 2026-12-08, a repository advisory on cdxgen/cdxgen rather than one in
+    GitHub's global database, so `/advisories/GHSA-ppmx-4m2g-8j3m` returns 404 and `npm audit` would not see it
+    either way -- this is a pinned release binary, not a dependency): "Scanned repository can make the automatic npm
+    or pnpm install write outside the project or run an older pnpm". It covers >= 13.0.0 and < 13.10.0, and 13.9.0
+    is in that range.
+
+    It cannot fire here, for a reason stronger than "we only scan our own repository": the automatic install it is
+    about is switched OFF. The job passes `--no-install-deps` and sets `CDXGEN_SECURE_MODE`, and it reads a copy of
+    web/ under the runner's temporary directory rather than the checkout.
+
+    That reading rests entirely on those two settings, and nothing was holding them: the pins above fix the version
+    and the digest, so a change that dropped `--no-install-deps` would have left this file's reasoning silently
+    stale. It no longer can.
+
+    The other one, GHSA-6pxq-j9q5-f3j9 (medium, 2026-12-17), is server-side request forgery through the Go vanity
+    lookup in server mode. This job runs one-shot with `-t js` and no Go purls, and its fix (13.11.0) is unreleased,
+    so moving off 13.9.0 today would trade a low advisory that cannot fire for a medium one that also cannot.
+    Whether to move to 13.10.1 at all is the owner's call: 13.9.0 was pinned deliberately for how it spells OpenSSL
+    in a JavaScript CBOM (cdxgen/cdxgen#4896), and 13.10.x changes what the report says.
+    """
+    ci = CI.read_text(encoding="utf-8")
+    # the cdxgen job alone: from its key to the next sibling job at the same indent
+    start = ci.index("\n  cdxgen:") + 1
+    rest = ci[start + 1:]
+    end = start + 1 + (re.search(r"^  [a-z][\w-]*:$", rest, re.M).start() if re.search(r"^  [a-z][\w-]*:$", rest, re.M) else len(rest))
+    job = ci[start:end]
+    assert "cdxgen's view of web/" in job, "sliced the wrong job"
+    assert "--no-install-deps" in job, (
+        "the cdxgen job no longer passes --no-install-deps, which is what keeps GHSA-ppmx-4m2g-8j3m out of reach"
+    )
+    assert 'CDXGEN_SECURE_MODE: "true"' in ci, "the cdxgen job no longer sets CDXGEN_SECURE_MODE"
+    # And it still reads a copy, not the checkout.
+    assert 'cp -r web "$RUNNER_TEMP/web-copy"' in ci

@@ -12,6 +12,7 @@
     "links": "node scripts/check_links.mjs",
     "walk": "node scripts/live_walk.mjs",
     "check:pqc": "node scripts/check_mlkem_modulus_vectors.mjs",
+    "check:webcrypto": "node scripts/check_webcrypto_second_implementation.mjs",
     "check:qkd": "node scripts/check_qkd.mjs",
     "check:qfl": "node scripts/check_qfl.mjs",
     "check:fed-agg": "node scripts/check_fed_agg.mjs",
@@ -35,6 +36,7 @@
     "check:c2pa-manifest": "node scripts/check_c2pa_manifest.mjs",
     "check:jsx-spaces": "node scripts/check_jsx_text_spaces.mjs",
     "check:calibration": "node scripts/check_calibration.mjs",
+    "check:d1v2": "node scripts/check_d1v2.mjs",
     "check:source-maps": "node scripts/check_no_dangling_source_maps.mjs",
     "check:js-notices": "node scripts/check_js_notices.mjs",
     "check:text-layout": "node scripts/check_text_overlap.mjs",
@@ -49,7 +51,8 @@
     "check:finance-cost-plot": "node scripts/check_finance_cost_plot.mjs",
     "check:sat-residual-plot": "node scripts/check_sat_residual_plot.mjs",
     "check:validations-download": "node scripts/check_validations_download.mjs",
-    "check:link-contrast": "node scripts/check_link_and_label_contrast.mjs"
+    "check:link-contrast": "node scripts/check_link_and_label_contrast.mjs",
+    "check:qkdn-ssn": "node scripts/check_qkdn_ssn.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
@@ -66,26 +69,36 @@
     "node-seal": "^7.1.0",
     "onnxruntime-web": "1.31.1",
     "papaparse": "^5.4.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router": "~7.18.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "~8.5.5",
     "recharts": "^3.11.3",
     "three": "^0.186.1"
   },
   "devDependencies": {
     "@types/papaparse": "^5.3.15",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
     "mermaid": "^12.2.0",
-    "typescript": "^5.7.0",
-    "vite": "~6.4.6"
+    "typescript": "^7.0.2",
+    "vite": "~8.4.4"
   },
   "overrides": {
     "@huggingface/transformers": {
       "onnxruntime-web": "$onnxruntime-web",
       "onnxruntime-common": "1.31.1"
+    },
+    "@babel/core": {
+      "semver": "^6.3.2"
+    },
+    "@babel/helper-compilation-targets": {
+      "semver": "^6.3.2"
+    },
+    "global-agent": {
+      "semver": "^7.8.6"
     }
   }
 }

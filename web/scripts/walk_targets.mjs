@@ -29,7 +29,10 @@ export const MUST_PRESS = {
 export const VALIDATIONS = ["Run ML-KEM", "Run ML-DSA", "Run BB84", "Run the ACVP cases", "Run the ML-DSA ACVP cases",
   "Run the handshake", "Run the key schedule",
   // The C2PA tool (Round 86, batch 24): the two buttons that need no file of the visitor's.
-  "Sign a sample image drawn in this tab", "Run the RFC examples"];
+  "Sign a sample image drawn in this tab", "Run the RFC examples",
+  // The second implementation (Round 86, batch 46, PQ24). It reports rather than throws on a browser without the
+  // algorithms, so the walk presses it everywhere; on Chrome it does the comparison.
+  "Compare implementations"];
 
 /** The use cases whose inference select offers the trained QCNN under CKKS (QCNN_USECASES in usePipelineRun.ts). */
 export const QCNN_CKKS = ["finance_aml", "medical_fl", "telecom_ids"];
@@ -38,11 +41,17 @@ export const QCNN_CKKS = ["finance_aml", "medical_fl", "telecom_ids"];
 export const ENCODER_CARD = { heading: "A client encoder with an encrypted head", load: "Load the 156 test images",
   run: "Encode and run the head under", bound: 1e-3 };
 
+/** The secure-storage page's buttons (Round 86, batch 46), each as the page prints it. "Play the steps"
+ *  is deliberately not here: it starts a timer the walk would navigate away from, and the Next step
+ *  button covers the same code path without one. */
+export const SECURE_STORAGE = ["Store (I.1)", "Renew (I.3)", "Retrieve (I.2)", "Full cycle", "Next step"];
+
 /** The pages beside the use cases: `run` presses the page's Start, `tabs` clicks each tab, `settle` waits longer. */
 export const OTHER_PAGES = [
   { path: "/" }, { path: "/value" }, { path: "/usecases" },
   { path: "/validations", click: VALIDATIONS },
   { path: "/orchestration", run: true, tabs: true },
+  { path: "/secure-storage", click: SECURE_STORAGE },
   { path: "/walkthrough/", settle: 45000 },
   { path: "/no-such-page", notFound: true },
 ];
@@ -53,6 +62,11 @@ export const CSP_PAGES = [
   ...USE_CASES.map((uc) => ({ path: `/usecase/${uc}`, run: true, tabs: true, actions: true, mustPress: MUST_PRESS[uc] })),
   ...OTHER_PAGES.slice(5),
 ];
+// The slice boundary is the orchestration page at index 4: everything before it keeps its order, the
+// use cases follow, and the rest - the secure-storage page and the walkthrough - come after them. A
+// page inserted anywhere but at the end of OTHER_PAGES moves that boundary, so the count is held by a
+// test rather than by whoever edits next.
+export const CSP_PAGE_COUNT = OTHER_PAGES.length + USE_CASES.length;
 
 /** Which other buttons on a use-case page both walks press, as regular-expression sources (case-insensitive): the start
  *  of a label that runs or loads something, and the words that mark a button not to press. The two Lattigo worker
@@ -60,8 +74,11 @@ export const CSP_PAGES = [
  *  with none of the verbs, so they are named. The CSP walk presses each under the policy; the live walk presses each
  *  after the run and reads what it added (the owner's choice of 2026-12-02). */
 export const ACTION_START = "^(Run|Load|Compute|Check|Score|Aggregate|Train|Simulate|Fetch|Verify|Federate|Compare encrypted aggregation"
-  + "|Sum under threshold BGV|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b";
+  + "|Sum under threshold BGV|Show D1 v2|Re-score the sample here|Encrypt and read the budget|Start the stream|Send [0-9,]+ pulses)\\b";
 export const ACTION_SKIP = "download|reset|stop|pause|cancel|clear";
+// "Show D1 v2" (Round 86, batch 46): the genomics Models panel's D1 v2 tab, published 2026-12-19, opens its card with it,
+// and the card's "Run the twelve windows' model under CKKS" then starts with a verb above. Both walks press it as they go
+// through the tabs; it is not in MUST_PRESS, whose labels the live walk presses without opening a tab first.
 
 /** Where a label above is built by a template, the source text that builds it, so the gate can find it in web/src;
  *  every other label is looked for as written. */

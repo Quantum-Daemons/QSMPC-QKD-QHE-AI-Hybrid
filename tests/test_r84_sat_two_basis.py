@@ -178,14 +178,17 @@ def _render(params_list: list[dict]) -> list[str]:
         subprocess.run([str(ESBUILD), "--bundle", "--loader=tsx", "--format=esm", "--platform=node", "--jsx=automatic",
                         '--define:import.meta.env={"BASE_URL":"/"}', '--define:process.env.NODE_ENV="production"',
                         f"--outfile={bundle}", "--log-level=error"], cwd=WEB, check=True, capture_output=True,
-                       input=entry.encode())
+                       input=entry.encode(), timeout=300)
         runner.write_text(f"import * as m from {json.dumps(bundle.as_uri())};\n" + f"""
 const out = {json.dumps(params_list)}.map((params) => m.renderToStaticMarkup(m.createElement(m.SatNetworkPanel, {{ params }}))
   .replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
   .replace(/\\s+/g, " "));
-console.log(JSON.stringify(out));
+// React 19's scheduler (0.28.0) opens a MessageChannel when this bundle is imported, and an open MessagePort keeps
+// node running: without this exit the harness never ends (2026-12-18, Round 86 batch 46: the suite waited 8 h 40 min).
+process.stdout.write(JSON.stringify(out) + "\\n", () => process.exit(0));  // the scheduler's MessagePort would hold node open
 """)
-        return json.loads(subprocess.run(["node", str(runner)], check=True, capture_output=True, text=True).stdout)
+        return json.loads(subprocess.run(["node", str(runner)], check=True, capture_output=True, text=True,
+                                         timeout=300).stdout)
 
 
 @pytest.fixture(scope="module")

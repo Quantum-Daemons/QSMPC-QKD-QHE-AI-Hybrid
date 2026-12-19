@@ -89,8 +89,8 @@ export default function SatVusPrCard() {
       <KeyPoints title="What it shows" items={[
         <><b>The scores rank the anomalies far above chance.</b> VUS-PR {f3(v.vus_pr)} against {f4(nsk.permuted.median)} for the same
           scores shuffled{timesPerm ? `, about ${Math.round(timesPerm).toLocaleString("en-US")} times as high` : ""}, and{" "}
-          {f4(nsk.random_walk.median)} for a random walk, the no-skill score a 2026 preprint found hardest for VUS-PR to tell from
-          a detector (Lyu, arXiv:2607.11969).</>,
+          {f4(nsk.random_walk.median)} for a random walk, which a 2026 preprint shows often reaches an ROC-AUC near 1 by chance
+          while its precision usually stays low (Lyu, arXiv:2607.11969v3).</>,
         <><b>Events count, not steps.</b> The point-wise average precision, {f3(v.point_wise_average_precision)}, counts steps, so a long
           event weighs by its length. VUS-PR multiplies recall by the share of the {s.events} events the scores have reached at each
           threshold (the existence reward), so each event counts{noBuffer != null ? `; with no buffer it is ${f3(noBuffer)}` : ""}.

@@ -877,15 +877,19 @@ M_AML = MetricSpec(
         "last 30 percent of transactions (fit 56, validation 14) with its own graph features, "
         "whose structural block is fitted on the training window."),
     # The best published number, which is what `ceiling` means. Since 2026-12-04 (the owner's choice of that day) it is
-    # ExSTraQt's (arXiv:2604.02899v1, 2026-04-03, a preprint with no venue stated), read in its HTML that day: Table 2
+    # ExSTraQt's, read in its arXiv HTML that day (arXiv:2604.02899v1, 2026-04-03, whose page then stated no venue). It is
+    # a peer-reviewed paper: Tariq and Hassani, ACM SAC '26, pp. 522-530, doi:10.1145/3748522.3779790, published
+    # 2026-06-09 under CC BY 4.0 (Crossref and ACM's page, read 2026-12-18; arXiv now carries that DOI). The figures are the
+    # arXiv version's; the published version's table was not compared, its full text opening only in ACM's PDF reader. Table 2
     # gives a minority-class F1 of 78.90 +/- 0.23 on HI-Small under GFP's split and 80.89 +/- 0.32 under FraudGT's,
     # over five seeds, with features generated in batch (offline) mode. Before it the ceiling was TCEE's (arXiv:2610.29667v1,
     # ACM ICAIF '26, the owner's choice of 2026-11-29), 77.88 +/- 1.34 on its own 64/19/17 split, and before that MEGA
     # v3's (TMLR 08/2026) Multi-FraudGT at 75.81 +/- 0.75. The protocols differ from each other and from this project's.
     ceiling=0.789,
     ceiling_source=(
-        "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation', "
-        "arXiv:2604.02899v1 (2026-04-03), a preprint with no venue stated: 78.90 +/- 0.23 on HI-Small under GFP's split "
+        "ExSTraQt, Table 2 of 'Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation' "
+        "(Tariq and Hassani, ACM SAC '26, doi:10.1145/3748522.3779790), as read in arXiv:2604.02899v1 (2026-04-03): "
+        "78.90 +/- 0.23 on HI-Small under GFP's split "
         "(60/20/20 by transaction time) over five seeds, and 80.89 +/- 0.32 under "
         "FraudGT's, with its features generated in batch (offline) mode over the data. The ceiling since 2026-12-04. "
         "The previous ceiling, TCEE-PNA with Pair-PNA and Nbr-Attn (Table 2 of Savvidi, Bilgi, Atasu and van Deursen, "

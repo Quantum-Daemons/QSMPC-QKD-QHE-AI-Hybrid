@@ -97,3 +97,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("check_validations_download: OK - the export waits for a result and says why, and only the newest QKD run writes the table");
+process.exit(0); // React 19's scheduler keeps a MessagePort after the bundle is imported, so node would never exit on its own.

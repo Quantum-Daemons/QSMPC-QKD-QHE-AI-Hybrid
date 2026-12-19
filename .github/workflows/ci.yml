@@ -372,6 +372,14 @@ jobs:
   # the OpenSSL-spelled names in a JavaScript CBOM, cdxgen/cdxgen#4896): the standalone binary, checked against the SHA-256
   # GitHub records, run on a copy of web/ with licence fetching off and no dependency install. What it finds is listed
   # beside the CBOM's assets in the job summary; the job never fails the build.
+  #
+  # 13.9.0 is in range of cdxgen's own GHSA-ppmx-4m2g-8j3m (low, 2026-12-08, >= 13.0.0 < 13.10.0): a scanned
+  # repository can make the automatic npm or pnpm install write outside the project. It cannot fire here, because
+  # that install is off -- `--no-install-deps` below, with CDXGEN_SECURE_MODE, on a COPY of web/ under the runner's
+  # temp. tests/test_r86_sbom_tools.py holds those settings, so this reasoning cannot go stale quietly. It is a
+  # repository advisory, not one in the global database, and this is a pinned release binary, so neither
+  # `npm audit` nor scripts/audit_deps.sh sees it. GHSA-6pxq-j9q5-f3j9 (medium, 2026-12-17) is server mode's Go
+  # vanity lookup; this job is one-shot `-t js` with no Go purls, and its fix (13.11.0) is unreleased.
   cdxgen:
     name: cdxgen's view of web/ (report only)
     runs-on: ubuntu-24.04
@@ -621,6 +629,19 @@ jobs:
       - name: PQC conformance
         working-directory: web
         run: npm run check:pqc
+
+      # Round 86, batch 46 (PQ24). The vectors above check one library against the standard, so a bug
+      # @noble/post-quantum holds alone would still pass them. Chrome 155 and later ship ML-DSA and
+      # ML-KEM in WebCrypto, written by other people in another language: this walks the same seeds
+      # through both and requires them to agree each way. WEBCRYPTO_PQC_OPTIONAL=1 is set only here,
+      # because the runner pins its own Chrome and an older one would have no algorithms to compare.
+      # It downgrades ONLY "this browser does not have them", named with the version in the log; a
+      # real disagreement still fails. scripts/ci_local.sh runs it without the flag.
+      - name: A second implementation agrees (the browser's own ML-DSA and ML-KEM)
+        working-directory: web
+        env:
+          WEBCRYPTO_PQC_OPTIONAL: "1"
+        run: npm run check:webcrypto
 
       # Separate step from the build for the same reason PQC conformance is: a green typecheck says
       # nothing about whether config reaches the QKD model. It did not - `error_correction_eff` had

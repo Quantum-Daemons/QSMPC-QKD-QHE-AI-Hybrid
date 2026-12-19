@@ -110,10 +110,12 @@ def test_the_held_out_flows_are_named_by_station(record: dict, site: dict) -> No
 
 def test_the_cards_text_states_its_limits() -> None:
     card = (WEB / "src" / "components" / "NiddFederatedCard.tsx").read_text()
-    for phrase in ("hide the updates from the aggregator only", "in the clear", "not post-quantum",
+    for phrase in ("hide the updates from the aggregator only", "in the clear", "breaking one of the two does not recover them",
                    "no differential privacy is applied", "cross-station reading", "share capture sessions",
                    "stand in for the label", "Seq and Offset", "does not depend on the split"):
         assert phrase in card.replace("&apos;", "'"), phrase
+    # Round 86 batch 46: the seeds come from ML-KEM-768 with X25519, so the card's old caveat is false and must not return.
+    assert "X25519 alone" not in card and "not post-quantum" not in card
 
 
 HARNESS = r"""
@@ -126,7 +128,7 @@ const wasm = resolve(WEB, "node_modules/node-seal/dist/seal_throws.wasm");
 await build({
   stdin: { contents: `export { niddFederated } from ${JSON.stringify(resolve(WEB, "src/lib/realData"))};
 export { encryptedHeldOutAgreement } from ${JSON.stringify(resolve(WEB, "src/lib/clientFHE"))};
-export { secaggClientSeeds, secaggKeyPairs, secureAggregate } from ${JSON.stringify(resolve(WEB, "src/lib/clientQFL"))};`,
+export { secaggClientSeeds, secaggKeyPairs, secaggPairKems, secureAggregate } from ${JSON.stringify(resolve(WEB, "src/lib/clientQFL"))};`,
            resolveDir: WEB, loader: "ts" },
   bundle: true, format: "esm", platform: "node", outfile: OUT, logLevel: "error",
   plugins: [{ name: "wasm-url", setup(b) {
@@ -146,7 +148,8 @@ if (!fed) { console.log(JSON.stringify(null)); process.exit(0); }
 const flat = (x) => [...x.W.flat(), ...x.b];
 const kp = m.secaggKeyPairs(2);
 const pks = kp.map((k) => k.publicKey);
-const seeds = await Promise.all(kp.map((k, c) => m.secaggClientSeeds(c, k.privateKey, pks)));
+const kems = m.secaggPairKems(kp);
+const seeds = await Promise.all(kp.map((k, c) => m.secaggClientSeeds(c, k, pks, kems)));
 const { aggregate } = m.secureAggregate(fed.lastLocal.map(flat), fed.weights, seeds, 0);
 const want = flat(fed.global);
 const bitExact = aggregate.filter((v, i) => v === want[i]).length;

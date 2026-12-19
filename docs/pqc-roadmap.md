@@ -182,7 +182,8 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   2030-12-31 and digital signatures by 2031-12-31 (section 4(b)). For contractors, section 6(c) directs
   the FAR Council to publish a *proposed* rule within 180 days (about 2026-12-19) amending the FAR to
   require covered contractors to comply by 2030-12-31 with NIST's FIPS, including all applicable FIPS
-  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-11-23 (its API: since
+  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-12-19 (read at 10:5x JST: no
+  FAR document since 2026-12-01, none in the public-inspection list for 2026-12-21 and 2026-12-22; as of 2026-11-23, its API: since
   2026-06-22 the FAR's proposed rules are the Revolutionary FAR Overhaul's parts of 2026-06-23 and 2026-09-18,
   none mentioning post-quantum, and the only document mentioning quantum and the FAR is the order itself).
   **National Security Systems are excluded** and stay on CNSA 2.0. This is the binding US
@@ -254,11 +255,26 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   entities award contracts, in procurements from six months after the act enters into force, only for products and
   services that support post-quantum cryptography and crypto-agility, with technical requirements set by implementing
   acts that take account of the ECCG's Agreed Cryptographic Mechanisms. A proposal binds no one. Read 2026-12-06.
+- **2026-12-03** - **US: [NIST's statement on the implications of recent research on cryptographic
+  security](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)**.
+  It says NIST "remains confident in the security of our post-quantum cryptography standards" after
+  assessing the Anthropic results, and then, in the same statement: "NIST is assessing the adequacy of
+  current quantum-vulnerable encryption standards and will soon release a revised and more aggressive
+  deprecation timeline that emphasizes PQC deployment." **That timeline supersedes the IR 8547 dates
+  this project reads from, and it had not been released when this was read at the source on
+  2026-12-17.** No date is given for it. Nothing here changes until it exists; the dates above are
+  still the current ones, and this entry is why a reader should not treat them as settled.
+
 - **2026-12-03** - **EU: the ECCG's [Agreed Cryptographic Mechanisms v3](https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en)**
   (EUCC guidelines, published by ENISA), recommendations for ICT products submitted to EUCC certification. It recommends
   ML-KEM, FrodoKEM, ML-DSA, SLH-DSA, LMS and XMSS. Its Note 62 says lattice-based KEMs shall be combined with a classical
   mechanism, Note 52 that ML-DSA should be, and Note 63 recommends the highest possible ML-KEM parameter set, ML-KEM-1024
-  or ML-KEM-768; hash-based signatures may stand alone. Read 2026-12-06.
+  or ML-KEM-768; hash-based signatures may stand alone. Read 2026-12-06, and re-read at the source on 2026-12-17 after a
+  review reported the opposite. The review had quoted Note 41, which is the general statement ("shouldn't be used in a
+  standalone way ... but should be combined"), and Note 52 reads the same way for signatures. Note 62 is the one that
+  escalates, and only for KEMs: "LWE and MLWE based KEM cryptographic mechanisms shouldn't be used in a standalone way to
+  provide the intended security functionality. Given the maturity of KEM hybridization mechanisms, they shall be combined
+  with a classical cryptomechanism." The three notes differ on purpose, so the row above stands unchanged.
 - **after 2030** - **Australia: ASD's [Information Security Manual](https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography)**
   (December 2026). DH, ECDH, ECDSA and RSA (ISM-0472, 0474, 0475 and 0476, for projected advances in quantum computing)
   and ML-KEM-768 and ML-DSA-65 (ISM-1995 and 1991, for interoperability and maintainability) will not be approved beyond

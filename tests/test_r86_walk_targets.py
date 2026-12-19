@@ -41,6 +41,7 @@ def _strings(text: str) -> list[str]:
 USE_CASES = _strings(_block("USE_CASES", "[", "];"))
 VALIDATIONS = _strings(_block("VALIDATIONS", "[", "];"))
 QCNN_CKKS = _strings(_block("QCNN_CKKS", "[", "];"))
+SECURE_STORAGE = _strings(_block("SECURE_STORAGE", "[", "];"))
 MUST_PRESS = {k: _strings(v) for k, v in re.findall(r"^\s*(\w+): \[(.*?)\],?$", _block("MUST_PRESS", "{", "\n};"), re.M)}
 LABEL_SOURCES = dict(re.findall(r'^\s*"([^"]+)": "([^"]+)",?$', _block("LABEL_SOURCES", "{", "\n};"), re.M))
 ENCODER = dict(re.findall(r'(heading|load|run): "([^"]+)"', _block("ENCODER_CARD", "{", "};")))
@@ -59,7 +60,7 @@ def test_the_qcnn_pages_are_the_ones_that_offer_it() -> None:
 
 
 @pytest.mark.parametrize("label", sorted({lab for labs in MUST_PRESS.values() for lab in labs} | set(VALIDATIONS)
-                                         | set(ENCODER.values())))
+                                         | set(ENCODER.values()) | set(SECURE_STORAGE)))
 def test_each_label_is_still_printed_by_the_source(label: str) -> None:
     wanted = LABEL_SOURCES.get(label, label)
     assert wanted in SOURCE, f"no source in web/src prints {label!r} (looked for {wanted!r}); update walk_targets.mjs"
@@ -147,3 +148,33 @@ def test_the_live_walk_presses_the_qrng_stream_again_after_a_chance_trip_and_onl
     assert walk.count("window.__walk.press(${JSON.stringify(STREAM_AGAIN)}, 900000)") == 1, "pressed again once, not in a loop"
     assert ", with the fault" in card, "an injected fault names itself in the line the walk must not excuse"
 
+
+
+def test_the_secure_storage_page_is_walked() -> None:
+    """Round 86, batch 46. A page added to the app and not to the walks is a page under no policy
+    check and no live check, which is the failure this file exists to make loud."""
+    paths = re.findall(r'path: "([^"]+)"', _block("OTHER_PAGES", "[", "];"))
+    assert "/secure-storage" in paths, "the secure-storage page is not in OTHER_PAGES, so no walk visits it"
+    nav = (WEB / "src" / "lib" / "nav.ts").read_text(encoding="utf-8")
+    assert '"/secure-storage"' in nav, "the page is walked but the sidebar does not link it"
+    app = (WEB / "src" / "App.tsx").read_text(encoding="utf-8")
+    assert 'path="/secure-storage"' in app, "the page is walked and linked but the app does not route it"
+    # Play starts an interval; a walk that pressed it would navigate away mid-play.
+    assert "Play the steps" not in SECURE_STORAGE, "the walks must not press Play, which starts a timer"
+
+
+def test_the_csp_walk_visits_every_page_once() -> None:
+    """The CSP list is built by slicing OTHER_PAGES around the use cases, so a page inserted in the
+    middle silently drops out of the walk. This counts what the slices produce against the parts."""
+    import json
+    import subprocess
+    out = subprocess.run(
+        ["node", "-e", "import('./scripts/walk_targets.mjs').then(m=>console.log(JSON.stringify("
+         "{csp: m.CSP_PAGES.map(p=>p.path), count: m.CSP_PAGE_COUNT, other: m.OTHER_PAGES.map(p=>p.path),"
+         " cases: m.USE_CASES})))"],
+        cwd=WEB, capture_output=True, text=True, check=True, timeout=60)
+    got = json.loads(out.stdout)
+    assert len(got["csp"]) == got["count"], f"the slices produced {len(got['csp'])} pages, not {got['count']}"
+    assert len(set(got["csp"])) == len(got["csp"]), f"a page is walked twice: {got['csp']}"
+    expected = set(got["other"]) | {f"/usecase/{c}" for c in got["cases"]}
+    assert set(got["csp"]) == expected, f"the walk misses {sorted(expected - set(got['csp']))}"

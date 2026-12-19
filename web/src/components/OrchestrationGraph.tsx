@@ -77,7 +77,7 @@ const FLOWS: Record<string, { id: string; label: string }[]> = {
   // had no key here, so it fell to `default` - which has no such node either - and the stage lit
   // nothing. Node labels are static here (this graph has no metrics), so this one names the
   // algorithm rather than a security property: `clientQFL` masks the updates with seeds each pair of
-  // clients agrees by X25519, but with no dropout recovery, no malicious security, no authentication of
+  // clients agrees by ML-KEM-768 with X25519, but with no dropout recovery, no malicious security, no authentication of
   // the public keys and every client in one tab, so "(secure aggregation)" would claim more than the
   // code provides. The use-case canvas (useCaseFlows) carries the
   // measured `qfl_aggregation` string for the run-specific version.

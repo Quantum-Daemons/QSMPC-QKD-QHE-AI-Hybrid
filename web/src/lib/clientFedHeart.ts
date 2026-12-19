@@ -10,7 +10,8 @@
  * 0.001, each hospital weighted by its training rows; accuracy at 0.5 on each hospital's own test rows, averaged.
  *
  * THE AGGREGATION IS THE PAGE'S SECURE AGGREGATION: every round goes through `secureAggregate`, the pairwise masks agreed
- * by X25519 that `clientQFL` uses, so the aggregator receives masked shares and nothing else. The masks cancel exactly in
+ * by ML-KEM-768 with X25519 that `clientQFL` uses, so the aggregator receives the public keys, the ML-KEM ciphertexts and
+ * the masked shares, and nothing else. The masks cancel exactly in
  * the ring, so the federated model is the size-weighted FedAvg of the quantised updates.
  *
  * A TWIN of `qsh.ai.fed_heart`: the same random streams (`rng`, mulberry32), the same order of operations in float64,
@@ -19,7 +20,8 @@
  */
 import { composedEpsilon, cryptoRandBelow, discreteGaussian, epsilonOf, type RandBelow, rhoOf, seededRandBelow,
          varianceFor } from "./clientDp";
-import { maskIntegers, secaggClientSeeds, secaggKeyPairs, secureAggregate, sumMaskedIntegers } from "./clientQFL";
+import { maskIntegers, secaggClientSeeds, secaggKemBytes, secaggKeyPairs, secaggPairKems, secureAggregate,
+  sumMaskedIntegers, type SecaggKemBytes } from "./clientQFL";
 import { rng } from "./quantumSim";
 
 export const FED_HEART = { lr: 1e-3, beta1: 0.9, beta2: 0.999, eps: 1e-8, batch: 4, epochs: 50, rounds: 15, localSteps: 100 };
@@ -51,8 +53,11 @@ export interface FedHeartResult {
   roundMean: number[];
   testRows: number[]; trainRows: number[];
   aggregation: string; pairs: number; keyAgreementMs: number; ms: number;
-  /** The hospitals' X25519 public keys for this run, hex: what the aggregator receives besides the masked shares. */
+  /** The hospitals' X25519 public keys for this run, hex. The aggregator also relays their ML-KEM-768 encapsulation keys
+   *  and each pair's ciphertext, which `kemBytes` counts. */
   publicKeys: string[];
+  /** What the ML-KEM half put on the wire in this run, measured (`secaggKemBytes`). */
+  kemBytes: SecaggKemBytes;
 }
 
 const sigmoid = (z: number) => 1 / (1 + Math.exp(-z));
@@ -176,7 +181,8 @@ export async function fedHeart(sites: HeartSites, seed = 0,
   const tk = performance.now();
   const keyPairs = secaggKeyPairs(K, opts?.privateKeys);
   const publicKeys = keyPairs.map((kp) => kp.publicKey);
-  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+  const kems = secaggPairKems(keyPairs);
+  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
   const keyAgreementMs = performance.now() - tk;
   const sizes = cs.map((c) => c.train.y.length);
   const total = sizes.reduce((a, b) => a + b, 0);
@@ -195,9 +201,10 @@ export async function fedHeart(sites: HeartSites, seed = 0,
     seed, centres: cs.map((c) => c.name), alone, federated, pooled, initial,
     mean: { alone: alone.map(mean), federated: mean(federated), pooled: mean(pooled), initial: mean(initial) },
     rounds: FED_HEART.rounds, roundMean, testRows: tests.map((t) => t.y.length), trainRows: sizes,
-    aggregation: `size-weighted FedAvg + ${pairs} pairwise masks from X25519-agreed pair seeds, fixed-point mod 2^32`,
+    aggregation: `size-weighted FedAvg + ${pairs} pairwise masks from ML-KEM-768 + X25519 pair seeds, fixed-point mod 2^32`,
     pairs, keyAgreementMs, ms: performance.now() - t0,
     publicKeys: publicKeys.map((pk) => Array.from(pk, (b) => b.toString(16).padStart(2, "0")).join("")),
+    kemBytes: secaggKemBytes(keyPairs, kems),
   };
 }
 
@@ -299,7 +306,8 @@ export async function fedHeartDp(sites: HeartSites, seed = 0,
     // Fresh pairwise seeds for each setting: masks reused across two messages would let the aggregator subtract them.
     const keyPairs = secaggKeyPairs(K, opts?.privateKeys);
     const publicKeys = keyPairs.map((kp) => kp.publicKey);
-    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey, publicKeys)));
+    const kems = secaggPairKems(keyPairs);
+    const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp, publicKeys, kems)));
     const theta = await trainFedHeartDp(sites, seed, V, rb,
       (noisy, r) => sumMaskedIntegers(noisy.map((q, k) => maskIntegers(k, q, pairSeeds[k], r))));
     const federated = tests.map((t) => accuracy(theta, t.X, t.y));

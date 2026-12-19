@@ -15,11 +15,12 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { refuseABusyDebuggingPort, stopTheBrowserWithTheScript } from "./debugging_port.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:4180").replace(/\/$/, "");
 const OUT = resolve(process.argv[3] ?? "../docs/images");
 const CHROME = process.env.CHROME ?? "google-chrome";
-const PORT = 9333;
+const PORT = Number(process.env.CDP_PORT ?? 9333);
 const WIDTH = 1366, HEIGHT = 1500;
 
 /** What each image shows. `run` starts the scenario and waits for it; `tab` opens a tab first. */
@@ -105,11 +106,13 @@ async function shoot(s, shot) {
   console.log(`  ${shot.name}.jpg  ${shot.path}${shot.tab ? ` [${shot.tab}]` : ""}`);
 }
 
+await refuseABusyDebuggingPort(PORT, "capture_screenshots.mjs");
 mkdirSync(OUT, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), "qsh-shots-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   `--window-size=${WIDTH},${HEIGHT}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
   "about:blank"], { stdio: "ignore" });
+stopTheBrowserWithTheScript(chrome, () => rmSync(profile, { recursive: true, force: true }));
 try {
   const s = await cdpSession();
   await s.send("Page.enable");

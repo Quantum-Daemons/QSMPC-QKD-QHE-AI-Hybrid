@@ -78,6 +78,9 @@ export default function CbomPanel() {
       </p>
       <p className="small" data-testid="cbom-other-schedules">
         Other schedules read some of these assets differently; the table reads IR 8547 alone (read on 2026-12-06).
+        NIST said on 3 December 2026 that it is assessing the adequacy of the current quantum-vulnerable standards and
+        &quot;will soon release a revised and more aggressive deprecation timeline&quot;; it had not when this was last
+        read, on 17 December 2026, so these dates are the current ones rather than the settled ones.
         Australia&apos;s <a href={SOURCES.asdIsm.url} target="_blank" rel="noopener noreferrer">Information Security Manual</a> (December 2026) will not approve
         ML-KEM-768 or ML-DSA-65 beyond 2030 (ISM-1995 and ISM-1991, for interoperability and maintainability), and they are this application&apos;s defaults
         (ML-KEM-1024 and ML-DSA-87 can be selected); nor DH, ECDH, ECDSA and RSA, or SHA-256 and HMAC-SHA256. Those two controls date from its December 2024 edition.

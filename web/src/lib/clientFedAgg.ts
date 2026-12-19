@@ -6,7 +6,7 @@
  * federation - the same initial model, the same local SGD streams, the same 15 rounds - and changes only how each
  * round's size-weighted FedAvg is aggregated:
  *
- *   masks            the page's own: X25519-agreed pairwise masks in the ring mod 2^32, at the fixed point 2^20.
+ *   masks            the page's own: pairwise masks from ML-KEM-768 + X25519 pair seeds in the ring mod 2^32, at the fixed point 2^20.
  *   ckks-shared-key  NVIDIA FLARE's design (its TenSEAL settings: CKKS, N 8192, moduli [60, 40, 40], scale 2^40):
  *                    every hospital holds the one secret key, the aggregator adds ciphertexts. Here on node-seal.
  *   ckks-demo        threshold CKKS on Lattigo v6.3.0 (wasm/qsh-fedthresh): no party holds the key; each round's sum
@@ -28,7 +28,8 @@
 import sealWasmUrl from "/node_modules/node-seal/dist/seal_throws.wasm?url";
 import { cryptoRandBelow, epsilonOf, rhoOf, varianceFor } from "./clientDp";
 import { accuracy, FED_HEART, FED_HEART_DP, type HeartSites, initTheta, trainFedHeartDp, trainSgdSteps } from "./clientFedHeart";
-import { maskIntegers, QFL_FIXED_POINT, qflQuantise, secaggClientSeeds, secaggKeyPairs, secureAggregate,
+import { maskIntegers, QFL_FIXED_POINT, qflQuantise, secaggClientSeeds, secaggKeyPairs, secaggPairKems,
+  secureAggregate,
          sumMaskedIntegers } from "./clientQFL";
 import { rng } from "./quantumSim";
 
@@ -197,7 +198,7 @@ const perKey = (bits: number, decryptions: number) => bits - Math.log2(Math.max(
 const TEXT: Record<AggregationKind, Pick<AggregationDesign, "label" | "scheme" | "whoDecrypts" | "aggregatorSees">> = {
   masks: {
     label: "Pairwise masks (the page's default)",
-    scheme: "X25519 pair seeds, HKDF-SHA256 masks, mod 2^32 at 2^20",
+    scheme: "ML-KEM-768 + X25519 pair seeds (HKDF-SHA256), SHAKE-256 masks, mod 2^32 at 2^20",
     whoDecrypts: "nobody: a masked share hides its update until all four are summed",
     aggregatorSees: "masked shares; their sum is the FedAvg in the clear",
   },
@@ -245,8 +246,9 @@ async function dpUnderThresholdBgv(sites: HeartSites, seed: number, api: FedThre
   const V = varianceFor(DP_ROW_EPSILON, rounds, sensitivity, K, dim, delta);
   const tk = performance.now();
   const keyPairs = secaggKeyPairs(K);
-  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey,
-    keyPairs.map((p) => p.publicKey))));
+  const kems = secaggPairKems(keyPairs);
+  const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp,
+    keyPairs.map((p) => p.publicKey), kems)));
   const o = api.open("bgv-128", K, crs);
   if (o.error || o.id == null) throw new Error(`qsh-fedthresh: ${o.error ?? "no session"}`);
   const id = o.id;
@@ -306,8 +308,9 @@ export async function runAggregationComparison(
     if (kind === "masks") {
       const tk = performance.now();
       const keyPairs = secaggKeyPairs(K);
-      const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp.privateKey,
-        keyPairs.map((p) => p.publicKey))));
+      const kems = secaggPairKems(keyPairs);
+      const pairSeeds = await Promise.all(keyPairs.map((kp, c) => secaggClientSeeds(c, kp,
+        keyPairs.map((p) => p.publicKey), kems)));
       keySetupMs = performance.now() - tk;
       agg = (updates, weights, r) => secureAggregate(updates, weights, pairSeeds, r).aggregate;
       bytes = () => sites.feature_names.length * 4 + 4;   // one 32-bit word per coordinate, the bias included
