@@ -19,6 +19,9 @@
 #  Python
 # ============================================================================
 .venv/
+# A worktree links .venv and data-full to the main checkout's (Round 86): a trailing slash matches a directory, not
+# a symlink, so 38ec1ddb committed both links and CI's setup-python stopped on .venv (ELOOP). These match the links too.
+/.venv
 venv/
 env/.venv/
 __pycache__/
@@ -124,6 +127,7 @@ models/**/fixtures.npy
 # DATA_LICENSES.md). Only the small derived samples under web/public/data/ are committed.
 # Added after `git add -A` swept 3.6 GB of ESA channels into a commit and GitHub rejected the push.
 /data-full/
+/data-full
 
 # Throwaway probe artefacts. Three of these were committed in Round 24d - a manifest each for
 # `probe`, `probe_s`, `probe_t` - because train_torch writes a manifest wherever it is pointed and
