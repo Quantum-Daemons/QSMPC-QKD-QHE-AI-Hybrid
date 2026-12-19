@@ -80,7 +80,7 @@ def test_the_expected_scorecard_is_complete_and_every_unmet_control_says_why() -
         assert v["status"] in ("pass", "fail", "manual"), rule
         if v["status"] != "pass":
             assert len(v.get("why", "")) > 20, f"{rule} is {v['status']} with no reason"
-    assert e["schemaValid"] is True and e["tool"]["version"] == "13.9.0" and re.fullmatch(r"[0-9a-f]{64}", e["tool"]["sha256"])
+    assert e["schemaValid"] is True and e["tool"]["version"] == "13.10.1" and re.fullmatch(r"[0-9a-f]{64}", e["tool"]["sha256"])
     assert [k for k, v in e["controls"].items() if v["status"] == "fail"] == ["CISA-MIN-002", "CISA-MIN-007", "CISA-MIN-012", "CISA-MIN-014"]
 
 
@@ -95,7 +95,7 @@ def test_the_gate_and_ci_run_the_pinned_binary_with_the_expected_arguments() -> 
         assert "scripts/check_cdx_validate.py" in text, where
     assert "releases/download/v$v/cdx-validate-linux-amd64" in ci and 'sha256sum -c -' in ci
     # cdxgen's report-only job runs the same release.
-    assert "releases/download/v13.9.0/cdxgen-linux-amd64" in ci and "v13.8.0" not in ci
+    assert "releases/download/v13.10.1/cdxgen-linux-amd64" in ci and "v13.9.0" not in ci
 
 
 def test_the_checker_fails_on_any_difference() -> None:

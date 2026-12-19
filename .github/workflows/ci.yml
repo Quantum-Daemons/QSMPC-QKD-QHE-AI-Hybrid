@@ -330,7 +330,7 @@ jobs:
           sbom-tools view web/public/cbom/qsh.cdx.json --bom-type cbom --as-of "$today" --offline -o markdown -O sbom-out/sbom-tools-cbom-view.md \
             || echo "sbom-tools view did not run" >> "$GITHUB_STEP_SUMMARY"
 
-      # cdx-validate 13.9.0 (cdxgen's validator; the owner's choice of 2026-11-30) scores the CBOM against CISA's 2026
+      # cdx-validate 13.10.1 (cdxgen's validator; the owner's choices of 2026-11-30 and 2026-12-19) scores the CBOM against CISA's 2026
       # minimum elements. A CBOM cannot meet some of them (it has no inventory components), so the job fails not on the
       # tool's verdict but on any control whose status differs from schemas/cdx-validate/cisa-2026-expected.json, which
       # also names the binary's version and the SHA-256 GitHub records for it.
@@ -368,18 +368,19 @@ jobs:
             sbom-out/cdx-validate-cisa.json
           retention-days: 90
 
-  # cdxgen 13.9.0's view of web/, report only (the owner's choice of 2026-11-23; 13.9.0, released 2026-11-27, keeps
-  # the OpenSSL-spelled names in a JavaScript CBOM, cdxgen/cdxgen#4896): the standalone binary, checked against the SHA-256
-  # GitHub records, run on a copy of web/ with licence fetching off and no dependency install. What it finds is listed
-  # beside the CBOM's assets in the job summary; the job never fails the build.
+  # cdxgen 13.10.1's view of web/, report only (the owner's choices of 2026-11-23 and 2026-12-19; 13.10.1, released
+  # 2026-12-16): the standalone binary, checked against the SHA-256 GitHub records, run on a copy of web/ with licence
+  # fetching off and no dependency install. What it finds is listed beside the CBOM's assets in the job summary; the
+  # job never fails the build. Run on 2026-12-20 on the same copy, 13.9.0 listed no cryptographic asset and 13.10.1 lists
+  # six: SHA-256 and SHAKE256, which the CBOM has, and hkdfWithSha256 and three keys in scripts/check_qfl.mjs.
   #
-  # 13.9.0 is in range of cdxgen's own GHSA-ppmx-4m2g-8j3m (low, 2026-12-08, >= 13.0.0 < 13.10.0): a scanned
-  # repository can make the automatic npm or pnpm install write outside the project. It cannot fire here, because
-  # that install is off -- `--no-install-deps` below, with CDXGEN_SECURE_MODE, on a COPY of web/ under the runner's
-  # temp. tests/test_r86_sbom_tools.py holds those settings, so this reasoning cannot go stale quietly. It is a
-  # repository advisory, not one in the global database, and this is a pinned release binary, so neither
-  # `npm audit` nor scripts/audit_deps.sh sees it. GHSA-6pxq-j9q5-f3j9 (medium, 2026-12-17) is server mode's Go
-  # vanity lookup; this job is one-shot `-t js` with no Go purls, and its fix (13.11.0) is unreleased.
+  # 13.10.1 is out of the range of cdxgen's own GHSA-ppmx-4m2g-8j3m (low, 2026-12-08, >= 13.0.0 < 13.10.0), and the
+  # install it was about stays off -- `--no-install-deps` below, with CDXGEN_SECURE_MODE, on a COPY of web/ under the
+  # runner's temp. It is in the range of GHSA-6pxq-j9q5-f3j9 (medium, 2026-12-17, >= 13.10.0 < 13.11.0), server
+  # mode's Go vanity lookup: this job is one-shot `-t js` with no Go purls and never runs the server, and the fix,
+  # 13.11.0, is unreleased. tests/test_r86_sbom_tools.py holds those settings, so this reasoning cannot go stale
+  # quietly. Both are repository advisories, not in the global database, and this is a pinned release binary, so
+  # neither `npm audit` nor scripts/audit_deps.sh sees them.
   cdxgen:
     name: cdxgen's view of web/ (report only)
     runs-on: ubuntu-24.04
@@ -392,10 +393,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install cdxgen 13.9.0
+      - name: Install cdxgen 13.10.1
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/cdxgen" https://github.com/cdxgen/cdxgen/releases/download/v13.9.0/cdxgen-linux-amd64
-          echo "5e4960e692569f487331709aa112c9ef04428be97de267188e0f5fcf5fe5d47c  $RUNNER_TEMP/cdxgen" | sha256sum -c -
+          curl -sSfL -o "$RUNNER_TEMP/cdxgen" https://github.com/cdxgen/cdxgen/releases/download/v13.10.1/cdxgen-linux-amd64
+          echo "9123ac8c4f4033e74b5217d61f39557495e13c9fcf1fd8f9644af928ca2f62e1  $RUNNER_TEMP/cdxgen" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/cdxgen"
 
       - name: Read a copy of web/

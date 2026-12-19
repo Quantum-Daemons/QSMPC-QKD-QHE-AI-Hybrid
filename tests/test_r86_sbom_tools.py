@@ -6,7 +6,7 @@ The owner's choices of 2026-11-23: sbom-tools 0.4.0 reads the CBOM against NIST 
 reading is compared with the Validations page's, every difference reviewed by hand and none adopted automatically;
 the CBOM part of its Markdown view is committed under docs/ as dated tool output, its whole view and JSON kept as CI
 artefacts; sbom-utility v1.0.1 checks the CBOM against rules this repository writes; sbomqs 2.1.4 scores the four SBOMs;
-cdxgen 13.9.0 reads a copy of web/ and only reports. Nothing any of them says is shown on the site. This file holds:
+cdxgen 13.10.1 reads a copy of web/ and only reports. Nothing any of them says is shown on the site. This file holds:
 
 1. `scripts/compare_sbom_tools.py` reading a report the way its docstring says, passing reviewed differences and failing
    an unreviewed one, on a small report written here;
@@ -39,7 +39,7 @@ PINS = {  # release asset: (version in its URL, SHA-256 GitHub records)
     "sbom-utility": ("v1.0.1", "05e62a9b79929203451c25b0ad11cdb3dc3c827cfee024297d1dc12fa25c53a6"),
     "sbom-tools": ("v0.4.0", "94e2447f7048059b26f23dbbca87537f3711ddf2871abf668c27829b6f3b86f8"),
     "sbomqs": ("v2.1.4", "74ad56c6cef4e2ddf301fde9e4700c14d4163e4cbb64a8263b3694ff8686698c"),
-    "cdxgen": ("v13.9.0", "5e4960e692569f487331709aa112c9ef04428be97de267188e0f5fcf5fe5d47c"),
+    "cdxgen": ("v13.10.1", "9123ac8c4f4033e74b5217d61f39557495e13c9fcf1fd8f9644af928ca2f62e1"),
 }
 
 
@@ -148,28 +148,26 @@ def test_nothing_from_sbom_tools_is_on_the_site() -> None:
 
 
 def test_the_two_settings_that_keep_cdxgens_own_advisory_out_of_reach() -> None:
-    """The pinned cdxgen 13.9.0 is in range of one of its own advisories; two settings are why that does not matter.
+    """The pinned cdxgen sits in the range of one of its own advisories at every release; settings are why that does not matter.
 
-    GHSA-ppmx-4m2g-8j3m (low, published 2026-12-08, a repository advisory on cdxgen/cdxgen rather than one in
-    GitHub's global database, so `/advisories/GHSA-ppmx-4m2g-8j3m` returns 404 and `npm audit` would not see it
-    either way -- this is a pinned release binary, not a dependency): "Scanned repository can make the automatic npm
-    or pnpm install write outside the project or run an older pnpm". It covers >= 13.0.0 and < 13.10.0, and 13.9.0
-    is in that range.
+    Until 2026-12-19 the pin was 13.9.0, in the range of GHSA-ppmx-4m2g-8j3m (low, published 2026-12-08, >= 13.0.0 and
+    < 13.10.0): "Scanned repository can make the automatic npm or pnpm install write outside the project or run an
+    older pnpm". On 2026-12-19 the owner chose 13.10.1, which is out of that range and in the range of
+    GHSA-6pxq-j9q5-f3j9 (medium, published 2026-12-17, >= 13.10.0 and < 13.11.0): server-side request forgery through
+    the Go vanity lookup in server mode. Its fix, 13.11.0, is unreleased. Both are repository advisories on
+    cdxgen/cdxgen rather than entries in GitHub's global database, and this is a pinned release binary, not a
+    dependency, so `npm audit` would not see either.
 
-    It cannot fire here, for a reason stronger than "we only scan our own repository": the automatic install it is
-    about is switched OFF. The job passes `--no-install-deps` and sets `CDXGEN_SECURE_MODE`, and it reads a copy of
-    web/ under the runner's temporary directory rather than the checkout.
+    Neither can fire here. The automatic install is switched OFF: the job passes `--no-install-deps` and sets
+    `CDXGEN_SECURE_MODE`, and it reads a copy of web/ under the runner's temporary directory rather than the checkout.
+    And the job runs one-shot with `-t js` and no Go purls: it never starts cdxgen's server.
 
-    That reading rests entirely on those two settings, and nothing was holding them: the pins above fix the version
-    and the digest, so a change that dropped `--no-install-deps` would have left this file's reasoning silently
-    stale. It no longer can.
-
-    The other one, GHSA-6pxq-j9q5-f3j9 (medium, 2026-12-17), is server-side request forgery through the Go vanity
-    lookup in server mode. This job runs one-shot with `-t js` and no Go purls, and its fix (13.11.0) is unreleased,
-    so moving off 13.9.0 today would trade a low advisory that cannot fire for a medium one that also cannot.
-    Whether to move to 13.10.1 at all is the owner's call: 13.9.0 was pinned deliberately for how it spells OpenSSL
-    in a JavaScript CBOM (cdxgen/cdxgen#4896), and 13.10.x changes what the report says.
+    That reading rests on those settings, and the pins above fix only the version and the digest, so a change that
+    dropped one of them would leave this reasoning silently stale. It no longer can. On 2026-12-20, on the same copy of
+    web/, 13.9.0 listed no cryptographic asset and 13.10.1 listed six, two of them (SHA-256 and SHAKE256) the CBOM's:
+    the report says more, and the build does not depend on it.
     """
+
     ci = CI.read_text(encoding="utf-8")
     # the cdxgen job alone: from its key to the next sibling job at the same indent
     start = ci.index("\n  cdxgen:") + 1
@@ -183,3 +181,5 @@ def test_the_two_settings_that_keep_cdxgens_own_advisory_out_of_reach() -> None:
     assert 'CDXGEN_SECURE_MODE: "true"' in ci, "the cdxgen job no longer sets CDXGEN_SECURE_MODE"
     # And it still reads a copy, not the checkout.
     assert 'cp -r web "$RUNNER_TEMP/web-copy"' in ci
+    # And it never starts cdxgen's server, the mode GHSA-6pxq-j9q5-f3j9 is about.
+    assert "--server" not in job and "cdxgen-server" not in job, "the cdxgen job starts cdxgen's server"
