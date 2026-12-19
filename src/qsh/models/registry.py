@@ -2070,8 +2070,9 @@ _SPECS: tuple[ModelSpec, ...] = (
         notes=(
             "FEDERATED, NOT DISTILLED. The corpus's two base-station files are two clients: each round, each runs 20 "
             "L-BFGS-B iterations on its own training flows from the global model, and the aggregator sums their "
-            "parameters, weighted by their shares of the training flows and masked with pairwise masks whose seeds each "
-            "pair agrees by X25519 (the page's secure aggregation), for 40 rounds; the penalty and the temperature were "
+            "parameters, weighted by their shares of the training flows and masked with pairwise masks, for 40 rounds. "
+            "Each pair agreed its masks' seeds by X25519, the page's secure aggregation when this model was trained; since "
+            "2026-12-19 the page agrees them by ML-KEM-768 and X25519 together. The penalty and the temperature were "
             "chosen from masked sums of the stations' validation losses. The stations exchanged their row counts and each "
             "feature's mean and deviation in the clear, to standardise alike. "
             "THE PRE-REGISTERED COMPARISON IT DOES NOT WIN. By the mean of the two stations' test macro F1, station 1's own "
