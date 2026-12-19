@@ -176,6 +176,18 @@ def main() -> int:
                          "2026-12-12; not redistributed."),
         "data_credit": ("1000 Genomes Project (20190312 phased GRCh38 release, IGSR; cite The 1000 Genomes Project "
                         "Consortium, Nature 526, 68-74, 2015) and the GRCh38 reference from Ensembl."),
+        # What tests/test_r86_every_shipped_data_file_is_licensed.py asks of a file of rows (2026-12-19, the day it ships):
+        # the licence, as genomics/pgs000783_breast_cancer.json states its two parts, its link, the changes and the credit.
+        "licence": ("Apache-2.0 (the model whose predictions these are: AkitaV2's trained weights, calico/basenji#225); "
+                    "none (the 1000 Genomes genotypes, IGSR's terms)"),
+        "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "modifications": ("AkitaV2's predicted contact maps for each haplotype, compared with the reference's (1 - Spearman) "
+                          "to give each window's label; a ridge model per window fitted as pre-registered; for the 30 people "
+                          "shipped, the alternate-allele counts at the selected variants, the label and the prediction; maps "
+                          "pooled from 512 to 128 bins, references in float16 and three people's differences in int8."),
+        "attribution": ("Model: Smaruj, Kamulegeya, Kelley and Fudenberg, 'AkitaV2', PLoS Comput Biol 21(2), e1012824 (2025); "
+                        "code and weights from the basenji repository (Apache-2.0). Data: The 1000 Genomes Project "
+                        "Consortium, Nature 526, 68-74 (2015), through IGSR; GRCh38 from Ensembl."),
         "maps": {"bins": N_BINS // POOL, "pooled_from": N_BINS, "pool": POOL, "diagonal_offset": OFFSET,
                  "bin_bp": 1_048_576 // (N_BINS // POOL), "file": "akita_v2_d1v2_maps.bin",
                  "sha256": hashlib.sha256(bytes(maps_bin)).hexdigest(), "index": map_index,

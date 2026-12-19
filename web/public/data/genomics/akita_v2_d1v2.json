@@ -33,6 +33,10 @@
  "what_it_is": "A prediction, not a measurement: AkitaV2's predicted contact map for each 1000 Genomes haplotype against the GRCh38 reference's, and a ridge model of the divergence from at most ten variants a window. Not a disease risk, a clinical figure or anyone's measured chromatin.",
  "model_credit": "AkitaV2: Smaruj, Kamulegeya, Kelley and Fudenberg, PLoS Comput Biol 21(2), e1012824 (2025), CC BY. Trained weights under the basenji repository's Apache-2.0, per the authors' answer of 2026-12-12; not redistributed.",
  "data_credit": "1000 Genomes Project (20190312 phased GRCh38 release, IGSR; cite The 1000 Genomes Project Consortium, Nature 526, 68-74, 2015) and the GRCh38 reference from Ensembl.",
+ "licence": "Apache-2.0 (the model whose predictions these are: AkitaV2's trained weights, calico/basenji#225); none (the 1000 Genomes genotypes, IGSR's terms)",
+ "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+ "modifications": "AkitaV2's predicted contact maps for each haplotype, compared with the reference's (1 - Spearman) to give each window's label; a ridge model per window fitted as pre-registered; for the 30 people shipped, the alternate-allele counts at the selected variants, the label and the prediction; maps pooled from 512 to 128 bins, references in float16 and three people's differences in int8.",
+ "attribution": "Model: Smaruj, Kamulegeya, Kelley and Fudenberg, 'AkitaV2', PLoS Comput Biol 21(2), e1012824 (2025); code and weights from the basenji repository (Apache-2.0). Data: The 1000 Genomes Project Consortium, Nature 526, 68-74 (2015), through IGSR; GRCh38 from Ensembl.",
  "maps": {
   "bins": 128,
   "pooled_from": 512,
