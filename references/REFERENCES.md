@@ -1335,12 +1335,13 @@ belongs in this file rather than only in a comment.
   (2026-04-03); Tariq and Hassani, ACM SAC '26, pp. 522-530, doi:10.1145/3748522.3779790.** Its arXiv page stated no venue
   when it was read on 2026-12-04, and this entry called it a preprint; on 2026-12-18 Crossref and ACM's page showed it in
   the proceedings of the 41st ACM/SIGAPP Symposium on Applied Computing (issued 2026-03-23, published 2026-06-09, CC BY 4.0),
-  and arXiv now carries the DOI. The figures below are the arXiv version's: the published version's table was not
-  compared, because its full text opens only in ACM's PDF reader. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
+  and arXiv now carries the DOI. The figures below are the arXiv version's; the published version's Table 2, read in
+  ACM's PDF reader on 2026-12-20, gives the same rows, and says its features are generated in batch (offline) mode only,
+  the 128- and 2,048-transaction batches excluded. Table 2: minority-class F1 $`78.90 \pm 0.23`$ on AML HI-Small under
   GFP's split and $`80.89 \pm 0.32`$ under FraudGT's, over five seeds, with features generated in batch (offline) mode.
   The finance ceiling since 2026-12-04 (the owner's choice), above TCEE's $`77.88 \pm 1.34`$ (ACM ICAIF '26), which it
   replaced; the arXiv version is under arXiv's non-exclusive licence, so its table is cited and not copied into the page's
-  CC BY figure (the published version is CC BY 4.0). Read at source: 2026-12-04; venue: 2026-12-18. Added: 2026-12-04.
+  CC BY figure (the published version is CC BY 4.0). Read at source: 2026-12-04; venue: 2026-12-18; the published table: 2026-12-20. Added: 2026-12-04.
 - **Relvas and Bernardo, "How Much Do Foundation Models Add to Gradient Boosting on Financial Event Sequences?",
   arXiv:2611.18914v1 (2026-11-13).** On IBM AML HI-Small under Multi-GNN's day split, the rule "flag every transfer
   dated day 10 or later" has F1 0.482, because from day 10 only laundering chains continue (1,108 transfers, 59%

@@ -880,7 +880,9 @@ M_AML = MetricSpec(
     # ExSTraQt's, read in its arXiv HTML that day (arXiv:2604.02899v1, 2026-04-03, whose page then stated no venue). It is
     # a peer-reviewed paper: Tariq and Hassani, ACM SAC '26, pp. 522-530, doi:10.1145/3748522.3779790, published
     # 2026-06-09 under CC BY 4.0 (Crossref and ACM's page, read 2026-12-18; arXiv now carries that DOI). The figures are the
-    # arXiv version's; the published version's table was not compared, its full text opening only in ACM's PDF reader. Table 2
+    # arXiv version's, and the published version's Table 2, read in ACM's PDF reader on 2026-12-20 (the owner's choice of
+    # 2026-12-19), gives the same two rows (78.90 +/- 0.23 under GFP's split, 80.89 +/- 0.32 under FraudGT's), its features
+    # generated in batch (offline) mode only, the 128- and 2,048-transaction batches excluded. Table 2
     # gives a minority-class F1 of 78.90 +/- 0.23 on HI-Small under GFP's split and 80.89 +/- 0.32 under FraudGT's,
     # over five seeds, with features generated in batch (offline) mode. Before it the ceiling was TCEE's (arXiv:2610.29667v1,
     # ACM ICAIF '26, the owner's choice of 2026-11-29), 77.88 +/- 1.34 on its own 64/19/17 split, and before that MEGA

@@ -37,7 +37,8 @@ def test_the_ceiling_is_the_best_small_hi_row_of_the_published_table() -> None:
     highest published HI-Small figure found, with features computed offline, stated beside it; TCEE's row (the ceiling
     from 2026-11-29) and MEGA's Table 16 (before it) stay named in the source. It was cited as "a preprint with no venue
     stated" until 2026-12-18, when Crossref and ACM showed the paper in ACM SAC '26's proceedings: the venue is named and
-    the arXiv version, where the figures were read, stays named."""
+    the arXiv version, where the figures were read, stays named. The published version's Table 2, read on 2026-12-20,
+    gives the same rows."""
     m = registry.M_AML
     assert m.ceiling == 0.789
     src = m.ceiling_source
