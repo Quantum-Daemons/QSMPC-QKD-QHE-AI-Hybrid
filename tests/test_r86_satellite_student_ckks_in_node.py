@@ -1,7 +1,7 @@
 """The satellite forecaster student under the page's real CKKS, end to end, in node (Round 86).
 
 The page runs every forecast of the student's published stretch through `encryptedLinearBatch` (node-seal, the
-module the poster cites, unchanged), decrypts it and thresholds it with Telemanom's procedure. This bundles
+page's CKKS module, unchanged), decrypts it and thresholds it with Telemanom's procedure. This bundles
 `forecastStudent.ts` with esbuild, as tests/test_r84_c3_encrypted_heldout_in_node.py bundles the held-out check, and
 runs that against the REAL node-seal, so the claim the page makes is checked where it can be: the decrypted forecast
 moves by CKKS noise only, and the events it gives are the plaintext forecast's. About twenty seconds of CKKS.

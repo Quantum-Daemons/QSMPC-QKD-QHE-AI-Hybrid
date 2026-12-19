@@ -5,8 +5,8 @@
  * evaluated and decrypted by node-seal. On the page's own thread that was 138 tasks of about 160 ms, and input lagged
  * for the whole run. Here the same module runs in a dedicated worker, so the page stays responsive.
  *
- * Nothing about the computation changes. This imports `evaluateForecastStudent` itself, so `clientFHE.ts`, which
- * the poster cites, is the same code either way. node-seal 7.0.0 ships one single-threaded wasm build, so this is one
+ * Nothing about the computation changes. This imports `evaluateForecastStudent` itself, so `clientFHE.ts` is the same
+ * code either way. node-seal 7.1.0 ships one single-threaded wasm build, so this is one
  * worker beside the page, not a parallel CKKS. The sample and weights arrive by structured clone, and the result
  * returns the same way. No SharedArrayBuffer is used, so the worker needs no cross-origin isolation.
  */

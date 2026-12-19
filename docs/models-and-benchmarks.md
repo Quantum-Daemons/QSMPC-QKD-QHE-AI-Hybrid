@@ -384,7 +384,7 @@ fit. Measured on 2026-11-11 against the whole window with the published graph, a
 pins its republishes moved (the record is the last, at `b74d16f`), with the same figures; five README-only republishes since
 then moved its pin, to `ce5f9a5` on 2026-12-05, with every file it reads unchanged, and four more that day (the
 card once, the sample twice and the feature spec once, each with its texts corrected) moved it to
-`053568e`, and a README-only republish and the sample's text corrected on 2026-12-06 to `a85f91a`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
+`053568e`, a README-only republish and the sample's text corrected on 2026-12-06 to `a85f91a`, and a README-only republish on 2026-12-19 (the ceiling's source named as ACM SAC '26) to `4b2c3e7`, the graph and the sample's rows and labels unchanged. Per 10,000 transactions
 ([`measurements/finance-decision-curve-2026-11-11.json`](measurements/finance-decision-curve-2026-11-11.json)):
 
 | $`t`$ | whole window | the page's sample, pointwise 95% | weighted by the sample's 2.0% | treat-all |
@@ -468,7 +468,7 @@ $`N = 8192`$, a 202-bit modulus), and encrypts nothing of the visitor's. What ea
 `medical_fl.square_student` (Round 86, 2026-11-19, the owner's choice) runs end to end under CKKS in the tab, with no
 layer decrypted in between: a convolution, a square, an average pool and a dense layer, multiplicative depth 3, so
 `web/src/lib/clientFHESquare.ts` builds its own node-seal context rather than use the page's (60+40+40+60 bits, two
-rescales), which the FHE.org poster describes. It was pre-registered (`references/medical-square-student-preregistration.md`
+rescales). It was pre-registered (`references/medical-square-student-preregistration.md`
 and its addendum for set A2) and measured by `scripts/train/medical_square_student.py`
 (`docs/measurements/medical-square-student-2026-11-19.json`).
 

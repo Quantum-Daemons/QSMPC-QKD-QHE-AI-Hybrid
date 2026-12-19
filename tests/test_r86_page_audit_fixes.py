@@ -122,7 +122,12 @@ OFFICIAL = {"www.nist.gov", "csrc.nist.gov", "eur-lex.europa.eu", "www.whitehous
             # the US Treasury, which hosts the G7 Cyber Expert Group's statement.
             "www.ncsc.gov.uk", "www.canada.ca", "www.cyber.gc.ca", "www.cas.go.jp", "www.cyber.go.jp", "home.treasury.gov",
             # RG32 (2026-12-06): ASD, ENISA's certification site (the ECCG's ACM) and the Monetary Authority of Singapore.
-            "www.cyber.gov.au", "certification.enisa.europa.eu", "www.mas.gov.sg"}
+            "www.cyber.gov.au", "certification.enisa.europa.eu", "www.mas.gov.sg",
+            # RG33 (2026-12-19): Singapore's Cyber Security Agency.
+            "www.csa.gov.sg"}
+#: Hosts a source may live on only under an issuer's own path (RG33, 2026-12-19): Apple's and Microsoft's root programs
+#: publish their policy and announcements in their own GitHub repositories.
+OFFICIAL_PATHS = {"github.com": ("/apple/apple-root-program/", "/TrustedRootProgram/Program-Requirements/")}
 
 
 def test_every_instrument_on_the_clock_links_its_primary_source() -> None:
@@ -135,7 +140,8 @@ def test_every_instrument_on_the_clock_links_its_primary_source() -> None:
     assert len(urls) >= 10
     for u in urls:
         parsed = urlparse(u)
-        assert parsed.scheme == "https" and parsed.netloc in OFFICIAL, f"not an official https source: {u}"
+        own_path = parsed.path.startswith(OFFICIAL_PATHS.get(parsed.netloc, ()) or ("\0",))
+        assert parsed.scheme == "https" and (parsed.netloc in OFFICIAL or own_path), f"not an official https source: {u}"
     view = _read("src/components/RegulatoryClock.tsx")
     assert "r.sources.map(" in view and 'rel="noopener noreferrer"' in view
 

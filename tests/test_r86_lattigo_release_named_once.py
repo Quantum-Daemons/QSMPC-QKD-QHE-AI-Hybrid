@@ -3,7 +3,7 @@
 Lattigo v6.3.0 (2026-12-11) moved the pin from v6.2.0, and eighteen places in the pages, the CBOM and its source, the
 image's build and two docs named the release by hand with nothing holding them to go.mod. Dated records keep the release
 they were written under and are not read here: docs/measurements, the registers, the research sweep, and
-DATA_LICENSES.md's entry, which the FHE.org poster's freeze lets only grow until the notice. The HE parameter-set check
+DATA_LICENSES.md's entry, which only grows. The HE parameter-set check
 names no release at all, so a later bump leaves its record alone.
 """
 

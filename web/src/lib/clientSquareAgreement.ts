@@ -12,7 +12,7 @@ import type { HeldOutCorpus } from "./realData";
 
 /** A square network's rows as they travel: blocks of one input ciphertext a feature (the content review of the other
  *  pages, 2026-12-05: "228 ciphertext(s) of up to 4096 rows" read as 228 x 4,096). Beside FHEBatchResult, not in it:
- *  clientFHE.ts was frozen for the FHE.org poster until its notification of 2026-12-18; the freeze was lifted on 2026-12-19. */
+ *  clientFHE.ts stays as it is for the pages that use it. */
 export interface SquareBlocks { blocks: number; inputsPerBlock: number }
 
 export async function squareHeldOutAgreement(held: HeldOutCorpus, net: SquareTabWeights, set: string,
