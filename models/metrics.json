@@ -86,7 +86,7 @@
       "opset": null
     },
     "git_sha": "0a5ed44-dirty",
-    "hf_revision": "a85f91a16b3d49372cfa5ae376500a41d8865c12",
+    "hf_revision": "4b2c3e723879bf471d48fcda2835a04dd52b92f1",
     "minority_class_f1": 0.6160558464223386,
     "n_features": 114,
     "n_test": 1523504,
@@ -222,7 +222,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "06e61fdb85c71f08ef1ce189b8602a10e354eefa",
+    "hf_revision": "94f9ff6a3aa3373c7539edfa4f032adfcb720d48",
     "kept_epoch": 33,
     "logged_test_f1": 0.6751,
     "logged_validation_f1": 0.6208,
@@ -583,7 +583,7 @@
       }
     },
     "git_sha": "d4b41eb-dirty",
-    "hf_revision": "16b78858bac61651f063d4b4b5f3f8b5033c4c45",
+    "hf_revision": "bcbe2cacc950d88592d98abac7eb7d6aabadaa29",
     "kept_epoch": 16,
     "logged_test_f1": 0.5474,
     "logged_validation_f1": 0.6258,
@@ -1045,7 +1045,7 @@
     },
     "endpoint_scaling": "standard",
     "git_sha": "b77996d-dirty",
-    "hf_revision": "ba6947d711c8113e90874a5c16ae9d4759a28014",
+    "hf_revision": "fc1c5249e8ab47280c247cfc7a3b73ab33255b0c",
     "max_of_seeds_minority_f1": 0.658602,
     "median_of_seeds_minority_f1": 0.651029,
     "min_of_seeds_minority_f1": 0.64177,
@@ -1227,7 +1227,7 @@
       "opset": 17
     },
     "git_sha": "b77996d-dirty",
-    "hf_revision": "6503e0976646547d6acf794e629930763f8e4357",
+    "hf_revision": "7468f1a856cba48a9b02a60bcdab26b10913d4fe",
     "max_of_seeds_minority_f1": 0.636814,
     "median_of_seeds_minority_f1": 0.623607,
     "min_of_seeds_minority_f1": 0.594431,
@@ -1414,7 +1414,7 @@
       "student_flagged": 5497,
       "teacher_flagged": 1117
     },
-    "hf_revision": "1886d2314d145ad8c4344cd810cc4e163a911b10",
+    "hf_revision": "c383a33091597575aa7ccb50910b5c971b07b316",
     "metric_delta": 0.307281,
     "metric_delta_pp": 30.7281,
     "metric_name": "minority_class_f1",
