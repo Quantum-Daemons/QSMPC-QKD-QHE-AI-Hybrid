@@ -25,8 +25,10 @@ matplotlib>=3.8           # benchmark/result plots
 
 # --- Model registry: train -> export -> publish (Round 17) -------------------
 # Artifact persistence + Hugging Face publishing for the per-industry T2 models.
-huggingface_hub>=2.6.0    # v1.0.0 removed the `huggingface-cli` entry point; the CLI is now `hf`. 2026-12-06: 2.6.0 (#5403)
+huggingface_hub>=2.8.0    # v1.0.0 removed the `huggingface-cli` entry point; the CLI is now `hf`. 2026-12-06: 2.6.0 (#5403)
                           # refuses a commit hash or ETag from the server that would name a path outside the cache.
+                          # 2026-12-20: 2.8.0 (2026-12-17); 2.7.0's and 2.8.0's breaking changes are in the hf CLI's jobs
+                          # and papers commands, which nothing here runs.
 filelock>=4.3.0            # 2026-12-05: 30 GitHub advisories against 4.2.9 (published 2026-12-04, 5 medium, 25 low: lock-directory races and Windows oplocks), fixed in 4.3.0; transitive via huggingface-hub and torch, never in the browser bundle
                           # Xet is the default backend; use upload_folder (upload_large_folder is deprecated).
 safetensors>=0.4          # checkpoint format for the trained T2 models

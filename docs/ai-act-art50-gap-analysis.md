@@ -126,7 +126,7 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   (section A.3.17, a segment hash, for application logs, event logs and JSON Lines streams), and it also
   defines embedding into unstructured text with Unicode variation selectors (section A.8), which it says
   "remains under review"; c2pa-rs 0.91.0 (2026-09-21) added a plain-text asset handler, which c2pa 0.92.0
-  keeps behind the Cargo feature `unstable_plain_text` and c2patool 0.29.0 does not enable. On the Conforming
+  keeps behind the Cargo feature `unstable_plain_text` and c2patool 0.29.0 does not enable (nor 0.29.1, on c2pa 0.92.8, 2026-12-20). On the Conforming
   Products List of 2026-12-01, 372 entries (253 on 2.2 only, 113 on 2.4 only, 6 on both, none on 2.5), one
   2.2-only entry generates `text/plain` as unstructured text. A plain JSON file has no C2PA embedding of its
   own: 2.5 lets a JSON-based format define its own extension point (section A.9.3), and any file can carry
@@ -134,7 +134,7 @@ checked by both in CI. The record carries no prompt and nothing about the visito
   (section 12.2.2.1). But c2pa-rs has no JSON handler (main, 2026-12-01), so no validator reads either route
   for the panel's download today. Read 2026-11-03; the list, these sections and c2pa-rs re-read 2026-12-02.
   Since 2026-12-03 the Validations page's C2PA tool writes an external manifest beside any file (section 11.8) and the
-  section A.8 embedding into text, for the files a reader gives it, signed with ML-DSA-65; c2patool 0.29.0 cannot
+  section A.8 embedding into text, for the files a reader gives it, signed with ML-DSA-65; c2patool 0.29.1 cannot
   verify that signature (it reports `algorithm.unsupported`) and reads no text file, so the panel's download is not
   marked with it.
 

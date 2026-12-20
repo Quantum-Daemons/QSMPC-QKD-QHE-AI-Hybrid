@@ -100,7 +100,7 @@ export default function C2paTool() {
         not a statement of conformance to C2PA, nor of compliance with any law.
       </p>
       <p className="small muted">
-        Checked outside this tab with the C2PA SDK&apos;s own command-line tool, c2patool 0.29.0: the same store signed with Ed25519
+        Checked outside this tab with the C2PA SDK&apos;s own command-line tool, c2patool 0.29.1: the same store signed with Ed25519
         instead (which C2PA 2.5 also lists; a test builds both from the same code) reads as valid, not trusted, in a PNG, a JPEG and a sidecar. In
         the ML-DSA-65 store it matches every assertion and the data hash but cannot check the claim signature
         (algorithm.unsupported), as the SDK reads no ML-DSA yet; its build leaves out the SDK&apos;s plain-text handler, so it does not

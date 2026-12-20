@@ -1,11 +1,11 @@
-"""c2patool 0.29.0, the C2PA SDK's own command-line tool, reads the C2PA tool's twin stores.
+"""c2patool 0.29.1, the C2PA SDK's own command-line tool, reads the C2PA tool's twin stores.
 
 WHY THIS EXISTS (Round 86, batch 24, AI5; the owner's choice of 2026-12-03: c2patool on this machine and in CI)
 
 tests/test_r86_c2pa_twin.py reads the Ed25519 twin back with code that is not the tool's, but that code is still this
 repository's. c2patool is the Content Authenticity Initiative's (contentauth/c2patool, Apache-2.0) and is built on
-the C2PA SDK (c2pa-rs; c2patool 0.29.0 pins c2pa 0.92.0), so it is a validator nobody here wrote. What it said on
-2026-12-03, pinned here:
+the C2PA SDK (c2pa-rs; c2patool 0.29.1 is built on c2pa 0.92.8, 0.29.0 on 0.92.0), so it is a validator nobody here
+wrote. What it said on 2026-12-03 with 0.29.0, and again on 2026-12-20 with 0.29.1, pinned here:
 
 - the Ed25519 twin, inside a PNG (caBX) and a JPEG (APP11), and as a sidecar beside a text file: Valid, with both
   hashed URIs, the data hash, the claim signature and its validity window matched, the c2pa.created action and its
@@ -37,7 +37,7 @@ import pytest
 
 from test_r86_c2pa_twin import SCRIPT, WEB, _jpeg_in, _require_browser_or_skip
 
-VERSION = "c2patool 0.29.0"
+VERSION = "c2patool 0.29.1"
 DST = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
 
 
