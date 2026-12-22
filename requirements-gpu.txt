@@ -13,7 +13,15 @@
 # 2026-12-12 (Round 86, batch 44, the owner's choice of 2026-12-11: compare, then move): CUDA 13.4. The not-slow suite
 # gave the same outcome under 2.15.0+cu134 as under 2.13.0+cu130. PyTorch's cu134 index has torchvision 0.29.2 only, a
 # build that requires torch >= 2.14.0 rather than one exact release. Records dated before this ran on 2.13.0+cu130.
-torch==2.15.0+cu134
+# 2026-12-22 (Round 86, batch 50, the owner's choice of 2026-12-20): torch 2.16.0 (released 2026-12-17; the cu134
+# wheel was uploaded 2026-12-16). torchvision 0.29.2+cu134 stays (the cu134 index offers that one build, requiring
+# torch >= 2.14.0). PyTorch 2.16 removes the TorchScript frontend APIs (torch.jit.* and torch.onnx.export's dynamo=False
+# path); export_onnx here uses the default torch.export path, and the two SHA-256-frozen encoder check scripts are not
+# run by the suite. On one commit the not-slow suite with the published-graph rescoring gave the same outcome under
+# 2.16.0+cu134 as under 2.15.0+cu134 (3,363 passed, 53 skipped, 1 failure on each - the missing #28 register row); the
+# GPU lock also moves the NVIDIA CUDA 13 packages torch 2.16 requires (cuda-toolkit 13.4.3, cudnn 9.28.1.4, nccl 2.32.3
+# and others) and leaves triton 3.9.0.
+torch==2.16.0+cu134
 torchvision==0.29.2+cu134
 xgboost==3.3.0
 pennylane-lightning-gpu==0.45.0

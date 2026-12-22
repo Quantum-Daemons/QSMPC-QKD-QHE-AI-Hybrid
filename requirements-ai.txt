@@ -1,7 +1,8 @@
 # AI + federated learning. Torch CUDA build is selected by your local CUDA at install time.
-# For Blackwell (sm_120) + CUDA 13, use a recent torch cu13 wheel (docs/development.md; measured on 2.13.0+cu130 until 2026-12-12, 2.15.0+cu134 from then).
-torch>=2.3
-torchvision>=0.18
+# For Blackwell (sm_120) + CUDA 13, use a recent torch cu13 wheel (docs/development.md; measured on 2.13.0+cu130 until 2026-12-12, 2.15.0+cu134 until 2026-12-22, 2.16.0+cu134 from then).
+# 2026-12-22 (batch 50, the owner's choice of 2026-12-20): torch 2.16.0 (2026-12-17). It removes the TorchScript frontend APIs (torch.jit.*, and torch.onnx.export's dynamo=False path); export_onnx here uses torch.export (the default dynamo path), and the two frozen encoder check scripts are held by their SHA-256 and not run by the suite. torchvision 0.29.2 is the only build on PyTorch's cu134 index and requires torch >= 2.14.0.
+torch>=2.16.0
+torchvision>=0.29.2
 onnx>=1.23.0               # GHSA-xrch-8vh7-h656 (2026-10-20, fixed in 1.23.0) and four shape-inference advisories of the same day
 onnxscript>=0.7            # required by torch>=2.9 onnx exporter (dynamo path)
 onnxruntime>=1.28.3        # CPU inference + ONNX export validation (web demo uses onnxruntime-web); 1.28.3 fixes
