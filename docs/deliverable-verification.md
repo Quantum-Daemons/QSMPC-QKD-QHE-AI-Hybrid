@@ -8604,6 +8604,16 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
 - **BLOCKED UNTIL 2026-12-23.** Read quantum.gov, the White House's OSTP pages and the Federal Register for EO 14413's
   updated National Quantum Strategy (due about 2026-12-19). If it appeared and it or section 5 carries a migration or
   deployment directive, cite it in `docs/pqc-roadmap.md`; if not, say so and set the next date.
+  **DEADLINE EXECUTED Round 86** (read on 2026-12-23 at 00:1x JST, the morning of 2026-12-22 in Washington). No updated
+  Strategy: quantum.gov's strategy page still leads with the 2018 overview, its strategy-documents page lists only
+  older documents, its news page's newest item is of 2026-09-17 (its sitemap dated 2026-09-18 for posts and 2026-09-24
+  for pages), the White House OSTP news page's newest item is of 2026-12-14, and the Federal Register API has no
+  document naming a National Quantum Strategy since 2026-11-01 (its term search returns three documents, none a
+  strategy update). The 180 days ended on 2026-12-19 without it, so no migration or deployment directive is cited in
+  `docs/pqc-roadmap.md`.
+- **BLOCKED UNTIL 2027-01-15.** Read quantum.gov, the White House's OSTP pages and the Federal Register again for EO
+  14413's updated National Quantum Strategy; cite it in `docs/pqc-roadmap.md` if it carries a migration or deployment
+  directive.
 - **BLOCKED UNTIL 2026-12-19.** The FHE.org 2027 poster's notification is due 2026-12-18, and until then `main` keeps what the poster states and cites
   (`tests/test_poster_freeze_until_the_notice.py`). After it: lift that gate. The node-seal upgrade came first: on 2026-12-06 the
   owner chose to move to 7.1.0 before the notice, and Round 86's batch 36 made it, with the poster's CKKS parameters and
@@ -8620,6 +8630,16 @@ and `web/scripts/check_student_cost_rows.mjs` hold them, and each was seen to fa
 - **BLOCKED UNTIL 2026-12-23.** Read the Federal Register (the issues of 2026-12-21 to 2026-12-23 and the public-inspection
   list) for EO 14412 section 6(c)'s proposed FAR rule. If it appeared, cite it in `docs/pqc-roadmap.md` and the regulatory
   clock's row; if not, record that the 180 days passed without it.
+  **DEADLINE EXECUTED Round 86** (read on 2026-12-23 at 00:1x JST, the morning of 2026-12-22 in Washington). The
+  Federal Register API lists no document from the Federal Acquisition Regulation System published since 2026-12-01
+  (the issues of 2026-12-21 and 2026-12-22 carry 117 and 114 documents); its public-inspection list holds 142 documents
+  for the issue of 2026-12-23, none from that system, none about quantum or cryptography and no proposed FAR rule
+  (four Defense Federal Acquisition Regulation Supplement information-collection notices); term searches
+  of the 12/21-12/23 issues for "post-quantum cryptography" and "cryptographic" return none. The 180 days ended on
+  2026-12-19 without the proposed rule; `docs/pqc-roadmap.md` and the clock's `us-federal-far-proposal-due` row say so,
+  dated 2026-12-23.
+- **BLOCKED UNTIL 2027-01-15.** Read the Federal Register again (its issues and public-inspection list) for EO 14412
+  section 6(c)'s proposed FAR rule; if it appears, cite it in `docs/pqc-roadmap.md` and the regulatory clock's row.
 
 ### The finance page draws its decision curve, and three records catch up with decisions
 
