@@ -25,6 +25,8 @@ WHAT IS ASSERTED
   43 of Round 86), and the lockfile resolves each to a single copy.
 - TypeScript's range starts at 5.7, which 0.8.0's release notes require (its outputs are typed
   `Uint8Array<ArrayBuffer>`).
+- papaparse moves to 5.7.2, past GHSA-2m3w-6mh6-8j3w (range below 5.7.1); the only use here is
+  `Papa.unparse` in `web/src/lib/export.ts`, not the parser the advisory needed.
 
 On the base commit (6bb8657) every test here fails.
 """
@@ -117,3 +119,22 @@ def test_typescript_is_new_enough_for_the_noble_types() -> None:
     assert lock[""]["devDependencies"]["typescript"] == "^7.1.2"
     major, minor = (int(x) for x in lock["node_modules/typescript"]["version"].split(".")[:2])
     assert (major, minor) >= (5, 7)
+
+
+def test_papaparse_is_at_or_above_the_advisory_fix() -> None:
+    # GHSA-2m3w-6mh6-8j3w (published 2026-11-12, CVSS 7.5, CWE-407): papaparse below 5.7.1 scanned the
+    # whole buffer repeatedly while parsing a delimiter-free quoted CSV, quadratic time (denial of service
+    # in the Node event loop or a browser tab). Nothing here calls Papa.parse: the only use is
+    # Papa.unparse in web/src/lib/export.ts, so the advisory was not reachable, but 5.5.4 sat in its
+    # range. 5.7.1 (2026-11-11) fixed that parse path; 5.7.2 (2026-12-14) also makes malformed-quote
+    # and duplicate-header handling linear. Dependabot PR #29 proposed 5.7.1; batch 50 takes 5.7.2.
+    pkg = json.loads((REPO / "web" / "package.json").read_text())["dependencies"]
+    assert pkg["papaparse"] == "^5.7.2"
+    lock = json.loads((REPO / "web" / "package-lock.json").read_text())["packages"]
+    assert lock[""]["dependencies"]["papaparse"] == "^5.7.2"
+    assert lock["node_modules/papaparse"]["version"] == "5.7.2"
+    uses = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "web" / "src").rglob("*.ts*")
+                  if p.is_file() and "papaparse" in p.read_text(encoding="utf-8"))
+    assert uses == ["web/src/lib/export.ts"], uses
+    src = (REPO / "web" / "src" / "lib" / "export.ts").read_text(encoding="utf-8")
+    assert "Papa.unparse(" in src and "Papa.parse(" not in src
