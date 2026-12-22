@@ -106,6 +106,8 @@ audit_polytune() {
     // panic, and the pin moved to cfd61f88. portable.rs is still that blob there.
     // 2026-12-11: 22b0a079 (#615) added length checks to src/mpc/faand.rs and src/ot_core/alsz.rs, and the pin
     // moved to 22b0a079. portable.rs is still that blob there.
+    // 2026-12-22: 7ac4dcaf and b58612a4 fixed GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77 (aShare consistency checks
+    // in src/mpc/faand.rs, 0.2.0-alpha.6), and the pin moved to 8dc3ae2e (upstream main past PR #627).
     const reviewed = { "src/transpose/portable.rs": "1c706c121d13cf93153df990e0bb6a08c63ee62f" };
     // Protocol source: Rust under src/ of the crate or of a member crate, except the test utilities.
     const source = (c.files || [])

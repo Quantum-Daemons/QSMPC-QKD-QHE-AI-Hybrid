@@ -10,7 +10,9 @@ Round 68 reviewed how the demo uses Polytune. Polytune itself held up at the com
   seeds in the source are in tests.
 - The statistical security parameter is 40.
 Two security issues are open upstream (#63, the KOS15 consistency check; #100, the AES-CTR PRG), and
-docs/threat-model.md records what they mean here.
+docs/threat-model.md records what they mean here. Three published advisories are fixed at the pin:
+GHSA-49vp-5r6p-c323 in 0.2.0-alpha.5, and GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77 in 0.2.0-alpha.6
+(published 2026-12-21); none reaches the one-tab semi-honest runs here.
 
 The integration did not hold up in two places.
 - A failure of either half of the hybrid returned `null`. The caller then reported "node-seal did
@@ -55,9 +57,10 @@ ESBUILD = WEB / "node_modules" / ".bin" / "esbuild"
 #: The Polytune commit reviewed: preprocessor, randomness, RHO and the open upstream issues. Round 68 reviewed 47dc378;
 #: on 2026-12-03 (Round 86, batch 25) the pin moved to 0ceb86e, past upstream's fix for GHSA-49vp-5r6p-c323, and the
 #: same four points were read again there; on 2026-12-10 (batch 40) it moved to cfd61f8, past sine-fdn/polytune#614,
-#: and on 2026-12-11 (batch 42) to 22b0a07, past sine-fdn/polytune#615; they were read again at each
+#: on 2026-12-11 (batch 42) to 22b0a07, past sine-fdn/polytune#615, and on 2026-12-22 (batch 50) to 8dc3ae2, past
+#: the fixes for GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77 (0.2.0-alpha.6); they were read again at each
 #: (docs/threat-model.md).
-REVIEWED_POLYTUNE_REV = "22b0a079ad908bae43447ffe9191a113bf7de320"
+REVIEWED_POLYTUNE_REV = "8dc3ae2ea0c5d70345e35a0badbde2cdc99c5545"
 
 _BUILD = """
 const esbuild = require(%(esbuild)s);
