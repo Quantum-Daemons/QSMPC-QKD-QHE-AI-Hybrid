@@ -248,7 +248,10 @@ would be resolved, and the marimo lock it comes from pairs marimo-base (0.26.0 t
 pymdown-extensions 10.21.3 under
 GHSA-9xwg-3r6f-jcx2 and GHSA-gm37-52c6-37mw; `scripts/build_walkthrough.py` now overrides that one wheel with 11.0.2, inside
 marimo-base's own range (`>=10.21.2,<12` in 0.26.0 and 0.26.1), and `--check` fails if the lock carries an older one; marimo
-0.26.1's lock still ships 10.21.3, so the override stays.
+0.26.1's lock still ships 10.21.3, so the override stays. It also overrides docutils 0.22.4 (marimo 0.26.1's Pyodide lock)
+with 0.23.2, past GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735 (both fixed in 0.23.1), inside marimo's `docutils>=0.16.0`;
+`walkthroughs/requirements.lock` pins the same 0.23.2. Pillow 13.0.0's GHSA-rr9w-vmjp-9cg9 is accepted in
+`osv-scanner.toml` and `scripts/pip_audit_ignore.json` until 2027-01-22; [the threat model](threat-model.md) gives its reason.
 
 ## OSS / submodules
 

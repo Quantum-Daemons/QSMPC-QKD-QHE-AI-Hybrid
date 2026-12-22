@@ -55,10 +55,20 @@ NPM_IGNORED: dict[str, str] = {}
 NPM_IGNORE = REPO / "scripts" / "npm_audit_ignore.json"
 NPM_FILTER = REPO / "scripts" / "npm_audit_filter.mjs"
 
+#: Each pip-audit advisory scripts/pip_audit_ignore.json lets through, with what reopens it, as NPM_IGNORED is for npm.
+PIP_IGNORED: dict[str, str] = {
+    "CVE-2026-137940": "pillow 13.0.0 is the newest PyPI release with no fixed release (GHSA-rr9w-vmjp-9cg9); reopen "
+                       "when a Pillow release above 13.0.0 is published, ImageMath is called on mode-I pixels, another "
+                       "package or version is reported, or the date passes.",
+}
+PIP_IGNORE = REPO / "scripts" / "pip_audit_ignore.json"
+PIP_FILTER = REPO / "scripts" / "pip_audit_filter.py"
+
 WATCHED = {
     "web/package.json", "web/package-lock.json", "wasm/qsh-mpc/Cargo.toml", "wasm/qsh-mpc/Cargo.lock",
     "wasm/qsh-mpc/deny.toml", "scripts/audit_deps.sh", ".github/workflows/audit.yml",
     "scripts/npm_audit_ignore.json", "scripts/npm_audit_filter.mjs",
+    "scripts/pip_audit_ignore.json", "scripts/pip_audit_filter.py",
 }
 
 
@@ -236,3 +246,80 @@ def test_the_withdrawn_picomatch_advisory_would_fail_the_audit_again() -> None:
     assert "GHSA-fc5q-39xc-vjpf" in again.stderr and "is not let through" in again.stderr
     clean = _filter({"auditReportVersion": 2, "vulnerabilities": {}}, now, unfixed)
     assert clean.returncode == 0 and "nothing reported" in clean.stdout, clean.stderr
+
+def test_every_python_advisory_let_through_has_a_reason_a_package_and_an_end() -> None:
+    entries = {k: v for k, v in json.loads(PIP_IGNORE.read_text()).items() if not k.startswith("_")}
+    assert sorted(entries) == sorted(PIP_IGNORED), (
+        f"scripts/pip_audit_ignore.json lets through {sorted(entries)} but this test reviews {sorted(PIP_IGNORED)}; add "
+        "the reopening condition here, or drop the stale entry")
+    for vid, e in entries.items():
+        assert re.fullmatch(r"(CVE|GHSA|PYSEC)-[\w-]+", vid), vid
+        assert e.get("package") and e.get("version") and e.get("last_affected"), f"{vid} must name its package, version "
+        assert e.get("reason", "").strip() and e.get("reopen", "").strip(), f"{vid} needs its reason and what reopens it"
+        date.fromisoformat(e["until"])
+
+
+#: A pip-audit JSON report in the shape pip-audit 2.10.1 printed for requirements.lock on 2026-12-22.
+_PY_REPORT = {
+    "dependencies": [
+        {"name": "numpy", "version": "2.5.4", "vulns": []},
+        {"name": "pillow", "version": "13.0.0", "vulns": [{
+            "id": "CVE-2026-137940", "fix_versions": [], "aliases": ["GHSA-rr9w-vmjp-9cg9"],
+            "description": "ImageMath DIV_I and MOD_I can trap on INT32_MIN / -1 from a crafted TIFF."}]},
+        {"name": "torch", "version": "2.16.0+cpu", "vulns": []},
+    ],
+    "fixes": [],
+}
+
+
+def _pip_filter(report: object, today: str, latest: dict, ignore: Path | None = None) -> subprocess.CompletedProcess:
+    env = {**os.environ, "AUDIT_TODAY": today, "PIP_AUDIT_LATEST": json.dumps(latest)}
+    env.pop("PIP_AUDIT_IGNORE", None)
+    if ignore is not None:
+        env["PIP_AUDIT_IGNORE"] = str(ignore)
+    return subprocess.run(["python3", str(PIP_FILTER), "requirements.lock"], input=json.dumps(report),
+                          capture_output=True, text=True, env=env, timeout=60)
+
+
+def test_the_pip_filter_lets_through_only_what_the_file_names_within_its_terms(tmp_path: Path) -> None:
+    current = Path(PIP_IGNORE)
+    now, unfixed = "2026-12-23", {"pillow": "13.0.0"}
+    ok = _pip_filter(_PY_REPORT, now, unfixed, current)
+    assert ok.returncode == 0, ok.stderr
+    assert "CVE-2026-137940" in ok.stdout and "let through until 2027-01-22" in ok.stdout
+    assert _pip_filter({"dependencies": [], "fixes": []}, now, unfixed, current).returncode == 0
+
+    failures = {
+        "after its date": (_PY_REPORT, "2027-01-23", unfixed),
+        "a fixed release is published": (_PY_REPORT, now, {"pillow": "13.0.1"}),
+        "a version it cannot read": (_PY_REPORT, now, {"pillow": "13.0.1-beta.1"}),
+        "not a report": ({"error": {"code": "ENOTFOUND"}}, now, unfixed),
+    }
+    fixed = copy.deepcopy(_PY_REPORT)
+    fixed["dependencies"][1]["vulns"][0]["fix_versions"] = ["13.0.1"]
+    failures["fix versions are reported"] = (fixed, now, unfixed)
+    fixes = copy.deepcopy(_PY_REPORT)
+    fixes["fixes"] = [{"name": "pillow", "fix_versions": ["13.0.1"]}]
+    failures["the report carries fixes"] = (fixes, now, unfixed)
+    other = copy.deepcopy(_PY_REPORT)
+    other["dependencies"][0]["vulns"] = [{"id": "CVE-2026-999999", "fix_versions": [], "aliases": []}]
+    failures["another advisory"] = (other, now, unfixed)
+    other_version = copy.deepcopy(_PY_REPORT)
+    other_version["dependencies"][1]["version"] = "13.0.1"
+    failures["a version the entry does not name"] = (other_version, now, unfixed)
+    other_package = copy.deepcopy(_PY_REPORT)
+    other_package["dependencies"][1]["name"] = "pytorch"
+    failures["a package the entry does not name"] = (other_package, now, unfixed)
+    for why, (report, today, latest) in failures.items():
+        res = _pip_filter(report, today, latest, current)
+        assert res.returncode == 1, f"{why}: the filter let it through ({res.stdout})"
+        assert "not let through" in res.stderr, why
+
+
+def test_the_script_runs_the_python_filter_only_after_pip_audit_fails() -> None:
+    code = "\n".join(line for line in SCRIPT.read_text().splitlines() if not line.lstrip().startswith("#"))
+    assert 'report=$("$dir/bin/pip-audit" --disable-pip --format json "$@") && return 0' in code
+    assert "python3 scripts/pip_audit_filter.py requirements.lock" in code
+    assert re.search(r'"\$dir/bin/pip-audit" --disable-pip "\$@" \|\| true\n\s*return 1', code), (
+        "when the filter fails, pip-audit's own table must be printed and the check must fail")
+

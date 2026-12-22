@@ -834,15 +834,20 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   algorithm and the MCP channel verifies only with the sender's own algorithm. liboqs 0.17.0, released on
   2026-12-09, fixes both, and the Docker image and the development machine now build it (the dependency table in
   [`development.md`](development.md)).
-  **Open and accepted, each with its reason.** `osv-scanner.toml` accepts two, each until a date after which it stops
-  being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
-  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; that zod is in `prototypes/net-bench/bench` only, a measurement
-  harness outside the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7,
-  past the fix). **Since 2026-12-02** (the seventh research pass) it also
-  accepts GHSA-g36m-r6gw-cj73 in anyio 4.16.0, the newest release, with no fixed one, until 2027-03-02:
-  `run_process()` and `open_process()` hand a single path-like command to the shell, and nothing here calls either
-  (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an argument list). It was listed in
-  anyio's repository on 2026-11-19 and not yet in the reviewed database, so it is accepted before the scanner meets it.
+  **Open and accepted, each with its reason.** `osv-scanner.toml` accepts four, each until a date after which it stops
+  being ignored: RUSTSEC-2025-0141, above, until 2027-05-23; GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
+  3.25.76 fixed only in zod 4.6.6, until 2027-02-23, in `prototypes/net-bench/bench` only, a measurement harness outside
+  the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7, past the fix);
+  GHSA-g36m-r6gw-cj73 in anyio 4.16.0, accepted **since 2026-12-02** (the seventh research pass), the newest release
+  with no fixed one, until 2027-03-02, where `run_process()` and `open_process()` hand a single path-like command to the
+  shell and nothing here calls either (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an
+  argument list; it was listed in anyio's repository on 2026-11-19 and not yet in the reviewed database); and
+  GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) in pillow 13.0.0, accepted **2026-12-22** (published that day), the newest
+  PyPI release with no fixed one, until 2027-01-22. Its ImageMath DIV_I and MOD_I operators can trap on INT32_MIN / -1
+  in a mode-I image from a crafted TIFF; nothing here imports `PIL.ImageMath` or runs ImageMath arithmetic on decoded
+  pixels, and Pillow comes in through torchvision and decodes local PNG and JPEG images for resizing. `scripts/audit_deps.sh
+  python` lets this same advisory through `scripts/pip_audit_ignore.json` under the same date and reopening terms:
+  a Pillow release above 13.0.0, ImageMath called on mode-I pixels, untrusted TIFFs fed to ImageMath, or the date.
   The same pass moved, each by its own advisory, the full deployment's filesystem MCP server to 2.4.1 and its
   minimatch to 11.0.10, fastapi to 0.165.0, the walkthrough's uv to 0.13.12 and, among the development tools,
   DOMPurify to 3.5.0; none of the five was reachable from the demo, and the first was failing the audits.

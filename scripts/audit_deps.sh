@@ -143,17 +143,29 @@ audit_rust() {
       /work/.cargo-home/bin/cargo-deny --color never check advisories sources"
 }
 
+pip_audit_check() {
+  # $1 is the pip-audit venv; the rest are passed to pip-audit after --disable-pip. A failing run is handed to
+  # scripts/pip_audit_filter.py only after pip-audit reports it, and pip-audit's own table is printed if the filter
+  # also fails (Round 86, 2026-12-22: scripts/pip_audit_ignore.json).
+  dir=$1
+  shift
+  report=$("$dir/bin/pip-audit" --disable-pip --format json "$@") && return 0
+  printf '%s' "$report" | python3 scripts/pip_audit_filter.py requirements.lock && return 0
+  "$dir/bin/pip-audit" --disable-pip "$@" || true
+  return 1
+}
+
 audit_python() {
   # What the image and CI install, not what the floors would resolve to today. --disable-pip: the lock is complete.
   venv=$(mktemp -d)
   # pip-audit needs a newer Python than some systems' python3 (AlmaLinux 9's is 3.9).
   "$(command -v python3.12 || command -v python3)" -m venv "$venv"
   "$venv/bin/pip" install --quiet "pip-audit==$PIP_AUDIT"
-  "$venv/bin/pip-audit" --disable-pip --require-hashes -r requirements.lock
+  pip_audit_check "$venv" --require-hashes -r requirements.lock
   # torch and torchvision carry a +cpu local version, which PyPI's advisory lookup skips with only a note, so they are
   # asked about again under the public version they are built from.
   grep -E '^(torch|torchvision)==' requirements.lock | sed -E 's/\+cpu.*//' > "$venv/plain.txt"
-  "$venv/bin/pip-audit" --disable-pip --no-deps -r "$venv/plain.txt"
+  pip_audit_check "$venv" --no-deps -r "$venv/plain.txt"
   rm -rf "$venv"
 }
 

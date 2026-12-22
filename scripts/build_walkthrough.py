@@ -55,19 +55,27 @@ BASE = f"https://cdn.jsdelivr.net/pyodide/{PYODIDE}/full/"
 CORE = ("pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip")
 #: What marimo's worker asks for by name, and what its kernel imports as it starts.
 ROOTS = ("micropip", "msgspec", "marimo-base", "markdown", "pymdown-extensions", "narwhals", "packaging", "pyodide-http", "jedi", "pygments", "docutils")
-#: Wheels taken past marimo's own lock file, each for a published advisory (Round 86, research pass 8, 2026-12-03, on the
-#: owner's choice). marimo 0.26.0's lock for Pyodide v314.0.0 ships pymdown-extensions 10.21.3, inside GHSA-9xwg-3r6f-jcx2
-#: (path traversal in the b64 extension, fixed in 11.0.0) and GHSA-gm37-52c6-37mw (ReDoS in caret, tilde, betterem and
-#: magiclink, fixed in 11.0.1), and 0.26.1's still does (2026-12-04); marimo-base 0.26.0 and 0.26.1 ask for
-#: pymdown-extensions>=10.21.2,<12, and 11.0.2 needs only
-#: markdown>=3.6 and pyyaml, both in the lock. --refresh applies each entry whose version is above marimo's, and --check fails
-#: when the lock file carries an older wheel than the entry. Drop an entry once marimo's own lock reaches its version.
+#: Wheels taken past marimo's own lock file, each for a published advisory. marimo 0.26.0's lock for Pyodide v314.0.0 ships
+#: pymdown-extensions 10.21.3, inside GHSA-9xwg-3r6f-jcx2 (path traversal in the b64 extension, fixed in 11.0.0) and
+#: GHSA-gm37-52c6-37mw (ReDoS in caret, tilde, betterem and magiclink, fixed in 11.0.1), and 0.26.1's still does
+#: (2026-12-04); marimo-base 0.26.0 and 0.26.1 ask for pymdown-extensions>=10.21.2,<12, and 11.0.2 needs only
+#: markdown>=3.6 and pyyaml, both in the lock. marimo 0.26.1's Pyodide lock also ships docutils 0.22.4, inside
+#: GHSA-c3cf-rq9c-2hg9 (TeX injection in the LaTeX writer through image URIs) and GHSA-v94f-35v7-v735 (XSS in the HTML
+#: writers through image alt text), both fixed in 0.23.1; marimo 0.26.1 asks for docutils>=0.16.0, and 0.23.2
+#: (2026-12-17) needs Python >=3.9. --refresh applies each entry whose version is above marimo's, and --check fails when
+#: the lock file carries an older wheel than the entry. Drop an entry once marimo's own lock reaches its version.
 OVERRIDES = {
     "pymdown-extensions": {
         "version": "11.0.2",
         "url": "https://files.pythonhosted.org/packages/a6/43/9f45ec4d14e596efc32c925a78104934790438b0c0628b70d741016734ad/"
                "pymdown_extensions-11.0.2-py3-none-any.whl",
         "sha256": "259910762019732caa1dfd76f3faa62c59f191d46573e80bcb1d13c0f675bbe5",
+    },
+    "docutils": {
+        "version": "0.23.2",
+        "url": "https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/"
+               "docutils-0.23.2-py3-none-any.whl",
+        "sha256": "6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57",
     },
 }
 

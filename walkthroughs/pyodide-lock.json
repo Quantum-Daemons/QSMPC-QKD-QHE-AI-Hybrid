@@ -8,16 +8,16 @@
  "packages": {
   "docutils": {
    "depends": [],
-   "file_name": "docutils-0.22.4-py3-none-any.whl",
+   "file_name": "docutils-0.23.2-py3-none-any.whl",
    "imports": [
     "docutils"
    ],
    "install_dir": "site",
    "name": "docutils",
    "package_type": "package",
-   "sha256": "249c8ea61fb366832a25f6c8072ed84e70b56d7fe29be1a57c878194f6ab4a05",
+   "sha256": "6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57",
    "unvendored_tests": false,
-   "version": "0.22.4"
+   "version": "0.23.2"
   },
   "jedi": {
    "depends": [
