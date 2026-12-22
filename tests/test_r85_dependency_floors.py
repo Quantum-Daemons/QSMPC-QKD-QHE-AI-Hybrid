@@ -108,9 +108,12 @@ def test_typescript_is_new_enough_for_the_noble_types() -> None:
     # what this test is for and has not changed - 7.x clears 5.7 - and `tsc -b --force` type-checks the @noble
     # imports with it, so the typings are exercised rather than assumed. The declared range is asserted exactly so
     # that a move back under the floor, or a silent widening, fails here.
+    # 2026-12-22 (Round 86, batch 50): the owner chose TypeScript 7.1.2 (published 2026-12-17). The range is ^7.1.2;
+    # `tsc -b --force` reports no error, a deliberately added type error is caught, and the exports are the same
+    # (version, versionMajorMinor, and a default object with those two keys), so the Oxc port is untouched.
     dev = json.loads((REPO / "web" / "package.json").read_text())["devDependencies"]
-    assert dev["typescript"] == "^7.0.2"
+    assert dev["typescript"] == "^7.1.2"
     lock = json.loads((REPO / "web" / "package-lock.json").read_text())["packages"]
-    assert lock[""]["devDependencies"]["typescript"] == "^7.0.2"
+    assert lock[""]["devDependencies"]["typescript"] == "^7.1.2"
     major, minor = (int(x) for x in lock["node_modules/typescript"]["version"].split(".")[:2])
     assert (major, minor) >= (5, 7)

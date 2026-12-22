@@ -16,8 +16,9 @@
 //
 // HOW IT PARSES THE TSX: `rolldown/parseAst`, the Oxc parser Vite 8 builds the app with, already in
 // the tree as a dependency of vite. Round 86, batch 45 ported this off the TypeScript compiler API:
-// TypeScript 7.0.2, the native compiler, exports only `version` and `versionMajorMinor`, so
-// `ts.createSourceFile`, `ts.SyntaxKind` and the `ts.isX` predicates are all gone and this check
+// TypeScript 7, the native compiler (checked on 7.0.2 and 7.1.2), exports only `version` and
+// `versionMajorMinor` and a default object with those two keys, so `ts.createSourceFile`,
+// `ts.SyntaxKind` and the `ts.isX` predicates are all gone and this check
 // could not run at all. Oxc's AST is ESTree-shaped, which is why the predicates below read
 // `node.type` instead. The port was verified against the TypeScript version on the whole of
 // web/src: the same files, the same text-node count and the same findings
