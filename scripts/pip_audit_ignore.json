@@ -1,0 +1,11 @@
+{
+  "_about": "pip-audit advisories scripts/audit_deps.sh lets through, each with the package and version it names, its reason, what reopens it and the last day it is let through. scripts/pip_audit_filter.py applies this file and tests/test_dependency_advisories_are_checked_on_a_schedule.py reviews it, so an entry cannot be added without its reopening condition being read there.",
+  "CVE-2026-137940": {
+    "package": "pillow",
+    "version": "13.0.0",
+    "last_affected": "13.0.0",
+    "until": "2027-01-22",
+    "reason": "GHSA-rr9w-vmjp-9cg9: Pillow 13.0.0, the newest PyPI release, with no fixed release. ImageMath's DIV_I and MOD_I can trap on INT32_MIN / -1 in a mode-I image from a crafted TIFF; nothing in the repository imports PIL.ImageMath or runs ImageMath arithmetic on pixels decoded from TIFF files. Pillow comes in through torchvision and decodes local PNG and JPEG images for resizing in training and test scripts.",
+    "reopen": "a Pillow release above 13.0.0 is published, another package or version is reported under this id, any code calls ImageMath on mode-I pixels, or the date passes."
+  }
+}

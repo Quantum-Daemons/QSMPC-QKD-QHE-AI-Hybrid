@@ -182,8 +182,12 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   2030-12-31 and digital signatures by 2031-12-31 (section 4(b)). For contractors, section 6(c) directs
   the FAR Council to publish a *proposed* rule within 180 days (about 2026-12-19) amending the FAR to
   require covered contractors to comply by 2030-12-31 with NIST's FIPS, including all applicable FIPS
-  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-12-19 (read at 10:5x JST: no
-  FAR document since 2026-12-01, none in the public-inspection list for 2026-12-21 and 2026-12-22; as of 2026-11-23, its API: since
+  incorporating PQC algorithms; none had appeared in the Federal Register as of 2026-12-23 (re-read at 00:1x JST,
+  the morning of 2026-12-22 in Washington: no document from the Federal Acquisition Regulation System published
+  since 2026-12-01, across the issues of 2026-12-21 and 2026-12-22; the 142 documents on the public-inspection
+  list for the issue of 2026-12-23 include none from that system, none about quantum or cryptography and no
+  proposed FAR rule (four Defense Federal Acquisition Regulation Supplement information-collection notices);
+  the 180 days ended on 2026-12-19 without it; as of 2026-11-23, its API: since
   2026-06-22 the FAR's proposed rules are the Revolutionary FAR Overhaul's parts of 2026-06-23 and 2026-09-18,
   none mentioning post-quantum, and the only document mentioning quantum and the FAR is the order itself).
   **National Security Systems are excluded** and stay on CNSA 2.0. This is the binding US
@@ -201,8 +205,14 @@ document on 2026-08-15 (the NIS2 proposal, ACM v3 and the Quantum Act proposal s
   re-stated here 2026-08-12), and its text was then read at the primary source (`deliverable-verification.md`, the
   entry "The second same-day quantum Executive Order"): it is not a cryptographic-migration instrument, its section 4(f) directs
   an intelligence assessment that names the migration, and it imposes no obligation on any system. So **it contributes no deadline
-  to this list** and nothing below rests on it. Its section 3(a) directs a National Quantum Strategy update within 180 days, about
-  2026-12-19: re-check then. EO 14412 remains the binding cryptographic instrument.
+  to this list** and nothing below rests on it. Its section 3(a) directs a National Quantum Strategy update within 180 days,
+  about 2026-12-19; re-read on 2026-12-23 (00:1x JST, the morning of 2026-12-22 in Washington), no update had appeared:
+  quantum.gov's strategy page still leads with the 2018 overview and its strategy-documents page lists only older
+  documents, its news page's newest item is of 2026-09-17 (its sitemap dated 2026-09-18 for posts and 2026-09-24 for
+  pages), the White House OSTP news page's newest item is of 2026-12-14, and the Federal Register API has no document
+  naming a National Quantum Strategy since 2026-11-01 (its term search returns three documents, none a strategy update).
+  The 180 days ended on 2026-12-19 without it, so it is cited only as read and declined, not as a roadmap instrument.
+  EO 14412 remains the binding cryptographic instrument.
 - **2026-10-22 / phased to 2035** - **OMB Memorandum M-26-15**, *Execution of the Migration to
   Post-Quantum Cryptography* (2026-06-24), which is how EO 14412 is actually executed. Agency PQC Migration Plans were due to OMB and ONCD **within 120 days**
   of issuance, so about **2026-10-22** (now passed), and Action One is to mitigate as much quantum risk as feasible

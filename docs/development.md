@@ -46,8 +46,10 @@ Qiskit Aer GPU 0.18.2 all run on it; `quantum_sim.device` chooses the Python tie
 Target box: **AlmaLinux 9.8, i5-13600K, 128 GB DDR5, NVIDIA RTX PRO 6000 Blackwell 96 GB**. Read
 2026-11-22: kernel 5.14.0-687.66.2, Python 3.12.15, gcc 11.5, cmake 3.31, Node 22.23, Docker 29.9,
 `torch 2.13.0+cu130` with `cuda.is_available() == True`, nvcc 13.5.37, driver 620.70.06
-(from 2026-12-12 the GPU lock pins `torch 2.15.0+cu134` and `torchvision 0.29.2+cu134`, CUDA 13.4, after the
-not-slow suite gave the same outcome under both; GPU records dated before then ran on 2.13.0+cu130)
+(from 2026-12-22 the GPU lock pins `torch 2.16.0+cu134` and `torchvision 0.29.2+cu134`, CUDA 13.4; on 2026-12-22
+the not-slow suite gave the same outcome under 2.16.0+cu134 as under 2.15.0+cu134, 3,363 passed, 53 skipped and
+the same one failure on each, the missing #28 register row; the lock pinned 2.15.0+cu134 from 2026-12-12 to then,
+and GPU records dated before 2026-12-12 ran on 2.13.0+cu130)
 (CUDA 13 wheels require 580.65.06 or newer on Linux). The GPU records from 2026-11-06 on name driver 620.70.06 on
 AlmaLinux 9.8; a GPU figure dated before 2026-11-04 ran on AlmaLinux 9.7, nvcc 13.0.88 and driver 580.105.08. CUDA 13.0 became a **stable** PyTorch build target in 2.11, so this
 box is no longer on a leading edge - the capability is verified by launching a real kernel and
@@ -246,7 +248,10 @@ would be resolved, and the marimo lock it comes from pairs marimo-base (0.26.0 t
 pymdown-extensions 10.21.3 under
 GHSA-9xwg-3r6f-jcx2 and GHSA-gm37-52c6-37mw; `scripts/build_walkthrough.py` now overrides that one wheel with 11.0.2, inside
 marimo-base's own range (`>=10.21.2,<12` in 0.26.0 and 0.26.1), and `--check` fails if the lock carries an older one; marimo
-0.26.1's lock still ships 10.21.3, so the override stays.
+0.26.1's lock still ships 10.21.3, so the override stays. It also overrides docutils 0.22.4 (marimo 0.26.1's Pyodide lock)
+with 0.23.2, past GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735 (both fixed in 0.23.1), inside marimo's `docutils>=0.16.0`;
+`walkthroughs/requirements.lock` pins the same 0.23.2. Pillow 13.0.0's GHSA-rr9w-vmjp-9cg9 is accepted in
+`osv-scanner.toml` and `scripts/pip_audit_ignore.json` until 2027-01-22; [the threat model](threat-model.md) gives its reason.
 
 ## OSS / submodules
 

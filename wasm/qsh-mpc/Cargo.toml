@@ -16,8 +16,9 @@ license = "MIT"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Pinned to a commit: Polytune's latest release is a pre-release (v0.2.0-alpha.4).
-polytune = { git = "https://github.com/sine-fdn/polytune", rev = "22b0a079ad908bae43447ffe9191a113bf7de320" }
+# Pinned to a commit: Polytune's latest release is a pre-release (v0.2.0-alpha.6, 2026-12-21), and the
+# commit is upstream main past its fix for GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77 (batch 50).
+polytune = { git = "https://github.com/sine-fdn/polytune", rev = "8dc3ae2ea0c5d70345e35a0badbde2cdc99c5545" }
 futures = { version = "0.3.34", default-features = false, features = ["std", "async-await", "executor"] }
 web-time = "1.1"
 wasm-bindgen = "=0.2.129"

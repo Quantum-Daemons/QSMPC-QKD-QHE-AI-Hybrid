@@ -390,6 +390,7 @@ export default function UseCaseCanvas({
               defaultViewport={{ x: 0, y: 0, zoom }} minZoom={MIN_SCALE} maxZoom={1}
               nodesDraggable={false} nodesConnectable={false} elementsSelectable={false}
               panOnDrag={false} zoomOnScroll={false} zoomOnPinch={false} zoomOnDoubleClick={false}
+              forceColorMode="dark"
               preventScrolling={false} proOptions={{ hideAttribution: true }}
               aria-label={`${(spec.parties?.(config) ?? spec).a.name} and ${(spec.parties?.(config) ?? spec).b.name}: ${model ? `modelled from ${model.source}, step by step` : "the use case's architecture, stage by stage"}`}>
               <ViewportSync zoom={zoom} ids={nodes.map((n) => n.id)} />

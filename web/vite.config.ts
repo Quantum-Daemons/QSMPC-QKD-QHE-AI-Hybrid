@@ -65,9 +65,10 @@ function tracePackages(bundle: Record<string, any>): void {
     }
   }
 }
-// Four packages in the bundle ship no licence file in their npm package. Their notice is taken from the project's own
-// repository (gif.js, onnxruntime, victory: MIT), each with the date it was read. The text states where it came from,
-// and that a repository's file may be newer than the version bundled.
+// Packages in the bundle that ship no licence file in their npm package take their notice from the project's own
+// repository (gif.js, onnxruntime, victory, and React Compiler's runtime from 2026-12-22, brought by @xyflow/react
+// 13.1.0: MIT), each with the date it was read. The text states where it came from, and that a repository's file may be
+// newer than the version bundled.
 const MIT_TERMS = [
   "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated",
   "documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the",
@@ -93,6 +94,10 @@ export const NOTICE_FROM_REPOSITORY: Record<string, { source: string; copyright:
               read: "2026-11-14" },
   "onnxruntime-common": ONNXRUNTIME,
   "onnxruntime-web": ONNXRUNTIME,
+  // react-compiler-runtime 1.0.0 ships no licence file; its repository field points to facebook/react, whose LICENSE
+  // was read on 2026-12-22: MIT, "Copyright (c) Meta Platforms, Inc. and affiliates".
+  "react-compiler-runtime": { source: "https://github.com/facebook/react/blob/main/LICENSE",
+                               copyright: "Copyright (c) Meta Platforms, Inc. and affiliates.", read: "2026-12-22" },
   "victory-vendor": { source: "https://github.com/FormidableLabs/victory/blob/main/LICENSE.txt",
                       copyright: "Copyright (c) 2015-2026 Nearform., and the further notices in that file", read: "2026-11-14" },
 };

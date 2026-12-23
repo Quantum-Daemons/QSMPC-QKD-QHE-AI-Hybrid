@@ -655,8 +655,9 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       `crypto.getRandomValues`. Shared randomness comes from a commit-then-reveal coin toss. The fixed
       seeds in its source are in tests.
     - The statistical security parameter is 40.
-  - What qualifies the claim: Polytune's one security advisory, GHSA-49vp-5r6p-c323, is fixed at the pin (it was
-    pending on 2026-12-03 and published on 2026-12-14; see those entries below), but two issues are open.
+  - What qualifies the claim: Polytune's three security advisories are fixed at the pin: GHSA-49vp-5r6p-c323
+    (pending on 2026-12-03 and published on 2026-12-14), and GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77
+    (published on 2026-12-21; see those entries below), but two issues are open.
     - #63: the OT extension uses KOS15's original consistency check, whose supporting lemma the
       SoftSpokenOT paper proved false. The attack it gives is impractical. Its practical attack needs
       a case the maintainers believe Polytune does not have. The corrected check exists in libOTe and
@@ -740,6 +741,28 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
       `prototypes/polytune-argmax/`, which is not built, is still at 47dc378, 0.2.0-alpha.4, in the advisory's range.
       The advisory is not in GitHub's global database (its API answers 404 for it), so OSV, cargo-deny and the daily
       audit do not report it; `scripts/audit_deps.sh polytune` watches the protocol source, not advisories.
+    - On 2026-12-22 (Round 86, batch 50), read through GitHub's API: upstream published two repository advisories
+      on 2026-12-21, both for `rust:polytune` `<= 0.2.0-alpha.5` and patched in 0.2.0-alpha.6, its release tag
+      v0.2.0-alpha.6 (2026-12-21). GHSA-mvg7-qwxc-vjfp (high): in the consistency check of `fashare`
+      (`src/mpc/faand.rs`, WRK17b's Pi_aShare), a party that claimed the opposite of its bit in its "fashare ver"
+      message was not checked against the receiving party's key before d_b was opened, so the lying party learned
+      the honest party's global MAC key delta; a two-party run then completed with no error, and a run with three
+      or more parties leaked the key before aborting. The fix checks each claimed bit's MAC against the key
+      before d_b is opened and returns AShareClaimedBitWrongMAC. GHSA-f86q-mw4q-ch77 (low): each party's
+      commitment cm to dm was never checked against the revealed dm, so colluding parties could choose their dm
+      after seeing the honest parties' dm; it affects runs with at least four parties, at least two colluding
+      and at least two honest (two- and three-party runs are unaffected), and weakens the consistent-delta check.
+      The fix checks dm opens cm before d_b and returns CommitmentCouldNotBeOpened. The pin moved to 8dc3ae2e
+      (upstream `main` that day, the merge of PR #627 preparing 0.2.0-alpha.6; 10 commits past 22b0a079, of which
+      only `src/mpc/faand.rs` is protocol source: the two checks and their tests, 257 lines added; Cargo.toml's
+      version moved to 0.2.0-alpha.6 and the lockfile bumps are dependency-only). The four points were read again
+      there: `mpc()` and its preprocessing by OT extension compute the same on well-formed messages (the two
+      changes are consistency checks in fashare), the CSPRNG is untouched, the parameter 40 is unchanged, and
+      #63 (2 comments) and #100 (none) are as they were. Upstream's CI passed on that commit, and the crate's
+      tests pass at the new pin. The demo's two parties run the honest module in one tab, and the PSI runs its
+      two to five banks in one tab too, so neither advisory was reached here; both need software deviating
+      from the protocol, and the low one also needs at least four parties. `prototypes/polytune-argmax/`,
+      which is not built, stays at 47dc378 (0.2.0-alpha.4), in the ranges of all three advisories.
   - So nothing here claims malicious security for two hosts at this commit. The demo, with both
     parties in one tab, is unaffected.
   - What was fixed: the integration, not the library.
@@ -811,15 +834,20 @@ Where two-way QSDC cannot close, the page sends its telemetry by STIKE (Pan et a
   algorithm and the MCP channel verifies only with the sender's own algorithm. liboqs 0.17.0, released on
   2026-12-09, fixes both, and the Docker image and the development machine now build it (the dependency table in
   [`development.md`](development.md)).
-  **Open and accepted, each with its reason.** `osv-scanner.toml` accepts two, each until a date after which it stops
-  being ignored: RUSTSEC-2025-0141, above, until 2027-05-23, and GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
-  3.25.76 fixed only in zod 4.6.6, until 2027-02-23; that zod is in `prototypes/net-bench/bench` only, a measurement
-  harness outside the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7,
-  past the fix). **Since 2026-12-02** (the seventh research pass) it also
-  accepts GHSA-g36m-r6gw-cj73 in anyio 4.16.0, the newest release, with no fixed one, until 2027-03-02:
-  `run_process()` and `open_process()` hand a single path-like command to the shell, and nothing here calls either
-  (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an argument list). It was listed in
-  anyio's repository on 2026-11-19 and not yet in the reviewed database, so it is accepted before the scanner meets it.
+  **Open and accepted, each with its reason.** `osv-scanner.toml` accepts four, each until a date after which it stops
+  being ignored: RUSTSEC-2025-0141, above, until 2027-05-23; GHSA-mrhx-c7xc-m3w5, a memory exhaustion in zod
+  3.25.76 fixed only in zod 4.6.6, until 2027-02-23, in `prototypes/net-bench/bench` only, a measurement harness outside
+  the demo, through mpc-framework 0.3.0 (the full deployment's filesystem MCP server locks zod 4.6.7, past the fix);
+  GHSA-g36m-r6gw-cj73 in anyio 4.16.0, accepted **since 2026-12-02** (the seventh research pass), the newest release
+  with no fixed one, until 2027-03-02, where `run_process()` and `open_process()` hand a single path-like command to the
+  shell and nothing here calls either (the one process spawned through anyio, the MCP SDK's `stdio_client`, gets an
+  argument list; it was listed in anyio's repository on 2026-11-19 and not yet in the reviewed database); and
+  GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) in pillow 13.0.0, accepted **2026-12-22** (published that day), the newest
+  PyPI release with no fixed one, until 2027-01-22. Its ImageMath DIV_I and MOD_I operators can trap on INT32_MIN / -1
+  in a mode-I image from a crafted TIFF; nothing here imports `PIL.ImageMath` or runs ImageMath arithmetic on decoded
+  pixels, and Pillow comes in through torchvision and decodes local PNG and JPEG images for resizing. `scripts/audit_deps.sh
+  python` lets this same advisory through `scripts/pip_audit_ignore.json` under the same date and reopening terms:
+  a Pillow release above 13.0.0, ImageMath called on mode-I pixels, untrusted TIFFs fed to ImageMath, or the date.
   The same pass moved, each by its own advisory, the full deployment's filesystem MCP server to 2.4.1 and its
   minimatch to 11.0.10, fastapi to 0.165.0, the walkthrough's uv to 0.13.12 and, among the development tools,
   DOMPurify to 3.5.0; none of the five was reachable from the demo, and the first was failing the audits.

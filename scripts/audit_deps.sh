@@ -106,6 +106,8 @@ audit_polytune() {
     // panic, and the pin moved to cfd61f88. portable.rs is still that blob there.
     // 2026-12-11: 22b0a079 (#615) added length checks to src/mpc/faand.rs and src/ot_core/alsz.rs, and the pin
     // moved to 22b0a079. portable.rs is still that blob there.
+    // 2026-12-22: 7ac4dcaf and b58612a4 fixed GHSA-mvg7-qwxc-vjfp and GHSA-f86q-mw4q-ch77 (aShare consistency checks
+    // in src/mpc/faand.rs, 0.2.0-alpha.6), and the pin moved to 8dc3ae2e (upstream main past PR #627).
     const reviewed = { "src/transpose/portable.rs": "1c706c121d13cf93153df990e0bb6a08c63ee62f" };
     // Protocol source: Rust under src/ of the crate or of a member crate, except the test utilities.
     const source = (c.files || [])
@@ -141,17 +143,29 @@ audit_rust() {
       /work/.cargo-home/bin/cargo-deny --color never check advisories sources"
 }
 
+pip_audit_check() {
+  # $1 is the pip-audit venv; the rest are passed to pip-audit after --disable-pip. A failing run is handed to
+  # scripts/pip_audit_filter.py only after pip-audit reports it, and pip-audit's own table is printed if the filter
+  # also fails (Round 86, 2026-12-22: scripts/pip_audit_ignore.json).
+  dir=$1
+  shift
+  report=$("$dir/bin/pip-audit" --disable-pip --format json "$@") && return 0
+  printf '%s' "$report" | python3 scripts/pip_audit_filter.py requirements.lock && return 0
+  "$dir/bin/pip-audit" --disable-pip "$@" || true
+  return 1
+}
+
 audit_python() {
   # What the image and CI install, not what the floors would resolve to today. --disable-pip: the lock is complete.
   venv=$(mktemp -d)
   # pip-audit needs a newer Python than some systems' python3 (AlmaLinux 9's is 3.9).
   "$(command -v python3.12 || command -v python3)" -m venv "$venv"
   "$venv/bin/pip" install --quiet "pip-audit==$PIP_AUDIT"
-  "$venv/bin/pip-audit" --disable-pip --require-hashes -r requirements.lock
+  pip_audit_check "$venv" --require-hashes -r requirements.lock
   # torch and torchvision carry a +cpu local version, which PyPI's advisory lookup skips with only a note, so they are
   # asked about again under the public version they are built from.
   grep -E '^(torch|torchvision)==' requirements.lock | sed -E 's/\+cpu.*//' > "$venv/plain.txt"
-  "$venv/bin/pip-audit" --disable-pip --no-deps -r "$venv/plain.txt"
+  pip_audit_check "$venv" --no-deps -r "$venv/plain.txt"
   rm -rf "$venv"
 }
 

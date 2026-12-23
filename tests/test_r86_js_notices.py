@@ -6,8 +6,8 @@ the WebLLM libraries had notice files and the 51 npm packages in the JavaScript 
 `licenses/js-bundle.txt` from the modules the bundle contains, the workers' included, and `web/scripts/check_js_notices.mjs`
 reads the built file in both pipelines. Held here:
 
-1. the config traces the page's chunks and the workers' and writes the file, and the four packages that ship no licence
-   file take theirs from their repositories;
+1. the config traces the page's chunks and the workers' and writes the file, and the packages that ship no licence
+   file take theirs from their repositories (react-compiler-runtime, brought by @xyflow/react 13.1.0, added 2026-12-22);
 2. the gate is in both pipelines and the sidebar links the file;
 3. the gate passes a complete file and fails one that drops a package, a declared licence or a licence text.
 """
@@ -39,7 +39,7 @@ def test_the_config_traces_the_page_and_the_workers_and_writes_the_file() -> Non
     assert 'fileName: "licenses/js-bundle.txt"' in cfg
     assert "thirdPartyNotices(true)" in cfg and "plugins: () => [thirdPartyNotices(false)]" in cfg, \
         "the page's plugin writes the file and the workers' plugin only traces"
-    for pkg in ("gif.js", "onnxruntime-common", "onnxruntime-web", "victory-vendor"):
+    for pkg in ("gif.js", "onnxruntime-common", "onnxruntime-web", "react-compiler-runtime", "victory-vendor"):
         assert f'"{pkg}"' in cfg, f"{pkg} ships no licence file and has no notice from its repository"
 
 

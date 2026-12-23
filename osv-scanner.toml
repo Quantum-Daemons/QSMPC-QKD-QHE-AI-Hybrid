@@ -15,3 +15,8 @@ reason = "zod 3.25.76, memory exhaustion validating oversized constrained collec
 id = "GHSA-g36m-r6gw-cj73"
 ignoreUntil = 2027-03-02
 reason = "anyio 4.16.0, the newest release, with no fixed one: run_process() and open_process() hand a single os.PathLike command to the shell. Nothing in src/, api/ or scripts/ calls either; the one process this project spawns through anyio, the MCP SDK's stdio_client in src/qsh/mcp/fs_interop.py, passes an argument list, which on POSIX never reaches a shell. Listed in anyio's repository since 2026-11-19 and not yet in the reviewed database on 2026-12-02 (the seventh research pass), so it is accepted before the scanner meets it; look again when anyio releases a fix."
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-01-22
+reason = "pillow 13.0.0, the newest PyPI release, with no fixed release: GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) needs ImageMath's DIV_I or MOD_I to divide INT32_MIN by -1 on a mode-I image from a crafted TIFF. Nothing here imports PIL.ImageMath or runs ImageMath arithmetic on decoded pixels; Pillow comes in through torchvision and decodes local PNG and JPEG images for resizing. Reopen when a Pillow release above 13.0.0 is published, ImageMath is called on mode-I pixels, or untrusted TIFFs are fed to ImageMath."

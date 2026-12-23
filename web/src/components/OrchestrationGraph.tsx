@@ -376,7 +376,7 @@ export default function OrchestrationGraph({
       <ReactFlow nodes={nodes} edges={edges} defaultViewport={view}
         minZoom={0.3} maxZoom={2} proOptions={{ hideAttribution: true }}
         nodesDraggable={false} nodesConnectable={false} elementsSelectable={false}
-        panOnDrag zoomOnScroll={false} preventScrolling={false}>
+        panOnDrag zoomOnScroll={false} preventScrolling={false} forceColorMode="dark">
         {/* The wheel scrolls the page again: at 0.36 scale zooming was the only way to read a
             caption, and it also stopped the page scrolling whenever the pointer crossed the graph.
             Readable as laid out now; the zoom buttons remain. */}

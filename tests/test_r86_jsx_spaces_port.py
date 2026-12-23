@@ -70,7 +70,7 @@ def test_it_does_not_use_the_typescript_compiler_api() -> None:
     """TypeScript 7 has no programmatic API, so importing it would break the check again."""
     text = SCRIPT.read_text()
     assert 'from "typescript"' not in text and 'import("typescript")' not in text, (
-        "check_jsx_text_spaces.mjs imports the typescript package again. TypeScript 7.0.2 exports only "
+        "check_jsx_text_spaces.mjs imports the typescript package again. TypeScript 7 exports only "
         "`version` and `versionMajorMinor`; use rolldown/parseAst, which is already a dependency of vite."
     )
     assert "rolldown/parseAst" in text, "the check no longer parses with rolldown/parseAst; update this test"
