@@ -8,6 +8,10 @@ import Papa from "papaparse";
 import GIF from "gif.js";
 import gifWorkerUrl from "gif.js/dist/gif.worker.js?url";
 
+// html-to-image scans document.styleSheets for web fonts and logs console errors when cssRules throws while a
+// sheet is not readable. The app uses only system fonts, so every call skips that scan.
+const SKIP_FONTS = { skipFonts: true };
+
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -48,6 +52,7 @@ export async function downloadNodePNG(node: HTMLElement, filename = "qsh.png"): 
     pixelRatio: hiDPI(),
     backgroundColor: "#0a0e1a",
     cacheBust: true,
+    ...SKIP_FONTS,
   });
   const a = document.createElement("a");
   a.href = dataUrl;
@@ -88,7 +93,7 @@ export class FrameRecorder {
     const node = this.node();
     if (!node || !node.isConnected || node.offsetWidth === 0) return;
     // pixelRatio 1.5 keeps GIF size sane while staying crisp
-    const canvas = await toCanvas(node, { pixelRatio: 1.5, backgroundColor: "#0a0e1a", cacheBust: true });
+    const canvas = await toCanvas(node, { pixelRatio: 1.5, backgroundColor: "#0a0e1a", cacheBust: true, ...SKIP_FONTS });
     this.frames.push(canvas);
   }
 
