@@ -23,6 +23,10 @@ interface Comparison {
   spreads: Record<string, { mean_test_ap: number; sd_test_ap: number; seeds: number }>;
   shipped_seed: { seed: number; test_ap: number; test_auc: number; minority_f1: number }; criterion_1_signal: boolean;
   criteria_met: boolean; comparators_above_the_shipped_seed: string[]; statement: string;
+  interval_basis?: string;
+  account_clustering?: { accounts_with_a_liquidation: number; liquidations: number; largest_account_share_of_positives: number };
+  accountwise?: { record: string; after_results_known: boolean; shipped_seed_ci95_rounded: string;
+    noent_minus_ens8_includes_zero: boolean; difference_note: string };
   licence: string; licence_url: string; attribution: { citation: string }; modifications: string;
 }
 interface Circuit {
@@ -116,11 +120,20 @@ export default function DefiQcnnCard() {
           <li>
             Without its entangling gates, the ensemble of {noSpread?.seeds ?? "its"} seeds scores {f4(noent.test_ap)} ({ci(noent)}),{" "}
             {noent.ap_ci95[1] < ens.ap_ci95[0] ? "below" : noent.ap_ci95[0] > ens.ap_ci95[1] ? "above" : "within the interval of"} the{" "}
-            {spread?.seeds ?? ""} seeds&apos; ensemble&apos;s {f4(ens.test_ap)}
-            {noSpread && spread ? <>; seed by seed{(noent.test_ap > ens.test_ap) !== (noSpread.mean_test_ap > spread.mean_test_ap)
+            {spread?.seeds ?? ""} seeds&apos; ensemble&apos;s {f4(ens.test_ap)} when the borrows are resampled independently{noSpread && spread ? <>; seed by seed{(noent.test_ap > ens.test_ap) !== (noSpread.mean_test_ap > spread.mean_test_ap)
               ? ", the order reverses" : ""}: a mean of {f4(noSpread.mean_test_ap)} without against {f4(spread.mean_test_ap)} with</> : null}
             {four ? <>; on the first four inputs alone, four wires, the {fourSpread?.seeds ?? ""} seeds&apos; ensemble scores{" "}
               {f4(four.test_ap)} ({ci(four)})</> : null}.
+          </li>
+        )}
+        {d.accountwise && d.account_clustering && (
+          <li>
+            The 95 percent intervals above resample the borrows independently; they are not. The{" "}
+            {d.test_positive.toLocaleString("en-US")} liquidated borrows come from {d.account_clustering.accounts_with_a_liquidation}{" "}
+            accounts, one of them {(d.account_clustering.largest_account_share_of_positives * 100).toFixed(0)} percent of them.{" "}
+            Drawn by whole accounts, seed {d.shipped_seed.seed}&apos;s interval widens to {d.accountwise.shipped_seed_ci95_rounded}, and the
+            difference between the ensembles with and without entangling gates includes zero; no ordering of the arms is claimed.{" "}
+            Added 26 December 2026, after the results were known.
           </li>
         )}
         <li>{d.statement}</li>
@@ -128,7 +141,7 @@ export default function DefiQcnnCard() {
       <div style={{ overflowX: "auto" }}>
         <table className="table small" style={{ marginTop: 8 }}>
           <thead><tr><th>Model</th><th>Kind</th><th>Validation average precision</th>
-            <th>Test average precision (95% interval)</th></tr></thead>
+            <th>Test average precision (95% interval, borrows resampled independently)</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.key}><td>{r.key === "qcnn8_shipped" ? <b>{r.label}</b> : r.label}</td><td>{r.kind}</td>
