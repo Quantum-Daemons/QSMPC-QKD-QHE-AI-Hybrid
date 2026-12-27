@@ -1,4 +1,4 @@
-// The DeFi page's QCNN on Aave v3 liquidations, trained and not encrypted (Round 86, batch 8; checklist QC54, the owner's
+// The DeFi page's QCNN on Aave V3 liquidations, trained and not encrypted (Round 86, batch 8; checklist QC54, the owner's
 // choices of 2026-11-26 and 2026-11-27). Pre-registered in references/defi-qcnn-aave-v3-preregistration.md: when both of
 // its criteria hold, the page shows the circuit beside its comparators, with every arm's figure, its interval and the
 // prevalence, the statement that it is classically simulable with no quantum advantage claimed, and which comparators
