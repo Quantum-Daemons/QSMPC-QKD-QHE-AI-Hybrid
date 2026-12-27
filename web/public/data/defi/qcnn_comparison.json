@@ -19,6 +19,19 @@
  "validation_rows": 182350,
  "validation_positive": 1961,
  "validation_prevalence": 0.01075404,
+ "interval_basis": "row-wise: the 95% bootstrap resamples borrows independently",
+ "account_clustering": {
+  "accounts_with_a_liquidation": 226,
+  "liquidations": 304,
+  "largest_account_share_of_positives": 0.296
+ },
+ "accountwise": {
+  "record": "docs/measurements/defi-qcnn-aave-v3-accountwise-2026-12-26.json",
+  "after_results_known": true,
+  "shipped_seed_ci95_rounded": "about 0.019 to 0.16",
+  "noent_minus_ens8_includes_zero": true,
+  "difference_note": "Drawn by whole accounts the difference between the ensembles with and without entangling gates includes zero; no ordering of the arms is claimed."
+ },
  "rows": [
   {
    "key": "qcnn8_shipped",
