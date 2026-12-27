@@ -85,7 +85,7 @@ page already ships, and is Enhanced Data under the same agreement.
 ## Scope
 
 Simulated state-vector evaluation and its tree contraction, not quantum hardware, and not a claim of quantum advantage.
-On these eight inputs the circuit's seed scores above the comparison's classical models; the published finance models,
+On these eight inputs the circuit's seed scores above the comparison's classical models, but that edge does not survive aggregation: across the 20 seeds the circuit's mean-probability ensemble reaches 0.2956 average precision, below a logistic regression on the same encoded inputs (0.3695, the trainer's own baseline recorded in `weights.json`). The published finance models,
 which read all 114 inputs, score far higher (the gradient-boosted teacher's average precision is 0.6428), and they are
 the page's models of record.
 
